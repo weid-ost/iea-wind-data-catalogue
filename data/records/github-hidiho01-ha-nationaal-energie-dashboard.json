@@ -1,0 +1,170 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-11-30T15:30:25Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|HiDiHo01/ha-Nationaal-Energie-Dashboard"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-11-30T15:30:25Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "GPL-3.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-11-24"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "HiDiHo01/ha-Nationaal-Energie-Dashboard"
+    },
+    {
+      "key": "source_key",
+      "value": "51cbac28d032606c860c90a20db1c5a8775d4ebc::65078e7d19fe07bd~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/HiDiHo01/ha-Nationaal-Energie-Dashboard"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/HiDiHo01/ha-Nationaal-Energie-Dashboard\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "gpl-3.0",
+  "name": "github-hidiho01-ha-nationaal-energie-dashboard",
+  "notes": "Krijg inzicht en maak bewuste keuzes met historische, actuele en voorspellende energiedata.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/HiDiHo01/ha-Nationaal-Energie-Dashboard"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "asyncio"
+    },
+    {
+      "name": "carbon-intensity"
+    },
+    {
+      "name": "electricity"
+    },
+    {
+      "name": "energy"
+    },
+    {
+      "name": "energy-dashboard"
+    },
+    {
+      "name": "energy-forecast"
+    },
+    {
+      "name": "energy-monitoring"
+    },
+    {
+      "name": "hacs"
+    },
+    {
+      "name": "home-assistant"
+    },
+    {
+      "name": "home-assistant-custom-component"
+    },
+    {
+      "name": "home-assistant-integration"
+    },
+    {
+      "name": "home-assistant-marketplace"
+    },
+    {
+      "name": "homeassistant"
+    },
+    {
+      "name": "nationaal-energie-dashboard"
+    },
+    {
+      "name": "ned-api"
+    },
+    {
+      "name": "netherlands"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "solar-energy"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "HiDiHo01/ha-Nationaal-Energie-Dashboard",
+  "url": "https://github.com/HiDiHo01/ha-Nationaal-Energie-Dashboard"
+}

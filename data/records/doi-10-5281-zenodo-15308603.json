@@ -6,7 +6,7 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"affiliation\":\"KUDO Software\",\"name\":\"Jonsson, Christian\"},{\"affiliation\":\"ServusNet Informatics (Ireland)\",\"name\":\"Farren, Des\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"MaGill, Charles\"},{\"affiliation\":\"HES-SO University of Applied Sciences and Arts Western Switzerland\",\"name\":\"Calbimonte, Jean-Paul\",\"orcid\":\"0000-0002-0364-6945\"},{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"}]"
+      "value": "[{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"affiliation\":\"HES-SO University of Applied Sciences and Arts Western Switzerland\",\"family\":\"Calbimonte\",\"given\":\"Jean-Paul\",\"name\":\"Calbimonte, Jean-Paul\",\"orcid\":\"0000-0002-0364-6945\"},{\"affiliation\":\"ServusNet Informatics (Ireland)\",\"family\":\"Farren\",\"given\":\"Des\",\"name\":\"Farren, Des\"},{\"affiliation\":\"KUDO Software\",\"family\":\"Jonsson\",\"given\":\"Christian\",\"name\":\"Jonsson, Christian\"},{\"affiliation\":\"RISE Research Institutes of Sweden\",\"family\":\"Abedi\",\"given\":\"Hamidreza\",\"name\":\"Abedi, Hamidreza\",\"orcid\":\"0000-0002-0096-3144\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"MaGill\",\"given\":\"Charles\",\"name\":\"MaGill, Charles\"},{\"affiliation\":\"Durham University\",\"family\":\"Wilson\",\"given\":\"Jennifer\",\"name\":\"Wilson, Jennifer\"},{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"}]"
     },
     {
       "key": "doi",
@@ -34,11 +34,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+      "value": "Found through community:iea_wind_task_43 and query:\"IEA Wind Task\", which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:06Z"
+      "value": "2026-11-30T15:29:16Z"
     },
     {
       "key": "license_mapped",
@@ -54,11 +54,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_date",
-      "value": "2025-04-30"
+      "value": "2026-11-26"
     },
     {
       "key": "publisher",
@@ -66,7 +66,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.15308603\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.15308603\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.15308604\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.24552669\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -78,11 +78,11 @@
     },
     {
       "key": "source_id",
-      "value": "15308604"
+      "value": "24552669"
     },
     {
       "key": "source_key",
-      "value": "12@10.5281/zenodo.15308604~m3"
+      "value": "6@10.5281/zenodo.24552669~m3"
     },
     {
       "key": "source_system",
@@ -90,15 +90,15 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/15308604"
+      "value": "https://zenodo.org/records/24552669"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/15308604\"]"
+      "value": "[\"https://zenodo.org/records/24552669\",\"https://zenodo.org/doi/10.5281/zenodo.15308603\"]"
     },
     {
       "key": "withdrawn",
@@ -112,19 +112,32 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-15308603",
-  "notes": "<p><span>Digitalisation of the wind energy sector is essential for reducing the costs and increasing the deployment of wind energy, having the potential to improve wind farm design and site selection, facilitate predictive maintenance, enhance performance monitoring and optimisation, improve energy forecasting and grid integration, enhance safety, create more efficient supply chains, and improve environmental compliance. Improving interoperability and data sharing among stakeholders is required to support advancements in technologies such as Intelligent Digital Twins and Artificial Intelligence (AI). The current lack of common, community-adopted information models hinders seamless information exchange and knowledge management.<br /></span><span>This Recommended Practice first introduces ontologies – with different degrees of expressivity and comprehensiveness – as tools that allow experts to represent wind energy domain knowledge, and outlines several use cases. It details a collaborative, community-driven approach for ontology development, drawing on the existing </span><span>Methontology,</span><span> </span><span>Ontology Development 101</span><span>, and </span><span>BFO Community</span><span> methodologies and leveraging open-source practices for sustainable development and community engagement. Existing software tools are presented and put into perspective to streamline the modelling and publishing process, minimising overhead in terms of manual effort and technical complexity, while ensuring adherence to FAIR principles. The Recommended Practice is intended as a step-by-step guide for the creation, publication, and maintenance of information models formalised as ontologies, contributing to industry-wide improvements in data management, data engineering, artificial intelligence systems development, and decision-making.</span></p>",
+  "notes": "Digitalisation of the wind energy sector is essential for reducing the costs and increasing the deployment of wind energy, having the potential to improve wind farm design and site selection, facilitate predictive maintenance, enhance performance monitoring and optimisation, improve energy forecasting and grid integration, enhance safety, create more efficient supply chains, and improve environmental compliance. Improving interoperability and data sharing among stakeholders is required to support advancements in technologies such as Intelligent Digital Twins and Artificial Intelligence (AI). The current lack of common, community-adopted digital representations of wind energy domain data and knowledge,  however, limits interoperability between tools, organisations, and stages of the wind energy lifecycle. This fragmentation hinders the seamless exchange, integration, and reuse of information, resulting in duplicated effort, reduced automation, vendor lock-in, and barriers to the development of scalable, data-driven solutions.\n\nThis Recommended Practice first introduces ontologies as tools that allow experts to represent wind energy domain knowledge, and outlines several use cases. It details a collaborative, community-driven approach for ontology development, drawing on the existing Methontology, Ontology Development 101, and Basic Formal Ontology Community methodologies and leveraging open-source practices for sustainable development and community engagement. Existing software tools are presented and put into perspective to streamline the modelling and publishing process, minimising overhead in terms of manual effort and technical complexity, while ensuring adherence to FAIR (Findable, Accessible, Interoperable, Reusable) principles. The Recommended Practice is intended as a step-by-step guide for the creation, publication, and maintenance of information models formalised as ontologies, contributing to industry-wide improvements in data management, data engineering, artificial intelligence systems development, and decision-making.\n\nThis document was created as part of Working Group 1 of the IEA Wind Task 43 on Digitalisation in Wind Energy.",
   "owner_org": "ost",
   "private": false,
   "resources": [
     {
       "format": "pdf",
-      "name": "Recommended Practice - Ontology Development - IEA Wind.pdf",
-      "url": "https://zenodo.org/records/15308604/files/Recommended%20Practice%20-%20Ontology%20Development%20-%20IEA%20Wind.pdf"
+      "name": "Task43_Recommended_Practice_Ontologies_20262611_published.pdf",
+      "url": "https://zenodo.org/records/24552669/files/Task43_Recommended_Practice_Ontologies_20262611_published.pdf"
     }
   ],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "iea-wind-task-43"
+    },
+    {
+      "name": "iea-wind-tcp"
+    },
+    {
+      "name": "knowledge-engineering"
+    },
+    {
+      "name": "wind-power"
+    }
+  ],
   "title": "Recommended Practice: Ontology creation, publication, and maintenance for wind energy domain experts",
-  "url": "https://zenodo.org/records/15308604",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.15308603",
   "version": "Draft"
 }

@@ -1,0 +1,155 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-11-30T15:30:46Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|Rishabh-bgp/hcq-lstm-clqgwo-wind-forecasting"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-11-30T15:30:46Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "MIT"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-10-25"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "Rishabh-bgp/hcq-lstm-clqgwo-wind-forecasting"
+    },
+    {
+      "key": "source_key",
+      "value": "86ff1e46d8b34c8b48cd163445d346a188342d80::9a0fc4a4477fc8a9~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/Rishabh-bgp/hcq-lstm-clqgwo-wind-forecasting"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/Rishabh-bgp/hcq-lstm-clqgwo-wind-forecasting\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "mit",
+  "name": "github-rishabh-bgp-hcq-lstm-clqgwo-wind-forecasting",
+  "notes": "Independent reimplementation of a physics-informed hybrid classical-quantum LSTM tuned by a chaotic Levy-flight quantum-inspired grey wolf optimizer.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/Rishabh-bgp/hcq-lstm-clqgwo-wind-forecasting"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "deep-learning"
+    },
+    {
+      "name": "github-pages"
+    },
+    {
+      "name": "grey-wolf-optimizer"
+    },
+    {
+      "name": "hybrid-quantum-classical"
+    },
+    {
+      "name": "pennylane"
+    },
+    {
+      "name": "physics-informed-neural-networks"
+    },
+    {
+      "name": "pytorch"
+    },
+    {
+      "name": "quantum-machine-learning"
+    },
+    {
+      "name": "reimplementation"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "scada"
+    },
+    {
+      "name": "time-series-forecasting"
+    },
+    {
+      "name": "variational-quantum-circuit"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-forecasting"
+    }
+  ],
+  "title": "Rishabh-bgp/hcq-lstm-clqgwo-wind-forecasting",
+  "url": "https://github.com/Rishabh-bgp/hcq-lstm-clqgwo-wind-forecasting"
+}

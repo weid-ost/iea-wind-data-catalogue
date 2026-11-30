@@ -1,0 +1,111 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Weich\",\"given\":\"Simon\",\"name\":\"Weich, Simon\",\"orcid\":\"0009-0009-5300-6151\"},{\"affiliation\":\"Flensburg University of Applied Sciences: Flensburg, Schleswig-Holstein, DE - Research Assistant, Wind Energy Technology Institute\",\"family\":\"Lehmann\",\"given\":\"Felix\",\"name\":\"Lehmann, Felix\",\"orcid\":\"0009-0008-7434-2616\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.24683718"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-11-30T15:29:12Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.24683718"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-11-30T15:29:12Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-11-30"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.21728616\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"},{\"identifier\":\"10.5281/zenodo.24683717\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "other"
+    },
+    {
+      "key": "resource_type",
+      "value": "presentation"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.24683718"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-11-30T12:42:43Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.24683718"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.24683718\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-24683718",
+  "notes": "This presentation summarizes the control contribution of Team Photon-Confetti to discipline 2 (load reduction) of the Ultra Marathon of the LAC Summer Games 2026 (IEA Wind Task 52). The aim is to minimize the tower damage equivalent load (DEL) of SLOW, a reduced-order NREL 5MW model driven by 12 h of real wind and lidar data. Constraints apply to energy, maximum rotor speed, power standard deviation and pitch travel.\n\nRe-tuning the feedback controller alone reduces the tower DEL to 59.9 % of the official controller. Adding feedforward from our multi-distance lidar data processing (MD-LDP) gives 56.1 %. A nonlinear model predictive controller with SLOW as its internal model and full state knowledge reaches 43.6 %, and 34.7 % with perfect preview. It is not a valid competition entry but an upper bound.\n\nThe presentation argues that this small lidar gain is no verdict on lidar-assisted control. The best scores exploit what the reduced-order model and the evaluation leave out, and the same data set is used for tuning and scoring. The presentation ends with a discussion of how to make the evaluation more realistic.\n\nAI use: Code, analyses and draft figures were created with the assistance of Claude Opus 5.5 (Claude Code, Anthropic); see the declaration on the last slide. The authors remain fully responsible for the code, the results and this presentation.",
+  "owner_org": "zenodo-community",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Lidar-Assisted Control for a Reduced-Order Model: What Is Possible and What Is Realistic? - Team Photon-Confetti, LAC Summer Games 2026",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.24683718"
+}

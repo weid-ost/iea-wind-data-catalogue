@@ -1,0 +1,140 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-11-30T15:30:34Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|Rishabh-bgp/prediction-as-power"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-11-30T15:30:34Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "MIT"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-09-30"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "Rishabh-bgp/prediction-as-power"
+    },
+    {
+      "key": "source_key",
+      "value": "82c23131143df9bf67c62d39f53b43bc6946aad8::a5f135344d2f882c~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/Rishabh-bgp/prediction-as-power"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/Rishabh-bgp/prediction-as-power\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "mit",
+  "name": "github-rishabh-bgp-prediction-as-power",
+  "notes": "Laboratory and working paper on prediction as power in European electricity markets. A DE-like hourly simulator compares NWP and AI wind forecasts via merit-order prices, imbalance costs, thermal starts, and cross-border flows. Companion to “Prediction as Power: Artificial Intelligence, Wind, and the Ordering of European Electricity Markets.”",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/Rishabh-bgp/prediction-as-power"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "artificial-intelligence"
+    },
+    {
+      "name": "electricity-markets"
+    },
+    {
+      "name": "energy-markets"
+    },
+    {
+      "name": "forecasting"
+    },
+    {
+      "name": "machine-learning"
+    },
+    {
+      "name": "open-science"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "simulation"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "working-paper"
+    }
+  ],
+  "title": "Rishabh-bgp/prediction-as-power",
+  "url": "https://github.com/Rishabh-bgp/prediction-as-power"
+}

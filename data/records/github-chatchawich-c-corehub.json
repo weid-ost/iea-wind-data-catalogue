@@ -1,0 +1,128 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-11-30T15:30:37Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|chatchawich-c/CoreHub"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-11-30T15:30:37Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "Apache-2.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-11-27"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "chatchawich-c/CoreHub"
+    },
+    {
+      "key": "source_key",
+      "value": "ceaf5fbd3a72affe37ce87bf62ae449b5d8adbb7::ed1ca19c7114f720~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/chatchawich-c/CoreHub"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/chatchawich-c/CoreHub\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "apache",
+  "name": "github-chatchawich-c-corehub",
+  "notes": "Central benchmark suite, Z3/Lean 4 formal verification runner, and umbrella documentation portal for the Pure-Rust *Core scientific ecosystem (EU Erasmus+ CBHE ECO-WIND, Grant No. ERASMUS-EDU-2025-CBHE-101177220)",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/chatchawich-c/CoreHub"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "formal-verification"
+    },
+    {
+      "name": "lean4"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "rust"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "z3"
+    }
+  ],
+  "title": "chatchawich-c/CoreHub",
+  "url": "https://github.com/chatchawich-c/CoreHub"
+}
