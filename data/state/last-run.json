@@ -5,12 +5,12 @@
     "misses": 8
   },
   "dropped_dois": [],
-  "events_appended": 38,
-  "finished_at": "2026-11-30T15:31:38Z",
+  "events_appended": 47,
+  "finished_at": "2026-12-07T15:26:47Z",
   "harvest_version": "0.1.0",
   "inclusion": {
-    "direct": 613,
-    "none": 127
+    "direct": 623,
+    "none": 136
   },
   "max_records": 50,
   "notices": [
@@ -562,37 +562,37 @@
   "pending_extraction": 26,
   "records": {
     "pruned": 0,
-    "total": 740,
-    "unchanged": 704,
-    "written": 36
+    "total": 759,
+    "unchanged": 715,
+    "written": 44
   },
   "sources": {
     "crossref": {
-      "changed": 0,
+      "changed": 3,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 40,
-      "skipped_unchanged": 40
+      "skipped_unchanged": 37
     },
     "datacite": {
-      "changed": 10,
+      "changed": 15,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 50,
-      "skipped_unchanged": 40
+      "skipped_unchanged": 35
     },
     "github": {
-      "changed": 27,
+      "changed": 26,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 49,
-      "skipped_unchanged": 22
+      "skipped_unchanged": 23
     },
     "ieawind": {
       "changed": 0,
@@ -606,13 +606,13 @@
       "skipped_unchanged": 0
     },
     "osti": {
-      "changed": 0,
+      "changed": 1,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 35,
-      "skipped_unchanged": 35
+      "skipped_unchanged": 34
     },
     "wdh": {
       "changed": 0,
@@ -626,16 +626,16 @@
       "skipped_unchanged": 0
     },
     "zenodo": {
-      "changed": 1,
+      "changed": 2,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 50,
-      "skipped_unchanged": 49
+      "skipped_unchanged": 48
     }
   },
-  "started_at": "2026-11-30T15:29:11Z",
+  "started_at": "2026-12-07T15:24:43Z",
   "unmapped_licenses": [
     {
       "identity_key": "10.1002/we.1588",
@@ -748,6 +748,11 @@
       "name": "github-energinet-simtools-mtb"
     },
     {
+      "identity_key": "github|awab-99/rns-hybrid-planning",
+      "license_raw": "NOASSERTION",
+      "name": "github-awab-99-rns-hybrid-planning"
+    },
+    {
       "identity_key": "github|dofliu/windFarm-Go",
       "license_raw": "NOASSERTION",
       "name": "github-dofliu-windfarm-go"
@@ -761,6 +766,11 @@
       "identity_key": "github|seabilwe/wind-site-za",
       "license_raw": "NOASSERTION",
       "name": "github-seabilwe-wind-site-za"
+    },
+    {
+      "identity_key": "github|tomasz-grzeskowiak/dk-offshore-watch",
+      "license_raw": "NOASSERTION",
+      "name": "github-tomasz-grzeskowiak-dk-offshore-watch"
     }
   ],
   "unreachable_sources": [

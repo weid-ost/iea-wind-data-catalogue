@@ -1,0 +1,158 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-07T15:25:47Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|tomasz-grzeskowiak/dk-offshore-watch"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-07T15:25:47Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "NOASSERTION"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-07"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "tomasz-grzeskowiak/dk-offshore-watch"
+    },
+    {
+      "key": "source_key",
+      "value": "5e3d5386147b409935ece482d02d7ed1793e9797::9cfb3433d914c8ce~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/tomasz-grzeskowiak/dk-offshore-watch"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/tomasz-grzeskowiak/dk-offshore-watch\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-tomasz-grzeskowiak-dk-offshore-watch",
+  "notes": "How does the weather affect work at Danish offshore wind farms? Public AIS and wave data",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/tomasz-grzeskowiak/dk-offshore-watch"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "ais"
+    },
+    {
+      "name": "data-analysis"
+    },
+    {
+      "name": "denmark"
+    },
+    {
+      "name": "duckdb"
+    },
+    {
+      "name": "forecasting"
+    },
+    {
+      "name": "github-pages"
+    },
+    {
+      "name": "logistic-regression"
+    },
+    {
+      "name": "maritime"
+    },
+    {
+      "name": "ocean-waves"
+    },
+    {
+      "name": "offshore-wind"
+    },
+    {
+      "name": "open-data"
+    },
+    {
+      "name": "pandas"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "scikit-learn"
+    },
+    {
+      "name": "weather"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "tomasz-grzeskowiak/dk-offshore-watch",
+  "url": "https://github.com/tomasz-grzeskowiak/dk-offshore-watch"
+}

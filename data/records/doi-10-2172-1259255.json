@@ -2,7 +2,7 @@
   "extras": [
     {
       "key": "authors",
-      "value": "[{\"name\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\"},{\"affiliation\":\"Offshore Renewable Energy Catapult, Blyth, Northumberland (United Kingdom)\",\"family\":\"Smart\",\"given\":\"Gavin\",\"name\":\"Smart, Gavin\"},{\"name\":\"USDOE Office of Energy Efficiency and Renewable Energy (EERE), Wind and Water Technologies Office (EE-4W)\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Smith\",\"given\":\"Aaron\",\"name\":\"Smith, Aaron\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Warner\",\"given\":\"Ethan\",\"name\":\"Warner, Ethan\"},{\"affiliation\":\"SINTEF Energy Research, Trondheim (Norway)\",\"family\":\"Sperstad\",\"given\":\"Iver\",\"name\":\"Sperstad, Iver\"},{\"affiliation\":\"Ecofys, Utrecht (Netherlands). TKI Wind Op Zee\",\"family\":\"Prinsen\",\"given\":\"Bob\",\"name\":\"Prinsen, Bob\"},{\"affiliation\":\"European Commission Joint Research Centre (JRC), Brussels (Belgium)\",\"family\":\"Lacal-Arantegui\",\"given\":\"Roberto\",\"name\":\"Lacal-Arantegui, Roberto\"}]"
+      "value": "[{\"affiliation\":\"Offshore Renewable Energy Catapult, Blyth, Northumberland (United Kingdom)\",\"family\":\"Smart\",\"given\":\"Gavin\",\"name\":\"Smart, Gavin\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Smith\",\"given\":\"Aaron\",\"name\":\"Smith, Aaron\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Warner\",\"given\":\"Ethan\",\"name\":\"Warner, Ethan\"},{\"affiliation\":\"SINTEF Energy Research, Trondheim (Norway)\",\"family\":\"Sperstad\",\"given\":\"Iver\",\"name\":\"Sperstad, Iver\"},{\"affiliation\":\"Ecofys, Utrecht (Netherlands). TKI Wind Op Zee\",\"family\":\"Prinsen\",\"given\":\"Bob\",\"name\":\"Prinsen, Bob\"},{\"affiliation\":\"European Commission Joint Research Centre (JRC), Brussels (Belgium)\",\"family\":\"Lacal-Arantegui\",\"given\":\"Roberto\",\"name\":\"Lacal-Arantegui, Roberto\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +34,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:01Z"
+      "value": "2026-12-07T15:24:47Z"
     },
     {
       "key": "lifecycle_state",
@@ -42,7 +42,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_date",
@@ -66,7 +66,7 @@
     },
     {
       "key": "source_key",
-      "value": "2026-08-26T15:26:48Z~m2"
+      "value": "2026-12-04T02:08:17Z~m2"
     },
     {
       "key": "source_system",
@@ -96,7 +96,7 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-2172-1259255",
-  "notes": "",
+  "notes": "<p>This document has been produced to provide the definition and rationale for the Baseline Offshore Wind Farm established within IEA Wind Task 26--Cost of Wind Energy. The Baseline has been developed to provide a common starting point for country comparisons and sensitivity analysis on key offshore wind cost and value drivers. The baseline project reflects an approximate average of the characteristics of projects installed between 2012 and 2014, with the project life assumed to be 20 years. The baseline wind farm is located 40 kilometres (km) from construction and operations and maintenance (O&amp;M) ports and from export cable landfall. The wind farm consists of 100 4-megawatt (MW) wind turbines mounted on monopile foundations in an average water depth of 25 metres (m), connected by 33-kilovolt (kV) inter-array cables. The arrays are connected to a single offshore substation (33kV/220kV) mounted on a jacket foundation, with the substation connected via a single 220kV export cable to an onshore substation, 10km from landfall. The wind farm employs a port-based O&amp;M strategy using crew-transfer vessels.</p>",
   "owner_org": "nrel",
   "private": false,
   "resources": [],

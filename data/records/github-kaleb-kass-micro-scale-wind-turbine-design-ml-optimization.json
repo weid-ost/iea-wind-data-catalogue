@@ -26,7 +26,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-11-23T14:42:20Z"
+      "value": "2026-12-07T15:26:03Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "MIT"
     },
     {
       "key": "lifecycle_state",
@@ -58,7 +66,7 @@
     },
     {
       "key": "source_key",
-      "value": "4d47ff73937720e741a3c69a8ea96a1938221195::192521b28381c71c~m2"
+      "value": "0b9487bb709c56f6ac5feeb197bc8805945b1cf5::bb89e3871ea64cfa~m2"
     },
     {
       "key": "source_system",
@@ -82,7 +90,7 @@
     }
   ],
   "groups": [],
-  "license_id": "notspecified",
+  "license_id": "mit",
   "name": "github-kaleb-kass-micro-scale-wind-turbine-design-ml-optimization",
   "notes": "Design of a 1.17 m micro wind turbine (E176 airfoil): Weibull wind analysis, BEM blade design, Gaussian process optimization of rotor speed (Python) and 3D CFD verification in Ansys CFX.",
   "owner_org": "unattributed",

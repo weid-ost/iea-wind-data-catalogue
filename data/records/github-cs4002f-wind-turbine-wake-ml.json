@@ -1,0 +1,126 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-07T15:25:58Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|CS4002F/Wind-Turbine-Wake-ML"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-07T15:25:58Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-05"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "CS4002F/Wind-Turbine-Wake-ML"
+    },
+    {
+      "key": "source_key",
+      "value": "53fb02e03bd01da6693adf436079370c98180b13::42b2b83a8ce5d2bd~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/CS4002F/Wind-Turbine-Wake-ML"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/CS4002F/Wind-Turbine-Wake-ML\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-cs4002f-wind-turbine-wake-ml",
+  "notes": "Prediction of downstream wind turbine power using PyWake and neural networks.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/CS4002F/Wind-Turbine-Wake-ML"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "aerodynamics"
+    },
+    {
+      "name": "machine-learning"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "pytorch"
+    },
+    {
+      "name": "pywake"
+    },
+    {
+      "name": "wake-modelling"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-turbine"
+    }
+  ],
+  "title": "CS4002F/Wind-Turbine-Wake-ML",
+  "url": "https://github.com/CS4002F/Wind-Turbine-Wake-ML"
+}

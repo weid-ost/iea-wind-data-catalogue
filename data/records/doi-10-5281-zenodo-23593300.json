@@ -30,7 +30,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-11-23T14:40:57Z"
+      "value": "2026-12-07T15:24:44Z"
     },
     {
       "key": "license_mapped",
@@ -74,7 +74,7 @@
     },
     {
       "key": "source_key",
-      "value": "2026-11-16T15:20:41Z~m2"
+      "value": "2026-12-05T14:35:02Z~m2"
     },
     {
       "key": "source_system",
@@ -100,7 +100,7 @@
   "groups": [],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-23593300",
-  "notes": "A ready-to-use benchmark for wind turbine aerodynamics codes on a floating platform: wind tunnel measurements of a 1:75 scaled DTU 10 MW rotor in prescribed surge and platform-pitch motion, and the results of 56 numerical models (blade element momentum, dynamic inflow, free vortex wake and CFD) for the same 11 load cases of IEA Wind TCP Task 30, OC6 Phase III.\n\n Rotor loads, sectional blade loads, hot-wire wake velocities and PIV wake planes, simulated and measured.\n\nThe archive tables (oc6.phase3.archive.*) hold the source records with every value as submitted: the Wind Data Hub archive of the campaign (4,122 participant result files, the Experiment 2 measurements, the airfoil polars) and the UNAFLOW record of Experiment 1 (tower loads, hot-wire wake and PIV for every test); a source-files table gives the checksum, header and layout of each of the 4,730 source files. The airfoil polars of every blade station and the measured SD7032 polars are tables too. The small reference tables (models, load cases, blade geometry, the AeroDyn airfoil parameters, the test lists) are embedded in the sidecar mlcroissant file.\n\nThe derived tables (oc6.phase3.derived.*) hold the paper's load metrics, the phase-averaged Experiment 1 loads and the blade-tip vortex centres. Companion code: https://github.com/WeDoWind/IEA-Wind-Task-30.",
+  "notes": "A ready-to-use benchmark for wind turbine aerodynamics codes on a floating platform: wind tunnel measurements of a 1:75 scaled DTU 10 MW rotor in prescribed surge and platform-pitch motion, and the results of 56 numerical models (blade element momentum, dynamic inflow, free vortex wake and CFD) for the same 11 load cases of IEA Wind TCP Task 30, OC6 Phase III.\n\n Rotor loads, sectional blade loads, hot-wire wake velocities and PIV wake planes, simulated and measured.\n\nThe archive tables (oc6.phase3.archive.*) hold the source records with every value as submitted: the Wind Data Hub archive of the campaign (4,122 participant result files, the Experiment 2 measurements, the airfoil polars) and the UNAFLOW record of Experiment 1 (tower loads, hot-wire wake and PIV for every test); a source-files table gives the checksum, header and layout of each of the 4,730 source files. The airfoil polars of every blade station and the measured SD7032 polars are tables too. The small reference tables (models, load cases, blade geometry, the AeroDyn airfoil parameters, the test lists) are embedded in the sidecar mlcroissant file.\n\nThe derived tables (oc6.phase3.derived.*) hold the paper's load metrics, the phase-averaged Experiment 1 loads and the blade-tip vortex centres. Companion code: https://github.com/WeDoWind/IEA-Wind-Task-30-OC6-Phase-III.",
   "owner_org": "zenodo-community",
   "private": false,
   "resources": [],

@@ -1,0 +1,164 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-07T15:25:55Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|ishaibu/freqresponse-screen"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-07T15:25:55Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "GPL-3.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-06"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "ishaibu/freqresponse-screen"
+    },
+    {
+      "key": "source_key",
+      "value": "2c5ce208a3c503f0d7661af621392095c38fb520:v0.1.1:91d87b28484c4b27~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/ishaibu/freqresponse-screen"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/ishaibu/freqresponse-screen\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "gpl-3.0",
+  "name": "github-ishaibu-freqresponse-screen",
+  "notes": "Frequency response screening for the IEEE 39-bus system: frequency nadir, rate of change of frequency (RoCoF) and underfrequency load shedding (UFLS) margin as inverter-based resources (IBRs) replace synchronous generators. ANDES simulation, interactive dashboard.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/ishaibu/freqresponse-screen"
+    },
+    {
+      "format": "release",
+      "name": "Release v0.1.1",
+      "url": "https://github.com/ishaibu/freqresponse-screen/releases/tag/v0.1.1"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "andes"
+    },
+    {
+      "name": "battery-storage"
+    },
+    {
+      "name": "frequency-response"
+    },
+    {
+      "name": "ieee-39-bus"
+    },
+    {
+      "name": "inertia"
+    },
+    {
+      "name": "inverter-based-resources"
+    },
+    {
+      "name": "load-shedding"
+    },
+    {
+      "name": "power-systems"
+    },
+    {
+      "name": "rate-of-change-of-frequency"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "rocof"
+    },
+    {
+      "name": "screening-tool"
+    },
+    {
+      "name": "sola"
+    },
+    {
+      "name": "ufls"
+    },
+    {
+      "name": "under-frequency-load-shedding"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "ishaibu/freqresponse-screen",
+  "url": "https://github.com/ishaibu/freqresponse-screen",
+  "version": "v0.1.1"
+}

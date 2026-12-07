@@ -1,0 +1,149 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-07T15:25:51Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|awab-99/rns-hybrid-planning"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-07T15:25:51Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "NOASSERTION"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-07"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "awab-99/rns-hybrid-planning"
+    },
+    {
+      "key": "source_key",
+      "value": "2b1809e0bbbb72c008123132fb2048922ad0c930:v1.0.0:656866ae9abbbb5d~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/awab-99/rns-hybrid-planning"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/awab-99/rns-hybrid-planning\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-awab-99-rns-hybrid-planning",
+  "notes": "Open research package for demand projection, decentralised PV–Wind–BESS planning, adequacy assessment, and power-system load-flow studies in River Nile State, Sudan (2025–2055).",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/awab-99/rns-hybrid-planning"
+    },
+    {
+      "format": "release",
+      "name": "Release v1.0.0",
+      "url": "https://github.com/awab-99/rns-hybrid-planning/releases/tag/v1.0.0"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "battery-energy-storage"
+    },
+    {
+      "name": "energy-planning"
+    },
+    {
+      "name": "load-flow-analysis"
+    },
+    {
+      "name": "load-forecasting"
+    },
+    {
+      "name": "matlab"
+    },
+    {
+      "name": "power-systems"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "solar-energy"
+    },
+    {
+      "name": "sudan"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "awab-99/rns-hybrid-planning",
+  "url": "https://github.com/awab-99/rns-hybrid-planning",
+  "version": "v1.0.0"
+}

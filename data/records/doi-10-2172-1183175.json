@@ -2,7 +2,7 @@
   "extras": [
     {
       "key": "authors",
-      "value": "[{\"name\":\"Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States)\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\"},{\"name\":\"USDOE Office of Science (SC)\"},{\"name\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\"},{\"name\":\"IEA Wind Energy Agreement, Paris (France)\"},{\"affiliation\":\"Lawrence Berkeley National Lab. (LBNL), Berkeley, CA (United States)\",\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Hand\",\"given\":\"Maureen\",\"name\":\"Hand, Maureen\"}]"
+      "value": "[{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\"},{\"affiliation\":\"Lawrence Berkeley National Lab. (LBNL), Berkeley, CA (United States)\",\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Hand\",\"given\":\"Maureen\",\"name\":\"Hand, Maureen\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +34,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:01Z"
+      "value": "2026-12-07T15:24:47Z"
     },
     {
       "key": "lifecycle_state",
@@ -42,7 +42,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_date",
@@ -66,7 +66,7 @@
     },
     {
       "key": "source_key",
-      "value": "2026-08-21T15:56:04Z~m2"
+      "value": "2026-12-03T23:19:27Z~m2"
     },
     {
       "key": "source_system",
@@ -96,7 +96,7 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-2172-1183175",
-  "notes": "",
+  "notes": "<p>Over the past 30 years, wind power has become a mainstream source of electricity generation around the world. However, the future of wind power will depend a great deal on the ability of the industry to continue to achieve cost of energy reductions. This summary report, developed as part of the International Energy Agency (IEA) Wind Implementing Agreement Task 26, The Cost of Wind Energy, provides a review of historical costs, evaluates near-term market trends, reviews the methods used to estimate long-term cost trajectories, and summarizes the range of costs projected for onshore wind energy across an array of forward-looking studies and scenarios. It also highlights high-level market variables that have influenced wind energy costs in the past and are expected to do so into the future.</p>",
   "owner_org": "nrel",
   "private": false,
   "resources": [],

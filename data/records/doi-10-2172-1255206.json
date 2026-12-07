@@ -2,7 +2,7 @@
   "extras": [
     {
       "key": "authors",
-      "value": "[{\"name\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\"},{\"affiliation\":\"Univ. of Oldenburg (Germany)\",\"family\":\"Kuhn\",\"given\":\"Martin\",\"name\":\"Kuhn, Martin\"},{\"name\":\"USDOE Office of Energy Efficiency and Renewable Energy (EERE), Renewable Power Office. Wind Energy Technologies Office\"},{\"name\":\"USDOE Office of Energy Efficiency and Renewable Energy (EERE), Renewable Power Office. Water Power Technologies Office\"},{\"affiliation\":\"Univ. of Oldenburg (Germany)\",\"family\":\"Trabucchi\",\"given\":\"Davide\",\"name\":\"Trabucchi, Davide\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States). National Wind Technology Center\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark). Wind Energy Department\",\"family\":\"Courtney\",\"given\":\"Mike\",\"name\":\"Courtney, Mike\"},{\"affiliation\":\"Univ. of Stuttgart (Germany)\",\"family\":\"Rettenmeier\",\"given\":\"Andreas\",\"name\":\"Rettenmeier, Andreas\"}]"
+      "value": "[{\"affiliation\":\"Univ. of Oldenburg (Germany)\",\"family\":\"Kuhn\",\"given\":\"Martin\",\"name\":\"Kuhn, Martin\"},{\"affiliation\":\"Univ. of Oldenburg (Germany)\",\"family\":\"Trabucchi\",\"given\":\"Davide\",\"name\":\"Trabucchi, Davide\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States). National Wind Technology Center\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark). Wind Energy Department\",\"family\":\"Courtney\",\"given\":\"Mike\",\"name\":\"Courtney, Mike\"},{\"affiliation\":\"Univ. of Stuttgart (Germany)\",\"family\":\"Rettenmeier\",\"given\":\"Andreas\",\"name\":\"Rettenmeier, Andreas\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +34,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:01Z"
+      "value": "2026-12-07T15:24:47Z"
     },
     {
       "key": "lifecycle_state",
@@ -42,7 +42,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_date",
@@ -66,7 +66,7 @@
     },
     {
       "key": "source_key",
-      "value": "2026-08-26T15:39:56Z~m2"
+      "value": "2026-12-04T02:03:08Z~m2"
     },
     {
       "key": "source_system",
@@ -96,7 +96,7 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-2172-1255206",
-  "notes": "",
+  "notes": "<p>Under the International Energy Agency Wind Implementing Agreement (IEA Wind) Task 11, researchers started examining novel applications for remote sensing and the issues around them during the 51st topical expert meeting about remote sensing in January 2007. The 59th topical expert meeting organized by Task 11 in October 2009 was also dedicated to remote sensing, and the first draft of the Task's recommended practices on remote sensing was published in January 2013. The results of the Task 11 topical expert meetings provided solid groundwork for a new IEA Wind Task 32 on wind lidar technologies. Members of the wind community identified the need to consolidate the knowledge about wind lidar systems to facilitate their use, and to investigate how to exploit the advantages offered by this technology. This was the motivation that led to the start of IEA Wind Task 32 'Lidar Application for Wind Energy Deployment' in November 2011. The kick-off was meeting was held in May 2012.</p>",
   "owner_org": "nrel",
   "private": false,
   "resources": [],

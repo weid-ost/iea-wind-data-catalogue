@@ -26,7 +26,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-28T10:57:00Z"
+      "value": "2026-12-07T15:25:52Z"
     },
     {
       "key": "lifecycle_state",
@@ -34,11 +34,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
     },
     {
       "key": "published_date",
-      "value": "2026-08-21"
+      "value": "2026-09-28"
     },
     {
       "key": "publisher",
@@ -58,7 +58,7 @@
     },
     {
       "key": "source_key",
-      "value": "9e930778b4a86aee3d87c4b38c33eceadcef7e9f::66af077067d56cc0~m2"
+      "value": "294a32fe2e66848c5328ed8590956940fa6c579b:0.3.x:66af077067d56cc0~m2"
     },
     {
       "key": "source_system",
@@ -92,6 +92,11 @@
       "format": "git",
       "name": "Source repository",
       "url": "https://github.com/richardkfm/sela"
+    },
+    {
+      "format": "release",
+      "name": "Release 0.3.x",
+      "url": "https://github.com/richardkfm/sela/releases/tag/0.3.x"
     }
   ],
   "state": "active",
@@ -107,5 +112,6 @@
     }
   ],
   "title": "richardkfm/sela",
-  "url": "https://github.com/richardkfm/sela"
+  "url": "https://github.com/richardkfm/sela",
+  "version": "0.3.x"
 }

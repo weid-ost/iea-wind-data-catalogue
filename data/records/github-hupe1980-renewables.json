@@ -1,0 +1,140 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-07T15:25:56Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|hupe1980/renewables"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-07T15:25:56Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "Apache-2.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-05"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "hupe1980/renewables"
+    },
+    {
+      "key": "source_key",
+      "value": "e8652af576096ed7cb9c383bc131a5420b17db30::db6d6c7e17a64ef5~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/hupe1980/renewables"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/hupe1980/renewables\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "apache",
+  "name": "github-hupe1980-renewables",
+  "notes": "What PV and wind plants can produce from the weather, and what they lose when curtailed, in Rust",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/hupe1980/renewables"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "no-std"
+    },
+    {
+      "name": "photovoltaic"
+    },
+    {
+      "name": "photovoltaics"
+    },
+    {
+      "name": "pvlib"
+    },
+    {
+      "name": "redispatch"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "rust"
+    },
+    {
+      "name": "solar"
+    },
+    {
+      "name": "wind"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "hupe1980/renewables",
+  "url": "https://github.com/hupe1980/renewables"
+}
