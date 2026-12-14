@@ -1,25 +1,13 @@
 # IEA Wind Data Catalogue
 
+**Live catalogue: <https://weid-ost.github.io/iea-wind-data-catalogue/>**
+
 A static, self-maintaining catalogue of IEA Wind datasets, publications and
-software. Nobody who has already published a fully-described dataset to Zenodo
-will log into a second system to describe it again — so this catalogue asks
-nothing of anyone. It watches the places where IEA Wind people already publish
-and reflects what it finds. A scheduled job harvests the sources, records what
-it sees as an append-only event log, materialises that log into CKAN-shaped JSON
-records, validates them against what CKAN's API would accept, and renders them
-as a static site with a build-time search index. GitHub Actions + GitHub Pages,
-no servers, no databases, no billing account, ≈ $0/month.
-
-## Status
-
-**Prototype, and now a working one.** Everything is built: the `harvest`
-package, the event log, the materialiser, the CKAN-compat gate, the registers,
-**all seven adapters** (Zenodo, DataCite, Crossref, GitHub, OSTI, iea-wind.org,
-Wind Data Hub), the Tier-3 extraction layer with its committed cache, the
-reconciliation layer, the Astro site with its design system and accessibility
-gate, and the CI workflows.
-**NEXT STEPS** TC to look at docs/harvest-anomalies.md and address the decisions there using `claude --resume bbdb6a80-6832-47fe-9c9e-ad91c2805634`
-
+software. It asks nothing of anyone: a weekly GitHub Actions job harvests the
+places IEA Wind people already publish (Zenodo, DataCite, Crossref, GitHub,
+OSTI, iea-wind.org, Wind Data Hub), records what it sees in an append-only
+event log, materialises CKAN-shaped records, and deploys a static site to
+GitHub Pages. No servers, no databases, ≈ $0/month.
 
 ## Quickstart
 
@@ -28,7 +16,7 @@ you do not need Python 3.12 installed.
 
 ```sh
 make sync        # install the pinned environment (uv sync --frozen --dev)
-make test        # 2080 passed, 476 skipped
+make test        # run the test suite
 make harvest     # harvest every enabled source (MAX_RECORDS=N to override the cap) → events → records → validate → report
 make materialize # replay data/annotations/ + data/events/ into data/records/ (derived; delete it freely)
 make validate    # the CKAN-compat gate
