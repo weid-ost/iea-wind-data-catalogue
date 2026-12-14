@@ -2,54 +2,188 @@
   "cache": {
     "hit_rate": 0.0,
     "hits": 0,
-    "misses": 8
+    "misses": 0
   },
-  "dropped_dois": [
-    {
-      "context": "https://iea-wind.org/task47/t47-publications/",
-      "doi": "10.1016/j.energy.2021.120076](https://doi.org/10.1016/j.energy.2021.120076",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task47/t47-publications/",
-      "doi": "10.1049/rpg2.12649](https://doi.org/10.1049/rpg2.12649",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task47/t47-publications/",
-      "doi": "10.1063/9780735424111_008](https://doi.org/10.1063/9780735424111_008",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task47/t47-publications/",
-      "doi": "10.1109/mim.2023.10146566](https://doi.org/10.1109/mim.2023.10146566",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task47/t47-publications/",
-      "doi": "10.3390/en15103773](https://doi.org/10.3390/en15103773",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task47/t47-publications/",
-      "doi": "10.34808/ypae-8684](https://doi.org/10.34808/ypae-8684",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task47/t47-publications/",
-      "doi": "10.5194/wes-7-1383-2022](https://doi.org/10.5194/wes-7-1383-2022",
-      "reason": "did-not-resolve"
-    }
-  ],
-  "events_appended": 6,
-  "finished_at": "2026-12-14T22:46:38Z",
+  "dropped_dois": [],
+  "events_appended": 51,
+  "finished_at": "2026-12-14T23:27:43Z",
   "harvest_version": "0.1.0",
   "inclusion": {
-    "direct": 634,
+    "direct": 652,
     "none": 149
   },
   "max_records": 50,
   "notices": [
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Benchmarking Initiative for Distributed Wind Energy",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Inflow Conditions and Turbulence for Distributed Wind Energy",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Who, How, and Where? Factors Influencing the Perception of Small-Scale Wind Energy in Austria",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task41/t41-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Task 42 Report: Procedures for Determining Risk of Failure and Preventive Maintenance",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task42/t42-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Task 45 Guideline on the establishment of Traceability and Value Chains for the recycling of wind turbine blades",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task45/t45-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Task 45 Guideline for Legislation and Policy on End-of-Life Wind Turbine Blade Waste",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task45/t45-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Task 45 Preliminary summary of policies, legislation, guidelines and initiatives that address the end-of-life of wind turbine blades",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task45/t45-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task45/t45-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task45/t45-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Development of an aerodynamic measurement system for wind turbines",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task47/t47-publications/"
+    },
     {
       "detail": "publication list appears to live in linked PDFs; PDF parsing is out of scope for v1 (fixture iea-11)",
       "iea_task": "task-48",
@@ -69,6 +203,345 @@
       ],
       "source": "ieawind",
       "type": "coverage_gap_pdf_only",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Noise Annoyance and Sound Quality Metrics for Airborne Wind Energy Systems",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Energy Read: Securing Local Support for Airborne Wind Energy Projects",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Business Model Dynamics: A Longitudinal Study of Commercialization Approaches for Airborne Wind Energy Firms",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task48/t48-publications/"
+    },
+    {
+      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "source": "ieawind",
+      "type": "title_search_failed",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
@@ -493,22 +966,22 @@
     }
   ],
   "ok": true,
-  "pending_extraction": 26,
+  "pending_extraction": 0,
   "records": {
     "pruned": 0,
-    "total": 783,
-    "unchanged": 778,
-    "written": 5
+    "total": 801,
+    "unchanged": 751,
+    "written": 50
   },
   "sources": {
     "crossref": {
-      "changed": 1,
+      "changed": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 40,
-      "skipped_unchanged": 39
+      "skipped_unchanged": 40
     },
     "datacite": {
       "changed": 0,
@@ -520,24 +993,22 @@
       "skipped_unchanged": 50
     },
     "github": {
-      "changed": 5,
+      "changed": 2,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 49,
-      "skipped_unchanged": 44
+      "skipped_unchanged": 47
     },
     "ieawind": {
-      "changed": 0,
+      "changed": 49,
       "enabled": true,
-      "errors": [
-        "AssertionError: expected name token at '<![��\\x1c\\x10*r�\\x13(\\x15\\x10�T�ZJ�'"
-      ],
+      "errors": [],
       "implemented": true,
-      "reachable": false,
-      "seen": 0,
-      "skipped_unchanged": 0
+      "reachable": true,
+      "seen": 50,
+      "skipped_unchanged": 1
     },
     "osti": {
       "changed": 0,
@@ -569,12 +1040,27 @@
       "skipped_unchanged": 50
     }
   },
-  "started_at": "2026-12-14T22:43:20Z",
+  "started_at": "2026-12-14T23:25:49Z",
   "unmapped_licenses": [
     {
       "identity_key": "10.1002/we.1588",
       "license_raw": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
       "name": "doi-10-1002-we-1588"
+    },
+    {
+      "identity_key": "10.1007/978-3-030-05455-7",
+      "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+      "name": "doi-10-1007-978-3-030-05455-7"
+    },
+    {
+      "identity_key": "10.1016/j.energy.2021.120076",
+      "license_raw": "https://doi.org/10.15223/policy-004",
+      "name": "doi-10-1016-j-energy-2021-120076"
+    },
+    {
+      "identity_key": "10.1109/mim.2023.10146566",
+      "license_raw": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+      "name": "doi-10-1109-mim-2023-10146566"
     },
     {
       "identity_key": "10.1260/0309-524x.36.1.1",
@@ -713,7 +1199,6 @@
     }
   ],
   "unreachable_sources": [
-    "ieawind",
     "wdh"
   ],
   "validation_violations": []

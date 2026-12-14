@@ -1,0 +1,109 @@
+{
+  "extras": [
+    {
+      "key": "doi",
+      "value": "10.1049/pbpo267e"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1049/pbpo267e"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-41\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-41, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2025-12-17"
+    },
+    {
+      "key": "publisher",
+      "value": "The Institution of Engineering and Technology"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1049/pbpo267e"
+    },
+    {
+      "key": "source_key",
+      "value": "60ec74f8e1473c7a~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1049/pbpo267e"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1049/pbpo267e\",\"https://iea-wind.org/task41/t41-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-41"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1049-pbpo267e",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.1049/pbpo267e"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Distributed Small Wind Turbines",
+  "url": "https://doi.org/10.1049/pbpo267e"
+}

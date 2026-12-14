@@ -1,0 +1,129 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Yuriy Marykovskiy\",\"orcid\":\"0000-0002-6570-6966\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.34808/ypae-8684"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.34808/ypae-8684"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-47\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-47, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2023"
+    },
+    {
+      "key": "publisher",
+      "value": "Gdańsk University of Technology"
+    },
+    {
+      "key": "resource_kind",
+      "value": "dataset"
+    },
+    {
+      "key": "resource_type",
+      "value": "dataset"
+    },
+    {
+      "key": "source_id",
+      "value": "10.34808/ypae-8684"
+    },
+    {
+      "key": "source_key",
+      "value": "f10c313777b5746d~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://mostwiedzy.pl/en/open-research-data/aerosense-measurements-aventa-av-7-taggenberg-winter-2022-2023-campaign,609073823623542-0"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://mostwiedzy.pl/en/open-research-data/aerosense-measurements-aventa-av-7-taggenberg-winter-2022-2023-campaign,609073823623542-0\",\"https://iea-wind.org/task47/t47-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-47"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-34808-ypae-8684",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://mostwiedzy.pl/en/open-research-data/aerosense-measurements-aventa-av-7-taggenberg-winter-2022-2023-campaign,609073823623542-0"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "aerodynamics"
+    },
+    {
+      "name": "fluid-structure-interaction"
+    },
+    {
+      "name": "measurement"
+    },
+    {
+      "name": "sensors"
+    },
+    {
+      "name": "wind-turbine"
+    }
+  ],
+  "title": "AeroSense Measurements: Aventa AV-7 Taggenberg Winter 2022-2023 Campaign",
+  "url": "https://mostwiedzy.pl/en/open-research-data/aerosense-measurements-aventa-av-7-taggenberg-winter-2022-2023-campaign,609073823623542-0"
+}

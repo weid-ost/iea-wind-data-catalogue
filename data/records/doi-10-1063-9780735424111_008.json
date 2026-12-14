@@ -1,0 +1,117 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"University of Stuttgart, Institute of Aerodynamics and Gas Dynamics , Stuttgart 70569, Germany\",\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Turbine Aerodynamics Modeling Using CFD Approaches"
+    },
+    {
+      "key": "doi",
+      "value": "10.1063/9780735424111_008"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1063/9780735424111_008"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-47\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-47, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-11-01"
+    },
+    {
+      "key": "publisher",
+      "value": "AIP Publishing LLCMelville, New York"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1063/9780735424111_008"
+    },
+    {
+      "key": "source_key",
+      "value": "f10c313777b5746d~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1063/9780735424111_008"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1063/9780735424111_008\",\"https://iea-wind.org/task47/t47-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-47"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1063-9780735424111_008",
+  "notes": "This chapter is dedicated to highlight the results consistency between engineering models and high-fidelity computations such as computational fluid dynamics (CFD). This arises from the fact that engineering models rely on many assumptions, which are not always correct. Reliable polar data and consistent inflow conditions are identified as two major factors that could be improved to enable consistent computational results. This includes the usage of CFD synthesized polar and inflow turbulence field. Systematic guidance on how to prepare such approaches will be presented in this chapter.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.1063/9780735424111_008"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Consistency between Engineering Models and High Order Methods",
+  "url": "https://doi.org/10.1063/9780735424111_008"
+}

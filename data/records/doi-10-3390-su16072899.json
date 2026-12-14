@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Department of Mechanical and Structural Engineering and Materials Science, University of Stavanger, 4021 Stavanger, Norway\",\"family\":\"Janocha\",\"given\":\"Marek Jan\",\"name\":\"Janocha, Marek Jan\",\"orcid\":\"0000-0002-1479-2833\"},{\"affiliation\":\"Department of Mechanical and Structural Engineering and Materials Science, University of Stavanger, 4021 Stavanger, Norway\",\"family\":\"Ong\",\"given\":\"Muk Chen\",\"name\":\"Ong, Muk Chen\",\"orcid\":\"0000-0001-5288-5857\"},{\"affiliation\":\"Department of Mechanical and Structural Engineering and Materials Science, University of Stavanger, 4021 Stavanger, Norway\",\"family\":\"Lee\",\"given\":\"Chern Fong\",\"name\":\"Lee, Chern Fong\"},{\"affiliation\":\"Ningbo Orient Wires & Cables Co., Ltd., Ningbo 315821, China\",\"family\":\"Chen\",\"given\":\"Kai\",\"name\":\"Chen, Kai\"},{\"affiliation\":\"SINTEF Ocean AS, 7465 Trondheim, Norway\",\"family\":\"Ye\",\"given\":\"Naiquan\",\"name\":\"Ye, Naiquan\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Sustainability"
+    },
+    {
+      "key": "doi",
+      "value": "10.3390/su16072899"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.3390/su16072899"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-49\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-49, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-03-30"
+    },
+    {
+      "key": "publisher",
+      "value": "MDPI AG"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.3390/su16072899"
+    },
+    {
+      "key": "source_key",
+      "value": "b8a40cf359a2b215~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.3390/su16072899"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.3390/su16072899\",\"https://iea-wind.org/task49/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-49"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-3390-su16072899",
+  "notes": "The present study aims to address the knowledge gaps in dynamic power cable designs suitable for large floating wind turbines and to develop three baseline power cable designs. The study includes a detailed database of structural and mechanical properties for three reference cable models rated at 33 kV, 66 kV, and 132 kV to be readily used in global dynamic response simulations. Structural properties are obtained from finite element method (FEM) models of respective cable cross-sections built in UFLEX v2.8.9—a non-linear stress analysis program. Extensive mesh sensitivity studies are performed to ensure the accuracy of the predicted structural properties. The cable’s structural design is investigated using global response simulations of an OC3 5MW reference wind turbine coupled with the dynamic power cable in a lazy wave configuration. The feasibility of the present reference cable in floating offshore wind applications is assessed through a simplified analysis of cable fatigue life and structural integrity analysis of the cable in extreme environmental conditions. The analysis results suggest that the dynamic power cable does not significantly affect the response characteristics of the floating wind turbine in the analyzed lazy wave configuration. Furthermore, a simplified fatigue analysis demonstrates that the proposed cable design can sustain representative environmental loading scenarios and shows favorable dynamic performance in a lazy wave configuration.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.3390/su16072899"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Reference Power Cable Models for Floating Offshore Wind Applications",
+  "url": "https://doi.org/10.3390/su16072899"
+}

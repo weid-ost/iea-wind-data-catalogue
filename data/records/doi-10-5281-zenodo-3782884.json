@@ -1,0 +1,153 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Fields\",\"given\":\"M Jason\",\"name\":\"Fields, M Jason\",\"orcid\":\"https://orcid.org/0000-0002-8781-6138\"},{\"affiliation\":\"Fraunhofer\",\"family\":\"Hahn\",\"given\":\"Berthold\",\"name\":\"Hahn, Berthold\"},{\"affiliation\":\"ServusNet\",\"family\":\"Farren\",\"given\":\"Des\",\"name\":\"Farren, Des\"},{\"affiliation\":\"Sustainable Energy Authority of IReland\",\"family\":\"McCann\",\"given\":\"John\",\"name\":\"McCann, John\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.3782884"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.3782884"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-43\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-05-02"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.3782883\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://zenodo.org/communities/iea_wind_task_43\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.3782884"
+    },
+    {
+      "key": "source_key",
+      "value": "f232de6375d3e376~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/record/3782884"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/record/3782884\",\"https://iea-wind.org/task43/t43-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-43"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-3782884",
+  "notes": "This is the proceedings of the International Energy Agency Wind Task 11's Topical Expert Meeting #92 on Wind Energy and Digitalization. October 4-5, 2018 in Dublin, Ireland. The objective of the International Energy Agency (IEA) topical expert meeting (TEM) 92 was<br /> to provide an overview of the current trends in the digitalization of wind energy and the<br /> challenges and opportunities that accompany those trends. Participants explored the potential<br /> need for collaboration and international guidelines and discussed the priorities for the<br /> formation of a new IEA task.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://zenodo.org/record/3782884"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "ai"
+    },
+    {
+      "name": "digitalisation"
+    },
+    {
+      "name": "digitalization"
+    },
+    {
+      "name": "edge-computing"
+    },
+    {
+      "name": "iot"
+    },
+    {
+      "name": "machine-learing"
+    },
+    {
+      "name": "open-source"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-power"
+    }
+  ],
+  "title": "Proceedings of the IEA Wind Topical Expert Meeting #92 on Wind Energy and Digitalization",
+  "url": "https://zenodo.org/record/3782884"
+}

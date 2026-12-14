@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Institute of Aerodynamics and Gas Dynamics (IAG), University of Stuttgart, Pfaffenwaldring 21, 70569 Stuttgart, Germany\",\"family\":\"Geibel\",\"given\":\"Martin\",\"name\":\"Geibel, Martin\",\"orcid\":\"0000-0002-3673-4140\"},{\"affiliation\":\"Institute of Aerodynamics and Gas Dynamics (IAG), University of Stuttgart, Pfaffenwaldring 21, 70569 Stuttgart, Germany\",\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\",\"orcid\":\"0000-0001-8052-0441\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energies"
+    },
+    {
+      "key": "doi",
+      "value": "10.3390/en15103773"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.3390/en15103773"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-47\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-47, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-05-20"
+    },
+    {
+      "key": "publisher",
+      "value": "MDPI AG"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.3390/en15103773"
+    },
+    {
+      "key": "source_key",
+      "value": "f10c313777b5746d~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.3390/en15103773"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.3390/en15103773\",\"https://iea-wind.org/task47/t47-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-47"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-3390-en15103773",
+  "notes": "Data driven approaches are utilized for optimal sensor placement as well as for velocity prediction of wind turbine wakes. In this work, several methods are investigated for suitability in the clustering analysis and for predicting the time history of the flow field. The studies start by applying a proper orthogonal decomposition (POD) technique to extract the dynamics of the flow. This is followed by evaluations of different hyperparameters of the clustering and machine learning algorithms as well as their impacts on the prediction accuracy. Two test cases are considered: (1) the wake of a cylinder and (2) the wake of a rotating wind turbine rotor exposed to complex flow conditions. The training and test data for both cases are obtained from high fidelity CFD approaches. The studies reveal that the combination of a classification-based machine learning algorithm for optimal sensor placement and Bi-LSTM is sufficient for predicting periodic signals, but a more advanced technique is required for the highly complex data of the turbine near wake. This is done by exploiting the dynamics of the wake from the set of POD modes for flow field reconstruction. A satisfactory accuracy is achieved for an appropriately chosen prediction horizon of the Bi-LSTM networks. The obtained results show that data-driven approaches for wind turbine wake prediction can offer an alternative to conventional prediction approaches.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.3390/en15103773"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Data Reduction and Reconstruction of Wind Turbine Wake Employing Data Driven Approaches",
+  "url": "https://doi.org/10.3390/en15103773"
+}
