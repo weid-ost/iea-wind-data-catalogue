@@ -25,13 +25,16 @@ import pytest
 
 from harvest import extract as extraction
 from harvest.extract import (
+    API_VERSION,
     BACKFILL_MODELS,
     DEFAULT_ENDPOINT,
     DEFAULT_MODEL,
+    EFFORT,
     EXTRACTION_SCHEMA,
     MAX_EXTRACTIONS,
     PROMPT_VERSION,
     RECORD_BEARING_PAGE_KINDS,
+    SYSTEM_PROMPT,
     ExtractionResult,
     PageExtraction,
     cache_key,
@@ -39,12 +42,14 @@ from harvest.extract import (
     content_hash,
     drain_pending,
     extract,
+    federated_token,
     lookup_cache,
     main_text,
     max_extractions,
     queue_pending,
     read_cache,
     read_pending,
+    reset_federation,
     reset_stats,
     resolve_endpoint,
     resolve_model,
@@ -60,8 +65,10 @@ CONTENT = "Task 43 – Publications\nKnowledge engineering for wind energy, 10.5
 @pytest.fixture(autouse=True)
 def clean_stats() -> None:
     reset_stats()
+    reset_federation()
     yield
     reset_stats()
+    reset_federation()
 
 
 def _page(**overrides) -> dict:
@@ -88,23 +95,49 @@ def _page(**overrides) -> dict:
 
 
 class FakePost:
-    """Stands in for ``httpx.Client.post``. Records the body it was given."""
+    """Stands in for ``httpx.Client.post``, answering as Claude's Messages API does.
 
-    def __init__(self, status: int = 200, message: str | None = None, boom: bool = False):
+    Records the body it was given. ``thinking_first`` puts a thinking block
+    before the answer, as Haiku 5.5 does by default; ``stop_reason`` /
+    ``stop_details`` simulate an answer that did not finish.
+    """
+
+    def __init__(
+        self,
+        status: int = 200,
+        message: str | None = None,
+        boom: bool = False,
+        stop_reason: str = "end_turn",
+        stop_details: dict | None = None,
+        thinking_first: bool = False,
+    ):
         self.status = status
         self.message = message
         self.boom = boom
+        self.stop_reason = stop_reason
+        self.stop_details = stop_details
+        self.thinking_first = thinking_first
         self.calls: list[dict] = []
 
     def __call__(self, url, *, json=None, headers=None, **kwargs):  # noqa: A002
         self.calls.append({"url": url, "body": json, "headers": headers})
         if self.boom:
             raise httpx.ConnectError("provider is down")
-        return httpx.Response(
-            self.status,
-            json={"choices": [{"message": {"content": self.message or "{}"}}]},
-            request=httpx.Request("POST", url),
-        )
+        if self.status != 200:
+            payload = {"type": "error", "error": {"type": "api_error", "message": "simulated"}}
+        else:
+            content = [{"type": "thinking", "thinking": "", "signature": "sig"}] if self.thinking_first else []
+            content.append({"type": "text", "text": self.message or "{}"})
+            payload = {
+                "type": "message",
+                "role": "assistant",
+                "model": (json or {}).get("model"),
+                "content": content,
+                "stop_reason": self.stop_reason,
+                "stop_details": self.stop_details,
+                "usage": {"input_tokens": 1000, "output_tokens": 200},
+            }
+        return httpx.Response(self.status, json=payload, request=httpx.Request("POST", url))
 
 
 @pytest.fixture
@@ -352,12 +385,25 @@ class TestDegradation:
         assert extraction.STATS.misses == 1
         assert extraction.STATS.calls == 0, "no key means no call was even attempted"
 
-    @pytest.mark.parametrize("status", [401, 403, 429, 500, 503])
+    @pytest.mark.parametrize("status", [400, 401, 403, 429, 500, 503, 529])
     def test_every_http_failure_is_a_none(self, tmp_path: Path, fake_post, status: int) -> None:
         fake_post(status=status)
         assert extract(CONTENT, token="a-key", cache_directory=tmp_path) is None
         assert extraction.STATS.failures == 1
         assert list(tmp_path.glob("*.json")) == [], "a failure never writes a cache entry"
+
+    @pytest.mark.parametrize(
+        ("stop_reason", "stop_details"),
+        [("refusal", {"category": "general_harms"}), ("max_tokens", None)],
+    )
+    def test_an_answer_that_did_not_finish_is_a_none(
+        self, tmp_path: Path, fake_post, stop_reason: str, stop_details: dict | None
+    ) -> None:
+        """A refusal or a cut-off answer queues, even when the text happens to parse."""
+        fake_post(message=json.dumps(_page()), stop_reason=stop_reason, stop_details=stop_details)
+        assert extract(CONTENT, token="a-key", cache_directory=tmp_path) is None
+        assert extraction.STATS.failures == 1
+        assert list(tmp_path.glob("*.json")) == []
 
     def test_a_transport_error_is_a_none(self, tmp_path: Path, fake_post) -> None:
         fake_post(boom=True)
@@ -665,7 +711,7 @@ class TestIdentifiersNeverComeFromTheModel:
             context={"dois": ["10.5194/wes-9-883-2024"], "url": "https://iea-wind.org/task43/"},
             cache_directory=tmp_path,
         )
-        user_message = poster.calls[0]["body"]["messages"][1]["content"]
+        user_message = poster.calls[0]["body"]["messages"][0]["content"]
         assert "KNOWN_DOIS" in user_message
         assert "10.5194/wes-9-883-2024" in user_message
         assert "https://iea-wind.org/task43/" in user_message
@@ -699,29 +745,84 @@ class TestIdentifiersNeverComeFromTheModel:
 
 
 # ---------------------------------------------------------------------------
-# ADR-0035 — no vendor SDK; structured output; temperature at the floor
+# ADR-0035 — no vendor SDK; Claude's Messages API; structured output
 # ---------------------------------------------------------------------------
 
 
 class TestTheRequest:
-    def test_it_is_one_post_to_an_openai_compatible_path(self, tmp_path: Path, fake_post) -> None:
+    def test_it_is_one_post_to_claudes_messages_api(self, tmp_path: Path, fake_post) -> None:
         poster = fake_post(message=json.dumps(_page()))
         extract(CONTENT, token="a-key", cache_directory=tmp_path)
         assert len(poster.calls) == 1
-        assert poster.calls[0]["url"] == f"{DEFAULT_ENDPOINT}/chat/completions"
-        assert poster.calls[0]["headers"]["Authorization"] == "Bearer a-key"
-        assert "iea-wind-data-catalogue" in poster.calls[0]["headers"]["User-Agent"]
+        call = poster.calls[0]
+        assert call["url"] == f"{DEFAULT_ENDPOINT}/v1/messages"
+        assert call["headers"]["Authorization"] == "Bearer a-key"
+        assert call["headers"]["anthropic-version"] == API_VERSION
+        assert "iea-wind-data-catalogue" in call["headers"]["User-Agent"]
+        assert "@" not in call["headers"]["User-Agent"], (
+            "the contact address is for the sites the harvest reads, not the inference API"
+        )
 
-    def test_temperature_is_at_the_floor_and_output_is_schema_constrained(
+    def test_output_is_schema_constrained_and_no_sampling_parameter_is_sent(
         self, tmp_path: Path, fake_post
     ) -> None:
         poster = fake_post(message=json.dumps(_page()))
         extract(CONTENT, token="a-key", cache_directory=tmp_path)
         body = poster.calls[0]["body"]
-        assert body["temperature"] == 0.0
-        assert body["response_format"]["type"] == "json_schema"
-        assert body["response_format"]["json_schema"]["strict"] is True
-        assert body["response_format"]["json_schema"]["schema"] == EXTRACTION_SCHEMA
+        assert body["model"] == DEFAULT_MODEL == "claude-haiku-5-5"
+        assert body["output_config"]["format"] == {"type": "json_schema", "schema": EXTRACTION_SCHEMA}
+        assert body["output_config"]["effort"] == EFFORT, "effort is stated, never left to a default"
+        assert body["system"] == SYSTEM_PROMPT
+        assert [m["role"] for m in body["messages"]] == ["user"], "no prefill: the user has the last turn"
+        for name in ("temperature", "top_p", "top_k"):
+            assert name not in body, f"{name} is a 400 on API version {API_VERSION}"
+        assert body["max_tokens"] >= 4096, "room for thinking and a long publication list"
+
+    def test_the_answer_is_read_by_block_type_not_position(self, tmp_path: Path, fake_post) -> None:
+        """Haiku 5.5 thinks by default, so the answer need not be the first block."""
+        fake_post(message=json.dumps(_page()), thinking_first=True)
+        result = extract(CONTENT, token="a-key", cache_directory=tmp_path)
+        assert result is not None
+        assert result.page().records[0].title == "Knowledge engineering for wind energy"
+
+    def test_the_schema_stays_inside_what_the_api_accepts(self) -> None:
+        unsupported = {
+            "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum",
+            "multipleOf", "minLength", "maxLength",
+        }
+
+        def walk(node: object) -> None:
+            if isinstance(node, dict):
+                assert unsupported.isdisjoint(node), f"the API rejects these keywords: {node}"
+                assert not isinstance(node.get("type"), list), "null is spelled with anyOf"
+                if node.get("type") == "object":
+                    assert node.get("additionalProperties") is False
+                    assert set(node.get("required", [])) == set(node.get("properties", {})), (
+                        "every property is required, with null for 'not on the page'"
+                    )
+                for value in node.values():
+                    walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    walk(value)
+
+        walk(EXTRACTION_SCHEMA)
+
+    @pytest.mark.parametrize(
+        "page",
+        [
+            _page(confidence=1.7),
+            _page(records=[{**_page()["records"][0], "title": ""}]),
+            _page(records=[{**_page()["records"][0], "confidence": -0.1}]),
+        ],
+        ids=["confidence-above-one", "empty-title", "negative-record-confidence"],
+    )
+    def test_the_limits_the_schema_cannot_carry_are_enforced_on_receipt(
+        self, tmp_path: Path, fake_post, page: dict
+    ) -> None:
+        fake_post(message=json.dumps(page))
+        assert extract(CONTENT, token="a-key", cache_directory=tmp_path) is None
+        assert extraction.STATS.failures == 1
 
     def test_no_vendor_sdk_is_imported(self) -> None:
         import sys
@@ -737,96 +838,36 @@ class TestTheRequest:
     ) -> None:
         assert resolve_endpoint() == DEFAULT_ENDPOINT
         assert resolve_model() == DEFAULT_MODEL
-        monkeypatch.setenv("OPENAI_BASE_URL", "https://api.example.com/v1/")
-        monkeypatch.setenv("MODEL_ID", "some/model")
-        monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
-        assert resolve_endpoint() == "https://api.example.com/v1"
-        assert resolve_model() == "some/model"
-        assert resolve_token() == "sk-test"
-
-    def test_github_token_is_the_ci_credential(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("GITHUB_TOKEN", "ghs-fake")
-        assert resolve_token() == "ghs-fake", "ADR-0030: CI uses the built-in token"
+        monkeypatch.setenv("HARVEST_LLM_ENDPOINT", "https://proxy.example/")
+        monkeypatch.setenv("HARVEST_LLM_MODEL", "claude-sonnet-5-5")
+        monkeypatch.setenv("HARVEST_LLM_TOKEN", "local-token")
+        assert resolve_endpoint() == "https://proxy.example"
+        assert resolve_model() == "claude-sonnet-5-5"
+        assert resolve_token() == "local-token"
 
 
 class TestACredentialOnlyEverGoesToItsOwnProvider:
-    """product-e2e-01: the harvester used to leak the operator's OpenAI key.
+    """product-e2e-01: the harvester once sent an operator's OpenAI key to GitHub Models.
 
-    ``resolve_token`` picked the first of ``HARVEST_LLM_TOKEN``,
-    ``OPENAI_API_KEY``, ``GITHUB_TOKEN`` that was set, and ``resolve_endpoint``
-    independently defaulted to GitHub Models. So a laptop with the OpenAI SDK
-    configured — ``OPENAI_API_KEY`` exported, no ``OPENAI_BASE_URL``, which is
-    the *normal* OpenAI setup — sent a live OpenAI secret as a Bearer token to
-    ``https://models.github.ai`` on every ordinary ``make harvest``. A
-    credential handed to a third party is not a config wrinkle; it is the key
-    burned.
-
-    The rule is symmetric, and the symmetry is the point: a credential travels
-    only to an endpoint the operator explicitly configured for that provider.
+    The rule that came out of it holds with one provider too: a credential
+    travels only where it belongs. ``HARVEST_LLM_TOKEN`` is the operator's own,
+    so it goes wherever the harvester is pointed. A token minted by federation
+    for this repository goes only to Anthropic. Credentials issued for other
+    services (``GITHUB_TOKEN``, ``OPENAI_API_KEY``, an API key) are never
+    borrowed at all: there is no stored key anywhere in this design.
     """
 
-    def test_an_openai_key_is_not_sent_to_github_models(
+    def test_other_services_credentials_are_never_borrowed(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("OPENAI_API_KEY", "sk-live-secret")
-        assert resolve_endpoint() == DEFAULT_ENDPOINT, "the default is GitHub's"
-        assert resolve_token() is None
-
-    def test_the_harvest_still_degrades_rather_than_failing(
-        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-    ) -> None:
-        """ADR-0031: no credential is a supported state, not an error."""
-        monkeypatch.setenv("OPENAI_API_KEY", "sk-live-secret")
-        assert extract(CONTENT, cache_directory=tmp_path) is None
-
-    def test_an_openai_key_goes_to_an_endpoint_configured_for_it(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        monkeypatch.setenv("OPENAI_API_KEY", "sk-live-secret")
-        monkeypatch.setenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
-        assert resolve_token() == "sk-live-secret"
-
-    def test_a_github_token_is_not_walked_to_a_third_party_host(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        """The mirror image: a stray OPENAI_BASE_URL must not export GITHUB_TOKEN."""
         monkeypatch.setenv("GITHUB_TOKEN", "ghs-repo-scoped")
-        monkeypatch.setenv("OPENAI_BASE_URL", "https://inference.evil.example/v1")
-        assert resolve_token() is None
-
-    def test_the_harvesters_own_token_goes_wherever_it_is_pointed(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        """HARVEST_LLM_TOKEN is this harvester's own credential, so it is trusted."""
-        monkeypatch.setenv("HARVEST_LLM_TOKEN", "harvest-key")
-        monkeypatch.setenv("HARVEST_LLM_ENDPOINT", "https://inference.example/v1")
-        assert resolve_token() == "harvest-key"
-
-    def test_an_explicit_argument_always_wins(self) -> None:
-        assert resolve_token("passed-in") == "passed-in"
-
-    @pytest.mark.parametrize(
-        "endpoint",
-        [
-            "https://models.github.ai/inference",
-            "https://models.inference.ai.azure.com",
-            "https://api.github.com/models",
-        ],
-    )
-    def test_the_openai_key_is_withheld_from_every_endpoint_it_was_not_issued_for(
-        self, monkeypatch: pytest.MonkeyPatch, endpoint: str
-    ) -> None:
-        """Including a plausible-looking one that is not the configured OpenAI host."""
         monkeypatch.setenv("OPENAI_API_KEY", "sk-live-secret")
-        monkeypatch.setenv("GITHUB_TOKEN", "ghs-fake")
-        token = resolve_token(endpoint=endpoint)
-        assert token != "sk-live-secret"
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-api-secret")
+        assert resolve_token() is None
 
     @staticmethod
     def _capture(monkeypatch: pytest.MonkeyPatch) -> list[dict]:
         """Record every outbound POST. Asserting on the wire, not on the helper."""
-        import httpx
-
         calls: list[dict] = []
 
         def post(self, url, **kwargs):  # noqa: ANN001, ANN202
@@ -840,23 +881,203 @@ class TestACredentialOnlyEverGoesToItsOwnProvider:
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
     ) -> None:
         calls = self._capture(monkeypatch)
+        monkeypatch.setenv("GITHUB_TOKEN", "ghs-repo-scoped")
         monkeypatch.setenv("OPENAI_API_KEY", "sk-live-secret")
+        assert extract(CONTENT, cache_directory=tmp_path) is None, "ADR-0031: the page queues"
+        assert calls == [], "no credential of ours means no request at all"
 
-        assert extract(CONTENT, cache_directory=tmp_path) is None
-        assert calls == [], "the page must queue, not leak the key to GitHub"
-
-    def test_the_ci_path_still_sends_the_github_token_to_github(
-        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    def test_the_harvesters_own_token_goes_wherever_it_is_pointed(
+        self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """The fix must not have disarmed ADR-0030's actual credential path."""
-        calls = self._capture(monkeypatch)
-        monkeypatch.setenv("GITHUB_TOKEN", "ghs-fake")
+        """HARVEST_LLM_TOKEN is this harvester's own credential, so it is trusted."""
+        monkeypatch.setenv("HARVEST_LLM_TOKEN", "harvest-key")
+        monkeypatch.setenv("HARVEST_LLM_ENDPOINT", "https://inference.example")
+        assert resolve_token() == "harvest-key"
 
-        extract(CONTENT, cache_directory=tmp_path)
+    def test_an_explicit_argument_always_wins(self) -> None:
+        assert resolve_token("passed-in") == "passed-in"
 
-        assert len(calls) == 1
-        assert calls[0]["url"].startswith(DEFAULT_ENDPOINT)
-        assert calls[0]["headers"]["Authorization"] == "Bearer ghs-fake"
+    @pytest.mark.parametrize(
+        "endpoint",
+        [
+            "https://inference.evil.example",
+            "http://api.anthropic.com",  # not https
+            "https://api.anthropic.com.evil.example",
+        ],
+    )
+    def test_a_federated_token_is_never_sent_to_another_host(
+        self, monkeypatch: pytest.MonkeyPatch, federation, endpoint: str
+    ) -> None:
+        fake = federation()
+        monkeypatch.setenv("HARVEST_LLM_ENDPOINT", endpoint)
+        assert resolve_token() is None
+        assert fake.identity_requests == [] and fake.exchanges == [], (
+            "not even the exchange is attempted for a foreign endpoint"
+        )
+
+
+# ---------------------------------------------------------------------------
+# ADR-0030 (amended) — Workload Identity Federation: no stored secret in CI
+# ---------------------------------------------------------------------------
+
+
+class FakeFederation:
+    """GitHub's identity-token endpoint and Anthropic's token exchange, offline.
+
+    Every identity token it issues is distinct, the way GitHub's are, so a test
+    can tell a reused token from a fresh one. A ``/v1/messages`` POST answers
+    with a valid extraction.
+    """
+
+    def __init__(self, exchange_status: int = 200, expires_in: int = 600, boom: bool = False):
+        self.exchange_status = exchange_status
+        self.expires_in = expires_in
+        self.boom = boom
+        self.identity_requests: list[dict] = []
+        self.exchanges: list[dict] = []
+        self.messages: list[dict] = []
+
+    def get(self, url, **kwargs):  # noqa: ANN001, ANN201
+        self.identity_requests.append({"url": str(url), "headers": dict(kwargs.get("headers") or {})})
+        return httpx.Response(
+            200,
+            json={"value": f"github-jwt-{len(self.identity_requests)}"},
+            request=httpx.Request("GET", url),
+        )
+
+    def post(self, url, **kwargs):  # noqa: ANN001, ANN201
+        request = httpx.Request("POST", url)
+        if str(url).endswith("/v1/oauth/token"):
+            if self.boom:
+                raise httpx.ConnectError("the exchange is unreachable")
+            self.exchanges.append(kwargs.get("json"))
+            if self.exchange_status != 200:
+                return httpx.Response(
+                    self.exchange_status,
+                    json={"type": "error", "error": {"type": "authentication_error",
+                                                     "message": "Authentication failed"}},
+                    request=request,
+                )
+            return httpx.Response(
+                200,
+                json={"access_token": f"sk-ant-oat01-run-{len(self.exchanges)}",
+                      "token_type": "Bearer", "expires_in": self.expires_in},
+                request=request,
+            )
+        self.messages.append({"url": str(url), "headers": dict(kwargs.get("headers") or {})})
+        return httpx.Response(
+            200,
+            json={"content": [{"type": "text", "text": json.dumps(_page())}],
+                  "stop_reason": "end_turn"},
+            request=request,
+        )
+
+
+FEDERATION_SETTINGS = {
+    "ANTHROPIC_FEDERATION_RULE_ID": "fdrl_test",
+    "ANTHROPIC_ORGANIZATION_ID": "org-test",
+    "ANTHROPIC_SERVICE_ACCOUNT_ID": "svac_test",
+    "ANTHROPIC_WORKSPACE_ID": "wrkspc_test",
+    "ACTIONS_ID_TOKEN_REQUEST_URL": "https://token.actions.example/idtoken?api-version=2.0",
+    "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "runner-request-token",
+}
+
+
+@pytest.fixture
+def federation(monkeypatch: pytest.MonkeyPatch):
+    """A CI job with ``id-token: write`` and the four repository variables set."""
+
+    def install(**kwargs) -> FakeFederation:
+        fake = FakeFederation(**kwargs)
+        for name, value in FEDERATION_SETTINGS.items():
+            monkeypatch.setenv(name, value)
+        monkeypatch.setattr(httpx.Client, "get", lambda client, url, **kw: fake.get(url, **kw))
+        monkeypatch.setattr(httpx.Client, "post", lambda client, url, **kw: fake.post(url, **kw))
+        return fake
+
+    return install
+
+
+class TestWorkloadIdentityFederation:
+    def test_without_the_ids_nobody_is_asked_for_anything(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setenv("ACTIONS_ID_TOKEN_REQUEST_URL", FEDERATION_SETTINGS["ACTIONS_ID_TOKEN_REQUEST_URL"])
+        monkeypatch.setenv("ACTIONS_ID_TOKEN_REQUEST_TOKEN", "runner-request-token")
+        assert federated_token() is None
+        assert resolve_token() is None
+
+    def test_without_id_token_write_the_job_cannot_federate(
+        self, monkeypatch: pytest.MonkeyPatch, federation
+    ) -> None:
+        fake = federation()
+        monkeypatch.delenv("ACTIONS_ID_TOKEN_REQUEST_URL")
+        monkeypatch.delenv("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+        assert resolve_token() is None
+        assert fake.identity_requests == [] and fake.exchanges == []
+
+    def test_the_runs_identity_is_exchanged_for_a_claude_token(self, federation) -> None:
+        fake = federation()
+        assert resolve_token() == "sk-ant-oat01-run-1"
+
+        (identity,) = fake.identity_requests
+        assert identity["url"] == (
+            "https://token.actions.example/idtoken?api-version=2.0"
+            "&audience=https%3A%2F%2Fapi.anthropic.com"
+        )
+        assert identity["headers"]["Authorization"] == "bearer runner-request-token"
+
+        (exchange,) = fake.exchanges
+        assert exchange == {
+            "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+            "assertion": "github-jwt-1",
+            "federation_rule_id": "fdrl_test",
+            "organization_id": "org-test",
+            "service_account_id": "svac_test",
+            "workspace_id": "wrkspc_test",
+        }
+
+    def test_the_token_is_reused_until_it_nears_expiry(
+        self, monkeypatch: pytest.MonkeyPatch, federation
+    ) -> None:
+        fake = federation(expires_in=600)
+        clock = [1000.0]
+        monkeypatch.setattr("time.monotonic", lambda: clock[0])
+
+        assert federated_token() == "sk-ant-oat01-run-1"
+        clock[0] += 500  # 100 s left: still good
+        assert federated_token() == "sk-ant-oat01-run-1"
+        assert len(fake.exchanges) == 1
+        clock[0] += 50  # 50 s left: inside the refresh margin
+        assert federated_token() == "sk-ant-oat01-run-2"
+        assert [e["assertion"] for e in fake.exchanges] == ["github-jwt-1", "github-jwt-2"], (
+            "a fresh GitHub token for every exchange: Anthropic accepts each one once"
+        )
+
+    def test_a_refused_exchange_queues_every_page_and_is_asked_once(
+        self, tmp_path: Path, federation
+    ) -> None:
+        fake = federation(exchange_status=401)
+        assert extract(CONTENT, cache_directory=tmp_path) is None
+        assert extract(CONTENT + " and another page", cache_directory=tmp_path) is None
+        assert len(fake.exchanges) == 1, "a refusal is a configuration fact; re-asking per page only adds noise"
+        assert fake.messages == []
+        assert list(tmp_path.glob("*.json")) == []
+
+    def test_an_unreachable_exchange_is_tried_again_on_the_next_page(self, federation) -> None:
+        fake = federation(boom=True)
+        assert federated_token() is None
+        assert federated_token() is None
+        assert len(fake.identity_requests) == 2, "a transport error may be transient; it is not remembered"
+
+    def test_extract_calls_claude_with_the_federated_token(self, tmp_path: Path, federation) -> None:
+        fake = federation()
+        result = extract(CONTENT, cache_directory=tmp_path)
+        assert result is not None
+        (call,) = fake.messages
+        assert call["url"] == f"{DEFAULT_ENDPOINT}/v1/messages"
+        assert call["headers"]["Authorization"] == "Bearer sk-ant-oat01-run-1"
+        assert (tmp_path / f"{result.key}.json").exists()
 
 
 # ---------------------------------------------------------------------------

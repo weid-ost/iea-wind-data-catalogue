@@ -137,9 +137,9 @@ pinned version and the commands.
 | Variable | Effect |
 |---|---|
 | `HARVEST_ROOT` | overrides the repository root everywhere — how the tests keep out of the real `data/events/` |
-| `HARVEST_LLM_ENDPOINT` | Tier-3 inference endpoint (default: GitHub Models) |
-| `HARVEST_LLM_TOKEN` | your personal key, for a local backfill or queue drain |
-| `HARVEST_LLM_MODEL` | model id, e.g. `openai/gpt-4o-mini` |
+| `HARVEST_LLM_TOKEN` | your short-lived Claude token for a local backfill or queue drain: `$(ant auth print-credentials --access-token)` after `ant auth login` ([[drain-the-pending-extraction-queue]] §2). Unset, Tier-3 pages queue |
+| `HARVEST_LLM_MODEL` | model id; leave unset for `claude-haiku-5-5`, the one CI uses, so the cache keeps one lineage |
+| `HARVEST_LLM_ENDPOINT` | Claude's API base URL; leave unset (`https://api.anthropic.com`) |
 
 `HARVEST_ROOT` is the safest way to experiment. Point it at a scratch directory
 containing copies of `sources.yaml`, `groups.yaml`, `organizations.yaml` and

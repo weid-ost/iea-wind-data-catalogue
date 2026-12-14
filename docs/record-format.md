@@ -388,7 +388,7 @@ promotion day; the URL and the citation survive. Procedure:
   "title":         { "extraction_method": "api",     "source_system": "zenodo" },
   "doi":           { "extraction_method": "pattern", "source_system": "ieawind" },
   "resource_kind": { "extraction_method": "llm",     "source_system": "ieawind",
-                     "model": "openai/gpt-4o-mini",
+                     "model": "claude-haiku-5-5",
                      "prompt_version": "v1",
                      "confidence": 0.72 }
 }

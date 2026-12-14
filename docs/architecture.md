@@ -54,7 +54,7 @@ flowchart TB
         TR["trafilatura → sanitize.html_to_text"]
         RX["doi.extract_dois<br/><i>identifiers never come from the model</i>"]
         CA[("data/cache/&lt;sha256&gt;.json<br/>COMMITTED<br/>key = content+prompt+model")]
-        LLM["extract() — OpenAI-compatible POST<br/>GitHub Models via GITHUB_TOKEN"]
+        LLM["extract() — Messages API POST<br/>Claude Haiku via WIF, no secret"]
         PQ[("data/state/pending-extraction.json<br/>cache miss + no model = queue, continue")]
         RES["doi.resolve_or_drop<br/><i>resolves or the record is dropped and logged</i>"]
     end
@@ -241,8 +241,8 @@ Reproduced verbatim from `CLAUDE.md`. These are not guidance.
 - **Change detection = per-adapter source key** (ADR-0026); fallback is a normalised payload hash.
 - **No identifier a model produced is ever accepted.** Every DOI resolves against DataCite/Crossref or the record is dropped and logged.
 - **The harvest never fails because the LLM is unavailable.** Tier 1 is deterministic; Tier-3 misses queue to `data/state/pending-extraction.json`.
-- **LLM in CI = GitHub Models via `GITHUB_TOKEN` (`permissions: models: read`).** No vendor SDK — OpenAI-compatible HTTP only (ADR-0035). Extraction cache is committed; cache key = hash(content + prompt_version + model_id).
-  *Status, 2026-09-01: GitHub Models is in a scheduled retirement brownout and answers `410 Gone`, so this route is configured but not currently exercisable. Nothing breaks — the invariant above it is what carries the system, and the run degrades to the pending queue. The operative path is `$HARVEST_LLM_ENDPOINT`; see [[adr-0030-llm-access-via-github-models]] §Status.*
+- **LLM in CI = Claude (`claude-haiku-5-5`) via Workload Identity Federation (`permissions: id-token: write`): no stored secret, no API key** (ADR-0030 as amended). The job's GitHub OIDC token is exchanged per run for a short-lived Claude token; the four federation IDs are repository variables. Locally: `ant auth login`. No vendor SDK — one `httpx` POST to Claude's Messages API (ADR-0035 as amended). Extraction cache is committed; cache key = hash(content + prompt_version + model_id).
+  *History: GitHub Models answered `410 Gone` from 2026-09-01 and was then retired; the run degraded to the pending queue as designed until Claude replaced it in December 2026 ([[adr-0030-llm-access-via-github-models]] §Status, [[set-up-claude-federation]]).*
 - **Every run commits** (`data/state/last-run.json` heartbeat) — this keeps the cron alive past GitHub's 60-day dormancy rule. Build+deploy live in the same workflow as the harvest.
 - **Pinned everything, no auto-updates** (ADR-0034): `.python-version` + `uv.lock` (`uv sync --frozen`); pinned Node + `package-lock.json` (`npm ci`); pinned runner image (`ubuntu-24.04`, never `-latest`). Python direct deps capped at four: `httpx`, `trafilatura`, `pydantic`, `pyyaml`.
 - **Astro renders; it doesn't own the data.** Records load via glob; no framework fields in the record format. Astro components for content; vanilla custom elements only for interactivity; `/dev/components` gallery (real records + pathological fixtures) instead of Storybook.

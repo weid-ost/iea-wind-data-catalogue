@@ -110,11 +110,10 @@ expected:**
   works, since every repository read here is public — and the source comes
   back.
 
-Note the tension with [[drain-the-pending-extraction-queue]], which suggests
-not exporting `GITHUB_TOKEN` if you want the deterministic path only. That
-advice is about the *model* (GitHub Models authenticates with the same token);
-taking it costs you the `github` adapter for that run. Decide per run which
-you care about.
+`GITHUB_TOKEN` no longer arms the model. Since GitHub Models was replaced
+by Claude ([[adr-0030-llm-access-via-github-models]] as amended), only
+`$HARVEST_LLM_TOKEN` gives Tier 3 a credential, so exporting `GITHUB_TOKEN`
+for the `github` adapter is always safe.
 
 Either way this is correct degradation, not a failure — `ok` stays `true`, the
 other sources harvest normally, and existing records are untouched.
@@ -189,13 +188,14 @@ records), `wdh` correctly `reachable: false` behind its auth wall,
 
 Two things worth knowing before you repeat it:
 
-- **`GITHUB_TOKEN` arms two things, not one.** Exporting it to lift the GitHub
-  adapter's rate limit also gives `harvest/extract.py` a credential for GitHub
-  Models, so Tier-3 pages that miss the cache will attempt live inference. On
-  this run the endpoint answered `410 github_models_retirement_brownout` and the
-  degradation path took over exactly as specified: seven pages queued to
-  `data/state/pending-extraction.json`, one notice each, run still exit 0. If you
-  want the deterministic path only, do not export `GITHUB_TOKEN`.
+- **On this run, `GITHUB_TOKEN` also armed the model.** At the time it gave
+  `harvest/extract.py` a credential for GitHub Models. The endpoint answered
+  `410 github_models_retirement_brownout`, and the degradation path took over
+  exactly as specified: seven pages queued to
+  `data/state/pending-extraction.json`, one notice each, and the run still
+  exited 0. Since December 2026 only `$HARVEST_LLM_TOKEN` arms Tier 3 locally
+  ([[drain-the-pending-extraction-queue]] §2), so leave it unset if you want the
+  deterministic path only.
 - **The committed `data/cache/` entries did not hit.** They are keyed on page
   content, and the two pages they were captured from are not among the five
   `--max-records 5` reaches. `cache.hit_rate: 0.0` on a first run is therefore not a

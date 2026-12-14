@@ -93,6 +93,7 @@ If you want to know *why*:
 | [[harvest-anomalies]] | what the real upstreams do that the fixtures encode |
 | [[decision-history]] | the requirements record: every requirement verbatim, and what it settled |
 | [[ckan-promotion-path]] | the superseded CKAN architecture, retained as the promotion path |
+| [[git]] | branch names (never a slash) and where the commit rules live |
 
 ---
 
@@ -169,6 +170,7 @@ your job to update it.
 - [[release-checklist]] — every gate plus the three manual a11y passes
 - [[re-enable-a-dormant-cron]] — the 60-day rule
 - [[no-secrets-to-rotate]] — why there are no credentials, and the annual check
+- [[set-up-claude-federation]] — keyless Claude access for the harvest: the Console rule, four repository variables, `ant auth login` locally
 - [[promote-to-ckan]] — the one-day promotion drill
 
 ---
