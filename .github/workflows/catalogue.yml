@@ -15,8 +15,10 @@
 #             EVERY run, unconditionally, inline (never a Marketplace keepalive
 #             action) — this is what keeps the cron alive past GitHub's 60-day
 #             dormancy rule.
-#   ADR-0030  LLM = GitHub Models via the built-in GITHUB_TOKEN with
-#             `permissions: models: read`. No PAT, no API key, no repo secret.
+#   ADR-0030  LLM = Claude (claude-haiku-5-5), as amended 2026-12 after GitHub
+#             Models was retired. Keyless: the harvest job's GitHub OIDC token
+#             (`permissions: id-token: write`) is exchanged per run for a
+#             short-lived Claude token. No PAT, no API key, no repo secret.
 #   ADR-0031  The run must SUCCEED when models are unavailable: extract()
 #             returns None and the page queues to data/state/pending-extraction.json.
 #             Only validate-ckan-compat fails the run.
@@ -94,7 +96,12 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write # the heartbeat commit, and only here
-      models: read # GitHub Models inference via GITHUB_TOKEN (ADR-0030)
+      # Workload Identity Federation to Claude's API (ADR-0030 as amended): the
+      # runner may request a GitHub OIDC token (audience https://api.anthropic.com),
+      # which the extractor exchanges for a short-lived Claude token. No stored
+      # secret. The Console's federation rule accepts only this repository's
+      # runs on main (docs/runbooks/set-up-claude-federation.md).
+      id-token: write
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -126,12 +133,15 @@ jobs:
           # shell, so a dispatch input cannot become a command.
           INPUT_MAX_RECORDS: ${{ inputs.max_records }}
           INPUT_SOURCE: ${{ inputs.source }}
-          # ADR-0030 / ADR-0035: GitHub Models is OpenAI-compatible, so this is
-          # an httpx POST, not a vendor SDK. The credential is the built-in
-          # token; there is no secret to rotate.
-          HARVEST_LLM_ENDPOINT: "https://models.github.ai/inference"
-          HARVEST_LLM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HARVEST_LLM_MODEL: "openai/gpt-4o-mini"
+          # ADR-0030 / ADR-0035 (as amended): Claude's Messages API over plain
+          # httpx, no vendor SDK. The credential is minted per run from this
+          # job's GitHub identity (id-token: write above); the four IDs are
+          # repository variables, not secrets. There is no secret to rotate.
+          HARVEST_LLM_MODEL: "claude-haiku-5-5"
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
@@ -320,7 +330,8 @@ jobs:
           include-hidden-files: true
 
   # ---------------------------------------------------------------------------
-  # 3. Deploy. The ONLY job holding pages: write and id-token: write.
+  # 3. Deploy. The ONLY job holding pages: write. (The harvest job also holds
+  #    id-token: write, for the Claude token exchange.)
   # ---------------------------------------------------------------------------
   deploy:
     name: deploy to GitHub Pages

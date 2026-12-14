@@ -96,6 +96,16 @@ _CREDENTIAL_ENV = (
     "GITHUB_TOKEN",
     "WDH_API_TOKEN",
     "HARVEST_ROOT",
+    # Workload Identity Federation (ADR-0030 as amended): the four repository
+    # variables, and the two a runner exposes to a job with id-token: write.
+    # Cleared so no test can attempt a live token exchange.
+    "ANTHROPIC_FEDERATION_RULE_ID",
+    "ANTHROPIC_ORGANIZATION_ID",
+    "ANTHROPIC_SERVICE_ACCOUNT_ID",
+    "ANTHROPIC_WORKSPACE_ID",
+    "ACTIONS_ID_TOKEN_REQUEST_URL",
+    "ACTIONS_ID_TOKEN_REQUEST_TOKEN",
+    "ANTHROPIC_API_KEY",
 )
 
 

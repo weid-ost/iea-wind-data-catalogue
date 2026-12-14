@@ -3,13 +3,21 @@
 The interface below is fixed; everything here is constrained by three ADRs, and
 none of them is negotiable.
 
-ADR-0035 — **no vendor SDK.** GitHub Models is OpenAI-compatible, so inference
-is one ``httpx`` POST to ``{endpoint}/chat/completions`` with a JSON body. In
-CI the credential is the built-in ``GITHUB_TOKEN`` with
-``permissions: models: read`` — no PAT, no API key, no repo secret, no vendor
-account (ADR-0030). Locally, ``$HARVEST_LLM_ENDPOINT`` / ``$HARVEST_LLM_TOKEN``
-/ ``$HARVEST_LLM_MODEL`` point the same function at whatever key the operator
-personally has.
+ADR-0035 — **no vendor SDK.** Inference is one ``httpx`` POST to Claude's
+Messages API (``{endpoint}/v1/messages``) with a JSON body. ADR-0030, as
+amended in December 2026: GitHub Models was retired, so the model is
+``claude-haiku-5-5``. There is still no stored secret:
+
+* **In CI** the credential is minted per run by Workload Identity Federation.
+  The job (``permissions: id-token: write``) asks GitHub for a signed identity
+  token, and :func:`federated_token` exchanges it at Anthropic for a Claude
+  token that lasts ten minutes. The four federation IDs come from repository
+  variables, and they are identifiers, not secrets.
+* **Locally**, ``$HARVEST_LLM_TOKEN`` carries the operator's own short-lived
+  token: ``ant auth login`` once, then
+  ``HARVEST_LLM_TOKEN=$(ant auth print-credentials --access-token)``.
+  ``$HARVEST_LLM_ENDPOINT`` / ``$HARVEST_LLM_MODEL`` point the same function
+  elsewhere if needed.
 
 ADR-0025 — **the cache is committed.** Key is
 ``sha256(content + prompt_version + model_id)``; the entry is written to
@@ -95,17 +103,55 @@ __all__ = [
     "resolve_endpoint",
     "resolve_model",
     "resolve_token",
-    "GITHUB_ENDPOINT_HOSTS",
+    "API_VERSION",
+    "EFFORT",
+    "FEDERATION_ENV",
+    "federated_token",
+    "reset_federation",
     "max_extractions",
 ]
 
 log = logging.getLogger(__name__)
 
-#: GitHub Models. OpenAI-compatible; the path appended is ``/chat/completions``.
-DEFAULT_ENDPOINT = "https://models.github.ai/inference"
+#: Claude's API. The path appended is ``/v1/messages``.
+DEFAULT_ENDPOINT = "https://api.anthropic.com"
 
-#: Small and fast by default; escalate only on low confidence or a schema failure.
-DEFAULT_MODEL = "openai/gpt-4o-mini"
+#: Haiku-class: built for high-volume, low-cost classification and extraction.
+#: The same id is used in CI and for local drains, so the cache has one lineage.
+DEFAULT_MODEL = "claude-haiku-5-5"
+
+#: The ``anthropic-version`` header. On this version a sampling parameter
+#: (``temperature``, ``top_p``, ``top_k``) is a 400, so none is ever sent.
+API_VERSION = "2026-10-21"
+
+#: How hard the model thinks before it answers. This is Haiku 5.5's own
+#: default, stated explicitly so that a change of default upstream is not a
+#: silent change of behaviour here.
+EFFORT = "medium"
+
+#: Room for adaptive thinking plus the longest publication list seen so far.
+#: Billing is for tokens produced, not this ceiling.
+MAX_OUTPUT_TOKENS = 16000
+
+#: Who the harvester says it is to Claude's API. It is deliberately not
+#: :data:`harvest.USER_AGENT`: that string carries a contact address for the
+#: sites the harvest reads, and an inference API has no use for one.
+API_USER_AGENT = "iea-wind-data-catalogue/0.1 (+https://github.com/weid-ost/iea-wind-data-catalogue)"
+
+#: The audience a GitHub identity token must name for Anthropic to accept it.
+FEDERATION_AUDIENCE = "https://api.anthropic.com"
+
+#: The repository variables a federated CI run needs. They are IDs, not secrets:
+#: without a token GitHub signed for a run the rule accepts, they grant nothing.
+FEDERATION_ENV = (
+    "ANTHROPIC_FEDERATION_RULE_ID",
+    "ANTHROPIC_ORGANIZATION_ID",
+    "ANTHROPIC_SERVICE_ACCOUNT_ID",
+    "ANTHROPIC_WORKSPACE_ID",
+)
+
+#: A federated token is refreshed when less than this many seconds remain.
+TOKEN_REFRESH_MARGIN = 60.0
 
 #: Bump on ANY prompt change. It is part of the cache key, so bumping it
 #: invalidates the cache deliberately and visibly.
@@ -122,13 +168,15 @@ MAX_EXTRACTIONS = 200
 #: falls back through this list before it decides it has a miss.
 #:
 #: ``claude-fable-5`` is the backfill lineage that seeded ``data/cache/`` — see
-#: ``docs/runbooks/drain-the-pending-extraction-queue.md`` §5. Override with
-#: ``$HARVEST_LLM_CACHE_LINEAGE`` (comma-separated) if you seed another.
+#: ``docs/runbooks/drain-the-pending-extraction-queue.md`` §5. Local drains now
+#: run under :data:`DEFAULT_MODEL` itself, so they add no new lineage. Override
+#: with ``$HARVEST_LLM_CACHE_LINEAGE`` (comma-separated) if you seed another.
 BACKFILL_MODELS: tuple[str, ...] = ("claude-fable-5",)
 
 #: HTTP timeout for one inference call. Short on purpose: a slow provider is
-#: indistinguishable from an unavailable one, and both mean "queue it".
-REQUEST_TIMEOUT = 60.0
+#: indistinguishable from an unavailable one, and both mean "queue it". It
+#: leaves room for adaptive thinking on the longest page.
+REQUEST_TIMEOUT = 120.0
 
 #: What a Tier-3 page can be. ``page_kind`` is the classification that keeps a
 #: news post out of the catalogue (fixture ``iea-09``).
@@ -177,36 +225,57 @@ page is ambiguous; a low confidence is useful, a wrong high confidence is not.
 Return JSON conforming exactly to the supplied schema. No prose, no markdown.\
 """
 
-#: The JSON schema the response is constrained to, and the shape
-#: :class:`PageExtraction` validates on receipt. Written by hand and kept in
-#: the repository on purpose (ADR-0035): no SDK helper generates it.
+def _nullable(schema: dict[str, Any]) -> dict[str, Any]:
+    return {"anyOf": [schema, {"type": "null"}]}
+
+
+#: The JSON schema the response is constrained to (``output_config.format``).
+#: Written by hand and kept in the repository on purpose (ADR-0035): no SDK
+#: helper generates it.
+#:
+#: It stays inside the subset Claude's structured outputs accept: every object
+#: closed with ``additionalProperties: false``, null expressed with ``anyOf``,
+#: and **no** ``minimum`` / ``maximum`` / ``minLength`` (the API rejects them).
+#: Those limits are not dropped. :class:`PageExtraction` enforces every one of
+#: them on receipt (``confidence`` in [0, 1], a non-empty title), and a
+#: response that breaks one is a schema failure, so the page queues. Every
+#: property is required, with null for "not on the page", so the answer has
+#: the same shape every time.
 EXTRACTION_SCHEMA: dict[str, Any] = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["page_kind", "is_record_bearing", "confidence", "records"],
+    "required": ["page_kind", "is_record_bearing", "confidence", "notes", "records"],
     "properties": {
         "page_kind": {"type": "string", "enum": list(PAGE_KINDS)},
         "is_record_bearing": {"type": "boolean"},
-        "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
-        "notes": {"type": ["string", "null"]},
+        "confidence": {"type": "number"},
+        "notes": _nullable({"type": "string"}),
         "records": {
             "type": "array",
             "items": {
                 "type": "object",
                 "additionalProperties": False,
-                "required": ["title", "doi", "resource_kind", "confidence"],
+                "required": [
+                    "title",
+                    "doi",
+                    "resource_kind",
+                    "access_status",
+                    "container",
+                    "published_date",
+                    "authors",
+                    "confidence",
+                ],
                 "properties": {
-                    "title": {"type": "string", "minLength": 1},
-                    "doi": {"type": ["string", "null"]},
+                    "title": {"type": "string"},
+                    "doi": _nullable({"type": "string"}),
                     "resource_kind": {"type": "string", "enum": list(RESOURCE_KINDS)},
-                    "access_status": {
-                        "type": ["string", "null"],
-                        "enum": [*ACCESS_STATUSES, None],
-                    },
-                    "container": {"type": ["string", "null"]},
-                    "published_date": {"type": ["string", "null"]},
+                    "access_status": _nullable(
+                        {"type": "string", "enum": list(ACCESS_STATUSES)}
+                    ),
+                    "container": _nullable({"type": "string"}),
+                    "published_date": _nullable({"type": "string"}),
                     "authors": {"type": "array", "items": {"type": "string"}},
-                    "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+                    "confidence": {"type": "number"},
                 },
             },
         },
@@ -318,87 +387,165 @@ def _env(*names: str) -> str | None:
 
 
 def resolve_endpoint(endpoint: str | None = None) -> str:
-    """The OpenAI-compatible base URL. ``/chat/completions`` is appended later."""
-    return (
-        endpoint
-        or _env("HARVEST_LLM_ENDPOINT", "OPENAI_BASE_URL", "OPENAI_API_BASE")
-        or DEFAULT_ENDPOINT
-    ).rstrip("/")
+    """Claude's API base URL. ``/v1/messages`` is appended later."""
+    return (endpoint or _env("HARVEST_LLM_ENDPOINT") or DEFAULT_ENDPOINT).rstrip("/")
 
 
 def resolve_model(model: str | None = None) -> str:
     """The model id. Part of the cache key, so a change is a visible lineage split."""
-    return model or _env("HARVEST_LLM_MODEL", "MODEL_ID", "OPENAI_MODEL") or DEFAULT_MODEL
+    return model or _env("HARVEST_LLM_MODEL") or DEFAULT_MODEL
 
 
-#: Hosts that are GitHub Models. ``GITHUB_TOKEN`` is only ever sent to one of
-#: these; ``OPENAI_API_KEY`` is never sent to one.
-GITHUB_ENDPOINT_HOSTS = (".github.ai", ".github.com", "github.ai", "github.com")
-
-
-def _is_github_endpoint(endpoint: str) -> bool:
+def _is_anthropic_endpoint(endpoint: str) -> bool:
     from urllib.parse import urlsplit
 
-    host = (urlsplit(endpoint).hostname or "").lower()
-    return any(host == suffix.lstrip(".") or host.endswith(suffix) for suffix in GITHUB_ENDPOINT_HOSTS)
+    parts = urlsplit(endpoint)
+    return parts.scheme == "https" and (parts.hostname or "").lower() == "api.anthropic.com"
 
 
 def resolve_token(token: str | None = None, endpoint: str | None = None) -> str | None:
-    """The credential for **this endpoint**, or ``None``.
+    """A bearer token for Claude's API, or ``None``.
 
-    ``None`` is the normal, supported state: CI without ``models: read``, a
-    laptop with no key, a fork. It is not an error (ADR-0031).
+    ``None`` is the normal, supported state: a laptop that has not signed in, a
+    fork, a CI job without ``id-token: write``. It is not an error (ADR-0031).
 
-    **A credential is only ever sent to the provider it belongs to.** The token
-    and the endpoint are resolved as one unit, because they used to be resolved
-    from two disjoint families of environment variables: a machine with the
-    OpenAI SDK installed (``OPENAI_API_KEY`` set, no ``OPENAI_BASE_URL``) sent
-    the operator's OpenAI secret as a Bearer token to
-    ``https://models.github.ai`` on every ordinary harvest — a live credential
-    leak to a third party (product-e2e-01). So:
+    In order:
 
     * an explicit argument, or ``HARVEST_LLM_TOKEN``, is this harvester's own
-      credential and goes wherever the harvester is pointed;
-    * ``OPENAI_API_KEY`` is used **only** when an endpoint was explicitly
-      configured for it (``HARVEST_LLM_ENDPOINT`` / ``OPENAI_BASE_URL`` /
-      ``OPENAI_API_BASE``) and that endpoint is not GitHub's;
-    * ``GITHUB_TOKEN`` is used **only** when the endpoint is GitHub's — the
-      mirror image, so a stray ``OPENAI_BASE_URL`` cannot walk a repository
-      token to a third-party inference host either.
-
-    A credential that is refused is logged once, at INFO, and the page queues.
+      credential (locally, ``ant auth print-credentials --access-token``) and
+      goes wherever the harvester is pointed;
+    * otherwise, in GitHub Actions, a token minted by Workload Identity
+      Federation (:func:`federated_token`). **It is only ever sent to
+      Anthropic's own endpoint**: a stray ``HARVEST_LLM_ENDPOINT`` must not walk
+      a token minted for this repository to another host (the lesson of
+      product-e2e-01, when an operator's key was sent to the wrong provider).
     """
     if token:
         return token
     explicit = _env("HARVEST_LLM_TOKEN")
     if explicit:
         return explicit
-
     base = resolve_endpoint(endpoint)
-    configured_endpoint = _env("HARVEST_LLM_ENDPOINT", "OPENAI_BASE_URL", "OPENAI_API_BASE")
-    github = _is_github_endpoint(base)
+    if not _is_anthropic_endpoint(base):
+        if _federation_ids():
+            log.info("not federating: the inference endpoint %s is not Anthropic's", base)
+        return None
+    return federated_token()
 
-    openai_key = _env("OPENAI_API_KEY")
-    if openai_key:
-        if configured_endpoint and not github:
-            return openai_key
-        log.info(
-            "OPENAI_API_KEY is set but the inference endpoint is %s, which it was not "
-            "issued for; not sending it. Set HARVEST_LLM_ENDPOINT (or OPENAI_BASE_URL) "
-            "to the endpoint that key belongs to, or set HARVEST_LLM_TOKEN.",
-            base,
-        )
 
-    github_token = _env("GITHUB_TOKEN")
-    if github_token:
-        if github:
-            return github_token
+# ---------------------------------------------------------------------------
+# Workload Identity Federation (CI): no stored secret, a fresh token per run
+# ---------------------------------------------------------------------------
+
+#: The current federated token: ``{"token": str, "expires_at": monotonic s}``,
+#: or ``{"refused": True}`` once Anthropic has refused this run's identity.
+#: A refusal is a configuration fact (the rule does not match this run), so
+#: asking again for every page would only fill the Console's history.
+_FEDERATED: dict[str, Any] = {}
+
+
+def reset_federation() -> None:
+    """Forget the federated token and any refusal. Tests call this."""
+    _FEDERATED.clear()
+
+
+def _federation_ids() -> dict[str, str] | None:
+    """The four IDs from the repository variables, or ``None`` if any is unset."""
+    ids = {name: _env(name) for name in FEDERATION_ENV}
+    return ids if all(ids.values()) else None  # type: ignore[return-value]
+
+
+def _github_identity_token(http: Any) -> str:
+    """GitHub's signed identity token for this run, with Anthropic's audience.
+
+    Only a job granted ``permissions: id-token: write`` sees the two
+    ``ACTIONS_ID_TOKEN_REQUEST_*`` variables. A fresh token is fetched for every
+    exchange: Anthropic accepts each one once only.
+    """
+    from urllib.parse import quote
+
+    url = _env("ACTIONS_ID_TOKEN_REQUEST_URL") or ""
+    separator = "&" if "?" in url else "?"
+    response = http.get(
+        f"{url}{separator}audience={quote(FEDERATION_AUDIENCE, safe='')}",
+        headers={"Authorization": f"bearer {_env('ACTIONS_ID_TOKEN_REQUEST_TOKEN')}"},
+    )
+    response.raise_for_status()
+    return str(response.json()["value"])
+
+
+def federated_token() -> str | None:
+    """A short-lived Claude token for this CI run, or ``None``.
+
+    The job's GitHub identity token is exchanged at
+    ``{DEFAULT_ENDPOINT}/v1/oauth/token`` for an access token that lasts about
+    ten minutes, which is reused until a minute before it expires. Nothing here
+    raises. A refused exchange is logged once, with the HTTP status, and from
+    then on every page in the run queues (ADR-0031). The Console's
+    authentication history for the federation rule says why it was refused.
+    """
+    import time
+
+    ids = _federation_ids()
+    if ids is None:
+        return None
+    if not (_env("ACTIONS_ID_TOKEN_REQUEST_URL") and _env("ACTIONS_ID_TOKEN_REQUEST_TOKEN")):
         log.info(
-            "GITHUB_TOKEN is set but the inference endpoint is %s, which is not GitHub; "
-            "not sending it.",
-            base,
+            "the federation IDs are set, but this job cannot request a GitHub identity "
+            "token; grant it `permissions: id-token: write`"
         )
-    return None
+        return None
+    if _FEDERATED.get("refused"):
+        return None
+    now = time.monotonic()
+    if _FEDERATED.get("token") and _FEDERATED["expires_at"] - now > TOKEN_REFRESH_MARGIN:
+        return str(_FEDERATED["token"])
+
+    try:
+        import httpx
+
+        with httpx.Client(timeout=30.0, headers={"User-Agent": API_USER_AGENT}) as http:
+            assertion = _github_identity_token(http)
+            response = http.post(
+                f"{DEFAULT_ENDPOINT}/v1/oauth/token",
+                json={
+                    "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+                    "assertion": assertion,
+                    "federation_rule_id": ids["ANTHROPIC_FEDERATION_RULE_ID"],
+                    "organization_id": ids["ANTHROPIC_ORGANIZATION_ID"],
+                    "service_account_id": ids["ANTHROPIC_SERVICE_ACCOUNT_ID"],
+                    "workspace_id": ids["ANTHROPIC_WORKSPACE_ID"],
+                },
+            )
+        if response.status_code != 200:
+            _FEDERATED.clear()
+            _FEDERATED["refused"] = True
+            log.warning(
+                "Claude token exchange refused (HTTP %s: %s); every page this run queues. "
+                "The Console's authentication history for the federation rule says why.",
+                response.status_code,
+                _error_message(response),
+            )
+            return None
+        payload = response.json()
+        token = str(payload["access_token"])
+        lifetime = float(payload.get("expires_in") or 600)
+    except Exception as exc:  # transport, JSON: transient, so not remembered
+        log.warning("Claude token exchange unavailable (%s: %s); queueing", type(exc).__name__, exc)
+        return None
+    _FEDERATED.clear()
+    _FEDERATED.update(token=token, expires_at=now + lifetime)
+    return token
+
+
+def _error_message(response: Any) -> str:
+    """The API's own error message, never more than a line, never a credential."""
+    try:
+        error = response.json().get("error") or {}
+        message = error.get("message") if isinstance(error, dict) else str(error)
+    except Exception:
+        message = None
+    return str(message or response.text or "")[:200]
 
 
 def max_extractions() -> int:
@@ -783,24 +930,17 @@ def extract(
         log.warning("MAX_EXTRACTIONS (%s) reached this run; queueing the rest", cap)
         return None
 
+    # No sampling parameters: on this API version any of them is a 400.
+    # Determinism was never promised anyway. The cache, not a temperature, is
+    # what makes a rebuild reproducible (ADR-0025).
     body = {
         "model": model_id,
-        # Temperature at the minimum for stability. Determinism is NOT
-        # guaranteed even so — the cache, not the temperature, is what makes a
-        # rebuild reproducible (ADR-0025).
-        "temperature": 0.0,
-        "top_p": 1.0,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": _user_message(content, context)},
-        ],
-        "response_format": {
-            "type": "json_schema",
-            "json_schema": {
-                "name": "iea_wind_page_extraction",
-                "strict": True,
-                "schema": schema or EXTRACTION_SCHEMA,
-            },
+        "max_tokens": MAX_OUTPUT_TOKENS,
+        "system": SYSTEM_PROMPT,
+        "messages": [{"role": "user", "content": _user_message(content, context)}],
+        "output_config": {
+            "effort": EFFORT,
+            "format": {"type": "json_schema", "schema": schema or EXTRACTION_SCHEMA},
         },
     }
 
@@ -808,28 +948,47 @@ def extract(
     try:
         import httpx
 
-        from harvest import USER_AGENT
-
         with httpx.Client(timeout=REQUEST_TIMEOUT) as client:
             response = client.post(
-                f"{base}/chat/completions",
+                f"{base}/v1/messages",
                 json=body,
                 headers={
                     "Authorization": f"Bearer {credential}",
+                    "anthropic-version": API_VERSION,
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "User-Agent": USER_AGENT,
+                    "User-Agent": API_USER_AGENT,
                 },
             )
         if response.status_code != 200:
             STATS.failures += 1
             log.warning(
-                "inference returned HTTP %s; queueing the page (%s)",
+                "Claude's API returned HTTP %s; queueing the page (%s)",
                 response.status_code,
-                (response.text or "")[:200],
+                _error_message(response),
             )
             return None
-        message = response.json()["choices"][0]["message"]["content"]
+        payload = response.json()
+        stop_reason = payload.get("stop_reason")
+        if stop_reason != "end_turn":
+            # "refusal": a safety classifier declined (there is no fallback for
+            # this model). "max_tokens": the answer was cut off. Either way the
+            # JSON cannot be trusted, so the page queues for a human.
+            STATS.failures += 1
+            log.warning(
+                "the model stopped with %r%s; queueing the page",
+                stop_reason,
+                f" ({(payload.get('stop_details') or {}).get('category')})"
+                if stop_reason == "refusal"
+                else "",
+            )
+            return None
+        # A response can begin with thinking blocks: read the answer by type.
+        message = "".join(
+            str(block.get("text") or "")
+            for block in payload.get("content") or []
+            if block.get("type") == "text"
+        )
         page = PageExtraction.model_validate(json.loads(message))
     except ValidationError as exc:
         STATS.failures += 1
