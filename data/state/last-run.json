@@ -5,12 +5,12 @@
     "misses": 8
   },
   "dropped_dois": [],
-  "events_appended": 47,
-  "finished_at": "2026-12-07T15:26:47Z",
+  "events_appended": 45,
+  "finished_at": "2026-12-14T20:58:18Z",
   "harvest_version": "0.1.0",
   "inclusion": {
-    "direct": 623,
-    "none": 136
+    "direct": 634,
+    "none": 148
   },
   "max_records": 50,
   "notices": [
@@ -562,28 +562,28 @@
   "pending_extraction": 26,
   "records": {
     "pruned": 0,
-    "total": 759,
-    "unchanged": 715,
-    "written": 44
+    "total": 782,
+    "unchanged": 742,
+    "written": 40
   },
   "sources": {
     "crossref": {
-      "changed": 3,
+      "changed": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
-      "seen": 40,
-      "skipped_unchanged": 37
+      "seen": 20,
+      "skipped_unchanged": 20
     },
     "datacite": {
-      "changed": 15,
+      "changed": 12,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 50,
-      "skipped_unchanged": 35
+      "skipped_unchanged": 38
     },
     "github": {
       "changed": 26,
@@ -606,13 +606,13 @@
       "skipped_unchanged": 0
     },
     "osti": {
-      "changed": 1,
+      "changed": 3,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
-      "seen": 35,
-      "skipped_unchanged": 34
+      "seen": 36,
+      "skipped_unchanged": 33
     },
     "wdh": {
       "changed": 0,
@@ -626,16 +626,16 @@
       "skipped_unchanged": 0
     },
     "zenodo": {
-      "changed": 2,
+      "changed": 4,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 50,
-      "skipped_unchanged": 48
+      "skipped_unchanged": 46
     }
   },
-  "started_at": "2026-12-07T15:24:43Z",
+  "started_at": "2026-12-14T20:55:18Z",
   "unmapped_licenses": [
     {
       "identity_key": "10.1002/we.1588",
@@ -746,6 +746,11 @@
       "identity_key": "github|Energinet-SimTools/MTB",
       "license_raw": "NOASSERTION",
       "name": "github-energinet-simtools-mtb"
+    },
+    {
+      "identity_key": "github|Matt1365/wind-blade-erosion-aep",
+      "license_raw": "NOASSERTION",
+      "name": "github-matt1365-wind-blade-erosion-aep"
     },
     {
       "identity_key": "github|awab-99/rns-hybrid-planning",

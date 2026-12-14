@@ -6,11 +6,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Sanchez-Gomez, Miguel\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Carmo, Lucas\",\"orcid\":\"0000-0001-8744-1391\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Churchfield, Matthew\",\"orcid\":\"0000-0001-9906-7288\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Jonkman, Jason\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Lundquist, Julie\",\"orcid\":\"0000-0001-5490-2702\"}]"
+      "value": "[{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States). National Wind Technology Center\",\"name\":\"Sanchez-Gomez, Miguel\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States). National Wind Technology Center\",\"name\":\"Carmo, Lucas\",\"orcid\":\"0000-0001-8744-1391\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States). National Wind Technology Center\",\"name\":\"Churchfield, Matthew\",\"orcid\":\"0000-0001-9906-7288\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States). National Wind Technology Center\",\"name\":\"Jonkman, Jason\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States). National Wind Technology Center; Johns Hopkins Univ., Baltimore, MD (United States)\",\"name\":\"Lundquist, Julie K.\",\"orcid\":\"0000-0001-5490-2702\"}]"
     },
     {
       "key": "container",
-      "value": "Journal of Physics: Conference Series"
+      "value": "Journal of Physics. Conference Series"
     },
     {
       "key": "doi",
@@ -38,7 +38,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-10-12T12:21:00Z"
+      "value": "2026-12-14T20:56:15Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +50,11 @@
     },
     {
       "key": "published_date",
-      "value": "2026-05-28"
+      "value": "2026-05-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
     },
     {
       "key": "related_identifiers",
@@ -74,7 +78,7 @@
     },
     {
       "key": "source_key",
-      "value": "2026-10-10T05:00:18Z~m2"
+      "value": "2026-12-11T11:11:14Z~m2"
     },
     {
       "key": "source_system",
@@ -100,7 +104,7 @@
   "groups": [],
   "license_id": "notspecified",
   "name": "doi-10-1088-1742-6596-3224-2-022051",
-  "notes": "Deploying wind turbines in regions prone to tropical cyclones presents engineering challenges from intense winds, turbulence, and rapidly evolving boundary-layer conditions in intense storms that may not be well captured in current design standards. Accurate characterization of these conditions at turbine-relevant heights is essential for improving turbine resilience. In this study, we apply high-resolution (...deltax = 10 m) large-eddy simulations (LES) of Hurricane Laura (2020) to resolve microscale wind fields and assess associated wind turbine loads throughout the storm's passage. The LES-generated wind fields are used as inflow for aeroelastic turbine simulations to examine structural responses under extreme conditions. Results reveal marked temporal and spatial variability in mean wind, turbulence intensity, and vertical structure at turbine heights, producing correspondingly large variations in structural loads. The most severe hub-height winds occur in the northeast quadrant relative to the storm center (r &gt; 0), thereby generating the largest loads on the turbine structure. Overall, this study demonstrates the value of LES for resolving hurricane wind fields during historical events, enabling wind turbine load estimation during extreme storm environments.",
+  "notes": "Abstract Deploying wind turbines in regions prone to tropical cyclones presents engineering challenges from intense winds, turbulence, and rapidly evolving boundary-layer conditions in intense storms that may not be well captured in current design standards. Accurate characterization of these conditions at turbine-relevant heights is essential for improving turbine resilience. In this study, we apply high-resolution (∆ x = 10 m) large-eddy simulations (LES) of Hurricane Laura (2020) to resolve microscale wind fields and assess associated wind turbine loads throughout the storm’s passage. The LES-generated wind fields are used as inflow for aeroelastic turbine simulations to examine structural responses under extreme conditions. Results reveal marked temporal and spatial variability in mean wind, turbulence intensity, and vertical structure at turbine heights, producing correspondingly large variations in structural loads. The most severe hub-height winds occur in the northeast quadrant relative to the storm center ( ȓ &gt; 0), thereby generating the largest loads on the turbine structure. Overall, this study demonstrates the value of LES for resolving hurricane wind fields during historical events, enabling wind turbine load estimation during extreme storm environments.",
   "owner_org": "unattributed",
   "private": false,
   "resources": [
@@ -127,6 +131,6 @@
       "name": "turbulence"
     }
   ],
-  "title": "Long-Duration Large-Eddy Simulations of Historical Hurricanes for Structural Design Load Assessments",
+  "title": "Long-duration large-eddy simulations of historical hurricanes for structural design load assessments",
   "url": "https://www.osti.gov/biblio/17151976"
 }

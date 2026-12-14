@@ -1,0 +1,131 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-14T20:57:20Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|mengtaowu/awesome-earthquake-engineering-ssi"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T20:57:20Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "MIT"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-12"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "mengtaowu/awesome-earthquake-engineering-ssi"
+    },
+    {
+      "key": "source_key",
+      "value": "694ea3d8ee665507e4e8305790876e22e830258d::f17d25afbff37d9a~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/mengtaowu/awesome-earthquake-engineering-ssi"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/mengtaowu/awesome-earthquake-engineering-ssi\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "mit",
+  "name": "github-mengtaowu-awesome-earthquake-engineering-ssi",
+  "notes": "Curated bilingual (EN/ZH) list of strong-motion databases, 3D seismic wavefield solvers, site-response &amp; soil–structure interaction (SSI) toolkits, wind-turbine benchmarks &amp; physics-guided AI.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/mengtaowu/awesome-earthquake-engineering-ssi"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "awesome"
+    },
+    {
+      "name": "awesome-list"
+    },
+    {
+      "name": "computational-seismology"
+    },
+    {
+      "name": "earthquake-engineering"
+    },
+    {
+      "name": "ground-motion"
+    },
+    {
+      "name": "soil-structure-interaction"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "mengtaowu/awesome-earthquake-engineering-ssi",
+  "url": "https://github.com/mengtaowu/awesome-earthquake-engineering-ssi"
+}

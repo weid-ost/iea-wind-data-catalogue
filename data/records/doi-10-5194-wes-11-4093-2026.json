@@ -1,0 +1,129 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Bodini, Nicola\",\"orcid\":\"0000-0002-2550-9853\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Abraham, Aliza\",\"orcid\":\"0000-0002-6584-3661\"},{\"affiliation\":\"WSP\",\"name\":\"Doubrawa, Paula\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Letizia, Stefano\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Lundquist, Julie\",\"orcid\":\"0000-0001-5490-2702\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Moriarty, Patrick\",\"orcid\":\"0000-0001-7122-5993\"},{\"affiliation\":\"General Electric\",\"name\":\"Scott, Ryan\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy Science"
+    },
+    {
+      "key": "doi",
+      "value": "10.5194/wes-11-4093-2026"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-14T20:56:14Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5194/wes-11-4093-2026"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:\"IEA Wind\", which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T20:56:14Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-11-03"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"17431658\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NLR/JA-5000-98481\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/17431658\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NLR/JA-5000-98481"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "17431658"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-12-12T05:00:14Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/17431658"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/17431658\",\"https://www.osti.gov/pages/biblio/17431658\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-5194-wes-11-4093-2026",
+  "notes": "Wind turbine wakes significantly reduce downstream performance, yet accurately modeling their sensitivity to atmospheric stability and terrain remains a challenge. To address this, the International Energy Agency Wind Technology Collaboration Programme Task 57 launched a new wind farm wake benchmark leveraging high-resolution observations from the American WAKE experimeNt (AWAKEN). This paper, Part 1 of a two-part series, details the observational dataset and the selection of 24 August 2023 as the case study for the benchmark. This date was selected for its canonical diurnal cycle, which features a low-level jet with strong nocturnal stratification and high turbulence during the daytime. Analysis of the observational data reveals that despite the relatively simple terrain, interactions between the low-level jet and topography drove significant spatial variability in wind flow, leading to turbine power differences of up to 80 % across the considered wind farm. These findings demonstrate that a single vertical profile is insufficient to characterize wind plant inflow even in moderately complex terrain and that terrain-induced flow modifications can outweigh wake losses under stable stratification. The observed conditions documented here, together with the openly released dataset, constitute a unique multi-scale reference case for wake model validation at a large operating wind plant and provide the foundation for the modeling performance evaluation presented in the companion Part 2 paper.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/17431658"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "benchmark"
+    },
+    {
+      "name": "endura"
+    },
+    {
+      "name": "wake-modeling"
+    }
+  ],
+  "title": "The AWAKEN Wind Farm Benchmark - Part 1: Observed Conditions",
+  "url": "https://www.osti.gov/biblio/17431658"
+}

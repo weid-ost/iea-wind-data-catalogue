@@ -26,7 +26,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-07T15:25:55Z"
+      "value": "2026-12-14T20:57:25Z"
     },
     {
       "key": "license_mapped",
@@ -46,7 +46,7 @@
     },
     {
       "key": "published_date",
-      "value": "2026-12-06"
+      "value": "2026-12-12"
     },
     {
       "key": "publisher",
@@ -66,7 +66,7 @@
     },
     {
       "key": "source_key",
-      "value": "2c5ce208a3c503f0d7661af621392095c38fb520:v0.1.1:91d87b28484c4b27~m2"
+      "value": "7dda7fa803eb142273bb3d526d35f88099b8683f:v0.2.0:cc581996e1a3659f~m2"
     },
     {
       "key": "source_system",
@@ -103,8 +103,8 @@
     },
     {
       "format": "release",
-      "name": "Release v0.1.1",
-      "url": "https://github.com/ishaibu/freqresponse-screen/releases/tag/v0.1.1"
+      "name": "Release v0.2.0",
+      "url": "https://github.com/ishaibu/freqresponse-screen/releases/tag/v0.2.0"
     }
   ],
   "state": "active",
@@ -114,6 +114,9 @@
     },
     {
       "name": "battery-storage"
+    },
+    {
+      "name": "fast-frequency-response"
     },
     {
       "name": "frequency-response"
@@ -146,7 +149,7 @@
       "name": "screening-tool"
     },
     {
-      "name": "sola"
+      "name": "solar"
     },
     {
       "name": "ufls"
@@ -160,5 +163,5 @@
   ],
   "title": "ishaibu/freqresponse-screen",
   "url": "https://github.com/ishaibu/freqresponse-screen",
-  "version": "v0.1.1"
+  "version": "v0.2.0"
 }

@@ -1,0 +1,161 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-14T20:57:26Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|emadroshandel/Hybrid_Energy_System"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T20:57:26Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "GPL-3.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-11-02"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "emadroshandel/Hybrid_Energy_System"
+    },
+    {
+      "key": "source_key",
+      "value": "262a127771a8dac31083da275e504d31b7265cd8:V0.1.0:15e62874b37add04~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/emadroshandel/Hybrid_Energy_System"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/emadroshandel/Hybrid_Energy_System\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "gpl-3.0",
+  "name": "github-emadroshandel-hybrid_energy_system",
+  "notes": "Multi-objective sizing of hybrid renewable energy systems. PV, wind, storage, diesel and grid dispatched hour by hour over a full year, returning a Pareto front rather than a single design. Python, standard library only, runs in the browser.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/emadroshandel/Hybrid_Energy_System"
+    },
+    {
+      "format": "release",
+      "name": "Release V0.1.0",
+      "url": "https://github.com/emadroshandel/Hybrid_Energy_System/releases/tag/V0.1.0"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "battery-storage"
+    },
+    {
+      "name": "diesel-generator"
+    },
+    {
+      "name": "energy-storage"
+    },
+    {
+      "name": "energy-system-optimization"
+    },
+    {
+      "name": "hybrid-energy-system"
+    },
+    {
+      "name": "microgrid"
+    },
+    {
+      "name": "multi-objective-optimization"
+    },
+    {
+      "name": "off-grid"
+    },
+    {
+      "name": "pareto-front"
+    },
+    {
+      "name": "power-systems"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "sizing"
+    },
+    {
+      "name": "solar-energy"
+    },
+    {
+      "name": "techno-economic-analysis"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "emadroshandel/Hybrid_Energy_System",
+  "url": "https://github.com/emadroshandel/Hybrid_Energy_System",
+  "version": "V0.1.0"
+}

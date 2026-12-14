@@ -1,0 +1,121 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"ZeroNexus\",\"family\":\"Fagan\",\"given\":\"Edward\",\"name\":\"Fagan, Edward\"},{\"affiliation\":\"Microsoft (Ireland)\",\"family\":\"O'Brien\",\"given\":\"Gareth\",\"name\":\"O'Brien, Gareth\"},{\"affiliation\":\"ServusNet Informatics (Ireland)\",\"family\":\"Farren\",\"given\":\"Des\",\"name\":\"Farren, Des\"},{\"affiliation\":\"Pacific Northwest National Laboratory\",\"family\":\"Thrasher\",\"given\":\"Bridget\",\"name\":\"Thrasher, Bridget\",\"orcid\":\"0000-0002-3961-1971\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.24967940"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-14T20:55:42Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.24967940"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T20:55:42Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-08"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.24967939\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.24967940"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-12-08T08:21:24Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.24967940"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.24967940\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-24967940",
+  "notes": "This report presents a methodology for analysing the impact of digitalisation on workers’ skills. Digitalisation is a process for using data and digital technologies to improve existing processes or develop new processes, products and services. What digital technologies ultimately offer is a new set of tools for workers to interface with, and the workers’ skills and abilities with these tools is a fundamental factor in the effectiveness and success of any digitalisation initiative. The methodology developed in this report aims to identify the ways skillsets change when digital technologies are introduced into an existing process. This approach may be used to help map existing workflows, roles and skillsets to support the introduction of new digital technologies, or in identifying the root causes of issues with existing digitalisation initiatives.\n\nThis report also demonstrates the new methodology on a case study on the introduction of a new digital technology applied to the data flows feeding into the wind resource assessment process. The case study investigates the application of a standardised metadata model (the IEA Wind Task 43 WRA Data Model) for metadata that describes the installation of the met masts, anemometers and LiDAR systems that are used to capture wind velocity time-series data. The metadata described by the model includes variables like the geometry, location, orientation and specifications for the various instrumentation. The study is based on information collected from an interview with experts in wind resource assessment.\n\nThe output of the methodology is a description of the changes to both the wind energy domain skills and the digital skills required of wind energy analysts involved in wind resource assessment. The study finds that introducing the data model shifts a portion of the wind analyst’s tasks from collecting to validating data. Instead of reconciling emails and reports, the analyst applies automatic quality checks to the instrumentation data. This requires digital skills in data validation and the use of tools that ensure data quality. However, wind energy domain fluency remains crucial as the underlying interpretation of the wind data is unaffected. The introduction of the data model may also redistribute certain skills among stakeholders. Upstream roles, such as the instrumentation installer, may require reskilling/upskilling in data capture and verification methods to ensure metadata is captured correctly initially. The skills profile across the data lifecycle then shifts between roles rather reducing in overall scope, the redistribution may better align the skills and core roles.\n\nThis work was done as part of IEA Wind Task 43 on Digitalisation in Wind Energy.",
+  "owner_org": "pnnl",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [
+    {
+      "name": "digital-technology"
+    },
+    {
+      "name": "wind-power"
+    },
+    {
+      "name": "workforce"
+    }
+  ],
+  "title": "A Methodology for Digital Skills Gap Analysis in Wind Energy Applied to Wind Resource Assessment Data Management",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.24967940"
+}

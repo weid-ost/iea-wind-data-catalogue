@@ -26,7 +26,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-07T15:25:46Z"
+      "value": "2026-12-14T20:57:34Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "Apache-2.0"
     },
     {
       "key": "lifecycle_state",
@@ -58,7 +66,7 @@
     },
     {
       "key": "source_key",
-      "value": "21fff650e25bf365b9de85053c6860308c842607::fdb8950058637db7~m2"
+      "value": "bb5776522a7dd77bdd94c252e49e19a7826c358f::66e5d3995e21d22f~m2"
     },
     {
       "key": "source_system",
@@ -82,7 +90,7 @@
     }
   ],
   "groups": [],
-  "license_id": "notspecified",
+  "license_id": "apache",
   "name": "github-wasif1024-windops-ai",
   "notes": "Enterprise Agentic AI platform for wind farm operations and predictive maintenance, combining multi-agent orchestration, deterministic safety controls, auditable decision workflows, and human approval for high-impact actions. Advisory-only; synthetic data.",
   "owner_org": "unattributed",
