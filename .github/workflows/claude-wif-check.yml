@@ -1,0 +1,74 @@
+# TEMPORARY — delete before merging the claude-wif branch (#17).
+#
+# Proves, from this branch, that GitHub Actions can obtain a short-lived Claude
+# token through Workload Identity Federation (no stored secret) and make one
+# tiny call to claude-haiku-5-5. The harvest itself reads the four IDs from
+# repository variables; they are written inline here only because this file is
+# throwaway. They are identifiers, not secrets: without a GitHub-signed token
+# from a run this rule accepts, they grant nothing.
+#
+# Each successful run sends Claude one billed message (a fraction of a cent).
+name: claude-wif-check
+
+on:
+  push:
+    branches: [claude-wif]
+    paths: [.github/workflows/claude-wif-check.yml]
+
+permissions: {}
+
+jobs:
+  exchange-and-call:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write # lets the runner request a GitHub OIDC token
+    env:
+      ANTHROPIC_FEDERATION_RULE_ID: fdrl_01ERuvAk5hiNGjMQ1QNuQjU1
+      ANTHROPIC_ORGANIZATION_ID: 55ec5fb6-c888-4217-af50-8ed4bdfa144f
+      ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01R92arnorayFzCTzeXXQmyF
+      ANTHROPIC_WORKSPACE_ID: wrkspc_01WedhD7LbLkXJtCQyHd6TWr
+    steps:
+      - name: Exchange a GitHub OIDC token for a Claude token, then call Haiku
+        run: |
+          set -euo pipefail
+
+          # 1. GitHub's signed identity token for this run, audience = Anthropic.
+          jwt=$(curl -sSf -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=https%3A%2F%2Fapi.anthropic.com" | jq -r .value)
+          echo "::add-mask::${jwt}"
+
+          # 2. The exchange. A refusal is a 401 "Authentication failed"; the
+          #    Console's authentication history for the rule says why.
+          body=$(jq -n --arg a "$jwt" \
+            --arg r "$ANTHROPIC_FEDERATION_RULE_ID" --arg o "$ANTHROPIC_ORGANIZATION_ID" \
+            --arg s "$ANTHROPIC_SERVICE_ACCOUNT_ID" --arg w "$ANTHROPIC_WORKSPACE_ID" \
+            '{grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: $a,
+              federation_rule_id: $r, organization_id: $o, service_account_id: $s, workspace_id: $w}')
+          status=$(curl -sS -o exchange.json -w '%{http_code}' https://api.anthropic.com/v1/oauth/token \
+            -H 'content-type: application/json' --data "$body")
+          if [ "$status" != 200 ]; then
+            echo "::error::token exchange refused: HTTP ${status}"
+            jq . exchange.json || cat exchange.json
+            exit 1
+          fi
+          access=$(jq -r .access_token exchange.json)
+          echo "::add-mask::${access}"
+          echo "token exchange OK; the Claude token lasts $(jq -r .expires_in exchange.json) s"
+          rm -f exchange.json
+
+          # 3. One tiny call. No sampling parameters (they are a 400 on this
+          #    API version); read the text block by type, not by position.
+          status=$(curl -sS -o reply.json -w '%{http_code}' https://api.anthropic.com/v1/messages \
+            -H "authorization: Bearer ${access}" \
+            -H 'anthropic-version: 2026-10-21' \
+            -H 'content-type: application/json' \
+            --data '{"model": "claude-haiku-5-5", "max_tokens": 1024,
+                     "output_config": {"effort": "low"},
+                     "messages": [{"role": "user", "content": "Reply with the single word: ready"}]}')
+          if [ "$status" != 200 ]; then
+            echo "::error::Messages API call failed: HTTP ${status}"
+            jq . reply.json || cat reply.json
+            exit 1
+          fi
+          jq '{model, stop_reason, reply: ([.content[] | select(.type == "text") | .text] | join("")), usage}' reply.json
