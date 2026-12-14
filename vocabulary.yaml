@@ -385,6 +385,14 @@ terms:
       merged-away record is retained and stays citable at its own URL — it is
       hidden from the listings, never deleted.
 
+  - name: suppressed-record
+    label: Removed from the listings
+    definition: >-
+      A record a curator took out of the catalogue's listings, with the reason
+      stated on its page — most often because it was picked up by mistake and is
+      not IEA Wind work. It is retained and stays citable at its own URL; it is
+      hidden from the listings, never deleted, and the decision can be reversed.
+
   - name: inclusion-basis
     label: Why this is in the catalogue
     definition: >-

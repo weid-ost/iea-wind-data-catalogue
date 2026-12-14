@@ -25,6 +25,7 @@ import Pagination from '../../components/Pagination.astro';
 import Panel from '../../components/Panel.astro';
 import MergedBanner from '../../components/MergedBanner.astro';
 import OutOfScopeBanner from '../../components/OutOfScopeBanner.astro';
+import SuppressedBanner from '../../components/SuppressedBanner.astro';
 import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
 import ResourceTypeBadge from '../../components/ResourceTypeBadge.astro';
 import RecordCard from '../../components/RecordCard.astro';
@@ -323,6 +324,22 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
             },
           ]}
         />
+      </div>
+
+      <div class="case">
+        <h3>Suppressed banner — removed from the listings by a curator</h3>
+        <p class="secondary">
+          What a visitor sees on a record a curator suppressed, as against one
+          the reconciler merged away. The reason is the curator's, verbatim; the
+          annotation replay refuses a suppression without one. The second case
+          is the fallback for a record suppressed before that rule existed.
+        </p>
+        <div class="stack">
+          <SuppressedBanner
+            reason={'Not IEA Wind work. The iea-wind.org Task 43 publications page listed this DOI against "e-WindLidar Toolbox", but the DOI belongs to an unrelated work. The page has since been corrected to 10.5281/zenodo.3923537.'}
+          />
+          <SuppressedBanner />
+        </div>
       </div>
 
       <div class="case">

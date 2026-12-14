@@ -25,6 +25,9 @@ annotations:
 
   - local:
       suppressed: true
+      suppressed_reason: >-
+        A duplicate created when the title was corrected upstream; the
+        corrected record is the one listed.
     note: >-
       superseded by the concept-DOI record after the title was corrected
       upstream; retained and citable, removed from listings

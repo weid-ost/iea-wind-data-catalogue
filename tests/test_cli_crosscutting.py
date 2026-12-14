@@ -63,7 +63,7 @@ class TestAnnotationsVerb:
     def test_dry_run_writes_nothing(self, repo: Path, capsys) -> None:  # noqa: ANN001
         seed(repo)
         write_annotation(repo, {
-            "identity_key": KEY, "annotations": [{"local": {"suppressed": True}}],
+            "identity_key": KEY, "annotations": [{"local": {"suppressed": True, "suppressed_reason": "noise"}}],
         })
         assert main(["--root", str(repo), "annotations", "--dry-run"]) == 0
         assert "would apply 1" in capsys.readouterr().out
@@ -76,7 +76,7 @@ class TestAnnotationsVerb:
         write_annotation(repo, {
             "identity_key": KEY,
             "source": {"title": "a title I would prefer"},
-            "annotations": [{"local": {"suppressed": True}}],
+            "annotations": [{"local": {"suppressed": True, "suppressed_reason": "noise"}}],
         })
         assert main(["--root", str(repo), "annotations"]) == 1
         assert "never edited" in capsys.readouterr().err

@@ -573,6 +573,10 @@
           "value": "[{\"label\":\"Catalogued as 10.5281/zenodo.9000021\",\"url\":\"https://zenodo.org/records/9000022\"}]"
         },
         {
+          "key": "merged_into",
+          "value": "10.5281/zenodo.9000021"
+        },
+        {
           "key": "provenance",
           "value": "{\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
         },

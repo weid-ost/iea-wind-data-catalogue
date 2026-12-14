@@ -109,6 +109,14 @@ export const isWithdrawn = (pkg: CkanPackage): boolean =>
 
 export const isSuppressed = (pkg: CkanPackage): boolean => boolExtra(pkg, 'suppressed');
 
+/** Suppressed by the reconciler: the losing half of a merge (ADR-0041). */
+export const isMergedAway = (pkg: CkanPackage): boolean =>
+  isSuppressed(pkg) && Boolean(extra(pkg, 'merged_into'));
+
+/** Suppressed by a curator, for the stated reason, rather than by a merge. */
+export const isCuratorSuppressed = (pkg: CkanPackage): boolean =>
+  isSuppressed(pkg) && !isMergedAway(pkg);
+
 /**
  * Why this record is in the catalogue: `direct`, `cites`, `cited-by`, or
  * `none` (ADR-0043). Always present on a record the current harvest wrote.

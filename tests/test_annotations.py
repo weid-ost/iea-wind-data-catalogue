@@ -144,7 +144,7 @@ class TestParsing:
         write_annotation(
             repo / "data" / "annotations",
             "b-good.yaml",
-            {"identity_key": KEY, "annotations": [{"local": {"suppressed": True}}]},
+            {"identity_key": KEY, "annotations": [{"local": {"suppressed": True, "suppressed_reason": "noise"}}]},
         )
         errors: list[str] = []
         loaded = load_annotations(repo / "data" / "annotations", root=repo, errors=errors)
@@ -206,7 +206,7 @@ class TestIdempotence:
     def test_dry_run_writes_nothing(self, repo: Path, events_dir: Path) -> None:
         seed_scrape(events_dir)
         write_annotation(repo / "data" / "annotations", "s.yaml", {
-            "identity_key": KEY, "annotations": [{"local": {"suppressed": True}}],
+            "identity_key": KEY, "annotations": [{"local": {"suppressed": True, "suppressed_reason": "noise"}}],
         })
         result = apply_annotations(repo / "data" / "annotations", events_dir, root=repo, dry_run=True)
         assert len(result.applied) == 1
@@ -442,7 +442,10 @@ class TestWhatACuratorMayAssert:
             ("access_status", "open"),
             ("curator_notes", [{"field": "license_id", "note": "looks wrong"}]),
             ("links", [{"url": "https://example.org/x", "label": "x"}]),
-            ("suppressed", True),
+            # suppressed: true alone is refused (no reason); see
+            # test_a_suppression_without_a_reason_is_refused.
+            ("suppressed", False),
+            ("suppressed_reason", "not IEA Wind work"),
             ("owner_org", "dtu"),
         ],
     )
@@ -473,6 +476,23 @@ class TestWhatACuratorMayAssert:
         )
         with pytest.raises(AnnotationError, match="organizations.yaml"):
             load_annotation_file(path, root=repo)
+
+    def test_a_suppression_without_a_reason_is_refused(self, repo: Path) -> None:
+        """The record page quotes the reason; "hidden" with nothing after it is not one."""
+        for local in ({"suppressed": True}, {"suppressed": True, "suppressed_reason": "  "}):
+            path = write_annotation(
+                repo / "data" / "annotations", "bad.yaml",
+                {"identity_key": KEY, "annotations": [{"local": local}]},
+            )
+            with pytest.raises(AnnotationError, match="suppressed_reason"):
+                load_annotation_file(path, root=repo)
+
+    def test_lifting_a_suppression_needs_no_reason(self, repo: Path) -> None:
+        path = write_annotation(
+            repo / "data" / "annotations", "ok.yaml",
+            {"identity_key": KEY, "annotations": [{"local": {"suppressed": False}}]},
+        )
+        assert load_annotation_file(path, root=repo)
 
     def test_what_a_curator_sets_is_badged_as_a_curator_assertion(
         self, repo: Path, events_dir: Path
