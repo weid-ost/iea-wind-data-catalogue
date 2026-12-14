@@ -204,6 +204,72 @@ class TestEveryPageFixture:
 
 
 # ---------------------------------------------------------------------------
+# iea-15 — a followed link that serves a document is a gap, not a crash (F7)
+# ---------------------------------------------------------------------------
+
+
+class TestALinkedDocumentIsNeverParsed:
+    fixture = load("iea-15-linked-pdf")
+
+    def served(self) -> dict[str, str]:
+        document, nxt = self.fixture["linked_document"], self.fixture["next_task_page"]
+        return {
+            self.fixture["page_url"]: html(self.fixture),
+            document["url"]: (FIXTURES / document["raw"]).read_text(encoding="utf-8"),
+            nxt["url"]: (FIXTURES / nxt["raw"]).read_text(encoding="utf-8"),
+        }
+
+    def test_the_pdf_is_a_recorded_gap_and_the_crawl_goes_on(
+        self, repo: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setenv("HARVEST_ROOT", str(repo))
+        document, nxt = self.fixture["linked_document"], self.fixture["next_task_page"]
+        server = PageServer(self.served())
+        doi = nxt["expected_dois"][0]
+        adapter = adapter_for(
+            server,
+            Resolver(crossref={doi: {"message": {"DOI": doi, "title": ["ok"]}}}),
+            task_pages=[
+                {"iea_task": self.fixture["iea_task"], "url": self.fixture["page_url"]},
+                {"iea_task": nxt["iea_task"], "url": nxt["url"]},
+            ],
+            follow_publication_links=True,
+        )
+
+        observations = list(adapter.harvest(max_records=5))
+
+        assert document["url"] not in server.requested, "a document link is never followed"
+        assert nxt["url"] in server.requested, "the crawl reached the page after Task 49"
+        assert [o.source_id for o in observations] == nxt["expected_dois"]
+        gaps = [n for n in adapter.notices if n["type"] == document["expected_notice_type"]]
+        assert [(n["url"], n["pdfs"]) for n in gaps] == [
+            (self.fixture["page_url"], [document["url"]])
+        ], "the page that links the PDF records it as a coverage gap (iea-11)"
+        assert read_pending(repo / "data" / "state") == [], "a document is never queued"
+
+    def test_a_document_fetched_anyway_is_a_gap_not_a_crash(
+        self, repo: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """A document served without its suffix is caught by its type in ``_read``."""
+        monkeypatch.setenv("HARVEST_ROOT", str(repo))
+        document = self.fixture["linked_document"]
+        adapter = adapter_for(PageServer(self.served()))
+
+        page = adapter._read(document["url"], self.fixture["iea_task"], trusted=False)
+
+        assert page is None
+        assert [(n["type"], n["url"]) for n in adapter.notices] == [
+            (document["expected_notice_type"], document["url"])
+        ]
+        assert read_pending(repo / "data" / "state") == [], "a document is never queued"
+
+    def test_main_text_never_parses_the_document(self) -> None:
+        document = self.fixture["linked_document"]
+        text = (FIXTURES / document["raw"]).read_text(encoding="utf-8")
+        assert main_text(text) == ""
+
+
+# ---------------------------------------------------------------------------
 # iea-01 — the record is built from the resolver, never from the page
 # ---------------------------------------------------------------------------
 
