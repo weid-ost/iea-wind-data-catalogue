@@ -17,6 +17,11 @@
  * arrives here learns where the catalogue actually lists this artifact — and
  * the evidence for the merge is in the event log, permanently, so it can be
  * shown or undone.
+ *
+ * The first link goes to the surviving record's page in this catalogue, which
+ * is what "listed here" means; the stored link to the artifact at its source
+ * comes second. Without `listedAs` (no page for the primary) only the source
+ * link is shown.
  */
 import Panel from './Panel.astro';
 import { safeHref } from '../safety.mjs';
@@ -26,8 +31,10 @@ import { termDefinition } from '../lib/vocabulary';
 interface Props {
   /** The cross-link the merge wrote onto this record, pointing at the primary. */
   links?: { url: string; label?: string }[];
+  /** The primary's page in this catalogue, resolved from `merged_into`. */
+  listedAs?: { href: string; title: string };
 }
-const { links = [] } = Astro.props;
+const { links = [], listedAs } = Astro.props;
 const target = links.find((link) => /^Catalogued as /.test(link.label ?? ''));
 const href = safeHref(target?.url);
 const label = target?.label?.replace(/^Catalogued as /, '');
@@ -40,10 +47,21 @@ const label = target?.label?.replace(/^Catalogued as /, '');
     <strong>version DOI</strong> and the other is the <strong>concept DOI</strong>,
     the identifier that always resolves to the latest version and is the one
     worth citing.
-    {href && (
+    {listedAs ? (
       <>
-        {' '}It is listed as <a href={href} rel="noopener external">{label ?? href}</a>.
+        {' '}It is listed here as <a href={listedAs.href}>{listedAs.title}</a>
+        {href && (
+          <>
+            {' '}(<a href={href} rel="noopener external">{label ?? href}</a> at the source)
+          </>
+        )}.
       </>
+    ) : (
+      href && (
+        <>
+          {' '}It is listed as <a href={href} rel="noopener external">{label ?? href}</a>.
+        </>
+      )
     )}
   </p>
   <p>
