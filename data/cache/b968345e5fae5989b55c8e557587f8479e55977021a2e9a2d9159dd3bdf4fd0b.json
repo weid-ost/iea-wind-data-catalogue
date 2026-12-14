@@ -1,0 +1,170 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.85,
+    "page_kind": 0.85,
+    "records": 0.5
+  },
+  "content_sha256": "f10c313777b5746d479ac76915d1e36016a6f689f3bbe3aabd921f376520ccc2",
+  "extracted_at": "2026-12-14T22:45:53Z",
+  "fields": {
+    "confidence": 0.85,
+    "is_record_bearing": true,
+    "notes": "KNOWN_DOIS entries carried markdown residue; the bare DOI substring before the link markup was emitted for each. Titles and dates are copied from the page. Authors are blank where the page gives none. The Aerosense title drops the page's 'Instrumentation and Measurement Systems:' section label. The two top technical reports have no DOI or date on the page. The Handbook entry is a linked reference rather than a listed output.",
+    "page_kind": "publication-list",
+    "records": [
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.5,
+        "container": null,
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "A guide to improving digital organisational culture in wind energy"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.5,
+        "container": null,
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "Evolving the wind energy sector towards frictionless and sustainable data usage"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Bangga, G.",
+          "Lutz, T."
+        ],
+        "confidence": 0.9,
+        "container": "Energy",
+        "doi": null,
+        "published_date": "2021",
+        "resource_kind": "publication",
+        "title": "Aerodynamic modeling of wind turbine loads exposed to turbulent inflow and validation with experimental data"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Bangga, G.",
+          "Parkinson, S.",
+          "Lutz, T."
+        ],
+        "confidence": 0.9,
+        "container": "IET Renewable Power Generation",
+        "doi": null,
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Utilizing high fidelity data into engineering model calculations for accurate wind turbine performance and load assessments under design load cases"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Geibel, M.",
+          "Bangga, G."
+        ],
+        "confidence": 0.9,
+        "container": "Energies",
+        "doi": null,
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Data Reduction and Reconstruction of Wind Turbine Wake Employing Data Driven Approaches"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Bangga, G."
+        ],
+        "confidence": 0.9,
+        "container": "Wind Turbine Aerodynamics Modeling Using CFD Approaches",
+        "doi": null,
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Consistency between Engineering Models and High Order Methods"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "M. Fredebohm"
+        ],
+        "confidence": 0.6,
+        "container": "Windeurope 2023",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Development of an aerodynamic measurement system for wind turbines"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Barber, S.",
+          "Deparday, J.",
+          "Marykovskiy, Y.",
+          "Chatzi, E.",
+          "Abdallah, I.",
+          "Duthé, G.",
+          "Magno, M.",
+          "Polonelli, T.",
+          "Fischer, R.",
+          "Müller, H."
+        ],
+        "confidence": 0.9,
+        "container": "Wind Energ. Sci.",
+        "doi": null,
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Development of a wireless, non-intrusive, MEMS-based pressure and acoustic measurement system for large-scale operating wind turbine blades"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Polonelli, T.",
+          "Deparday, J.",
+          "Abdallah, I.",
+          "Barber, S.",
+          "Chatzi, E.",
+          "Magno, M."
+        ],
+        "confidence": 0.7,
+        "container": "IEEE Instrumentation & Measurement Magazine",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Aerosense: A Wireless, Non-Intrusive, Flexible, and MEMS-Based Aerodynamic and Acoustic Measurement System for Operating Wind Turbines"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Marykovskiy, Y.",
+          "Deparday, J.",
+          "Abdallah, I.",
+          "Barber, S."
+        ],
+        "confidence": 0.9,
+        "container": "Gdańsk University of Technology",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "dataset",
+        "title": "AeroSense Measurements: Aventa AV-7 Taggenberg Winter 2022-2023 Campaign (1–)"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.6,
+        "container": "Springer Nature Switzerland AG",
+        "doi": "10.1007/978-3-030-05455-7",
+        "published_date": "Summer 2022",
+        "resource_kind": "publication",
+        "title": "Handbook of Wind Energy Aerodynamics"
+      }
+    ]
+  },
+  "key": "b968345e5fae5989b55c8e557587f8479e55977021a2e9a2d9159dd3bdf4fd0b",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

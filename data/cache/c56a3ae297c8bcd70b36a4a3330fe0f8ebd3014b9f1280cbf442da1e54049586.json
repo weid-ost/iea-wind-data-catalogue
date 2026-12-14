@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.35,
+    "page_kind": 0.35,
+    "records": 0.35
+  },
+  "content_sha256": "ce27630d9252002e7a6f8625e1cebbcd606199c5a3a006933cf990bf5f635f2f",
+  "extracted_at": "2026-12-14T22:45:27Z",
+  "fields": {
+    "confidence": 0.35,
+    "is_record_bearing": false,
+    "notes": "The page is the Task 44 publications section, but the supplied text lists no publications. It contains only navigation, a pointer to meeting minutes, and a link to an external wiki. No DOIs were supplied, and no records were emitted.",
+    "page_kind": "publication-list",
+    "records": []
+  },
+  "key": "c56a3ae297c8bcd70b36a4a3330fe0f8ebd3014b9f1280cbf442da1e54049586",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

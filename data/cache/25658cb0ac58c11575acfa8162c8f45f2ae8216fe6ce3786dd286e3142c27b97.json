@@ -1,0 +1,33 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.6,
+    "page_kind": 0.6,
+    "records": 0.6
+  },
+  "content_sha256": "ea8eb5ff41986680cc2e1ee0efad63856085ffe23174b1147768d2670c54fb68",
+  "extracted_at": "2026-12-14T22:45:16Z",
+  "fields": {
+    "confidence": 0.6,
+    "is_record_bearing": true,
+    "notes": "Page lists Task 42 publications; only one title is visible in the extracted text and no DOIs were supplied, so doi is null. Title boundary inferred from adjacent navigation text.",
+    "page_kind": "publication-list",
+    "records": [
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.6,
+        "container": null,
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "Task 42 Report: Procedures for Determining Risk of Failure and Preventive Maintenance"
+      }
+    ]
+  },
+  "key": "25658cb0ac58c11575acfa8162c8f45f2ae8216fe6ce3786dd286e3142c27b97",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

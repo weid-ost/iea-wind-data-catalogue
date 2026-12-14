@@ -1,0 +1,695 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.95,
+    "page_kind": 0.95,
+    "records": 0.6
+  },
+  "content_sha256": "ed00081fd3bc2c6dbed3515747fe59b8dc4035d915c785d13ace6e76e728d021",
+  "extracted_at": "2026-12-14T22:46:33Z",
+  "fields": {
+    "confidence": 0.95,
+    "is_record_bearing": true,
+    "notes": "KNOWN_DOIS was empty, so every doi is null. The Guillore et al. 2023 WESC 2023 entry appears twice on the page and is emitted once. Authors are kept as listed on the page without splitting.",
+    "page_kind": "publication-list",
+    "records": [
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Schmidt, H. et al."
+        ],
+        "confidence": 0.8,
+        "container": "Wind Energy Science Discussions",
+        "doi": null,
+        "published_date": "2025",
+        "resource_kind": "publication",
+        "title": "Noise Annoyance and Sound Quality Metrics for Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Petrick, K. et al."
+        ],
+        "confidence": 0.6,
+        "container": "JustWind4All",
+        "doi": null,
+        "published_date": "2025",
+        "resource_kind": "report",
+        "title": "Energy Read: Securing Local Support for Airborne Wind Energy Projects"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Fagan, Edward."
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "report",
+        "title": "Airborne Wind Energy Certification Roadmap"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Trevisi, L., & Croce, A."
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Given a wingspan, which windplane design maximizes power?."
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Kharbeet, A. et al."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Business Model Dynamics: A Longitudinal Study of Commercialization Approaches for Airborne Wind Energy Firms"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Hummel, M. et al."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Power Smoothing by Tether Force Control for Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Peschel, J. et al."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Kitepower Wind Energy: Insights from RWE’s Test Site Operations"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Kelly, M., Gaunaa, M., & McWilliam, M."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Atmospheric Event-Driven Loads for Rigid Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Kinsley."
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Standardisation and Certification Pathways for Airborne Wind Energy"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Coca-Tagarro, I."
+        ],
+        "confidence": 0.7,
+        "container": "DEM-AWE project",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "report",
+        "title": "Site Identification for Airborne Wind Energy: Ireland Case Study"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Coca-Tagarro, I."
+        ],
+        "confidence": 0.7,
+        "container": "DEM-AWE project",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "report",
+        "title": "Site Identification for Airborne Wind Energy: Netherlands Case Study"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Joshi, R., Trevisi, F."
+        ],
+        "confidence": 0.6,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "report",
+        "title": "Reference Economic Model for Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Joshi, S., Schmehl, R., & Kruijff, M."
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Power Curve Modelling of Fixed-Wing Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Schelbergen, P., & Schmehl, R."
+        ],
+        "confidence": 0.8,
+        "container": "Wind Energy Science",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Swinging Motion of a Kite: Implications for Aerodynamic Modelling"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Schmidt et al."
+        ],
+        "confidence": 0.8,
+        "container": "Energy Research & Social Science",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Community Acceptance of Airborne Wind Energy Versus Conventional Wind Farms"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Thoms, S., Petrick, K., & Carballo, J."
+        ],
+        "confidence": 0.7,
+        "container": "AWEC 2024",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Preparing Airborne Wind Energy Systems for Deployment: Policy and Regulatory Insights"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Mohammed, S. et al."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Fault-Tolerant Flight Control for Flexible Wing Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Mohammed, S., Busk, K. et al."
+        ],
+        "confidence": 0.8,
+        "container": "Journal of Guidance, Control, and Dynamics",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Large-Scale Reverse Pumping for Rigid-Wing Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Vertovec, T. et al."
+        ],
+        "confidence": 0.8,
+        "container": "Journal of Guidance, Control and Dynamics",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Safety-Aware Hybrid Control for Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Gaunaa, M."
+        ],
+        "confidence": 0.7,
+        "container": "AWEC 2024 (Book of Abstracts)",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Lifting-Line Aerodynamics for Airborne Wind Energy Wings"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Gaunaa, M. et al."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Improved Lifting-Line Aerodynamics for Airborne Wind Energy Applications"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Ranzinger, L. et al."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Frequency Response Modelling for Tethered Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Omoyele, O. et al."
+        ],
+        "confidence": 0.8,
+        "container": "Renewable and Sustainable Energy Reviews",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "High-Resolution Time Series for Energy System Modelling with Airborne Wind Energy"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Coutinho, P."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Life-Cycle Assessment of a Soft-Wing Airborne Wind Energy System in a Hybrid Power Plant"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Vos, D. et al."
+        ],
+        "confidence": 0.8,
+        "container": "Environmental Research: Energy",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Potential Role of Airborne and Floating Wind in the North Sea Energy Transition"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Petrick, K."
+        ],
+        "confidence": 0.7,
+        "container": "AWEC 2024 (Book of Abstracts)",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Policy and Regulatory Outlook for Airborne Wind Energy Deployment"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Schmidt et al."
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "How do residents perceive energy-producing kites? Comparing the community acceptance of an airborne wind energy system and a wind farm in Germany"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Bouman, R."
+        ],
+        "confidence": 0.8,
+        "container": "MSc Thesis, Delft University of Technology",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Aeroacoustics of Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Sommerfeld, M. Dorenkamper, J. De Schutter, C. Crawford."
+        ],
+        "confidence": 0.8,
+        "container": "Wind Energy Science",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Impact of wind profiles on ground-generation airborne wind energy system performance"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Thedens, P., Schmehl, R."
+        ],
+        "confidence": 0.8,
+        "container": "Energies",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "An Aero-Structural Model for Ram-Air Kite Simulations"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Trevisi et al."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Reﬁning the airborne wind energy system power equations with a vortex wake model"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Van Hagen, L., Petrick, K., Wilhelm, S., Schmehl, R."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Life Cycle Assessment of a Multi-Megawatt Airborne Wind Energy System"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Vos."
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "A whole-energy system perspective to floating wind turbines and airborne wind energy in The North Sea region"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Joshi, R., Kruijﬀ, M., Schmehl, R."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Value-Driven System Design of Utility-Scale Airborne Wind Energy"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Coca-Tarrago."
+        ],
+        "confidence": 0.7,
+        "container": "Deliverable Report",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "report",
+        "title": "Site Identification Analysis for AWE Devices. A case study in Germany."
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "De Schutter, J. Harzer, M. Diehl."
+        ],
+        "confidence": 0.7,
+        "container": "European Journal of Control",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Vertical Airborne Wind Energy Farms with High Power Density per Ground Area based on Multi-Aircraft Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "De Schutter, R. Leuthold, T. Bronnenmeyer, E. Malz, S Gros, M. Diehl."
+        ],
+        "confidence": 0.7,
+        "container": "Energies",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "software",
+        "title": "AWEbox: An Optimal Control Framework for Single- and Multi-Aircraft Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Eijkelhof, D., Buendía, G., Schmehl, R."
+        ],
+        "confidence": 0.8,
+        "container": "Energies",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Low- and High-Fidelity Aerodynamic Simulations of Box Wing Kites for Airborne Wind Energy Applications"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Guillore et al."
+        ],
+        "confidence": 0.7,
+        "container": "WESC 2023",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Eco-conscious design evaluation of Airborne Wind Energy Systems using Life Cycle Assessment"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Launer et al."
+        ],
+        "confidence": 0.7,
+        "container": "JustWind4All",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Europe-wide energy system scenarios for wind deployment areas"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Poland, J. A. W., Schmehl, R."
+        ],
+        "confidence": 0.8,
+        "container": "Energies",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Modelling Aeroelastic Deformation of Flexible Membrane Kites"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Porta Ko, A., Smidt, S., Schmehl, R., Mandru, M."
+        ],
+        "confidence": 0.8,
+        "container": "Energies",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Optimisation of a Multi-Element Airfoil for a Fixed-Wing Airborne Wind Energy System"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Reuchlin, S., Joshi, R., Schmehl, R."
+        ],
+        "confidence": 0.8,
+        "container": "Energies",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Hybrid Power Systems for Oﬀ-grid Applications Using Airborne Wind Energy"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Salma, V., Schmehl, R."
+        ],
+        "confidence": 0.8,
+        "container": "Energies",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Operation Approval for Commercial Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Cayon, O., Gaunaa, M., Schmehl, R."
+        ],
+        "confidence": 0.8,
+        "container": "Energies",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Fast Aeroelastic Model of a Leading-Edge Inﬂatable Kite"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Petrick, K., Houle, C."
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "report",
+        "title": "Safe Operation and Airspace Integration of Airborne Wind Energy Systems – White Paper of the AWE industry"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Candade, A."
+        ],
+        "confidence": 0.8,
+        "container": "Ph.D. Thesis",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Aero-structural Design and Optimisation of Tethered Composite Wings: Computational Methods for Initial Design of Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Guillore, E. et al."
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Eco-Conscious Design Evaluation of Airborne Wind Energy Systems using Life Cycle Assessment"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Bouman, N."
+        ],
+        "confidence": 0.7,
+        "container": "Msc Thesis",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Aeroacoustics of Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "BVG Associates on behalf of Airborne Wind Europe."
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": "September 2022",
+        "resource_kind": "report",
+        "title": "Getting airborne – the need to realise the benefits of airborne wind energy for net zero"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Eijkelhof, D., Schmehl, R."
+        ],
+        "confidence": 0.8,
+        "container": "Renewable Energy 196, 137–150",
+        "doi": null,
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Six-Degrees-of-Freedom Simulation Model for Future Multi-Megawatt Airborne Wind Energy Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Joshi, R., Terzi, D. v., Kruijff, M., Schmehl, R"
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Techno-economic analysis of power smoothing solutions for pumping airborne wind energy systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Schmidt, H."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "The Social Acceptance of Airborne Wind Energy: A Literature Review"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Thimm, L., Schelbergen, M., Bechtle, P., Schmehl, R."
+        ],
+        "confidence": 0.7,
+        "container": "In: the 9th international Airborne Wind Energy Conference (AWEC 2021) Book of Abstracts, 22-24 June 2022, Milan",
+        "doi": null,
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "The Airborne Wind Energy Resource Analysis Tool AWERA"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Petrick, K., van Hagen, L., Schmehl, R., Wilhelm, S."
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": "2021",
+        "resource_kind": "report",
+        "title": "Life-Cycle Assessment of an Airborne Wind Energy System, Interreg NWE – MegaAWE project"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Eijkelhof, D., Rapp, S., Fasel, U., Gaunaa, M., Schmehl, R."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2020",
+        "resource_kind": "publication",
+        "title": "Reference Design and Simulation Framework of a Multi-Megawatt Airborne Wind Energy System"
+      }
+    ]
+  },
+  "key": "cfe2b65b5079149a7a5fb45af2d89a9568e24d42a43bd3155d327c1e9c7bca30",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

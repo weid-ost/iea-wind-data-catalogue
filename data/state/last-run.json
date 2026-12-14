@@ -4,114 +4,52 @@
     "hits": 0,
     "misses": 8
   },
-  "dropped_dois": [],
-  "events_appended": 45,
-  "finished_at": "2026-12-14T20:58:18Z",
+  "dropped_dois": [
+    {
+      "context": "https://iea-wind.org/task47/t47-publications/",
+      "doi": "10.1016/j.energy.2021.120076](https://doi.org/10.1016/j.energy.2021.120076",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task47/t47-publications/",
+      "doi": "10.1049/rpg2.12649](https://doi.org/10.1049/rpg2.12649",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task47/t47-publications/",
+      "doi": "10.1063/9780735424111_008](https://doi.org/10.1063/9780735424111_008",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task47/t47-publications/",
+      "doi": "10.1109/mim.2023.10146566](https://doi.org/10.1109/mim.2023.10146566",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task47/t47-publications/",
+      "doi": "10.3390/en15103773](https://doi.org/10.3390/en15103773",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task47/t47-publications/",
+      "doi": "10.34808/ypae-8684](https://doi.org/10.34808/ypae-8684",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task47/t47-publications/",
+      "doi": "10.5194/wes-7-1383-2022](https://doi.org/10.5194/wes-7-1383-2022",
+      "reason": "did-not-resolve"
+    }
+  ],
+  "events_appended": 6,
+  "finished_at": "2026-12-14T22:46:38Z",
   "harvest_version": "0.1.0",
   "inclusion": {
     "direct": 634,
-    "none": 148
+    "none": 149
   },
   "max_records": 50,
   "notices": [
-    {
-      "detail": "no cache entry and no model available",
-      "source": "ieawind",
-      "type": "extraction_queued",
-      "url": "https://iea-wind.org/publications/"
-    },
-    {
-      "confidence": 0.0,
-      "detail": "classified other via pattern (unclassified: queued)",
-      "iea_task": "task-25",
-      "source": "ieawind",
-      "type": "page_not_record_bearing",
-      "url": "https://iea-wind.org/publications/"
-    },
-    {
-      "detail": "no cache entry and no model available",
-      "source": "ieawind",
-      "type": "extraction_queued",
-      "url": "https://iea-wind.org/task25-63/t25-63-publications/"
-    },
-    {
-      "confidence": 0.0,
-      "detail": "classified other via pattern (unclassified: queued)",
-      "iea_task": "task-25",
-      "source": "ieawind",
-      "type": "page_not_record_bearing",
-      "url": "https://iea-wind.org/task25-63/t25-63-publications/"
-    },
-    {
-      "detail": "no cache entry and no model available",
-      "source": "ieawind",
-      "type": "extraction_queued",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "confidence": 0.0,
-      "detail": "classified other via pattern (unclassified: queued)",
-      "iea_task": "task-41",
-      "source": "ieawind",
-      "type": "page_not_record_bearing",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "no cache entry and no model available",
-      "source": "ieawind",
-      "type": "extraction_queued",
-      "url": "https://iea-wind.org/task42/t42-publications/"
-    },
-    {
-      "confidence": 0.0,
-      "detail": "classified other via pattern (unclassified: queued)",
-      "iea_task": "task-42",
-      "source": "ieawind",
-      "type": "page_not_record_bearing",
-      "url": "https://iea-wind.org/task42/t42-publications/"
-    },
-    {
-      "detail": "no cache entry and no model available",
-      "source": "ieawind",
-      "type": "extraction_queued",
-      "url": "https://iea-wind.org/task44/t44-publications/"
-    },
-    {
-      "confidence": 0.0,
-      "detail": "classified other via pattern (unclassified: queued)",
-      "iea_task": "task-44",
-      "source": "ieawind",
-      "type": "page_not_record_bearing",
-      "url": "https://iea-wind.org/task44/t44-publications/"
-    },
-    {
-      "detail": "no cache entry and no model available",
-      "source": "ieawind",
-      "type": "extraction_queued",
-      "url": "https://iea-wind.org/task45/t45-publications/"
-    },
-    {
-      "confidence": 0.0,
-      "detail": "classified other via pattern (unclassified: queued)",
-      "iea_task": "task-45",
-      "source": "ieawind",
-      "type": "page_not_record_bearing",
-      "url": "https://iea-wind.org/task45/t45-publications/"
-    },
-    {
-      "detail": "no cache entry and no model available",
-      "source": "ieawind",
-      "type": "extraction_queued",
-      "url": "https://iea-wind.org/task47/t47-publications/"
-    },
-    {
-      "confidence": 0.0,
-      "detail": "classified other via pattern (unclassified: queued)",
-      "iea_task": "task-47",
-      "source": "ieawind",
-      "type": "page_not_record_bearing",
-      "url": "https://iea-wind.org/task47/t47-publications/"
-    },
     {
       "detail": "publication list appears to live in linked PDFs; PDF parsing is out of scope for v1 (fixture iea-11)",
       "iea_task": "task-48",
@@ -124,17 +62,13 @@
       "url": "https://iea-wind.org/task48/"
     },
     {
-      "detail": "no cache entry and no model available",
-      "source": "ieawind",
-      "type": "extraction_queued",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "confidence": 0.0,
-      "detail": "classified other via pattern (unclassified: queued)",
+      "detail": "publication list appears to live in linked PDFs; PDF parsing is out of scope for v1 (fixture iea-11)",
       "iea_task": "task-48",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2025/10/Task48.Annual.Report.2024.Publish.pdf"
+      ],
       "source": "ieawind",
-      "type": "page_not_record_bearing",
+      "type": "coverage_gap_pdf_only",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
@@ -562,37 +496,37 @@
   "pending_extraction": 26,
   "records": {
     "pruned": 0,
-    "total": 782,
-    "unchanged": 742,
-    "written": 40
+    "total": 783,
+    "unchanged": 778,
+    "written": 5
   },
   "sources": {
     "crossref": {
+      "changed": 1,
+      "enabled": true,
+      "errors": [],
+      "implemented": true,
+      "reachable": true,
+      "seen": 40,
+      "skipped_unchanged": 39
+    },
+    "datacite": {
       "changed": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
-      "seen": 20,
-      "skipped_unchanged": 20
-    },
-    "datacite": {
-      "changed": 12,
-      "enabled": true,
-      "errors": [],
-      "implemented": true,
-      "reachable": true,
       "seen": 50,
-      "skipped_unchanged": 38
+      "skipped_unchanged": 50
     },
     "github": {
-      "changed": 26,
+      "changed": 5,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 49,
-      "skipped_unchanged": 23
+      "skipped_unchanged": 44
     },
     "ieawind": {
       "changed": 0,
@@ -606,13 +540,13 @@
       "skipped_unchanged": 0
     },
     "osti": {
-      "changed": 3,
+      "changed": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 36,
-      "skipped_unchanged": 33
+      "skipped_unchanged": 36
     },
     "wdh": {
       "changed": 0,
@@ -626,16 +560,16 @@
       "skipped_unchanged": 0
     },
     "zenodo": {
-      "changed": 4,
+      "changed": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
       "seen": 50,
-      "skipped_unchanged": 46
+      "skipped_unchanged": 50
     }
   },
-  "started_at": "2026-12-14T20:55:18Z",
+  "started_at": "2026-12-14T22:43:20Z",
   "unmapped_licenses": [
     {
       "identity_key": "10.1002/we.1588",

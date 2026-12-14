@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.8,
+    "page_kind": 0.8,
+    "records": 0.8
+  },
+  "content_sha256": "01efd1aa91bc4a0c7e3845cb0cbfd68a9bf538e39a12eb55bdb3f8fd9ba90c75",
+  "extracted_at": "2026-12-14T22:44:52Z",
+  "fields": {
+    "confidence": 0.8,
+    "is_record_bearing": false,
+    "notes": "Page is titled Task 25 Publications but lists no individual works. It describes the task and points to an external Zotero library for the publications. KNOWN_DOIS is empty, so no DOIs can be emitted.",
+    "page_kind": "task-overview",
+    "records": []
+  },
+  "key": "1f5d01e25facd67b1a49807e8af3e85282b615bb85a200b5fcfef6e3551d1ed7",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

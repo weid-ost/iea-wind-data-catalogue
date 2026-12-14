@@ -6,7 +6,7 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"School of Engineering, Lancaster University\",\"name\":\"Campobasso, MS\"},{\"affiliation\":\"Sapienza University of Rome\",\"name\":\"Castorrini, Alessio\"},{\"affiliation\":\"CENER\",\"name\":\"Bretos, David\"},{\"affiliation\":\"CENER\",\"name\":\"Mendez, Beatriz\"},{\"affiliation\":\"Sandia National Laboratories (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Maniaci, David Charles\",\"orcid\":\"0000-0002-6888-8005\"},{\"affiliation\":\"Fraunhofer IWES\",\"name\":\"Theron, Johannes N.\"},{\"affiliation\":\"DTU\",\"name\":\"Meyer Forsting, Alexander\"},{\"affiliation\":\"DTU Wind\",\"name\":\"Sorensen, Niels N.\"},{\"affiliation\":\"TNO\",\"name\":\"Vimalakanthan, Kisorthman\"},{\"affiliation\":\"TNO\",\"name\":\"Caboni, Marco\"},{\"affiliation\":\"Nordex SE\",\"name\":\"Gutierrez, Ruben\"},{\"affiliation\":\"Nordex SE\",\"name\":\"Gorbachova, Yana\"},{\"affiliation\":\"AIST, Japan\",\"name\":\"Aihara, Aya\"},{\"affiliation\":\"Vestas Technology Centre Porto\",\"name\":\"Grasso, Francesco\"}]"
+      "value": "[{\"affiliation\":\"Lancaster University (Lancaster, United Kingdom)\",\"family\":\"Campobasso\",\"given\":\"M. Sergio\",\"name\":\"Campobasso, M. Sergio\",\"orcid\":\"0000-0001-8885-0517\"},{\"family\":\"Castorrini\",\"given\":\"Alessio\",\"name\":\"Castorrini, Alessio\"},{\"family\":\"Bretos\",\"given\":\"David\",\"name\":\"Bretos, David\"},{\"family\":\"Mendez\",\"given\":\"Beatriz\",\"name\":\"Mendez, Beatriz\"},{\"family\":\"Maniaci\",\"given\":\"David C.\",\"name\":\"Maniaci, David C.\"},{\"family\":\"Theron\",\"given\":\"Johannes N.\",\"name\":\"Theron, Johannes N.\",\"orcid\":\"0000-0002-2867-8919\"},{\"family\":\"Meyer Forsting\",\"given\":\"Alexander\",\"name\":\"Meyer Forsting, Alexander\",\"orcid\":\"0000-0002-3133-1860\"},{\"family\":\"Sørensen\",\"given\":\"Niels N.\",\"name\":\"Sørensen, Niels N.\"},{\"family\":\"Vimalakanthan\",\"given\":\"Kisorthman\",\"name\":\"Vimalakanthan, Kisorthman\"},{\"family\":\"Caboni\",\"given\":\"Marco\",\"name\":\"Caboni, Marco\",\"orcid\":\"0009-0006-9383-8057\"},{\"family\":\"Gutierrez\",\"given\":\"Ruben\",\"name\":\"Gutierrez, Ruben\",\"orcid\":\"0000-0003-1471-9668\"},{\"family\":\"Gorbachova\",\"given\":\"Yana\",\"name\":\"Gorbachova, Yana\"},{\"family\":\"Aihara\",\"given\":\"Aya\",\"name\":\"Aihara, Aya\",\"orcid\":\"0000-0001-8181-8119\"},{\"family\":\"Grasso\",\"given\":\"Francesco\",\"name\":\"Grasso, Francesco\"}]"
     },
     {
       "key": "container",
@@ -38,11 +38,19 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Found through query:\"IEA Wind\" and query:wind-energy-science-iea-wind, which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-14T20:56:09Z"
+      "value": "2026-12-14T22:43:21Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,15 +58,19 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_date",
-      "value": "2026-12-01"
+      "value": "2026-12-08"
+    },
+    {
+      "key": "publisher",
+      "value": "Copernicus GmbH"
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"17432395\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"SAND2026-29877J\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/17432395\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+      "value": "[{\"identifier\":\"17432395\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"SAND2026-29877J\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/17432395\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"},{\"identifier\":\"10.5194/wes-2026-89\",\"identifier_type\":\"DOI\",\"relation\":\"HasPreprint\"},{\"identifier\":\"10.5194/wes-2026-89-cc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2026-89-rc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2026-89-rc2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2026-89-ec1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2026-89-ac1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5281/zenodo.3482801\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"},{\"identifier\":\"10.5281/zenodo.22810001\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "report_number",
@@ -74,19 +86,19 @@
     },
     {
       "key": "source_id",
-      "value": "17432395"
+      "value": "10.5194/wes-11-4521-2026"
     },
     {
       "key": "source_key",
-      "value": "2026-12-12T01:30:23Z~m2"
+      "value": "2026-12-08T05:17:28Z~m2"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
@@ -94,7 +106,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/17432395\",\"https://www.osti.gov/pages/biblio/17432395\"]"
+      "value": "[\"https://www.osti.gov/biblio/17432395\",\"https://www.osti.gov/pages/biblio/17432395\",\"https://doi.org/10.5194/wes-11-4521-2026\",\"https://wes.copernicus.org/articles/11/4521/2026/\"]"
     },
     {
       "key": "withdrawn",
@@ -106,9 +118,9 @@
       "name": "task-46"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-5194-wes-11-4521-2026",
-  "notes": "",
+  "notes": "<p> Leading edge (LE) surface degradation of wind turbine (WT) blades caused by insect accumulation, erosion, and other environmental agents reduces the aerodynamic performance of the blades, causing WT power and energy yield losses. Estimating these losses is paramount for cost-informed maintenance planning. Computational fluid dynamics (CFD) can predict aerodynamic performance losses. However, the sensitivity of these predictions to the physical model choice and detailed model settings can be large. To assess this sensitivity, the International Energy Agency Task 46 – Erosion of Wind Turbine Blades developed the First Aerodynamic Benchmark, presented herein. The performance degradation of the NACA 63 <sub>3</sub> -418 airfoil due to moderate and severe LE degradation, assessed experimentally in two wind tunnel measurement campaigns, is studied. The smooth and degraded airfoil performances predicted by seven CFD codes and two low-fidelity methods are cross-compared and benchmarked against measurements. A utility-scale WT featuring the NACA 63 <sub>3</sub> -418 airfoil on the outboard blade is used to determine the resulting power and energy losses onshore and offshore. Most codes succeed in predicting the measured airfoil performance reduction due to moderate LE degradation before stall. Consequently, all energy loss estimates are close. Conversely, the variability of the predicted aerodynamic performance reduction due to severe LE degradation is larger, and the variability of the resulting energy losses is also larger than at moderate LE degradation. These results underline both the significant sensitivity to the specific analysis set-up and the need for further research into methods for predicting the impact of advanced LE degradation, such as geometry perturbation-resolving simulations. </p>",
   "owner_org": "sandia",
   "private": false,
   "resources": [
@@ -119,6 +131,6 @@
   ],
   "state": "active",
   "tags": [],
-  "title": "IEA Wind Task 46 Aerodynamic Benchmark: Computational Aerodynamics Approaches for Assessing Blade Airfoil and Wind Turbine Performance Reduction due to Leading Edge Degradation",
-  "url": "https://www.osti.gov/biblio/17432395"
+  "title": "IEA Wind Task 46 Aerodynamic Benchmark: computational aerodynamics approaches for assessing blade airfoil and wind turbine performance reduction due to leading edge degradation",
+  "url": "https://doi.org/10.5194/wes-11-4521-2026"
 }

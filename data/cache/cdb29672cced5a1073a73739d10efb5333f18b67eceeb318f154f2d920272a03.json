@@ -1,0 +1,73 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.8,
+    "page_kind": 0.8,
+    "records": 0.7
+  },
+  "content_sha256": "15c7da5648cf1646b8664f81f81d53c4570058880bf8f0b139daf392a549aa18",
+  "extracted_at": "2026-12-14T22:45:35Z",
+  "fields": {
+    "confidence": 0.8,
+    "is_record_bearing": true,
+    "notes": "KNOWN_DOIS was empty, so all DOIs are null. No dates or authors appear on the page. Titles were split from the trailing category labels.",
+    "page_kind": "publication-list",
+    "records": [
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.7,
+        "container": "Task 45 Publications",
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "Task 45 Guideline on the establishment of Traceability and Value Chains for the recycling of wind turbine blades"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.7,
+        "container": "Task 45 Publications",
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "Task 45 Guideline for Legislation and Policy on End-of-Life Wind Turbine Blade Waste"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.7,
+        "container": "Task 45 Publications",
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "Task 45 Preliminary summary of policies, legislation, guidelines and initiatives that address the end-of-life of wind turbine blades"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.7,
+        "container": "Task 45 Publications",
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "Task 45 Blade End-of-Life Treatments: State of the Art, Challenges, Barriers & Environmental Impacts"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.7,
+        "container": "Task 45 Publications",
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "Task 45 A review of the current state of blade design and novel materials research for improved recyclability of wind turbine blades"
+      }
+    ]
+  },
+  "key": "cdb29672cced5a1073a73739d10efb5333f18b67eceeb318f154f2d920272a03",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

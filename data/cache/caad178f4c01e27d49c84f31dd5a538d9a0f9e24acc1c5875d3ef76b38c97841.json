@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.7,
+    "page_kind": 0.7,
+    "records": 0.7
+  },
+  "content_sha256": "528efbe57d5b8960f9a0f979bce75caa72b72c0350da178ca1037378a65bc394",
+  "extracted_at": "2026-12-14T22:44:47Z",
+  "fields": {
+    "confidence": 0.7,
+    "is_record_bearing": false,
+    "notes": "Index page describing publication categories (Annual Reports, Recommended Practices, Technical Reports, TEM Proceedings) without listing any individual titled works, so no records were emitted.",
+    "page_kind": "publication-list",
+    "records": []
+  },
+  "key": "caad178f4c01e27d49c84f31dd5a538d9a0f9e24acc1c5875d3ef76b38c97841",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

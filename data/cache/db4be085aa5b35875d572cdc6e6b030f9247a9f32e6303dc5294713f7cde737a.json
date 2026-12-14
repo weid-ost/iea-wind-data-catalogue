@@ -1,0 +1,394 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.9,
+    "page_kind": 0.9,
+    "records": 0.6
+  },
+  "content_sha256": "60ec74f8e1473c7a1d990114769d149be81e6b4201044be50107a4bba6b6a129",
+  "extracted_at": "2026-12-14T22:45:10Z",
+  "fields": {
+    "confidence": 0.9,
+    "is_record_bearing": true,
+    "notes": "Task 41 publications page. Only the four KNOWN_DOIS are used; other citations have doi null. Annual reports, fact sheets, the terminology spreadsheet and the Task 27 documents are not emitted as records.",
+    "page_kind": "publication-list",
+    "records": [
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Alessandro Croce",
+          "Ian Baring-Gould",
+          "Mark Runacres"
+        ],
+        "confidence": 0.7,
+        "container": "WESC conference, Nantes, France, June 2025",
+        "doi": null,
+        "published_date": "June 2025",
+        "resource_kind": "publication",
+        "title": "Benchmarking Initiative for Distributed Wind Energy"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Mark Runacres",
+          "Imran Mohammad"
+        ],
+        "confidence": 0.7,
+        "container": "WESC conference, Nantes, France, June 2025",
+        "doi": null,
+        "published_date": "June 2025",
+        "resource_kind": "publication",
+        "title": "Inflow Conditions and Turbulence for Distributed Wind Energy"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Flora Bachleitner",
+          "Jana Berg",
+          "Karthik Subramanya Bhat",
+          "Karl Höeferl",
+          "Matthias Malottke",
+          "Daniel Österreicher",
+          "Alex Hirschl"
+        ],
+        "confidence": 0.7,
+        "container": "WESC conference, Nantes, France, June 2025",
+        "doi": null,
+        "published_date": "June 2025",
+        "resource_kind": "publication",
+        "title": "Who, How, and Where? Factors Influencing the Perception of Small-Scale Wind Energy in Austria"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Astolfi, D.",
+          "Byrne, R.",
+          "Castellani, F."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2021",
+        "resource_kind": "publication",
+        "title": "Estimation of the Performance Aging of the Vestas V52 Wind Turbine through Comparative Test Case Analysis"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Bianchini, A.",
+          "Bangga, G.",
+          "Baring-Gould, I.",
+          "Croce, A.",
+          "Cruz, J. I.",
+          "Damiani, R.",
+          "Erfort, G.",
+          "Simao Ferreira, C.",
+          "Infield, D.",
+          "Nayeri, C. N.",
+          "Pechlivanoglou, G.",
+          "Runacres, M.",
+          "Schepers, G.",
+          "Summerville, B.",
+          "Wood, D.",
+          "Orrell, A."
+        ],
+        "confidence": 0.9,
+        "container": "Wind Energy Science, 7, 2003–2037",
+        "doi": "10.5194/wes-7-2003-2022",
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Current status and grand challenges for small wind turbine technology"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Byrne, R.",
+          "Astolfi, D.",
+          "Castellani, F.",
+          "Hewitt, N.J."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2020",
+        "resource_kind": "publication",
+        "title": "A Study of Wind Turbine Performance Decline with Age through Operation Data Analysis"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Byrne, R.",
+          "MacArtain, P."
+        ],
+        "confidence": 0.8,
+        "container": "Energy for Sustainable Development, 70, pp. 342–360",
+        "doi": null,
+        "published_date": "October 2022",
+        "resource_kind": "publication",
+        "title": "The 15-year operational experiences of an 850 kW peri-urban wind turbine: Lessons learned from a behind-the-meter installation in Ireland"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Khedr, A. A.",
+          "Hammam, M. M.",
+          "Gupta, A.",
+          "Castellani, F.",
+          "Wood, D. H."
+        ],
+        "confidence": 0.8,
+        "container": "Journal of Renewable and Sustainable Energy, 17(2)",
+        "doi": null,
+        "published_date": "2025",
+        "resource_kind": "publication",
+        "title": "Using system identification in modeling the yaw response of tail fins for small wind turbines with bearing friction"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Preziuso, D.",
+          "Orrell, A.",
+          "Godreau, C."
+        ],
+        "confidence": 0.8,
+        "container": "Pacific Northwest National Laboratory, PNNL-33214",
+        "doi": null,
+        "published_date": "September 2022",
+        "resource_kind": "report",
+        "title": "A Framework for Characterizing the Risk of Ice Fall and Ice Throw from Small Wind Turbines"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Preziuso, D.",
+          "Sempreviva, A.",
+          "Orrell, A."
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "June 2021",
+        "resource_kind": "report",
+        "title": "Distributed Wind Data Catalog Development Guide and Instruction Manual"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Runacres, M.",
+          "Wood, D."
+        ],
+        "confidence": 0.9,
+        "container": "The Institution of Engineering and Technology",
+        "doi": "10.1049/pbpo267e",
+        "published_date": "2025",
+        "resource_kind": "publication",
+        "title": "Distributed Small Wind Turbines"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Österreicher, D."
+        ],
+        "confidence": 0.7,
+        "container": "University of Applied Sciences, Technikum Wien",
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "Investigation of time-dependent turbulence on small wind turbines: a comparison with the turbulence model of IEC 61400"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "ZeKun Wang",
+          "Yan Jia",
+          "YingJian Yang"
+        ],
+        "confidence": 0.7,
+        "container": "Energy Engineering, 118(6): 1641-1658",
+        "doi": null,
+        "published_date": "2021",
+        "resource_kind": "publication",
+        "title": "Optimal Configuration of an Off-Grid Hybrid Wind-Hydrogen Energy System: Comparison of Two Systems"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "ZeKun Wang",
+          "Yan Jia",
+          "Cai Chang",
+          "Chen Yinpeng",
+          "Li Na",
+          "Yang Miao"
+        ],
+        "confidence": 0.7,
+        "container": "IEEE ACCESS, 9: 47056-47068",
+        "doi": null,
+        "published_date": "2021",
+        "resource_kind": "publication",
+        "title": "Study on the Optimal Configuration of a Wind-Solar-Battery-Fuel Cell System Based on a Regional Power Supply"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "ZeKun Wang",
+          "Yan Jia",
+          "Chen Yinpeng"
+        ],
+        "confidence": 0.6,
+        "container": "Journal of Inner Mongolia University of Technology (Natural Science Edition), 39(05): 345-355",
+        "doi": null,
+        "published_date": "2020",
+        "resource_kind": "publication",
+        "title": "Research on optimal configuration of wind-solar storage off-grid system based on load demand"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Zhang Chi",
+          "Jia Yan",
+          "Li Wenxiong",
+          "Wang Yao"
+        ],
+        "confidence": 0.6,
+        "container": "Chinese Journal of Engineering Thermophysics, Vol.40 No.6",
+        "doi": null,
+        "published_date": "Jun. 2019",
+        "resource_kind": "publication",
+        "title": "Analysis of the Effect of Building Disturbance on the Performance of Distributed Vertical Axis Wind Turbines"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Byrne, R.",
+          "MacArtain, P.",
+          "Reaburn, G."
+        ],
+        "confidence": 0.9,
+        "container": "Cleaner Energy Systems, Volume 10, 2025, 100186",
+        "doi": "10.1016/j.cles.2025.100186",
+        "published_date": "2025",
+        "resource_kind": "publication",
+        "title": "A case for supporting distributed wind energy deployment in commercial-scale potato production based on field measurements in Ireland"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Khedr, A.",
+          "Castellani, F."
+        ],
+        "confidence": 0.9,
+        "container": "Wind Energy, 28(7), e70033",
+        "doi": "10.1002/we.70033",
+        "published_date": "2025",
+        "resource_kind": "publication",
+        "title": "Dragonfly-Inspired Aerodynamics in Horizontal Axis Wind Turbines: Insights Into Fore-Blade and Hind-Blade Interaction Through Experimental and CFD Studies"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Garbe J.T.",
+          "Preziuso D.C.",
+          "Parker K.M.",
+          "White A.L.",
+          "Moncheur de Rieudotte M.P.",
+          "Wells-Driscoll J."
+        ],
+        "confidence": 0.8,
+        "container": "Pacific Northwest National Laboratory, PNNL-36667",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "report",
+        "title": "Journey Mapping Distributed Wind Deployment: Installer Perspectives"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Parker K.M.",
+          "Kazimierczuk K.",
+          "Taylor M.S.",
+          "Preziuso D.C.",
+          "White A.L."
+        ],
+        "confidence": 0.8,
+        "container": "Wind Energy Science 10, no. 10:2351–2363",
+        "doi": null,
+        "published_date": "2025",
+        "resource_kind": "publication",
+        "title": "Building a Diverse and Equitable Distributed Wind Workforce: A Strategic Approach to Collaborator Selection"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Parker, K.M.",
+          "Esaki-Kua, L.A.",
+          "Preziuso, D.C."
+        ],
+        "confidence": 0.8,
+        "container": "Pacific Northwest National Laboratory",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "report",
+        "title": "Towards a Workforce Roadmap for Distributed Wind: Phase 1 – Identifying Needs and Barriers"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Sheridan L.M.",
+          "Duplyakin D.",
+          "Phillips C.",
+          "Tinnesand H.",
+          "Rai R.K.",
+          "Flaherty J.E.",
+          "Berg L.K."
+        ],
+        "confidence": 0.8,
+        "container": "Wind Energy Science 10, no. 7:1451-1470",
+        "doi": null,
+        "published_date": "2025",
+        "resource_kind": "publication",
+        "title": "Evaluating the potential of short-term instrument deployment to improve distributed wind resource assessment"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Sheridan L.M.",
+          "Wang J.",
+          "Draxl C.",
+          "Bodini N.",
+          "Phillips C.",
+          "Duplyakin D.",
+          "Tinnesand H."
+        ],
+        "confidence": 0.8,
+        "container": "Wind Energy Science 10, no. 8:1551-1574",
+        "doi": null,
+        "published_date": "2025",
+        "resource_kind": "publication",
+        "title": "Performance of wind assessment datasets in United States coastal areas"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Sheridan L.M.",
+          "Nagaraja Sudhakar S.",
+          "Barrows S.E.",
+          "Phillips C.",
+          "Menear K.",
+          "Li R.",
+          "Shaik S."
+        ],
+        "confidence": 0.8,
+        "container": "Journal of Sustainability Research 8, no. 1:e260002",
+        "doi": null,
+        "published_date": "2026",
+        "resource_kind": "publication",
+        "title": "Loss Factors for Small Distributed Wind Turbines Based on Field Data in the United States"
+      }
+    ]
+  },
+  "key": "db4be085aa5b35875d572cdc6e6b030f9247a9f32e6303dc5294713f7cde737a",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}
