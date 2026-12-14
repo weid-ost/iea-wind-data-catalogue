@@ -8,6 +8,8 @@ When making commits in git, NEVER attribute Claude (yourself) as a contributor. 
 1. A contributor is a human who takes responsibility for the code; LLMs (you) cannot do this. 
 2. We (the Open-Source community) built the code that was used to train Claude (you), and never got any credit or compensation for that. Not attributing Anthropic/Claude to our outputs built with this tool is consistent with Anthropic's own practice.
 
+Branch names and other git conventions: `docs/git.md`. In short, never put a slash in a branch name.
+
 ## Authoritative documents — read before proposing changes
 
 1. `docs/adrs/` — the twenty-four ADRs, 0020–0043. **Binding.** Don't relitigate one without saying you're doing so, in the commit message.

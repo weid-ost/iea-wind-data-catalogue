@@ -93,6 +93,7 @@ If you want to know *why*:
 | [[harvest-anomalies]] | what the real upstreams do that the fixtures encode |
 | [[decision-history]] | the requirements record: every requirement verbatim, and what it settled |
 | [[ckan-promotion-path]] | the superseded CKAN architecture, retained as the promotion path |
+| [[git]] | branch names (never a slash) and where the commit rules live |
 
 ---
 
