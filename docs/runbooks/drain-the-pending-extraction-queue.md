@@ -47,25 +47,32 @@ content hashes) or `PROMPT_VERSION` was bumped, which invalidates the whole
 cache deliberately. Both drain over weeks rather than in one pass, because
 `harvest.extract.MAX_EXTRACTIONS = 200` caps calls per run.
 
-## 2. Point the extractor at a key
+## 2. Sign in
 
-No key is stored in the repository and none should be. Locally you supply your
-own, per shell:
+No key is stored in the repository and none should be, and you need none
+either. Sign in to the Claude Console once, with the `ant` CLI, in the
+catalogue's workspace (`IEA Wind Data Catalogue`):
 
 ```sh
-export HARVEST_LLM_ENDPOINT="https://api.example.com/v1"   # OpenAI-compatible
-export HARVEST_LLM_TOKEN="sk-…"                            # your own key
-export HARVEST_LLM_MODEL="…"                               # e.g. a Haiku-class model
+brew install anthropics/tap/ant    # once
+ant auth login                     # once; opens a browser
+export HARVEST_LLM_TOKEN="$(ant auth print-credentials --access-token)"   # per shell
 ```
 
-Defaults, if you set nothing, are GitHub Models
-(`https://models.github.ai/inference`) and `openai/gpt-4o-mini`, which is what
-CI uses via the built-in `GITHUB_TOKEN` with `permissions: models: read`. The
-free tier fits the weekly delta comfortably and does **not** fit a full backfill
-— see §5.
+The token is short-lived. If a long drain starts failing with HTTP 401,
+export it again. Leave `HARVEST_LLM_MODEL` and `HARVEST_LLM_ENDPOINT` unset.
+The defaults are Claude's API and `claude-haiku-5-5`, exactly what CI uses
+through Workload Identity Federation ([[set-up-claude-federation]]). The same
+model id means the same cache lineage, so CI replays what you drain as cache
+hits.
 
-Do not add a vendor SDK. Inference is one `httpx` POST to
-`{endpoint}/chat/completions` ([[adr-0035-no-vendor-sdk]]).
+> Running this from Claude Code? If it warns that its own `/login` is
+> expiring or has ended, run `/login` first. Otherwise Claude Code can switch
+> to the `ant` sign-in without asking, and bill the conversation to the
+> catalogue's Console organization.
+
+Do not add a vendor SDK. Inference is one `httpx` POST to Claude's Messages
+API, `{endpoint}/v1/messages` ([[adr-0035-no-vendor-sdk]]).
 
 ## 3. Drain
 
@@ -113,14 +120,14 @@ implemented and covered by `tests/test_extract.py`:
   confidence=…)`, which the model layer refuses to construct without a `model`
   and a `prompt_version`.
 
-> **Observed 2026-09-01: GitHub Models answers `410 Gone`** with
-> `github_models_retirement_brownout`. The harvest does not care, which is the
-> entire point of [[adr-0031-the-harvest-never-fails-on-llm-unavailability]]:
-> the pages queue, the run reports `ok: true`, Tier 1 is untouched. Point
-> `$HARVEST_LLM_ENDPOINT` at any OpenAI-compatible provider (§2) to drain. This
-> is now recorded in the ADR register too —
-> [[adr-0030-llm-access-via-github-models]] §Status — so it is not a surprise
-> found only here.
+> **History: from 2026-09-01 GitHub Models answered `410 Gone`**
+> (`github_models_retirement_brownout`), and it was then retired. The harvest
+> did not care, which is the entire point of
+> [[adr-0031-the-harvest-never-fails-on-llm-unavailability]]: the pages
+> queued, the run reported `ok: true`, and Tier 1 was untouched. In December
+> 2026 Claude replaced it ([[adr-0030-llm-access-via-github-models]] §Status).
+> The same holds for any future outage, including a refused token exchange:
+> the run succeeds and the pages wait here.
 
 ## 4. Commit the cache
 
@@ -137,19 +144,20 @@ free. In a public repository it is also what makes the extraction auditable.
 
 ## 5. The one-off backfill
 
-The expensive pass is the first one — a few thousand pages seen for the first
-time. **Run it on your laptop with your own key**, not in CI:
+The expensive pass is the first one: a few thousand pages seen for the first
+time. **Run it on your laptop, signed in as in §2**, not in CI:
 
 ```sh
-export HARVEST_LLM_ENDPOINT=… HARVEST_LLM_TOKEN=… HARVEST_LLM_MODEL=…
+export HARVEST_LLM_TOKEN="$(ant auth print-credentials --access-token)"
 uv run python -m harvest extract --limit 3000
 git add cache && git commit -m "extract: initial Tier-3 backfill"
 ```
 
-Budget roughly **$20 once** on a Haiku-class model. GitHub Models' free tier —
-in the region of 10 requests/minute and 50–150 requests/day — would take about
-two months for the same work, which is why the backfill is local and the delta
-is CI.
+Budget **a few dollars once**. On `claude-haiku-5-5` ($0.10 / $0.50 per million
+tokens), a page of about 3,500 tokens in and up to 3,000 out (thinking
+included) costs well under a cent. Three thousand pages come to roughly $5,
+and today's queue of 17 pages to a few cents. Running it locally keeps it
+out of the weekly run's `MAX_EXTRACTIONS` cap, not out of the bill.
 
 After that, CI only ever handles a handful of pages a week.
 

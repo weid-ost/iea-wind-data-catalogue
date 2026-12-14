@@ -62,9 +62,12 @@ not need to be automated.
    [[drain-the-pending-extraction-queue]].
 
 The consequence is that **the LLM is a human-operated tool rather than a system
-dependency.** Recommended posture: default to GitHub Models in CI, fall through
-to the pending queue on any failure, rate limit or unavailability. Both paths
-cost nothing and neither requires an account anyone has to administer.
+dependency.** Recommended posture: default to the CI model, fall through to the
+pending queue on any failure, rate limit or unavailability. (The CI model was
+GitHub Models when this was written. Since December 2026 it is Claude through
+Workload Identity Federation, which costs cents and needs one Console
+organization: [[adr-0030-llm-access-via-github-models]] as amended. A refused
+token exchange is one more unavailability, and it queues like any other.)
 
 The same rule generalises to the rest of the harvest, and `run_adapter`
 implements it: an unreachable source, an auth wall, an upstream schema change or

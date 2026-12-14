@@ -93,9 +93,9 @@ to verify after any change to it:
   `GITHUB_TOKEN` deliberately do not trigger further workflows, so a separate
   workflow listening for the harvest commit **will never fire**. This one
   catches everybody once.
-- Permissions scoped: `contents: write` on the harvest job, `models: read` where
-  Tier-3 extraction runs, `pages: write` and `id-token: write` only on the
-  deploy job.
+- Permissions scoped: `contents: write` and `id-token: write` (for the keyless
+  Claude token exchange, [[set-up-claude-federation]]) on the harvest job;
+  `pages: write` and `id-token: write` on the deploy job.
 - **Never run the harvest workflow on `pull_request`.**
 - Set `permissions:` explicitly at the job level rather than relying on
   repository defaults.

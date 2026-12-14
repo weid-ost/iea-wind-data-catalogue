@@ -10,7 +10,7 @@ authors = [{ name = "Tom Clark", email = "tom@octue.com" }]
 # ---------------------------------------------------------------------------
 # ADR-0034: pinned everything, no auto-updates.
 # ADR-0033: direct runtime dependencies are capped at FOUR. Do not add a fifth.
-# ADR-0035: no LLM vendor SDK — GitHub Models is OpenAI-compatible HTTP.
+# ADR-0035: no LLM vendor SDK — inference is one httpx POST to Claude's API.
 # ---------------------------------------------------------------------------
 dependencies = [
     "httpx==0.28.1",

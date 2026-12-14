@@ -170,6 +170,7 @@ your job to update it.
 - [[release-checklist]] — every gate plus the three manual a11y passes
 - [[re-enable-a-dormant-cron]] — the 60-day rule
 - [[no-secrets-to-rotate]] — why there are no credentials, and the annual check
+- [[set-up-claude-federation]] — keyless Claude access for the harvest: the Console rule, four repository variables, `ant auth login` locally
 - [[promote-to-ckan]] — the one-day promotion drill
 
 ---

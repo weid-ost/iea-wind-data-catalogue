@@ -644,7 +644,7 @@ agree. Add a key to one, add it to the other.
   "title":         { "extraction_method": "api",     "source_system": "zenodo" },
   "doi":           { "extraction_method": "pattern", "source_system": "ieawind" },
   "resource_kind": { "extraction_method": "llm",     "source_system": "ieawind",
-                     "model": "openai/gpt-4o-mini",
+                     "model": "claude-haiku-5-5",
                      "prompt_version": "v1",
                      "confidence": 0.72 }
 }
@@ -871,7 +871,7 @@ pins CPython 3.12.8; `uv.lock` is committed; CI runs `uv sync --frozen`.
 
 **No fifth dependency.** Not `beautifulsoup4` (the sanitiser is stdlib
 `html.parser`), not `requests`, not `python-dateutil`, and above all **no LLM
-SDK** — GitHub Models is OpenAI-compatible, so inference is a POST (ADR-0035).
+SDK** — inference is one `httpx` POST to Claude's Messages API (ADR-0035).
 If you are certain you need a fifth, that is an ADR, not a commit.
 
 ---

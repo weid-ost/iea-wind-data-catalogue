@@ -5,7 +5,7 @@ title: LLM access via OpenAI-compatible HTTP, with no vendor SDK
 status: accepted
 date: 2026-08-31
 deciders: [project author (OST)]
-related: [adr-0030-llm-access-via-github-models, adr-0033-harvester-language-python, adr-0034-toolchain-pinning-and-no-auto-updates, adr-0024-the-llm-boundary]
+related: [adr-0030-llm-access-via-github-models, adr-0033-harvester-language-python, adr-0034-toolchain-pinning-and-no-auto-updates, adr-0024-the-llm-boundary, set-up-claude-federation]
 tags: [llm, dependencies, longevity]
 ---
 
@@ -13,7 +13,32 @@ tags: [llm, dependencies, longevity]
 
 ## Status
 
-**Accepted.** Split out as its own ADR at the author's request in turn 10.
+> **Amended 2026-12-14 (#17): the POST goes to Claude's own Messages API.**
+> The rule this ADR exists for is unchanged: **no LLM SDK, ever**. Inference
+> is still one `httpx` POST with a JSON body, schema-constrained and
+> validated on receipt with pydantic, behind the one function
+> `harvest.extract.extract()`.
+>
+> What changed is the wire format. The request goes to
+> `https://api.anthropic.com/v1/messages` with an `anthropic-version`
+> header, and the response is constrained with `output_config.format`.
+> GitHub Models' OpenAI-compatible `/chat/completions` is gone
+> ([[adr-0030-llm-access-via-github-models]] as amended).
+>
+> **Why the native format and not an OpenAI-compatible shim:** structured
+> output, refusals and the stop reason are only fully expressed in the
+> provider's own API, and a shim adds the very indirection this ADR removes.
+> The cost is that changing provider is now a change to `extract()` (about
+> forty lines), not an environment variable. §3 always said so: swapping
+> providers is a change to that function and nothing else.
+>
+> The credential is minted per run by Workload Identity Federation in CI,
+> or comes from `ant auth login` locally. The token exchange is plain
+> `httpx` too: no SDK, no CLI in CI. Everything below is the original
+> decision, kept as the record.
+
+**Accepted, then amended (above).** Split out as its own ADR at the author's
+request in turn 10.
 
 ## Context
 

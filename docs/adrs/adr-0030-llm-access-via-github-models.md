@@ -5,7 +5,7 @@ title: LLM access — GitHub Models via GITHUB_TOKEN in CI; the author's own key
 status: accepted
 date: 2026-08-31
 deciders: [project author (OST)]
-related: [adr-0024-the-llm-boundary, adr-0025-the-extraction-cache-is-committed, adr-0031-the-harvest-never-fails-on-llm-unavailability, adr-0035-no-vendor-sdk, no-secrets-to-rotate, drain-the-pending-extraction-queue]
+related: [adr-0024-the-llm-boundary, adr-0025-the-extraction-cache-is-committed, adr-0031-the-harvest-never-fails-on-llm-unavailability, adr-0035-no-vendor-sdk, no-secrets-to-rotate, drain-the-pending-extraction-queue, set-up-claude-federation]
 tags: [llm, accounts, cost]
 ---
 
@@ -13,7 +13,40 @@ tags: [llm, accounts, cost]
 
 ## Status
 
-**Accepted — but the chosen provider is currently unreachable.** Reverses the
+> **Amended 2026-12-14 (#17): the provider is Claude (`claude-haiku-5-5`),
+> reached through Workload Identity Federation.** GitHub Models was retired
+> after the brownout recorded below, so the route this ADR chose no longer
+> exists.
+>
+> **What survives is the point of the decision: no PAT, no API key, no
+> repository secret.**
+>
+> - **In CI**, the harvest job (`permissions: id-token: write`) exchanges its
+>   GitHub OIDC token, once per run, for a Claude token that lasts ten
+>   minutes. The federation rule in the Claude Console accepts only this
+>   repository's runs on `main`. Its four IDs are repository variables:
+>   identifiers, not secrets.
+> - **Locally**, `ant auth login` replaces a personal key, and the drain
+>   uses the same model id as CI, so the cache keeps one lineage. §4's
+>   accepted "two lineages" shrinks to the two historical
+>   `claude-fable-5` entries.
+>
+> **What does not survive is "no additional account at all".** The Claude
+> Console organization is an account, with billing. §5 below therefore
+> applies in full:
+>
+> - fund it with prepaid credit, never a card on auto-recharge;
+> - register it to a shared address, not a personal mailbox;
+> - set a spend limit.
+>
+> At about twenty pages a week on Haiku 5.5 ($0.10 / $0.50 per million
+> tokens), the delta costs cents a month. The setup is
+> [[set-up-claude-federation]]. Everything below this note is the original
+> decision, kept as the record. The 2026-09-01 note is history: its
+> `$HARVEST_LLM_ENDPOINT` workaround for an OpenAI-compatible provider no
+> longer applies ([[adr-0035-no-vendor-sdk]] as amended).
+
+**Accepted, then amended (above).** The original decision reversed the
 turn-6 recommendation of a single prepaid provider.
 
 > **Provider status, observed 2026-09-01.** `POST

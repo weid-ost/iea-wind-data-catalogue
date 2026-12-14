@@ -3,7 +3,7 @@ type: runbook
 id: RUN-no-secrets-to-rotate
 status: current
 date: 2026-08-31
-related: [adr-0022-hosting-and-automation, adr-0030-llm-access-via-github-models, adr-0034-toolchain-pinning-and-no-auto-updates, re-enable-a-dormant-cron]
+related: [adr-0022-hosting-and-automation, adr-0030-llm-access-via-github-models, adr-0034-toolchain-pinning-and-no-auto-updates, re-enable-a-dormant-cron, set-up-claude-federation]
 tags: [runbook, security, continuity, annual]
 last_executed: 2026-09-01
 ---
@@ -38,15 +38,16 @@ years.
 | hosting + TLS + custom domain | GitHub Pages, included |
 | database | there is none |
 | object storage | there is none — `data/records/` and `data/cache/` are in the repo |
-| LLM inference in CI | GitHub Models via the built-in `GITHUB_TOKEN` with `permissions: models: read` — **no PAT, no API key, no repo secret, no vendor account, no card** |
+| LLM inference in CI | Claude via **Workload Identity Federation**: the harvest job's GitHub identity token (`permissions: id-token: write`) is exchanged per run for a ten-minute Claude token. **No PAT, no API key, no repo secret.** The four federation IDs are repository *variables*, not secrets. There **is** one account: the Claude Console organization, funded with prepaid credit ([[set-up-claude-federation]], [[adr-0030-llm-access-via-github-models]] as amended) |
 | GitHub API rate limit for the harvest | the same built-in `GITHUB_TOKEN` (5,000/hr rather than 60/hr) |
-| LLM inference for a local backfill or queue drain | **the operator's own key**, in their own shell, never in the repo |
+| LLM inference for a local backfill or queue drain | **the operator's own sign-in** (`ant auth login`), a short-lived token in their own shell, never in the repo |
 | monitoring | optional, and a free ping URL is not a credential worth protecting |
 
-The only place a key ever exists is an individual's shell during a manual
-extraction run: `$HARVEST_LLM_TOKEN`. It is never committed, never a repository
-secret, and its output — the extraction cache — is committed instead, so the
-dependency ends the moment the run does.
+The only place a token ever exists is an individual's shell during a manual
+extraction run (`$HARVEST_LLM_TOKEN`, from `ant auth print-credentials`), or a
+CI run's memory for ten minutes. Neither is ever committed or stored as a
+repository secret. The extraction cache, the output, is committed instead, so
+the dependency ends the moment the run does.
 
 ## 2. The annual check
 
@@ -78,8 +79,8 @@ grep -n "ubuntu-latest\|lts/\*" .github/workflows/*.yml   # expect: no matches
 
 Expected shape:
 
-- harvest job: `contents: write` (to commit the heartbeat), plus `models: read`
-  where Tier-3 extraction runs;
+- harvest job: `contents: write` (to commit the heartbeat), plus `id-token: write`
+  (to exchange its GitHub identity for a Claude token; no secret);
 - deploy job: `pages: write`, `id-token: write`;
 - **nothing runs on `pull_request`.**
 
@@ -96,11 +97,11 @@ Expected shape:
 
 ### 2.4 Confirm the free tiers still hold
 
-- **GitHub Models rate limits.** Published figures have been around 10
-  requests/minute and 50–150 requests/day, with ~8k input / 4k output caps.
-  **Verify the current numbers**; they have moved. If they tighten, nothing
-  breaks — Tier-3 misses queue and someone drains them later
-  ([[drain-the-pending-extraction-queue]]).
+- **The Claude Console organization still has prepaid credit and a spend
+  limit**, and its federation rule still matches (the Console's authentication
+  history shows the weekly exchanges). If the credit runs out or the rule stops
+  matching, nothing breaks: Tier-3 misses queue and someone drains them later
+  ([[drain-the-pending-extraction-queue]], [[set-up-claude-federation]]).
 - **Actions minutes and Pages** remain free on public repositories. If the
   repository were ever made private, that changes; the repository is public
   deliberately.
