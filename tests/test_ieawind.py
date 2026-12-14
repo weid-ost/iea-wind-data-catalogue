@@ -275,6 +275,16 @@ class TestTheDoiSweep:
         for spelling in ("doi:", "https://doi.org/", "dx.doi.org/", "info:doi/"):
             assert spelling.lower() in content.lower() or spelling in html(fixture).lower()
 
+    def test_iea14_a_doi_linked_by_its_own_url_is_swept_clean(self) -> None:
+        """scrape-13: ``[https://doi.org/X](https://doi.org/X)`` is one DOI, ``X``."""
+        fixture = load("iea-14-doi-markdown-link")
+        content = main_text(html(fixture))
+        dois = extract_dois(content)
+        assert "](" in content, "main_text keeps links as markdown; the fixture must show it"
+        assert dois == fixture["expected_dois"]
+        for absent in fixture["assert_absent_dois"]:
+            assert absent not in dois, "the whole markdown link swept as one DOI"
+
     def test_iea04_a_wrapped_doi_is_rejoined_and_a_truncated_one_is_dropped(self) -> None:
         fixture = load("iea-04-doi-linebreak")
         dois = extract_dois(main_text(html(fixture)))

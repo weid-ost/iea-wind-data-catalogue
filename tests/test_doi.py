@@ -207,3 +207,40 @@ class TestAUrlFragmentIsNotPartOfTheDoi:
         """The character class narrowed; it must not have narrowed too far."""
         assert normalise_doi("10.2314/KXP:1790028361") == "10.2314/kxp:1790028361"
         assert normalise_doi("10.1088/1742-6596/2265/2/022001") == "10.1088/1742-6596/2265/2/022001"
+
+
+class TestAMarkdownLinkIsNotPartOfTheDoi:
+    """scrape-13: a citation whose link text is its own DOI URL was lost twice.
+
+    ``main_text`` keeps links as markdown, and the live Task 47 page links each
+    reference by its DOI URL, so the page text reads
+    ``[https://doi.org/X](https://doi.org/X)``. ``]``, ``(`` and ``:`` are all
+    in the DOI body class, so the sweep returned ``X](https://doi.org/X`` as
+    one DOI. It did not resolve, so resolve-or-drop discarded the publication;
+    and Tier 3 then blanked the model's correct ``X`` as "not in the supplied
+    context", caching the blank for good (run 49411649236, seven DOIs).
+    """
+
+    DOI = "10.1016/j.energy.2021.120076"
+
+    def test_the_whole_link_normalises_to_the_doi(self) -> None:
+        link = f"https://doi.org/{self.DOI}](https://doi.org/{self.DOI}"
+        assert normalise_doi(link) == self.DOI
+
+    def test_link_text_that_is_the_doi_url_sweeps_once(self) -> None:
+        text = f"Energy, 223, p.120076. [https://doi.org/{self.DOI}](https://doi.org/{self.DOI})"
+        assert extract_dois(text) == [self.DOI]
+
+    def test_link_text_that_is_the_bare_doi_sweeps_once(self) -> None:
+        text = f"See [{self.DOI}](https://doi.org/{self.DOI}) for the paper."
+        assert extract_dois(text) == [self.DOI]
+
+    def test_link_text_that_is_a_title_still_sweeps(self) -> None:
+        text = f"[Aerodynamic modeling of wind turbine loads](https://doi.org/{self.DOI})."
+        assert extract_dois(text) == [self.DOI]
+
+    def test_parentheses_in_a_suffix_survive_inside_a_link(self) -> None:
+        """A SICI-style suffix keeps its balanced parentheses either way round."""
+        sici = "10.1002/(sici)1097-0258(19980430)17:8<857::aid-sim777>3.0.co;2-e"
+        assert extract_dois(f"[{sici}](https://doi.org/{sici})") == [sici]
+        assert extract_dois(f"[the paper](https://doi.org/{sici})") == [sici]
