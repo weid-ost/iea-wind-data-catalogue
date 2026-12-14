@@ -111,6 +111,33 @@ export async function byName(name: string): Promise<CatalogueEntry | undefined> 
   return (await allEntries()).find((entry) => entry.pkg.name === name);
 }
 
+/**
+ * The record a merged-away record is listed under, following `merged_into`.
+ *
+ * Follows a chain (A merged into B, B later merged into C) to the record that
+ * is actually listed, and stops at a cycle or a missing key rather than
+ * looping. `undefined` means the catalogue holds no page for it, and the banner
+ * falls back to the link the merge stored.
+ */
+export async function mergedTarget(pkg: CkanPackage): Promise<CatalogueEntry | undefined> {
+  const index = new Map<string, CatalogueEntry>();
+  for (const entry of await allEntries()) {
+    const key = extraValue(entry, 'identity_key');
+    if (key) index.set(key, entry);
+  }
+  const seen = new Set<string>();
+  let current: CatalogueEntry | undefined;
+  let key = (pkg.extras ?? []).find((e) => e.key === 'merged_into')?.value;
+  while (key && !seen.has(key)) {
+    seen.add(key);
+    const next = index.get(key);
+    if (!next) break;
+    current = next;
+    key = extraValue(next, 'merged_into') || undefined;
+  }
+  return current;
+}
+
 function extraValue(entry: CatalogueEntry, key: string): string {
   return (entry.pkg.extras ?? []).find((e) => e.key === key)?.value ?? '';
 }

@@ -1,0 +1,64 @@
+{
+  "note": "A curator suppression, as against a merge. The DOI was cited on an iea-wind.org Task page against the wrong row, so it resolves to a real but unrelated work and reached the catalogue as 'direct'. The curator suppresses it and must say why: suppressed_reason is carried to extras so the record page can quote it, and merged_into is absent, which is how the page tells this banner from the merge banner. The record is retained (ADR-0027) and its inclusion basis is unchanged — suppression hides, it does not re-decide scope.",
+  "events": [
+    {
+      "observed_at": "2026-08-24T03:11:07Z",
+      "event_type": "scraped",
+      "identity_key": "10.5281/zenodo.5000025",
+      "source_system": "ieawind",
+      "source_id": "5000026",
+      "source_key": "1",
+      "actor": "harvest/ieawind",
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        },
+        "license_id": {
+          "extraction_method": "pattern"
+        }
+      },
+      "source": {
+        "title": "FIG. 3 in A revision of a genus of leaf beetles",
+        "notes": "<p>Dorsal habitus of the holotype.</p>",
+        "doi": "10.5281/zenodo.5000025",
+        "url": "https://zenodo.org/records/5000026",
+        "source_urls": [
+          "https://zenodo.org/records/5000026"
+        ],
+        "authors": [
+          {
+            "name": "Lindqvist, Maja"
+          }
+        ],
+        "publisher": "Zenodo",
+        "published_date": "2022-11-30",
+        "license_raw": "cc-by-4.0",
+        "license_id": "cc-by",
+        "resource_kind": "other",
+        "access_status": "open",
+        "keywords": [
+          "taxonomy"
+        ],
+        "withdrawn": false
+      },
+      "discovered_via": [
+        "task-page:task-43"
+      ]
+    }
+  ],
+  "annotations_yaml": {
+    "identity_key": "10.5281/zenodo.5000025",
+    "actor": "curator:tom",
+    "annotations": [
+      {
+        "local": {
+          "suppressed": true,
+          "suppressed_reason": "Not IEA Wind work. The Task 43 publications page listed this DOI against the wrong row; it belongs to an unrelated work."
+        },
+        "note": "mis-keyed DOI on a Task page; not an IEA Wind output",
+        "observed_at": "2026-12-14T00:00:00Z"
+      }
+    ]
+  },
+  "annotations_applied_before_event_index": 1
+}

@@ -403,6 +403,7 @@ class LocalNamespace(BaseModel):
     links: list[dict] = Field(default_factory=list)          # [{url, label}]
     source_urls: list[str] = Field(default_factory=list)
     suppressed: bool = False            # noise; kept but not listed
+    suppressed_reason: str | None = None  # why, shown on the record page; required with a curator's suppressed: true
     pinned: bool = False                # Tier-3 pinned extraction (§4.3)
     pin_source_key: str | None = None   # the content hash the pin was made against
     owner_org: str | None = None        # institution slug, when the harvest cannot infer it
@@ -456,6 +457,7 @@ LOCAL_CURATOR_FIELDS: frozenset[str] = frozenset(
         "links",
         "source_urls",
         "suppressed",
+        "suppressed_reason",
         "pinned",
         "pin_source_key",
         "owner_org",

@@ -25,6 +25,7 @@ import Pagination from '../../components/Pagination.astro';
 import Panel from '../../components/Panel.astro';
 import MergedBanner from '../../components/MergedBanner.astro';
 import OutOfScopeBanner from '../../components/OutOfScopeBanner.astro';
+import SuppressedBanner from '../../components/SuppressedBanner.astro';
 import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
 import ResourceTypeBadge from '../../components/ResourceTypeBadge.astro';
 import RecordCard from '../../components/RecordCard.astro';
@@ -43,6 +44,7 @@ import { facetsFor } from '../../lib/facets';
 import { freshness, uiFixture, type LastRun, type LinkCheck } from '../../lib/state';
 import { provenanceOf, curatorNotesOf, retractionOf, extra } from '../../lib/record';
 import { resourceKinds, typesOfKind } from '../../lib/vocabulary';
+import { recordPath } from '../../lib/url';
 
 // The gallery renders real records from `data/records/` when they exist, plus the
 // pathological fixtures always. Storybook stories use synthetic args; this
@@ -51,6 +53,9 @@ const fixtureEntries = await fixtures();
 const real = (await catalogue()).filter((entry) => entry.origin === 'records');
 const byId = new Map(fixtureEntries.map((entry) => [entry.fixtureId!, entry]));
 const pick = (id: string) => byId.get(id)!;
+// Any listed record will do as the merge banner's "listed here as" target: it
+// has a page in whichever mode the site was built, so the link resolves.
+const listedExample = (await catalogue())[0];
 
 const facets = facetsFor(fixtureEntries);
 
@@ -313,16 +318,50 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
         <p class="secondary">
           What a visitor sees on a record the reconciler merged away. The page
           and the URL survive so an existing citation still resolves; only the
-          listing loses it (ADR-0041).
+          listing loses it (ADR-0041). The first links to the surviving record's
+          page here, then to it at the source; the second is the fallback when the
+          catalogue holds no page for the surviving record.
         </p>
-        <MergedBanner
-          links={[
-            {
-              url: 'https://zenodo.org/doi/10.5281/zenodo.22078127',
-              label: 'Catalogued as 10.5281/zenodo.22078127',
-            },
-          ]}
-        />
+        <div class="stack">
+          <MergedBanner
+            links={[
+              {
+                url: 'https://zenodo.org/doi/10.5281/zenodo.22078127',
+                label: 'Catalogued as 10.5281/zenodo.22078127',
+              },
+            ]}
+            listedAs={
+              listedExample && {
+                href: recordPath(listedExample.pkg.name),
+                title: listedExample.pkg.title,
+              }
+            }
+          />
+          <MergedBanner
+            links={[
+              {
+                url: 'https://zenodo.org/doi/10.5281/zenodo.22078127',
+                label: 'Catalogued as 10.5281/zenodo.22078127',
+              },
+            ]}
+          />
+        </div>
+      </div>
+
+      <div class="case">
+        <h3>Suppressed banner — removed from the listings by a curator</h3>
+        <p class="secondary">
+          What a visitor sees on a record a curator suppressed, as against one
+          the reconciler merged away. The reason is the curator's, verbatim; the
+          annotation replay refuses a suppression without one. The second case
+          is the fallback for a record suppressed before that rule existed.
+        </p>
+        <div class="stack">
+          <SuppressedBanner
+            reason={'Not IEA Wind work. The iea-wind.org Task 43 publications page listed this DOI against "e-WindLidar Toolbox", but the DOI belongs to an unrelated work. The page has since been corrected to 10.5281/zenodo.3923537.'}
+          />
+          <SuppressedBanner />
+        </div>
       </div>
 
       <div class="case">

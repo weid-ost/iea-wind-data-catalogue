@@ -259,6 +259,7 @@ Zenodo 30, OSTI 40, WDH 50, GitHub 60, `ieawind` 90.
 | `links` | `list[dict]` | `{url, label}` |
 | `source_urls` | `list[str]` | |
 | `suppressed` | `bool` | noise; retained but not listed |
+| `suppressed_reason` | `str` | why, shown on the record page; a curator's `suppressed: true` is refused without one |
 | `pinned` | `bool` | a pinned Tier-3 extraction |
 | `pin_source_key` | `str` | the content hash the pin was made against |
 

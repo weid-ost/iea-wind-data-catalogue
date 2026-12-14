@@ -258,6 +258,16 @@ def _validate_local(local: Any, where: str, root: Path | None = None) -> dict[st
     except Exception as exc:  # pydantic ValidationError
         raise AnnotationError(f"{where}: not a valid local namespace: {exc}") from exc
 
+    # A suppressed record keeps its page, and the page has to tell the visitor
+    # why it is not in the listings. "A curator hid it" is not a reason, so a
+    # suppression that does not state one is refused rather than rendered as a
+    # blank. Lifting a suppression (suppressed: false) needs no reason.
+    if validated.suppressed and not (validated.suppressed_reason or "").strip():
+        raise AnnotationError(
+            f"{where}: suppressed: true needs a suppressed_reason in the same entry — "
+            "the record page shows it to anyone who lands on the record"
+        )
+
     if "owner_org" in local:
         known_orgs = config.organization_names(root)
         if known_orgs and str(local["owner_org"]) not in known_orgs:

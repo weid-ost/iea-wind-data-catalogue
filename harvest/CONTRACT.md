@@ -405,6 +405,7 @@ across all of them. DataCite (10) outranks Crossref (20) outranks Zenodo (30)
 | `links` | `list[dict]` | `{url, label}` |
 | `source_urls` | `list[str]` | |
 | `suppressed` | `bool` | noise; retained but not listed |
+| `suppressed_reason` | `str` | why, shown on the record page; a curator's `suppressed: true` is refused without one |
 | `pinned` | `bool` | a pinned Tier-3 extraction (ADR-0038) |
 | `pin_source_key` | `str` | the content hash the pin was made against |
 

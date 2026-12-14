@@ -24,6 +24,7 @@ import ResourceTypeBadge from './ResourceTypeBadge.astro';
 import SourceBadge from './SourceBadge.astro';
 import TaskChip from './TaskChip.astro';
 import WithdrawnBanner from './WithdrawnBanner.astro';
+import SuppressedBanner from './SuppressedBanner.astro';
 import {
   authorsOf,
   boolExtra,
@@ -34,7 +35,8 @@ import {
   inclusionBasisOf,
   inclusionEvidenceOf,
   isOutOfScope,
-  isSuppressed,
+  isCuratorSuppressed,
+  isMergedAway,
   isWithdrawn,
   licenseTitleOf,
   localLinksOf,
@@ -53,10 +55,10 @@ import {
   RESOURCE_KIND_LABELS,
   type CkanPackage,
 } from '../lib/record';
-import type { EventLine } from '../lib/catalogue';
+import { mergedTarget, type EventLine } from '../lib/catalogue';
 import { deadLinksFor, readLinkCheck, type DeadLink } from '../lib/state';
 import { organization, organizationTitle, taskShort } from '../lib/registers';
-import { filterHref } from '../lib/url';
+import { filterHref, recordPath } from '../lib/url';
 import { hostTip, kindTip, withdrawnTip, pinnedTip } from '../lib/tooltips';
 import { typeLabel } from '../lib/vocabulary';
 import { safeHtml, safeLinks } from '../safety.mjs';
@@ -109,7 +111,13 @@ const withdrawn = isWithdrawn(pkg);
 // Merged away into another record: kept and citable, but not listed
 // (ADR-0041). The banner is how a visitor who arrives here finds the record the
 // catalogue actually lists.
-const merged = isSuppressed(pkg);
+const merged = isMergedAway(pkg);
+// Removed from the listings by a curator, who had to say why: the page quotes it.
+const curatorSuppressed = isCuratorSuppressed(pkg);
+// The record it is listed under, as a page in this catalogue: a visitor told
+// "it is listed as X" expects X to be here, not at the source.
+const target = merged ? await mergedTarget(pkg) : undefined;
+const listedAs = target ? { href: recordPath(target.pkg.name), title: target.pkg.title } : undefined;
 // Out of scope: meets none of the three inclusion tests (ADR-0043). Kept and
 // citable, not listed — and the page has to say which, and why.
 const outOfScope = isOutOfScope(pkg);
@@ -205,7 +213,8 @@ const rows = [
   data-pagefind-meta={indexable ? `doi:${doi ?? ''}` : undefined}
 >
   {outOfScope && <OutOfScopeBanner evidence={inclusionEvidenceOf(pkg)} />}
-  {merged && <MergedBanner links={links} />}
+  {merged && <MergedBanner links={links} listedAs={listedAs} />}
+  {curatorSuppressed && <SuppressedBanner reason={extra(pkg, 'suppressed_reason')} />}
   {withdrawn && (
     <WithdrawnBanner withdrawnAt={extra(pkg, 'withdrawn_at')} sourceUrl={extra(pkg, 'source_url')} />
   )}

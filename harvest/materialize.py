@@ -58,6 +58,7 @@ EXTRA_KEYS = (
     "license_mapped",
     "lifecycle_state",
     "local_links",
+    "merged_into",
     "pinned",
     "provenance",
     "published_date",
@@ -75,6 +76,7 @@ EXTRA_KEYS = (
     "source_url",
     "source_urls",
     "suppressed",
+    "suppressed_reason",
     "withdrawn",
     "withdrawn_at",
 )
@@ -213,6 +215,16 @@ def build_extras(
         "first_seen": resolved.first_seen,
         "last_seen": resolved.last_seen,
         "suppressed": True if resolved.local.get("suppressed") else None,
+        # Why it is not listed, so the page can say so. Two kinds of
+        # suppression share the flag: the reconciler's merge, which names the
+        # record that absorbed this one, and a curator's, which states a reason.
+        # Neither is shown once the record is listed again.
+        "merged_into": (
+            resolved.local.get("merged_into") if resolved.local.get("suppressed") else None
+        ),
+        "suppressed_reason": (
+            resolved.local.get("suppressed_reason") if resolved.local.get("suppressed") else None
+        ),
         "pinned": True if resolved.local.get("pinned") else None,
     }
 

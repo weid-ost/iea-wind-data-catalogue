@@ -500,6 +500,20 @@
       "extras": true
     },
     {
+      "field_name": "suppressed_reason",
+      "label": "Why suppressed",
+      "help_text": "Local annotation: the curator's reason for suppressing the record, shown on its page. Required with a curator suppression; present only while the record is suppressed.",
+      "json_type": "string",
+      "extras": true
+    },
+    {
+      "field_name": "merged_into",
+      "label": "Merged into",
+      "help_text": "Reconciler: the identity key of the record that absorbed this one (ADR-0041, ADR-0042). Present only while the record is suppressed.",
+      "json_type": "string",
+      "extras": true
+    },
+    {
       "field_name": "pinned",
       "label": "Pinned extraction",
       "help_text": "A human corrected a Tier-3 extraction. The pin HOLDS when the page's content hash later changes, and a pin_notice fires for a human to adjudicate (ADR-0038, fixture x-09).",

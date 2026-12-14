@@ -287,6 +287,13 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
         note = json.loads(extras["curator_notes"])[0]
         assert note["field"] == "license_id" and "CC-BY-NC" in note["note"]
 
+    def test_x25_a_curator_suppression_carries_its_reason_and_is_not_a_merge(self) -> None:
+        fixture, _ = load("x-25-curator-suppression")
+        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        assert extras["suppressed"] == "true"
+        assert extras["suppressed_reason"].startswith("Not IEA Wind work.")
+        assert "merged_into" not in extras, "that is what tells the page it is not a merge"
+
     def test_x21_is_a_proposal_and_nothing_was_applied(self) -> None:
         fixture, _ = load("x-21-dedupe-fuzzy-proposal")
         assert fixture["expected_dedupe"]["merges"] == []

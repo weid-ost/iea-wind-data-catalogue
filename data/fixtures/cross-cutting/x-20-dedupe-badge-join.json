@@ -568,6 +568,10 @@
           "value": "[{\"label\":\"Catalogued as 10.5281/zenodo.7654321\",\"url\":\"https://zenodo.org/records/7654321\"}]"
         },
         {
+          "key": "merged_into",
+          "value": "10.5281/zenodo.7654321"
+        },
+        {
           "key": "provenance",
           "value": "{\"related_identifiers\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
         },
