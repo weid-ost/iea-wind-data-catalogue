@@ -1,13 +1,13 @@
 # TEMPORARY — delete before merging the claude-wif branch (#17).
 #
-# Proves, from this branch, that GitHub Actions can obtain a short-lived Claude
-# token through Workload Identity Federation (no stored secret) and make one
-# tiny call to claude-haiku-5-5. The harvest itself reads the four IDs from
-# repository variables; they are written inline here only because this file is
-# throwaway. They are identifiers, not secrets: without a GitHub-signed token
-# from a run this rule accepts, they grant nothing.
+# Proves, from this branch, that the harvest's own extractor can reach Claude
+# with no stored secret. The job's GitHub OIDC token is exchanged through
+# Workload Identity Federation for a short-lived Claude token, using the four
+# IDs from repository variables. Then one queued iea-wind.org page goes through
+# `harvest extract` with claude-haiku-5-5. Nothing is committed: the cache entry
+# it writes is printed and thrown away with the runner.
 #
-# Each successful run sends Claude one billed message (a fraction of a cent).
+# Each run makes one small billed call (well under a cent).
 name: claude-wif-check
 
 on:
@@ -17,58 +17,48 @@ on:
 
 permissions: {}
 
+env:
+  UV_VERSION: "0.12.7"
+
 jobs:
-  exchange-and-call:
+  extract-one-page:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
+      contents: read
       id-token: write # lets the runner request a GitHub OIDC token
-    env:
-      ANTHROPIC_FEDERATION_RULE_ID: fdrl_01ERuvAk5hiNGjMQ1QNuQjU1
-      ANTHROPIC_ORGANIZATION_ID: 55ec5fb6-c888-4217-af50-8ed4bdfa144f
-      ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01R92arnorayFzCTzeXXQmyF
-      ANTHROPIC_WORKSPACE_ID: wrkspc_01WedhD7LbLkXJtCQyHd6TWr
     steps:
-      - name: Exchange a GitHub OIDC token for a Claude token, then call Haiku
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv (pinned)
+        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: ${{ env.UV_VERSION }}
+
+      - name: Install the pinned CPython and environment
+        run: |
+          uv python install
+          uv sync --frozen
+
+      - name: Extract one queued page through the harvest's own code
+        env:
+          HARVEST_LLM_MODEL: "claude-haiku-5-5"
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
         run: |
           set -euo pipefail
-
-          # 1. GitHub's signed identity token for this run, audience = Anthropic.
-          jwt=$(curl -sSf -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
-            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=https%3A%2F%2Fapi.anthropic.com" | jq -r .value)
-          echo "::add-mask::${jwt}"
-
-          # 2. The exchange. A refusal is a 401 "Authentication failed"; the
-          #    Console's authentication history for the rule says why.
-          body=$(jq -n --arg a "$jwt" \
-            --arg r "$ANTHROPIC_FEDERATION_RULE_ID" --arg o "$ANTHROPIC_ORGANIZATION_ID" \
-            --arg s "$ANTHROPIC_SERVICE_ACCOUNT_ID" --arg w "$ANTHROPIC_WORKSPACE_ID" \
-            '{grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: $a,
-              federation_rule_id: $r, organization_id: $o, service_account_id: $s, workspace_id: $w}')
-          status=$(curl -sS -o exchange.json -w '%{http_code}' https://api.anthropic.com/v1/oauth/token \
-            -H 'content-type: application/json' --data "$body")
-          if [ "$status" != 200 ]; then
-            echo "::error::token exchange refused: HTTP ${status}"
-            jq . exchange.json || cat exchange.json
+          uv run python -m harvest extract --limit 1 | tee extract.out
+          grep -q "resolved 1 pending" extract.out || {
+            echo "::error::the page was not extracted; see the log above for why"
             exit 1
-          fi
-          access=$(jq -r .access_token exchange.json)
-          echo "::add-mask::${access}"
-          echo "token exchange OK; the Claude token lasts $(jq -r .expires_in exchange.json) s"
-          rm -f exchange.json
-
-          # 3. One tiny call. No sampling parameters (they are a 400 on this
-          #    API version); read the text block by type, not by position.
-          status=$(curl -sS -o reply.json -w '%{http_code}' https://api.anthropic.com/v1/messages \
-            -H "authorization: Bearer ${access}" \
-            -H 'anthropic-version: 2026-10-21' \
-            -H 'content-type: application/json' \
-            --data '{"model": "claude-haiku-5-5", "max_tokens": 1024,
-                     "output_config": {"effort": "low"},
-                     "messages": [{"role": "user", "content": "Reply with the single word: ready"}]}')
-          if [ "$status" != 200 ]; then
-            echo "::error::Messages API call failed: HTTP ${status}"
-            jq . reply.json || cat reply.json
-            exit 1
-          fi
-          jq '{model, stop_reason, reply: ([.content[] | select(.type == "text") | .text] | join("")), usage}' reply.json
+          }
+          for entry in $(git ls-files --others --exclude-standard data/cache); do
+            jq '{model, prompt_version, page_kind: .fields.page_kind,
+                 is_record_bearing: .fields.is_record_bearing, confidence: .fields.confidence,
+                 records: (.fields.records | length), first_record: (.fields.records[0] // null)}' "$entry"
+          done
