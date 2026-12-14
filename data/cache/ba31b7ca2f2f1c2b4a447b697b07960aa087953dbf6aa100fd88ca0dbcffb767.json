@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.6,
+    "page_kind": 0.6,
+    "records": 0.6
+  },
+  "content_sha256": "955eb5d4086ab458e6cfb83e36832dc6326e0907d7e768d8c9d25730433f9609",
+  "extracted_at": "2026-12-14T23:09:02Z",
+  "fields": {
+    "confidence": 0.6,
+    "is_record_bearing": false,
+    "notes": "Page titled 'Publication #3' under an IEA Wind Task 42 portfolio item, but the body contains only placeholder lorem ipsum text with no citation, title, DOI, author or date. No record can be extracted.",
+    "page_kind": "other",
+    "records": []
+  },
+  "key": "ba31b7ca2f2f1c2b4a447b697b07960aa087953dbf6aa100fd88ca0dbcffb767",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

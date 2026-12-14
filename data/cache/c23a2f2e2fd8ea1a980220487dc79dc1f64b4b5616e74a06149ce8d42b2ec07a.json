@@ -1,0 +1,183 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.9,
+    "page_kind": 0.9,
+    "records": 0.7
+  },
+  "content_sha256": "8384c8d3523c2aaa1ad60be520313c2b6c7d185c10487ca574e39ba518054afc",
+  "extracted_at": "2026-12-14T23:09:28Z",
+  "fields": {
+    "confidence": 0.9,
+    "is_record_bearing": true,
+    "notes": "Task 53 publications page listing member collaboration publications and other publications of interest. Only the 'Expert perspectives on the wind plant of the future' DOI appears in KNOWN_DOIS; all other DOIs are null. Access status and some containers are not stated on the page and are left as unknown or null.",
+    "page_kind": "publication-list",
+    "records": [
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Beiter, P.",
+          "Cooperman, A.",
+          "Lantz, E.",
+          "Stehly, T.",
+          "Shields, M.",
+          "Wiser, R.",
+          "Telsnig, T.",
+          "Kitzing, L.",
+          "Berkhout, V.",
+          "Kikuchi, Y."
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "publication",
+        "title": "Wind power costs driven by innovation and experience with further reductions on the horizon"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Dalla Riva, A.",
+          "Haaskjold, K.",
+          "Hethey, J.",
+          "Aly, A."
+        ],
+        "confidence": 0.75,
+        "container": null,
+        "doi": null,
+        "published_date": "October 2022",
+        "resource_kind": "report",
+        "title": "Market value of wind-battery hybrids in the future European power system"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Dalla Riva, A.",
+          "Hethey, J.",
+          "Børre Eriksen, P.",
+          "Lüers, S.",
+          "Mak, F.",
+          "Kalash, S.",
+          "Wold, M.",
+          "Bjärnstedt, J.",
+          "Palmblad, L.",
+          "Telsnig, T.",
+          "Stehly, T.",
+          "Rand, J.",
+          "Wiser, R.",
+          "Kikuchi, Y."
+        ],
+        "confidence": 0.75,
+        "container": null,
+        "doi": null,
+        "published_date": "February 2023",
+        "resource_kind": "report",
+        "title": "Wind Technology, Cost, and Performance Trends for Denmark, Germany, Ireland, Japan, Norway, Sweden, the European Union, and the United States 2016-2019"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Ea Energy Analyses"
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "Tracking Market Value of Wind: Analysis of the Historical Market Value of Wind in Europe"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Beiter, P.",
+          "Kitzing, L.",
+          "Spitsen, P.",
+          "Noonan, M.",
+          "Berkhout, V.",
+          "Kikuchi, Y."
+        ],
+        "confidence": 0.85,
+        "container": "Joule",
+        "doi": null,
+        "published_date": "2021",
+        "resource_kind": "publication",
+        "title": "Toward global comparability in renewable energy procurement"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Beiter, P.",
+          "Rand, J.",
+          "Seel, J.",
+          "Lantz, E.",
+          "Gilman, P.",
+          "Wiser, R."
+        ],
+        "confidence": 0.85,
+        "container": null,
+        "doi": "10.1002/we.2735",
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Expert perspectives on the wind plant of the future"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Duffy, A.",
+          "Hand, M.",
+          "Wiser, R.",
+          "Lantz, E.",
+          "Riva, R.D.",
+          "Berkhout, V.",
+          "Stenkvist, M.",
+          "Weir, D.",
+          "Lacal-Arántegui, R."
+        ],
+        "confidence": 0.85,
+        "container": "Applied Energy",
+        "doi": null,
+        "published_date": "2020",
+        "resource_kind": "publication",
+        "title": "Land-based wind energy cost trends in Germany, Denmark, Ireland, Norway, Sweden and the United States"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Kitzing, L.",
+          "Jensen, M.K.",
+          "Telsnig, T.",
+          "Lantz, E."
+        ],
+        "confidence": 0.85,
+        "container": "Nature Energy",
+        "doi": null,
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Multifaceted drivers for onshore wind energy repowering and their implications for energy transition"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Wiser, R.",
+          "Rand, J.",
+          "Seel, J.",
+          "Beiter, P.",
+          "Baker, E.",
+          "Lantz, E.",
+          "Gilman, P."
+        ],
+        "confidence": 0.85,
+        "container": "Nature Energy",
+        "doi": null,
+        "published_date": "2021",
+        "resource_kind": "publication",
+        "title": "Expert elicitation survey predicts 37% to 49% declines in wind energy costs by 2050"
+      }
+    ]
+  },
+  "key": "c23a2f2e2fd8ea1a980220487dc79dc1f64b4b5616e74a06149ce8d42b2ec07a",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

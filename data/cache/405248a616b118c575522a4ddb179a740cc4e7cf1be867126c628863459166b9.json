@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.85,
+    "page_kind": 0.85,
+    "records": 0.85
+  },
+  "content_sha256": "d4a2cf499e3eaa3dafe7ce573733c9ceeef1d6152af8a923c417a2c26fb486a7",
+  "extracted_at": "2026-12-14T23:09:06Z",
+  "fields": {
+    "confidence": 0.85,
+    "is_record_bearing": false,
+    "notes": "Task 43 overview table describing open data portals. Its links to individual datasets (PANGAEA examples, Zenodo lists, Kaggle, figshare) and publications are portal descriptions or examples, not a list of the task's outputs, so no records are emitted.",
+    "page_kind": "task-overview",
+    "records": []
+  },
+  "key": "405248a616b118c575522a4ddb179a740cc4e7cf1be867126c628863459166b9",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

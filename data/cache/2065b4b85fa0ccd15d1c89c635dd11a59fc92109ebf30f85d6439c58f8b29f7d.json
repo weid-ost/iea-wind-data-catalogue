@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.6,
+    "page_kind": 0.6,
+    "records": 0.6
+  },
+  "content_sha256": "b60e04a3316f5f6b5eb32bb79fa11338606fd7d754918a3cd63393c917d4aa5f",
+  "extracted_at": "2026-12-14T23:08:57Z",
+  "fields": {
+    "confidence": 0.6,
+    "is_record_bearing": false,
+    "notes": "Project page describing a Danish EUDP project and stakeholder workshops; the linked PDFs are workshop materials and no DOIs were supplied, so no records are emitted.",
+    "page_kind": "event",
+    "records": []
+  },
+  "key": "2065b4b85fa0ccd15d1c89c635dd11a59fc92109ebf30f85d6439c58f8b29f7d",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

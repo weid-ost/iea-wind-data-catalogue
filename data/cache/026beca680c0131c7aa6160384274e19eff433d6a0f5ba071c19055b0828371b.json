@@ -1,0 +1,73 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.5,
+    "page_kind": 0.5,
+    "records": 0.5
+  },
+  "content_sha256": "9a4a83bbb1990b836d803888d40d7874b8289e566e9adef105c44b1034e819ee",
+  "extracted_at": "2026-12-14T23:09:18Z",
+  "fields": {
+    "confidence": 0.5,
+    "is_record_bearing": true,
+    "notes": "Task workplan page listing deliverables and links to General Meeting minutes on Zenodo and an annual report. Records are limited to linked minutes and the annual report; planned deliverables in the table are not emitted. No KNOWN_DOIS were supplied, so all doi values are null. Access status and dates are not stated on the page.",
+    "page_kind": "task-overview",
+    "records": [
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.5,
+        "container": "Zenodo",
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "General Meeting 2025"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.5,
+        "container": "Zenodo",
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "General Meeting 2024"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.5,
+        "container": "Zenodo",
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "General Meeting 2023"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.5,
+        "container": "Zenodo",
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "General Meeting 2022"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [],
+        "confidence": 0.5,
+        "container": "IEA Wind TCP",
+        "doi": null,
+        "published_date": null,
+        "resource_kind": "report",
+        "title": "Annual Report 2024, Task52, Large-Scale Deployment of Wind Lidar (Wind Lidar) – IEA Wind TCP"
+      }
+    ]
+  },
+  "key": "026beca680c0131c7aa6160384274e19eff433d6a0f5ba071c19055b0828371b",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}
