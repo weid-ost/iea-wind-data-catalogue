@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.6,
+    "page_kind": 0.6,
+    "records": 0.6
+  },
+  "content_sha256": "ed7a634474a567975afee68e3a38d90f137d8236275f78f494330bbeb729b23e",
+  "extracted_at": "2026-12-14T23:09:45Z",
+  "fields": {
+    "confidence": 0.6,
+    "is_record_bearing": false,
+    "notes": "Page is titled as a publication list, but the supplied main content contains only navigation and one introductory sentence. No individual publications are listed. The intro text refers to Task 36 while the URL says task51; this was not corrected.",
+    "page_kind": "publication-list",
+    "records": []
+  },
+  "key": "a41e4af2fe5bf7b205f88e5e027e23b643e47cb0dc4464e8d8582a93ebadafe4",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

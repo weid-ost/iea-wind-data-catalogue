@@ -215,6 +215,17 @@ def normalise_doi(value: str | None) -> str | None:
     for delimiter in ("#", "?"):
         text = text.split(delimiter, 1)[0]
 
+    # Nor is a markdown link boundary. main_text() keeps links, so a citation
+    # whose link text is the DOI URL itself (the live Task 47 page) reads
+    # ``[https://doi.org/10.1016/j.energy.2021.120076](https://doi.org/10.1016/j.energy.2021.120076)``.
+    # The body class allows ``]``, ``(`` and ``:``, so the whole link was swept
+    # as one DOI: it resolved nowhere, resolve-or-drop discarded the
+    # publication, and the model's correct DOI was then blanked as "not on the
+    # page" (scrape-13). Splitting here, like the fragment above, fixes the
+    # sweep and the whole-string form together. No DOI in the wild contains
+    # ``](``; parentheses and brackets on their own are untouched.
+    text = text.split("](", 1)[0]
+
     lowered = text.lower()
     changed = True
     while changed:

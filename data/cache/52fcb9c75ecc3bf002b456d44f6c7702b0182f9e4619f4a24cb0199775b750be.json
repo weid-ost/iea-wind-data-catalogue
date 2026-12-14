@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.7,
+    "page_kind": 0.7,
+    "records": 0.7
+  },
+  "content_sha256": "143a226f6bcc6850f605588d71faf34d83f4e9a85933d8451d40843fa921a992",
+  "extracted_at": "2026-12-14T23:08:50Z",
+  "fields": {
+    "confidence": 0.7,
+    "is_record_bearing": false,
+    "notes": "Main content is only LinkedIn and contact details; no list of publications, datasets, reports or software is present despite the URL referring to an annual report.",
+    "page_kind": "other",
+    "records": []
+  },
+  "key": "52fcb9c75ecc3bf002b456d44f6c7702b0182f9e4619f4a24cb0199775b750be",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

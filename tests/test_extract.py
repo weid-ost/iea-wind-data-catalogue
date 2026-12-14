@@ -40,6 +40,7 @@ from harvest.extract import (
     cache_key,
     cache_lineage,
     content_hash,
+    document_type,
     drain_pending,
     extract,
     federated_token,
@@ -583,6 +584,30 @@ class TestThePendingQueue:
         assert len(read_pending(state_directory)) == fixture["expected_pending_entries"]
 
 
+class TestADocumentIsNeverAPage:
+    """F7: the response type is checked before anything parses it as HTML."""
+
+    @pytest.mark.parametrize(
+        ("text", "headers", "expected"),
+        [
+            ("<!DOCTYPE html><p>page</p>", {"content-type": "text/html; charset=UTF-8"}, None),
+            ("<p>page</p>", {}, None),
+            ("anything", {"Content-Type": "application/pdf"}, "pdf"),
+            ("anything", {"content-type": "Application/PDF; qs=0.1"}, "pdf"),
+            ("%PDF-1.7\n...", {}, "pdf"),
+            ("  \n%PDF-1.4", None, "pdf"),
+            ("PK\x03\x04\x00\x00", {}, "binary"),
+            ("\x89PNG", {"content-type": "image/png"}, "image/png"),
+            ("<?xml?><feed/>", {"content-type": "application/xhtml+xml"}, None),
+        ],
+    )
+    def test_the_type_comes_from_the_header_then_the_bytes(self, text, headers, expected) -> None:
+        assert document_type(text, headers) == expected
+
+    def test_main_text_returns_nothing_for_a_pdf_rather_than_raising(self) -> None:
+        assert main_text("%PDF-1.7\nstream\n<![\x1c\x10*r\nendstream") == ""
+
+
 class TestTheDrain:
     def test_an_empty_queue_resolves_nothing(self, tmp_path: Path) -> None:
         assert drain_pending(state_directory=tmp_path, cache_directory=tmp_path) == 0
@@ -637,6 +662,67 @@ class TestTheDrain:
             state_directory=tmp_path, cache_directory=tmp_path, client=Broken()
         ) == 0
         assert len(read_pending(tmp_path)) == 1
+
+    def test_a_queued_document_is_dropped_not_kept_forever(self, tmp_path: Path) -> None:
+        """F7: the Task 48 annual report PDF sat in the queue; no model can read it."""
+        url = "https://iea-wind.org/wp-content/uploads/2025/10/Task48.Annual.Report.2024.Publish.pdf"
+        queue_pending(url, "k", "queued", tmp_path)
+
+        class Pdf:
+            def get(self, url, **kwargs):
+                from harvest.http import FetchResult
+
+                return FetchResult(url=url, status_code=200, changed=True,
+                                   text="%PDF-1.7\n<![\x1c\x10", headers={"content-type": "application/pdf"})
+
+            def close(self) -> None:
+                pass
+
+        assert drain_pending(state_directory=tmp_path, cache_directory=tmp_path, client=Pdf()) == 0
+        assert read_pending(tmp_path) == []
+        assert list(tmp_path.glob("*.json")) == [tmp_path / "pending-extraction.json"], (
+            "nothing was extracted or cached for a document"
+        )
+
+    def test_one_failing_page_does_not_cost_the_rest_of_the_drain(self, tmp_path: Path) -> None:
+        """F7: a crash on entry 9 of 26 used to lose the whole drain's queue progress."""
+        cache_directory = tmp_path / "data" / "cache"
+        state_directory = tmp_path / "data" / "state"
+        cache_directory.mkdir(parents=True, exist_ok=True)
+        state_directory.mkdir(parents=True, exist_ok=True)
+        html = f"<html><body><article><p>{CONTENT}</p></article></body></html>"
+        content = main_text(html)
+        write_cache(
+            ExtractionResult(
+                key=cache_key(content),
+                model=DEFAULT_MODEL,
+                prompt_version=PROMPT_VERSION,
+                content_sha256=hashlib.sha256(content.encode()).hexdigest(),
+                extracted_at="2026-08-31T22:15:04Z",
+                fields=_page(),
+            ),
+            cache_directory,
+        )
+        queue_pending("https://iea-wind.org/breaks/", "broken", "queued", state_directory)
+        queue_pending("https://iea-wind.org/task43/", cache_key(content), "queued", state_directory)
+
+        class Flaky:
+            def get(self, url, **kwargs):
+                from harvest.http import FetchResult
+
+                if "breaks" in url:
+                    raise RuntimeError("an unexpected failure on one page")
+                return FetchResult(url=url, status_code=200, changed=True, text=html)
+
+            def close(self) -> None:
+                pass
+
+        assert drain_pending(
+            state_directory=state_directory, cache_directory=cache_directory, client=Flaky()
+        ) == 1
+        assert [entry["url"] for entry in read_pending(state_directory)] == [
+            "https://iea-wind.org/breaks/"
+        ]
 
     def test_an_entry_with_no_url_is_dropped_rather_than_kept_forever(self, tmp_path: Path) -> None:
         write_pending([{"cache_key": "k", "reason": "queued", "queued_at": "x"}], tmp_path)

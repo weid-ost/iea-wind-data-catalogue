@@ -1,0 +1,38 @@
+{
+  "case": "INVENTED pages (marked in each file) reproducing F7. The live Task 49 page links its floating-array report as a PDF; the link path contains 'Report', so the crawler followed it as a publication link, and main_text() handed the PDF's bytes to html.parser, which raised 'expected name token'. That ended the whole iea-wind.org source at Task 49 on every run from 26 October 2026, so no configured page after it was ever read. The served 'PDF' is plain text carrying the byte run that raised (Python 3.12.8). Expected: a document link is never followed; the Task 49 page, which has no DOIs, records the PDF as a coverage gap (iea-11); a document fetched anyway is caught by its type, never parsed, sent to the model or queued; and the crawl goes on to the next configured page.",
+  "expected_classification": {
+    "kind": "task-overview",
+    "method": "config"
+  },
+  "expected_content_chars": 381,
+  "expected_content_hash": "36102e6d916c5067",
+  "expected_dois": [],
+  "expected_iea_task": [
+    "task-49"
+  ],
+  "expected_notice_types": [
+    "coverage_gap_pdf_only"
+  ],
+  "expected_record_bearing": true,
+  "fixture_id": "iea-15-linked-pdf",
+  "fixture_kind": "page",
+  "html": "raw/iea-15-linked-pdf.html",
+  "iea_task": "task-49",
+  "linked_document": {
+    "expected_notice_type": "coverage_gap_pdf_only",
+    "raw": "raw/iea-15-linked-pdf-report.pdf.txt",
+    "url": "https://iea-wind.org/wp-content/uploads/2026/05/IEAWind_Task49_RFA1_Shallow_Reference_Floating_Array_Report.pdf"
+  },
+  "next_task_page": {
+    "expected_dois": [
+      "10.5072/iea-15-after-the-pdf"
+    ],
+    "iea_task": "task-50",
+    "raw": "raw/iea-15-linked-pdf-next.html",
+    "url": "https://iea-wind.org/task50/t50-publications/"
+  },
+  "page_url": "https://iea-wind.org/task49/",
+  "raw": "raw/iea-15-linked-pdf.html",
+  "raw_bytes": 1468,
+  "trusted": true
+}

@@ -63,7 +63,7 @@ import logging
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, Mapping
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -98,6 +98,7 @@ __all__ = [
     "read_pending",
     "write_pending",
     "extract",
+    "document_type",
     "drain_pending",
     "main_text",
     "resolve_endpoint",
@@ -565,6 +566,34 @@ def max_extractions() -> int:
 # ---------------------------------------------------------------------------
 
 
+def document_type(text: str | None, headers: Mapping[str, str] | None = None) -> str | None:
+    """``None`` for a web page; otherwise what the response is instead (F7).
+
+    A followed link can serve a document rather than a page: the Task 49 page
+    links its floating-array report PDF, and :func:`main_text` handed the PDF's
+    bytes to ``html.parser``, which raised. The iea-wind.org source died at
+    that link on every run from 26 October 2026, and a PDF that did not raise
+    became garbage "content" for the model and the queue (the Task 48 annual
+    report). A declared ``Content-Type`` decides when there is one; otherwise
+    the bytes do, because a test fetcher or a bad server may declare nothing:
+    ``%PDF-``, or a NUL near the start, is never a page.
+    """
+    declared = next(
+        (value for name, value in (headers or {}).items() if name.lower() == "content-type"), ""
+    )
+    media = str(declared).split(";", 1)[0].strip().lower()
+    if media == "application/pdf":
+        return "pdf"
+    if media and not (media.startswith("text/") or media == "application/xhtml+xml"):
+        return media
+    head = (text or "").lstrip()[:2048]
+    if head.startswith("%PDF-"):
+        return "pdf"
+    if "\x00" in head:
+        return "binary"
+    return None
+
+
 def main_text(html: str | None) -> str:
     """Reduce a fetched page to the only shape a model may see (fixture ``iea-10``).
 
@@ -578,6 +607,8 @@ def main_text(html: str | None) -> str:
     """
     if not html:
         return ""
+    if document_type(html) is not None:
+        return ""  # F7: a document is never parsed as a page
     import trafilatura
 
     extracted = trafilatura.extract(
@@ -1038,6 +1069,11 @@ def drain_pending(
     queued one whenever the page has not changed. When the page *has* changed
     the new key is cached and the stale entry is dropped from the queue —
     re-extracting a page nobody will ask for again is the wrong kind of thrift.
+
+    An entry whose URL serves a document (:func:`document_type`) is dropped
+    unextracted: a model cannot read it, the adapter no longer queues one, and
+    keeping it would re-download it on every drain. One page that fails in an
+    unexpected way stays queued without costing the rest of the drain (F7).
     """
     from harvest.http import HarvestClient
 
@@ -1049,6 +1085,7 @@ def drain_pending(
     owned = client is None
     http = client or HarvestClient()
     resolved: list[dict] = []
+    dropped: list[dict] = []
     try:
         for entry in entries:
             if len(resolved) >= budget:
@@ -1057,20 +1094,33 @@ def drain_pending(
             if not url:
                 resolved.append(entry)  # nothing to fetch; do not keep it forever
                 continue
-            result = http.get(url)
-            if not result.ok:
-                log.warning("cannot re-fetch %s (%s); leaving it queued", url, result.error
-                            or result.status_code)
+            try:
+                result = http.get(url)
+                if not result.ok:
+                    log.warning("cannot re-fetch %s (%s); leaving it queued", url, result.error
+                                or result.status_code)
+                    continue
+                document = document_type(result.text, result.headers)
+                if document is not None:
+                    log.warning(
+                        "%s serves a %s, not a page; dropping it from the queue "
+                        "(documents are out of scope, fixture iea-11)", url, document,
+                    )
+                    dropped.append(entry)
+                    continue
+                content = main_text(result.text)
+                if not content:
+                    log.warning("no main content at %s; leaving it queued", url)
+                    continue
+                outcome = extract(
+                    content,
+                    context={"url": url, "dois": _sweep(content)},
+                    cache_directory=cache_directory,
+                )
+            except Exception as exc:  # one bad page must not cost the rest of the drain
+                log.warning("draining %s failed (%s: %s); leaving it queued",
+                            url, type(exc).__name__, exc)
                 continue
-            content = main_text(result.text)
-            if not content:
-                log.warning("no main content at %s; leaving it queued", url)
-                continue
-            outcome = extract(
-                content,
-                context={"url": url, "dois": _sweep(content)},
-                cache_directory=cache_directory,
-            )
             if outcome is None:
                 continue
             resolved.append(entry)
@@ -1078,8 +1128,8 @@ def drain_pending(
         if owned:
             http.close()
 
-    if resolved:
-        keys = {entry.get("cache_key") for entry in resolved}
+    if resolved or dropped:
+        keys = {entry.get("cache_key") for entry in resolved + dropped}
         write_pending(
             [entry for entry in entries if entry.get("cache_key") not in keys], state_directory
         )

@@ -89,6 +89,7 @@ from harvest.extract import (
     RECORD_BEARING_PAGE_KINDS,
     cache_key,
     content_hash,
+    document_type,
     extract as llm_extract,
     lookup_cache,
     main_text,
@@ -163,6 +164,11 @@ _PUBLICATION_CELL_MARKERS = (
 _TASK_MENTION_RE = re.compile(r"\btask[\s–—-]*(\d{1,3})\b", re.IGNORECASE)
 _HREF_RE = re.compile(r"""href\s*=\s*["']([^"'#]+)["']""", re.IGNORECASE)
 _PDF_LINK_RE = re.compile(r"""href\s*=\s*["']([^"'#]+\.pdf)["']""", re.IGNORECASE)
+
+#: Link targets that are documents, not pages. Never followed (F7, iea-15): a
+#: page that lists only these records them as a coverage gap (iea-11), and
+#: fetching one only to discard it, or worse to parse it, helped nobody.
+_DOCUMENT_SUFFIXES = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".zip")
 
 #: Crossref title search: accept only a normalised-title identity match. A
 #: near-match is flagged for a human, never accepted (fixture ``iea-07``).
@@ -598,6 +604,24 @@ class IeaWindAdapter(Adapter):
         if result.status_code == 304:
             return None  # conditional GET: unchanged, and we have no body to hash
 
+        document = document_type(result.text, result.headers)
+        if document is not None:
+            # F7 (iea-15): the Task 49 page links its report PDF, whose bytes
+            # html.parser choked on, ending the whole source at that link on
+            # every run from 26 October 2026. Document links are no longer
+            # followed (_DOCUMENT_SUFFIXES); this catches a document served
+            # without the suffix. It is a recorded gap (iea-11), never parsed,
+            # never sent to the model and never queued.
+            self._note(
+                "coverage_gap_pdf_only" if document == "pdf" else "no_main_content",
+                url,
+                f"the link serves a {document}, not a page; documents are out of scope "
+                "for v1 (fixture iea-11)",
+                iea_task=task,
+                **({"pdfs": [url]} if document == "pdf" else {}),
+            )
+            return None
+
         content = main_text(result.text)
         if not content:
             self._note("no_main_content", url, "trafilatura returned nothing", iea_task=task)
@@ -722,6 +746,8 @@ class IeaWindAdapter(Adapter):
                 continue
             if _NEWS_URL_RE.search(parts.path):
                 continue
+            if parts.path.lower().endswith(_DOCUMENT_SUFFIXES):
+                continue  # F7: a document is a recorded gap, never read as a page
             if absolute not in links:
                 links.append(absolute)
         return links

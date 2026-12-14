@@ -1,0 +1,32 @@
+{
+  "assert_absent_dois": [
+    "10.1016/j.energy.2021.120076](https://doi.org/10.1016/j.energy.2021.120076",
+    "10.1049/rpg2.12649](https://doi.org/10.1049/rpg2.12649",
+    "10.3390/en15103773](https://doi.org/10.3390/en15103773"
+  ],
+  "case": "INVENTED page (marked in the HTML) carrying the live Task 47 page's citations, each linked by a DOI: <a href=\"https://doi.org/X\">https://doi.org/X</a>, as the live page does, plus the bare-DOI and title link texts. main_text() keeps links, so the sweep sees [https://doi.org/X](https://doi.org/X); the DOI body class allows ']', '(' and ':', so it used to return 'X](https://doi.org/X' as one DOI, which resolved nowhere and also got the model's correct DOI blanked (scrape-13, run 49411649236). The sweep now cuts at the markdown link boundary. trusted is set so the sweep runs without a model; the live page is reached as a followed link.",
+  "expected_classification": {
+    "kind": "publication-list",
+    "method": "config"
+  },
+  "expected_content_chars": 1146,
+  "expected_content_hash": "d31d954bd328aa1c",
+  "expected_dois": [
+    "10.1016/j.energy.2021.120076",
+    "10.1049/rpg2.12649",
+    "10.3390/en15103773",
+    "10.5194/wes-7-1383-2022"
+  ],
+  "expected_iea_task": [
+    "task-47"
+  ],
+  "expected_notices": [],
+  "fixture_id": "iea-14-doi-markdown-link",
+  "fixture_kind": "page",
+  "html": "raw/iea-14-doi-markdown-link.html",
+  "iea_task": "task-47",
+  "page_url": "https://iea-wind.org/task47/t47-publications/",
+  "raw": "raw/iea-14-doi-markdown-link.html",
+  "raw_bytes": 3179,
+  "trusted": true
+}

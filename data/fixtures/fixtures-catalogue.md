@@ -122,6 +122,8 @@ This is where most extraction bugs will live.
 | `iea-11-pdf-only` | Publication list inside a linked PDF, not in HTML | Coverage gap | Out of scope for v1 — record the gap explicitly |
 | `iea-12-dead-page` | Completed task whose page 404s or redirects | Link rot | Existing records retained; source marked unreachable |
 | `iea-13-workshop-page` | Real captured workshop write-up whose slug gives nothing away and which cites a real DOI | The Tier-3 escalation itself | Deterministic heuristics return `None`; the page reaches the model; the committed cache entry (`claude-fable-5`) classifies it `event`, zero records, one `page_not_record_bearing` notice — and it replays offline. *(Numbered 13, not 09: it shared `iea-09` with the news page, so "fixture iea-09" named two different rows — fixture-compliance-06.)* |
+| `iea-14-doi-markdown-link` | Citations linked by their own DOI URL, as the live Task 47 page does; `main_text` keeps links as markdown, `[https://doi.org/X](https://doi.org/X)` | **scrape-13**: the sweep swallowed the whole link as one DOI | Cut at the markdown link boundary `](`; four clean DOIs, none of the `X](https://doi.org/X` forms |
+| `iea-15-linked-pdf` | A Task page links a PDF whose path looks like a publication link (the live Task 49 report); its bytes reached `html.parser` | **F7**: the source died at that link every run, so later Task pages were never read | Document links are never followed; the page records the PDF as `coverage_gap_pdf_only` (iea-11); a document fetched anyway is caught by its type, never parsed, sent to the model or queued; the crawl goes on to the next configured page |
 
 ---
 

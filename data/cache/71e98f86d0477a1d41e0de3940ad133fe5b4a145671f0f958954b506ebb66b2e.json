@@ -1,0 +1,560 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.9,
+    "page_kind": 0.9,
+    "records": 0.3
+  },
+  "content_sha256": "55fdecbb0e023b572d40d284cb19c0102254d27fc39d7024efc9f27681b43cc1",
+  "extracted_at": "2026-12-14T23:10:15Z",
+  "fields": {
+    "confidence": 0.9,
+    "is_record_bearing": true,
+    "notes": "Records are extracted only where a title is present on the page. Skipped: arXiv:2501.14805 (no title), 10.1049/stg2.12152 (bare link, no title), and 10.1016/j.ijforecast.2022.12.005 (bare link, no title). The arXiv:2501.14805 DOI in the page text is not in KNOWN_DOIS exactly (the list entry is malformed), so it is emitted as null. Möhrlen 2021 page DOI absent; the IOP link is not a DOI. The Likelihood-based inference record reuses 10.1002/we.2819 as printed on the page, which conflicts with its journal and is low confidence.",
+    "page_kind": "publication-list",
+    "records": [
+      {
+        "access_status": "open",
+        "authors": [
+          "Irene Schicker",
+          "Corinna Möhrlen",
+          "Anna-Maria Tilg",
+          "Lukas Strauss",
+          "Florian Mader"
+        ],
+        "confidence": 0.95,
+        "container": "Energy Strategy Reviews, Volume 64, 2026, 102194",
+        "doi": "10.1016/j.esr.2026.102194",
+        "published_date": "2026",
+        "resource_kind": "publication",
+        "title": "Advancing forecasting in mountainous terrain for weather-driven energy systems: Recommendations from a comprehensive stakeholder analysis"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "Skak-Iversen, A.S.",
+          "Eleftheriou, D.",
+          "Eriksen, P.B."
+        ],
+        "confidence": 0.85,
+        "container": "IEA Wind Task 51 Danish Consortium Project Report",
+        "doi": null,
+        "published_date": "Dec. 2025",
+        "resource_kind": "report",
+        "title": "Wind forecasts for operation of energy hubs with PtX"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Wang, H.",
+          "He, S.",
+          "Yan, J.",
+          "Han, S.",
+          "Liu, Y."
+        ],
+        "confidence": 0.9,
+        "container": "Energy Conversion and Management, 337, 119888",
+        "doi": "10.1016/j.enconman.2025.119888",
+        "published_date": "2025",
+        "resource_kind": "publication",
+        "title": "Deep reinforcement learning-driven wind farm flow control considering dynamic wind"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "Bjerregård, M. B.",
+          "Browell, J.",
+          "Zack, J.",
+          "Møller, J. K.",
+          "Madsen, H.",
+          "Giebel, G.",
+          "Möhrlen, C."
+        ],
+        "confidence": 0.8,
+        "container": "arXiv preprint",
+        "doi": "10.48550/arxiv.2504.03544",
+        "published_date": "2025",
+        "resource_kind": "software",
+        "title": "evalprob4cast: An R-package for evaluation of ensembles as probabilistic forecasts or event forecasts"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Wöß, R.",
+          "Hlavácková-Schindler, K.",
+          "Schicker, I.",
+          "Papazek, P.",
+          "Plant, C."
+        ],
+        "confidence": 0.9,
+        "container": "EGUsphere [preprint]",
+        "doi": "10.5194/egusphere-2024-3126",
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "The Spatio-Temporal Visualization Tool HMMLVis in Renewable Energy Applications"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Schneider, M. J.",
+          "Browell, J.",
+          "Rankin, R."
+        ],
+        "confidence": 0.85,
+        "container": "Foresight, 75(Q4), pp. 32-37",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Limiting extreme behavior in forecasting competitions"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Dennis van der Meer",
+          "Pierre Pinson",
+          "Simon Camal",
+          "Georges Kariniotakis"
+        ],
+        "confidence": 0.9,
+        "container": "International Journal of Forecasting, Volume 40, Issue 4, 2024, Pages 1449-1466",
+        "doi": "10.1016/j.ijforecast.2023.12.005",
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "CRPS-based online learning for nonlinear probabilistic forecast combination"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Stippel, L.",
+          "Camal, S.",
+          "Kariniotakis, G."
+        ],
+        "confidence": 0.9,
+        "container": "Electric Power Systems Research, 234, 110730",
+        "doi": "10.1016/j.epsr.2024.110730",
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Multivariate federated tree-based forecasting combining resilience and privacy: Application to distributed energy resources"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Han Wang",
+          "Jie Yan",
+          "Jiawei Zhang",
+          "Shihua Liu",
+          "Yongqian Liu",
+          "Shuang Han",
+          "Tonghui Qu"
+        ],
+        "confidence": 0.9,
+        "container": "Energy, Volume 304, 2024, 132188",
+        "doi": "10.1016/j.energy.2024.132188",
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Short-term integrated forecasting method for wind power, solar power, and system load based on variable attention mechanism and multi-task learning"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Song, W.",
+          "Yan, J.",
+          "Han, S.",
+          "Liu, S.",
+          "Wang, H.",
+          "Dai, Q."
+        ],
+        "confidence": 0.85,
+        "container": "Renewable Energy, 237, 121774",
+        "doi": "10.1016/j.renene.2024.121774",
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "A multi-task spatio-temporal fusion network for offshore wind power ramp events forecasting"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "Møller, J. K.",
+          "Nystrup, P.",
+          "Hjorth, P. G.",
+          "Madsen, H."
+        ],
+        "confidence": 0.85,
+        "container": "arXiv preprint",
+        "doi": "10.48550/arxiv.2402.06480",
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Optimal Forecast Reconciliation with Uncertainty Quantification"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "Dantas, G.",
+          "Browell, J."
+        ],
+        "confidence": 0.85,
+        "container": "arXiv preprint",
+        "doi": "10.48550/arxiv.2502.11960",
+        "published_date": "2025",
+        "resource_kind": "publication",
+        "title": "Seamless short-to mid-term probabilistic wind power forecasting"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Georges Kariniotakis"
+        ],
+        "confidence": 0.6,
+        "container": "Energy, mathematics, and theoretical challenges Workshop, Paris, France",
+        "doi": null,
+        "published_date": "2024",
+        "resource_kind": "other",
+        "title": "Renewable energy forecasting: State of the art & latest tendencies of research.."
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Rostami-Tabar, B.",
+          "Browell, J.",
+          "Svetunkov, I."
+        ],
+        "confidence": 0.9,
+        "container": "Health Systems, 13(2), 133–149",
+        "doi": "10.1080/20476965.2023.2200526",
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Probabilistic forecasting of hourly emergency department arrivals"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "C. Möhrlen",
+          "J. Zack",
+          "M. B. Bjerregård",
+          "G. Giebel"
+        ],
+        "confidence": 0.9,
+        "container": "22nd Wind and Solar Integration Workshop (WIW 2023), Copenhagen, Denmark, pp. 83-94",
+        "doi": "10.1049/icp.2023.2722",
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "IEA wind recommended practice for the implementation of renewable forecasting solutions: hands-on examples for the use of the guideline"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Hansen, ME",
+          "Nystrup, P",
+          "Møller, JK",
+          "Madsen, H"
+        ],
+        "confidence": 0.85,
+        "container": "Wind Energy, vol. 26, no. 6, pp. 615-632",
+        "doi": "10.1002/we.2819",
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Reconciliation of wind power forecasts in spatial hierarchies"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Møller, J. K.",
+          "Nystrup, P.",
+          "Madsen, H."
+        ],
+        "confidence": 0.3,
+        "container": "International Journal of Forecasting",
+        "doi": "10.1002/we.2819",
+        "published_date": null,
+        "resource_kind": "publication",
+        "title": "Likelihood-based inference in temporal hierarchies"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Wang, Qin",
+          "Tuohy, Aidan",
+          "Ortega-Vazquez, Miguel",
+          "Bello, Mobolaji",
+          "Ela, Erik",
+          "Kirk-Davidoff, Daniel",
+          "Hobbs, William B.",
+          "Ault, David J.",
+          "Philbrick, Russ"
+        ],
+        "confidence": 0.7,
+        "container": "Applied Energy (via OSTI)",
+        "doi": "10.1016/j.apenergy.2023.121254",
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Quantifying the value of probabilistic forecasting for power system operation planning"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "Corinna Möhrlen",
+          "John Zack",
+          "Gregor Giebel"
+        ],
+        "confidence": 0.85,
+        "container": "Elsevier Academic Press",
+        "doi": "10.1016/c2021-0-03549-5",
+        "published_date": "November 11, 2022",
+        "resource_kind": "other",
+        "title": "IEA Wind Recommended Practice for the Implementation of Renewable Energy Forecasting Solutions"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Clifton, A.",
+          "Barber, S.",
+          "Stökl, A.",
+          "Frank, H.",
+          "Karlsson, T."
+        ],
+        "confidence": 0.9,
+        "container": "Wind Energy Science 7(6)",
+        "doi": "10.5194/wes-7-2231-2022",
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Research challenges and needs for the deployment of wind energy in hilly and mountainous regions"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Mikkel L. Sørensen",
+          "Peter Nystrup",
+          "Mathias B. Bjerregård",
+          "Jan K. Møller",
+          "Peder Bacher",
+          "Henrik Madsen"
+        ],
+        "confidence": 0.7,
+        "container": "WIREs Energy Environment",
+        "doi": null,
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Recent developments in multivariate wind and solar power forecasting"
+      },
+      {
+        "access_status": "open",
+        "authors": [],
+        "confidence": 0.8,
+        "container": "Meteorological Applications, 29(3), e2077",
+        "doi": "10.1002/met.2077",
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "A decision-making experiment under wind power forecast uncertainty"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "Jie Yan",
+          "Corinna Möhrlen",
+          "Tuhfe Göçmen",
+          "Mark Kelly",
+          "Arne Wessel",
+          "Gregor Giebel"
+        ],
+        "confidence": 0.85,
+        "container": "Renewable and Sustainable Energy Reviews, 165:112519,23",
+        "doi": "10.1016/j.rser.2022.112519",
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Uncovering wind power forecasting uncertainty sources and their propagation through the whole modelling chain"
+      },
+      {
+        "access_status": "open",
+        "authors": [],
+        "confidence": 0.7,
+        "container": "IET Renewable Power Generation, 00, 1–14",
+        "doi": "10.1049/rpg2.12502",
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "EirGrid’s met mast and alternatives study"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Joseph C. Y. Lee",
+          "Caroline Draxl",
+          "Larry K. Berg"
+        ],
+        "confidence": 0.85,
+        "container": "Renewable Energy, 200, 457-475",
+        "doi": "10.1016/j.renene.2022.09.111",
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "Evaluating wind speed and power forecasts for wind-energy applications using an open-source and systematic validation framework"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Corinna Möhrlen",
+          "Gregor Giebel",
+          "Ricardo J. Bessa",
+          "Nadine Fleischhut"
+        ],
+        "confidence": 0.6,
+        "container": "Journal of Physics: Conference Series (IOP Publishing)",
+        "doi": null,
+        "published_date": "2021",
+        "resource_kind": "publication",
+        "title": "How do Humans decide under Wind Power Forecast Uncertainty — an IEA Wind Task 36 Probabilistic Forecast Games and Experiments initiative"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Jakob W. Messner",
+          "Pierre Pinson",
+          "Jethro Browell",
+          "Mathias B. Bjerregård",
+          "Irene Schicker"
+        ],
+        "confidence": 0.85,
+        "container": "Wind Energy, Volume 23, Issue 6, June 2020, Pages 1461-1481",
+        "doi": "10.1002/we.2497",
+        "published_date": "2020",
+        "resource_kind": "publication",
+        "title": "Evaluation of wind power forecasts—An up‐to‐date view"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "S.-E. Haupt",
+          "M. Garcia Casado",
+          "M. Davidson",
+          "J. Dobschinski",
+          "P. Du",
+          "M. Lange",
+          "T. Miller",
+          "C. Möhrlen",
+          "A. Motley",
+          "R. Pestana",
+          "J. Zack"
+        ],
+        "confidence": 0.8,
+        "container": "IEEE Power and Energy Magazine, vol. 17, no. 6, pp. 46-57",
+        "doi": null,
+        "published_date": "2019",
+        "resource_kind": "publication",
+        "title": "The use of Probabilistic Forecasts – applying them in theory and practice"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "I. Würth",
+          "L. Valldecabres",
+          "E. Simon",
+          "C. Möhrlen",
+          "B. Uzunoğlu",
+          "C. Gilbert",
+          "G. Giebel",
+          "D. Schlipf",
+          "A. Kaifel"
+        ],
+        "confidence": 0.8,
+        "container": "Energies 2019, 12, 712",
+        "doi": null,
+        "published_date": "2019",
+        "resource_kind": "publication",
+        "title": "Minute-Scale Forecasting of Wind Power—Results from the Collaborative Workshop of IEA Wind Task 32 and 36"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "Bessa, R.J.",
+          "Möhrlen, C.",
+          "Fundel, V.",
+          "Siefert, M.",
+          "Browell, J.",
+          "Haglund El Gaidi, S.",
+          "Hodge, B.-M.",
+          "Cali, U.",
+          "Kariniotakis, G."
+        ],
+        "confidence": 0.9,
+        "container": "Energies 2017, 10, 1402",
+        "doi": "10.3390/en10091402",
+        "published_date": "2017",
+        "resource_kind": "publication",
+        "title": "Towards Improved Understanding of the Applicability of Uncertainty Forecasts in the Electric Power Industry."
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "J. Dobschinski",
+          "R. Bessa",
+          "P. Du",
+          "K. Geisler",
+          "S.-E. Haupt",
+          "M. Lange",
+          "C. Möhrlen",
+          "D. Nakafuji",
+          "M. d.l.T. Rodriguez"
+        ],
+        "confidence": 0.75,
+        "container": "IEEE Power and Energy Magazine, vol. 15, no. 6, pp. 40-49",
+        "doi": null,
+        "published_date": "2017",
+        "resource_kind": "publication",
+        "title": "Uncertainty Forecasting in a Nutshell: Prediction Models Designed to Prevent Significant Errors"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "Corinna Möhrlen",
+          "Jess U. Jørgensen"
+        ],
+        "confidence": 0.8,
+        "container": "Integration of Large-Scale Renewable Energy into Bulk Power Systems – From Planning to Operation, pp. 79-134",
+        "doi": "10.1007/978-3-319-55581-2_3",
+        "published_date": null,
+        "resource_kind": "publication",
+        "title": "The Role of Ensemble Forecasting in Integrating Renewables into Power Systems: From Theory to Real-Time Applications"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "Zhuang Cai",
+          "Christian Bussar",
+          "Philipp Stöcker",
+          "Luiz Moraes",
+          "Dirk Magnor",
+          "Dirk Uwe Sauer"
+        ],
+        "confidence": 0.9,
+        "container": "Energy Procedia, Volume 99, Pp 137-146",
+        "doi": "10.1016/j.egypro.2016.10.105",
+        "published_date": "2016",
+        "resource_kind": "publication",
+        "title": "Optimal Dispatch Scheduling of a Wind-battery-System in German Power Market"
+      },
+      {
+        "access_status": "open",
+        "authors": [
+          "G Giebel",
+          "J Cline",
+          "H Frank",
+          "W Shaw",
+          "P Pinson",
+          "B-M Hodge",
+          "G Kariniotakis",
+          "J Madsen",
+          "C Möhrlen"
+        ],
+        "confidence": 0.9,
+        "container": "Journal of Physics: Conference Series 753 (2016) 032042",
+        "doi": "10.1088/1742-6596/753/3/032042",
+        "published_date": "2016",
+        "resource_kind": "publication",
+        "title": "Wind power forecasting: IEA Wind Task 36 & future research issues."
+      }
+    ]
+  },
+  "key": "71e98f86d0477a1d41e0de3940ad133fe5b4a145671f0f958954b506ebb66b2e",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}
