@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 51 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-51\",\"url\":\"https://zenodo.org/communities/ieawindtask51_austria\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15023133\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15023133\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:10Z\",\"label\":\"In the Task 51 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask51_austria\",\"system\":\"zenodo\",\"task\":\"task-51\",\"url\":\"https://zenodo.org/communities/ieawindtask51_austria\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15023133\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15023133\"}]"
     },
     {
       "key": "doi",

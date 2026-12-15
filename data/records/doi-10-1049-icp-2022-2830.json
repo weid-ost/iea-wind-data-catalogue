@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://www.osti.gov/biblio/1995466\"},{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://www.osti.gov/biblio/1995466\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/1995466\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://www.osti.gov/biblio/1995466\"},{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://www.osti.gov/biblio/1995466\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:12Z\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1995466\"}]"
     },
     {
       "key": "doi",
