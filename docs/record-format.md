@@ -508,7 +508,7 @@ field ever enters the record format
 
 | what | where | for |
 |---|---|---|
-| records | `data/records/*.json` via glob | list, record pages, JSON-LD, Pagefind index |
+| records | `data/records/*.json` via glob | list, record pages, JSON-LD, the search island's embedded listing |
 | freshness | `data/state/last-run.json` → `finished_at` | the home page's status card ("last updated"); warning past 45 days (`r-08`), counted by the reader's browser |
 | backlog | `data/state/last-run.json` → `pending_extraction` | the same card |
 | sources not read in full | `data/state/last-run.json` → `sources.*.read`, `last_read`, `run_url` | the same card names each source a run had read and the latest could not, with the date it was last read, and each read in part, linked to the term's definition (`r-10` … `r-13`). The About page links the run |

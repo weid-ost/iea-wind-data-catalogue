@@ -17,8 +17,10 @@
 # CKAN field, so its six values are fixed by the promotion contract (ADR-0021)
 # and by every /catalogue?kind= URL already in the wild. `resource_type` is the
 # specific one — "Journal article", "IEA Wind Recommended Practice", "Research
-# software" — derived from what the upstream source already told us. Both are
-# filterable; the specific one is what a reader sees on the record.
+# software" — derived from what the upstream source already told us. The data
+# keeps both; a reader sees one classification, the type under its kind: one
+# Type facet with the kinds as its headings, and one row, "Journal article
+# (Publication)" (#57).
 #
 # `authority` names who defines a term when it is not ours to define. The IEA
 # Wind publication types are IEA Wind's own; the research-software definition is
@@ -90,7 +92,9 @@ resource_kinds:
       presentations, posters and meeting records from IEA Wind Task events.
 
 # ---------------------------------------------------------------------------
-# The specific vocabulary. Every value names its parent kind.
+# The specific vocabulary. Every value names its parent kind. A kind's generic
+# type carries a `short_label`, its name under the kind's heading in the Type
+# facet, where the kind is already given.
 # ---------------------------------------------------------------------------
 resource_types:
 
@@ -142,9 +146,10 @@ resource_types:
   - name: publication
     kind: publication
     label: Publication (unspecified)
+    short_label: Unspecified
     definition: >-
-      The source says this is a publication but does not say which kind. The
-      catalogue does not guess.
+      The source says this is a publication but not which type. The catalogue
+      does not guess.
 
   # -- report ---------------------------------------------------------------
   - name: recommended-practice
@@ -212,6 +217,7 @@ resource_types:
   - name: report
     kind: report
     label: Report (unspecified)
+    short_label: Unspecified
     definition: >-
       A report whose publisher states no narrower type.
 
@@ -276,12 +282,13 @@ resource_types:
     definition: >-
       A recording of a talk, a demonstration or an experiment.
 
+  # Many of these means the vocabulary needs a new value: add it here.
   - name: other
     kind: other
     label: Other (unspecified)
+    short_label: Unspecified
     definition: >-
-      The source states a type the catalogue has no narrower term for. If you
-      see many of these, the vocabulary needs a new value — add it here.
+      The source states a type the catalogue has no narrower term for.
 
 # ---------------------------------------------------------------------------
 # Availability. What stands between a reader and the files.

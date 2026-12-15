@@ -3,8 +3,7 @@
  * migrate later (ADR-0032: "keep the Astro layer thin"), and this is fifteen
  * lines that will still work in a decade.
  *
- * `/dev/components` is deliberately absent — it is `noindex` and
- * `data-pagefind-ignore`.
+ * `/dev/components` is deliberately absent — it is `noindex`.
  */
 import type { APIRoute } from 'astro';
 import { catalogue } from '../lib/catalogue';

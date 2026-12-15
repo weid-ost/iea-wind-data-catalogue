@@ -132,8 +132,8 @@ def validate_package(
     elif isinstance(notes, str) and len(notes) > MAX_TEXT_LENGTH:
         # The namespaces truncate on the way in; this refuses a record that got
         # past them anyway. Without it, one upstream description inflates a
-        # record file, an HTML page and a Pagefind entry without limit, and all
-        # three are committed on every change (scrape-07).
+        # record file and an HTML page without limit, and the record is
+        # committed on every change (scrape-07).
         fail("notes", f"{len(notes)} characters, over the {MAX_TEXT_LENGTH}-character cap")
 
     # --- licence -------------------------------------------------------------

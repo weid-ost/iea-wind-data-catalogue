@@ -2,7 +2,7 @@
 type: adr
 id: ADR-0023
 title: Search — Pagefind, built at build time, filtered client-side
-status: accepted
+status: superseded
 date: 2026-08-31
 deciders: [project author (OST)]
 supersedes: [ADR-0007]
@@ -14,8 +14,22 @@ tags: [site, search, discovery]
 
 ## Status
 
-**Accepted.** Supersedes ADR-0007 (Solr index persistence) — there is no Solr,
-because there is no CKAN.
+> **Superseded 2026-12-15 (#58): Pagefind is removed.** It was built on every
+> deploy and never called. The catalogue page's search island filters the
+> listing embedded in the page, in the browser, with no index and no network
+> ([[adr-0036-component-architecture-and-the-gallery]]), so the build step,
+> the `pagefind` dependency and every `data-pagefind-*` attribute went.
+>
+> **What survives is the rest of the decision:** no search server, filtering
+> client-side, the gallery kept out of search engines (`noindex`), and both
+> discovery requirements below — stable record URLs and schema.org `Dataset`
+> JSON-LD on every record page, for Google Dataset Search. The facet set now
+> lives in [[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]] §2,
+> as amended by #57: task, type (grouped by kind), year, licence, source,
+> institution and availability.
+
+**Accepted 2026-08-31.** Supersedes ADR-0007 (Solr index persistence) — there
+is no Solr, because there is no CKAN.
 
 ## Context
 

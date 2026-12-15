@@ -389,7 +389,7 @@ are **not reused**; the current register starts at 0020. Explicitly superseded:
 | 0001 | catalogue platform = CKAN | [[adr-0020-aggregation-only]] |
 | 0002, 0004 | Terraform + GCS state; local `make deploy`, no CI | [[adr-0022-hosting-and-automation]] — GitHub Actions only; IaC largely unnecessary |
 | 0003 | Cloud Run multi-container | [[adr-0022-hosting-and-automation]] — no compute |
-| 0007 | ephemeral Solr, rebuilt nightly | [[adr-0023-search-via-pagefind]] — no Solr; index built at build time |
+| 0007 | ephemeral Solr, rebuilt nightly | [[adr-0023-search-via-pagefind]] (superseded) — no Solr; the listing is filtered in the browser |
 | 0009, 0010 | orgs/groups taxonomy; invite-only registration | [[adr-0020-aggregation-only]] — no accounts, no registration. **The taxonomy itself survives** as `organizations.yaml` / `groups.yaml` (§6) |
 | 0015 | GCP identity and project ownership | [[adr-0022-hosting-and-automation]] — there is no GCP identity problem |
 

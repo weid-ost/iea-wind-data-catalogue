@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 // No integrations, no UI framework, no image pipeline (ADR-0032: "keep the
-// Astro layer thin — every integration is a future migration"). Pagefind runs
-// after `astro build` as a separate binary, not as an integration.
+// Astro layer thin — every integration is a future migration").
 //
 // SITE_URL / SITE_BASE exist because the deployment target is a GitHub Pages
 // *project* site today and a custom domain later. Defaults match the repo as it

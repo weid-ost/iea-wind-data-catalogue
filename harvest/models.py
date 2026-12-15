@@ -157,7 +157,7 @@ def normalise_task(value: Any) -> str:
 #: collection may hold. Nothing in this catalogue enforced either, so one
 #: pathological upstream description wrote a 10 MB ``data/events/*.jsonl`` line and
 #: a 10 MB ``data/records/*.json`` file — both committed to git on every source-key
-#: change, then rendered as a 10 MB HTML page and indexed by Pagefind
+#: change, then rendered as a 10 MB HTML page
 #: (scrape-07). 64 KiB is far more than any real abstract and far less than a
 #: problem; 500 items is more keywords or files than any real deposit has.
 MAX_TEXT_LENGTH = 64 * 1024

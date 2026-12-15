@@ -37,7 +37,7 @@ const uid = `tt-${(globalThis as any).__ttSeq = ((globalThis as any).__ttSeq ?? 
 {tip ? (
   <catalogue-tooltip class:list={['tooltip', className]} data-tip-id={uid}>
     <slot />
-    <span class="tooltip__bubble" role="tooltip" id={uid} data-pagefind-ignore>
+    <span class="tooltip__bubble" role="tooltip" id={uid}>
       <span class="tooltip__title">{tip.title}</span>
       <span class="tooltip__body">{tip.body}</span>
     </span>

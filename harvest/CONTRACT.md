@@ -1343,7 +1343,7 @@ const records = defineCollection({
 
 | what | where | for |
 |---|---|---|
-| records | `data/records/*.json` via glob | list, record pages, JSON-LD, Pagefind index |
+| records | `data/records/*.json` via glob | list, record pages, JSON-LD, the search island's embedded listing |
 | freshness | `data/state/last-run.json` → `finished_at` | the home page's status card ("last updated"); **warning state past 45 days** (fixture `r-08`), counted in UTC calendar days by the reader's browser, because the page is rebuilt only after a harvest |
 | backlog | `data/state/last-run.json` → `pending_extraction` | the same card |
 | sources not read in full | `data/state/last-run.json` → `sources.*.read`, `last_read`, `run_url` | the same card names each source a run had read and the latest could not, with the date it was last read, and each read in part; the phrase links to its definition on the About page. Warning state when it names one that was not read (fixtures `r-10` … `r-13`, #40). A source no run has read is not named: the About page's status table says "never", and its status sentence links `run_url` |
@@ -1389,9 +1389,19 @@ Per-record rendering notes:
 * An `annotated` event whose `local` holds only `alias_dois` → its history line
   names the version DOIs it added ("Version DOIs added: …"); its note says
   where they came from.
-* Pagefind filters come from `data-pagefind-filter` attributes on the record
-  page: task, resource kind, year, licence, source system, institution.
-* `/dev/components` is `data-pagefind-ignore` and `noindex`.
+* `extras.resource_type` and `extras.resource_kind` → **one** classification
+  (#57, ADR-0040 as amended): one chip (the type), one "Type" row reading
+  "Journal article (Publication)", and one Type facet whose headings are the
+  kinds. A kind's generic type ("Dataset", "Report (unspecified)") stands
+  without the bracket. A type the vocabulary does not define shows its raw
+  value under its stored kind (fixture `r-15`).
+* The facets are task, type (grouped by kind), year, licence, source system,
+  institution and availability. The search island filters the embedded listing
+  client-side from `data-*` attributes on each listed record; the query
+  parameters are `task`, `kind`, `type`, `year`, `licence`, `source`,
+  `institution`, `availability`, `q` and `page`, and `kind` and `type` filter
+  as one (a record matches when either is checked). There is no search index.
+* `/dev/components` is `noindex`.
 
 ---
 

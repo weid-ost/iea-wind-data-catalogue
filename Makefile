@@ -51,7 +51,7 @@ extract:  ## drain data/state/pending-extraction.json through the LLM (human-ope
 build-tokens:  ## regenerate the palette and re-verify WCAG contrast
 	$(UV) run python design/gen.py
 
-site:  ## build the static site and the Pagefind index
+site:  ## build the static site
 	cd site && $(NPM) ci && $(NPM) run build
 
 gates:  ## everything CI enforces: tests, CKAN compat, tokens, a11y

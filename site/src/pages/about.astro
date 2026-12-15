@@ -29,7 +29,12 @@ const written = lastRun?.records?.written ?? 0;
 // the same file the tooltip on every chip reads, so the page explaining a term
 // and the chip using it cannot say different things — which is exactly how they
 // drifted before.
-const kinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(kind.name) }));
+// A type named as its kind ("Dataset", "Model") is defined by the kind's own
+// entry; listing it again under the heading would say the same thing twice.
+const kinds = resourceKinds.map((kind) => ({
+  kind,
+  types: typesOfKind(kind.name).filter((type) => type.name !== kind.name),
+}));
 // How a harvest read a source is the catalogue's status, not a record's: its
 // own group, which the home page's status card links to.
 const isReadState = (name: string) => (READ_STATES as readonly string[]).includes(name);
@@ -147,15 +152,13 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
       definition is quoted and the authority named.
     </p>
 
-    <h3 id="definitions-kind">Kind, and the specific type</h3>
+    <h3 id="definitions-type">Type</h3>
     <p>
-      Every record has a <strong>kind</strong> — the wide bucket you filter by
-      first — and a more specific <strong>type</strong> under it. The type is
-      derived from what the source already published: Zenodo's resource type and
-      subtype, OSTI's product type, Crossref's type, DataCite's resource type,
-      and the IEA Wind publication types, which appear only in a document's
-      title. Both are filterable, so you can ask for every report, or only the
-      Recommended Practices.
+      Each <strong>type</strong> belongs to one <strong>kind</strong>, the
+      headings below. Both come from what the source already published:
+      Zenodo's resource type and subtype, OSTI's product type, Crossref's type,
+      DataCite's resource type, and the IEA Wind publication types, which
+      appear only in a document's title.
     </p>
 
     {kinds.map(({ kind, types }) => (

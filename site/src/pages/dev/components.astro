@@ -9,7 +9,7 @@
  * the whole component inventory *and* the palette, in both themes, so a token
  * change that breaks contrast fails CI before anyone ships it.
  *
- * `noindex` and `data-pagefind-ignore` are mandatory (ADR-0036).
+ * `noindex` is mandatory (ADR-0036).
  */
 import Base from '../../layouts/Base.astro';
 import AvailabilityBadge from '../../components/AvailabilityBadge.astro';
@@ -59,6 +59,7 @@ import {
   identifierRows,
   isMergedAway,
   provenanceOf,
+  resourceTypeOf,
   retractionOf,
   type CkanPackage,
   type Provenance,
@@ -86,6 +87,9 @@ const listedAs = (mergedAway && (await mergedTarget(mergedAway.pkg))) ?? (await 
 const alsoCatalogued = mergedAway ? await mergedSources(listedAs.pkg) : [(await catalogue())[1]];
 
 const facets = facetsFor(fixtureEntries);
+// The Type facet over the real records too, at the catalogue's own limit: the
+// fixtures alone carry five types, too few to show it collapse to its kinds.
+const realTypes = real.length ? facetsFor(real).find((facet) => facet.name === 'type') : undefined;
 
 // The status card in every state: the live report, whose age the reader's clock
 // counts, then each fixture at the moment it names, so its age does not drift
@@ -160,14 +164,14 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
   description="Every component in every state, rendered against the fixture set."
   noindex
 >
-  <div data-pagefind-ignore class="gallery stack-8">
+  <div class="gallery stack-8">
     <header>
       <h1>Component gallery</h1>
       <p class="prose">
         Every component, in every state, rendered against
         <code>data/fixtures/rendering/</code> — the deliberately awkward records, not
         synthetic args. {real.length > 0 && `${real.length} real record${real.length === 1 ? '' : 's'} from data/records/ are included below.`}
-        This page is <code>noindex</code> and <code>data-pagefind-ignore</code>.
+        This page is <code>noindex</code>.
       </p>
       <p class="prose secondary">
         Add <code>?theme=light</code> or <code>?theme=dark</code> to force a
@@ -314,32 +318,24 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       </div>
 
       <div class="case">
-        <h3>Resource type badge — the kind, and the specific type under it</h3>
+        <h3>Resource type badge</h3>
         <p class="secondary">
-          Every value in <code>vocabulary.yaml</code>, in register order. Both
-          chips filter, and each tooltip carries the definition the About page
-          prints for that term — the same sentence, from the same file
-          (ADR-0040). Hover or tab to one to read it.
+          Every value in <code>vocabulary.yaml</code>, in register order; a
+          kind's chip appears only on a record with no type.
         </p>
         <div class="stack">
           {vocabularyKinds.map(({ kind, types }) => (
             <div class="row">
-              <ResourceTypeBadge kind={kind.name} showKind />
+              <ResourceTypeBadge kind={kind.name} />
               {types.map((type) => (
                 <ResourceTypeBadge kind={kind.name} type={type.name} />
               ))}
             </div>
           ))}
-        </div>
-        <p class="secondary">
-          On a record page the pair renders together, so a reader can widen from
-          the specific value to its parent in one click:
-        </p>
-        <div class="row">
-          <ResourceTypeBadge type="recommended-practice" showKind />
-          <ResourceTypeBadge type="research-software" showKind />
-          <ResourceTypeBadge type="presentation" showKind />
-          <ResourceTypeBadge type="journal-article" showKind />
+          <div class="row">
+            {/* r-15: a type this build's vocabulary does not define. */}
+            <ResourceTypeBadge kind="report" type={resourceTypeOf(pick('r-15-type-not-in-vocabulary').pkg)} />
+          </div>
         </div>
       </div>
 
@@ -572,18 +568,31 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
         <h3>Facet UI</h3>
         <div class="grid-3">
           {facets.map((facet) => (
-            <FacetGroup name={`gallery-${facet.name}`} legend={facet.legend} values={facet.values} limit={4} />
+            <FacetGroup
+              name={`gallery-${facet.name}`}
+              legend={facet.legend}
+              values={facet.values}
+              groupName={facet.groupName && `gallery-${facet.groupName}`}
+              limit={4}
+            />
           ))}
+          {realTypes && (
+            <FacetGroup
+              name="gallery-real-type"
+              legend={`${realTypes.legend}, ${real.length} real records`}
+              values={realTypes.values}
+              groupName="gallery-real-kind"
+            />
+          )}
         </div>
       </div>
 
       <div class="case">
         <h3>Search island — the real component, live</h3>
         <p class="secondary">
-          The island itself, not a reproduction of it: Pagefind is a build
-          artifact under <span class="meta">/pagefind/</span>, so on the built
-          gallery this searches the real index. Type to exercise the live count,
-          the filters and the zero-results state in place.
+          The island itself, not a reproduction of it, over three fixtures. Type
+          to exercise the live count, the filters and the zero-results state in
+          place.
         </p>
         <SearchIsland facets={facets} initial={fixtureEntries.slice(0, 3).map((e) => e.pkg)} total={fixtureEntries.length} />
       </div>
@@ -642,7 +651,7 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
           <h3><code>{entry.fixtureId}</code></h3>
           <p class="secondary prose">{entry.fixtureCase}</p>
           {entry.fixtureNote && <p class="secondary prose">{entry.fixtureNote}</p>}
-          <RecordDetail pkg={entry.pkg} events={entry.events} headingLevel="h2" indexable={false} />
+          <RecordDetail pkg={entry.pkg} events={entry.events} headingLevel="h2" />
         </div>
       ))}
     </section>

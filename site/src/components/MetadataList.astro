@@ -10,8 +10,7 @@
  * A row may hold several values — a record's version DOIs (#52), or the records
  * merged into it. They stand one per line, so tabular figures line them up
  * under the value above; past `FOLD_AFTER` they fold behind "Show all N", in a
- * native disclosure that needs no script, keeps them in the search index, and
- * opens for find-in-page.
+ * native disclosure that needs no script and opens for find-in-page.
  */
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import Panel from './Panel.astro';
@@ -42,13 +41,6 @@ export interface Row {
   /** One sentence under the value saying what it rests on: the access basis
    *  (#55). Plain text, never HTML. */
   detail?: string;
-  /**
-   * `name:value` for Pagefind. Declared on the element that displays the value,
-   * which is the point of declaring facets in the template rather than in a
-   * config file (ADR-0023). Pagefind reads **one** filter per element, so this
-   * cannot be a comma-separated list.
-   */
-  filter?: string;
 }
 
 interface Props {
@@ -78,7 +70,7 @@ const itemOf = (item: string | Item): Item =>
       return (
         <div class="dl__row">
           <dt class="dl__label">{row.label}</dt>
-          <dd class="dl__value" data-pagefind-filter={row.filter}>
+          <dd class="dl__value">
             <div class="dl__value-line">
               {items.length ? (
                 items.length > FOLD_AFTER ? (

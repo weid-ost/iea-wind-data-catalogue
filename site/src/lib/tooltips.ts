@@ -11,6 +11,7 @@
 import { taskShort, taskTitle } from './registers';
 import { sourceLabel } from './record';
 import {
+  classificationLabel,
   kindDefinition,
   kindLabel,
   statusDefinition,
@@ -18,8 +19,6 @@ import {
   termDefinition,
   termLabel,
   typeDefinition,
-  typeEntry,
-  typeLabel,
 } from './vocabulary';
 
 export interface Tip {
@@ -39,18 +38,14 @@ export const kindTip = (kind: string): Tip => ({
 });
 
 /**
- * The specific type below the kind. The title shows the pair — "Report › IEA
- * Wind Recommended Practice" — because the value is only meaningful under its
- * parent, and the reader is looking at a chip that filters on the specific one.
+ * The type, titled as the record's Type row reads — "IEA Wind Recommended
+ * Practice (Report)" — because the value is only meaningful under its kind. The
+ * stored kind places a type the vocabulary does not define (fixture r-15).
  */
-export const resourceTypeTip = (type: string): Tip => {
-  const entry = typeEntry(type);
-  const parent = entry?.kind ? `${kindLabel(entry.kind)} › ` : '';
-  return {
-    title: `${parent}${typeLabel(type)}`,
-    body: typeDefinition(type) || 'The specific type of thing this record describes.',
-  };
-};
+export const resourceTypeTip = (type: string, kind?: string): Tip => ({
+  title: classificationLabel(type, kind),
+  body: typeDefinition(type) || "Not yet defined in the catalogue's vocabulary; shown as the source gave it.",
+});
 
 /** The definition, then the record's own basis for it (`extras.access_basis`, #55). */
 export const availabilityTip = (status: string, basis?: string): Tip => {
