@@ -57,6 +57,10 @@
       "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
     },
     {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/IEAWindSystems/IEA-10.0-198-RWT\"}]"
+    },
+    {
       "key": "published_date",
       "value": "2018-03-09"
     },

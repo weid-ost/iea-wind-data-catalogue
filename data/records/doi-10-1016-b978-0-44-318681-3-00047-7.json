@@ -65,6 +65,10 @@
       "value": "{\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
+      "key": "published_at",
+      "value": "[{\"host\":\"elsevier\",\"label\":\"Elsevier\",\"url\":\"https://linkinghub.elsevier.com/retrieve/pii/B9780443186813000477\"}]"
+    },
+    {
       "key": "published_date",
       "value": "2023"
     },
