@@ -93,7 +93,10 @@ tags: [harvest, adapters, change-detection, backfill]
 > is applied when a record is materialised. On the committed events, listed
 > records with no access stated went from 73 of 371 to 74 (the OSTI record of
 > an IET conference paper no longer reads "Metadata only", and nothing else
-> states its access); a harvest of arXiv takes the three arXiv papers to "Open".
+> states its access). A harvest of arXiv on 2026-12-15 asked about the five
+> arXiv DOIs in one request and found every PDF served, so all five read "Open",
+> stated by arXiv: the three that read "Not stated" and two that were open by
+> DataCite's CC BY. Listed records with no access stated then went to 71.
 > Fixtures `arx-01`, `arx-02`.
 
 **Accepted, then amended (above).**
