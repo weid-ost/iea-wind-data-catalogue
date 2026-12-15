@@ -83,6 +83,28 @@ class TestRunReport:
         ]
         assert "cap of 50" in payload["notices"][0]["detail"]
 
+    def test_x27_paced_hosts_are_reported_and_a_refusal_is_noticed(self) -> None:
+        report = RunReport()
+        report.add_hosts({
+            "api.crossref.org": {
+                "min_request_interval_seconds": 0.5, "requests": 140, "refused": 3,
+                "retried": 2, "gave_up": 1, "advertised_limits": {"polite-array": "3 per 1s"},
+            },
+        })
+        payload = report.as_dict()
+        assert payload["hosts"]["api.crossref.org"]["refused"] == 3
+        [notice] = payload["notices"]
+        assert (notice["type"], notice["host"], notice["gave_up"]) == (
+            "rate_limited", "api.crossref.org", 1,
+        )
+        assert "refused 3 of 140" in notice["detail"]
+        assert "missing from this run" in notice["detail"], "a give-up costs answers: say so"
+
+    def test_x27_a_host_that_refused_nothing_raises_no_notice(self) -> None:
+        report = RunReport()
+        report.add_hosts({"api.crossref.org": {"requests": 140, "refused": 0}})
+        assert report.as_dict()["notices"] == []
+
     def test_cache_hit_rate_with_no_calls(self) -> None:
         assert RunReport().cache_hit_rate == 0.0
 
@@ -139,6 +161,14 @@ class TestCli:
     def test_run_can_target_one_source(self, repo: Path) -> None:
         main(["--root", str(repo), "run", "--source", "zenodo"])
         assert set(read_run_report(root=repo)["sources"]) == {"zenodo"}
+
+    def test_x27_the_run_paces_the_hosts_sources_yaml_names_and_reports_them(
+        self, repo: Path
+    ) -> None:
+        main(["--root", str(repo), "run", "--source", "crossref"])
+        hosts = read_run_report(root=repo)["hosts"]
+        assert hosts["api.crossref.org"]["min_request_interval_seconds"] == 0.5
+        assert hosts["api.crossref.org"]["requests"] > 0, "the crossref adapter was paced"
 
     def test_extract_drains_an_empty_queue_and_exits_zero(self, repo: Path, capsys) -> None:  # noqa: ANN001
         """The runbook's contract: exit 0, print the count (RUN-drain §3)."""

@@ -152,6 +152,12 @@ def load_sources(root: Path | None = None) -> dict[str, dict]:
     return dict(doc.get("sources", {}))
 
 
+def load_hosts(root: Path | None = None) -> dict[str, dict]:
+    """``sources.yaml -> hosts``: ``{host: pacing}`` for APIs that limit the harvester."""
+    doc = _load_register(sources_path(root))
+    return dict(doc.get("hosts") or {})
+
+
 def load_organizations(root: Path | None = None) -> list[dict]:
     """``organizations.yaml`` -> list of CKAN-shaped organization dicts."""
     doc = _load_register(organizations_path(root))

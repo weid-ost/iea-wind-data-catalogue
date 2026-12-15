@@ -105,7 +105,8 @@ Prints `data/state/last-run.json`. What to look at, in order:
 | `notices` | displacement and pin notices — **this is the monthly curator read** |
 | `dropped_dois` | DOIs that failed resolve-or-drop. Never silent |
 | `unmapped_licenses` | the source said something the licence table did not recognise |
-| `cache.hit_rate` | Tier-3 cache effectiveness |
+| `cache.hits` / `misses` / `hit_rate` | pages that needed the model: a hit is one the committed cache answered, a miss one it could not, which then cost a model call or a queue entry. A page the patterns classify is neither (fixture `iea-17`) |
+| `hosts.<host>` | pacing for an API that limits the harvester as a whole, from `sources.yaml -> hosts` (fixture `x-27`): `requests`, `refused` (HTTP 429), `retried`, `gave_up`, and `advertised_limits`, the limit the host's own headers stated. Any refusal also raises a `rate_limited` notice. `refused` above 0 means lengthen `min_request_interval_seconds`; `gave_up` above 0 means answers are missing from the run |
 | `pending_extraction` | the Tier-3 backlog — see [[drain-the-pending-extraction-queue]] |
 | `validation_violations` | why `ok` is false |
 

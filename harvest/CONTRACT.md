@@ -131,6 +131,17 @@ honours `robots.txt` per host, throttles to 5 req/s, sends `If-None-Match` /
 `If-Modified-Since` from `client.fetch_state`, and **never raises** on a
 transport error — it returns a `FetchResult` with `error` set.
 
+An API whose rate limit is per harvester rather than per source is named in
+`sources.yaml -> hosts` (fixture `x-27`). Every client `harvest.http.build_client()`
+makes, `HarvestClient`'s included, sends its requests through one process-wide
+pacer: a request to a named host waits its turn whichever source sends it, and
+a 429 is waited out and retried at most twice, within 60 s of waiting per host
+per run. A 429 that survives the retries still reaches you — check
+`status_code` before reading a body, because a refusal is not JSON.
+`data/state/last-run.json -> hosts` reports each named host's requests,
+refusals, retries and give-ups, and the limit it advertised. Crossref is the
+only one so far.
+
 **Metadata and links only. The catalogue never mirrors a file.** If you are
 writing bytes from a resource URL to disk, stop.
 
