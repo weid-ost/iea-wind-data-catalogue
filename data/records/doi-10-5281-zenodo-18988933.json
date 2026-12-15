@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.18988933\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.18988933\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.18988933\"},{\"basis\":\"direct\",\"label\":\"Its description says “contribute to the IEA Wind Task 52”\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.18988933\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.18988933\"}]"
     },
     {
       "key": "doi",
@@ -46,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its title names Task 52; found by the DataCite search \"IEA Wind Task\"."
+      "value": "Its title names Task 52; its description says “contribute to the IEA Wind Task 52”; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

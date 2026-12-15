@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 56\",\"provenance\":\"pattern\",\"task\":\"task-56\",\"url\":\"https://www.osti.gov/biblio/17429414\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17429414\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “under the International … Technology Collaboration Programme Task 56”\",\"provenance\":\"pattern\",\"task\":\"task-56\",\"url\":\"https://www.osti.gov/biblio/17429414\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17429414\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its OSTI record names Task 56."
+      "value": "Its description says “under the International … Technology Collaboration Programme Task 56”."
     },
     {
       "key": "last_seen",

@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-11-2345-2026\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-11-2345-2026\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"direct\",\"label\":\"Its description says “within the framework … (IEA) Wind TCP Task 47”\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-11-2345-2026\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-11-2345-2026\"}]"
     },
     {
       "key": "container",
@@ -46,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its keywords name Task 47."
+      "value": "Its keywords name Task 47; its description says “within the framework … (IEA) Wind TCP Task 47”."
     },
     {
       "key": "last_seen",

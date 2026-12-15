@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 60\",\"provenance\":\"pattern\",\"task\":\"task-60\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15880601\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15880601\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “as part of IEA Wind TCP Task 60”\",\"provenance\":\"pattern\",\"task\":\"task-60\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15880601\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15880601\"}]"
     },
     {
       "key": "doi",
@@ -46,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its DataCite record names Task 60; found by the DataCite search \"IEA Wind Task\"."
+      "value": "Its description says “as part of IEA Wind TCP Task 60”; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

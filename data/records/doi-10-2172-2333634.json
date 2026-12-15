@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 55\",\"provenance\":\"pattern\",\"task\":\"task-55\",\"url\":\"https://api.crossref.org/works/10.2172/2333634\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://www.osti.gov/biblio/2333634\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 55\",\"provenance\":\"pattern\",\"task\":\"task-55\",\"url\":\"https://www.osti.gov/biblio/2333634\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.2172/2333634\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/2333634\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 55\",\"provenance\":\"pattern\",\"task\":\"task-55\",\"url\":\"https://api.crossref.org/works/10.2172/2333634\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://www.osti.gov/biblio/2333634\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 55\",\"provenance\":\"pattern\",\"task\":\"task-55\",\"url\":\"https://www.osti.gov/biblio/2333634\"},{\"basis\":\"direct\",\"label\":\"Its description says “within the second … of IEA Wind Task 37”\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://www.osti.gov/biblio/2333634\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.2172/2333634\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/2333634\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its title names Task 55; its keywords name Task 37; its keywords name Task 55; found by the Crossref search iea-wind-task-by-title."
+      "value": "Its title names Task 55; its keywords name Task 37; its keywords name Task 55; its description says “within the second … of IEA Wind Task 37”; found by the Crossref search iea-wind-task-by-title."
     },
     {
       "key": "last_seen",
