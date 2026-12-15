@@ -242,6 +242,12 @@ def _no_evidence(by_system: Mapping[str, Mapping[str, Any]]) -> str:
     github = by_system.get("github")
     if github is not None and not set(by_system) & {*REPOSITORIES, "datacite", "crossref"}:
         licence = _licence(github.get("license_id"))
+        if str(github.get("license_raw") or "").strip().upper() == "NOASSERTION":
+            # GitHub's "Other": a licence file it found and could not identify (HM-5).
+            return (
+                "GitHub finds a licence file it cannot identify, so the catalogue cannot "
+                f"tell whether it is open, and {_FROM_ITS_LICENCE}"
+            )
         if licence is None or licence.id == "notspecified":
             return f"GitHub states no licence for this repository, and {_FROM_ITS_LICENCE}"
         return (

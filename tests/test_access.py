@@ -96,6 +96,17 @@ class TestGitHubTakesAccessFromItsLicence:
         assert "not from its being public" in result.basis
         assert result.provenance is None
 
+    def test_a_licence_github_cannot_identify_is_not_no_licence(self) -> None:
+        """HM-5: GitHub's NOASSERTION ("Other") means it found a licence file it
+        could not identify, which is not "no licence" (Energinet-SimTools/MTB)."""
+        result = access(github("notspecified", license_raw="NOASSERTION"))
+        assert result.status == NOT_STATED
+        assert result.basis.startswith(
+            "GitHub finds a licence file it cannot identify, so the catalogue cannot tell "
+            "whether it is open"
+        )
+        assert "states no licence" not in result.basis
+
     def test_the_old_public_means_open_in_the_log_is_not_read(self) -> None:
         """Every GitHub event written before #55 says ``access_status: open``."""
         result = access(github(None, access_status="open"))
