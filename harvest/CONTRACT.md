@@ -641,7 +641,7 @@ across all of them. DataCite (10) outranks Crossref (20) outranks Zenodo (30)
 | `suppressed_reason` | `str` | why, shown on the record page; a curator's `suppressed: true` is refused without one |
 | `pinned` | `bool` | a pinned Tier-3 extraction (ADR-0038) |
 | `pin_source_key` | `str` | the content hash the pin was made against |
-| `alias_dois` | `list[str]` | **set-valued**; written once by `scripts/migrate_concept_dois.py` (`actor: migration`): the version DOIs that were records before #52, and those the logs named without a record (Zenodo's `extra.zenodo_version_doi`, a `HasVersion`) |
+| `alias_dois` | `list[str]` | **set-valued**; written once by `scripts/migrate_concept_dois.py` (`actor: migration`): the version DOIs that were records before #52, and, in an annotation of their own, those the logs named without a record (Zenodo's `extra.zenodo_version_doi`, a `HasVersion`). The record page's history names the DOIs each annotation added, and its note says which of the two they were |
 
 **Latest local event wins, per field** — except set-valued fields, which union
 across every annotation.

@@ -34,9 +34,14 @@ record keyed on its concept, once:
   logs already named for a record without being a record of their own:
   Zenodo's version DOI (``extra.zenodo_version_doi``) and ``HasVersion``
   relations, which the re-mapped adapters write as ``alias_dois``, so that a
-  search or a citation by one finds the record before the next harvest. One
+  search or a citation by one finds the record before the next harvest. Those
+  go in an annotation of their own, because the record page's history names
+  the DOIs an annotation added and its note says where they came from: pages
+  of their own (``FOLDED``), or the record's own sources (``NAMED``). One
   another record also names, or that is a record's key, is left out and
   reported.
+* Every note the script writes is shown on the record page, in its history, so
+  each says what happened in the page's words, never the pipeline's.
 * The version's log is deleted, and so are its record file and its page (the
   records are rebuilt by replay afterwards); a curator's annotation file is
   re-keyed onto the concept, with its ``local`` and ``note`` unchanged, so
@@ -96,6 +101,12 @@ PLACING_EXTRA = (
 
 #: The ``local`` keys a merge writes (harvest.dedupe.apply_merge).
 MERGE_KEYS = {"merged_into", "merged_from", "links", "source_urls", "suppressed"}
+
+#: The notes beside the version DOIs an annotation adds, one DOI or several.
+#: The record page's history names the DOIs (site/src/components/EventHistory.astro).
+FOLDED = ("It had a page of its own until then.", "They had pages of their own until then.")
+NAMED = ("This record's sources had already named it.",
+         "This record's sources had already named them.")
 
 
 @dataclass
@@ -289,9 +300,20 @@ def placing_scrape(event: Event, version: str, concept: str) -> Event:
         "source_id": rekeyed_id(event, version, concept),
         "source": placed,
         "provenance": provenance,
-        "note": (f"#52 migration: carried from {version}, a version of this record: "
-                 "the routes and Tasks it was found by, not its description"),
+        "note": f"Seen under version DOI {version}: only where it was found and its Tasks are kept.",
     })
+
+
+def alias_annotation(identity: str, dois: list[str], notes: tuple[str, str]) -> Event:
+    """The version DOIs given to a record, with the note that says where they came from."""
+    return Event(
+        observed_at=MIGRATED_AT,
+        event_type="annotated",
+        identity_key=identity,
+        local={"alias_dois": dois},
+        actor=ACTOR,
+        note=notes[len(dois) > 1],
+    )
 
 
 def attributing(event: Event, generic: set[str]) -> set[str]:
@@ -424,8 +446,7 @@ def migrate(events_dir: Path, annotations_dir: Path, apply: bool) -> Report:
                             events.append(event.model_copy(update={
                                 "identity_key": concept,
                                 "local": {"iea_task": sorted(new_tasks)},
-                                "note": f"{event.note} (carried from {version}, a version of "
-                                        "this record, by the #52 migration)",
+                                "note": f"{event.note} (from version DOI {version})",
                             }))
                             tasks |= new_tasks
                             report.annotations_carried["reconcile"] += 1
@@ -463,21 +484,12 @@ def migrate(events_dir: Path, annotations_dir: Path, apply: bool) -> Report:
         if latest > MIGRATED_AT:
             raise SystemExit(f"{concept}: an event postdates the migration ({latest})")
         events.sort(key=lambda event: event.observed_at)
+        events.append(alias_annotation(concept, versions, FOLDED))
         also = new_named(concept)
         if also:
             report.named_versions += len(also)
             report.named_records += 1
-        events.append(Event(
-            observed_at=MIGRATED_AT,
-            event_type="annotated",
-            identity_key=concept,
-            local={"alias_dois": sorted({*versions, *also}, key=alias_order)},
-            actor=ACTOR,
-            note=("#52: a Zenodo version DOI is not a record of its own. The records keyed "
-                  "on a version of this one are folded into it, their evidence that places "
-                  "the work carried above; every version DOI they and this record's scrapes "
-                  "named is one of its alias_dois."),
-        ))
+            events.append(alias_annotation(concept, also, NAMED))
         new_logs[concept] = events
 
     # Records outside the groups that a merge annotation ties to a removed version.
@@ -498,15 +510,7 @@ def migrate(events_dir: Path, annotations_dir: Path, apply: bool) -> Report:
         latest = max(event.observed_at for event in log.events)
         if latest > MIGRATED_AT:
             raise SystemExit(f"{identity}: an event postdates the migration ({latest})")
-        appended[identity] = Event(
-            observed_at=MIGRATED_AT,
-            event_type="annotated",
-            identity_key=identity,
-            local={"alias_dois": also},
-            actor=ACTOR,
-            note=("#52: a Zenodo version DOI is not a record of its own. The version DOIs "
-                  "this record's scrapes named are its alias_dois."),
-        )
+        appended[identity] = alias_annotation(identity, also, NAMED)
         report.named_versions += len(also)
         report.named_records += 1
         report.named_outside += 1
