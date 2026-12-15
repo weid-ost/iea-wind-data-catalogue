@@ -12,9 +12,10 @@
 ``run`` does the whole pipeline: harvest every enabled source, append events on
 change only, replay ``data/annotations/`` into ``annotated`` events, replay
 everything into ``data/records/``, validate, reconcile the iea-wind.org Task
-tables against the records, and write ``data/state/last-run.json`` —
-**always**, including when a source failed, because that file is the cron
-keepalive (ADR-0029).
+tables against the records, keep the conditional-GET state beside the events
+(``data/state/fetch-state.json``, after a run that passed the gate), and write
+``data/state/last-run.json`` — **always**, including when a source failed,
+because that file is the cron keepalive (ADR-0029).
 
 ``materialize`` and ``run`` both replay ``data/annotations/`` first, idempotently, so
 a curator writes one YAML file and runs one command
