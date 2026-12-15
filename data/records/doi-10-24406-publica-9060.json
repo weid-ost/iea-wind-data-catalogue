@@ -5,6 +5,10 @@
       "value": "[{\"name\":\"Jonsson, Christian\"},{\"name\":\"Hansen, Mikael Sonne\"},{\"name\":\"Wilson, Jennifer J.\"},{\"name\":\"Farren, Des\"},{\"name\":\"Dethlefs, Nina\"},{\"name\":\"Chatterjee, Joyjit\"},{\"name\":\"Draper, John\"},{\"name\":\"Donnelly, Ronald\"},{\"name\":\"Dimopoulos, Aris\"},{\"name\":\"Wiens, Marcus\"},{\"name\":\"Marykovskiy, Yuriy\"},{\"name\":\"Barber, Sarah\"},{\"name\":\":unav\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.24406/publica-9060\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.24406/publica-9060\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.24406/publica-9060"
     },
@@ -30,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names Task 43; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

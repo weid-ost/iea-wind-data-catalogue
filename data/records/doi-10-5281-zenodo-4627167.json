@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"WETI\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"WETI\",\"family\":\"Guo\",\"given\":\"Feng\",\"name\":\"Guo, Feng\",\"orcid\":\"0000-0003-3275-6243\"},{\"affiliation\":\"sowento\",\"family\":\"Raach\",\"given\":\"Steffen\",\"name\":\"Raach, Steffen\",\"orcid\":\"0000-0002-1264-0422\"},{\"affiliation\":\"MOLAS\",\"family\":\"Zhu\",\"given\":\"Hailong\",\"name\":\"Zhu, Hailong\",\"orcid\":\"0000-0001-6545-1345\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4627167\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4627167\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.4627167"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community; its keywords name Task 32; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

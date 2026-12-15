@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 52 GitHub organisation IEAWindTask52\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://github.com/IEAWindTask52\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://github.com/IEAWindTask52/Extract-lidar-ontology-concepts\"}]"
+    },
+    {
       "key": "first_seen",
       "value": "2026-09-03T09:59:41Z"
     },
@@ -26,7 +30,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through org:IEAWindTask52, which is an IEA Wind attribution."
+      "value": "In the Task 52 GitHub organisation IEAWindTask52; its title names Task 52."
     },
     {
       "key": "last_seen",

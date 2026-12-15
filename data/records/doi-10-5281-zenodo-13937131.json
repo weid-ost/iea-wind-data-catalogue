@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Universidad de la República (UDELAR)\",\"family\":\"Silveira\",\"given\":\"Victor\",\"name\":\"Silveira, Victor\",\"orcid\":\"0000-0002-5021-5515\"},{\"affiliation\":\"Universidad de la República (UDELAR)\",\"family\":\"Franco\",\"given\":\"Ignacio\",\"name\":\"Franco, Ignacio\",\"orcid\":\"0000-0002-1006-752X\"},{\"affiliation\":\"Universidad de la República (UDELAR)\",\"family\":\"González Borges\",\"given\":\"Joaquín\",\"name\":\"González Borges, Joaquín\",\"orcid\":\"0009-0004-0408-8326\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13937131\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13937131\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.13937131"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask52, which is an IEA Wind attribution."
+      "value": "In the Task 52 Zenodo community; its title names Task 52; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

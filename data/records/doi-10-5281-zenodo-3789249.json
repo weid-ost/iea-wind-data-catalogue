@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Northern Forestry Centre, Natural Resources Canada, Edmonton ,, Canada\",\"name\":\"Pohl, Greg\"},{\"affiliation\":\"University of Alberta Strickland Entomology Museum ,, Canada\",\"name\":\"Anweiler, Gary\"},{\"affiliation\":\"Canadian Food Inspection Agency, Ottawa, Canada\",\"name\":\"Schmidt, Christian\"},{\"affiliation\":\"Calgary ,, Canada\",\"name\":\"Kondla, Norbert\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"}]"
+    },
+    {
       "key": "container",
       "value": "An annotated list of the Lepidoptera of Alberta, Canada, pp. 1-549 in ZooKeys"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+      "value": "On the Task 43 publications page."
     },
     {
       "key": "last_seen",

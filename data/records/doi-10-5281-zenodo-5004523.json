@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"sowento GmbH\",\"name\":\"Thomas, Florian\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"sowento GmbH\",\"name\":\"Raach, Steffen\",\"orcid\":\"0000-0002-1264-0422\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science Conference 2021"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:ieawindtask32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community."
     },
     {
       "key": "last_seen",

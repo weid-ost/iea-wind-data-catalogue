@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Kobayashi\",\"given\":\"Kazuma\",\"name\":\"Kobayashi, Kazuma\"},{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Ahmed\",\"given\":\"Farid\",\"name\":\"Ahmed, Farid\"},{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Park\",\"given\":\"Jaewan\",\"name\":\"Park, Jaewan\"},{\"affiliation\":\"Indian Institute of Technology Delhi\",\"family\":\"Sarkar\",\"given\":\"Subhankar\",\"name\":\"Sarkar, Subhankar\"},{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Koric\",\"given\":\"Seid\",\"name\":\"Koric, Seid\"},{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Chakraborty\",\"given\":\"Souvik\",\"name\":\"Chakraborty, Souvik\"},{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Alam\",\"given\":\"Syed Bahauddin\",\"name\":\"Alam, Syed Bahauddin\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.21224751\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/21986357\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.21224751"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"."
     },
     {
       "key": "last_seen",

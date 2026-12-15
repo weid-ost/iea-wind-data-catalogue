@@ -1,6 +1,10 @@
 {
   "extras": [
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.1016/b978-0-44-318681-3.00047-7\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.1016/b978-0-44-318681-3.00047-7\"}]"
+    },
+    {
       "key": "container",
       "value": "IEA Wind Recommended Practice for the Implementation of Renewable Energy Forecasting Solutions"
     },
@@ -21,12 +25,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-36\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 36; found by the Crossref search iea-wind-task-by-title."
     },
     {
       "key": "last_seen",
@@ -93,7 +101,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-36"
+    }
+  ],
   "license_id": "cc-nc-nd",
   "name": "doi-10-1016-b978-0-44-318681-3-00047-7",
   "notes": "",

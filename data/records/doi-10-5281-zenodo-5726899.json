@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"DTU Wind Energy, Denmark\",\"family\":\"Pathan\",\"given\":\"Shahbaz\",\"name\":\"Pathan, Shahbaz\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"name\":\"Liqin Jin\"},{\"affiliation\":\"Stuttgart Wind Energy, University of Stuttgart\",\"family\":\"Costa\",\"given\":\"Francisco\",\"name\":\"Costa, Francisco\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Systems, University of Oldenburg\",\"family\":\"Rubio\",\"given\":\"Hugo\",\"name\":\"Rubio, Hugo\"},{\"affiliation\":\"University of Porto, Faculty of Engineering\",\"name\":\"Isadora Coimbra\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"name\":\"Haichen Zuo\"},{\"affiliation\":\"Geophysical Institute, University of Bergen, Norway\",\"family\":\"Diezel\",\"given\":\"Jan Markus\",\"name\":\"Diezel, Jan Markus\"},{\"affiliation\":\"UL International GmbH\",\"family\":\"Orozco\",\"given\":\"Priscila\",\"name\":\"Orozco, Priscila\"},{\"affiliation\":\"Center for Wind energy research, University of Oldenburg\",\"family\":\"Anantharaman\",\"given\":\"Arjun\",\"name\":\"Anantharaman, Arjun\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"family\":\"Sebastiani\",\"given\":\"Alessandro\",\"name\":\"Sebastiani, Alessandro\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Guo\",\"given\":\"Feng\",\"name\":\"Guo, Feng\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"family\":\"Fu\",\"given\":\"Wei\",\"name\":\"Fu, Wei\"},{\"affiliation\":\"Department of Mechanical and Structural Engineering and Material Science, University of Stavanger\",\"family\":\"Nafisifard\",\"given\":\"Mohammad\",\"name\":\"Nafisifard, Mohammad\"},{\"affiliation\":\"Department of Mechanical Engineering, Politecnico di Milano\",\"name\":\"Zhaoyu Zhang\"},{\"affiliation\":\"University of Bergen, Norway\",\"family\":\"Wang\",\"given\":\"Sai\",\"name\":\"Wang, Sai\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.5726899\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.5726899\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/5726900\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.5726899"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 32; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

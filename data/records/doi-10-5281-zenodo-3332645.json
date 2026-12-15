@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"CENER\",\"family\":\"Sanz Rodrigo\",\"given\":\"Javier\",\"name\":\"Sanz Rodrigo, Javier\",\"orcid\":\"0000-0003-0291-6429\"},{\"affiliation\":\"CENER\",\"family\":\"Chávez Arroyo\",\"given\":\"Roberto Aurelio\",\"name\":\"Chávez Arroyo, Roberto Aurelio\"},{\"affiliation\":\"Fraunhofer IWES\",\"family\":\"Gottschall\",\"given\":\"Julia\",\"name\":\"Gottschall, Julia\"},{\"affiliation\":\"Fraunhofer IWES\",\"family\":\"Dörenkämper\",\"given\":\"Martin\",\"name\":\"Dörenkämper, Martin\"},{\"affiliation\":\"University of Oldenburg\",\"family\":\"Witha\",\"given\":\"Björn\",\"name\":\"Witha, Björn\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 31\",\"provenance\":\"pattern\",\"task\":\"task-31\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3332645\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3332645\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/3332646\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.3332645"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names Task 31; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

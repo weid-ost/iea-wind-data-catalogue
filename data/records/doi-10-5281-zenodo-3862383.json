@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"University of Stuttgart\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"affiliation\":\"Nergica\",\"family\":\"Jolin\",\"given\":\"Nicolas\",\"name\":\"Jolin, Nicolas\"},{\"affiliation\":\"Energiewerkstatt\",\"family\":\"Stoekl\",\"given\":\"Alexander\",\"name\":\"Stoekl, Alexander\"},{\"affiliation\":\"Vaisala\",\"family\":\"Mazoyer\",\"given\":\"Paul\",\"name\":\"Mazoyer, Paul\"},{\"affiliation\":\"Black & Veatch\",\"family\":\"Clive\",\"given\":\"Peter\",\"name\":\"Clive, Peter\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"label\":\"In the Task 32 GitHub organisation IEA-Wind-Task-32\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32/RP15-status-update\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32/RP15-status-update\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3862383\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.3862383"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", community:ieawindtask32 and org:IEA-Wind-Task-32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community; in the Task 32 GitHub organisation IEA-Wind-Task-32; its title names Task 32; its keywords name Task 32; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

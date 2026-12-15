@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Vaisala (United States)\",\"family\":\"Black\",\"given\":\"Andrew\",\"name\":\"Black, Andrew\",\"orcid\":\"0000-0002-2319-4384\"},{\"family\":\"Keefe-Reitzel\",\"given\":\"Dylan\",\"name\":\"Keefe-Reitzel, Dylan\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Letizia\",\"given\":\"Stefano\",\"name\":\"Letizia, Stefano\",\"orcid\":\"0000-0001-5999-0131\"},{\"affiliation\":\"Enel Green Power\",\"family\":\"Valldecabres Sanmartin\",\"given\":\"Laura\",\"name\":\"Valldecabres Sanmartin, Laura\",\"orcid\":\"0000-0002-6943-2018\"},{\"affiliation\":\"DNV\",\"family\":\"Dexter\",\"given\":\"Reesa\",\"name\":\"Dexter, Reesa\"},{\"affiliation\":\"ZX Lidars\",\"family\":\"Medley\",\"given\":\"John\",\"name\":\"Medley, John\"},{\"affiliation\":\"Enel Green Power\",\"family\":\"Pedrayes\",\"given\":\"Maria Jose\",\"name\":\"Pedrayes, Maria Jose\"},{\"affiliation\":\"Bureau Veritas\",\"family\":\"Chang\",\"given\":\"Andy\",\"name\":\"Chang, Andy\"},{\"affiliation\":\"Bureau Veritas\",\"family\":\"Bernadett\",\"given\":\"Dan\",\"name\":\"Bernadett, Dan\"},{\"affiliation\":\"Nordex (Germany)\",\"family\":\"Giyanani\",\"given\":\"Ashim\",\"name\":\"Giyanani, Ashim\"},{\"affiliation\":\"Siemens Gamesa Renewable Energy (Spain)\",\"family\":\"Termignoni\",\"given\":\"Luiza\",\"name\":\"Termignoni, Luiza\"},{\"affiliation\":\"Energie Baden-Württemberg (Germany)\",\"family\":\"Reichert\",\"given\":\"Jens\",\"name\":\"Reichert, Jens\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.19195802\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.19195802\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.19195802\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.19195802"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask52, which is an IEA Wind attribution."
+      "value": "In the Task 52 Zenodo community; its title names Task 52; its keywords name Task 52; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

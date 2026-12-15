@@ -5,6 +5,10 @@
       "value": "[{\"affiliation\":\"Deutsches Zentrum fur Luft- und Raumfahrt DLR\",\"family\":\"Suryadi\",\"given\":\"Alexandre\",\"name\":\"Suryadi, Alexandre\"},{\"affiliation\":\"Deutsches Zentrum fur Luft- und Raumfahrt DLR\",\"family\":\"Herr\",\"given\":\"Michaela\",\"name\":\"Herr, Michaela\"},{\"affiliation\":\"Danmarks Tekniske Universitet\",\"family\":\"Fischer\",\"given\":\"Andreas\",\"name\":\"Fischer, Andreas\"},{\"affiliation\":\"Danmarks Tekniske Universitet\",\"family\":\"Lylloff\",\"given\":\"Oliver\",\"name\":\"Lylloff, Oliver\"},{\"affiliation\":\"Virginia Polytechnic Institute and State University\",\"family\":\"Intaratep\",\"given\":\"Nanyaporn\",\"name\":\"Intaratep, Nanyaporn\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 39\",\"provenance\":\"pattern\",\"task\":\"task-39\",\"url\":\"https://api.crossref.org/works/10.2514/6.2026-3326\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.2514/6.2026-3326\"}]"
+    },
+    {
       "key": "container",
       "value": "32nd AIAA/CEAS Aeroacoustics Conference (2026)"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 39; found by the Crossref search iea-wind-task-by-title."
     },
     {
       "key": "last_seen",

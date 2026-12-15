@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Rybchuk, Alex\",\"orcid\":\"0000-0003-4433-3993\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Letizia, Stefano\",\"orcid\":\"0000-0001-5999-0131\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 57 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-57\",\"url\":\"https://zenodo.org/communities/jam\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.15747683"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:jam, which is an IEA Wind attribution."
+      "value": "In the Task 57 Zenodo community."
     },
     {
       "key": "last_seen",

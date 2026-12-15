@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"NWTC\",\"name\":\"Pietro Bortolotti\"},{\"affiliation\":\"@NREL\",\"name\":\"Rafael M Mudafort\"},{\"name\":\"Julian Quick\"},{\"name\":\"Frederik Zahle\"},{\"name\":\"kenloen\"},{\"affiliation\":\"National Renewable Energy Lab\",\"name\":\"Chris Bay\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Garrett Barter\"},{\"name\":\"dzalkind\"},{\"name\":\"Maxime Lejeune\"},{\"name\":\"rsmouradi\"},{\"name\":\"amirarasteh1990\"},{\"affiliation\":\"EDF R&D\",\"name\":\"Antoine Mathieu\"},{\"affiliation\":\"Fraunhofer IWES\",\"name\":\"Jonas Schulte\"},{\"name\":\"madsmpedersen\"},{\"name\":\"koendev\"},{\"name\":\"Yingqian Liao\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 37 GitHub organisation IEAWindSystems\",\"provenance\":\"api\",\"task\":\"task-37\",\"url\":\"https://github.com/IEAWindSystems\"},{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 55\",\"provenance\":\"pattern\",\"task\":\"task-55\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15191296\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15191296\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.15191296"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and org:IEAWindSystems, which is an IEA Wind attribution."
+      "value": "In the Task 37 GitHub organisation IEAWindSystems; its DataCite record names Task 55; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

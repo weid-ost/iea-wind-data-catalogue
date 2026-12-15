@@ -5,6 +5,10 @@
       "value": "[{\"family\":\"Bangalore\",\"given\":\"Pramod\",\"name\":\"Bangalore, Pramod\"},{\"family\":\"Boussion\",\"given\":\"Cyril\",\"name\":\"Boussion, Cyril\"},{\"family\":\"Faulstich\",\"given\":\"Stefan\",\"name\":\"Faulstich, Stefan\"},{\"family\":\"Hahn\",\"given\":\"Berthold\",\"name\":\"Hahn, Berthold\"},{\"family\":\"Harrison\",\"given\":\"Keith\",\"name\":\"Harrison, Keith\"},{\"family\":\"Miguelañez-Martin\",\"given\":\"Emilio\",\"name\":\"Miguelañez-Martin, Emilio\"},{\"family\":\"O'Connor\",\"given\":\"Frank\",\"name\":\"O'Connor, Frank\"},{\"family\":\"Pettersson\",\"given\":\"Lasse\",\"name\":\"Pettersson, Lasse\"},{\"name\":\"Conaill Soraghan\"},{\"name\":\"Clym Stock-Williams\"},{\"family\":\"Sørensen\",\"given\":\"John Dalsgaard\",\"name\":\"Sørensen, John Dalsgaard\"},{\"family\":\"Van Bussel\",\"given\":\"Gerard\",\"name\":\"Van Bussel, Gerard\"},{\"family\":\"Vatn\",\"given\":\"Jørn\",\"name\":\"Vatn, Jørn\"},{\"family\":\"Welte\",\"given\":\"Thomas\",\"name\":\"Welte, Thomas\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind TCP\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/rg.2.2.26947.48169\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.13140/rg.2.2.26947.48169"
     },
@@ -26,7 +30,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind TCP\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search \"IEA Wind TCP\"."
     },
     {
       "key": "last_seen",

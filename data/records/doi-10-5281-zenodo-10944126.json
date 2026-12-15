@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Zahle, Frederik\",\"orcid\":\"0000-0002-3890-7519\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Barlas, Thanasis\",\"orcid\":\"0000-0003-4415-926X\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Lønbæk, Kenneth\",\"orcid\":\"0000-0003-0185-1248\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Zalkind, Daniel\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Lu Wang\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Labuschagne, Casper\",\"orcid\":\"0000-0002-1962-6260\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Sethuraman, Latha\",\"orcid\":\"0000-0001-6270-0430\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Garrett Barter\"},{\"affiliation\":\"Technische Universität Berlin\",\"name\":\"Marten, David\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 37 GitHub organisation IEAWindSystems\",\"provenance\":\"api\",\"task\":\"task-37\",\"url\":\"https://github.com/IEAWindSystems\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://zenodo.org/records/10944127\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.10944126"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through org:IEAWindSystems, which is an IEA Wind attribution."
+      "value": "In the Task 37 GitHub organisation IEAWindSystems; its title names Task 37."
     },
     {
       "key": "last_seen",

@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 37 GitHub organisation IEAWindSystems\",\"provenance\":\"api\",\"task\":\"task-37\",\"url\":\"https://github.com/IEAWindSystems\"}]"
+    },
+    {
       "key": "first_seen",
       "value": "2026-09-01T23:21:03Z"
     },
@@ -26,7 +30,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through org:IEAWindSystems, which is an IEA Wind attribution."
+      "value": "In the Task 37 GitHub organisation IEAWindSystems."
     },
     {
       "key": "last_seen",

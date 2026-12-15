@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Dvorak\",\"given\":\"Ota\",\"name\":\"Dvorak, Ota\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Bohan\",\"given\":\"Greg\",\"name\":\"Bohan, Greg\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.19707216\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.19707216\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.19707216"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 49; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

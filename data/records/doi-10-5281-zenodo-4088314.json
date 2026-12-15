@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"CENER\",\"name\":\"Javier Sanz Rodrigo\",\"orcid\":\"0000-0003-0291-6429\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.4088314"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:wakebench, which is an IEA Wind attribution."
+      "value": "In the Task 31 Zenodo community."
     },
     {
       "key": "last_seen",

@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"University of Stuttgart\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"affiliation\":\"Danish Technical University\",\"family\":\"Vasiljevic\",\"given\":\"Nikola\",\"name\":\"Vasiljevic, Nikola\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Würth\",\"given\":\"Ines\",\"name\":\"Würth, Ines\",\"orcid\":\"0000-0002-1365-0243\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 GitHub organisation IEA-Wind-Task-32\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32/white-paper-Task32-lidar-digitalisation\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3401424\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.3401424"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and org:IEA-Wind-Task-32, which is an IEA Wind attribution."
+      "value": "In the Task 32 GitHub organisation IEA-Wind-Task-32; its title names Task 32; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

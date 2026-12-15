@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Ostschweizer Fachhochschule OST\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"affiliation\":\"Ostschweizer Fachhochschule OST\",\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"affiliation\":\"Teraom\",\"family\":\"Vallarampara\",\"given\":\"Jagadish\",\"name\":\"Vallarampara, Jagadish\"},{\"affiliation\":\"Technical University of Munich\",\"family\":\"Hoghooghi\",\"given\":\"Hadi\",\"name\":\"Hoghooghi, Hadi\",\"orcid\":\"0000-0002-4676-532X\"},{\"affiliation\":\"University of Strathclyde\",\"family\":\"Hoi-Yin Yung\",\"given\":\"Kobe\",\"name\":\"Hoi-Yin Yung, Kobe\"},{\"affiliation\":\"Aalborg University\",\"family\":\"Khodam\",\"given\":\"Ali\",\"name\":\"Khodam, Ali\"},{\"affiliation\":\"KUDO Software\",\"family\":\"Jonsson\",\"given\":\"Christian\",\"name\":\"Jonsson, Christian\",\"orcid\":\"0009-0001-8891-1276\"},{\"affiliation\":\"Suzlon\",\"family\":\"Rodriguez\",\"given\":\"Carlos\",\"name\":\"Rodriguez, Carlos\"},{\"affiliation\":\"Memorial University of Newfoundland\",\"family\":\"Wanasinghe\",\"given\":\"Thumeera R\",\"name\":\"Wanasinghe, Thumeera R\"},{\"affiliation\":\"Memorial University of Newfoundland\",\"family\":\"Don\",\"given\":\"Mihiran Galagedarage\",\"name\":\"Don, Mihiran Galagedarage\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.16961583\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.16961583"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\" and community:iea_wind_task_43, which is an IEA Wind attribution."
+      "value": "In the Task 43 Zenodo community; found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"."
     },
     {
       "key": "last_seen",

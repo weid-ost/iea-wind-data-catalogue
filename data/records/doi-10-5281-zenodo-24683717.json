@@ -9,6 +9,10 @@
       "value": "[{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Weich\",\"given\":\"Simon\",\"name\":\"Weich, Simon\",\"orcid\":\"0009-0009-5300-6151\"},{\"affiliation\":\"Flensburg University of Applied Sciences: Flensburg, Schleswig-Holstein, DE - Research Assistant, Wind Energy Technology Institute\",\"family\":\"Lehmann\",\"given\":\"Felix\",\"name\":\"Lehmann, Felix\",\"orcid\":\"0009-0008-7434-2616\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24683717\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.24683717"
     },
@@ -30,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

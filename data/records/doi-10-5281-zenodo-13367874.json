@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Shawn Sheng\",\"name\":\"Shawn Sheng\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Noah Myrent\",\"name\":\"Noah Myrent\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13367874\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13367874\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.13367874"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", community:iea_wind_task_43 and task-page:task-43, which is an IEA Wind attribution."
+      "value": "In the Task 43 Zenodo community; on the Task 43 publications page; its title names Task 43; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

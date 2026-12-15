@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"NREL\",\"family\":\"M Jason Fields\",\"name\":\"M Jason Fields\",\"orcid\":\"0000-0002-8781-6138\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8145288\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8145288\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/8145289\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.8145288"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and task-page:task-43, which is an IEA Wind attribution."
+      "value": "On the Task 43 publications page; its keywords name Task 43; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

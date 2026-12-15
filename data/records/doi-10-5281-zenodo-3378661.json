@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Black & Veatch\",\"family\":\"Clive\",\"given\":\"Peter J M\",\"name\":\"Clive, Peter J M\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3378661\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/3378662\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science Conference 2019"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"."
     },
     {
       "key": "last_seen",

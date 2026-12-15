@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"affiliation\":\"Renewable Energy Systems (United Kingdom)\",\"name\":\"Clerc, Alex\"},{\"affiliation\":\"Durham University\",\"name\":\"Matthews, Peter\",\"orcid\":\"0000-0002-4180-350X\"},{\"affiliation\":\"Chalmers University of Technology\",\"name\":\"Klein, Korin\"},{\"affiliation\":\"Chalmers University of Technology\",\"name\":\"Johansson, Håkan\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.20556831"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+      "value": "In the Task 43 Zenodo community."
     },
     {
       "key": "last_seen",

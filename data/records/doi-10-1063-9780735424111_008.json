@@ -5,6 +5,10 @@
       "value": "[{\"affiliation\":\"University of Stuttgart, Institute of Aerodynamics and Gas Dynamics , Stuttgart 70569, Germany\",\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Turbine Aerodynamics Modeling Using CFD Approaches"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-47, which is an IEA Wind attribution."
+      "value": "On the Task 47 publications page."
     },
     {
       "key": "last_seen",

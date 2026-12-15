@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"brightwind\",\"name\":\"stephenholleran\"},{\"affiliation\":\"Deutsche WindGuard Wind Tunnel Services GmbH\",\"name\":\"heikowestermann\"},{\"name\":\"Florian Roscheck\"},{\"affiliation\":\"@actions\",\"name\":\"actions-user\"},{\"name\":\"Gibson\"},{\"affiliation\":\"https://www.res-group.com/digital-solutions/\",\"name\":\"Jason Fields\"},{\"affiliation\":\"KUDO\",\"name\":\"Christian Jonsson\"},{\"affiliation\":\"Altosphere\",\"name\":\"abohara\"},{\"name\":\"MatteoManaRWE\"},{\"name\":\"Guillermo Tornero\"},{\"name\":\"Michael Purdue\"},{\"name\":\"NikoSimisiroglou\"},{\"affiliation\":\"@octue\",\"name\":\"Tom Clark\"},{\"affiliation\":\"NRG Systems, Inc\",\"name\":\"David Carlson\"},{\"name\":\"Joseph Lee\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/records/15677886\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.4710168"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:iea_wind_task_43 and task-page:task-43, which is an IEA Wind attribution."
+      "value": "In the Task 43 Zenodo community; on the Task 43 publications page; its title names Task 43."
     },
     {
       "key": "last_seen",

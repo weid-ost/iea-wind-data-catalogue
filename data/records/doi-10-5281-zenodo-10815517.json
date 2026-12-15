@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Doubrawa\",\"given\":\"Paula\",\"name\":\"Doubrawa, Paula\",\"orcid\":\"0000-0002-0660-7212\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 57 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-57\",\"url\":\"https://zenodo.org/communities/jam\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10815517\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.10815517"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:jam, which is an IEA Wind attribution."
+      "value": "In the Task 57 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

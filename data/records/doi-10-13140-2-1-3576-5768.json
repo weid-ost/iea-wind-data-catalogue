@@ -5,6 +5,10 @@
       "value": "[{\"name\":\"Nrel\"},{\"name\":\"Preprint J Jonkman\"},{\"name\":\"T Larsen\"},{\"name\":\"A Hansen\"},{\"name\":\"T Nygaard\"},{\"name\":\"K Maus\"},{\"name\":\"M Karimirad\"},{\"name\":\"Z Gao\"},{\"name\":\"T Moan\"},{\"name\":\"I Fylling\"},{\"name\":\"Norway J Marintek\"},{\"name\":\"Nichols\"},{\"name\":\"M Kohlmeier\"},{\"name\":\"J Pascual Vergara\"},{\"name\":\"D Merino\"},{\"name\":\"W Shi\"},{\"name\":\"H Park\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/2.1.3576.5768\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.13140/2.1.3576.5768"
     },
@@ -26,7 +30,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

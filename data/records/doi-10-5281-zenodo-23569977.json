@@ -9,6 +9,10 @@
       "value": "[\"10.5281/zenodo.23569978\"]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 37 GitHub organisation IEAWindSystems\",\"provenance\":\"api\",\"task\":\"task-37\",\"url\":\"https://github.com/IEAWindSystems\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.23569977"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through org:IEAWindSystems, which is an IEA Wind attribution."
+      "value": "In the Task 37 GitHub organisation IEAWindSystems."
     },
     {
       "key": "last_seen",

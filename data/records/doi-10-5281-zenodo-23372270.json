@@ -9,6 +9,10 @@
       "value": "[{\"affiliation\":\"Wind Energy Institute, Technical University of Munich\",\"family\":\"Guillore\",\"given\":\"Adrien\",\"name\":\"Guillore, Adrien\",\"orcid\":\"0009-0003-8590-1253\"},{\"affiliation\":\"Technical University of Munich\",\"family\":\"Vad\",\"given\":\"Andreas\",\"name\":\"Vad, Andreas\",\"orcid\":\"0009-0005-0571-9617\"},{\"affiliation\":\"Technical University of Munich\",\"family\":\"CAMPAGNOLO\",\"given\":\"FILIPPO\",\"name\":\"CAMPAGNOLO, FILIPPO\",\"orcid\":\"0000-0003-3511-7981\"},{\"affiliation\":\"Technische Universitaet Muenchen\",\"family\":\"Bottasso\",\"given\":\"Carlo Luigi\",\"name\":\"Bottasso, Carlo Luigi\",\"orcid\":\"0000-0002-9931-4389\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23372270\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.23372270"
     },
@@ -30,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

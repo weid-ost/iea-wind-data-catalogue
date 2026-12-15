@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"affiliation\":\"Technical University of Munich\",\"family\":\"Hoghooghi\",\"given\":\"Hadi\",\"name\":\"Hoghooghi, Hadi\",\"orcid\":\"0000-0002-4676-532X\"},{\"affiliation\":\"ETH Zurich\",\"family\":\"Chatzi\",\"given\":\"Eleni\",\"name\":\"Chatzi, Eleni\",\"orcid\":\"0000-0002-6870-240X\"},{\"affiliation\":\"University of Strathclyde\",\"family\":\"Hoi-Yin Yung\",\"given\":\"Kobe\",\"name\":\"Hoi-Yin Yung, Kobe\"},{\"affiliation\":\"Durham University\",\"family\":\"Wilson\",\"given\":\"Jennifer\",\"name\":\"Wilson, Jennifer\"},{\"affiliation\":\"TERAOM Limited\",\"family\":\"Vallarampara\",\"given\":\"Jagadish\",\"name\":\"Vallarampara, Jagadish\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Systems\",\"family\":\"Wiens\",\"given\":\"Marcus\",\"name\":\"Wiens, Marcus\"},{\"affiliation\":\"Aalborg University\",\"family\":\"Khodam\",\"given\":\"Ali\",\"name\":\"Khodam, Ali\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24968128\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.19081714\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.19081714\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.24968128"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:iea_wind_task_43, which is an IEA Wind attribution."
+      "value": "In the Task 43 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

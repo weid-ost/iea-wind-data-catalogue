@@ -9,6 +9,10 @@
       "value": "[{\"affiliation\":\"Millnex Oy\",\"family\":\"Alpila\",\"given\":\"Pia\",\"name\":\"Alpila, Pia\",\"orcid\":\"0009-0000-1457-7714\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.22057575\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.22057575\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.23807316\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.23807316\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.24471749\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.24471749\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.24933287"
     },
@@ -25,12 +29,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-57\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 57; its keywords name Task 57; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",
@@ -101,7 +109,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-57"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-24933287",
   "notes": "Blind prediction of the WiValdi benchmark, Phase 1 (IEA Wind Task 57, Joint Assessment of Models), with the Alpila|WIND engine 0.9.1: turbine power, thrust and torque, and the mean wake flow (three velocity components) on the benchmark's 28 wake planes, for the average case and the six measured periods. The predictions were frozen by SHA-256 checksum before the wake measurements were available to participants. Files restricted until after the benchmark's submission date.",

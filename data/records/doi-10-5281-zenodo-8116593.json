@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Wind Energy Technology Institute, Flensburg University of Applied Sciences\",\"family\":\"Afanasieva\",\"given\":\"Nadiia\",\"name\":\"Afanasieva, Nadiia\",\"orcid\":\"0000-0003-1399-4318\"},{\"affiliation\":\"Wind Energy Technology Institute, Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8116593\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/8335186\"}]"
+    },
+    {
       "key": "container",
       "value": "19th EAWE PhD seminar"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"."
     },
     {
       "key": "last_seen",

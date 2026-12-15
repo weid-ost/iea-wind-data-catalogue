@@ -9,6 +9,10 @@
       "value": "[{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Klise, Geoffrey Taylor\"},{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Johnson, Nicholas Aaron\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/2429988\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.2172/2429988"
     },
@@ -30,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:\"IEA Wind Task\", which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Found by the OSTI search \"IEA Wind Task\", which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",

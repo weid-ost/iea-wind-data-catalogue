@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Millnex Oy\",\"family\":\"Alpila\",\"given\":\"Pia\",\"name\":\"Alpila, Pia\",\"orcid\":\"0009-0000-1457-7714\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24471749\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24471749\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24471749\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/24471750\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.15623844\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.15623844\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.24933287\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.24933287\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.24471749"
     },
@@ -29,12 +33,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-57\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 57; its keywords name Task 57; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",
@@ -105,7 +113,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-57"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-24471749",
   "notes": "This report evaluates the Alpila|WIND engine 0.9.1 on the AWAKEN wind farm benchmark of IEA WindTask 57 (JAM): the King Plains and Armadillo Flats wind farms in Oklahoma, United States, on 24 August 2023, a day with a stable night and a low-level jet followed by an unstable afternoon. The engine is physics-based, contains no machine-learning components and no parameter fitted to this farm or to the evaluation data. The benchmark's results from 16 research groups were published in 2026; this evaluation was made afterwards, on the same input files that the participants received, in the benchmark's phase order. The evaluation design was pre-registered and the predictions of each phase were frozen, by checksum, before any measured turbine power was read. The score is the mean absolute error (MAE) of the 10-minute power of the King Plains turbines. In Phase 1 (limited inflow information) the MAE is 196 kW for the turbines of the southern (inflow) row and about 290 kW for the waked turbines of the northern row, the turbine sets of the benchmark publication. The waked-turbine error is the lowest of all submissions that covered the whole day; the inflow-turbine error is within the best group. In the one hour simulated by the large-eddy simulation submission, the errors are 130 kW (inflow) and 193 kW (waked), against 129 kW and 209 kW for the LES. Phase 2 adds each turbine’s measured yaw misalignment and the curtailment flags; the errors stay at the Phase 1 level. Phase 3 was not evaluated, because its additional inputs are the scoring data.\n\nAlpila|WIND official website alpila.eu",

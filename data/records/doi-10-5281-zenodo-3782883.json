@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"M Jason Fields\",\"orcid\":\"0000-0002-8781-6138\"},{\"affiliation\":\"Fraunhofer\",\"name\":\"Berthold Hahn\"},{\"affiliation\":\"ServusNet\",\"name\":\"Des Farren\"},{\"affiliation\":\"Sustainable Energy Authority of IReland\",\"name\":\"John McCann\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/3782884\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.3782883"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+      "value": "On the Task 43 publications page."
     },
     {
       "key": "last_seen",

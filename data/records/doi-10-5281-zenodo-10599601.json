@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Costa\",\"given\":\"Francisco\",\"name\":\"Costa, Francisco\",\"orcid\":\"0000-0003-1318-9677\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/lidar_ontology\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10599601\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10599601\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.10599601"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:lidar_ontology, which is an IEA Wind attribution."
+      "value": "In the Task 52 Zenodo community; its title names Task 52; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

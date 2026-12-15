@@ -9,6 +9,10 @@
       "value": "[{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Thedin, Regis\",\"orcid\":\"0000-0001-5336-7875\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Barter, Garrett\",\"orcid\":\"0000-0001-7757-8853\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Jonkman, Jason\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Mudafort, Rafael\",\"orcid\":\"0000-0001-5426-4210\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Bay, Christopher J.\",\"orcid\":\"0000-0002-2658-5559\"},{\"affiliation\":\"Shell International Exploration and Production, Houston, TX (United States)\",\"name\":\"Shaler, Kelsey\",\"orcid\":\"0000-0002-7563-3377\"},{\"affiliation\":\"Shell Global Solutions International B.V. (Netherlands)\",\"name\":\"Kreeft, Jasper\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/2573904\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science (Online)"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:\"IEA Wind\", which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Found by the OSTI search \"IEA Wind\", which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",

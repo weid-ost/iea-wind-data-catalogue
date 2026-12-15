@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Ostschweizer Fachhochschule OST\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Sempreviva\",\"given\":\"Anna Maria\",\"name\":\"Sempreviva, Anna Maria\",\"orcid\":\"0000-0003-4124-9040\"},{\"affiliation\":\"badenova AG\",\"family\":\"Hegemann\",\"given\":\"Anne\",\"name\":\"Hegemann, Anne\"},{\"affiliation\":\"Ostschweizer Fachhochschule OST\",\"family\":\"Salvatore\",\"given\":\"Daniele\",\"name\":\"Salvatore, Daniele\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15227103\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15227103\"}]"
+    },
+    {
       "key": "container",
       "value": "WindEurope Annual Event 2025"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names Task 43; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

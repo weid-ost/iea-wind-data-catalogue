@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"CENER\",\"family\":\"Sanz Rodrigo\",\"given\":\"Javier\",\"name\":\"Sanz Rodrigo, Javier\",\"orcid\":\"0000-0003-0291-6429\"},{\"affiliation\":\"CENER\",\"family\":\"Gancarski\",\"given\":\"Pawel\",\"name\":\"Gancarski, Pawel\",\"orcid\":\"0000-0001-9198-8429\"},{\"affiliation\":\"CSC\",\"family\":\"Vathsavayi\",\"given\":\"Sri Harsha\",\"name\":\"Vathsavayi, Sri Harsha\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3254591\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.3254591"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:wakebench, which is an IEA Wind attribution."
+      "value": "In the Task 31 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

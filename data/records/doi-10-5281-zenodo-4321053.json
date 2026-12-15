@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"CENER\",\"name\":\"Sanz Rodrigo, J.\",\"orcid\":\"0000-0003-0291-6429\"},{\"affiliation\":\"CENER\",\"name\":\"Borbón Guillén, F.\"},{\"affiliation\":\"CENER\",\"name\":\"Fernandes Correia, P. M.\"},{\"affiliation\":\"CENER\",\"name\":\"García Hevia, B.\"},{\"affiliation\":\"ProPlanEn\",\"name\":\"Schlez, W.\"},{\"affiliation\":\"ProPlanEn\",\"name\":\"Schmidt, S.\"},{\"affiliation\":\"TU-Delft\",\"name\":\"Basu, S.\"},{\"affiliation\":\"TU-Delft\",\"name\":\"Li, B.\"},{\"affiliation\":\"EMD International\",\"name\":\"Nielsen, P.\"},{\"affiliation\":\"IFP Energies Nouvelles\",\"name\":\"Cathelain, M\"},{\"affiliation\":\"EDF Renewables\",\"name\":\"Dall'Ozzo C.\"},{\"affiliation\":\"Lloyd's Register\",\"name\":\"Grignon, L.\"},{\"affiliation\":\"Lloyd's Register\",\"name\":\"Pullinger, D.\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.3715197\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.3715197\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.3773128\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.3773128\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.4321053"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:wakebench, which is an IEA Wind attribution."
+      "value": "In the Task 31 Zenodo community."
     },
     {
       "key": "last_seen",

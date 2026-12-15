@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 GitHub organisation IEA-Wind-Task-32\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32/cold-climate-data-comparison\"}]"
+    },
+    {
       "key": "first_seen",
       "value": "2026-09-03T09:59:49Z"
     },
@@ -26,7 +30,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through org:IEA-Wind-Task-32, which is an IEA Wind attribution."
+      "value": "In the Task 32 GitHub organisation IEA-Wind-Task-32; its title names Task 32."
     },
     {
       "key": "last_seen",

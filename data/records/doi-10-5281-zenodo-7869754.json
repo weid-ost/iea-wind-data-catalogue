@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"DTU\",\"name\":\"Néstor Ramos-García\"},{\"affiliation\":\"DTU\",\"family\":\"González-Horcas\",\"given\":\"Sergio\",\"name\":\"González-Horcas, Sergio\"},{\"affiliation\":\"DTU\",\"family\":\"Pegalajar-Jurado\",\"given\":\"Antonio\",\"name\":\"Pegalajar-Jurado, Antonio\"},{\"affiliation\":\"DTU\",\"family\":\"Kontos\",\"given\":\"Stavros\",\"name\":\"Kontos, Stavros\"},{\"affiliation\":\"DTU\",\"family\":\"Gözcü\",\"given\":\"Ozan\",\"name\":\"Gözcü, Ozan\"},{\"affiliation\":\"DTU\",\"family\":\"Bredmose\",\"given\":\"Henrik\",\"name\":\"Bredmose, Henrik\"},{\"affiliation\":\"USTUTT\",\"family\":\"Özinan\",\"given\":\"Umut\",\"name\":\"Özinan, Umut\"},{\"affiliation\":\"USTUTT\",\"family\":\"Mahfouz\",\"given\":\"Mohammad Youssed\",\"name\":\"Mahfouz, Mohammad Youssed\"},{\"affiliation\":\"POLIMI\",\"family\":\"Fontanella\",\"given\":\"Alessandro\",\"name\":\"Fontanella, Alessandro\"},{\"affiliation\":\"POLIMI\",\"family\":\"Facchinetti\",\"given\":\"Alan\",\"name\":\"Facchinetti, Alan\"},{\"affiliation\":\"POLIMI\",\"family\":\"Belloli\",\"given\":\"Marco\",\"name\":\"Belloli, Marco\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.7869754\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/7869755\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.7869754"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"."
     },
     {
       "key": "last_seen",

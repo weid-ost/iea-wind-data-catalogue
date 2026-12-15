@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Delft University of Technology\",\"family\":\"Cibin\",\"given\":\"Nicola\",\"name\":\"Cibin, Nicola\",\"orcid\":\"0009-0008-4075-193X\"},{\"affiliation\":\"Utrecht University\",\"family\":\"Mwangi\",\"given\":\"Agrippina\",\"name\":\"Mwangi, Agrippina\",\"orcid\":\"0000-0002-3663-8335\"},{\"affiliation\":\"Norwegian University of Science and Technology\",\"family\":\"Shao\",\"given\":\"Han\",\"name\":\"Shao, Han\",\"orcid\":\"0000-0001-9664-8255\"},{\"affiliation\":\"Imperial College London\",\"family\":\"Arjomandi-Nezhad\",\"given\":\"Ali\",\"name\":\"Arjomandi-Nezhad, Ali\",\"orcid\":\"0000-0002-2568-0853\"},{\"affiliation\":\"Siemens Gamesa Renewable Energy AS\",\"family\":\"Gomes Guerreiro\",\"given\":\"Gabriel Miguel\",\"name\":\"Gomes Guerreiro, Gabriel Miguel\",\"orcid\":\"0000-0002-0803-0795\"},{\"affiliation\":\"Typhoon HiL\",\"family\":\"Vilerá\",\"given\":\"Kaio Vinícius\",\"name\":\"Vilerá, Kaio Vinícius\",\"orcid\":\"0000-0001-5944-056X\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Leiva Vilaplana\",\"given\":\"Jose Angel\",\"name\":\"Leiva Vilaplana, Jose Angel\",\"orcid\":\"0000-0003-2595-5682\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.18430328\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/18430329\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.18430328"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"."
     },
     {
       "key": "last_seen",

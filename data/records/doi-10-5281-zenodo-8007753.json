@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"von Karman Institute For Fluid Dynamics\",\"family\":\"Gertjan\",\"given\":\"Glabeke\",\"name\":\"Gertjan, Glabeke\"},{\"affiliation\":\"France Energies Marines\",\"family\":\"Thiébaut\",\"given\":\"Maxime\",\"name\":\"Thiébaut, Maxime\"},{\"affiliation\":\"Ciemat\",\"family\":\"Cano\",\"given\":\"Luis\",\"name\":\"Cano, Luis\"},{\"affiliation\":\"Offshore Wind Consultants\",\"family\":\"Kidambi\",\"given\":\"Anantha\",\"name\":\"Kidambi, Anantha\"},{\"affiliation\":\"Oldbaum\",\"family\":\"Young\",\"given\":\"Matthew\",\"name\":\"Young, Matthew\"},{\"affiliation\":\"Stuttgart Wind Energy\",\"family\":\"Chen\",\"given\":\"Yiyin\",\"name\":\"Chen, Yiyin\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8007753\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8007753\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/8034397\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.8007753"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 52; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

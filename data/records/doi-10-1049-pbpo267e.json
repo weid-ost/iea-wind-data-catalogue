@@ -1,6 +1,10 @@
 {
   "extras": [
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.1049/pbpo267e"
     },
@@ -26,7 +30,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-41, which is an IEA Wind attribution."
+      "value": "On the Task 41 publications page."
     },
     {
       "key": "last_seen",

@@ -5,6 +5,10 @@
       "value": "[{\"family\":\"Sarker\",\"given\":\"Doyal\",\"name\":\"Sarker, Doyal\"},{\"family\":\"Sakif\",\"given\":\"Md\",\"name\":\"Sakif, Md\"},{\"family\":\"Ngo\",\"given\":\"Tri\",\"name\":\"Ngo, Tri\"},{\"family\":\"Das\",\"given\":\"Tuhin\",\"name\":\"Das, Tuhin\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2508.01093\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.48550/arxiv.2508.01093"
     },
@@ -26,7 +30,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"."
     },
     {
       "key": "last_seen",

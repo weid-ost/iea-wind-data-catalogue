@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"University of Stuttgart\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"Danish Technical University\",\"family\":\"Vasiljevic\",\"given\":\"Nikola\",\"name\":\"Vasiljevic, Nikola\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Sciences\",\"family\":\"Gottschall\",\"given\":\"Julia\",\"name\":\"Gottschall, Julia\"},{\"affiliation\":\"Black & Veatch\",\"family\":\"Clive\",\"given\":\"Peter\",\"name\":\"Clive, Peter\",\"orcid\":\"0000-0002-1365-0243\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Wüerth\",\"given\":\"Ines\",\"name\":\"Wüerth, Ines\"},{\"affiliation\":\"Danish Technical University\",\"family\":\"Wagner\",\"given\":\"Rozenn\",\"name\":\"Wagner, Rozenn\"},{\"affiliation\":\"Orsted\",\"family\":\"Nygaard\",\"given\":\"Nicolai\",\"name\":\"Nygaard, Nicolai\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3374354\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3374354\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.3374354"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community; its title names Task 32; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

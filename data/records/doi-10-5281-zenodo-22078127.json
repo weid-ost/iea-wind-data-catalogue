@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Enerlace GmbH\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"affiliation\":\"Blue Ocean Consulting Ltd\",\"family\":\"Calverley\",\"given\":\"Mark\",\"name\":\"Calverley, Mark\",\"orcid\":\"0009-0001-2356-6352\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Systems\",\"family\":\"Gottschall\",\"given\":\"Julia\",\"name\":\"Gottschall, Julia\",\"orcid\":\"0000-0001-7129-9247\"},{\"affiliation\":\"ZX Lidars\",\"family\":\"Medley\",\"given\":\"John\",\"name\":\"Medley, John\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"SSE Renewables\",\"family\":\"Warrier\",\"given\":\"Preethy\",\"name\":\"Warrier, Preethy\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"},{\"basis\":\"direct\",\"label\":\"Its publisher names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22078127\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22078127\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.22078127"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask52, which is an IEA Wind attribution."
+      "value": "In the Task 52 Zenodo community; its publisher names Task 52; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

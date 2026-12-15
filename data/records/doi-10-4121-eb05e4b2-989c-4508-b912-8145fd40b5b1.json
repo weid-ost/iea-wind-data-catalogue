@@ -5,6 +5,10 @@
       "value": "[{\"family\":\"Amaral\",\"given\":\"Ricardo\",\"name\":\"Ricardo Amaral\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1"
     },
@@ -26,7 +30,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

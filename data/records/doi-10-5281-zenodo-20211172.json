@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Danmarks Tekniske Universitetet\",\"family\":\"Yildirim\",\"given\":\"Busra\",\"name\":\"Yildirim, Busra\",\"orcid\":\"0000-0003-1204-9066\"},{\"affiliation\":\"University College Cork\",\"family\":\"Kamidelivand\",\"given\":\"Mitra\",\"name\":\"Kamidelivand, Mitra\",\"orcid\":\"0000-0002-3888-1769\"},{\"affiliation\":\"BlueFloat Energy\",\"family\":\"Nasr\",\"given\":\"Charbel\",\"name\":\"Nasr, Charbel\"},{\"affiliation\":\"IFP Energies Nouvelles\",\"family\":\"Persent\",\"given\":\"Emmanuel\",\"name\":\"Persent, Emmanuel\"},{\"affiliation\":\"The University of Texas at Arlington\",\"family\":\"Slack\",\"given\":\"Emma\",\"name\":\"Slack, Emma\"},{\"affiliation\":\"NORCE Research AS\",\"family\":\"Schlanbusch\",\"given\":\"Rune\",\"name\":\"Schlanbusch, Rune\"},{\"affiliation\":\"University of Agder\",\"family\":\"Zhiyu\",\"given\":\"Jiang\",\"name\":\"Zhiyu, Jiang\"},{\"affiliation\":\"Danmarks Tekniske Universitet - Riso Campus\",\"family\":\"Kolios\",\"given\":\"Athanasios\",\"name\":\"Kolios, Athanasios\",\"orcid\":\"0000-0001-6711-641X\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its publisher names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20211172\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20211172\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.20211172"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its publisher names Task 49; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

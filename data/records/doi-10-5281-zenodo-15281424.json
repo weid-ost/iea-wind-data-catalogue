@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Nergica, Canada\",\"family\":\"Godreau\",\"given\":\"Charles\",\"name\":\"Godreau, Charles\"},{\"affiliation\":\"Nergica, Canada\",\"family\":\"Paquet\",\"given\":\"Yannick\",\"name\":\"Paquet, Yannick\"},{\"affiliation\":\"Meteotest (Switzerland)\",\"family\":\"Froidevaux\",\"given\":\"Paul\",\"name\":\"Froidevaux, Paul\"},{\"affiliation\":\"Energiewerkstatt, Austria\",\"family\":\"Krenn\",\"given\":\"Andreas\",\"name\":\"Krenn, Andreas\"},{\"affiliation\":\"Vattenfall (Sweden)\",\"family\":\"Wickman\",\"given\":\"Helena\",\"name\":\"Wickman, Helena\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind TCP\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15281424\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.15281424"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind TCP\" and community:coldclimatewind, which is an IEA Wind attribution."
+      "value": "In the Task 54 Zenodo community; found by the DataCite search \"IEA Wind TCP\"."
     },
     {
       "key": "last_seen",

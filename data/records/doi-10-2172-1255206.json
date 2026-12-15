@@ -5,6 +5,10 @@
       "value": "[{\"affiliation\":\"Univ. of Oldenburg (Germany)\",\"family\":\"Kuhn\",\"given\":\"Martin\",\"name\":\"Kuhn, Martin\"},{\"affiliation\":\"Univ. of Oldenburg (Germany)\",\"family\":\"Trabucchi\",\"given\":\"Davide\",\"name\":\"Trabucchi, Davide\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States). National Wind Technology Center\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark). Wind Energy Department\",\"family\":\"Courtney\",\"given\":\"Mike\",\"name\":\"Courtney, Mike\"},{\"affiliation\":\"Univ. of Stuttgart (Germany)\",\"family\":\"Rettenmeier\",\"given\":\"Andreas\",\"name\":\"Rettenmeier, Andreas\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://api.crossref.org/works/10.2172/1255206\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.2172/1255206\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.2172/1255206"
     },
@@ -30,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 32; found by the Crossref search iea-wind-task-by-title."
     },
     {
       "key": "last_seen",

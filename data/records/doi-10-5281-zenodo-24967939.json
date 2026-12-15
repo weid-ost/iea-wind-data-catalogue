@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"ZeroNexus\",\"family\":\"Fagan\",\"given\":\"Edward\",\"name\":\"Fagan, Edward\"},{\"affiliation\":\"Microsoft (Ireland)\",\"family\":\"O'Brien\",\"given\":\"Gareth\",\"name\":\"O'Brien, Gareth\"},{\"affiliation\":\"ServusNet Informatics (Ireland)\",\"family\":\"Farren\",\"given\":\"Des\",\"name\":\"Farren, Des\"},{\"affiliation\":\"Pacific Northwest National Laboratory\",\"family\":\"Thrasher\",\"given\":\"Bridget\",\"name\":\"Thrasher, Bridget\",\"orcid\":\"0000-0002-3961-1971\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24967939\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.24967939"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:iea_wind_task_43, which is an IEA Wind attribution."
+      "value": "In the Task 43 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

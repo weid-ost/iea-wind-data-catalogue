@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"DNV\",\"name\":\"Jakob von Eisenhart-Rothe\"},{\"affiliation\":\"OWC\",\"name\":\"Jens Riechert\"},{\"affiliation\":\"DNV\",\"name\":\"Bastian Schmidt\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.5714037"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:ieawindtask32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community."
     },
     {
       "key": "last_seen",

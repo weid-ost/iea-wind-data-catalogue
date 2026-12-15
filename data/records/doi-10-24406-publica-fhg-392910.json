@@ -5,6 +5,10 @@
       "value": "[{\"family\":\"Durstewitz\",\"given\":\"M.\",\"name\":\"Durstewitz, M.\"},{\"family\":\"Laakso\",\"given\":\"T.\",\"name\":\"Laakso, T.\"},{\"family\":\"Tallhaug\",\"given\":\"L.\",\"name\":\"Tallhaug, L.\"},{\"family\":\"Ronsten\",\"given\":\"G.\",\"name\":\"Ronsten, G.\"},{\"family\":\"Cattin\",\"given\":\"R.\",\"name\":\"Cattin, R.\"},{\"family\":\"Baring-Gould\",\"given\":\"I.\",\"name\":\"Baring-Gould, I.\"},{\"family\":\"Lacroix\",\"given\":\"A.\",\"name\":\"Lacroix, A.\"},{\"family\":\"Peltola\",\"given\":\"E.\",\"name\":\"Peltola, E.\"},{\"family\":\"Wallenius\",\"given\":\"T.\",\"name\":\"Wallenius, T.\"},{\"family\":\"Hulkkonen\",\"given\":\"M.\",\"name\":\"Hulkkonen, M.\"},{\"family\":\"Krenn\",\"given\":\"A.\",\"name\":\"Krenn, A.\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 54\",\"provenance\":\"pattern\",\"task\":\"task-54\",\"url\":\"https://commons.datacite.org/doi.org/10.24406/publica-fhg-392910\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.24406/publica-fhg-392910\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.24406/publica-fhg-392910"
     },
@@ -30,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 54; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

@@ -13,6 +13,10 @@
       "value": "[{\"name\":\"Julian Quick\"},{\"name\":\"Anna Maria Sempreviva\"},{\"name\":\"Berthold Hahn\"},{\"name\":\"Volker Berkhout\"},{\"name\":\"Mike Kelly\"},{\"name\":\"Yu Ding\"},{\"name\":\"Fiona Lüdecke\"},{\"name\":\"Sarah Barber\"},{\"name\":\"Mike Purdue\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/records/13367906\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.13367905"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:iea_wind_task_43 and task-page:task-43, which is an IEA Wind attribution."
+      "value": "In the Task 43 Zenodo community; on the Task 43 publications page; its title names Task 43."
     },
     {
       "key": "last_seen",

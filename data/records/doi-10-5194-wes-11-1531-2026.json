@@ -5,6 +5,10 @@
       "value": "[{\"affiliation\":\"Carl von Ossietzky Universität Oldenburg (Oldenburg, Germany); Fraunhofer Institute for Wind Energy Systems (Bremerhaven, Germany)\",\"family\":\"Höning\",\"given\":\"Leo\",\"name\":\"Höning, Leo\",\"orcid\":\"0009-0005-9935-0901\"},{\"family\":\"Herráez\",\"given\":\"Iván\",\"name\":\"Herráez, Iván\"},{\"family\":\"Stoevesandt\",\"given\":\"Bernhard\",\"name\":\"Stoevesandt, Bernhard\",\"orcid\":\"0000-0001-6626-1084\"},{\"family\":\"Peinke\",\"given\":\"Joachim\",\"name\":\"Peinke, Joachim\",\"orcid\":\"0000-0002-0775-7423\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"label\":\"Found by the Crossref search wind-energy-science-iea-wind, which no longer counts\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-1531-2026\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science"
     },
@@ -30,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:wind-energy-science-iea-wind, which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Found by the Crossref search wind-energy-science-iea-wind, which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",

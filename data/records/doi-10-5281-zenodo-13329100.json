@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Universidad del Norte\",\"family\":\"Monsalve Blanco\",\"given\":\"Ana Sofia\",\"name\":\"Monsalve Blanco, Ana Sofia\",\"orcid\":\"0009-0003-8643-3834\"},{\"affiliation\":\"Universidad del Norte\",\"family\":\"Nouar Rodriguez\",\"given\":\"Alma Bouchra\",\"name\":\"Nouar Rodriguez, Alma Bouchra\",\"orcid\":\"0009-0006-5416-1362\"},{\"affiliation\":\"Universidad del Norte\",\"family\":\"Besada Vergara\",\"given\":\"Jaime Andres\",\"name\":\"Besada Vergara, Jaime Andres\",\"orcid\":\"0009-0005-0813-4083\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13329100\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.13329100"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask52, which is an IEA Wind attribution."
+      "value": "In the Task 52 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

@@ -5,6 +5,10 @@
       "value": "[{\"affiliation\":\"Department of Mechanical and Structural Engineering and Materials Science, University of Stavanger, 4021 Stavanger, Norway\",\"family\":\"Janocha\",\"given\":\"Marek Jan\",\"name\":\"Janocha, Marek Jan\",\"orcid\":\"0000-0002-1479-2833\"},{\"affiliation\":\"Department of Mechanical and Structural Engineering and Materials Science, University of Stavanger, 4021 Stavanger, Norway\",\"family\":\"Ong\",\"given\":\"Muk Chen\",\"name\":\"Ong, Muk Chen\",\"orcid\":\"0000-0001-5288-5857\"},{\"affiliation\":\"Department of Mechanical and Structural Engineering and Materials Science, University of Stavanger, 4021 Stavanger, Norway\",\"family\":\"Lee\",\"given\":\"Chern Fong\",\"name\":\"Lee, Chern Fong\"},{\"affiliation\":\"Ningbo Orient Wires & Cables Co., Ltd., Ningbo 315821, China\",\"family\":\"Chen\",\"given\":\"Kai\",\"name\":\"Chen, Kai\"},{\"affiliation\":\"SINTEF Ocean AS, 7465 Trondheim, Norway\",\"family\":\"Ye\",\"given\":\"Naiquan\",\"name\":\"Ye, Naiquan\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/\"}]"
+    },
+    {
       "key": "container",
       "value": "Sustainability"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-49, which is an IEA Wind attribution."
+      "value": "On the Task 49 page at iea-wind.org."
     },
     {
       "key": "last_seen",

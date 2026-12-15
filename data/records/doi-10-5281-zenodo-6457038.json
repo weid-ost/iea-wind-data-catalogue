@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Eastern Switzerland University of Applied Sciences\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"affiliation\":\"Octue Ltd\",\"family\":\"Clark\",\"given\":\"Thomas\",\"name\":\"Clark, Thomas\"},{\"affiliation\":\"Energy and Environment Directorate, Pacific Northwest National Laboratory\",\"family\":\"Day\",\"given\":\"Justin\",\"name\":\"Day, Justin\"},{\"affiliation\":\"IntelStor LLC\",\"family\":\"Totaro\",\"given\":\"Philip\",\"name\":\"Totaro, Philip\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.6457038\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.6457038\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/6457039\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.6457038"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 43; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

@@ -5,6 +5,10 @@
       "value": "[{\"family\":\"Conti\",\"given\":\"Davide\",\"name\":\"Conti, Davide\",\"orcid\":\"0000-0002-3615-7750\"},{\"family\":\"Pettas\",\"given\":\"Vasilis\",\"name\":\"Pettas, Vasilis\",\"orcid\":\"0000-0001-9985-9031\"},{\"family\":\"Dimitrov\",\"given\":\"Nikolay\",\"name\":\"Dimitrov, Nikolay\"},{\"family\":\"Peña\",\"given\":\"Alfredo\",\"name\":\"Peña, Alfredo\",\"orcid\":\"0000-0002-7900-9651\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"label\":\"Found by the Crossref search wind-energy-science-iea-wind, which no longer counts\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5194/wes-6-841-2021\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science"
     },
@@ -30,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:wind-energy-science-iea-wind, which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Found by the Crossref search wind-energy-science-iea-wind, which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",

@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Delft University of Technology\",\"family\":\"Joustra\",\"given\":\"Jelle\",\"name\":\"Joustra, Jelle\",\"orcid\":\"0000-0002-5925-3753\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Beauson\",\"given\":\"Justine\",\"name\":\"Beauson, Justine\",\"orcid\":\"0000-0003-3534-3516\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Systems\",\"family\":\"Ludwig\",\"given\":\"Niels\",\"name\":\"Ludwig, Niels\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Systems\",\"family\":\"Czichon\",\"given\":\"Steffen\",\"name\":\"Czichon, Steffen\",\"orcid\":\"0000-0002-0862-8324\"},{\"affiliation\":\"National Composite Centre (UK)\",\"family\":\"Fuller\",\"given\":\"Jonathan\",\"name\":\"Fuller, Jonathan\"},{\"affiliation\":\"National Composite Centre (UK)\",\"family\":\"Andrews\",\"given\":\"Tom\",\"name\":\"Andrews, Tom\"},{\"affiliation\":\"University of the West of England\",\"family\":\"De Laurentis\",\"given\":\"Carla\",\"name\":\"De Laurentis, Carla\",\"orcid\":\"0000-0002-6510-9926\"},{\"affiliation\":\"Vattenfall (Sweden)\",\"family\":\"Frid\",\"given\":\"Gustav\",\"name\":\"Frid, Gustav\"},{\"affiliation\":\"University of Sheffield\",\"family\":\"Meng\",\"given\":\"Fanran\",\"name\":\"Meng, Fanran\",\"orcid\":\"0000-0002-9014-1231\"},{\"affiliation\":\"Netherlands Organisation for Applied Scientific Research\",\"family\":\"van der Mijle Meijer\",\"given\":\"Harald\",\"name\":\"van der Mijle Meijer, Harald\",\"orcid\":\"0000-0002-0433-2331\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 45\",\"provenance\":\"pattern\",\"task\":\"task-45\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10941921\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10941921\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/10941922\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.10941921"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 45; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

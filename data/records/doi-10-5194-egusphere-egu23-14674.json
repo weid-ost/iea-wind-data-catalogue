@@ -5,6 +5,10 @@
       "value": "[{\"family\":\"Giebel\",\"given\":\"Gregor\",\"name\":\"Giebel, Gregor\",\"orcid\":\"0000-0002-4453-8756\"},{\"family\":\"Draxl\",\"given\":\"Caroline\",\"name\":\"Draxl, Caroline\",\"orcid\":\"0000-0001-5532-6268\"},{\"family\":\"Frank\",\"given\":\"Helmut\",\"name\":\"Frank, Helmut\"},{\"family\":\"Zack\",\"given\":\"John\",\"name\":\"Zack, John\"},{\"family\":\"Möhrlen\",\"given\":\"Corinna\",\"name\":\"Möhrlen, Corinna\",\"orcid\":\"0000-0002-8842-1533\"},{\"family\":\"Kariniotakis\",\"given\":\"George\",\"name\":\"Kariniotakis, George\"},{\"family\":\"Browell\",\"given\":\"Jethro\",\"name\":\"Browell, Jethro\"},{\"family\":\"Bessa\",\"given\":\"Ricardo\",\"name\":\"Bessa, Ricardo\"},{\"family\":\"Lenaghan\",\"given\":\"David\",\"name\":\"Lenaghan, David\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu23-14674\"},{\"basis\":\"direct\",\"label\":\"Its Crossref record names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu23-14674\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu23-14674\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5194/egusphere-egu23-14674"
     },
@@ -30,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 51; its Crossref record names Task 36; found by the Crossref search iea-wind-task-by-title."
     },
     {
       "key": "last_seen",

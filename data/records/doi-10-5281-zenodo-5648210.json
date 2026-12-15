@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Cornell University\",\"family\":\"Pryor\",\"given\":\"S.C.\",\"name\":\"Pryor, S.C.\",\"orcid\":\"0000-0003-4847-3440\"},{\"affiliation\":\"Cornell University\",\"family\":\"Barthelmie\",\"given\":\"R.J.\",\"name\":\"Barthelmie, R.J.\"},{\"affiliation\":\"WEICan\",\"family\":\"Cadence\",\"given\":\"J.\",\"name\":\"Cadence, J.\"},{\"affiliation\":\"Catapult\",\"family\":\"Dyer\",\"given\":\"K.\",\"name\":\"Dyer, K.\"},{\"affiliation\":\"DTU\",\"family\":\"Hasager\",\"given\":\"C.\",\"name\":\"Hasager, C.\"},{\"affiliation\":\"Catapult\",\"family\":\"Herring\",\"given\":\"R.\",\"name\":\"Herring, R.\"},{\"affiliation\":\"University of Bergen\",\"family\":\"Kral\",\"given\":\"S.T.\",\"name\":\"Kral, S.T.\"},{\"affiliation\":\"VTT\",\"family\":\"Prieto\",\"given\":\"R.\",\"name\":\"Prieto, R.\"},{\"affiliation\":\"University of Bergen\",\"family\":\"Reuder\",\"given\":\"J.\",\"name\":\"Reuder, J.\"},{\"affiliation\":\"WEICan\",\"family\":\"Rodgers\",\"given\":\"M.\",\"name\":\"Rodgers, M.\"},{\"affiliation\":\"Orsted\",\"family\":\"Veraat\",\"given\":\"M\",\"name\":\"Veraat, M\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 46\",\"provenance\":\"pattern\",\"task\":\"task-46\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.5648210\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.5648210\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/5648211\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.5648210"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 46; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

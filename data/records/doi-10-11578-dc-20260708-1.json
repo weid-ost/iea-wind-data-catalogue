@@ -9,6 +9,10 @@
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Sirkis\",\"given\":\"Leah\",\"name\":\"Sirkis, Leah\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Hall\",\"given\":\"Matthew\",\"name\":\"Hall, Matthew\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Housner\",\"given\":\"Stein\",\"name\":\"Housner, Stein\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Moreno\",\"given\":\"Felipe\",\"name\":\"Moreno, Felipe\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Alkarem\",\"given\":\"Rudy\",\"name\":\"Alkarem, Rudy\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Lozon\",\"given\":\"Ericka\",\"name\":\"Lozon, Ericka\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Biglu\",\"given\":\"Michael\",\"name\":\"Biglu, Michael\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Slack\",\"given\":\"Emma\",\"name\":\"Slack, Emma\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Lekkala\",\"given\":\"Malakonda Reddy\",\"name\":\"Lekkala, Malakonda Reddy\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Carmo\",\"given\":\"Lucas\",\"name\":\"Carmo, Lucas\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Davies\",\"given\":\"Ryan\",\"name\":\"Davies, Ryan\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Coughlan\",\"given\":\"Katherine\",\"name\":\"Coughlan, Katherine\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Radwan\",\"given\":\"Ahmed\",\"name\":\"Radwan, Ahmed\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Duong\",\"given\":\"Brian\",\"name\":\"Duong, Brian\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Peterson\",\"given\":\"Lily\",\"name\":\"Peterson, Lily\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"family\":\"Negrete\",\"given\":\"Carolina\",\"name\":\"Negrete, Carolina\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://www.osti.gov/biblio/code-184713\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.11578/dc.20260708.1\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/code-184713\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.11578/dc.20260708.1"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its OSTI record names Task 49; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

@@ -5,6 +5,10 @@
       "value": "[{\"family\":\"Hall\",\"given\":\"Matthew\",\"name\":\"Hall, Matthew\"},{\"family\":\"Lozon\",\"given\":\"Ericka\",\"name\":\"Lozon, Ericka\"},{\"family\":\"Mcauliffe\",\"given\":\"Fiona Devoy\",\"name\":\"Mcauliffe, Fiona Devoy\"},{\"family\":\"Bessone\",\"given\":\"Matteo Baudino\",\"name\":\"Bessone, Matteo Baudino\"},{\"family\":\"Bowie\",\"given\":\"Malcolm\",\"name\":\"Bowie, Malcolm\"},{\"family\":\"Bozonnet\",\"given\":\"Pauline\",\"name\":\"Bozonnet, Pauline\"},{\"family\":\"Michel\",\"given\":\"France\",\"name\":\"Michel, France\"},{\"name\":\"Castagné Ifpen\"},{\"family\":\"Feng\",\"given\":\"France Ju\",\"name\":\"Feng, France Ju\"},{\"family\":\"Housner\",\"given\":\"Stein\",\"name\":\"Housner, Stein\"},{\"family\":\"Janocha\",\"given\":\"Marek Jan\",\"name\":\"Janocha, Marek Jan\"},{\"name\":\"Zhiyu Jiang\"},{\"family\":\"Kim\",\"given\":\"Yong Yook\",\"name\":\"Kim, Yong Yook\"},{\"name\":\"Donghee Ko\"},{\"family\":\"Sintef\",\"given\":\"Konstanze Kölle\",\"name\":\"Sintef, Konstanze Kölle\"},{\"name\":\"Norway Chern\"},{\"name\":\"Fong Lee\"},{\"name\":\"Malakonda Reddy Lekkala\"},{\"name\":\"Guodong Liang\"},{\"family\":\"Mahfouz\",\"given\":\"Mohammad Youssef\",\"name\":\"Mahfouz, Mohammad Youssef\"},{\"name\":\"Madhan Mohan\"},{\"family\":\"Muk\",\"given\":\"Chen\",\"name\":\"Muk, Chen\"},{\"name\":\"Ong\"},{\"family\":\"Prieur\",\"given\":\"Julien\",\"name\":\"Prieur, Julien\"},{\"family\":\"Schnepf\",\"given\":\"Anja\",\"name\":\"Schnepf, Anja\"},{\"family\":\"Thurston-Keller\",\"given\":\"Jean\",\"name\":\"Thurston-Keller, Jean\"},{\"family\":\"Wright\",\"given\":\"Chris\",\"name\":\"Wright, Chris\"},{\"name\":\"Doherty Geosolutions\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/rg.2.2.25536.55041\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/rg.2.2.25536.55041\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.13140/rg.2.2.25536.55041"
     },
@@ -30,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 49; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

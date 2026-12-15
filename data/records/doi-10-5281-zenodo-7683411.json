@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Gottschall\",\"given\":\"Julia\",\"name\":\"Gottschall, Julia\"},{\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\"},{\"family\":\"Stoekl\",\"given\":\"Alexander\",\"name\":\"Stoekl, Alexander\"},{\"family\":\"Oldroyd\",\"given\":\"Andrew\",\"name\":\"Oldroyd, Andrew\"},{\"family\":\"Guo\",\"given\":\"Feng\",\"name\":\"Guo, Feng\"},{\"family\":\"Schild\",\"given\":\"Axel\",\"name\":\"Schild, Axel\"},{\"family\":\"Black\",\"given\":\"Andrew\",\"name\":\"Black, Andrew\"},{\"family\":\"Becker\",\"given\":\"Johannes\",\"name\":\"Becker, Johannes\"},{\"family\":\"Gomez\",\"given\":\"Paula\",\"name\":\"Gomez, Paula\"},{\"family\":\"Simon\",\"given\":\"Elliot\",\"name\":\"Simon, Elliot\"},{\"family\":\"Courtney\",\"given\":\"Michael\",\"name\":\"Courtney, Michael\"},{\"family\":\"Ueda\",\"given\":\"Yuko\",\"name\":\"Ueda, Yuko\"},{\"family\":\"Clive\",\"given\":\"Peter\",\"name\":\"Clive, Peter\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.7683411\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.7683411\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/7683412\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.7683411"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 52; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

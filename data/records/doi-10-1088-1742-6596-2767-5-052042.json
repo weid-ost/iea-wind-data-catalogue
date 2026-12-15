@@ -9,6 +9,10 @@
       "value": "[{\"affiliation\":\"DNV Services UK Limited (United Kingdom)\",\"name\":\"Collier, W.\"},{\"affiliation\":\"DNV Services UK Limited (United Kingdom)\",\"name\":\"Ors, D.\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Barlas, T.\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Zahle, F.\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Bortolotti, P.\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"Technical Univ. of Berlin (Germany)\",\"name\":\"Marten, D.\"},{\"affiliation\":\"DNV Services UK Limited (United Kingdom)\",\"name\":\"Jensen, C. S. L.\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Branlard, E.\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Zalkind, D.\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Lønbæk, K.\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 55\",\"provenance\":\"pattern\",\"task\":\"task-55\",\"url\":\"https://www.osti.gov/biblio/2395895\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/2395895\"}]"
+    },
+    {
       "key": "container",
       "value": "Journal of Physics. Conference Series"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Attributed to task-55."
+      "value": "Its OSTI record names Task 55."
     },
     {
       "key": "last_seen",

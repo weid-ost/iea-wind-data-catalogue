@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Wildmann\",\"given\":\"Norman\",\"name\":\"Wildmann, Norman\"},{\"affiliation\":\"Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)\",\"family\":\"Englberger\",\"given\":\"Antonia\",\"name\":\"Englberger, Antonia\"},{\"affiliation\":\"Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)\",\"family\":\"Thayer\",\"given\":\"Jeffrey D.\",\"name\":\"Thayer, Jeffrey D.\"},{\"affiliation\":\"Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)\",\"family\":\"Menken\",\"given\":\"Julia\",\"name\":\"Menken, Julia\"},{\"affiliation\":\"Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)\",\"family\":\"Bührend\",\"given\":\"Lukas\",\"name\":\"Bührend, Lukas\"},{\"affiliation\":\"Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)\",\"family\":\"Hesse\",\"given\":\"Jan-Simon\",\"name\":\"Hesse, Jan-Simon\"},{\"name\":\"Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 57 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-57\",\"url\":\"https://zenodo.org/communities/jam\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22057575\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22057575\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.24933287\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.24933287\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.22057575"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:jam, which is an IEA Wind attribution."
+      "value": "In the Task 57 Zenodo community; its title names Task 57; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

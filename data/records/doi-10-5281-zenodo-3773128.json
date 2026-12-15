@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"CENER\",\"name\":\"Sanz Rodrigo, Javier\",\"orcid\":\"0000-0003-0291-6429\"},{\"affiliation\":\"CENER\",\"name\":\"Gancarski, Pawel\",\"orcid\":\"0000-0001-9198-8429\"},{\"affiliation\":\"CENER\",\"name\":\"Fernandes Correia, Pedro Miguel\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.3715197\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.3715197\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.4321053\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4321053\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.3773128"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:wakebench, which is an IEA Wind attribution."
+      "value": "In the Task 31 Zenodo community."
     },
     {
       "key": "last_seen",

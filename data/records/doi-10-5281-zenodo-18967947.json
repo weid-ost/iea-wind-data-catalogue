@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Zentrum für Sonnenenergie- und Wasserstoff-Forschung Baden-Württemberg (ZSW)\",\"family\":\"Rettenmeier\",\"given\":\"Andreas\",\"name\":\"Rettenmeier, Andreas\",\"orcid\":\"0000-0002-9953-5392\"},{\"affiliation\":\"Zentrum für Sonnenenergie- und Wasserstoff-Forschung Baden-Württemberg (ZSW)\",\"family\":\"Lott\",\"given\":\"Sarah\",\"name\":\"Lott, Sarah\"},{\"family\":\"Knaus\",\"given\":\"Hermann\",\"name\":\"Knaus, Hermann\",\"orcid\":\"0000-0002-6584-7363\"},{\"family\":\"Hohaus\",\"given\":\"Jonas\",\"name\":\"Hohaus, Jonas\",\"orcid\":\"0009-0009-1403-5937\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 57 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-57\",\"url\":\"https://zenodo.org/communities/jam\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.18967947\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.18967947"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:jam, which is an IEA Wind attribution."
+      "value": "In the Task 57 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",
