@@ -342,7 +342,14 @@ def badge_doi_candidates(text: str) -> list[str]:
 #:     not a ``HasVersion`` related identifier.
 #: 5 — keyed on the repository whatever its README's badge says; the record
 #:     cites the badge's concept DOI instead of taking it as its own (#53).
+#: (H1 put the badge's resolved DOI in the key without a bump: a repository
+#: with no resolved badge keeps its key, and one with a badge is re-keyed by
+#: the DOI itself, so no record needs re-reading to reach the new rule.)
 MAPPING_VERSION = 5
+
+#: The drop reasons that mean no registry answered: the badge is not known
+#: not to resolve, so its last resolution stands (H1).
+_UNANSWERED = frozenset({"resolver-unreachable", "rate-limited"})
 
 
 def source_key_for(payload: dict[str, Any]) -> str:
@@ -356,16 +363,21 @@ def source_key_for(payload: dict[str, Any]) -> str:
     repository = payload.get("repository") or {}
     tag = (payload.get("latest_release") or {}).get("tag_name") or ""
     readme_sha = (payload.get("readme") or {}).get("sha") or ""
-    digest = payload_hash(
-        {
-            "description": repository.get("description"),
-            "topics": sorted(repository.get("topics") or []),
-            "license": (repository.get("license") or {}).get("spdx_id"),
-            "full_name": repository.get("full_name"),
-            "archived": bool(repository.get("archived")),
-        }
-    )
-    return stamp(f"{tag}:{readme_sha}:{digest}", MAPPING_VERSION)
+    shown: dict[str, Any] = {
+        "description": repository.get("description"),
+        "topics": sorted(repository.get("topics") or []),
+        "license": (repository.get("license") or {}).get("spdx_id"),
+        "full_name": repository.get("full_name"),
+        "archived": bool(repository.get("archived")),
+    }
+    # The deposit the README's badge resolved to, which the record cites: a
+    # badge that resolves later, or stops resolving, moves the key though the
+    # README has not changed (H1). Only where there is one, so a repository
+    # with no resolved badge keeps the key it had.
+    badge = normalise_doi((payload.get("_resolved") or {}).get("doi"))
+    if badge:
+        shown["badge_doi"] = badge
+    return stamp(f"{tag}:{readme_sha}:{payload_hash(shown)}", MAPPING_VERSION)
 
 
 def content_bytes(repository: dict[str, Any]) -> int:
@@ -1031,6 +1043,8 @@ class GitHubAdapter(Adapter):
                 "github repository %s was renamed from %s; keeping the original identity",
                 full_name, source_id,
             )
+        if badge.get("unanswered") and not badge.get("doi"):
+            badge["doi"] = self._badge_last_resolved(source_id)
         envelope["_resolved"]["iea_task"] = sorted(
             {*candidate.tasks, *self._former_org_tasks().get(source_id.split("/", 1)[0].lower(), [])}
         )
@@ -1105,16 +1119,36 @@ class GitHubAdapter(Adapter):
             return outcome
 
         resolver = self._resolver()
+        unanswered = True
         for candidate in candidates:
             resolution = resolve_or_drop(candidate, resolver, self.drop_log, context)
             if resolution is None:
                 outcome["dropped_dois"].append(candidate)
+                reason = self.drop_log.drops[-1]["reason"] if self.drop_log.drops else ""
+                unanswered = unanswered and reason in _UNANSWERED
                 continue
             # The record the registry returned says whether the badge DOI is a
             # version, and of which concept (#52): no second request needed.
             outcome["doi"] = canonical_doi(resolution.doi, resolution.payload).doi
             return outcome
+        # No registry answered at all: an outage says nothing about the badge,
+        # so the caller keeps what the last read resolved (H1).
+        outcome["unanswered"] = unanswered
         return outcome
+
+    def _badge_last_resolved(self, source_id: str) -> str | None:
+        """The badge DOI the repository's last scrape cited, or ``None``."""
+        from harvest.events import last_event
+
+        directory = self._events_directory or self.events_dir
+        if directory is None:
+            return None
+        event = last_event(identity_key(source_system=self.source_name, source_id=source_id),
+                           directory, "scraped", self.source_name)
+        for related in ((event.source if event else {}) or {}).get("related_identifiers") or []:
+            if isinstance(related, dict) and related.get("relation") == BADGE_RELATION:
+                return normalise_doi(related.get("identifier"))
+        return None
 
     def map(self, raw: RawObservation) -> MappedObservation:
         payload = raw.payload

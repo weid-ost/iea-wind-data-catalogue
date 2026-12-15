@@ -804,6 +804,13 @@ def _github_adapter(
     )
 
 
+class _DownDois:
+    """A DOI resolver that never answers: an outage, not a DOI that does not resolve."""
+
+    def get(self, url: str, **kwargs: Any):
+        raise httpx.ConnectError("registry down")
+
+
 class _NoDois:
     """A DOI resolver that knows nothing, so no badge ever resolves."""
 
@@ -1773,6 +1780,47 @@ class TestConditionalReads:
         assert f"{API}/repos/{full}/releases?per_page=1" in server.counted
         assert f"{API}/repos/{full}/releases/latest" not in server.counted
         assert (second.changed, second.not_modified) == (0, 3)
+
+    def cites(self, events: Path, envelopes: dict) -> list:
+        key = fixture_by_id("gh-02-zenodo-badge")["identity_key"]
+        [*_, last] = [e for e in read_events(key, events) if e.event_type == "scraped"]
+        return last.source.get("related_identifiers") or []
+
+    def test_a_badge_that_resolves_later_reaches_the_record(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
+    ) -> None:
+        """H1: the badge's resolved DOI is in the source key, so its record follows it."""
+        _, envelopes, _ = self.world(monkeypatch)
+        events = tmp_path / "events"
+        self.run(events, None, _NoDois())
+        assert self.cites(events, envelopes) == []
+        second = self.run(events, None, _zenodo_registry(fake_client))
+        assert second.changed == 1
+        assert self.cites(events, envelopes) == [
+            {"identifier": "10.5281/zenodo.15191296", "relation": "Cites", "identifier_type": "DOI"}
+        ]
+
+    def test_a_badge_that_stops_resolving_leaves_the_record(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
+    ) -> None:
+        _, envelopes, _ = self.world(monkeypatch)
+        events = tmp_path / "events"
+        self.run(events, None, _zenodo_registry(fake_client))
+        assert self.cites(events, envelopes) != []
+        self.run(events, None, _NoDois())
+        assert self.cites(events, envelopes) == []
+
+    def test_a_registry_that_does_not_answer_keeps_the_badge_it_resolved(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
+    ) -> None:
+        """An outage is not a DOI that stopped resolving: nothing is written for it."""
+        _, envelopes, _ = self.world(monkeypatch)
+        events = tmp_path / "events"
+        self.run(events, None, _zenodo_registry(fake_client))
+        before = self.cites(events, envelopes)
+        outage = self.run(events, None, _DownDois())
+        assert outage.changed == 0
+        assert self.cites(events, envelopes) == before
 
     def test_a_readme_whose_badge_did_not_resolve_is_read_again(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
