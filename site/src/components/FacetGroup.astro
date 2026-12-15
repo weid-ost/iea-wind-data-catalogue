@@ -18,7 +18,7 @@ interface Props {
   legend: string;
   values: FacetValue[];
   selected?: string[];
-  /** How many values a collapsed facet shows: the most-populated ones. */
+  /** How many values a collapsed facet ("most popular") shows. */
   limit?: number;
 }
 const { name, legend, values, selected = [], limit = 10 } = Astro.props;
@@ -41,7 +41,26 @@ const listId = `facet-list-${name}`;
 ---
 
 {values.length > 0 && (
-  <facet-group data-limit={limit}>
+  <facet-group>
+    {collapse && (
+      // Before the fieldset in the DOM, so focus order matches the eye: the
+      // grid places it at the right-hand end of the legend's row. Hidden until
+      // the script below runs: with no JS every value is listed and there is
+      // nothing to toggle. The legend is in the accessible name ("Show all IEA
+      // Wind Task") because several facets have the same button.
+      <button
+        class="facet__toggle"
+        type="button"
+        aria-controls={listId}
+        aria-expanded="true"
+        data-facet-toggle
+        hidden
+      >
+        <span data-facet-toggle-label>Most popular</span>
+        <span class="visually-hidden"> {legend}</span>
+        <span class="icon facet__icon" aria-hidden="true" data-icon="▴"></span>
+      </button>
+    )}
     <fieldset class="facet" data-facet={name}>
       <legend class="facet__legend">{legend}</legend>
       <ul class="facet__list" id={listId}>
@@ -63,41 +82,29 @@ const listId = `facet-list-${name}`;
           </li>
         ))}
       </ul>
-      {collapse && (
-        // Hidden until the script below runs: with no JS every value is listed
-        // and there is nothing to toggle.
-        <button
-          class="facet__toggle"
-          type="button"
-          aria-controls={listId}
-          aria-expanded="true"
-          data-facet-toggle
-          hidden
-        >
-          Show top {limit}
-        </button>
-      )}
     </fieldset>
   </facet-group>
 )}
 
 <script>
   // Vanilla custom element (design §3.7). Collapsing hides the values outside
-  // the top N, except any that are checked: a filter in force never vanishes
+  // the most popular, except any that are checked: a filter in force never vanishes
   // from view. The search island reveals values it checks itself (from the URL
   // or a chip), so the order the two elements upgrade in does not matter.
   class FacetGroup extends HTMLElement {
     connectedCallback() {
       const toggle = this.querySelector('[data-facet-toggle]');
       if (!toggle) return;
-      const limit = this.dataset.limit || '10';
+      const label = toggle.querySelector('[data-facet-toggle-label]');
+      const icon = toggle.querySelector('.facet__icon');
       const extras = Array.from(this.querySelectorAll('[data-facet-extra]'));
       const set = (expanded) => {
         for (const li of extras) {
           li.hidden = !expanded && !li.querySelector('.facet__input')?.checked;
         }
         toggle.setAttribute('aria-expanded', String(expanded));
-        toggle.textContent = expanded ? `Show top ${limit}` : 'Show all';
+        if (label) label.textContent = expanded ? 'Most popular' : 'Show all';
+        if (icon) icon.dataset.icon = expanded ? '▴' : '▾';
       };
       toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
       toggle.hidden = false;
@@ -108,28 +115,44 @@ const listId = `facet-list-${name}`;
 </script>
 
 <style>
-  /* Vertical rhythm — the spacing lives on the FIELDSET, not the legend, because
-     a <legend> does not reliably honour padding-top in fieldset layout (that is
-     why the previous attempt read as evenly-spaced). Each group after the first
-     opens a generous gap with a divider in it, then the subtitle sits tight to
-     its own filters — big gap above, small gap below, so a subtitle binds to the
-     block it labels. */
+  /* Vertical rhythm — the spacing lives on the <facet-group> WRAPPER, not the
+     fieldset and not the legend. A fieldset puts its padding-top BELOW its
+     legend, which left a gap under every subtitle but the first; a legend does
+     not reliably honour padding-top at all. Each group after the first opens a
+     generous gap with a divider in it, then the subtitle sits tight to its own
+     filters — big gap above, small gap below, so a subtitle binds to the block
+     it labels.
+
+     The wrapper is a two-column grid so the expand/collapse button can share
+     the legend's row: the fieldset spans both columns, the button sits in the
+     second column of the first row. */
+  facet-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  facet-group + facet-group {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-6);
+    border-top: var(--border-width-hairline) solid var(--border-subtle);
+  }
+
   .facet {
+    grid-row: 1;
+    grid-column: 1 / -1;
     margin: 0;
     padding: 0;
     border: 0;
     min-inline-size: 0;
   }
 
-  facet-group + facet-group > .facet {
-    margin-block-start: var(--space-8);
-    padding-block-start: var(--space-6);
-    border-top: var(--border-width-hairline) solid var(--border-subtle);
-  }
-
   .facet__legend {
-    display: block;
+    /* As tall as the toggle beside it (the 24px target size), so the button
+       fits the legend's row without overlapping the first value. */
+    display: flex;
+    align-items: center;
     width: 100%;
+    min-height: var(--space-6);
     padding: 0;
     margin: 0;
     color: var(--text-secondary);
@@ -177,26 +200,34 @@ const listId = `facet-list-${name}`;
     font-variant-numeric: tabular-nums;
   }
 
-  facet-group {
-    display: block;
-  }
-
-  /* A long facet's expand/collapse control. It belongs to the same group, so it
-     hugs the list above rather than opening a gap. A real <button>, styled as a
-     link because it reads as one. */
+  /* The toggle reads as a link, like "Clear all" above it, but it is a real
+     <button>. */
   .facet__toggle {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
     min-height: var(--space-6);
-    margin-block-start: var(--space-1);
-    padding: var(--space-1) 0;
+    padding: 0;
     border: 0;
     background: none;
     color: var(--text-link);
     font: inherit;
     font-size: var(--font-size-small);
+    line-height: var(--font-line-height-tight);
     cursor: pointer;
   }
 
+  /* display above would otherwise defeat the [hidden] the no-JS markup relies on. */
+  .facet__toggle[hidden] {
+    display: none;
+  }
+
   .facet__toggle:hover {
+    color: var(--action-hover);
     text-decoration: underline;
   }
 </style>
