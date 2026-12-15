@@ -100,14 +100,11 @@ What this adapter deliberately does not do
       ``source.extra.crossref_links``; the landing page is in ``source_urls``.
     * **No ``access_status``.** Crossref does not state one, and an open
       licence is not a promise of an open copy. Absent beats guessed.
-    * **No ``iea_task``.** Crossref never states task membership. A title
-      saying "IEA Wind Task 43" is the *work* saying it, not the registry, and
-      a pure ``map()`` cannot check the number against ``groups.yaml``.
-      Candidates are recorded in ``source.extra.iea_task_candidates``, and
-      :func:`harvest.dedupe.promote_task_candidates` writes the ones that are
-      really in ``groups.yaml`` to ``local.iea_task`` with
-      ``extraction_method: pattern`` — machine inference, badged as such, never
-      passed off as something the registry stated.
+    * **No ``iea_task``.** Crossref never states Task membership. A title
+      saying "IEA Wind Task 43" is the *work* saying it, not the registry: it
+      is read at materialise time by :func:`harvest.claims.named_tasks`, the one
+      Task-name matcher every source shares, and becomes a claim with
+      ``pattern`` provenance (#59).
 """
 
 from __future__ import annotations
@@ -265,13 +262,6 @@ _VOLATILE_KEYS = frozenset(
 # knows, instead of dropping every paragraph boundary in the abstract.
 _JATS_RE = re.compile(r"(</?)jats:([a-zA-Z][-a-zA-Z0-9]*)")
 _WHITESPACE_RE = re.compile(r"\s+")
-
-#: "IEA Wind Task 43", "IEA Wind TCP Task 55", "IEA Task 32", "IEA-Wind Task 11".
-_TASK_RE = re.compile(
-    r"IEA[\s‐-―\-]*(?:Wind[\s‐-―\-]*)?(?:TCP[\s]*)?Task[\s]*(\d{1,3})",
-    re.IGNORECASE,
-)
-_BARE_TASK_RE = re.compile(r"\bTask[\s]*(\d{1,3})\b", re.IGNORECASE)
 
 
 # ---------------------------------------------------------------------------
@@ -658,35 +648,7 @@ def _extra(item: dict[str, Any], own_doi: str | None, preprint_of: str | None) -
     if preprint_of and own_doi:
         extra["crossref_preprint_doi"] = own_doi
 
-    candidates = _task_candidates(item)
-    if candidates:
-        extra["iea_task_candidates"] = candidates
     return extra
-
-
-def _task_candidates(item: dict[str, Any]) -> list[str]:
-    """``task-43``-shaped strings named in the metadata. **Not** ``iea_task``.
-
-    Crossref never states task membership, and a pure ``map()`` cannot check a
-    task number against ``groups.yaml``. Emitting an unregistered group name
-    would fail the CKAN gate for the whole run, so these stay candidates for
-    the reconciler and the curator to promote.
-    """
-    haystack = " ".join(
-        str(part)
-        for part in (
-            _first(item.get("title")),
-            _first(item.get("container-title")),
-            item.get("abstract") or "",
-        )
-    )
-    found = {f"task-{int(match.group(1))}" for match in _TASK_RE.finditer(haystack)}
-    if found:
-        # "IEA Wind Task 32 and Task 37" — once an anchored mention establishes
-        # that this text is talking about IEA Wind tasks, a bare "Task 37" in
-        # the same text is one too. Still only a candidate.
-        found |= {f"task-{int(match.group(1))}" for match in _BARE_TASK_RE.finditer(haystack)}
-    return sorted(found)
 
 
 # ---------------------------------------------------------------------------

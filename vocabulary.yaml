@@ -404,7 +404,8 @@ terms:
       The grounds on which a record qualifies for the catalogue, recorded per
       record. "Direct" means it was found through an IEA Wind community,
       organisation, Task page or a source query naming IEA Wind, or it carries a
-      Task attribution. "Cites" means it cites something the catalogue already
+      Task attribution, which may be a Task its own title, keywords or publisher
+      names. "Cites" means it cites something the catalogue already
       holds. "Cited by" means something the catalogue holds cites it. A record
       that meets none of the three is out of scope: kept and still citable at
       its own URL, but not listed. "Unassessed" is a fifth state, and a

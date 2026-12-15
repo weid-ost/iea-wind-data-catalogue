@@ -27,7 +27,6 @@
         "name": "wind-energy"
       }
     ],
-    "owner_org": "dtu",
     "extras": [
       {
         "key": "access_status",
@@ -40,6 +39,10 @@
       {
         "key": "authors",
         "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Müller, Søren Ø.\",\"orcid\":\"0000-0002-1825-0097\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Okafor, Chidi\",\"orcid\":\"0000-0001-5109-3700\"}]"
+      },
+      {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
       },
       {
         "key": "doi",
@@ -67,7 +70,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Attributed to task-43."
+        "value": "In the Task 43 Zenodo community."
       },
       {
         "key": "last_seen",
@@ -152,6 +155,7 @@
     ],
     "state": "active",
     "private": false,
+    "owner_org": "dtu",
     "url": "https://sandbox.zenodo.org/records/1234567",
     "version": "2.0"
   }

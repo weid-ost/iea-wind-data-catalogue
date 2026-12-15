@@ -19,6 +19,10 @@
         "value": "open"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"none\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"url\":\"https://github.com/topics/wind-energy\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.9100001\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.9100001\"}]"
+      },
+      {
         "key": "first_seen",
         "value": "2026-09-08T06:05:00Z"
       },
@@ -134,6 +138,10 @@
           "value": "[{\"name\":\"Gaertner, E.\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"In a Task 37 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-37\",\"url\":\"https://zenodo.org/records/9100001\"},{\"basis\":\"cited-by\",\"label\":\"Cited by github|windlab/rwt-gust-tools\",\"provenance\":\"api\",\"url\":\"https://github.com/windlab/rwt-gust-tools\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5281/zenodo.9100001"
         },
@@ -151,7 +159,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-37\"]"
+          "value": "[\"task-37\",\"task-43\"]"
         },
         {
           "key": "inclusion_basis",
@@ -159,7 +167,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community; in a Task 37 Zenodo community."
         },
         {
           "key": "last_seen",
@@ -229,6 +237,9 @@
       "groups": [
         {
           "name": "task-37"
+        },
+        {
+          "name": "task-43"
         }
       ],
       "license_id": "cc-by",
@@ -247,6 +258,10 @@
         {
           "key": "access_status",
           "value": "open"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"none\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"url\":\"https://github.com/topics/wind-energy\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.9100001\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.9100001\"}]"
         },
         {
           "key": "first_seen",

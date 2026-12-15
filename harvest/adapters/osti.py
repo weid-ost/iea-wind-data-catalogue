@@ -87,7 +87,6 @@ __all__ = [
     "OSTI_BIBLIO",
     "OSTI_DOI_PREFIXES",
     "PRODUCT_TYPES",
-    "TASK_GROUPS",
     "OstiAdapter",
 ]
 
@@ -127,37 +126,6 @@ PRODUCT_TYPES: dict[str, str] = {
     "patent": "other",
     "miscellaneous": "other",
 }
-
-#: IEA Wind task number -> the canonical ``groups.yaml`` group name.
-#:
-#: Kept as a literal so that :meth:`OstiAdapter.map` stays pure — it reads no
-#: file and no clock. ``tests/test_osti.py`` asserts every value here exists in
-#: ``groups.yaml``, the same way ``EXTRA_KEYS`` and ``schema/ckan-scheming.json``
-#: are kept in step. The renumberings (19 -> 54, 34 -> 59, 63 -> 25) are
-#: resolved here so a record citing the old number lands in the right group.
-TASK_GROUPS: dict[int, str] = {
-    11: "task-11", 19: "task-54", 25: "task-25", 26: "task-26", 27: "task-27",
-    28: "task-28", 29: "task-29", 30: "task-30", 31: "task-31", 32: "task-32",
-    33: "task-33", 34: "task-59", 35: "task-35", 36: "task-36", 37: "task-37",
-    38: "task-38", 39: "task-39", 40: "task-40", 41: "task-41", 42: "task-42",
-    43: "task-43", 44: "task-44", 45: "task-45", 46: "task-46", 47: "task-47",
-    48: "task-48", 49: "task-49", 50: "task-50", 51: "task-51", 52: "task-52",
-    53: "task-53", 54: "task-54", 55: "task-55", 56: "task-56", 57: "task-57",
-    58: "task-58", 59: "task-59", 60: "task-60", 61: "task-61", 62: "task-62",
-    63: "task-25", 65: "task-65", 66: "task-66",
-}
-
-# "IEA Wind Task 49", "IEA-Wind TCP Task 49", "(IEA) Wind Task 30",
-# "IEA Wind TCT Task 25", "IEA Wind Task 25/63". Between "Wind" and "Task" only
-# whole words are allowed, and never a number, so "IEA Wind 15 MW Reference
-# Wind Turbine" cannot be read as a task attribution.
-_TASK_RE = re.compile(
-    r"IEA[\s\-‐-―)]*Wind\b"
-    r"(?:\s+[A-Za-z]+){0,3}?"
-    r"\s+Tasks?\s*(\d{1,2})"
-    r"(?:\s*[/&,]\s*(\d{1,2}))?",
-    re.IGNORECASE,
-)
 
 _ORCID_RE = re.compile(r"\(\s*ORCID\s*:\s*([0-9Xx\-]{16,25})\s*\)")
 _AFFILIATION_RE = re.compile(r"\[([^\[\]]*)\]")
@@ -286,28 +254,6 @@ def _published_date(payload: dict[str, Any]) -> str | None:
         return None
     candidate = raw.split("T", 1)[0].strip()
     return candidate if _ISO_DATE_RE.match(candidate) else raw
-
-
-def iea_tasks(*texts: str | None) -> list[str]:
-    """Task group names stated in the given text, in order of first mention.
-
-    Pure and deterministic: a regex over what the source wrote, resolved
-    through :data:`TASK_GROUPS`. A task number the catalogue does not know is
-    **ignored**, because ``groups[].name`` must exist in ``groups.yaml`` or the
-    CKAN gate fails — an unknown number is a curator's job, not a guess.
-    """
-    found: list[str] = []
-    for text in texts:
-        if not text:
-            continue
-        for match in _TASK_RE.finditer(str(text)):
-            for number in match.groups():
-                if number is None:
-                    continue
-                group = TASK_GROUPS.get(int(number))
-                if group and group not in found:
-                    found.append(group)
-    return found
 
 
 #: Bumped when ``map()`` or ``harvest()`` starts recording something they did
@@ -644,7 +590,8 @@ class OstiAdapter(Adapter):
             keywords=_keywords(payload),
             resources=resources,
             related_identifiers=related,
-            iea_task=iea_tasks(payload.get("title"), payload.get("description")),
+            # No iea_task: a Task named in the title or subjects is read at
+            # materialise time, by the matcher every source shares (#59).
             withdrawn=False,
             extra=extra,
             # First-class, because for a record with no DOI it is the only
@@ -667,8 +614,6 @@ class OstiAdapter(Adapter):
             provenance["doi"] = FieldProvenance(extraction_method="api")
         if report_number:
             provenance["report_number"] = FieldProvenance(extraction_method="api")
-        if namespace.iea_task:
-            provenance["iea_task"] = FieldProvenance(extraction_method="pattern")
 
         return MappedObservation(
             identity_key=identity_key(

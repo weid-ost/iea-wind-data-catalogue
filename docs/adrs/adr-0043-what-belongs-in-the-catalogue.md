@@ -13,6 +13,24 @@ tags: [scope, inclusion, provenance, harvest]
 
 ## Status
 
+> **Amended 2026-12-15 (#59): the grounds are recorded as claims, and a Task
+> named in the work's own metadata is one.** §3 recorded the grounds as one
+> sentence that named routes by their codes ("Found through
+> community:iea_wind_task_43, which is an IEA Wind attribution") and named no
+> Task's evidence at all, so OpenOA's Task 43 chip could not say why it was there
+> (#10). Each record now carries a `claims` extra: one entry per route, per Task
+> its own title, keywords or publisher names, per annotation and per citation,
+> each with a label in the reader's words, a link to check it, the Task it
+> supports and its provenance (`api` stated, `pattern` matched, `curator`).
+> `inclusion_evidence` is rendered from the claims that count towards the basis,
+> `inclusion_basis` keeps its meaning, and `iea_task` is the Tasks the claims
+> support, so every Task on a record has evidence. The Task-name matching that
+> DataCite, Crossref and OSTI each did their own way, and that a reconciler
+> pass promoted into the log, is one matcher run at materialise time for every
+> source. On 15 December 2026 it gave 10 listed records a Task their own
+> metadata named, and listed an eleventh for the Task 47 its subjects name; 60
+> of 360 listed records have no Task, against 70 of 359. See §3.
+
 > **Amended 2026-12-15 (#28): a route can be retired, per source, and a query
 > route must be a filter.** Reading every listing to its end showed that three
 > query routes were not filters. OSTI's `"IEA Wind"` and `"IEA Wind Task"` were
@@ -31,7 +49,7 @@ tags: [scope, inclusion, provenance, harvest]
 > qualifies it (§3), and its evidence names the retired route. Fixture `x-29`;
 > the companion change to change detection is ADR-0026 as amended.
 
-**Accepted, then amended (above).**
+**Accepted, then amended twice (above).**
 
 ## Context
 
@@ -121,11 +139,29 @@ ranking, is retired rather than kept.
 | `none` | out of scope |
 
 …and `inclusion_evidence`, one sentence naming the *specific* grounds
-("Found through community:iea_wind_task_43, which is an IEA Wind attribution",
-"Cites 10.5281/zenodo.…, which the catalogue holds"). That is the "record which
-of those is the case" half of the request, and it is rendered on the record page
+("In the Task 43 Zenodo community; on the Task 43 publications page", "Cites
+10.5281/zenodo.…, which the catalogue holds"). That is the "record which of
+those is the case" half of the request, and it is rendered on the record page
 for every record, not only the excluded ones. **A catalogue that can say why it
 holds something is a different proposition from one that cannot.**
+
+**The grounds are claims (amended, #59).** The sentence is rendered from a
+third extra, `claims`, which `harvest/claims.py` derives at materialise time
+from what the log already holds. Each claim is `{label, url, task?, provenance,
+basis}`: a label in the reader's words ("In the Task 43 Zenodo community", "Its
+keywords name Task 43"), a link a reader can open (the community, the Task page,
+the record at its registry), the Task it supports, how it is known (`api` when a
+source stated it, `pattern` when the catalogue matched it in the work's own
+metadata, `curator`), and the limb it counts towards (`none` for a generic or
+retired route). There is one claim per route, judged per source; one per Task
+the work's own title, keywords or publisher names, whichever source described
+it, read by one matcher and checked against `groups.yaml`; one for a Task a
+source stated with no route to explain it; one per annotation that adds a Task;
+and one per citation. `direct` now reads "an attributing route, or a claim for
+an IEA Wind Task". `iea_task` and the groups are the Tasks with a claim, so a
+Task chip can always show its evidence. A Task named only in a description is
+not a claim: descriptions name the Tasks whose results a work uses as often as
+the Task it came from.
 
 Citation edges come from Crossref reference lists — `reference` is now in
 `SELECT_FIELDS`, having been deliberately excluded as bulky and useless right up

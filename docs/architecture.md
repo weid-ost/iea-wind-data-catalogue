@@ -110,7 +110,7 @@ visitor rather than only to a CI dashboard.
 | replay annotations | `harvest.annotations.apply_annotations` | `data/events/<slug>.jsonl` | `data/annotations/*.yaml` → `annotated` events, idempotently; part of `run` and `materialize` |
 | check pins | `harvest.annotations.check_pins` | `data/events/<slug>.jsonl` | one `pin_notice` per observed source key when a pinned page moves (§4.3) |
 | resolve | `harvest.events.resolve` | nothing | folds a log into a `ResolvedRecord` |
-| materialise | `harvest.materialize.materialize_all` | `data/records/<slug>.json` | byte-stable; prunes orphans |
+| materialise | `harvest.materialize.materialize_all` | `data/records/<slug>.json` | byte-stable; prunes orphans. Derives each record's claims (`harvest.claims`: every route, every Task its own title, keywords or publisher names, every annotation and citation, each with a link), and from them its Tasks and its inclusion basis and evidence (ADR-0043 §3 as amended, #59) |
 | validate | `harvest.ckan_compat.validate_records` | nothing | prints **every** violation, not the first |
 | reconcile Task tables | `harvest.tasktables.reconcile` | nothing | each iea-wind.org Task publication table the run read, against the listed records: held, held under another DOI, missing (with cause), unmatched (#41, `iea-18`) |
 | keep validators | `harvest.http.save_fetch_states` | `data/state/fetch-state.json` | only after a run that passed the gate, and per source only if it wrote every change it found; ignored beside any other `data/events/` (#29) |

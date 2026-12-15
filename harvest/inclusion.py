@@ -206,27 +206,6 @@ def citation_edges(records: Mapping[str, Any]) -> tuple[dict[str, set[str]], dic
     return cites, cited_by
 
 
-def _attributing_routes(
-    resolved: Any, generic: set[str], retired: Mapping[str, set[str]] | None = None
-) -> list[str]:
-    """The routes that reached this record and are neither generic nor retired.
-
-    A route is retired only if every source that reported it has retired it:
-    the same string from a source that still runs the query still attributes.
-    """
-    retired = retired or {}
-    by_source = getattr(resolved, "routes_by_source", None) or {}
-    attributing: list[str] = []
-    for route in map(str, getattr(resolved, "discovered_via", ()) or ()):
-        if route in generic or route in attributing:
-            continue
-        reporters = [source for source, routes in by_source.items() if route in routes]
-        if reporters and all(route in retired.get(source, ()) for source in reporters):
-            continue
-        attributing.append(route)
-    return attributing
-
-
 def decide(
     identity_key: str,
     resolved: Any,
@@ -234,28 +213,25 @@ def decide(
     cited_by: Mapping[str, Iterable[str]],
     generic: set[str],
     retired: Mapping[str, set[str]] | None = None,
+    claims: list[dict[str, Any]] | None = None,
 ) -> tuple[str, str]:
     """``(basis, evidence)`` for one record. Never raises; always answers.
 
-    Evidence is a sentence a reader can check, not a code — it is rendered on
-    the record page, so "Published in the IEA Wind Task 43 Zenodo community"
-    has to mean something to somebody who has never read this file.
+    The basis is the strongest limb any claim counts towards, and the evidence
+    is those claims' labels as one sentence (:func:`harvest.claims.render_evidence`,
+    ADR-0043 §3 as amended by #59). It is rendered on the record page, so "In
+    the Task 43 Zenodo community" has to mean something to somebody who has
+    never read this file. ``claims`` are collected here when not given.
     """
-    tasks = [str(task) for task in (resolved.effective.get("iea_task") or []) if task]
-    routes = _attributing_routes(resolved, generic, retired)
+    from harvest.claims import collect, render_evidence
 
-    if routes:
-        return "direct", f"Found through {_english(routes)}, which is an IEA Wind attribution."
-    if tasks:
-        return "direct", f"Attributed to {_english(sorted(tasks))}."
+    if claims is None:
+        claims = collect(identity_key, resolved, cites, cited_by, generic, retired)
 
-    linked = sorted(cites.get(identity_key) or ())
-    if linked:
-        return "cites", f"Cites {_english(linked[:3])}, which the catalogue holds."
-
-    linked = sorted(cited_by.get(identity_key) or ())
-    if linked:
-        return "cited-by", f"Cited by {_english(linked[:3])}, which the catalogue holds."
+    for basis in ("direct", "cites", "cited-by"):
+        evidence = render_evidence(claims, basis)
+        if evidence:
+            return basis, evidence
 
     if not getattr(resolved, "discovered_via", None):
         # No route was ever recorded, so nothing has been established either
@@ -268,36 +244,6 @@ def decide(
             "re-scraped since; its grounds have not been established.",
         )
 
-    no_longer_run = _retired_routes_of(resolved, generic, retired)
-    if no_longer_run:
-        return (
-            "none",
-            f"Found only through {_english(no_longer_run)}, which the catalogue no "
-            "longer counts as an IEA Wind attribution, and no citation link to "
-            "anything in the catalogue.",
-        )
-    return (
-        "none",
-        "No IEA Wind attribution, and no citation link to anything in the catalogue.",
-    )
-
-
-def _retired_routes_of(
-    resolved: Any, generic: set[str], retired: Mapping[str, set[str]] | None
-) -> list[str]:
-    """The routes that reached this record and are retired (not generic)."""
-    if not retired:
-        return []
-    kept = set(_attributing_routes(resolved, generic, retired))
-    return [route for route in dict.fromkeys(map(str, getattr(resolved, "discovered_via", ()) or ()))
-            if route not in generic and route not in kept]
-
-
-def _english(values: list[str]) -> str:
-    """``"a"``, ``"a and b"``, ``"a, b and c"`` — evidence is read by people."""
-    values = [str(value) for value in values]
-    if not values:
-        return ""
-    if len(values) == 1:
-        return values[0]
-    return f"{', '.join(values[:-1])} and {values[-1]}"
+    found = render_evidence(claims, "none")
+    verdict = "No IEA Wind attribution, and no citation link to anything in the catalogue."
+    return "none", f"{found} {verdict}" if found else verdict

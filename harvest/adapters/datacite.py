@@ -89,22 +89,16 @@ Watch for
       retained verbatim in ``source.extra["datacite_types"]`` so a classifier
       can see what the source actually said (``dc-03``). Tier 1 never calls a
       model itself (ADR-0024).
-    * IEA Wind task attribution is **not** emitted as ``source.iea_task``.
-      DataCite states it only as free text (``publisher: "IEA Wind Task 49"``,
-      subjects, titles), and a group name that is not in ``groups.yaml`` would
-      fail the CKAN gate for the entire run — DataCite carries real DOIs for
-      Task 23 and Task 24, which have no group. The parsed candidates are put
-      in ``source.extra["iea_task_candidates"]``, and
-      :func:`harvest.dedupe.promote_task_candidates` promotes them to
-      ``local.iea_task`` — but only the ones that resolve to a group actually
-      in ``groups.yaml``. ``map()`` is pure and cannot read the register to
-      check for itself.
+    * IEA Wind Task attribution is **not** emitted. DataCite states it only as
+      free text (``publisher: "IEA Wind Task 49"``, subjects, titles), and that
+      text is read at materialise time by :func:`harvest.claims.named_tasks`,
+      the one Task-name matcher every source shares, and checked against
+      ``groups.yaml`` there (#59). ``map()`` keeps the text; it matches nothing.
 """
 
 from __future__ import annotations
 
 import logging
-import re
 from typing import Any, Iterable, Iterator
 from urllib.parse import urlencode
 
@@ -220,13 +214,6 @@ _EU_REPO_ACCESS: dict[str, str] = {
     "restrictedaccess": "restricted",
     "embargoedaccess": "embargoed",
 }
-
-#: "IEA Wind [TCP] Task 49", "IEA-Wind Task 25/63". The "IEA Wind" adjacency is
-#: required: a bare "Task 4" in a title means nothing.
-_TASK_RE = re.compile(
-    r"iea[\s\u2010-\u2015-]*wind(?:\s+tcp)?\s+task\s+(\d{1,3})(?:\s*/\s*(\d{1,3}))?",
-    re.IGNORECASE,
-)
 
 
 def _first_string(value: Any) -> str | None:
@@ -577,7 +564,6 @@ class DataCiteAdapter(Adapter):
         if not isinstance(container_block, dict):
             container_block = {}
         container = _first_string(container_block.get("title"))
-        candidates = self._task_candidates(attributes, title, alternate_titles, notes)
 
         extra: dict[str, Any] = {}
         if attributes.get("state"):
@@ -603,8 +589,6 @@ class DataCiteAdapter(Adapter):
             extra["alternate_titles"] = alternate_titles
         if other_descriptions:
             extra["other_descriptions"] = other_descriptions
-        if candidates:
-            extra["iea_task_candidates"] = candidates
 
         source = SourceNamespace(
             title=title,
@@ -902,43 +886,3 @@ class DataCiteAdapter(Adapter):
             if url and not any(r["url"] == url for r in resources):
                 resources.append({"url": url})
         return resources
-
-    @staticmethod
-    def _task_candidates(
-        attributes: dict[str, Any],
-        title: str | None,
-        alternates: list[dict[str, str]],
-        notes: str | None = None,
-    ) -> list[str]:
-        """Parsed ``IEA Wind Task N`` mentions — **candidates only**.
-
-        Not promoted to ``source.iea_task``: a group name absent from
-        ``groups.yaml`` fails the CKAN gate for the whole run, and ``map()`` is
-        pure so it cannot check the register. The reconciler validates these
-        and writes ``local.iea_task``.
-        """
-        haystacks: list[str] = []
-        publisher = attributes.get("publisher")
-        text = _first_string(publisher)
-        if text:
-            haystacks.append(text)
-        if title:
-            haystacks.append(title)
-        if notes:
-            haystacks.append(notes)
-        haystacks.extend(entry["title"] for entry in alternates)
-        for entry in _as_list(attributes.get("subjects")):
-            value = _first_string(entry.get("subject")) if isinstance(entry, dict) else None
-            if value:
-                haystacks.append(value)
-
-        found: list[str] = []
-        for haystack in haystacks:
-            for match in _TASK_RE.finditer(haystack):
-                for number in match.groups():
-                    if not number:
-                        continue
-                    name = f"task-{int(number)}"
-                    if name not in found:
-                        found.append(name)
-        return sorted(found)

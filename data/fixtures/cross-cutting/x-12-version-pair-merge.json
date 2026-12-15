@@ -23,6 +23,10 @@
         "value": "[{\"name\":\"Steudel, D.\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"In a Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/records/9000022\"}]"
+      },
+      {
         "key": "doi",
         "value": "10.5281/zenodo.9000021"
       },
@@ -40,7 +44,7 @@
       },
       {
         "key": "iea_task",
-        "value": "[\"task-52\"]"
+        "value": "[\"task-43\",\"task-52\"]"
       },
       {
         "key": "inclusion_basis",
@@ -48,7 +52,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+        "value": "In the Task 43 Zenodo community; in a Task 52 Zenodo community."
       },
       {
         "key": "last_seen",
@@ -121,6 +125,9 @@
     ],
     "groups": [
       {
+        "name": "task-43"
+      },
+      {
         "name": "task-52"
       }
     ],
@@ -170,6 +177,10 @@
           "value": "[{\"name\":\"Steudel, D.\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"In a Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/records/9000022\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5281/zenodo.9000021"
         },
@@ -187,7 +198,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-52\"]"
+          "value": "[\"task-43\",\"task-52\"]"
         },
         {
           "key": "inclusion_basis",
@@ -195,7 +206,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community; in a Task 52 Zenodo community."
         },
         {
           "key": "last_seen",
@@ -268,6 +279,9 @@
       ],
       "groups": [
         {
+          "name": "task-43"
+        },
+        {
           "name": "task-52"
         }
       ],
@@ -287,6 +301,10 @@
         {
           "key": "authors",
           "value": "[{\"name\":\"Steudel, D.\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.9000022\"}]"
         },
         {
           "key": "doi",
@@ -310,7 +328,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "Found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -406,6 +424,10 @@
           "value": "[{\"name\":\"Steudel, D.\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"In a Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/records/9000022\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5281/zenodo.9000021"
         },
@@ -423,7 +445,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-52\"]"
+          "value": "[\"task-43\",\"task-52\"]"
         },
         {
           "key": "inclusion_basis",
@@ -431,7 +453,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community; in a Task 52 Zenodo community."
         },
         {
           "key": "last_seen",
@@ -508,6 +530,9 @@
       ],
       "groups": [
         {
+          "name": "task-43"
+        },
+        {
           "name": "task-52"
         }
       ],
@@ -527,6 +552,10 @@
         {
           "key": "authors",
           "value": "[{\"name\":\"Steudel, D.\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.9000022\"}]"
         },
         {
           "key": "doi",
@@ -550,7 +579,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "Found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",

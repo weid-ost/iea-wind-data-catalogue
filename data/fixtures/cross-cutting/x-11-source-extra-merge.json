@@ -21,6 +21,10 @@
         "value": "[{\"name\":\"Brandetti, L.\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"In a Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/records/9000012\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.9000011\"}]"
+      },
+      {
         "key": "doi",
         "value": "10.5281/zenodo.9000011"
       },
@@ -38,7 +42,7 @@
       },
       {
         "key": "iea_task",
-        "value": "[\"task-52\"]"
+        "value": "[\"task-43\",\"task-52\"]"
       },
       {
         "key": "inclusion_basis",
@@ -46,7 +50,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through community:iea_wind_task_43 and query:\"IEA Wind Task\", which is an IEA Wind attribution."
+        "value": "In the Task 43 Zenodo community; in a Task 52 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
       },
       {
         "key": "last_seen",
@@ -115,6 +119,9 @@
     ],
     "groups": [
       {
+        "name": "task-43"
+      },
+      {
         "name": "task-52"
       }
     ],
@@ -141,6 +148,10 @@
           "value": "[{\"name\":\"Brandetti, L.\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"In a Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/records/9000012\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.9000011\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5281/zenodo.9000011"
         },
@@ -158,7 +169,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-52\"]"
+          "value": "[\"task-43\",\"task-52\"]"
         },
         {
           "key": "inclusion_basis",
@@ -166,7 +177,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43 and query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community; in a Task 52 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -234,6 +245,9 @@
         }
       ],
       "groups": [
+        {
+          "name": "task-43"
+        },
         {
           "name": "task-52"
         }

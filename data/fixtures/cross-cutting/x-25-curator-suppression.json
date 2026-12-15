@@ -21,6 +21,10 @@
         "value": "[{\"name\":\"Lindqvist, Maja\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"}]"
+      },
+      {
         "key": "doi",
         "value": "10.5281/zenodo.5000025"
       },
@@ -37,12 +41,16 @@
         "value": "doi"
       },
       {
+        "key": "iea_task",
+        "value": "[\"task-43\"]"
+      },
+      {
         "key": "inclusion_basis",
         "value": "direct"
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+        "value": "On the Task 43 page at iea-wind.org."
       },
       {
         "key": "last_seen",
@@ -117,7 +125,11 @@
         "value": "false"
       }
     ],
-    "groups": [],
+    "groups": [
+      {
+        "name": "task-43"
+      }
+    ],
     "license_id": "cc-by",
     "name": "doi-10-5281-zenodo-5000025",
     "notes": "<p>Dorsal habitus of the holotype.</p>",
@@ -145,6 +157,10 @@
           "value": "[{\"name\":\"Lindqvist, Maja\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5281/zenodo.5000025"
         },
@@ -161,12 +177,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-43\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+          "value": "On the Task 43 page at iea-wind.org."
         },
         {
           "key": "last_seen",
@@ -241,7 +261,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-43"
+        }
+      ],
       "license_id": "cc-by",
       "name": "doi-10-5281-zenodo-5000025",
       "notes": "<p>Dorsal habitus of the holotype.</p>",

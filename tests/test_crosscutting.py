@@ -207,7 +207,9 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
         extras = {e["key"]: e["value"] for e in record["extras"]}
         assert record["title"] == raw["events"][1]["source"]["title"]
         assert "version" not in record, "the source stopped sending it, so the record loses it"
-        assert json.loads(extras["iea_task"]) == ["task-31"]
+        # Task 31 from the curator, and Task 43 from the community the record
+        # is in: a route that names a Task is a claim for it (#59).
+        assert json.loads(extras["iea_task"]) == ["task-31", "task-43"]
         assert "curator_notes" in extras
 
     def test_x03_records_the_displacement(self) -> None:

@@ -771,8 +771,14 @@ class TestEndToEnd:
             extras = {extra["key"]: extra["value"] for extra in package["extras"]}
             assert extras["source_system"] == "datacite"
             assert all(isinstance(extra["value"], str) for extra in package["extras"])
-            # No group is ever asserted from DataCite free text.
-            assert package["groups"] == []
+            # A Task DataCite's free text names is matched, never stated: each
+            # group it gives is a claim with pattern provenance (#59).
+            claims = json.loads(extras.get("claims", "[]"))
+            for group in package["groups"]:
+                assert any(
+                    claim.get("task") == group["name"] and claim["provenance"] == "pattern"
+                    for claim in claims
+                ), group
 
     def test_materialisation_is_byte_stable(self, tmp_path: Path) -> None:
         events = tmp_path / "data" / "events"

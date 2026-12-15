@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from harvest import config
+from harvest.claims import collect as collect_claims, tasks_of
 from harvest.ckan_compat import Violation, tagify, validate_records
 from harvest.events import iter_identity_keys, log_problems, resolve
 from harvest.institutions import infer_owner_org
@@ -51,6 +52,7 @@ EXTRA_KEYS = (
     "access_status",
     "alias_dois",
     "authors",
+    "claims",
     "container",
     "curator_notes",
     "doi",
@@ -125,6 +127,7 @@ def _string(value: Any) -> str:
 def build_extras(
     resolved: ResolvedRecord,
     inclusion: tuple[str, str] | None = None,
+    claims: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, str]]:
     """The custom-field block, as CKAN string extras, sorted by key.
 
@@ -180,11 +183,14 @@ def build_extras(
             - {resolved.identity_key, effective.get("doi")},
             key=alias_order,
         ) or None,
-        # Canonicalised and de-duplicated: one task is one chip and one facet
-        # bucket, whatever spelling (or renumbered alias) each source used.
-        "iea_task": sorted(
-            {config.canonical_group(task) for task in (effective.get("iea_task") or []) if task}
-        ) or None,
+        # The Tasks the claims support, canonicalised and checked against
+        # groups.yaml: one Task is one chip and one facet bucket, whatever
+        # spelling (or renumbered alias) each source used, and every Task here
+        # has a claim saying why (ADR-0043 §3 as amended, #59).
+        "iea_task": tasks_of(claims or []) or None,
+        # What places the work: each route, each Task its own metadata names,
+        # each annotation and citation, with a link to check it (#59).
+        "claims": claims or None,
         # The coarse facet and the specific type, derived together from what
         # the sources already stated (ADR-0040). The specific value may correct
         # the coarse one: a "Project deliverable" the adapter flattened to
@@ -255,6 +261,7 @@ def to_ckan_package(
     root: Path | None = None,
     notices: list[dict] | None = None,
     inclusion: tuple[str, str] | None = None,
+    claims: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Shape a resolved record as a CKAN package dict, ready to POST.
 
@@ -270,10 +277,17 @@ def to_ckan_package(
     much needs no catalogue. What such a caller cannot know is whether a record
     with no attribution is nevertheless cited by one that is, so it may report
     ``none`` where the full pass would report ``cites`` or ``cited-by``.
+    The same goes for ``claims``: without the catalogue, no citation claims.
     """
+    if claims is None:
+        claims = collect_claims(
+            resolved.identity_key, resolved, generic=generic_routes(root),
+            retired=retired_routes(root), root=root,
+        )
     if inclusion is None:
         inclusion = decide_inclusion(
-            resolved.identity_key, resolved, {}, {}, generic_routes(root), retired_routes(root)
+            resolved.identity_key, resolved, {}, {}, generic_routes(root), retired_routes(root),
+            claims=claims,
         )
     effective = resolved.effective
 
@@ -291,17 +305,16 @@ def to_ckan_package(
     # data/events/ is append-only it would fail it again on every subsequent run —
     # one hostile or merely new upstream community would block every deploy
     # (scrape-02). So an unknown group is DROPPED with a notice: the raw
-    # attribution stays in the event log and in extras.iea_task, and adding the
-    # task to groups.yaml brings it back on the next materialise.
+    # attribution stays in the event log, and adding the task to groups.yaml
+    # brings it back on the next materialise. The groups are the Tasks with a
+    # claim, which are known by construction (harvest.claims.known_tasks).
     known_groups = config.group_names(root)
-    groups: list[str] = []
+    groups = tasks_of(claims)
     for task in sorted({config.canonical_group(task, root) for task in (effective.get("iea_task") or []) if task}):
-        if not known_groups or task in known_groups:
-            groups.append(task)
-        else:
+        if known_groups and task not in known_groups:
             message = (
                 f"iea_task {task!r} is not in groups.yaml; the group was dropped from the "
-                "record (the attribution is kept in extras.iea_task and in the event log)"
+                "record (the attribution is kept in the event log)"
             )
             log.warning("%s: %s", resolved.identity_key, message)
             if notices is not None:
@@ -327,7 +340,7 @@ def to_ckan_package(
         "notes": effective.get("notes") or "",
         "license_id": license_id,
         "tags": [{"name": tag} for tag in sorted(tags)],
-        "extras": build_extras(resolved, inclusion),
+        "extras": build_extras(resolved, inclusion, claims),
         "resources": resources,
         "groups": [{"name": group} for group in groups],
         "state": "active",
@@ -410,10 +423,15 @@ def materialize_all(
     expected: set[str] = set()
     claimed: dict[str, str] = {}   # slug -> identity key, to catch collisions
     for identity_key, resolved in resolved_by_key.items():
-        inclusion = decide_inclusion(identity_key, resolved, cites, cited_by, generic, retired)
+        claims = collect_claims(
+            identity_key, resolved, cites, cited_by, generic, retired, resolved_by_key, root
+        )
+        inclusion = decide_inclusion(
+            identity_key, resolved, cites, cited_by, generic, retired, claims=claims
+        )
         result.inclusion[inclusion[0]] = result.inclusion.get(inclusion[0], 0) + 1
         package = to_ckan_package(
-            resolved, root=root, notices=result.notices, inclusion=inclusion
+            resolved, root=root, notices=result.notices, inclusion=inclusion, claims=claims
         )
         slug = package["name"]
         if slug in claimed and claimed[slug] != identity_key:

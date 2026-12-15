@@ -1,0 +1,205 @@
+{
+  "note": "#59: a Task named in the work's own title, keywords or publisher is a claim with pattern provenance, whichever source described it. Five real scrape events, trimmed to the fields the rule reads, and one invented repository: an OSTI record whose subjects name IEA Wind Task 47, found only through a retired query, so its own metadata is now its only grounds; a Crossref article whose title names Task 46; a DataCite deposit whose publisher is IEA Wind Task 49; a DataCite record naming Task 23, which groups.yaml does not know, so it gets no Task; OSTI's 'Task 25 Summary Report', whose title names the Task bare and whose description names IEA Wind; and a repository found through the iea-task-43 GitHub topic, which names the Task in its keywords. The repository is INVENTED.",
+  "events": [
+    {
+      "observed_at": "2026-10-26T10:09:06Z",
+      "event_type": "scraped",
+      "identity_key": "10.1088/1742-6596/3224/4/042046",
+      "source_system": "osti",
+      "source_id": "17273318",
+      "source_key": "2026-10-18T05:00:10Z~m2",
+      "actor": "harvest/osti",
+      "discovered_via": [
+        "query:\"IEA Wind\""
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "doi": "10.1088/1742-6596/3224/4/042046",
+        "iea_task": [],
+        "keywords": [
+          "17 WIND ENERGY",
+          "IEA 15-MW reference wind turbine",
+          "IEA Wind Task 47",
+          "TURBINIA",
+          "aero-elastics",
+          "benchmark",
+          "torsion",
+          "turbulence"
+        ],
+        "published_date": "2026-05-28",
+        "resource_kind": "publication",
+        "source_urls": [
+          "https://www.osti.gov/biblio/17273318",
+          "https://www.osti.gov/pages/biblio/17273318"
+        ],
+        "title": "Benchmark Simulations of Rotor Aerodynamics on the IEA Wind 15MW RWT and Associated Modeling Challenges",
+        "url": "https://www.osti.gov/biblio/17273318"
+      }
+    },
+    {
+      "observed_at": "2026-12-14T22:43:21Z",
+      "event_type": "scraped",
+      "identity_key": "10.5194/wes-11-4521-2026",
+      "source_system": "crossref",
+      "source_id": "10.5194/wes-11-4521-2026",
+      "source_key": "2026-12-08T05:17:28Z~m2",
+      "actor": "harvest/crossref",
+      "discovered_via": [
+        "query:wind-energy-science-iea-wind"
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "doi": "10.5194/wes-11-4521-2026",
+        "iea_task": [],
+        "keywords": [],
+        "published_date": "2026-12-08",
+        "publisher": "Copernicus GmbH",
+        "resource_kind": "publication",
+        "source_urls": [
+          "https://doi.org/10.5194/wes-11-4521-2026",
+          "https://wes.copernicus.org/articles/11/4521/2026/"
+        ],
+        "title": "IEA Wind Task 46 Aerodynamic Benchmark: computational aerodynamics approaches for assessing blade airfoil and wind turbine performance reduction due to leading edge degradation",
+        "url": "https://doi.org/10.5194/wes-11-4521-2026"
+      }
+    },
+    {
+      "observed_at": "2026-09-14T09:53:19Z",
+      "event_type": "scraped",
+      "identity_key": "10.5281/zenodo.20211172",
+      "source_system": "datacite",
+      "source_id": "10.5281/zenodo.20211172",
+      "source_key": "2026-09-11T21:23:23Z~m2",
+      "actor": "harvest/datacite",
+      "discovered_via": [
+        "query:\"IEA Wind Task\""
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "doi": "10.5281/zenodo.20211172",
+        "iea_task": [],
+        "keywords": [],
+        "published_date": "2025-08",
+        "publisher": "IEA Wind TCP Task 49",
+        "resource_kind": "report",
+        "source_urls": [
+          "https://zenodo.org/doi/10.5281/zenodo.20211172"
+        ],
+        "title": "Failure Risk Evaluation of Floating Offshore Wind Turbines with Farm-Level Implications",
+        "url": "https://zenodo.org/doi/10.5281/zenodo.20211172"
+      }
+    },
+    {
+      "observed_at": "2026-09-08T15:27:56Z",
+      "event_type": "scraped",
+      "identity_key": "10.13140/2.1.3576.5768",
+      "source_system": "datacite",
+      "source_id": "10.13140/2.1.3576.5768",
+      "source_key": "2025-10-01T23:25:41Z~m2",
+      "actor": "harvest/datacite",
+      "discovered_via": [
+        "query:\"IEA Wind Task\""
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "doi": "10.13140/2.1.3576.5768",
+        "iea_task": [],
+        "keywords": [],
+        "published_date": "2010",
+        "publisher": "Unpublished",
+        "resource_kind": "publication",
+        "source_urls": [
+          "https://www.researchgate.net/doi/10.13140/2.1.3576.5768"
+        ],
+        "title": "Conference Paper Offshore Code Comparison Collaboration within IEA Wind Task 23: Phase IV Results Regarding Floating Wind Turbine Modeling",
+        "url": "https://www.researchgate.net/doi/10.13140/2.1.3576.5768"
+      }
+    },
+    {
+      "observed_at": "2026-12-15T06:00:00Z",
+      "event_type": "scraped",
+      "identity_key": "osti|1891471",
+      "source_system": "osti",
+      "source_id": "1891471",
+      "source_key": "2026-03-03T08:34:48Z~m2",
+      "actor": "harvest/osti",
+      "discovered_via": [
+        "query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\")"
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "Task 25 Summary Report: Design and Operation of Energy Systems with Large Amounts of Variable Generation; The Planning Challenge",
+        "notes": "This presentation will summarize ongoing activities in the IEA Wind TCT Task 25 as related to the Planning Work Package.",
+        "url": "https://www.osti.gov/biblio/1891471",
+        "source_urls": [
+          "https://www.osti.gov/biblio/1891471"
+        ],
+        "published_date": "2022-10-03",
+        "resource_kind": "publication",
+        "keywords": [
+          "grid integration",
+          "operations",
+          "planning",
+          "POWER TRANSMISSION AND DISTRIBUTION",
+          "WIND ENERGY",
+          "renewables",
+          "stability",
+          "wholesale electricity markets"
+        ],
+        "iea_task": []
+      }
+    },
+    {
+      "observed_at": "2026-12-15T06:00:00Z",
+      "event_type": "scraped",
+      "identity_key": "github|example-lab/wind-metadata-tools",
+      "source_system": "github",
+      "source_id": "example-lab/wind-metadata-tools",
+      "source_key": "v1.0::0a1b2c3d4e5f6a7b~m3",
+      "actor": "harvest/github",
+      "discovered_via": [
+        "topic:iea-task-43"
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "example-lab/wind-metadata-tools",
+        "url": "https://github.com/example-lab/wind-metadata-tools",
+        "source_urls": [
+          "https://github.com/example-lab/wind-metadata-tools"
+        ],
+        "publisher": "GitHub",
+        "resource_kind": "software",
+        "keywords": [
+          "iea-task-43",
+          "wind-energy",
+          "metadata"
+        ],
+        "iea_task": []
+      }
+    }
+  ]
+}
