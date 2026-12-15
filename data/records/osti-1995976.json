@@ -1,0 +1,124 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Fowler, Matthew L.\"},{\"name\":\"Lenfest, Eben\"},{\"name\":\"Viselli, Anthony\",\"orcid\":\"0000-0001-8362-705X\"},{\"name\":\"Goupee, Andrew J.\"},{\"name\":\"Kimball, Richard W.\"},{\"name\":\"Zalkind, Daniel\"},{\"name\":\"Wright, Alan\"},{\"name\":\"Bergua, Roger\",\"orcid\":\"0000-0003-4703-4729\"},{\"name\":\"Wang, Lu\",\"orcid\":\"0000-0001-6739-8998\"},{\"name\":\"Robertson, Amy\",\"orcid\":\"0000-0001-7448-4632\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:39:32Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "osti|1995976"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:39:32Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2023-08-15"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1995976\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/CP-5000-85444\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/CP-5000-85444"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "1995976"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-03-03T08:34:50Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1995976"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1995976\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "osti-1995976",
+  "notes": "This paper presents results from the Floating Offshore-wind Controls Advanced Laboratory (FOCAL) Experimental campaign performed at the University of Maine's (UMaine's) Harold Alfond Wind/Wave Ocean Engineering Laboratory (W2). The project involves four Froude-scaled test campaigns considering the International Energy Agency (IEA) Wind 15MW Reference Wind Turbine deployed on the VolturnUS-S semi-submersible platform with tuned-mass damper (TMD) elements in the hull. The turbine employs real-time rotor torque and blade pitch control through the Reference OpenSource Controller (ROSCO), including the additional control strategies of ROSCO's thrust peak shaving and a floating feedback control loop. Results with the floating feedback control are considered in this paper and show a significant reduction in platform pitch motion and loads around the platform pitch natural frequency with minimal negative impact of rotor power quality.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1995976"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "controls"
+    },
+    {
+      "name": "floating-wind"
+    },
+    {
+      "name": "model-testing"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-turbine"
+    }
+  ],
+  "title": "1:70-Scale Model Testing of the Reference OpenSource Controller (ROSCO) on the IEA-Wind 15MW Reference Wind Turbine Including Floating Feedback: Preprint",
+  "url": "https://www.osti.gov/biblio/1995976"
+}

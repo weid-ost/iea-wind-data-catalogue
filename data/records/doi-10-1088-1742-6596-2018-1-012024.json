@@ -1,0 +1,111 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Mahfouz\",\"given\":\"M Y\",\"name\":\"Mahfouz, M Y\"},{\"family\":\"Roser\",\"given\":\"T\",\"name\":\"Roser, T\"},{\"family\":\"Cheng\",\"given\":\"P W\",\"name\":\"Cheng, P W\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics: Conference Series"
+    },
+    {
+      "key": "doi",
+      "value": "10.1088/1742-6596/2018/1/012024"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:33Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1088/1742-6596/2018/1/012024"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:33Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2021-09-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1088/1742-6596/2018/1/012024"
+    },
+    {
+      "key": "source_key",
+      "value": "2021-12-12T12:16:12Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1088/1742-6596/2018/1/012024"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1088/1742-6596/2018/1/012024\",\"https://iopscience.iop.org/article/10.1088/1742-6596/2018/1/012024\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "cc-by",
+  "name": "doi-10-1088-1742-6596-2018-1-012024",
+  "notes": "Abstract <p>The modelling of mooring lines and their behaviour is essential for the research and development of Floating Offshore Wind Turbines (FOWTs). Mooring lines’ dynamics impact the platform motions and hence the loads on the turbine’s blades. Therefore, coupling the mooring lines’ dynamics in the aero-hydro-servo-elastic models is a necessity. In this paper we couple Moordyn to SIMPACK which is a multibody system simulation software. Afterwards, we verify the coupling by comparing the results to OpenFAST v2.1. The IEA Wind 15 MW reference wind turbine coupled to Activefloat and WindCrete floaters, introduced in COREWIND project, are used for the verification process. The two floaters have two different mooring configurations; WindCrete is a spar floater with a symmetric delta shape catenary mooring line system, while Activefloat is a semi-submersible with simple catenary mooring configurations. During the verification, both steady and dynamic load cases are used for the responses of two mooring systems. After the verification, the coupling procedure is open access and can be used to model new innovations in FOWTs using SIMPACK benefiting from the tool’s flexibility.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Verification of SIMPACK-MoorDyn coupling using 15 MW IEA-Wind reference models Activefloat and WindCrete",
+  "url": "https://doi.org/10.1088/1742-6596/2018/1/012024"
+}

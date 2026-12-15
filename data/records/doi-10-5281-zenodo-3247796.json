@@ -1,0 +1,154 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Vasiljevic, Nikola\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Vignaroli, Andrea\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Bechmann, Andreas\",\"orcid\":\"0000-0002-9351-534X\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Wagner, Rozenn\",\"orcid\":\"0000-0002-6974-8389\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy Science Conference"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.3247796"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:54Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.3247796"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-32\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through community:ieawindtask32, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:54Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-sa-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2019-06-18"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.3247796\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "other"
+    },
+    {
+      "key": "resource_type",
+      "value": "presentation"
+    },
+    {
+      "key": "source_id",
+      "value": "3247797"
+    },
+    {
+      "key": "source_key",
+      "value": "13@10.5281/zenodo.3247797~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/3247797"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/3247797\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-32"
+    }
+  ],
+  "license_id": "cc-by-sa",
+  "name": "doi-10-5281-zenodo-3247796",
+  "notes": "<p>Multiple point measurements reduce the uncertainty of the spatial extrapolation of the wind climate from the measurement position to the considered turbine position and overall the AEP uncertainty. A WindScanner system consisting of two synchronized scanning lidar potentially represents a cost-effective solution for multi-point measurements especially in complex terrain. </p>\n\n<p>However, the system limitations (e.g., expected range) and limitations imposed by the site (e.g., orography) are detrimental to the installation of WindScanners and number and location of measurement positions. To simplify the process of finding suitable measurement positions and the associated installation locations of WindScanners we devised campaign planning workflow. </p>\n\n<p>The workflow consists of four phases. In the first phase, based on a preliminary wind farm layout, we generate optimize measurement positions using greedy algorithm and measurement representativeness radius. In the second phase, we generate several Geographical Information System (GIS) layers of information such as exclusion zone, line-of-sight (LOS) blockage, and lidar range maps. These GIS layers are then used in the third phase to find optimum positions of the WindScanners with respect to the measurement positions considering the WindScanner measurement uncertainty. In the fourth phase, we optimize and generate trajectory through the measurement positions by applying traveling salesman problem (TSP) on a set of measurement points. </p>\n\n<p>The above described workflow has been digitalize into so-called Campaign Planning Tool (CPT) currently provided as a Python library which allows users an effective way to plan measurement campaigns with WindScanners.</p>",
+  "owner_org": "dtu",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "WESC_RECAST_CPT_Nikola.pdf",
+      "url": "https://zenodo.org/records/3247797/files/WESC_RECAST_CPT_Nikola.pdf"
+    },
+    {
+      "format": "pptx",
+      "name": "WESC_RECAST_CPT_Nikola.pptx",
+      "url": "https://zenodo.org/records/3247797/files/WESC_RECAST_CPT_Nikola.pptx"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "digital-workflow"
+    },
+    {
+      "name": "digitalization"
+    },
+    {
+      "name": "multi-lidars"
+    },
+    {
+      "name": "wind-lidar"
+    },
+    {
+      "name": "windscanner"
+    }
+  ],
+  "title": "Where to place WindScanners and where to measure with them?",
+  "url": "https://zenodo.org/records/3247797"
+}

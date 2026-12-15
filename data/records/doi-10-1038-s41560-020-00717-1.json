@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Kitzing\",\"given\":\"Lena\",\"name\":\"Kitzing, Lena\",\"orcid\":\"0000-0002-8627-7558\"},{\"family\":\"Jensen\",\"given\":\"Morten Kofoed\",\"name\":\"Jensen, Morten Kofoed\"},{\"family\":\"Telsnig\",\"given\":\"Thomas\",\"name\":\"Telsnig, Thomas\"},{\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Nature Energy"
+    },
+    {
+      "key": "doi",
+      "value": "10.1038/s41560-020-00717-1"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1038/s41560-020-00717-1"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-53\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-53, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-11-02"
+    },
+    {
+      "key": "publisher",
+      "value": "Springer Science and Business Media LLC"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1038/s41560-020-00717-1"
+    },
+    {
+      "key": "source_key",
+      "value": "8384c8d3523c2aaa~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1038/s41560-020-00717-1"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1038/s41560-020-00717-1\",\"https://iea-wind.org/task53/task-53-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-53"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1038-s41560-020-00717-1",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.1038/s41560-020-00717-1"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Multifaceted drivers for onshore wind energy repowering and their implications for energy transition",
+  "url": "https://doi.org/10.1038/s41560-020-00717-1"
+}

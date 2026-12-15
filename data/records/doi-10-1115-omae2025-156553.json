@@ -1,0 +1,111 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Institute for Advanced Engineering , ,\",\"family\":\"Kim\",\"given\":\"Yong-Yook\",\"name\":\"Kim, Yong-Yook\"},{\"affiliation\":\"Institute for Advanced Engineering , ,\",\"family\":\"Kim\",\"given\":\"Kwan-su\",\"name\":\"Kim, Kwan-su\"},{\"affiliation\":\"Korea Electric Power Research Institute , ,\",\"family\":\"Kim\",\"given\":\"Ji Young\",\"name\":\"Kim, Ji Young\"},{\"affiliation\":\"Korea Institute of Energy Technology Research , ,\",\"family\":\"Kim\",\"given\":\"Jin-Young\",\"name\":\"Kim, Jin-Young\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Volume 5: Ocean Renewable Energy"
+    },
+    {
+      "key": "doi",
+      "value": "10.1115/omae2025-156553"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1115/omae2025-156553"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://www.asme.org/publications-submissions/publishing-information/legal-policies"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2025-06-22"
+    },
+    {
+      "key": "publisher",
+      "value": "American Society of Mechanical Engineers"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1115/omae2025-156553"
+    },
+    {
+      "key": "source_key",
+      "value": "2025-08-21T19:13:25Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1115/omae2025-156553"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1115/omae2025-156553\",\"https://asmedigitalcollection.asme.org/OMAE/proceedings/OMAE2025/88940/V005T09A040/1221519\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-1115-omae2025-156553",
+  "notes": "Abstract <p>As efforts to mitigate climate change continue to face delays, the scale and urgency of the energy transition required to limit global temperature rise to 1.5–2 degrees Celsius by 2100 are increasing significantly. Wind and solar power are South Korea’s most abundant renewable energy resources, yet the transition to wind energy has been hindered by economic, social, and stakeholder challenges. To address these issues, the “Special Act on Offshore Wind Power” is being developed to streamline regulations and support offshore wind energy projects through measures such as government-led planned sites. Supporting this legislation, a high-resolution digital map is being developed to provide feasibility data, including marine spatial information, environmental and ecosystem data, fishing activity data, wind resource mapping, and economic feasibility analyses. The map will extend to the Exclusive Economic Zone (EEZ) and deep waters suitable for floating wind systems.</p> <p>This study focuses on evaluating the economic feasibility of potential sites for floating wind farms in shallow to deep waters of South Korea and assists developing strategies for cost-effective large-scale deployment. By integrating progress from the IEA Wind Task 49 on the reference design of floating wind arrays for different depths, this research adapts international insights to South Korea’s local conditions. Additionally, it explores optimal infrastructure standards to ensure resilience against extreme weather, such as typhoons, while maintaining economic viability. The findings will prepare providing actionable strategies to advance the large-scale deployment of floating wind systems, contributing to South Korea’s carbon neutrality goal by 2050.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Marine Spatial Map for Floating Offshore Wind in South Korea Adopting IEA Wind Task 49 Reference Designs for Floating Wind",
+  "url": "https://doi.org/10.1115/omae2025-156553"
+}

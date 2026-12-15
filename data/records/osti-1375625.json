@@ -1,0 +1,144 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Dykes, Katherine L\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Zahle, Frederik\"},{\"affiliation\":\"SINTEF Energy Research\",\"name\":\"Merz, Karl\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"McWilliam, Mike\"},{\"affiliation\":\"Technical University Munich\",\"name\":\"Bortolotti, Pietro\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:39:42Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "osti|1375625"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-37\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:39:42Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2017-08-14"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1375625\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/PR-5000-68864\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/PR-5000-68864"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "1375625"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-03-03T08:34:36Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1375625"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1375625\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-37"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "osti-1375625",
+  "notes": "This presentation will provide an overview of progress to date in the development of a system modeling framework and ontology for wind turbines and plants as part of the larger IEA Wind Task 37 on wind energy systems engineering. The goals of the effort are to create a set of guidelines for a common conceptual architecture for wind turbines and plants so that practitioners can more easily share descriptions of wind turbines and plants across multiple parties and reduce the effort for translating descriptions between models; integrate different models together and collaborate on model development; and translate models among different levels of fidelity in the system.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1375625"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "model-development"
+    },
+    {
+      "name": "ontology"
+    },
+    {
+      "name": "software-frameworks"
+    },
+    {
+      "name": "system-fidelity"
+    },
+    {
+      "name": "systems-engineering"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-plants"
+    },
+    {
+      "name": "wind-turbines"
+    }
+  ],
+  "title": "IEA Wind Task 37: Systems Modeling Framework and Ontology for Wind Turbines and Plants",
+  "url": "https://www.osti.gov/biblio/1375625"
+}

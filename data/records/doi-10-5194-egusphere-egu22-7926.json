@@ -1,0 +1,99 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Giebel\",\"given\":\"Gregor\",\"name\":\"Giebel, Gregor\",\"orcid\":\"0000-0002-4453-8756\"},{\"family\":\"Draxl\",\"given\":\"Caroline\",\"name\":\"Draxl, Caroline\",\"orcid\":\"0000-0001-5532-6268\"},{\"family\":\"Frank\",\"given\":\"Helmut\",\"name\":\"Frank, Helmut\"},{\"family\":\"Zack\",\"given\":\"John\",\"name\":\"Zack, John\"},{\"family\":\"Browell\",\"given\":\"Jethro\",\"name\":\"Browell, Jethro\"},{\"family\":\"Möhrlen\",\"given\":\"Corinna\",\"name\":\"Möhrlen, Corinna\"},{\"family\":\"Kariniotakis\",\"given\":\"George\",\"name\":\"Kariniotakis, George\",\"orcid\":\"0000-0002-5261-0172\"},{\"family\":\"Bessa\",\"given\":\"Ricardo\",\"name\":\"Bessa, Ricardo\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5194/egusphere-egu22-7926"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5194/egusphere-egu22-7926"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-03-28"
+    },
+    {
+      "key": "publisher",
+      "value": "Copernicus GmbH"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "preprint"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5194/egusphere-egu22-7926"
+    },
+    {
+      "key": "source_key",
+      "value": "2022-03-27T23:39:56Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.5194/egusphere-egu22-7926"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.5194/egusphere-egu22-7926\",\"https://meetingorganizer.copernicus.org/EGU22/EGU22-7926.html\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-5194-egusphere-egu22-7926",
+  "notes": "<p>&amp;lt;p&amp;gt;The last 6 years, the International Energy Agency (IEA) Wind Task 36 &amp;amp;#8220;Forecasting for Wind Energy&amp;amp;#8221; has provided forecasting stakeholders (weather institutes, forecast service providers, end users and academics) a platform to discuss challenges and benefits of forecasting for wind power. These discussions have led to a number of activities and initiatives to overcome challenges and to broadcast the benefits of forecasting. Among the major outputs are an information portal with links to free data, a collection of use cases for probabilistic forecasts, and the IEA Recommended Practice on Forecast Solution Selection, including 4 chapters dealing with the (1) solution selection process, (2) benchmarks and trials, (3) verification process and &amp;amp;#160;use of online measurements from wind farms for real-time forecasting applications.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;amp;#160;In the future, we will no longer &amp;amp;#8220;integrate&amp;amp;#8221; wind and solar into existing power systems, but instead are wind and solar going to be the backbone of our power systems.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;To address those challenges in an integrated fashion, the IEA Task for Forecasting under the IEA Wind Technology Collaboration Programme (TCP) relaunched with a new Task number (51) and a new work program. The work packages (WPs) are still structured according to stakeholder topics: WP1 deals with weather forecasting, and mainly addresses meteorologists, WP2 deals with the conversion of the weather feeds to the application specific variables such as wind power and addresses forecast vendors, and WP3 deals with the applications and how to get most value out of the forecasts, and therefore addresses the forecast users, including recent advances in data science and digitalisation. However, many of the topics the new Task takes up are cross-cutting, and are therefore now &amp;amp;#160;Work Streams (WS):&amp;lt;/p&amp;gt;&amp;lt;ul&amp;gt;&amp;lt;li&amp;gt;Atmospheric physics and modelling (lead by WP1)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;Airborne Wind Energy Systems (WP1)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;Seasonal forecasting (WP1)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;State of the Art for energy system forecasting (WP2)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;Forecasting for underserved areas (WP2)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;Minute scale forecasting (WP2)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;Uncertainty / probabilistic forecasting (WP3)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;Decision making under uncertainty (WP3)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;Extreme power system events (WP3)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;Data science and artificial intelligence (WP3)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;Privacy, data markets and sharing (WP3)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;Value of forecasting (WP3)&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;Forecasting in the design phase (WP3)&amp;lt;/li&amp;gt; &amp;lt;/ul&amp;gt;&amp;lt;p&amp;gt;Most of these work streams require collaboration, and therefore have dedicated partners in other IEA Wind Tasks, or in IEA Tasks outside of the Wind TCP. Task 51 will therefore collaborate with IEA Wind Tasks 32, 44, 48 and 50, &amp;amp;#160;IEA PVPS Task 16, IEA Hydro, the IEA Hydrogen TCP, IEA Bioenergy Task 44 &amp;amp;#160;and WMO.&amp;amp;#160;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;A major activity of Task 51 will be four public workshops in the next four summers, starting with a workshop on the State of the Art and Research Gaps in 2022, on seasonal forecasting with a special emphasis on hydro power and storage in 2023, &amp;amp;#160;on minute scale forecasting in 2024, and on extreme power system events in 2025. &amp;amp;#160;We keep the community updated on events, new publications and other relevant information on our website ieawindforecasting.dk and via LinkedIn and Research gate.&amp;lt;/p&amp;gt;</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Forecasting for the Weather Driven Energy System &#8211; The New IEA Wind Task 51",
+  "url": "https://doi.org/10.5194/egusphere-egu22-7926"
+}

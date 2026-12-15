@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Trevisi\",\"given\":\"Filippo\",\"name\":\"Trevisi, Filippo\"},{\"family\":\"Croce\",\"given\":\"Alessandro\",\"name\":\"Croce, Alessandro\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics: Conference Series"
+    },
+    {
+      "key": "doi",
+      "value": "10.1088/1742-6596/2767/7/072014"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1088/1742-6596/2767/7/072014"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-48\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-48, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-06-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1088/1742-6596/2767/7/072014"
+    },
+    {
+      "key": "source_key",
+      "value": "ed00081fd3bc2c6d~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1088/1742-6596/2767/7/072014"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1088/1742-6596/2767/7/072014\",\"https://iea-wind.org/task48/t48-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-48"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-1088-1742-6596-2767-7-072014",
+  "notes": "Abstract\n               Windplanes (i.e. Fly-Gen airborne wind energy systems) harvest wind power via the turbines placed on the tethered wing, which flies crosswind trajectories. In this paper, the optimal design of windplanes is investigated with simplified models, enabling an intuitive understanding of their physical characteristics. The windplane is then idealized as a point mass flying circular fully crosswind trajectories. If the gravity is neglected, the dynamic problem is axial symmetric and the solution is steady. The generated power can be expressed in non-dimensional form by normalizing it with the wind power passing by a disk with radius the wingspan. Since the reference area is taken to be a function of just the wingspan, looking for the design which maximizes this power coefficient addresses the question ”Given a wingspan, which design maximizes power?”. This is different from the literature, where the design problem is formulated per wing area and not per wingspan. The optimal designs have a finite aspect ratio and operate at the maximum lift-to-drag ratio of the airfoil. Airfoils maximizing the lift-to-drag ratio are then optimal for windplanes. If gravity is included in the model, gravitational potential energy is being exchanged over one revolution. Since this exchange comes with an associated efficiency, the plane mass and the related trajectory radius are designed to reduce the potential energy fluctuating over the loop. However, for decreasing turning radii, the available wind power decreases because the windplane sweeps a lower area. For these two conflicting reasons, the optimal mass is finite.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.1088/1742-6596/2767/7/072014"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Given a wingspan, which windplane design maximizes power?",
+  "url": "https://doi.org/10.1088/1742-6596/2767/7/072014"
+}

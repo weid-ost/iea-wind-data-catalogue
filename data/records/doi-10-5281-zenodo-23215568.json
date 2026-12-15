@@ -1,0 +1,111 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"University College Cork\",\"family\":\"Coughlan\",\"given\":\"Katherine\",\"name\":\"Coughlan, Katherine\",\"orcid\":\"0009-0008-1511-8470\"},{\"affiliation\":\"University College Cork\",\"family\":\"Devoy McAuliffe\",\"given\":\"Fiona\",\"name\":\"Devoy McAuliffe, Fiona\",\"orcid\":\"0000-0001-6602-9883\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.23215568"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.23215568"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:19Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-10-07"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.23215569\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.23215568"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-10-07T14:38:31Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.23215568"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23215568\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-23215568",
+  "notes": "This report has been prepared by the IDEA-IRL (the Integrated Design of Floating Wind Arrays –Ireland) project team as the third deliverable for Work Package-2 (WP2). WP2 focuses on the design,logistics and cost modelling of the reference floating wind farms, with each reference farm designedto suit the metocean and ground conditions at one of the reference sites identified and described inprevious project reports [1]. Part A of this report (WP2-D2A) [2] provides the engineering design ofthe reference farms, while this report (WP2-D2B) provides the cost and logistics modelling for thesites.\n\nThis report presents a cost, logistics, and energy analysis of seven 1 GW reference floating offshorewind farms across four sites: M5, Kinsale, and Moneypoint in Ireland, and Ulsan in South Korea. Theanalysis considers different farm capacities and configurations, including a phased development atM5 (200 MW initially, growing to 800 MW), and low- and high-density layouts at Moneypoint. Part Aof this report included the design of moorings, anchors, dynamic cables, array layouts, and interarraycabling. All reference farms consider the IEA Wind 15 MW reference wind turbine [3], and usethe VolturnUS-S semisubmersible platform [4] with the exception of Ulsan, which uses the IDEA-IRLTension Leg Platform (TLP).",
+  "owner_org": "zenodo-community",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Definition of the IDEA-IRL Reference Floating Wind Farm Designs, Part B: Cost and Logistics",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.23215568"
+}

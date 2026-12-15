@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.6,
+    "page_kind": 0.6,
+    "records": 0.6
+  },
+  "content_sha256": "f2f6075c8b3fac3d0b3cf6088c9520c05535559d8855b8c197b93c20cf911f9d",
+  "extracted_at": "2026-12-15T11:47:16Z",
+  "fields": {
+    "confidence": 0.6,
+    "is_record_bearing": false,
+    "notes": "Page is the Task 60 publications section, but the extracted main content contains only an intro line and contact details. No individual publication entries, titles, or DOIs are present, and KNOWN_DOIS is empty.",
+    "page_kind": "publication-list",
+    "records": []
+  },
+  "key": "f3a52a9154cfa177113cc5ac3c0fbea18534331b6c17b5d5586d99719429eaf9",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

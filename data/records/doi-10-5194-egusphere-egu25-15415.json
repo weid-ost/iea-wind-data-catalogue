@@ -1,0 +1,99 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Tilg\",\"given\":\"Anna-Maria\",\"name\":\"Tilg, Anna-Maria\",\"orcid\":\"0000-0003-1702-8002\"},{\"family\":\"Schicker\",\"given\":\"Irene\",\"name\":\"Schicker, Irene\",\"orcid\":\"0000-0001-6401-2412\"},{\"family\":\"Strauss\",\"given\":\"Lukas\",\"name\":\"Strauss, Lukas\"},{\"family\":\"Mader\",\"given\":\"Florian\",\"name\":\"Mader, Florian\"},{\"family\":\"Niederl\",\"given\":\"Alexander\",\"name\":\"Niederl, Alexander\"},{\"family\":\"Messner\",\"given\":\"Jakob\",\"name\":\"Messner, Jakob\"},{\"family\":\"Möhrlen\",\"given\":\"Corinna\",\"name\":\"Möhrlen, Corinna\",\"orcid\":\"0000-0002-8842-1533\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5194/egusphere-egu25-15415"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5194/egusphere-egu25-15415"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2025-03-15"
+    },
+    {
+      "key": "publisher",
+      "value": "Copernicus GmbH"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "preprint"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5194/egusphere-egu25-15415"
+    },
+    {
+      "key": "source_key",
+      "value": "2025-03-15T03:28:20Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.5194/egusphere-egu25-15415"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.5194/egusphere-egu25-15415\",\"https://meetingorganizer.copernicus.org/EGU25/EGU25-15415.html\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-5194-egusphere-egu25-15415",
+  "notes": "<p>This work presents key findings from the first Austrian workshop of IEA Wind TCP Task 51 on \"Forecasting for the Weather-Driven Energy System\", which brought together 120 participants from over 50 organizations. Through structured stakeholder engagement, the workshop revealed critical priorities for advancing renewable energy forecasting in complex terrain.Results highlight the continued dominance of day-ahead forecasting (56% of respondents), while identifying growing needs in extreme weather prediction (85% concerned) and artificial intelligence integration (rated 4.35/5 in importance). On the other hand, a number of gaps were identified related to the awareness of extremes and uncertainty and the knowledge and implementation status of such forecast tools. The Alpine context presents unique challenges, where complex terrain and cross-border power flows create specific forecasting requirements. Based on stakeholder feedback, two follow-up workshops will be organised focusing on extreme events and integrated forecasting solutions.This study provides concrete guidance for developing next-generation forecasting systems and demonstrates the value of structured stakeholder engagement in shaping forecasting solutions for the energy transition.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "The IEA Wind TCP Task 51 Austria - Stakeholder interaction and priorities for forecasts",
+  "url": "https://doi.org/10.5194/egusphere-egu25-15415"
+}

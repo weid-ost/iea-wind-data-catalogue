@@ -1,0 +1,143 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Technical\",\"name\":\"Nikola Vasiljevic\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"Tech\",\"name\":\"Michael Courtney\"}]"
+    },
+    {
+      "key": "container",
+      "value": "WindEurope Resource Assessment Workshop"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.1441177"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:54Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.1441177"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-32\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through community:ieawindtask32, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:54Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-sa-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2017-03-16"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.1441177\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "other"
+    },
+    {
+      "key": "resource_type",
+      "value": "presentation"
+    },
+    {
+      "key": "source_id",
+      "value": "1441178"
+    },
+    {
+      "key": "source_key",
+      "value": "24@10.5281/zenodo.1441178~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/1441178"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/1441178\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-32"
+    }
+  ],
+  "license_id": "cc-by-sa",
+  "name": "doi-10-5281-zenodo-1441177",
+  "notes": "<p>In this presentation the accuracy in retrieving horizontal wind speed and wind direction using a dual-Doppler lidar system will be described. First, the line of sight wind speed uncertainty is described followed by the detailed description of the various sources of errors in laser beam pointing with a particular focus on static errors. A methodology for assessing static pointing errors is presented accompanied with results from the method implementation. Afterwards, mathematical relations for the horizontal wind speed and wind direction uncertainties are derived. For the end, the derived mathematical relations are implemented for the uncertainty assessment of the dual-Doppler retrievals of near-shore winds that took place during the RUNE experiment.</p>",
+  "owner_org": "zenodo-community",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "PPT.pdf",
+      "url": "https://zenodo.org/records/1441178/files/PPT.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "dual-doppler-uncertainty"
+    },
+    {
+      "name": "uncertainty"
+    },
+    {
+      "name": "wind-lidar"
+    }
+  ],
+  "title": "Accuracy of dual-Doppler lidar retrievals of near-shore winds",
+  "url": "https://zenodo.org/records/1441178"
+}

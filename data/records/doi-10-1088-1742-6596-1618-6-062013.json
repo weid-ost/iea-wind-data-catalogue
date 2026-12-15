@@ -1,0 +1,111 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Barber\",\"given\":\"S\",\"name\":\"Barber, S\"},{\"family\":\"Buehler\",\"given\":\"M\",\"name\":\"Buehler, M\"},{\"family\":\"Nordborg\",\"given\":\"H\",\"name\":\"Nordborg, H\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics: Conference Series"
+    },
+    {
+      "key": "doi",
+      "value": "10.1088/1742-6596/1618/6/062013"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1088/1742-6596/1618/6/062013"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-09-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1088/1742-6596/1618/6/062013"
+    },
+    {
+      "key": "source_key",
+      "value": "2022-01-13T13:23:12Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1088/1742-6596/1618/6/062013"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1088/1742-6596/1618/6/062013\",\"https://iopscience.iop.org/article/10.1088/1742-6596/1618/6/062013\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "cc-by",
+  "name": "doi-10-1088-1742-6596-1618-6-062013",
+  "notes": "Abstract <p>In wind energy, the accuracy of the estimation of the wind resource has an enormous effect on the expected rate of return of a project. For a given project, the modeller is faced with a difficult choice of a wide range of simulation tools with varying accuracies and costs. In previous work, a new method for estimating the skill and cost scores of different wind modelling tools for a given project has been developed. Although this method worked well, it was shown that further studies are required for a wide range of input conditions and project types in order to develop project-specific transfer functions between the predicted and actual cost and skill scores. In this paper therefore, a new simulation challenge is designed with the goal of collecting comparison metrics data regarding the skill and cost scores of a range of different simulation tools for a complex terrain site, both before and after carrying out the simulations. The complex terrain site Perdigao is chosen for the challenge, due to the volume and quality of available measurement data and the complexity of the terrain. An initial data analysis and WAsP simulations allow mast 29 to be chosen for the input data and masts 7, 10, 20, 22, 25, 27, 34 and 37 for the validation data. The WAsP simulations are compared to previous WRF simulations and are found to capture the main features of the flow over the two ridges. The wind acceleration over the two ridges and the resulting maximum wind speeds at the peak of the ridges as well as the reduced velocity regions in the valley between the ridges are well captured. However, smaller-scale features such as small areas of separated flow seen in the WRF simulations cannot be captured by WAsP. This choice of mast for the challenge will therefore allow the capabilities of different tools for calculating flow in separated regions as well as on top of hills to be assessed.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "IEA Wind Task 31: Design of a new comparison metrics simulation challenge for wind resource assessment in complex terrain Stage 1",
+  "url": "https://doi.org/10.1088/1742-6596/1618/6/062013"
+}

@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Dvorak\",\"given\":\"O\",\"name\":\"Dvorak, O\"},{\"family\":\"Bohan\",\"given\":\"G\",\"name\":\"Bohan, G\"},{\"family\":\"Incecik\",\"given\":\"A\",\"name\":\"Incecik, A\"},{\"family\":\"Ingram\",\"given\":\"D\",\"name\":\"Ingram, D\"},{\"family\":\"Ashton\",\"given\":\"I\",\"name\":\"Ashton, I\"},{\"family\":\"Konovessis\",\"given\":\"D\",\"name\":\"Konovessis, D\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics: Conference Series"
+    },
+    {
+      "key": "doi",
+      "value": "10.1088/1742-6596/2875/1/012048"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1088/1742-6596/2875/1/012048"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-49\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-49, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-11-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1088/1742-6596/2875/1/012048"
+    },
+    {
+      "key": "source_key",
+      "value": "b8a40cf359a2b215~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1088/1742-6596/2875/1/012048"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1088/1742-6596/2875/1/012048\",\"https://iea-wind.org/task49/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-49"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-1088-1742-6596-2875-1-012048",
+  "notes": "Abstract\n               The International Energy Agency (IEA) Wind Task 49 aims to accelerate the commercialisation of floating wind. Work package 4 of the task analyses and incorporates the views of key stakeholders to ensure the Task is aligned with industrial needs. Work package 4 is broadly split into innovation management and marine spatial planning (MSP). The innovation management section evaluates the potential social, environmental and economic impact of floating wind innovations by surveying a multidisciplinary group of stakeholders to ask them to compare the potential impact of identified innovations. The survey results will inform a scored ranking of floating wind innovations, and the future research directions for the Task. In the MSP section representatives from partner countries are interviewed to assess their domestic offshore wind sector and discuss the approach the country has taken to MSP, with a focus on floating wind. The other explored parameters include MSP regulations, offshore wind policy and targets, supply chain capabilities, and environmental and fisheries impact assessments. A synthesis of what stakeholders perceive as impactful innovation, and an understanding of the direction of the industry and policy can be built from the two parts. This paper describes the methodology used to create this synthesis and findings from the first year of work are shared.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.1088/1742-6596/2875/1/012048"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Floating offshore wind – an overview of marine spatial planning and the needs of the industry",
+  "url": "https://doi.org/10.1088/1742-6596/2875/1/012048"
+}

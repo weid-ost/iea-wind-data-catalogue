@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Yildirim\",\"given\":\"Büsra\",\"name\":\"Yildirim, Büsra\",\"orcid\":\"0000-0003-1204-9066\"},{\"family\":\"Kamidelivand\",\"given\":\"Mitra\",\"name\":\"Kamidelivand, Mitra\"},{\"family\":\"Dimitrov\",\"given\":\"Nikolay\",\"name\":\"Dimitrov, Nikolay\",\"orcid\":\"0000-0003-1325-4512\"},{\"family\":\"Kolios\",\"given\":\"Athanasios\",\"name\":\"Kolios, Athanasios\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energy Reports"
+    },
+    {
+      "key": "doi",
+      "value": "10.1016/j.egyr.2026.109072"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1016/j.egyr.2026.109072"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-49\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title and task-page:task-49, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-06"
+    },
+    {
+      "key": "publisher",
+      "value": "Elsevier BV"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1016/j.egyr.2026.109072"
+    },
+    {
+      "key": "source_key",
+      "value": "b8a40cf359a2b215~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1016/j.egyr.2026.109072"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1016/j.egyr.2026.109072\",\"https://iea-wind.org/task49/\",\"https://linkinghub.elsevier.com/retrieve/pii/S2352484726000417\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-49"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-1016-j-egyr-2026-109072",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.1016/j.egyr.2026.109072"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Failure mode risk prioritization for floating wind turbines: An expert-based FMEA framework from IEA wind task 49",
+  "url": "https://doi.org/10.1016/j.egyr.2026.109072"
+}

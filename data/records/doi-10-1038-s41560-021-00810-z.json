@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\",\"orcid\":\"0000-0002-2540-1092\"},{\"family\":\"Rand\",\"given\":\"Joseph\",\"name\":\"Rand, Joseph\"},{\"family\":\"Seel\",\"given\":\"Joachim\",\"name\":\"Seel, Joachim\"},{\"family\":\"Beiter\",\"given\":\"Philipp\",\"name\":\"Beiter, Philipp\",\"orcid\":\"0000-0002-9339-7398\"},{\"family\":\"Baker\",\"given\":\"Erin\",\"name\":\"Baker, Erin\",\"orcid\":\"0000-0002-4139-9930\"},{\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\"},{\"family\":\"Gilman\",\"given\":\"Patrick\",\"name\":\"Gilman, Patrick\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Nature Energy"
+    },
+    {
+      "key": "doi",
+      "value": "10.1038/s41560-021-00810-z"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1038/s41560-021-00810-z"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-53\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-53, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2021-04-15"
+    },
+    {
+      "key": "publisher",
+      "value": "Springer Science and Business Media LLC"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1038/s41560-021-00810-z"
+    },
+    {
+      "key": "source_key",
+      "value": "8384c8d3523c2aaa~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1038/s41560-021-00810-z"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1038/s41560-021-00810-z\",\"https://iea-wind.org/task53/task-53-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-53"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1038-s41560-021-00810-z",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.1038/s41560-021-00810-z"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Expert elicitation survey predicts 37% to 49% declines in wind energy costs by 2050",
+  "url": "https://doi.org/10.1038/s41560-021-00810-z"
+}

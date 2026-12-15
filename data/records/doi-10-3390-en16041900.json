@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Systems Control and Optimization Laboratory, Department of Microsystems Engineering, University of Freiburg, 79110 Freiburg, Germany\",\"family\":\"De Schutter\",\"given\":\"Jochem\",\"name\":\"De Schutter, Jochem\",\"orcid\":\"0000-0003-1726-0848\"},{\"affiliation\":\"Systems Control and Optimization Laboratory, Department of Microsystems Engineering, University of Freiburg, 79110 Freiburg, Germany\",\"family\":\"Leuthold\",\"given\":\"Rachel\",\"name\":\"Leuthold, Rachel\"},{\"affiliation\":\"Kiteswarms GmbH, 79379 Müllheim, Germany\",\"family\":\"Bronnenmeyer\",\"given\":\"Thilo\",\"name\":\"Bronnenmeyer, Thilo\"},{\"affiliation\":\"Department of Electrical Engineering, Chalmers University of Technology, 412 96 Göteborg, Sweden\",\"family\":\"Malz\",\"given\":\"Elena\",\"name\":\"Malz, Elena\"},{\"affiliation\":\"Department of Engineering Cybernetics, Norwegian University of Science and Technology, 7034 Trondheim, Norway\",\"family\":\"Gros\",\"given\":\"Sebastien\",\"name\":\"Gros, Sebastien\"},{\"affiliation\":\"Systems Control and Optimization Laboratory, Department of Microsystems Engineering, University of Freiburg, 79110 Freiburg, Germany\",\"family\":\"Diehl\",\"given\":\"Moritz\",\"name\":\"Diehl, Moritz\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energies"
+    },
+    {
+      "key": "doi",
+      "value": "10.3390/en16041900"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.3390/en16041900"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-48\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-48, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2023-02-14"
+    },
+    {
+      "key": "publisher",
+      "value": "MDPI AG"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.3390/en16041900"
+    },
+    {
+      "key": "source_key",
+      "value": "ed00081fd3bc2c6d~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.3390/en16041900"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.3390/en16041900\",\"https://iea-wind.org/task48/t48-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-48"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-3390-en16041900",
+  "notes": "In this paper, we present AWEbox, a Python toolbox for modeling and optimal control of multi-aircraft systems for airborne wind energy (AWE). AWEbox provides an implementation of optimization-friendly multi-aircraft AWE dynamics for a wide range of system architectures and modeling options. It automatically formulates typical AWE optimal control problems based on these models, and finds a numerical solution in a reliable and efficient fashion. To obtain a high level of reliability and efficiency, the toolbox implements different homotopy methods for initial guess refinement. The first type of method produces a feasible initial guess from an analytic initial guess based on user-provided parameters. The second type implements a warm-start procedure for parametric sweeps. We investigate the software performance in two different case studies. In the first case study, we solve a single-aircraft reference problem for a large number of different initial guesses. The homotopy methods reduce the expected computation time by a factor of 1.7 and the peak computation time by a factor of eight, compared to when no homotopy is applied. Overall, the CPU timings are competitive with the timings reported in the literature. When the user initialization draws on expert a priori knowledge, homotopies do not increase expected performance, but the peak CPU time is still reduced by a factor of 5.5. In the second case study, a power curve for a dual-aircraft lift-mode AWE system is computed using the two different homotopy types for initial guess refinement. On average, the second homotopy type, which is tailored for parametric sweeps, outperforms the first type in terms of CPU time by a factor of three. In conclusion, AWEbox provides an open-source implementation of efficient and reliable optimal control methods that both control experts and non-expert AWE developers can benefit from.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.3390/en16041900"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "AWEbox: An Optimal Control Framework for Single- and Multi-Aircraft Airborne Wind Energy Systems",
+  "url": "https://doi.org/10.3390/en16041900"
+}

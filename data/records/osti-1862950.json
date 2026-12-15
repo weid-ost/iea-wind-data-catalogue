@@ -1,0 +1,129 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Gill, Elizabeth\"},{\"name\":\"Rand, Joseph\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:39:43Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "osti|1862950"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-28\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:39:43Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-04-07"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1862950\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/BR-5000-82428\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/BR-5000-82428"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "1862950"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-03-03T08:34:46Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1862950"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1862950\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-28"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "osti-1862950",
+  "notes": "Wind energy social science research historically focused on the social acceptance of wind energy development. Research in this field is robust, and scholars have identified drivers influencing attitudes and acceptance. The criteria defining the opposition of wind energy, and their costs, although related, are less well understood. This gap in research includes the costs of delayed and failed projects to communities and developers. The International Energy Agency (IEA) Wind Task 28 - The Social Science of Wind Energy Acceptance outlined a work package to help answer that question. The first deliverable for IEA Wind Task 28, Work Package 2, was an annotated bibliography that identified key pieces of literature that quantify the costs of opposition to wind projects. Although there is a robust wind social acceptance literature, our efforts highlighted that there has been little research directly quantifying the cost of opposition, engagement, delays, and failures. To directly summarize the appropriate literature and provide context for potential future work, the literature review ranged from directly relevant articles to works providing context and valuable information for our research objective in the future. This associated deliverable, a briefing document summarizing the outcomes of our literature search, is meant to guide future research on opposition to wind energy for IEA Task 28 and beyond.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1862950"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "opposition"
+    },
+    {
+      "name": "social-acceptance"
+    },
+    {
+      "name": "stakeholder-energy"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "Understanding Costs Associated with Wind Energy Opposition and Stakeholder Engagement",
+  "url": "https://www.osti.gov/biblio/1862950"
+}

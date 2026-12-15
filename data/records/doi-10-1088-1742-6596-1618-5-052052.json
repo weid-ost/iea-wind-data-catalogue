@@ -1,0 +1,147 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Rinker\",\"given\":\"Jennifer\",\"name\":\"Rinker, Jennifer\"},{\"family\":\"Gaertner\",\"given\":\"Evan\",\"name\":\"Gaertner, Evan\"},{\"family\":\"Zahle\",\"given\":\"Frederik\",\"name\":\"Zahle, Frederik\"},{\"family\":\"Skrzypiński\",\"given\":\"Witold\",\"name\":\"Skrzypiński, Witold\"},{\"family\":\"Abbas\",\"given\":\"Nikhar\",\"name\":\"Abbas, Nikhar\"},{\"family\":\"Bredmose\",\"given\":\"Henrik\",\"name\":\"Bredmose, Henrik\"},{\"family\":\"Barter\",\"given\":\"Garrett\",\"name\":\"Barter, Garrett\"},{\"family\":\"Dykes\",\"given\":\"Katherine\",\"name\":\"Dykes, Katherine\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics: Conference Series"
+    },
+    {
+      "key": "doi",
+      "value": "10.1088/1742-6596/1618/5/052052"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:33Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1088/1742-6596/1618/5/052052"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:39:36Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-09-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1665810\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/JA-5000-77106\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1665810\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/JA-5000-77106"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "1665810"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-08-21T12:48:27Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1665810"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1665810\",\"https://www.osti.gov/pages/biblio/1665810\",\"https://doi.org/10.1088/1742-6596/1618/5/052052\",\"https://iopscience.iop.org/article/10.1088/1742-6596/1618/5/052052\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "cc-by",
+  "name": "doi-10-1088-1742-6596-1618-5-052052",
+  "notes": "Abstract <p>Reference wind turbines (RWTs) that reflect the state-of-the-art of current wind energy technology are necessary in order to properly evaluate innovative methods in wind turbine design and evaluation. The International Energy Agency (IEA) Wind Technology Collaboration Platform (TCP) Task 37 has recently developed a new RWT geared towards offshore floating-foundation applications: the IEA Wind 15 MW. The model has been implemented in two aeroelastic codes, OpenFAST and HAWC2, based on an underlying common ontology. However, these toolchains result in slightly different structural parameters, and the two codes utilise different structural models. Thus, to increase the utility of the model, it is necessary to compare the aeroelastic responses. This paper compares aeroelastic loads calculated using different fidelities of the blade model in OpenFAST (ElastoDyn and BeamDyn) and HAWC2 (prismatic Timoshenko without torsion and Timoshenko with fully populated stiffness matrix), where both codes use the DTU Basic controller and the same turbulence boxes to reduce discrepancies. The aeroelastic responses to steady wind, step wind and turbulent wind (per IEC 61400-1 wind class IB) are considered. The results indicate a generally good agreement between the loads dominated by aerodynamic thrust and force, especially for the no-torsion blade models. Discrepancies were observed in other load channels, partially due to differences in the asymmetric loading of the rotor and partially due to differing closed-loop dynamics, and they will be the subject of future investigations.</p>",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1665810"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "code-comparison"
+    },
+    {
+      "name": "iea-wind-15-mw"
+    },
+    {
+      "name": "loads-analysis"
+    },
+    {
+      "name": "reference-turbine"
+    },
+    {
+      "name": "rwt"
+    }
+  ],
+  "title": "Comparison of loads from HAWC2 and OpenFAST for the IEA Wind 15 MW Reference Wind Turbine",
+  "url": "https://doi.org/10.1088/1742-6596/1618/5/052052"
+}

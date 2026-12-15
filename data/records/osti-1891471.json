@@ -1,0 +1,141 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Frew, Bethany\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:39:38Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "osti|1891471"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-25\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:39:38Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-10-03"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1891471\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/PR-5C00-80872\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/PR-5C00-80872"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "1891471"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-03-03T08:34:48Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1891471"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1891471\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-25"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "osti-1891471",
+  "notes": "This presentation will summarize ongoing activities in the IEA Wind TCT Task 25 as related to the Planning Work Package.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1891471"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "grid-integration"
+    },
+    {
+      "name": "operations"
+    },
+    {
+      "name": "planning"
+    },
+    {
+      "name": "power-transmission-and-distribution"
+    },
+    {
+      "name": "renewables"
+    },
+    {
+      "name": "stability"
+    },
+    {
+      "name": "wholesale-electricity-markets"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "Task 25 Summary Report: Design and Operation of Energy Systems with Large Amounts of Variable Generation; The Planning Challenge",
+  "url": "https://www.osti.gov/biblio/1891471"
+}

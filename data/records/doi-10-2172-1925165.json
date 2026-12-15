@@ -1,0 +1,137 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Ea Energy Analyses, Copenhagen (Denmark)\",\"family\":\"Riva\",\"given\":\"Alberto\",\"name\":\"Riva, Alberto\"},{\"affiliation\":\"Ea Energy Analyses, Copenhagen (Denmark)\",\"family\":\"Hethey\",\"given\":\"János\",\"name\":\"Hethey, János\"},{\"affiliation\":\"Ea Energy Analyses, Copenhagen (Denmark)\",\"family\":\"Eriksen\",\"given\":\"Peter\",\"name\":\"Eriksen, Peter\"},{\"affiliation\":\"Deutsche WindGuard GmbH, Varel (Germany)\",\"family\":\"Lüers\",\"given\":\"Silke\",\"name\":\"Lüers, Silke\"},{\"affiliation\":\"Sustainable Energy Authority of Ireland (SEAI), Dublin (Ireland)\",\"family\":\"Mak\",\"given\":\"Forest\",\"name\":\"Mak, Forest\"},{\"affiliation\":\"Sustainable Energy Authority of Ireland (SEAI), Dublin (Ireland)\",\"family\":\"Kalash\",\"given\":\"Shadi\",\"name\":\"Kalash, Shadi\"},{\"affiliation\":\"Norwegian Water Resources and Energy Directorate (NVE) (Norway)\",\"family\":\"Wold\",\"given\":\"Magnus\",\"name\":\"Wold, Magnus\"},{\"affiliation\":\"Swedish Energy Agency, Södermanland (Sweeden)\",\"family\":\"Bjärnstedt\",\"given\":\"Jonas\",\"name\":\"Bjärnstedt, Jonas\"},{\"affiliation\":\"Swedish Energy Agency, Södermanland (Sweeden)\",\"family\":\"Palmblad\",\"given\":\"Linus\",\"name\":\"Palmblad, Linus\"},{\"affiliation\":\"European Commission (Netherlands). Joint Research Centre (JRC)\",\"family\":\"Telsnig\",\"given\":\"Thomas\",\"name\":\"Telsnig, Thomas\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Stehly\",\"given\":\"Tyler\",\"name\":\"Stehly, Tyler\",\"orcid\":\"0000-0001-6352-6657\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States)\",\"family\":\"Rand\",\"given\":\"Joe\",\"name\":\"Rand, Joe\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States)\",\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\"},{\"affiliation\":\"Univ. of Tokyo (Japan)\",\"family\":\"Kikuchi\",\"given\":\"Yuka\",\"name\":\"Kikuchi, Yuka\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.2172/1925165"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:33Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.2172/1925165"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-26\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:39:33Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2023-02-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Office of Scientific and Technical Information (OSTI)"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1925165\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/TP-5000-81246\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/TP-5000-81246"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "technical-report"
+    },
+    {
+      "key": "source_id",
+      "value": "1925165"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-03-03T08:34:49Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1925165"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1925165\",\"https://doi.org/10.2172/1925165\",\"https://www.osti.gov/servlets/purl/1925165/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-26"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-2172-1925165",
+  "notes": "The Cost of Wind Energy represents an international collaboration dedicated to exploring the historical and future cost of wind energy in addition to the investigating the market value wind energy may provide. The countries that are currently represented by participating organizations in IEA Wind TCP Task 26 included in this report are Denmark, Germany, Ireland, Japan, Norway, Sweden, the European Union, and the United States. This manuscript documents technology and cost trends from 2008 through 2019 and discusses the trends from 2016 through 2019 that affected the cost of land-based wind energy within each country. The cost of wind energy during this period is compared with the market value of wind energy in the respective electricity market for each country.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1925165"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "cost-trends"
+    },
+    {
+      "name": "land-based-wind"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "IEA Wind TCP Task 26: Wind Technology, Cost, and Performance Trends for Denmark, Germany, Ireland, Japan, Norway, Sweden, the European Union, and the United States 2016-2019",
+  "url": "https://doi.org/10.2172/1925165"
+}
