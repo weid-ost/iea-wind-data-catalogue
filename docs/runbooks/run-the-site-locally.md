@@ -44,7 +44,7 @@ pinned; check `site/.nvmrc` or the `engines` field and match it.
 `npm run build` runs, in order: the token compile
 (`design/build-css.mjs` + the font sync), `astro build`, the token-discipline
 grep, the proof that the Zod gate still refuses fixture `x-08-ckan-invalid`,
-the URL check (`scripts/check-urls.mjs`) and the render check
+the URL check (`scripts/check-urls.mjs`) and the render-safety check
 (`scripts/check-render.mjs`). One command produces a complete, checked site.
 
 The URL check exists because the base path is the one thing on a project-site
@@ -53,9 +53,10 @@ contains `/iea-wind-data-catalogue`, so resolving a pathname against it with the
 leading slash stripped emits the prefix **twice**. That shipped once — every
 `<link rel="canonical">` pointed at a 404 — and neither the a11y gate nor the
 test suite caught it, because nothing on the site follows its
-own canonical link. The check now asserts that no built URL repeats the base
-segment and that every page's canonical is absolute and matches that page's own
-path.
+own canonical link. The check now asserts four things: that every record's
+`name` is unique and equals its filename stem, that no `<loc>` appears twice in
+`sitemap.xml`, that no built URL repeats the base segment, and that every page's
+canonical is absolute and matches that page's own path.
 
 Output: `site/dist/`.
 
@@ -67,8 +68,9 @@ npm run dev        # Astro dev server, hot reload
 npm run preview    # serve the built dist/ exactly as Pages will
 ```
 
-Search and the filters work the same under both: the search island filters
-the listing embedded in the page, with no index.
+Search and filters behave the same under `dev` and `preview`: the island
+filters the record set embedded in the page, with no index. Use `preview` to
+see `dist/` exactly as Pages will serve it.
 
 `npm run preview` is `scripts/serve.mjs`, a twenty-line static server, **not**
 `astro preview` — Astro 7's preview is a daemon that outlives the process that
@@ -78,9 +80,9 @@ started it, which is the wrong lifecycle for the a11y gate to drive.
 
 | URL | Why |
 |---|---|
-| `/` | the status card from `data/state/last-run.json`: `finished_at`, the pending backlog, each source a run had read and the latest could not, with the date it was last read, and each read in part. Past 45 days the card says how many, by your browser's clock |
+| `/` | the status card from `data/state/last-run.json`: `finished_at`, the pending backlog, each source a run had read and the latest could not, with the date it was last read, and each read in part. Past 45 days the card says how many, by your browser's clock. Below it, the catalogue itself: the search box, the filters and every listed record, newest first (filtering and pagination need JavaScript; without it the whole list shows) |
 | `/record/<slug>/` | a canonical record: provenance badges, task chips, source links, JSON-LD |
-| `/` | the search island: the query, the facets (Type grouped by kind), the live count, `?page=N` |
+| `/about/` | how it works, the Definitions from `vocabulary.yaml`, and the status table the card links to (`#status`) |
 | `/dev/components` | **the gallery** — every component in every fixture state |
 | `/catalog.jsonld`, `/sitemap.xml` | the machine-readable exports |
 
@@ -88,8 +90,9 @@ Note the base path: the site deploys to a GitHub Pages *project* site, so the
 local URLs are `http://localhost:4321/iea-wind-data-catalogue/…`. A custom
 domain is `SITE_BASE=/ SITE_URL=https://your.domain/ npm run build`.
 
-Records are loaded by **glob from `../records/*.json`**, so if the site shows
-nothing, run `make materialize` first ([[materialize-and-validate]]).
+Records are loaded by **glob from `../data/records/*.json`**, so if the home
+page says *Showing sample records*, run `make materialize` first
+([[materialize-and-validate]]).
 
 **Before the first harvest** `data/records/` is empty, and rather than build an empty
 site the catalogue falls back to `data/fixtures/rendering/` and says so on the
@@ -102,7 +105,7 @@ of the system.
 
 **The record boundary**
 
-- Records load via `glob({ pattern: '*.json', base: '../records' })` in
+- Records load via `glob({ pattern: '*.json', base: '../data/records' })` in
   `site/src/content.config.ts`.
 - **The Zod collection schema *is* the `validate-ckan-compat` gate**: slug
   rules, tag charset, licence register. A malformed record **fails the build**.
@@ -126,16 +129,19 @@ of the system.
 - `extras.iea_task` → task chips, display names resolved from `groups.yaml`.
 - Record URLs are `/record/<slug>/` where `<slug>` is `package.name` — stable
   across a retitle.
-- schema.org `Dataset` JSON-LD on every record page, present in the **built
-  HTML**, not injected by script.
+- schema.org JSON-LD on every record page, present in the **built HTML**, not
+  injected by script: `Dataset` for `dataset` and `model` records (the build
+  fails otherwise), the precise type for the rest (`src/schema-types.mjs`).
 
 **Search**
 
-- The search island on `/` filters the embedded listing in the browser, from
-  `data-*` attributes on each listed record. There is no index.
-- The facets: **task, type (grouped by kind), year, licence, source system,
-  institution, availability** ([[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]]
-  as amended by #57). A record shows one Type chip and one Type row.
+- The filters on `/` are built by `src/lib/facets.ts`: **task, type (grouped
+  by kind), year, licence, source, institution, availability**
+  ([[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]] as amended by
+  #57). `<search-island>` applies them in the browser to the record set
+  embedded in the page, from `data-*` attributes on each listed record; there
+  is no index. A facet with no values is not rendered. A record shows one Type
+  chip and one Type row.
 
 **The gallery**
 
@@ -165,9 +171,10 @@ make gates
 
 which runs `make test`, `make validate`, `make build-tokens`, and then
 `cd site && npm run gates`. `npm run gates` is the token-discipline grep, the
-`x-08` gate proof, the URL check, and `pa11y-ci` over the URL list in both
-themes ([[adr-0039-design-system]] §§7–8). It audits `dist/`, so **build
-first**.
+`x-08` gate proof, the URL check, the render-safety check, and `pa11y-ci` over
+the URL list in both themes ([[adr-0039-design-system]], *Accessibility is a
+gate, not advice* and *Token discipline and build order*). It audits `dist/`,
+so **build first**.
 
 ---
 

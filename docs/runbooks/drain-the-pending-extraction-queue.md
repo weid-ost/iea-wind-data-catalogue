@@ -11,24 +11,28 @@ last_executed: 2026-09-01
 # Runbook — drain the pending-extraction queue
 
 **Goal:** turn queued Tier-3 pages into committed cache entries, on your own
-machine, with whatever key you personally have.
+machine, signed in to the catalogue's Claude Console workspace (§2).
 **Governed by:** [[adr-0031-the-harvest-never-fails-on-llm-unavailability]],
 [[adr-0025-the-extraction-cache-is-committed]],
 [[adr-0030-llm-access-via-github-models]].
 
 ---
 
-## 0. Why this is a human-operated job
+## 0. Why a queue needs draining at all
 
-The delta is roughly fifteen pages a week. **That does not need to be
-automated.** CI runs Tier 1 deterministically, queues every Tier-3 cache miss
-into `data/state/pending-extraction.json`, and stops. Whenever someone cares —
-monthly, quarterly, never — they run this and commit the resulting cache.
+The delta is roughly fifteen pages a week. CI runs Tier 1 deterministically and
+sends each Tier-3 cache miss to Claude through Workload Identity Federation
+([[set-up-claude-federation]]), up to `MAX_EXTRACTIONS` calls a run. What it
+cannot extract it queues in `data/state/pending-extraction.json`, and the run
+succeeds: no credential (a fork, or the four `ANTHROPIC_*` repository variables
+unset), a refused token exchange, an outage, or the cap reached. Whenever
+someone cares — monthly, quarterly, never — they run this and commit the
+resulting cache.
 
-The LLM is therefore **a tool, not a system dependency**. Zero accounts attached
-to the project, permanently, under any provider's terms. Tier 1 keeps the
-catalogue current and automatic throughout; only new microsite records wait for
-someone to bother.
+The LLM is therefore **a tool, not a system dependency**. No key is stored; the
+project's only account is the Claude Console workspace its federation rule
+belongs to. Tier 1 keeps the catalogue current and automatic throughout; only
+the microsite records CI could not extract wait for someone to bother.
 
 **An unqueued backlog is not an incident.** It is a number on the homepage.
 
@@ -43,8 +47,8 @@ uv run python -m harvest report | python3 -m json.tool | grep -E 'pending_extrac
 deduped on `cache_key`.
 
 A sudden jump of hundreds means either a task site redesigned (invalidating its
-content hashes) or `PROMPT_VERSION` was bumped, which invalidates the whole
-cache deliberately. Both drain over weeks rather than in one pass, because
+content hashes) or `PROMPT_VERSION` was bumped, which invalidates every
+unpinned entry deliberately (§7). Both drain over weeks rather than in one pass, because
 `harvest.extract.MAX_EXTRACTIONS = 200` caps calls per run.
 
 ## 2. Sign in
@@ -135,8 +139,8 @@ implemented and covered by `tests/test_extract.py`:
 ## 4. Commit the cache
 
 ```sh
-git status --short cache state
-git add cache state records events
+git status --short data/cache data/state
+git add data/cache data/state data/records data/events
 git commit -m "extract: drain N pending Tier-3 extractions"
 ```
 
@@ -152,15 +156,18 @@ time. **Run it on your laptop, signed in as in §2**, not in CI:
 
 ```sh
 export HARVEST_LLM_TOKEN="$(ant auth print-credentials --access-token)"
-uv run python -m harvest extract --limit 3000
-git add cache && git commit -m "extract: initial Tier-3 backfill"
+HARVEST_MAX_EXTRACTIONS=3000 uv run python -m harvest extract --limit 3000
+git add data/cache data/state/pending-extraction.json && git commit -m "extract: initial Tier-3 backfill"
 ```
 
+`--limit` cannot exceed `MAX_EXTRACTIONS` (200): a drain makes at most that
+many calls unless `$HARVEST_MAX_EXTRACTIONS` raises it, as above.
+
 Budget **a few dollars once**. On `claude-haiku-5-5` ($0.10 / $0.50 per million
-tokens), a page of about 3,500 tokens in and up to 3,000 out (thinking
-included) costs well under a cent. Three thousand pages come to roughly $5,
-and today's queue of 17 pages to a few cents. Running it locally keeps it
-out of the weekly run's `MAX_EXTRACTIONS` cap, not out of the bill.
+tokens), a page of about 3,500 tokens in and typically under 3,000 out
+(thinking included; the ceiling is `MAX_OUTPUT_TOKENS`, 16,000) costs well
+under a cent. Three thousand pages come to roughly $5. Running it locally keeps
+it out of the weekly run, not out of the bill.
 
 After that, CI only ever handles a handful of pages a week.
 
@@ -181,21 +188,23 @@ the content hash no longer matches `pin_source_key` **the pin holds and a
 Check for held pins in the monthly read:
 
 ```sh
-uv run python -m harvest report | python3 -m json.tool | grep -A6 pin_notice
+uv run python -m harvest report | python3 -c 'import json, sys; [print(json.dumps(n, indent=2)) for n in json.load(sys.stdin)["notices"] if n.get("type") == "pin_notice"]'
 ```
 
 ## 7. Bumping the prompt
 
 `harvest.extract.PROMPT_VERSION` is part of the cache key. **Bump it on any
 prompt change** — that is what makes the invalidation deliberate and visible.
-Expect the entire cache to miss, expect `pending_extraction` to jump, and expect
+Expect every entry that is not pinned to miss (a pin is found by its URL and
+still served, §6), expect `pending_extraction` to jump, and expect
 the backlog to drain over several weeks at 200 calls per run. Say so in the
 commit message.
 
 ---
 
 **Last executed:** 2026-09-01. `uv run python -m harvest run --source ieawind
---max-records 5` harvested five records live from `iea-wind.org/task43/
+--max-records 5` (a flag removed in December 2026; `--max-changes` now caps
+writes, and every source is read in full) harvested five records live from `iea-wind.org/task43/
 t43-publications/` (every DOI resolved against DataCite; nothing came from the
 page), queued seven ambiguous pages, and reported `ok: true`. A second run was a
 clean no-op — `seen: 5, skipped_unchanged: 5, changed: 0`. `uv run python -m

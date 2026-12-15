@@ -28,7 +28,11 @@ URL — and every line carries the unabbreviated ``identity_key`` inside it.
    for :data:`~harvest.models.SET_VALUED_FIELDS`, which union.
 3. Effective value = source if the source provides one, else local; set-valued
    fields union both. A scalar the source has taken over is a **displacement**:
-   the local value is still in the log, and a notice is raised.
+   the local value is still in the log, and a notice is raised. Access is
+   weighed rather than composed (:mod:`harvest.access`), so a curator's
+   ``access_status`` is displaced, with the notice, exactly when the
+   repository's statement, the DOI registry's or an open licence published
+   for the work gives a different one (#64).
 4. ``withdrawn`` marks the record withdrawn. It is never deleted (ADR-0027).
 5. **Provenance follows the value shown** (#54). A scalar's provenance is the
    entry the winning system recorded for it, naming that system; a
@@ -46,6 +50,7 @@ from pathlib import Path
 from typing import Any, Iterable, Iterator, Sequence
 
 from harvest import config
+from harvest.access import displacing_evidence
 from harvest.identity import disambiguated_slug, slug_for_identity
 from harvest.models import (
     SET_VALUED_FIELDS,
@@ -766,9 +771,33 @@ def resolve(
         if key in SET_VALUED_FIELDS:
             effective[key] = _union(source_value, local_value)
             continue
+        if key == "access_status":
+            # Access is weighed when the record is materialised, not composed
+            # here (harvest.access, #55), so the composed source value is not
+            # what displaces a curator. The evidence the record shows does: the
+            # repository's statement, the DOI registry's, or an open licence
+            # published for the work, whichever system gave it. An
+            # access_status no rung reads is not evidence, so it leaves the
+            # curator's value standing and raises nothing (ADR-0038, #64).
+            displacing = displacing_evidence(
+                {system: block["source"] for system, block in by_system.items()}, local_value
+            )
+            if displacing is not None and displacing.provenance is not None:
+                notices.append(
+                    {
+                        "type": "displacement",
+                        "identity_key": identity_key,
+                        "field": key,
+                        "displaced_local_value": local_value,
+                        "source_value": displacing.status,
+                        "source_system": displacing.provenance.source_system,
+                        "basis": displacing.basis,
+                        "implicit": True,
+                    }
+                )
         if not _is_empty(source_value):
             effective[key] = source_value
-            if not _is_empty(local_value) and local_value != source_value:
+            if key != "access_status" and not _is_empty(local_value) and local_value != source_value:
                 notices.append(
                     {
                         "type": "displacement",

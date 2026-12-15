@@ -31,12 +31,18 @@ uv run python -m harvest run
 ```
 
 That performs the whole pipeline in one pass: harvest every enabled source →
-change detection → append events on change only → replay into `data/records/` →
-validate → write `data/state/last-run.json`.
+change detection → append events on change only → replay `data/annotations/`
+and check pins → replay into `data/records/` → validate → reconcile the
+iea-wind.org Task tables against the records → save
+`data/state/fetch-state.json` (only after a run that passed the gate) → write
+`data/state/last-run.json`.
 
-**Exit codes.** `0` means the run completed and the CKAN gate passed. `1` means
-the gate failed, and every violation is printed to stderr. An unreachable source
-does **not** fail the run — it is reported. That is deliberate
+**Exit codes.** `0` means the run completed and, unless `--no-materialize`
+skipped it, the CKAN gate passed. `1` means the gate failed, and every
+violation is printed to stderr, or the run itself failed: `harvest run:
+FAILED — …` on stderr, a `run_failed` notice and `ok: false`. Either way
+`last-run.json` is written. `2` is a usage error. An unreachable source does
+**not** fail the run — it is reported. That is deliberate
 ([[adr-0031-the-harvest-never-fails-on-llm-unavailability]]).
 
 ## 2. The cap on writes
@@ -50,7 +56,7 @@ carries no per-source cap.
 
 An unchanged record never counts against it. Changed records over the cap are
 read, counted as `deferred` in that source's entry in `last-run.json`, and
-named in a `changes_deferred` notice; they are still changed on the next run,
+counted again in a `changes_deferred` notice; they are still changed on the next run,
 which writes them. So the cap only ever spreads a large batch over several
 weekly runs, and nothing has to remember where a run stopped (fixture `x-26`).
 
@@ -76,15 +82,21 @@ scheduled run uses the default.
 ```sh
 uv run python -m harvest run --source zenodo                  # one source
 uv run python -m harvest run --source zenodo --source github  # repeatable
-uv run python -m harvest run --dry-run                        # harvest and report, append NO events
+uv run python -m harvest run --dry-run                        # harvest and report, append no scraped events
 uv run python -m harvest run --no-materialize                 # skip the replay into data/records/
-uv run python -m harvest run -v                               # debug logging
+uv run python -m harvest run --no-annotations                 # skip replaying data/annotations/ and the pin check
+uv run python -m harvest -v run                               # debug logging (-v goes before the verb)
 ```
 
 `--dry-run` is the safe first move against a source you have just changed: it
-exercises `harvest()` and `map()`, counts what *would* change, and writes
-nothing to `data/events/`. It still writes `data/state/last-run.json`, because that file is
-written on every run without exception.
+exercises `harvest()` and `map()`, counts what *would* change, appends no
+`scraped` events and saves no fetch state. It is not a run that writes
+nothing. It still replays `data/annotations/` and checks pins, which append
+`annotated` and `pin_notice` events when there is something to append, and
+still rewrites `data/records/`. Add `--no-annotations --no-materialize` to keep
+both `data/events/` and `data/records/` as they are. It always writes
+`data/state/last-run.json`, because that file is written on every run without
+exception.
 
 ## 4. Read the report
 
@@ -97,7 +109,7 @@ Prints `data/state/last-run.json`. What to look at, in order:
 | Field | Means |
 |---|---|
 | `ok` | did the CKAN gate pass |
-| `sources.<name>.implemented` | `false` = the adapter is still a stub. **All seven are now built, so this should never be `false`** — if it is, an adapter module has regressed to carrying its `_TODO` marker |
+| `sources.<name>.implemented` | `false` = its `harvest()` raised `NotImplementedError`, or its module failed to import (`no adapter registered for source …` in `errors`; the import error is in the log). **All seven are built, so this should never be `false`** |
 | `sources.<name>.reachable` | `false` = network, auth wall, robots, or an exception; see `errors` |
 | `sources.<name>.read` / `unread` | `read-in-full`, `read-in-part` or `not-read` (#40). `unread` lists what a source that answered could not give: a failed page or query, or requests its host's time budget stopped. Read in part is not a failure; the next run asks for all of it again |
 | `sources.<name>.seen` / `changed` / `skipped_unchanged` | change detection working as designed: `seen` is everything the source lists |
@@ -105,7 +117,7 @@ Prints `data/state/last-run.json`. What to look at, in order:
 | `sources.<name>.not_modified` | records on pages that answered 304, served from what the last committed run kept (fixture `x-34`); counted in `seen` and `skipped_unchanged` too |
 | `unreachable_sources` | the sources not read this run |
 | `last_read` | when a run last read each source, carried from the report this one replaced; a run that is not `ok`, or a `--dry-run`, moves no date. The home page names each source a run had read and this one could not, with this date, and each read in part. A source absent here has never been read: only the About page's status table says so ("never"). Its status sentence links `run_url` (the Actions run; `null` locally) |
-| `notices` | displacement and pin notices — **this is the monthly curator read** |
+| `notices` | every notice the run raised, among them displacements (an access displacement also names the system and the basis of the value shown), pins, merge proposals, deferrals, rate limits, spent time budgets, sources read in part, unread pages, unresolved citations, Task-table shortfalls, queued extractions and a failed run — **this is the monthly curator read** |
 | `dropped_dois` | DOIs that failed resolve-or-drop. Never silent |
 | `unmapped_licenses` | the source said something the licence table did not recognise |
 | `cache.hits` / `misses` / `hit_rate` | pages that needed the model: a hit is one the committed cache answered, a miss one it could not, which then cost a model call or a queue entry. A page the patterns classify is neither (fixture `iea-17`) |
@@ -145,7 +157,9 @@ other sources harvest normally, and existing records are untouched.
 
 ## 5. Prove change detection works
 
-Run twice in a row. The second run must report `changed: 0` for every source and
+Run until no source reports `deferred` above 0 or `read-in-part` (a first run
+writes at most `max_changes` a source, and GitHub read without a token stops
+early), then once more. That run must report `changed: 0` for every source and
 leave `data/events/` byte-identical:
 
 ```sh
@@ -190,11 +204,12 @@ system — do not hammer it.
 
 | Symptom | Cause | Do |
 |---|---|---|
-| `not implemented: … is a stub` | that adapter has lost its implementation | a regression: every adapter is built. Check the module still lacks its `_TODO` marker |
+| `not implemented: …` | that adapter's `harvest()` raised `NotImplementedError` | a regression: every adapter is built |
+| `no adapter registered for source …` | the adapter module failed to import; the log has the error | a regression: fix the import |
 | `reachable: false` with an HTTP status | upstream down, rate limited, or robots-blocked | re-run later; the harvest is idempotent |
-| `reachable: false` with `SourceUnreachable: listing endpoint requires a token` | the WDH auth wall (fixture `wdh-07`) | correct degradation; nothing to fix |
+| `reachable: false` with `Wind Data Hub listing is not machine-readable without credentials …` | the WDH auth wall (fixture `wdh-07`); `$WDH_API_TOKEN` is unset | correct degradation; nothing to fix |
 | `map failed for <system>:<id>` | one record's payload broke `map()` | only that record is lost; capture it as a fixture and fix `map()` |
-| `slug collision: …` | two identities render to one slug | the `source_id` needs disambiguating, not the slugifier loosening |
+| `slug collision: …` | a hand-edited or renamed event log claims another identity's slug. Two harvested identities that render to one slug no longer collide: the second takes a disambiguated slug (site-07, `tests/test_events.py`) | fix the log file by hand; never loosen the slugifier |
 | `validate-ckan-compat: FAIL` | a record would be refused by CKAN | [[materialize-and-validate]] §4 |
 
 Nothing in this table should stop the run. If an exception escapes
@@ -203,7 +218,7 @@ Nothing in this table should stop the run. If an exception escapes
 ## 8. Committing a harvest
 
 ```sh
-git add events records state cache
+git add data/events data/records data/state data/cache
 git commit -m "harvest: <what changed>"
 ```
 

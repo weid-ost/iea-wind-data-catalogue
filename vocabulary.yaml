@@ -294,9 +294,10 @@ resource_types:
 # Availability. What stands between a reader and the files.
 #
 # Derived when a record is materialised, from the strongest evidence it carries
-# (harvest/access.py, ADR-0041 §3 as amended by #55): the repository that holds
-# the work, then the DOI registry, then a curator, then an open licence stated
-# for the work. Every record says which, in one sentence beside the value, and
+# (harvest/access.py, ADR-0041 §3 as amended by #55 and #64): the repository
+# that holds the work, then the DOI registry, then an open licence stated for
+# the work, then a curator, whose value is shown only where no source says
+# anything. Every record says which, in one sentence beside the value, and
 # the sentences use the terms "repository", "DOI registry", "curator" and "open
 # licence" defined under `terms` below. Nothing is ever inferred to be
 # restricted.
@@ -307,8 +308,9 @@ access_statuses:
     definition: >-
       Anyone can read it: no account, request or embargo stands between you and
       the files. The repository that holds the work or its DOI registry says
-      so, or a curator does, or the work carries an open licence, from which
-      the catalogue derives it. The record says which.
+      so, or the work carries an open licence, from which the catalogue derives
+      it, or, where no source says anything, a curator does. The record says
+      which.
 
   - name: restricted
     label: Restricted
@@ -422,9 +424,10 @@ terms:
     label: Curator
     definition: >-
       A person who looks after this catalogue. A curator can add to a record (a
-      Task, a note, a link, or an access status no source states) but never
-      edits what a source stated: where a source states a value, the source's
-      value is the one shown.
+      Task, a note, a link, or an access status where no source says anything)
+      but never edits what a source stated: where a source states a value, the
+      source's value is the one shown, and a curator who thinks it wrong adds a
+      note beside it.
 
   - name: open-licence
     label: Open licence

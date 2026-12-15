@@ -42,4 +42,5 @@ Branch names, issues, pull requests and other git conventions: `docs/git.md`. In
 - One adapter per source in `harvest/`; adapters own their source-key semantics and must degrade cleanly (fixture `wdh-07`).
 - Robots.txt respected; descriptive User-Agent with contact address; conditional GETs; metadata and links only, never mirrored files.
 - Every harvest change ships with its fixture; every component appears in the gallery.
+- Runbooks always reflect reality: a change that alters what a runbook in `docs/runbooks/` describes updates that runbook in the same change, and drift that is found is fixed, not noted.
 - The human manages human interactions; keep advice to the technical.

@@ -13,6 +13,28 @@ tags: [harvest, adapters, change-detection, backfill]
 
 ## Status
 
+> **Amended 2026-12-15 (#64): every piece of source evidence displaces a
+> curator's access status, an open licence included, and says so.** As #55
+> left it (below), a curator's `local.access_status` stood above an open
+> licence, and a statement from the repository or the registry displaced it
+> "([[adr-0038-source-metadata-is-never-updated-only-annotated]])". The code
+> did less: `resolve()` compared the curator's value with the composed
+> `source.access_status`, which a registry's rights statement is not, so
+> DataCite displaced a curator silently, and an `access_status` no rung reads
+> (GitHub's "open" for being public, DataCite's own before #55, a repository's
+> `unknown`) raised a notice while the curator's value was still shown.
+>
+> A licence published for the work is the source's word, as an access
+> statement is, so it displaces a curator too: under ADR-0038 a source value
+> displaces a local scalar, with a notice. A curator's value is shown only when
+> no source says anything (rung 4 below). A curator who thinks a source wrong
+> adds a curator note beside the value, which stays as the source gave it
+> (ADR-0038's second carve-out). `resolve()` raises the `displacement` notice
+> from the rungs that pick the value shown (`harvest.access.displacing_evidence`),
+> and the notice names that value, the system that gave it and the record's
+> basis. No committed annotation sets an access status, so no record changed.
+> Fixture `x-42`.
+
 > **Amended 2026-12-15 (#55): access is derived from the strongest evidence,
 > an open licence included.** This relitigates §3, which rejected inferring
 > open access from an open licence and kept the word "Unknown". The review
@@ -33,14 +55,16 @@ tags: [harvest, adapters, change-detection, backfill]
 >    `access_right`, OSTI's full text, the Wind Data Hub's access level (`api`);
 > 2. **stated by the DOI registry**: an `info:eu-repo` or COAR access term, or
 >    the words ("Open Access"), in DataCite's rights list (`api`);
-> 3. **set by a curator** (`local.access_status`), which a statement from 1 or
->    2 displaces ([[adr-0038-source-metadata-is-never-updated-only-annotated]])
->    and an inference does not (`curator`);
-> 4. **an open licence stated for the work**, as `harvest/licenses.py` marks
+> 3. **an open licence stated for the work**, as `harvest/licenses.py` marks
 >    it: in DataCite's rights list, in a Crossref licence for the version of
 >    record from publication (`delay-in-days` 0), or as a GitHub repository's
 >    licence, the only evidence a repository's access is taken from
 >    (`open`, `pattern`);
+> 4. **set by a curator** (`local.access_status`), shown only when none of 1
+>    to 3 answers: each of them displaces it, with a notice
+>    ([[adr-0038-source-metadata-is-never-updated-only-annotated]])
+>    (`curator`). *(Amended (#64): #55 ranked the curator above the licence,
+>    which displaced nothing.)*
 > 5. otherwise **"Not stated"**, the new label of `unknown`, whose value is
 >    kept so that facet links keep working.
 >
@@ -209,7 +233,8 @@ merges belong to the reconciler — [[adr-0042-the-concept-doi-is-the-record]].
 
 ## Source
 
-`harvest/access.py` (access, strongest evidence first, #55);
+`harvest/access.py` (access, strongest evidence first, #55, and what displaces a
+curator, #64); fixtures `x-40`, `x-42`;
 `harvest/adapters/zenodo.py` (`MAPPING_VERSION`, `describes`);
 `harvest/describe.py` (the describe step, since #53);
 `harvest/adapters/base.py` (`Adapter.events_dir`); fixtures `zen-13`, `x-37`;
