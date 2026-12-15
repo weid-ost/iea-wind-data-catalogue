@@ -291,7 +291,11 @@ The suite names the sources, so add yours to its lists in the same change:
   which `sources.yaml`, `DEFAULT_SOURCE_PRECEDENCE` and the run report are
   checked against.
 
-And the registers that name a source, each in the same change:
+And the registers that name a source, each in the same change.
+`tests/test_registers.py::TestANewSourceJoinsEveryRegister` fails until the
+source is in every one that each source joins (precedence, the labels, the
+scheming choices, and a host pattern unless it is a DOI registry); the last
+three depend on what the source is:
 
 - `DEFAULT_SOURCE_PRECEDENCE` in `harvest/events.py` (§2);
 - the `source_system` choices in `schema/ckan-scheming.json`, or the CKAN
