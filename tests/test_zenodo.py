@@ -1083,3 +1083,63 @@ class TestConfiguration:
         for fixture in ALL:
             kind = configured_adapter().map(observation(fixture)).source.resource_kind
             assert kind in RESOURCE_KINDS, fixture["fixture_id"]
+
+
+# ---------------------------------------------------------------------------
+# #28 — every page of every community
+# ---------------------------------------------------------------------------
+
+
+def distinct_records(count: int, start: int = 0) -> list[dict[str, Any]]:
+    """``count`` distinct listings built on zen-05, one concept each."""
+    out = []
+    for index in range(start, start + count):
+        payload = json.loads(json.dumps(raw_payload(fixture_by_id("zen-05-restricted-access"))))
+        payload["id"] = 90000000 + index
+        payload["doi"] = f"10.5281/zenodo.{90000000 + index}"
+        payload["conceptdoi"] = f"10.5281/zenodo.{80000000 + index}"
+        out.append(payload)
+    return out
+
+
+def page_of(payloads: list[dict[str, Any]], total: int) -> dict[str, Any]:
+    return {"hits": {"total": total, "hits": payloads}}
+
+
+class TestEveryPage:
+    """A community lists 25 records a page. In December 2026 the catalogue held
+    27 of the Task 43 community's 55 records, 25 of Task 52's 49 and 25 of
+    Task 32's 39: the first page of each, and nothing after it."""
+
+    def test_it_reads_a_community_to_its_last_page(self) -> None:
+        records = distinct_records(30)
+        client = FakeClient(pages={
+            "page=2": page_of(records[25:], total=30),
+            "communities=": page_of(records[:25], total=30),
+        })
+        yielded = [raw.source_id for raw in configured_adapter(client).harvest()]
+        assert len(yielded) == len(set(yielded)) == 30
+        assert any("page=2" in url for url in client.calls)
+        assert not any("page=3" in url for url in client.calls)
+
+    def test_a_full_last_page_ends_at_the_stated_total(self) -> None:
+        records = distinct_records(25)
+        client = FakeClient(pages={"communities=": page_of(records, total=25)})
+        list(configured_adapter(client).harvest())
+        assert not any("page=2" in url for url in client.calls)
+
+    def test_a_listing_that_ignores_the_page_number_cannot_loop(self) -> None:
+        """A server that answers every page with page 1 must not keep the run
+        asking forever."""
+        client = FakeClient(pages={"communities=": page_of(distinct_records(25), total=1000)})
+        adapter = configured_adapter(client)
+        assert len(list(adapter.harvest())) == 25
+        assert len(client.calls) == 2 * len(adapter.communities())
+
+    def test_a_failed_later_page_keeps_the_pages_already_read(self, events_dir: Path) -> None:
+        client = FakeClient(
+            pages={"communities=": page_of(distinct_records(25), total=30)},
+            failures={"page=2": "HTTP 503"},
+        )
+        result = run_adapter(configured_adapter(client), max_changes=100, events_dir=events_dir)
+        assert result.reachable is True and result.changed == 25

@@ -54,7 +54,14 @@ straight through.
 
 `Adapter.harvest()` takes no cap. It yields **everything** its configured
 routes list, unchanged records included, and never stops early to save a
-budget. `run_adapter` reads all of it, skips the unchanged (ADR-0026), writes
+budget. A listing is read to its **last page** (#28): a short page, the total
+the source states (`hits.total`, `meta.totalPages`) or a page whose records the
+listing already returned ends it, the last so that a server ignoring the page
+number cannot loop the run. A failed later page keeps the pages already read.
+Crossref is the exception that proves the rule: `query.title` ranks every work
+Crossref holds rather than filtering them, so a query is read down its ranking
+until a page holds no title naming its phrase (`title_names`), and keeps only
+the works whose title names it (fixture `x-32`). `run_adapter` reads all of it, skips the unchanged (ADR-0026), writes
 the first `max_changes` changed records, and counts the rest as `deferred`: in
 the source's entry in `last-run.json`, and in a `changes_deferred` notice.
 An unchanged record never counts against the cap, so the records one run writes
@@ -224,7 +231,13 @@ to import is logged and skipped, so a broken adapter cannot take down the run.
 
 One record-level change token per source, whose semantics the adapter owns.
 `run_adapter` compares it to the last `scraped` event **for that same source
-system** and, if unchanged, **skips the record and writes no event**.
+system** and, if unchanged, **skips the record and writes no event** — unless
+the record arrived through a route the same source has never recorded for it.
+Why a record was found is part of what the log records (ADR-0043), and the
+source key cannot see it, so a new route writes an event of its own, with the
+unchanged key (amends ADR-0026; fixture `x-30`). Without it, retiring a query
+would take the grounds away from every record it once reached, however many
+current routes find them now.
 
 | Source | Key | Note |
 |---|---|---|
@@ -293,12 +306,24 @@ and no adapter has to remember to copy it across. (The version that relied on
 The catalogue's scope rule runs on it. Most routes ARE an IEA Wind
 attribution — an IEA Wind community, organisation, Task page, or a query that
 names IEA Wind — and a record reached through one is in scope by that fact
-alone. `sources.yaml` lists the exceptions per source under `generic_routes`;
-today that is `topic:wind-energy`, and a record found only that way has to earn
-its place by citing, or being cited by, something already in the catalogue.
+alone. `sources.yaml` lists the exceptions per source under `generic_routes`:
+today `topic:wind-energy` (GitHub), `query:no-match` (OSTI's answer when asked
+about one record) and `backfill:doi` (Zenodo asked about a DOI the catalogue
+already holds, fixture `x-33`). A record found only those ways has to earn its
+place by citing, or being cited by, something already in the catalogue.
 
 **A new discovery route needs a decision, not just code.** If it is not an IEA
 Wind attribution, add it to `generic_routes` in the same change.
+
+**So does a route that stops.** The log is append-only, so a route stays on
+every record it ever reached. When a source stops running a query, list its
+route under that source's `retired_routes` in `sources.yaml`; it then stops
+counting as an attribution. Retirement is per source: a route counts as retired
+only if every source that reported it has retired it, because two sources can
+run searches of the same name (DataCite's `"IEA Wind Task"` searches metadata;
+OSTI's searched full text, and is retired). A record whose only routes are
+retired keeps its page, is not listed unless a citation qualifies it, and its
+evidence names the retired route (fixture `x-29`).
 
 **A source with a rolling query window owes a route backfill.** If a record can
 fall out of every listing — OSTI's queries do exactly that — then a record

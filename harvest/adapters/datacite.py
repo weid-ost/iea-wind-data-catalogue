@@ -71,7 +71,7 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import Any, Iterable
+from typing import Any, Iterable, Iterator
 from urllib.parse import urlencode
 
 from harvest.adapters.base import Adapter, SourceUnreachable, register, stamp
@@ -96,6 +96,11 @@ DEFAULT_API = "https://api.datacite.org/dois"
 
 #: The only DOI state that may become a record (``dc-04``).
 REQUIRED_STATE = "findable"
+
+#: A guard on one query, not a limit anyone should reach. DataCite serves at
+#: most 10,000 records by page number (deeper needs a cursor); the broadest
+#: query here matched 391 in December 2026.
+MAX_LISTING_RECORDS = 10_000
 
 #: ``types.resourceTypeGeneral`` (lowercased) -> ``source.resource_kind``.
 #: ``None`` means "the general type says nothing useful; try the free text".
@@ -284,9 +289,8 @@ class DataCiteAdapter(Adapter):
         return state == REQUIRED_STATE
 
     def harvest(self) -> Iterable[RawObservation]:
-        # Every configured query is run, one page of ``page_size`` each.
-        # Non-findable DOIs and cross-query duplicates are dropped after the
-        # response arrives.
+        # Every configured query is run to its last page (#28). Non-findable
+        # DOIs and cross-query duplicates are dropped after the response arrives.
         required_state = str(self.config.get("state") or REQUIRED_STATE).strip().lower()
         page_size = max(1, int(self.config.get("page_size", 25) or 25))
         urls = self._search_urls(page_size)
@@ -295,60 +299,87 @@ class DataCiteAdapter(Adapter):
         reached = 0
         errors: list[str] = []
 
-        for route, url in urls:
-            result = self._client().get(url)
-            if result.status_code == 304:
+        for route, first_page in urls:
+            listed: set[str] = set()
+            for page in range(1, MAX_LISTING_RECORDS // page_size + 2):
+                url = first_page if page == 1 else f"{first_page}&{urlencode([('page[number]', page)])}"
+                document = self._listing_page(url, errors)
+                if document is None:
+                    break
                 reached += 1
-                log.info("datacite: 304 for %s; listing unchanged", url)
-                continue
-            if not result.ok:
-                errors.append(result.error or f"HTTP {result.status_code}")
-                log.warning("datacite: query failed (%s): %s", errors[-1], url)
-                continue
-            reached += 1
-            try:
-                document = result.json()
-            except Exception as exc:
-                errors.append(f"unparseable response: {exc}")
-                log.warning("datacite: unparseable response from %s: %s", url, exc)
-                continue
-
-            for item in _as_list(document.get("data")):
-                if not isinstance(item, dict):
-                    continue
-                attributes = item.get("attributes") or {}
-                doi = normalise_doi(attributes.get("doi") or item.get("id"))
-                if not doi:
-                    log.warning("datacite: item with no usable DOI: %r", item.get("id"))
-                    continue
-                if doi in seen:
-                    continue
-                seen.add(doi)
-
-                state = str(attributes.get("state") or "").strip().lower()
-                if state != required_state:
-                    # dc-04: skipped AND logged. Never silent.
-                    log.warning(
-                        "datacite: skipping %s — state is %r, not %r",
-                        doi, state or "(absent)", required_state,
-                    )
-                    continue
-
-                yield RawObservation(
-                    source_system=self.source_name,
-                    source_id=doi,
-                    source_key=self.source_key_for(item),
-                    url=attributes.get("url") or None,
-                    payload=item,          # VERBATIM
-                    discovered_via=[route],
-                )
+                items = _as_list(document.get("data"))
+                yield from self._observations(items, seen, required_state, route)
+                dois = {str((item or {}).get("id") or "") for item in items if isinstance(item, dict)}
+                pages = ((document.get("meta") or {}) if isinstance(document, dict) else {}).get("totalPages")
+                if (
+                    len(items) < page_size
+                    or dois <= listed  # a page this query already listed: stop, never loop
+                    or (isinstance(pages, int) and page >= pages)
+                ):
+                    break
+                listed |= dois
 
         if reached == 0 and urls:
             raise SourceUnreachable(
                 "; ".join(errors) or "no DataCite query could be reached"
             )
         if errors:
-            log.warning("datacite: %s of %s queries failed", len(errors), len(urls))
+            log.warning("datacite: %s page(s) across %s queries could not be read", len(errors), len(urls))
+
+    def _listing_page(self, url: str, errors: list[str]) -> dict[str, Any] | None:
+        """One page of a query, or ``None`` if it could not be read.
+
+        A 304 is a page that was read and holds nothing new: an empty one.
+        """
+        result = self._client().get(url)
+        if result.status_code == 304:
+            log.info("datacite: 304 for %s; listing unchanged", url)
+            return {}
+        if not result.ok:
+            errors.append(result.error or f"HTTP {result.status_code}")
+            log.warning("datacite: query failed (%s): %s", errors[-1], url)
+            return None
+        try:
+            document = result.json()
+        except Exception as exc:
+            errors.append(f"unparseable response: {exc}")
+            log.warning("datacite: unparseable response from %s: %s", url, exc)
+            return None
+        return document if isinstance(document, dict) else {}
+
+    def _observations(
+        self, items: list[Any], seen: set[str], required_state: str, route: str
+    ) -> Iterator[RawObservation]:
+        """The findable DOIs on one page that no earlier page or query yielded."""
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            attributes = item.get("attributes") or {}
+            doi = normalise_doi(attributes.get("doi") or item.get("id"))
+            if not doi:
+                log.warning("datacite: item with no usable DOI: %r", item.get("id"))
+                continue
+            if doi in seen:
+                continue
+            seen.add(doi)
+
+            state = str(attributes.get("state") or "").strip().lower()
+            if state != required_state:
+                # dc-04: skipped AND logged. Never silent.
+                log.warning(
+                    "datacite: skipping %s — state is %r, not %r",
+                    doi, state or "(absent)", required_state,
+                )
+                continue
+
+            yield RawObservation(
+                source_system=self.source_name,
+                source_id=doi,
+                source_key=self.source_key_for(item),
+                url=attributes.get("url") or None,
+                payload=item,          # VERBATIM
+                discovered_via=[route],
+            )
 
     # -- map --------------------------------------------------------------
     def map(self, raw: RawObservation) -> MappedObservation:

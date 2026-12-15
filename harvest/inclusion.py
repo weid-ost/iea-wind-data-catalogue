@@ -46,6 +46,14 @@ route that put a company API directory, a wind-farm video game and a
 nuclear-versus-wind comparison into an IEA Wind catalogue. Putting the judgement
 in the register rather than in this file means a human can see it and change it
 without touching code.
+
+**The retired route.** A query route is an attribution because what it returns
+names IEA Wind. A query that matches full text, or ranks a whole corpus, returns
+works that don't, so it is retired: the source stops running it, and
+``sources.yaml -> retired_routes`` keeps its name, because records it reached
+carry it in their event logs forever. It is judged per source, since two
+sources can run the same query string and only one may have retired it
+(decided 15 December 2026, #28).
 """
 
 from __future__ import annotations
@@ -59,6 +67,7 @@ from harvest.doi import normalise_doi
 __all__ = [
     "INCLUSION_BASES",
     "generic_routes",
+    "retired_routes",
     "alias_index",
     "citation_edges",
     "decide",
@@ -94,6 +103,21 @@ def generic_routes(root: Path | None = None) -> set[str]:
         for route in (source or {}).get("generic_routes") or []:
             routes.add(str(route))
     return routes
+
+
+def retired_routes(root: Path | None = None) -> dict[str, set[str]]:
+    """``{source: routes}``: routes a source no longer runs and that no longer attribute.
+
+    Per source, unlike :func:`generic_routes`: DataCite and OSTI both ran the
+    query ``"IEA Wind Task"``, so both recorded the route ``query:"IEA Wind
+    Task"``, and only OSTI's matched full text.
+    """
+    retired: dict[str, set[str]] = {}
+    for name, source in config.load_sources(root).items():
+        routes = {str(route) for route in (source or {}).get("retired_routes") or []}
+        if routes:
+            retired[str(name)] = routes
+    return retired
 
 
 def alias_index(records: Mapping[str, Any]) -> dict[str, str]:
@@ -173,13 +197,25 @@ def citation_edges(records: Mapping[str, Any]) -> tuple[dict[str, set[str]], dic
     return cites, cited_by
 
 
-def _attributing_routes(resolved: Any, generic: set[str]) -> list[str]:
-    """The routes that reached this record and are NOT declared generic."""
-    return [
-        str(route)
-        for route in getattr(resolved, "discovered_via", ()) or ()
-        if str(route) not in generic
-    ]
+def _attributing_routes(
+    resolved: Any, generic: set[str], retired: Mapping[str, set[str]] | None = None
+) -> list[str]:
+    """The routes that reached this record and are neither generic nor retired.
+
+    A route is retired only if every source that reported it has retired it:
+    the same string from a source that still runs the query still attributes.
+    """
+    retired = retired or {}
+    by_source = getattr(resolved, "routes_by_source", None) or {}
+    attributing: list[str] = []
+    for route in map(str, getattr(resolved, "discovered_via", ()) or ()):
+        if route in generic or route in attributing:
+            continue
+        reporters = [source for source, routes in by_source.items() if route in routes]
+        if reporters and all(route in retired.get(source, ()) for source in reporters):
+            continue
+        attributing.append(route)
+    return attributing
 
 
 def decide(
@@ -188,6 +224,7 @@ def decide(
     cites: Mapping[str, Iterable[str]],
     cited_by: Mapping[str, Iterable[str]],
     generic: set[str],
+    retired: Mapping[str, set[str]] | None = None,
 ) -> tuple[str, str]:
     """``(basis, evidence)`` for one record. Never raises; always answers.
 
@@ -196,7 +233,7 @@ def decide(
     has to mean something to somebody who has never read this file.
     """
     tasks = [str(task) for task in (resolved.effective.get("iea_task") or []) if task]
-    routes = _attributing_routes(resolved, generic)
+    routes = _attributing_routes(resolved, generic, retired)
 
     if routes:
         return "direct", f"Found through {_english(routes)}, which is an IEA Wind attribution."
@@ -222,10 +259,29 @@ def decide(
             "re-scraped since; its grounds have not been established.",
         )
 
+    no_longer_run = _retired_routes_of(resolved, generic, retired)
+    if no_longer_run:
+        return (
+            "none",
+            f"Found only through {_english(no_longer_run)}, which the catalogue no "
+            "longer counts as an IEA Wind attribution, and no citation link to "
+            "anything in the catalogue.",
+        )
     return (
         "none",
         "No IEA Wind attribution, and no citation link to anything in the catalogue.",
     )
+
+
+def _retired_routes_of(
+    resolved: Any, generic: set[str], retired: Mapping[str, set[str]] | None
+) -> list[str]:
+    """The routes that reached this record and are retired (not generic)."""
+    if not retired:
+        return []
+    kept = set(_attributing_routes(resolved, generic, retired))
+    return [route for route in dict.fromkeys(map(str, getattr(resolved, "discovered_via", ()) or ()))
+            if route not in generic and route not in kept]
 
 
 def _english(values: list[str]) -> str:

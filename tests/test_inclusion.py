@@ -21,6 +21,7 @@ from harvest.inclusion import (
     citation_edges,
     decide,
     generic_routes,
+    retired_routes,
 )
 from harvest.models import ResolvedRecord
 
@@ -57,7 +58,7 @@ class TestTheRegisterDeclaresTheGenericRoutes:
     def test_the_generic_routes_are_read_from_sources_yaml(self) -> None:
         """The judgement lives in the register, where a human can see and change
         it, not in the code."""
-        assert generic_routes() == {"topic:wind-energy", "query:no-match"}
+        assert generic_routes() == {"topic:wind-energy", "query:no-match", "backfill:doi"}
 
     def test_every_generic_route_is_one_an_adapter_can_actually_emit(self) -> None:
         """A typo here silently turns an exclusion back into an attribution, and
@@ -66,7 +67,10 @@ class TestTheRegisterDeclaresTheGenericRoutes:
         for name, source in sources.items():
             for route in (source or {}).get("generic_routes") or []:
                 kind, _, value = str(route).partition(":")
-                assert kind in {"topic", "query", "org", "community", "repo", "task-page"}, route
+                assert kind in {"topic", "query", "org", "community", "repo", "task-page",
+                                "backfill"}, route
+                if kind == "backfill":
+                    assert value == "doi", route  # what ZenodoAdapter's backfill records
                 if kind == "topic":
                     assert value in [str(t) for t in source.get("topics") or []], route
                 if kind == "query" and value != "no-match":
@@ -79,12 +83,96 @@ class TestTheRegisterDeclaresTheGenericRoutes:
         of non-attribution, so it excludes — unlike having never looked."""
         assert "query:no-match" in generic_routes()
 
+    def test_a_backfill_is_not_an_attribution(self) -> None:
+        """x-33: the Zenodo backfill asks about a DOI the catalogue already
+        holds, for its access conditions. Until #28 the route counted as an
+        attribution, and three repositories found only through the generic
+        topic were listed as soon as their Zenodo DOIs were backfilled."""
+        records = resolve_all(record("10.5281/zenodo.1", routes=["topic:wind-energy", "backfill:doi"]))
+        cites, cited_by = citation_edges(records)
+        basis, _ = decide("10.5281/zenodo.1", records["10.5281/zenodo.1"], cites, cited_by,
+                          generic_routes())
+        assert basis == "none"
+
     def test_the_iea_named_topics_are_not_generic(self) -> None:
         """Applying `iea-wind` to a repository is a claim about the work, made by
         whoever published it. `wind-energy` is not."""
         generic = generic_routes()
         assert "topic:iea-wind" not in generic
         assert "topic:iea-task-43" not in generic
+
+
+def routed_by(key: str, **routes_by_source: list[str]) -> ResolvedRecord:
+    """A record found by each source through the routes given for it."""
+    resolved = record(key, routes=[r for routes in routes_by_source.values() for r in routes])
+    return resolved.model_copy(update={"routes_by_source": routes_by_source})
+
+
+def basis_with_retired(resolved: ResolvedRecord, retired: dict[str, set[str]]):
+    records = resolve_all(resolved)
+    cites, cited_by = citation_edges(records)
+    return decide(resolved.identity_key, resolved, cites, cited_by, set(), retired)
+
+
+class TestRetiredRoutes:
+    """#28: a route a source no longer runs stays in the log, and stops counting.
+
+    Routes are kept forever (the log is append-only), so retiring a query
+    would change nothing unless the register can say it is retired.
+    """
+
+    def test_the_register_names_the_retired_routes_per_source(self) -> None:
+        assert retired_routes() == {
+            "crossref": {"query:wind-energy-science-iea-wind"},
+            "osti": {'query:"IEA Wind"', 'query:"IEA Wind Task"'},
+        }
+
+    def test_a_retired_route_is_one_its_source_no_longer_runs(self) -> None:
+        """Retiring a query the source still runs would discount every record
+        it finds, the week it finds it."""
+        sources = config.load_sources()
+        for name, routes in retired_routes().items():
+            running = set()
+            for query in sources[name].get("queries") or []:
+                if isinstance(query, dict):
+                    running.add(f"query:{query.get('name') or query.get('params')}")
+                else:
+                    running.add(f"query:{query}")
+            assert not routes & running, (name, routes & running)
+
+    def test_a_route_found_only_through_a_retired_query_no_longer_attributes(self) -> None:
+        resolved = routed_by("a", osti=['query:"IEA Wind"'])
+        basis, evidence = basis_with_retired(resolved, {"osti": {'query:"IEA Wind"'}})
+        assert basis == "none"
+        # The page that lists what is not included (#39) quotes this.
+        assert evidence.startswith('Found only through query:"IEA Wind", which the catalogue no longer counts')
+
+    def test_the_same_route_reported_by_a_source_that_still_runs_it_still_attributes(self) -> None:
+        """DataCite and OSTI both ran "IEA Wind Task": DataCite's is a metadata
+        search, and still counts; OSTI's was a full-text one, and doesn't."""
+        resolved = routed_by("a", osti=['query:"IEA Wind Task"'], datacite=['query:"IEA Wind Task"'])
+        basis, evidence = basis_with_retired(resolved, {"osti": {'query:"IEA Wind Task"'}})
+        assert basis == "direct"
+        assert 'query:"IEA Wind Task"' in evidence
+
+    def test_a_retired_route_beside_a_current_one_changes_nothing(self) -> None:
+        resolved = routed_by("a", osti=['query:"IEA Wind"', "query:(title:...)"])
+        basis, evidence = basis_with_retired(resolved, {"osti": {'query:"IEA Wind"'}})
+        assert basis == "direct"
+        assert "query:(title:...)" in evidence and '"IEA Wind"' not in evidence
+
+    def test_a_retired_route_still_leaves_citations_to_qualify_it(self) -> None:
+        cited = record("10.5281/zenodo.1", routes=["community:iea_wind_task_43"],
+                       doi="10.5281/zenodo.1")
+        citing = routed_by("10.5194/wes-1", crossref=["query:wind-energy-science-iea-wind"])
+        citing = citing.model_copy(update={
+            "effective": record("10.5194/wes-1", references=["10.5281/zenodo.1"]).effective
+        })
+        records = resolve_all(citing, cited)
+        cites, cited_by = citation_edges(records)
+        basis, _ = decide("10.5194/wes-1", citing, cites, cited_by, set(),
+                          {"crossref": {"query:wind-energy-science-iea-wind"}})
+        assert basis == "cites"
 
 
 class TestDirectAttribution:

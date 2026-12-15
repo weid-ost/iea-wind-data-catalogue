@@ -46,7 +46,7 @@ from typing import Any, ClassVar, Iterable
 
 from harvest import DEFAULT_MAX_CHANGES
 from harvest import config as _config
-from harvest.events import has_changed, record_scrape
+from harvest.events import has_changed, record_scrape, recorded_routes
 from harvest.models import MappedObservation, RawObservation
 
 __all__ = [
@@ -247,6 +247,15 @@ def available_adapters() -> dict[str, type[Adapter]]:
     return dict(ADAPTERS)
 
 
+def _new_routes(
+    identity_key: str, source_system: str, routes: list[str], events_dir: Path | None
+) -> bool:
+    """Does this observation carry a route its source has not recorded for it yet?"""
+    if not routes:
+        return False
+    return not set(map(str, routes)) <= recorded_routes(identity_key, source_system, events_dir)
+
+
 def run_adapter(
     adapter: Adapter,
     max_changes: int = DEFAULT_MAX_CHANGES,
@@ -265,6 +274,12 @@ def run_adapter(
     ``deferred``. An unchanged record costs nothing, so nothing has to remember
     where a run stopped: the records written this run are unchanged next run,
     and the deferred ones are next in line.
+
+    **A new route is a change** (fixture ``x-30``). A record reached by a
+    discovery route its source has never recorded for it gets an event even
+    when its source key has not moved, because the route is the evidence the
+    scope rule decides on (ADR-0043). Without this, a record already held
+    when a route is added (a new query, a new Task org) would never carry it.
     """
     result = SourceResult(source=adapter.source_name, enabled=adapter.config.enabled)
 
@@ -288,9 +303,10 @@ def run_adapter(
                 result.errors.append(f"map failed for {raw.source_system}:{raw.source_id}: {exc}")
                 continue
 
+            routes = mapped.discovered_via or raw.discovered_via
             if not has_changed(
                 mapped.identity_key, mapped.source_system, mapped.source_key, events_dir
-            ):
+            ) and not _new_routes(mapped.identity_key, mapped.source_system, routes, events_dir):
                 result.skipped_unchanged += 1
                 continue  # ADR-0026: unchanged writes NO event
 
@@ -311,7 +327,7 @@ def run_adapter(
                         # `harvest()` is what knows it and `map()` is pure — no
                         # adapter's map() has to remember to copy it across, and
                         # the one that did forget wrote 574 routeless events.
-                        discovered_via=mapped.discovered_via or raw.discovered_via,
+                        discovered_via=routes,
                         events_dir=events_dir,
                     )
                 except ValueError as exc:

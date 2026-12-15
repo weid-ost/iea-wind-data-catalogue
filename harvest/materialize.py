@@ -26,7 +26,12 @@ from harvest.events import iter_identity_keys, log_problems, resolve
 from harvest.institutions import infer_owner_org
 from harvest.licenses import is_known_license, map_license
 from harvest.models import ResolvedRecord, json_extra
-from harvest.inclusion import citation_edges, decide as decide_inclusion, generic_routes
+from harvest.inclusion import (
+    citation_edges,
+    decide as decide_inclusion,
+    generic_routes,
+    retired_routes,
+)
 from harvest.resource_types import derive_with_method as derive_resource_type
 
 __all__ = [
@@ -259,7 +264,7 @@ def to_ckan_package(
     """
     if inclusion is None:
         inclusion = decide_inclusion(
-            resolved.identity_key, resolved, {}, {}, generic_routes(root)
+            resolved.identity_key, resolved, {}, {}, generic_routes(root), retired_routes(root)
         )
     effective = resolved.effective
 
@@ -391,11 +396,12 @@ def materialize_all(
     }
     cites, cited_by = citation_edges(resolved_by_key)
     generic = generic_routes(root)
+    retired = retired_routes(root)
 
     expected: set[str] = set()
     claimed: dict[str, str] = {}   # slug -> identity key, to catch collisions
     for identity_key, resolved in resolved_by_key.items():
-        inclusion = decide_inclusion(identity_key, resolved, cites, cited_by, generic)
+        inclusion = decide_inclusion(identity_key, resolved, cites, cited_by, generic, retired)
         result.inclusion[inclusion[0]] = result.inclusion.get(inclusion[0], 0) + 1
         package = to_ckan_package(
             resolved, root=root, notices=result.notices, inclusion=inclusion

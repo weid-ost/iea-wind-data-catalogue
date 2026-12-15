@@ -118,6 +118,11 @@ ZENODO_API = "https://zenodo.org/api/records"
 #: Zenodo's page size cap on ``/api/records``. Larger values are a 400.
 MAX_PAGE_SIZE = 25
 
+#: A guard, not a limit anyone should reach: 400 pages of 25 is 10,000 records,
+#: which is as deep as Zenodo lets an anonymous search page. The largest IEA
+#: Wind community held 55 records in December 2026.
+MAX_PAGES = 400
+
 #: Communities used when ``sources.yaml`` supplies none (all verified live).
 FALLBACK_COMMUNITIES: tuple[dict[str, Any], ...] = (
     {"slug": "iea_wind_task_43"},
@@ -479,10 +484,11 @@ class ZenodoAdapter(Adapter):
             self._client = None
             self._owns_client = False
 
-    def _listing_url(self, slug: str, size: int) -> str:
+    def _listing_url(self, slug: str, size: int, page: int = 1) -> str:
         return (
             f"{self.api}?communities={quote(slug)}"
             f"&size={size}&sort=mostrecent&all_versions=false"
+            + (f"&page={page}" if page > 1 else "")
         )
 
     def harvest(self) -> Iterable[RawObservation]:
@@ -503,23 +509,37 @@ class ZenodoAdapter(Adapter):
             slug = str(community.get("slug") or "").strip()
             if not slug:
                 continue
-            url = self._listing_url(slug, MAX_PAGE_SIZE)
-            result = client.get(url)
-            if not result.ok:
-                failures.append(f"{slug}: {result.error or f'HTTP {result.status_code}'}")
-                log.warning("zenodo community %s unreachable: %s", slug, failures[-1])
-                continue
-            if result.status_code == 304 or not result.text:
+            # Every page, every run (#28): a community lists 25 records a page,
+            # and the Task 43 community alone held 55 in December 2026.
+            listed: set[str] = set()
+            for page in range(1, MAX_PAGES + 1):
+                url = self._listing_url(slug, MAX_PAGE_SIZE, page)
+                result = client.get(url)
+                if not result.ok:
+                    failures.append(f"{slug}: {result.error or f'HTTP {result.status_code}'}")
+                    log.warning("zenodo community %s unreachable: %s", slug, failures[-1])
+                    break
+                if result.status_code == 304 or not result.text:
+                    reached = True
+                    break
+                try:
+                    found = result.json()["hits"]
+                    hits = found["hits"]
+                except (ValueError, KeyError, TypeError) as exc:
+                    failures.append(f"{slug}: unexpected response shape ({exc})")
+                    log.warning("zenodo community %s returned an unreadable body: %s", slug, exc)
+                    break
                 reached = True
-                continue
-            try:
-                hits = result.json()["hits"]["hits"]
-            except (ValueError, KeyError, TypeError) as exc:
-                failures.append(f"{slug}: unexpected response shape ({exc})")
-                log.warning("zenodo community %s returned an unreadable body: %s", slug, exc)
-                continue
-            reached = True
-            yield from self._observations(hits, seen_ids, f"community:{slug}")
+                ids = {str(hit.get("id")) for hit in hits if isinstance(hit, dict)}
+                yield from self._observations(hits, seen_ids, f"community:{slug}")
+                total = found.get("total") if isinstance(found, dict) else None
+                if (
+                    len(hits) < MAX_PAGE_SIZE
+                    or ids <= listed  # a page this community already listed: stop, never loop
+                    or (isinstance(total, int) and page * MAX_PAGE_SIZE >= total)
+                ):
+                    break
+                listed |= ids
 
         # `events_dir is None` means nobody told this adapter what the catalogue
         # holds (a map() unit test, a fixture replay), so there is nothing to

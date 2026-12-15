@@ -689,3 +689,53 @@ class TestRegistration:
 
     def test_close_is_safe_without_a_client(self) -> None:
         DataCiteAdapter().close()
+
+
+# ---------------------------------------------------------------------------
+# #28 — every page of every query
+# ---------------------------------------------------------------------------
+
+
+def page_of(fixture_ids: list[str], total_pages: int) -> FetchResult:
+    data = [raw_payload(fixture_by_id(fid)) for fid in fixture_ids]
+    return FetchResult(
+        url="fake", status_code=200, changed=True,
+        text=json.dumps({"data": data, "meta": {"total": 999, "totalPages": total_pages}}),
+    )
+
+
+class TestEveryPage:
+    """Each query is read to its last page every run. In December 2026 the four
+    queries matched 378, 85, 31 and 391 DOIs, and each run read the first 25."""
+
+    def _ids(self) -> list[str]:
+        # dc-05 is dc-01's DOI in another case, so it is left out here.
+        return [f["fixture_id"] for f in ALL
+                if f["findable"] and f["fixture_id"] != "dc-05-case-variant"]
+
+    def test_it_reads_a_query_to_its_last_page(self) -> None:
+        ids = self._ids()[:3]
+        adapter = adapter_with([page_of(ids[:2], total_pages=2), page_of(ids[2:], total_pages=2)],
+                               page_size=2)
+        assert len(list(adapter.harvest())) == 3
+        assert len(adapter.client.urls) == 2
+        assert "page%5Bnumber%5D=2" in adapter.client.urls[1]
+        assert "page%5Bnumber%5D" not in adapter.client.urls[0]
+
+    def test_it_stops_at_the_stated_last_page(self) -> None:
+        ids = self._ids()[:2]
+        adapter = adapter_with([page_of(ids, total_pages=1)], page_size=2)
+        list(adapter.harvest())
+        assert len(adapter.client.urls) == 1
+
+    def test_a_query_answering_the_same_page_again_cannot_loop(self) -> None:
+        ids = self._ids()[:2]
+        adapter = adapter_with([page_of(ids, total_pages=50) for _ in range(5)], page_size=2)
+        assert len(list(adapter.harvest())) == 2
+        assert len(adapter.client.urls) == 2
+
+    def test_a_failed_later_page_keeps_the_pages_already_read(self) -> None:
+        ids = self._ids()[:2]
+        broken = FetchResult(url="fake", status_code=503, changed=False, error="HTTP 503")
+        adapter = adapter_with([page_of(ids, total_pages=3), broken], page_size=2)
+        assert len(list(adapter.harvest())) == 2

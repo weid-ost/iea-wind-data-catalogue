@@ -96,6 +96,14 @@ log = logging.getLogger(__name__)
 #: The public v1 listing endpoint. Overridable from ``sources.yaml``.
 OSTI_API = "https://www.osti.gov/api/v1/records"
 
+#: A guard on one query, not a limit anyone should reach: the metadata query
+#: matched 108 records in December 2026.
+MAX_PAGES = 100
+
+#: What the adapter asks OSTI when ``sources.yaml`` names no query: the
+#: metadata fields only, never the full text (#28).
+DEFAULT_QUERY = '(title:"IEA Wind" OR description:"IEA Wind" OR subject:"IEA Wind")'
+
 #: OSTI's own landing-page prefix, used only as a fallback when the payload
 #: carries no ``rel: citation`` link. Not a guess: it is the URL OSTI itself
 #: puts in that link for every record observed.
@@ -342,13 +350,16 @@ class OstiAdapter(Adapter):
     def _query_urls(self) -> list[tuple[str, str]]:
         """``[(discovery route, url)]`` — see ADR-0043 for why the route travels.
 
-        OSTI's free-text search matches the whole record, including text this
-        adapter never stores, so the query that found a record is often the
-        ONLY surviving evidence that it mentions IEA Wind at all.
+        A bare ``q`` searches OSTI's full text, so ``"IEA Wind"`` matched any
+        report that mentioned IEA Wind anywhere: 775 in December 2026, most of
+        them not IEA Wind work. The configured query names the fields
+        (``title:``, ``description:``, ``subject:``), so what it finds names IEA
+        Wind in its own metadata, and the route is an attribution because of
+        that (#28; the full-text routes are retired in ``sources.yaml``).
         """
         api = str(self.config.get("api") or OSTI_API)
         rows = int(self.config.get("rows", 25) or 25)
-        queries = self.config.get("queries") or ['"IEA Wind"']
+        queries = self.config.get("queries") or [DEFAULT_QUERY]
         return [
             (f"query:{query}", f"{api}?{urlencode({'q': str(query), 'rows': rows})}")
             for query in queries
@@ -379,49 +390,74 @@ class OstiAdapter(Adapter):
     def harvest(self) -> Iterable[RawObservation]:
         client = self._http()
         seen: set[str] = set()
+        rows = int(self.config.get("rows", 25) or 25)
 
-        for route, url in self._query_urls():
-            result = client.get(url)
-            if not result.ok:
-                raise SourceUnreachable(
-                    result.error or f"HTTP {result.status_code} from {url}"
-                )
-            try:
-                body = result.json()
-            except Exception as exc:
-                raise SourceUnreachable(f"OSTI returned a body that is not JSON: {exc}") from exc
-
-            for payload in self._records(body):
-                osti_id = _osti_id(payload)
-                if not osti_id or osti_id in seen:
-                    continue
-                seen.add(osti_id)
-
-                # Resolve-or-drop. Network work, so it happens here and never
-                # in map(). An unresolved DOI loses the record, loudly.
-                stated = payload.get("doi")
-                if stated:
-                    resolution = resolve_or_drop(
-                        str(stated), client, self.drop_log, context=f"osti:{osti_id}"
-                    )
-                    if resolution is None:
-                        log.warning(
-                            "dropping OSTI record %s: stated DOI %r did not resolve",
-                            osti_id, stated,
-                        )
-                        continue
-
-                yield RawObservation(
-                    source_system=self.source_name,
-                    source_id=osti_id,
-                    source_key=self.source_key(payload),
-                    url=_link_href(payload, "citation") or f"{OSTI_BIBLIO}{osti_id}",
-                    payload=payload,  # VERBATIM
-                    discovered_via=[route],
-                )
+        for route, first_page in self._query_urls():
+            # Every page, every run (#28). OSTI pages with `page` and says
+            # where the next one is in a Link header; a short page is the last.
+            listed: set[str] = set()
+            for page in range(1, MAX_PAGES + 1):
+                url = first_page if page == 1 else f"{first_page}&{urlencode({'page': page})}"
+                result = client.get(url)
+                if result.status_code == 304:
+                    break  # unchanged since it was last read, and nothing to page on from
+                failure, body = None, None
+                if not result.ok:
+                    failure = result.error or f"HTTP {result.status_code} from {url}"
+                else:
+                    try:
+                        body = result.json()
+                    except Exception as exc:
+                        failure = f"OSTI returned a body that is not JSON: {exc}"
+                if failure is not None and page == 1:
+                    raise SourceUnreachable(failure)
+                if failure is not None:
+                    # The pages already read were yielded and stand.
+                    log.warning("osti: page %d of %s failed (%s); keeping the pages read",
+                                page, route, failure)
+                    break
+                records = self._records(body)
+                ids = {osti_id for osti_id in map(_osti_id, records) if osti_id}
+                yield from self._observations(records, seen, route, client)
+                if len(records) < rows or ids <= listed:  # the last page, or one already read
+                    break
+                listed |= ids
 
         if self.events_dir is not None:
             yield from self._backfill_routes(seen, self.events_dir)
+
+    def _observations(
+        self, records: list[dict[str, Any]], seen: set[str], route: str, client: Any
+    ) -> Iterator[RawObservation]:
+        """One page's records that no earlier page or query yielded."""
+        for payload in records:
+            osti_id = _osti_id(payload)
+            if not osti_id or osti_id in seen:
+                continue
+            seen.add(osti_id)
+
+            # Resolve-or-drop. Network work, so it happens here and never
+            # in map(). An unresolved DOI loses the record, loudly.
+            stated = payload.get("doi")
+            if stated:
+                resolution = resolve_or_drop(
+                    str(stated), client, self.drop_log, context=f"osti:{osti_id}"
+                )
+                if resolution is None:
+                    log.warning(
+                        "dropping OSTI record %s: stated DOI %r did not resolve",
+                        osti_id, stated,
+                    )
+                    continue
+
+            yield RawObservation(
+                source_system=self.source_name,
+                source_id=osti_id,
+                source_key=self.source_key(payload),
+                url=_link_href(payload, "citation") or f"{OSTI_BIBLIO}{osti_id}",
+                payload=payload,  # VERBATIM
+                discovered_via=[route],
+            )
 
     # -- backfilling a lost discovery route --------------------------------
     def routeless_identities(self, events_dir: Path | None = None) -> list[tuple[str, str]]:
