@@ -34,7 +34,6 @@
     "license_raw": "cc-by-nc-nd-4.0",
     "license_id": "cc-nc-nd",
     "resource_kind": "publication",
-    "access_status": "open",
     "keywords": [
       "FAIR",
       "RDA",
@@ -150,9 +149,6 @@
     },
     "resource_kind": {
       "extraction_method": "api"
-    },
-    "access_status": {
-      "extraction_method": "pattern"
     }
   }
 }
