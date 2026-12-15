@@ -136,7 +136,7 @@ TASK_GROUPS: dict[int, str] = {
     48: "task-48", 49: "task-49", 50: "task-50", 51: "task-51", 52: "task-52",
     53: "task-53", 54: "task-54", 55: "task-55", 56: "task-56", 57: "task-57",
     58: "task-58", 59: "task-59", 60: "task-60", 61: "task-61", 62: "task-62",
-    63: "task-25", 65: "task-65",
+    63: "task-25", 65: "task-65", 66: "task-66",
 }
 
 # "IEA Wind Task 49", "IEA-Wind TCP Task 49", "(IEA) Wind Task 30",

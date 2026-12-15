@@ -195,6 +195,15 @@ groups:
     state: active
     aliases: ["task 65", "wind scout"]
 
+  - name: task-66
+    title: "Task 66 — Digitalisation"
+    # Verified from https://iea-wind.org/task66/ on 2026-12-15. The follow-up
+    # to Task 43 (started November 2026), not a renumbering of it: Task 43's
+    # output stays Task 43's.
+    url: "https://iea-wind.org/task66/"
+    state: active
+    aliases: ["task 66"]
+
   # --- completed tasks, retained for attribution of historical output ------
   # Titles here are from institutional memory rather than a live page. Marked
   # unverified so a later pass can confirm or correct them without guessing
