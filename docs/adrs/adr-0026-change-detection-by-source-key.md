@@ -31,8 +31,10 @@ tags: [harvest, reconciliation, events]
 > count as seen and unchanged without their keys being compared, because the
 > page is the one whose changes were all written. Validators are kept only by
 > a run that wrote every change it found, and only beside the event log they
-> stand for; any change to the harvester's code (a `MAPPING_VERSION` bump,
-> [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]], included)
+> stand for; any change to the code the adapter runs (a `MAPPING_VERSION` bump,
+> [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]], included:
+> its module and every harvest module it imports, since the final review of
+> #62, not the materialiser's)
 > or to the source's `sources.yaml` entry discards them. So no change can hide
 > behind a 304. The run report counts these records as `not_modified`, and a
 > no-op run now also changes `data/state/fetch-state.json` wherever a page

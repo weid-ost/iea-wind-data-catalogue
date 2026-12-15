@@ -147,8 +147,10 @@ read and why it stopped. The next run starts with what this one did not reach
   of them counted against the hour, which took 344 s from a laptop. Once
   `data/state/fetch-state.json` holds GitHub's validators it is about 840,
   812 of them `304`s, which counted 22 and took 267 s (#67,
-  `harvest/CONTRACT.md` §1). Any change to `harvest/` discards the fetch
-  state, so the first run after one is the expensive kind. Both fit the
+  `harvest/CONTRACT.md` §1). A change to the adapter's module, or to any
+  `harvest/` module it imports, discards its fetch state, so the first run
+  after one is the expensive kind; a change to the claims, the materialiser
+  or another adapter does not. Both fit the
   480 s `api.github.com` is allowed per run; a slower connection runs out
   first, and a `host_time_budget_spent` notice comes with the other. To read
   everything in one local run, give `api.github.com` a longer

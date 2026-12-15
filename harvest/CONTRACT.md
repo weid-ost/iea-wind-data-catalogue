@@ -121,7 +121,7 @@ two full reads in a row from a laptop, 412 repositories read each time:
 
 | Read | Counted requests (`X-RateLimit-Remaining`) | Requests in all | Time | Events written |
 |---|---|---|---|---|
-| First, with no fetch state (after any change to `harvest/`, §2) | **934** (4,989 → 4,055): 10 listing pages, 412 READMEs (11 none), 412 release lists, 100 latest releases (3 none: pre-releases only) | 941, none a 304 | 344 s | 412 (the trunk's GitHub events were all keyed before #30) |
+| First, with no fetch state (after a change to the adapter's code, §2) | **934** (4,989 → 4,055): 10 listing pages, 412 READMEs (11 none), 412 release lists, 100 latest releases (3 none: pre-releases only) | 941, none a 304 | 344 s | 412 (the trunk's GitHub events were all keyed before #30) |
 | Second, straight after | **22**: 10 listing pages, 11 READMEs that are not there (a `404` has no validator) and one README whose badge did not resolve | 841, 812 of them `304`s | 267 s | 1: `rvanguita/wind-farm` had been given an MIT licence in between, a change the listing showed while its README and releases answered 304 |
 
 Counted requests are the first read's `X-RateLimit-Remaining` before and
@@ -270,9 +270,15 @@ on it; each rule below closes a way to lose records without a trace (fixture
    yields nothing, so a change to what `harvest()` yields for a page (a route,
    a DOI's spelling) or to what `map()` makes of it (a `MAPPING_VERSION` bump,
    §3) would reach only the pages that moved. Each entry records a hash of
-   every `.py` file in `harvest/` and of the source's `sources.yaml` entry; if
-   either differs, the source reads every page in full. Nobody has to
-   remember to.
+   the adapter's own module and every `harvest/` module it imports,
+   transitively (read statically with `ast`, an import inside a function
+   included, `harvest.adapters.base.imported_modules`), and of the source's
+   `sources.yaml` entry; if either differs, the source reads every page in
+   full. Nobody has to remember to. The materialiser and what only it imports
+   (claims, inclusion, the record's derivations) are not followed: what they
+   derive is derived again at every materialise (ADR-0040), and a change to
+   them that discarded GitHub's validators would cost a cold read of about
+   935 requests, more than the Actions token's hour leaves.
 5. **A 304 is still a request.** It is paced and charged to its host's time
    budget like any other (`x-28`); `last-run.json -> hosts.<host>.not_modified`
    counts them, and `sources.<name>.not_modified` the records they served.
