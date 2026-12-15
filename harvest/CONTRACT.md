@@ -591,8 +591,10 @@ wherever the registry names the concept:
 
 * Zenodo's `conceptdoi`;
 * a DataCite `IsVersionOf` naming a DOI that is the concept: both are Zenodo
-  DOIs, or the version is that DOI with a version suffix (`.v1`, `.1`), or
-  that DOI's own record declares `HasVersion` back;
+  DOIs and the record declares no `HasVersion` (one that does is a concept,
+  and its `IsVersionOf` is its depositor's, of another deposit, `dc-12`), or
+  the version is that DOI with a version suffix (`.v1`, `.1`), or that DOI's
+  own record declares `HasVersion` back;
 * an `IsIdenticalTo` naming the version's own DOI less its suffix (DTU Data,
   after figshare);
 * for a version whose own record names no concept (4TU's `.v1`), the record
@@ -607,7 +609,8 @@ records the caller already holds, by DOI; nothing else. **No network call**, so
 listing item, a `/dois/<doi>` response) or the catalogue's own
 (`related_identifiers` in a scraped `source` block). A DOI whose registry says
 nothing about versions is its own identity, and so is a version naming two
-concepts.
+concepts, unless exactly one of them is held and declares `HasVersion` back:
+that one is its concept (HM-2).
 
 `canonical.aliases` are the version DOIs the observation names: its own DOI when
 that was a version; a Zenodo concept's `HasVersion` targets; a DOI the record

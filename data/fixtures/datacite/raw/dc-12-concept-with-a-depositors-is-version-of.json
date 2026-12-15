@@ -1,0 +1,74 @@
+{
+  "_comment": "INVENTED (HM-2, final review of #62). No live DataCite record is known to state IsVersionOf a separate deposit beside Zenodo's HasVersion, so this one is built by hand on the reserved 10.5072 prefix, shaped like dc-10's verbatim payload: a Zenodo concept declaring its version, and its depositor's IsVersionOf an earlier, separate deposit.",
+  "id": "10.5072/zenodo.4100000",
+  "type": "dois",
+  "attributes": {
+    "doi": "10.5072/zenodo.4100000",
+    "prefix": "10.5072",
+    "suffix": "zenodo.4100000",
+    "creators": [
+      {
+        "name": "Example, Ada",
+        "givenName": "Ada",
+        "familyName": "Example",
+        "affiliation": [
+          "Example University"
+        ]
+      }
+    ],
+    "titles": [
+      {
+        "title": "Example wake measurements, second campaign"
+      }
+    ],
+    "publisher": "Zenodo",
+    "publicationYear": 2025,
+    "subjects": [
+      {
+        "subject": "wind energy"
+      }
+    ],
+    "dates": [
+      {
+        "date": "2025-03-01",
+        "dateType": "Issued"
+      }
+    ],
+    "types": {
+      "resourceType": "",
+      "resourceTypeGeneral": "Dataset"
+    },
+    "relatedIdentifiers": [
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5072/zenodo.4100001",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "IsVersionOf",
+        "relatedIdentifier": "10.5072/zenodo.3900001",
+        "relatedIdentifierType": "DOI"
+      }
+    ],
+    "rightsList": [
+      {
+        "rights": "Creative Commons Attribution 4.0 International",
+        "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "schemeUri": "https://spdx.org/licenses/",
+        "rightsIdentifier": "cc-by-4.0",
+        "rightsIdentifierScheme": "SPDX"
+      }
+    ],
+    "descriptions": [
+      {
+        "description": "INVENTED. Wake measurements from a second campaign, a separate deposit from the first.",
+        "descriptionType": "Abstract"
+      }
+    ],
+    "url": "https://sandbox.zenodo.org/records/4100000",
+    "state": "findable",
+    "created": "2025-03-01T10:00:00Z",
+    "registered": "2025-03-01T10:00:01Z",
+    "updated": "2025-03-02T10:00:00Z"
+  }
+}
