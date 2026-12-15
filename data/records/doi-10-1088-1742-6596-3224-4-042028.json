@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"none\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-11-2345-2026\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-11-2345-2026\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-10-26T10:09:07Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-11-2345-2026\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-11-2345-2026\"}]"
     },
     {
       "key": "container",

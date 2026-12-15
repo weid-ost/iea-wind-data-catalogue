@@ -772,6 +772,10 @@ class ResolvedRecord(BaseModel):
     #: and a source can retire a route the other still runs, so the scope rule
     #: judges a retired route per source (``sources.yaml -> retired_routes``).
     routes_by_source: dict[str, list[str]] = Field(default_factory=dict)
+    #: When each source first reported each route, ``{system: {route:
+    #: observed_at}}``: a route's claim carries the date, and the Not included
+    #: page shows it and credits each record to the route that found it first (#39).
+    route_first_seen: dict[str, dict[str, str]] = Field(default_factory=dict)
     #: Each system's latest account of the work, ``{system: {"source": …,
     #: "source_id": …}}``: what the claims are read from, since a claim says
     #: which system stated it and where to check it (ADR-0043 §3 as amended, #59).

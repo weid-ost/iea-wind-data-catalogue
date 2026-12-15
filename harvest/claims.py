@@ -18,6 +18,19 @@ reader can open to check it::
   ``cited-by``), or ``none`` for a route that is not an attribution: a generic
   route, or one its source retired.
 
+A claim a discovery route made also says which route it was (#39)::
+
+    {"label": "Tagged wind-energy on GitHub", ..., "basis": "none",
+     "route": "topic:wind-energy", "system": "github",
+     "first_seen": "2026-12-14T20:57:07Z", "discounted": "generic"}
+
+* ``route`` and ``system`` — the route, and the source that reported it: two
+  sources can run the same query, and only one may have retired it.
+* ``first_seen`` — when that source first reported the route for this work.
+* ``discounted`` — on a route that does not count, why: ``generic`` (anyone can
+  put a work there, ``sources.yaml -> generic_routes``) or ``retired`` (the
+  source no longer runs it, ``retired_routes``).
+
 Claims are **derived at materialise time from what the event log already
 holds** (ADR-0040): the routes each source recorded, each source's own account
 of the work, and the annotations. Nothing here is re-harvested, so a change to
@@ -447,12 +460,24 @@ def collect(
     if unclaimed:
         by_source[""] = unclaimed
     systems = [system for system, _ in ranked] + [system for system in by_source if system not in blocks]
+    first_seen = getattr(resolved, "route_first_seen", None) or {}
     for system in systems:
         for route in by_source.get(system) or []:
             is_retired = route in retired.get(system, ())
             counts = route not in generic and not is_retired
+            # Which route, by which source, since when, and, when it does not
+            # count, why: what the Not included page lists and tallies (#39).
+            found = {
+                "route": route,
+                "system": system or None,
+                "first_seen": (first_seen.get(system) or {}).get(route),
+                "discounted": None if counts else ("retired" if is_retired else "generic"),
+            }
             claims.extend(
-                _route_claims(system, route, blocks.get(system) or {}, resolved, register, counts, is_retired)
+                {**claim, **found}
+                for claim in _route_claims(
+                    system, route, blocks.get(system) or {}, resolved, register, counts, is_retired
+                )
             )
 
     for system, block in ranked:

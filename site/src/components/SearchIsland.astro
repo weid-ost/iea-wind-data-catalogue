@@ -9,7 +9,8 @@
  *
  * The island reads the shared filter vocabulary from the query string
  * (`task`, `kind`, `type`, `year`, `licence`, `host`, `institution`,
- * `availability`, `q`, `page`), applies it over the embedded set, updates the list, the live
+ * `availability`, `q`, `page`, and any facet a page adds: the Not included
+ * page's `reason` and `route`), applies it over the embedded set, updates the list, the live
  * count and the facet counts in place, and rewrites the URL so a filtered view
  * is shareable. It needs no index and no network, so it works identically under
  * `astro dev` and in the built site.
@@ -47,8 +48,17 @@ interface Props {
   initial: CkanPackage[];
   total?: number;
   pageSize?: number;
+  /** The values of a page's own facets, by facet name, space-separated. */
+  fields?: (pkg: CkanPackage) => Record<string, string>;
+  /** Rendered inside each record's card, given `pkg`. */
+  note?: any;
 }
-const { facets, initial, pageSize = 20 } = Astro.props;
+const { facets, initial, pageSize = 20, fields, note: Note } = Astro.props;
+// The facets the island filters on, and those a record can hold several of.
+const facetNames = facets.flatMap((facet) => [facet.groupName, facet.name]).filter(Boolean).join(' ');
+const multiNames = facets.filter((facet) => facet.multi).map((facet) => facet.name).join(' ');
+const dataOf = (pkg: CkanPackage) =>
+  Object.fromEntries(Object.entries(fields?.(pkg) ?? {}).map(([name, value]) => [`data-${name}`, value]));
 
 const searchText = (pkg: CkanPackage): string =>
   [
@@ -80,7 +90,7 @@ const rows = initial.map((pkg) => ({
 const shown = rows.length;
 ---
 
-<search-island class="search" data-page-size={pageSize}>
+<search-island class="search" data-page-size={pageSize} data-facets={facetNames} data-multi={multiNames}>
   <form class="search__form" role="search" action="?" method="get">
     <div class="search__query">
       <TextInput
@@ -97,9 +107,8 @@ const shown = rows.length;
 
     <noscript>
       <p class="secondary search__noscript">
-        Filtering and pagination need JavaScript. The full catalogue —
-        all {shown} record{shown === 1 ? '' : 's'}, most recently published first — is
-        listed below without it.
+        Filtering and pagination need JavaScript; every record is listed below
+        without it.
       </p>
     </noscript>
 
@@ -131,8 +140,15 @@ const shown = rows.length;
               data-institution={row.institution}
               data-availability={row.availability}
               data-text={row.text}
+              {...dataOf(row.pkg)}
             >
-              <RecordCard pkg={row.pkg} />
+              {Note ? (
+                <RecordCard pkg={row.pkg}>
+                  <Note pkg={row.pkg} />
+                </RecordCard>
+              ) : (
+                <RecordCard pkg={row.pkg} />
+              )}
             </li>
           ))}
         </ul>
@@ -172,10 +188,11 @@ const shown = rows.length;
       const clear = root.querySelector('[data-search-clear]');
       if (!form || !input || !list || !count || !pager) return;
 
-      const items = Array.from(list.querySelectorAll('li'));
+      // The results only: a card may hold a list of its own (its routes).
+      const items = Array.from(list.querySelectorAll(':scope > li'));
       const pageSize = Math.max(1, parseInt(root.dataset.pageSize || '20', 10) || 20);
-      const FACETS = ['task', 'kind', 'type', 'year', 'licence', 'host', 'institution', 'availability'];
-      const MULTI = new Set(['task', 'host']);
+      const FACETS = (root.dataset.facets || '').split(' ').filter(Boolean);
+      const MULTI = new Set((root.dataset.multi || '').split(' ').filter(Boolean));
       // Parameters that filter as one: the Type facet's kinds and their types.
       const groupOf = (facet) => (facet === 'kind' || facet === 'type' ? ['kind', 'type'] : [facet]);
       const GROUPS = [...new Set(FACETS.map((facet) => groupOf(facet).join(' ')))].map((g) => g.split(' '));
@@ -229,7 +246,7 @@ const shown = rows.length;
         const theme = new URLSearchParams(window.location.search).get('theme');
         if (theme) params.set('theme', theme);
         const query = params.toString();
-        window.history.replaceState({}, '', query ? `?${query}` : window.location.pathname);
+        window.history.replaceState({}, '', `${query ? `?${query}` : window.location.pathname}${window.location.hash}`);
       };
 
       const updateCounts = (sel, tokens) => {

@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.3715197\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.3715197\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.4321053\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4321053\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:14Z\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:wakebench\",\"system\":\"zenodo\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.3715197\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.3715197\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.4321053\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4321053\"}]"
     },
     {
       "key": "doi",

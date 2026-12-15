@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/24274481\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository kwwaleszczynski-del/res-asset-kpi\",\"provenance\":\"api\",\"url\":\"https://github.com/kwwaleszczynski-del/res-asset-kpi\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-15T08:00:40Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/24274481\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository kwwaleszczynski-del/res-asset-kpi\",\"provenance\":\"api\",\"url\":\"https://github.com/kwwaleszczynski-del/res-asset-kpi\"}]"
     },
     {
       "key": "doi",

@@ -680,6 +680,7 @@ def resolve(
     # rule should see the strongest claim available (ADR-0043).
     discovered_via: list[str] = []
     routes_by_source: dict[str, list[str]] = {}
+    route_first_seen: dict[str, dict[str, str]] = {}
     # Every version DOI any scrape named for this record, not only the latest
     # scrape's: Zenodo names the latest version, and the one before it does not
     # stop being a version of this record when a newer one is released (#52).
@@ -708,6 +709,7 @@ def resolve(
                 reported = routes_by_source.setdefault(system, [])
                 if route not in reported:
                     reported.append(route)
+                    route_first_seen.setdefault(system, {})[route] = event.observed_at
             alias_dois_by_system[system] = _union(
                 alias_dois_by_system.get(system), event.source.get("alias_dois")
             )
@@ -875,6 +877,7 @@ def resolve(
         event_count=len(log_events),
         discovered_via=discovered_via,
         routes_by_source=routes_by_source,
+        route_first_seen=route_first_seen,
         systems={
             system: {"source": block["source"], "source_id": block["source_id"]}
             for system, block in sorted(by_system.items())

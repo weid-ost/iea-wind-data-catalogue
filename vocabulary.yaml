@@ -506,7 +506,7 @@ terms:
       listings, never deleted.
 
   - name: suppressed-record
-    label: Removed from the listings
+    label: Removed by a curator
     definition: >-
       A record a curator took out of the catalogue's listings, with the reason
       stated on its page — most often because it was picked up by mistake and is
@@ -536,6 +536,40 @@ terms:
       nothing here ever is — but it is not listed either. The decision is made
       afresh every time the catalogue is rebuilt, so a repository that later
       gets cited by a Task report comes back on its own.
+
+  - name: not-included
+    label: Not included
+    definition: >-
+      A record the harvest found and keeps, at its own URL, but does not list:
+      out of scope under the inclusion rule, removed by a curator, or merged
+      into another record. The Not included page lists every one, with the
+      routes that found it and the reason it is not listed.
+
+  - name: discovery-route
+    label: Route
+    definition: >-
+      Where the harvest found a record: a Zenodo community, a GitHub
+      organisation or topic, an iea-wind.org Task page, or a search the
+      catalogue runs at a DOI registry or repository. A route that is an IEA Wind community, organisation or page,
+      or a search naming IEA Wind, attributes the record to IEA Wind. A record
+      can be found by several routes; one harvested before routes were recorded
+      has none.
+
+  - name: generic-route
+    label: Generic route
+    definition: >-
+      A route anyone can put a work on, such as the GitHub topic wind-energy,
+      or a lookup the catalogue makes itself. Being found there says nothing
+      about IEA Wind, so a record found only by generic routes is listed only
+      if it cites something in the catalogue or something in the catalogue
+      cites it.
+
+  - name: retired-route
+    label: Retired search
+    definition: >-
+      A search the catalogue no longer runs, because it found works that are not
+      IEA Wind's. The records it found keep it as their route, but it no longer
+      attributes them to IEA Wind.
 
   - name: withdrawn
     label: Withdrawn

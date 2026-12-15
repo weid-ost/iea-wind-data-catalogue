@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"},{\"basis\":\"direct\",\"label\":\"Its DataCite record mentions “IEA Wind TCP”\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15050538\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:09Z\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:coldclimatewind\",\"system\":\"zenodo\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:57Z\",\"label\":\"Its DataCite record mentions “IEA Wind TCP”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind TCP\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15050538\"}]"
     },
     {
       "key": "doi",

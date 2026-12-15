@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 51 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-51\",\"url\":\"https://iea-wind.org/task51/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"},{\"basis\":\"direct\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 51 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-51\",\"system\":\"ieawind\",\"task\":\"task-51\",\"url\":\"https://iea-wind.org/task51/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"}]"
     },
     {
       "key": "container",

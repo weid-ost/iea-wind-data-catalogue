@@ -163,7 +163,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"In a Task 37 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-37\",\"url\":\"https://zenodo.org/records/9100001\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository windlab/rwt-gust-tools\",\"provenance\":\"api\",\"url\":\"https://github.com/windlab/rwt-gust-tools\"}]"
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T06:00:00Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"In a Task 37 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-37\",\"url\":\"https://zenodo.org/records/9100001\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository windlab/rwt-gust-tools\",\"provenance\":\"api\",\"url\":\"https://github.com/windlab/rwt-gust-tools\"}]"
         },
         {
           "key": "doi",
@@ -293,7 +293,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"none\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"url\":\"https://github.com/topics/wind-energy\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.9100001\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.9100001\"}]"
+          "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-09-08T06:05:00Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.9100001\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.9100001\"}]"
         },
         {
           "key": "first_seen",

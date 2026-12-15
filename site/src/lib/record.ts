@@ -163,12 +163,18 @@ const pageOf = (other: CkanPackage) => ({
  * either side of a merge (ADR-0042) — the record a merged-away one is listed
  * as, or the records merged into this one. Another record is named by its DOI,
  * because two descriptions of one artifact share a title and differ in that.
+ * `listedAsTag` marks the record listed in a merged-away one's place: a badge
+ * linking to the records merged away, which are not listed (#39).
  */
 export function identifierRows(
   pkg: CkanPackage,
-  merge: { listedAs?: CkanPackage; alsoCatalogued?: CkanPackage[] } = {}
+  merge: {
+    listedAs?: CkanPackage;
+    alsoCatalogued?: CkanPackage[];
+    listedAsTag?: { label: string; tip?: { title: string; body: string }; href?: string };
+  } = {}
 ) {
-  const { listedAs, alsoCatalogued = [] } = merge;
+  const { listedAs, alsoCatalogued = [], listedAsTag } = merge;
   return [
     { field: 'doi', label: 'DOI', value: extra(pkg, 'doi'), mono: true },
     { field: 'alias_dois', label: 'Version DOIs', items: aliasDoisOf(pkg), mono: true },
@@ -179,7 +185,7 @@ export function identifierRows(
     },
     {
       label: 'Listed as',
-      ...(listedAs ? pageOf(listedAs) : {}),
+      ...(listedAs ? { ...pageOf(listedAs), tag: listedAsTag } : {}),
       mono: Boolean(listedAs && extra(listedAs, 'doi')),
     },
   ];

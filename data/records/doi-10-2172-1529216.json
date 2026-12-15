@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"direct\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-9-141-2024\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-9-141-2024\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-9-141-2024\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-9-141-2024\"}]"
     },
     {
       "key": "doi",

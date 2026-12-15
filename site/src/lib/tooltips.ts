@@ -15,6 +15,8 @@ import {
   kindLabel,
   statusDefinition,
   statusLabel,
+  termDefinition,
+  termLabel,
   typeDefinition,
 } from './vocabulary';
 
@@ -53,6 +55,12 @@ export const availabilityTip = (status: string, basis?: string): Tip => {
     body: basis ? `${definition} ${basis}` : definition,
   };
 };
+
+/** Any term in the register, as its label and its definition. */
+export const termTip = (name: string): Tip => ({
+  title: termLabel(name),
+  body: termDefinition(name),
+});
 
 /**
  * A concise scope line per Task. Covers every Task present in the 30 records

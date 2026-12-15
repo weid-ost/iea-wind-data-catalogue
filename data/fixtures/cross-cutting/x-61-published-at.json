@@ -143,7 +143,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/uni.6100002\"},{\"basis\":\"direct\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/uni.6100002\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/uni.6100002\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T06:03:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/uni.6100002\"}]"
         },
         {
           "key": "doi",
@@ -258,7 +258,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"none\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5072/wes.6100001\"},{\"basis\":\"none\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/10.5072/wes.6100001\"}]"
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T06:00:00Z\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-15T06:01:00Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5072/wes.6100001\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-12-15T06:02:00Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/10.5072/wes.6100001\"}]"
         },
         {
           "key": "doi",
@@ -373,7 +373,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"}]"
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T06:05:00Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"first_seen\":\"2026-10-01T06:00:00Z\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"}]"
         },
         {
           "key": "doi",
@@ -488,7 +488,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Found through ieawind-publications:annual-reports at IEA Wind\",\"provenance\":\"api\",\"url\":\"https://iea-wind.org/publications/annual-report-2025/\"}]"
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T06:04:00Z\",\"label\":\"Found through ieawind-publications:annual-reports at IEA Wind\",\"provenance\":\"api\",\"route\":\"ieawind-publications:annual-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/annual-report-2025/\"}]"
         },
         {
           "key": "first_seen",

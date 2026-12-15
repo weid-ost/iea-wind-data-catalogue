@@ -508,7 +508,7 @@ class TestAZenodoDepositIsOneRecord:
         assert "export async function mergedSources" in read("src", "lib", "catalogue.ts")
         detail = read("src", "components", "RecordDetail.astro")
         assert "await mergedSources(pkg)" in detail
-        assert "listedAs: target?.pkg, alsoCatalogued:" in detail
+        assert "listedAs: target?.pkg" in detail and "alsoCatalogued: mergedIn" in detail
 
     def test_neither_side_of_a_merge_is_named_again(self) -> None:
         """Not as a related identifier, and not as the link the merge wrote."""
@@ -648,3 +648,85 @@ class TestTheRecordPageSaysItOnce:
         for name in ("WithdrawnBanner", "LinkRotNote", "RetractionFlag"):
             assert "the source" not in read("src", "components", f"{name}.astro").split("---")[-1].lower()
 
+
+class TestNotIncluded:
+    """#39: a page lists what was found but not listed, how, and why.
+
+    The built page is held to it by check-render B.12: every record
+    ``inclusion_basis: none`` or suppressed is listed there with its routes and
+    reason, the yield table's last row is the catalogue's total, and each such
+    record's page links back. These hold the source to its shape.
+    """
+
+    def test_the_page_reads_every_record_and_leaves_out_the_listed(self) -> None:
+        page = read("src", "pages", "not-included.astro")
+        assert "allEntries()" in page and "isListed" in page
+        assert "<SearchIsland" in page, "the page filters with the catalogue's own island"
+        assert "data-yield-total=" in page
+
+    def test_about_links_to_it_and_so_does_every_unlisted_page(self) -> None:
+        assert "withBase('/not-included/')" in read("src", "pages", "about.astro")
+        assert "/not-included/" in read("src", "components", "OutOfScopeBanner.astro")
+        assert "/not-included/" in read("src", "components", "SuppressedBanner.astro")
+        assert "/not-included/?reason=merged-record" in read("src", "components", "RecordDetail.astro")
+        assert "/not-included/?reason=suppressed-record" in read("src", "components", "SuppressedBanner.astro")
+
+    def test_the_island_filters_on_whatever_facets_a_page_gives_it(self) -> None:
+        island = read("src", "components", "SearchIsland.astro")
+        assert "root.dataset.facets" in island and "root.dataset.multi" in island
+        assert "const FACETS = ['task'" not in island
+        # A card's own list (its routes) is not a result.
+        assert "querySelectorAll(':scope > li')" in island
+
+    def test_one_function_names_a_route(self) -> None:
+        """origin-notes (#60) gives routes reader-facing labels; one place reads them."""
+        source = read("src", "lib", "notIncluded.ts")
+        assert source.count("export const routeLabel") == 1
+        assert "label: routeLabel(claim)" in source
+        for part in (("src", "components", "NotListedNote.astro"), ("src", "pages", "not-included.astro")):
+            assert "claim.label" not in read(*part)
+
+    def test_every_reason_and_the_route_are_defined(self) -> None:
+        import yaml
+
+        vocab = yaml.safe_load((config.repo_root() / "vocabulary.yaml").read_text(encoding="utf-8"))
+        names = {term["name"] for term in vocab["terms"]}
+        reasons = re.search(r"REASONS = \[([^\]]*)\]", read("src", "lib", "notIncluded.ts"))
+        assert reasons
+        for reason in re.findall(r"'([a-z-]+)'", reasons.group(1)):
+            assert reason in names, f"{reason} is shown to readers and not defined"
+        assert {"not-included", "discovery-route"} <= names
+
+    def test_the_gates_check_it(self) -> None:
+        assert '"/not-included/"' in read(".pa11yci")
+        assert "${base}/not-included/`" in read("src", "pages", "sitemap.xml.ts")
+        assert "not-included/ does not list" in read("scripts", "check-render.mjs")
+        assert "which no longer counts" in read("scripts", "check-render.mjs")
+
+    def test_a_route_carries_its_own_discount_and_the_reason_is_the_rule(self) -> None:
+        """Generic and retired are facts about a route, tagged on it; the record
+        is out of scope. A search is named by its query in words."""
+        source = read("src", "lib", "notIncluded.ts")
+        assert "REASONS = ['out-of-scope'," in source
+        assert "'generic-route'" not in source.split("REASONS =")[1].split("]")[0]
+        # A route is named in sources.yaml's words (#60); its tag says it no
+        # longer counts, so the name does not.
+        assert "QUERY_WORDS" not in source
+        assert "claim.label.replace(/, which no longer counts$/, '')" in source
+        note = read("src", "components", "NotListedNote.astro")
+        assert "DISCOUNT_TERMS[route.discounted]" in note
+        assert "No IEA Wind attribution" not in note
+
+    def test_every_unlisted_record_says_which_routes_found_it_and_why_they_do_not_count(self) -> None:
+        records = sorted(config.records_dir().glob("*.json"))
+        if not records:
+            pytest.skip("data/records/ is empty in this checkout")
+        unexplained = []
+        for path in records:
+            extras = {e["key"]: e["value"] for e in json.loads(path.read_text(encoding="utf-8"))["extras"]}
+            if extras.get("inclusion_basis") != "none":
+                continue
+            routes = [c for c in json.loads(extras.get("claims") or "[]") if c.get("route")]
+            if not routes or not all(c.get("discounted") and c.get("first_seen") for c in routes):
+                unexplained.append(path.stem)
+        assert not unexplained, f"out of scope with no discounted, dated route: {unexplained[:5]}"

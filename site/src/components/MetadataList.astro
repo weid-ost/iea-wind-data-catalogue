@@ -12,11 +12,13 @@
  * under the value above; past `FOLD_AFTER` they fold behind "Show all N", in a
  * native disclosure that needs no script and opens for find-in-page.
  */
+import Badge from './Badge.astro';
 import Origin from './Origin.astro';
 import Panel from './Panel.astro';
 import TaskChip from './TaskChip.astro';
 import type { CuratorNote } from '../lib/record';
 import type { Origin as OriginNote } from '../lib/origin';
+import type { Tip } from '../lib/tooltips';
 import { safeHref, safeHtml } from '../safety.mjs';
 
 /** One of several values; with an `href`, a link to that record's page here,
@@ -25,6 +27,17 @@ export interface Item {
   value: string;
   href?: string;
   external?: boolean;
+  /** A badge after the value: a defined term that qualifies it ("Retired search"). */
+  tag?: Tag;
+  /** Plain text after the value: when a route first found the record. */
+  detail?: string;
+}
+
+/** A defined term beside a value, as a `Badge`; with an `href`, a filter link. */
+export interface Tag {
+  label: string;
+  tip?: Tip;
+  href?: string;
 }
 
 export interface Row {
@@ -46,6 +59,11 @@ export interface Row {
   link?: { href: string; label: string };
   /** Who said the value, and where to check and correct it (#60). */
   origin?: OriginNote;
+  /** A badge after the value, as on an item. */
+  tag?: Tag;
+  /** One sentence under the value: a curator's reason, quoted (#39). Plain
+   *  text, never HTML. */
+  detail?: string;
 }
 
 interface Props {
@@ -67,9 +85,8 @@ const itemOf = (item: string | Item): Item =>
   typeof item === 'string'
     ? { value: item }
     : {
-        value: item.value,
+        ...item,
         href: item.href && safeHref(item.href, { allowRelative: !item.external }),
-        external: item.external,
       };
 const rel = (item: Item) => (item.external ? { rel: 'noopener external' } : {});
 ---
@@ -95,14 +112,22 @@ const rel = (item: Item) => (item.external ? { rel: 'noopener external' } : {});
                     </summary>
                     <ul class="dl__items">
                       {items.map((item) => (
-                        <li class:list={[row.mono && 'meta']}>{item.href ? <a href={item.href} {...rel(item)}>{item.value}{item.external && <span class="icon" aria-hidden="true" data-icon=" ↗"></span>}</a> : item.value}</li>
+                        <li class:list={[row.mono && 'meta']}>
+                          {item.href ? <a href={item.href} {...rel(item)}>{item.value}{item.external && <span class="icon" aria-hidden="true" data-icon=" ↗"></span>}</a> : item.value}
+                          {item.tag && <Badge class="dl__item-tag" href={item.tag.href} tip={item.tag.tip}>{item.tag.label}</Badge>}
+                          {item.detail && <span class="dl__item-detail secondary">{item.detail}</span>}
+                        </li>
                       ))}
                     </ul>
                   </details>
                 ) : (
                   <ul class="dl__items">
                     {items.map((item) => (
-                      <li class:list={[row.mono && 'meta']}>{item.href ? <a href={item.href} {...rel(item)}>{item.value}{item.external && <span class="icon" aria-hidden="true" data-icon=" ↗"></span>}</a> : item.value}</li>
+                      <li class:list={[row.mono && 'meta']}>
+                          {item.href ? <a href={item.href} {...rel(item)}>{item.value}{item.external && <span class="icon" aria-hidden="true" data-icon=" ↗"></span>}</a> : item.value}
+                          {item.tag && <Badge class="dl__item-tag" href={item.tag.href} tip={item.tag.tip}>{item.tag.label}</Badge>}
+                          {item.detail && <span class="dl__item-detail secondary">{item.detail}</span>}
+                        </li>
                     ))}
                   </ul>
                 )
@@ -123,7 +148,9 @@ const rel = (item: Item) => (item.external ? { rel: 'noopener external' } : {});
                   {row.link.label}
                 </a>
               )}
+              {row.tag && <Badge href={row.tag.href} tip={row.tag.tip}>{row.tag.label}</Badge>}
             </div>
+            {row.detail && <p class="dl__detail secondary">{row.detail}</p>}
             </Origin>
             {fieldNotes.map((note) => (
               <Panel tone="info" icon="✎" class="dl__note">
@@ -174,6 +201,20 @@ const rel = (item: Item) => (item.external ? { rel: 'noopener external' } : {});
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-2);
+  }
+
+  .dl__detail {
+    margin: var(--space-1) 0 0;
+    font-size: var(--font-size-small);
+  }
+
+  .dl__item-detail {
+    margin-inline-start: var(--space-2);
+    font-size: var(--font-size-small);
+  }
+
+  .dl__items :global(.dl__item-tag) {
+    margin-inline-start: var(--space-2);
   }
 
   .dl__note {
