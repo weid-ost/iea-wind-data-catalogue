@@ -658,4 +658,39 @@ def check_vocabulary(root: Path | None = None) -> list[str]:
         if kind not in GENERIC_TYPE_FOR_KIND:
             problems.append(f"kind {kind!r} has no generic resource_type to fall back to")
 
+    terms = {str(entry.get("name")) for entry in vocab.get("terms", [])}
+    for term, produced_by in sorted(harvest_terms().items()):
+        if term not in terms:
+            problems.append(f"the harvest produces {produced_by}, whose term {term!r} vocabulary.yaml does not define")
+
     return problems
+
+
+def harvest_terms() -> dict[str, str]:
+    """``{term: what the harvest produces that a reader is shown by it}``.
+
+    The values outside the type and access registers that reach a reader: each
+    is shown under, or labelled by, a term of ``vocabulary.yaml`` (HM-6).
+    """
+    from harvest.events import METHOD_STRENGTH
+    from harvest.inclusion import INCLUSION_BASES
+    from harvest.runreport import READ_STATES
+
+    origin = {"api": "origin", "pattern": "derived", "curator": "curator", "llm": "ai-inferred"}
+    produced: dict[str, str] = {
+        "origin": "a provenance entry on every value",
+        "not-recorded": "a value with no provenance entry",
+        "iea-task": "iea_task",
+        "access-basis": "access_basis",
+        "published-at": "published_at",
+        "described-by": "source_system",
+        "institution": "institution",
+    }
+    for method in METHOD_STRENGTH:
+        produced.setdefault(origin.get(method, method), f"extraction_method {method!r}")
+    for basis in INCLUSION_BASES:
+        produced.setdefault("not-included" if basis == "none" else "inclusion-basis",
+                            f"inclusion_basis {basis!r}")
+    for state in READ_STATES:
+        produced.setdefault(state, f"the read state {state!r}")
+    return produced

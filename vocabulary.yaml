@@ -11,7 +11,10 @@
 #
 # Adding a value in one place and defining it in another is how a catalogue ends
 # up with an "Other" bucket nobody can explain. Define it here or not at all;
-# `make test` fails if the code knows a value this file does not.
+# `make test` fails if the code knows a value this file does not: a kind, a
+# type, an access status, or a value the harvest shows a reader by a term
+# (harvest.resource_types.harvest_terms: inclusion bases, origin labels, read
+# states, the labelled fields).
 #
 # WHY TWO LEVELS (ADR-0040). `resource_kind` is the coarse facet and it is a
 # CKAN field, so its six values are fixed by the promotion contract (ADR-0021)
