@@ -96,6 +96,17 @@ FIRST_RETRY_WAIT = 2.0
 #: can set ``max_seconds_per_run`` to change it.
 MAX_SECONDS_PER_HOST = 300.0
 
+#: Seconds of wall-clock time the whole harvest may spend asking, from the
+#: moment the pacer is configured. The hosts' budgets together pass the
+#: harvest job's 30 minutes (GitHub 480 s and nine others at 300 s), and the
+#: pacing and throttle sleeps are charged to none of them, so a day on which
+#: several hosts are slow could still reach the job's limit, and the events
+#: would be put back (#48). Past this deadline every host counts as spent:
+#: each source stops cleanly and is read in part, and the run has 8 minutes
+#: left to materialise, pass the gate and commit (H8). A test holds it to the
+#: workflow's timeout-minutes.
+MAX_SECONDS_PER_RUN = 22 * 60.0
+
 
 class HostBudgetSpent(httpx.TransportError):
     """Raised in place of a request to a host whose time budget for the run is spent.
@@ -131,6 +142,8 @@ class HostPace:
     #: requests never sent because the budget was already spent.
     failed: int = 0
     skipped: int = 0
+    #: Of ``skipped``, those not sent because the run's deadline had passed (H8).
+    after_deadline: int = 0
     #: Requests answered 304 Not Modified (#29). Each is still a request, and
     #: its time is charged to the budget like any other.
     not_modified: int = 0
@@ -148,6 +161,7 @@ class HostPace:
             "max_seconds_per_run": self.budget,
             "failed": self.failed,
             "skipped": self.skipped,
+            **({"skipped_after_run_deadline": self.after_deadline} if self.after_deadline else {}),
         }
 
 
@@ -173,9 +187,19 @@ class Pacer:
         self.clock = clock
         self.sleep = sleep
         self.hosts: dict[str, HostPace] = {}
+        #: The clock reading past which no host is asked (:data:`MAX_SECONDS_PER_RUN`);
+        #: ``None`` until :meth:`configure` starts the run.
+        self.deadline: float | None = None
+        self.run_seconds = MAX_SECONDS_PER_RUN
 
-    def configure(self, hosts: Mapping[str, Mapping[str, Any] | None] | None) -> None:
-        """Pace the hosts ``sources.yaml -> hosts`` names, and zero the counts."""
+    def configure(
+        self,
+        hosts: Mapping[str, Mapping[str, Any] | None] | None,
+        run_seconds: float = MAX_SECONDS_PER_RUN,
+    ) -> None:
+        """Pace the hosts ``sources.yaml -> hosts`` names, zero the counts, and start the run's clock."""
+        self.run_seconds = run_seconds
+        self.deadline = self.clock() + run_seconds
         self.hosts = {
             str(host).lower(): HostPace(
                 min_interval=float((options or {}).get("min_request_interval_seconds") or 0.0),
@@ -190,8 +214,13 @@ class Pacer:
 
     def spent(self, url: str) -> bool:
         """Has the host of ``url`` had its time for this run? A caller with a queue stops there."""
+        if self._past_deadline():
+            return True
         pace = self.hosts.get((urlsplit(url).hostname or "").lower())
         return pace is not None and pace.spent >= pace.budget
+
+    def _past_deadline(self) -> bool:
+        return self.deadline is not None and self.clock() >= self.deadline
 
     def send(self, request: httpx.Request, transport: httpx.BaseTransport) -> httpx.Response:
         host = request.url.host.lower()
@@ -201,6 +230,14 @@ class Pacer:
             pace = self.hosts[host] = HostPace(min_interval=0.0, paced=False)
         attempt = 0
         while True:
+            if self._past_deadline():
+                pace.skipped += 1
+                pace.after_deadline += 1
+                raise HostBudgetSpent(
+                    f"the run has had its {self.run_seconds:.0f} s of asking; not asking "
+                    f"{host} again until the next run",
+                    request=request,
+                )
             if pace.spent >= pace.budget:
                 pace.skipped += 1
                 raise HostBudgetSpent(

@@ -228,6 +228,17 @@ timeout, and your adapter must already degrade on that. It is what stops one
 slow or silent host from holding the job past its time limit, which costs the
 whole run.
 
+The budgets together pass the harvest job's 30 minutes, and pacing and throttle
+sleeps are charged to none of them, so the run also has a deadline: 22 minutes
+of wall-clock time from the moment the pacer is configured
+(`harvest.http.MAX_SECONDS_PER_RUN`, H8). Past it every host counts as spent:
+`PACER.spent(url)` is true and every request raises `HostBudgetSpent`, so each
+source still to run stops cleanly and is read in part, and the job has 8
+minutes left to materialise, pass the gate and commit. The host's entry in
+`last-run.json -> hosts` counts those requests in `skipped_after_run_deadline`,
+and the `host_time_budget_spent` notice says the run reached its deadline. A
+test holds the deadline to the workflow's `timeout-minutes`.
+
 #### A page that answers 304 (#29)
 
 `data/state/fetch-state.json` carries conditional-GET validators from one run

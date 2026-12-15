@@ -13,6 +13,8 @@ was cancelled at its 30-minute limit. Every host now has a time budget per run.
 from __future__ import annotations
 
 import httpx
+from pathlib import Path
+
 import pytest
 
 from harvest import config
@@ -271,6 +273,41 @@ def timing_out(clock: Clock, after: float = 30.0):
 
 class TestTheTimeBudget:
     """x-28: a slow or silent host costs its own source the rest of the run, never the run."""
+
+    def test_the_run_as_a_whole_stops_asking_before_the_job_s_limit(self) -> None:
+        """H8: the hosts' budgets together pass the job's 30 minutes, and pacing
+        sleeps are charged to none of them, so the run has a deadline too."""
+        clock = Clock()
+        pacer = Pacer(clock=clock, sleep=clock.sleep)
+        pacer.configure({}, run_seconds=600)
+        hosts = [f"https://host{n}.example/api" for n in range(4)]
+        with client(pacer, taking(clock, 250.0)) as http:
+            http.get(hosts[0])
+            http.get(hosts[1])
+            clock.sleep(150.0)  # pacing and throttle waits, charged to no host
+            assert pacer.spent(hosts[2])
+            with pytest.raises(HostBudgetSpent, match="the run"):
+                http.get(hosts[2])
+        assert pacer.report()["host2.example"]["skipped"] == 1
+        assert pacer.report()["host2.example"]["skipped_after_run_deadline"] == 1
+        from harvest.runreport import RunReport
+
+        report = RunReport()
+        report.add_hosts(pacer.report())
+        [notice] = [n for n in report.notices if n["type"] == "host_time_budget_spent"]
+        assert notice["detail"].startswith("the run reached its deadline")
+
+    def test_the_run_s_deadline_fits_the_harvest_job(self) -> None:
+        """Request time plus what comes after the harvest (materialise, the gate,
+        the commit) must fit the job's timeout-minutes."""
+        import re
+
+        from harvest.http import MAX_SECONDS_PER_RUN
+
+        workflow = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "catalogue.yml")
+        job = workflow.read_text(encoding="utf-8").split("timeout-minutes:", 1)[1]
+        minutes = int(re.match(r"\s*(\d+)", job).group(1))
+        assert MAX_SECONDS_PER_RUN <= minutes * 60 - 8 * 60, "leave 8 minutes for the rest of the job"
 
     def test_a_host_that_has_had_its_time_is_not_asked_again(self) -> None:
         pacer, clock = paced(0.5)
