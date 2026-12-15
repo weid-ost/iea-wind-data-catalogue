@@ -892,9 +892,9 @@ const records = defineCollection({
 | what | where | for |
 |---|---|---|
 | records | `data/records/*.json` via glob | list, record pages, JSON-LD, Pagefind index |
-| freshness | `data/state/last-run.json` → `finished_at` | the home page's status card ("last updated"); **warning state past 45 days** (fixture `r-08`) |
+| freshness | `data/state/last-run.json` → `finished_at` | the home page's status card ("last updated"); **warning state past 45 days** (fixture `r-08`), counted in UTC calendar days by the reader's browser, because the page is rebuilt only after a harvest |
 | backlog | `data/state/last-run.json` → `pending_extraction` | the same card |
-| sources not read in full | `data/state/last-run.json` → `sources.*.read`, `last_read`, `run_url` | the same card names each, with the date it was last read, linked to the Actions run; warning state when a source read before was not read this time (fixtures `r-10` … `r-13`, #40). The About page's status table says how each was read |
+| sources not read in full | `data/state/last-run.json` → `sources.*.read`, `last_read`, `run_url` | the same card names each source a run had read and the latest could not, with the date it was last read, and each read in part; the phrase links to its definition on the About page. Warning state when it names one that was not read (fixtures `r-10` … `r-13`, #40). A source no run has read is not named: the About page's status table says "never", and its status sentence links `run_url` |
 | notices | `data/state/last-run.json` → `notices` | the curator's short monthly read |
 | tasks | `groups.yaml` | task chips, task pages, facet labels |
 | institutions | `organizations.yaml` | institution facet |

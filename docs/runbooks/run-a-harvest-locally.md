@@ -103,7 +103,7 @@ Prints `data/state/last-run.json`. What to look at, in order:
 | `sources.<name>.seen` / `changed` / `skipped_unchanged` | change detection working as designed: `seen` is everything the source lists |
 | `sources.<name>.deferred` | changed records over `max_changes`, read but not written; the next run writes them (§2) |
 | `unreachable_sources` | the sources not read this run |
-| `last_read` | when a run last read each source, carried from the report this one replaced; a run that is not `ok`, or a `--dry-run`, moves no date. The home page names each source not read in full, with this date, linked to `run_url` (the Actions run; `null` locally) |
+| `last_read` | when a run last read each source, carried from the report this one replaced; a run that is not `ok`, or a `--dry-run`, moves no date. The home page names each source a run had read and this one could not, with this date, and each read in part. A source absent here has never been read: only the About page's status table says so ("never"). Its status sentence links `run_url` (the Actions run; `null` locally) |
 | `notices` | displacement and pin notices — **this is the monthly curator read** |
 | `dropped_dois` | DOIs that failed resolve-or-drop. Never silent |
 | `unmapped_licenses` | the source said something the licence table did not recognise |

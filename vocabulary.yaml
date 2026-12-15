@@ -328,7 +328,8 @@ access_statuses:
 # ---------------------------------------------------------------------------
 # The rest of the vocabulary a reader meets: on a record page, and in the
 # catalogue's status (read-in-full, read-in-part and not-read are the values
-# data/state/last-run.json gives each source, #40).
+# data/state/last-run.json gives each source, #40; the About page defines them
+# under "The catalogue's status", by site/src/lib/state.ts READ_STATES).
 # ---------------------------------------------------------------------------
 terms:
   - name: source
@@ -434,10 +435,8 @@ terms:
   - name: read-in-part
     label: Read in part
     definition: >-
-      The latest harvest reached this source but could not read all of it: a
-      page failed, or the run used up the time it allows one host. What it read
-      is in the catalogue, the rest stays as it was, and the next harvest asks
-      for all of it again.
+      The latest harvest reached this source but could not read all of it. What
+      it read is in the catalogue; the rest stays as it was.
 
   - name: not-read
     label: Not read

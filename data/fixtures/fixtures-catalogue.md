@@ -200,11 +200,11 @@ Purely for the gallery — these are about layout not parsing, and every one of 
 | `r-05-cjk-and-diacritics` | Mixed scripts in author names |
 | `r-06-single-result` | Search returning exactly one result |
 | `r-07-empty-search` | Search returning nothing |
-| `r-08-stale-banner` | `last-run.json` older than 45 days, warning state |
+| `r-08-stale-banner` | `last-run.json` older than 45 days, warning state: "78 days ago · refresh due", in UTC calendar days, the date the card prints. Under 45 days the card shows the date alone, and the reader's browser counts again, because the site is rebuilt only after a harvest (#40) |
 | `r-09-dead-link` | `link-check.json` with a record whose source link no longer responds — the "source link unreachable" note |
 | `r-10-every-source-read` | `last-run.json` in which every source was read in full — the status card names no source (#40) |
-| `r-11-source-not-read` | `last-run.json` in which a source read before could not be read — named, with the date it was last read, linked to the run, warning bar. The shape of the iea-wind.org outage of October–December 2026 (F7) |
-| `r-12-source-never-read` | `last-run.json` in which a source no run has read was not read again — "never read", no link, ordinary bar (the Wind Data Hub) |
+| `r-11-source-not-read` | `last-run.json` in which a source read before could not be read — named, with the date it was last read, linked to its definition, warning bar. The shape of the iea-wind.org outage of October–December 2026 (F7) |
+| `r-12-source-never-read` | `last-run.json` in which a source no run has read was not read again — not named, ordinary bar (the Wind Data Hub): a line that never goes away is no news. The About page says it is not read |
 | `r-13-source-read-in-part` | `last-run.json` in which a source was reached but a later page failed and its host's time budget ran out — "read in part", not "not read" |
 
 Every record in this section is **invented**, and every identifier in it sits on the reserved `10.5072` DataCite test prefix or the Zenodo sandbox host. That was not true until the reconciliation pass: these fixtures were bound to live third-party DOIs, so the gallery rendered a retraction flag over a real, unretracted *Wind Energy* paper and a "withdrawn upstream" banner over a live Zenodo dataset, and attributed both to named researchers who had nothing to do with them (fixture-compliance-01). `tests/test_fixtures.py::test_rendering_fixtures_only_cite_reserved_identifiers` keeps it that way.

@@ -3,8 +3,10 @@
   "fixture_kind": "ui_state",
   "case": "data/state/last-run.json older than 45 days — the freshness banner in its warning state, with the pending-extraction backlog beside it",
   "invented": "INVENTED. Every rendering fixture is hand-built — there is no upstream artifact with a fabricated 300-character title, and binding one to a live DOI would make a false claim about somebody's work. Identifiers use the reserved 10.5072 DataCite test prefix and the Zenodo sandbox host, and no author named here is a real person. See data/fixtures/rendering/README.md.",
-  "note": "A data/state/last-run.json payload, not a record. Plan §3.3.3: staleness is surfaced on the front page, not in the Actions tab.",
+  "note": "A data/state/last-run.json payload, not a record. Plan §3.3.3: staleness is surfaced on the front page, not in the Actions tab. now is the moment the gallery renders it at, and expected_age the line its status card shows then: 78 UTC calendar days after 14 June, the date the card prints. site/scripts/check-render.mjs holds the gallery to it.",
   "threshold_days": 45,
+  "now": "2026-08-31T00:00:00Z",
+  "expected_age": "78 days ago · refresh due",
   "last_run": {
     "ok": true,
     "harvest_version": "0.1.0",

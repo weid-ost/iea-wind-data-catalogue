@@ -13,7 +13,18 @@ tags: [scheduling, operations, dormancy]
 
 ## Status
 
-**Accepted.**
+> **Amended 2026-12-15 (#40): the reader's browser counts the 45 days.** Measure
+> 3 counted them when the site was built, and the site is built in the harvest's
+> workflow run, minutes after a harvest succeeds, so the deployed card said
+> "today" all week and could never reach 45 days while the harvest was stopped,
+> which is the case it is for. The card still renders the date, and the warning
+> when a build is already stale; a small custom element on the home page counts
+> again with the reader's clock, in UTC calendar days, and past 45 days shows
+> "N days ago · refresh due" and turns the bar to the warning colour
+> ([[adr-0036-component-architecture-and-the-gallery]] as amended). Under 45
+> days the date says it all, so no age is shown. Fixture `r-08`.
+
+**Accepted, then amended (above).**
 
 ## Context
 
@@ -98,4 +109,6 @@ Two mechanical requirements that follow:
 
 ## Source
 
-`harvest/runreport.py`; `harvest/cli.py::cmd_run`; fixture `r-08`; [[decision-history]] §2 turn 4.
+`harvest/runreport.py`; `harvest/cli.py::cmd_run`;
+`site/src/components/FreshnessBanner.astro`; fixture `r-08`; [[decision-history]]
+§2 turn 4.

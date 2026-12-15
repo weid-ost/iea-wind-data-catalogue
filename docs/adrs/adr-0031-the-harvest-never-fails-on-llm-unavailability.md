@@ -21,11 +21,14 @@ tags: [llm, degradation, operations]
 > The banner is now the home page's status card. Each source in the run report
 > says how it was read (`read-in-full`, `read-in-part`, `not-read`, terms in
 > `vocabulary.yaml`), and `last_read` carries the date a run last read it from
-> one report to the next, so the card names each source the latest run did not
-> read in full, with that date, linked to the Actions run. A source read in part
-> (a failed later page, a spent host budget) is named as that, not as stale. The
-> render gate fails a build whose home page does not name one. Fixtures `r-10`
-> to `r-13`.
+> one report to the next, so the card names each source a run had read and the
+> latest could not, with that date. A source read in part (a failed later page,
+> a spent host budget) is named as that, not as stale. Each phrase links to its
+> definition on the About page, whose status sentence links the Actions run. A
+> source no run has read, like the Wind Data Hub, is not named, because a line
+> that never goes away is one nobody reads; the About page says it is not read.
+> The render gate fails a build whose home page or gallery names a source it
+> should not, or misses one it should. Fixtures `r-10` to `r-13`.
 
 **Accepted, then amended (above).** The design called this "the part that actually
 matters"; `CLAUDE.md` makes it an invariant.
@@ -104,8 +107,9 @@ escaping `run_adapter` is a bug in `run_adapter`.**
 
 - Silent partial coverage. The mitigation is that the backlog is a number on the
   homepage rather than a line in a log, and that the homepage names each source
-  the latest run did not read in full, with the date it was last read
-  (`data/state/last-run.json` → `sources.*.read`, `last_read`; amended above).
+  a run had read and the latest could not, with the date it was last read, and
+  each read in part (`data/state/last-run.json` → `sources.*.read`,
+  `last_read`; amended above).
 - "Never fails" makes genuine bugs harder to notice, because everything is a
   report rather than an exit code. The countermeasure is that the run report is
   short and human-readable, and reading it is the monthly curator task.

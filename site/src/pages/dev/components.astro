@@ -66,28 +66,28 @@ const listedExample = (await catalogue())[0];
 
 const facets = facetsFor(fixtureEntries);
 
-const stale = uiFixture<{ last_run: LastRun }>('r-08-stale-banner');
-// The status card in every state: the live report, then each fixture at the
-// moment it names, so its "days ago" does not drift with the build date.
+// The status card in every state: the live report, whose age the reader's clock
+// counts, then each fixture at the moment it names, so its age does not drift
+// with the build date. check-render reads each card by its `data-fixture`.
 const atItsMoment = (id: string) => {
   const fixture = uiFixture<{ last_run: LastRun; now: string }>(id);
   return { id, fresh: freshness(fixture.last_run, new Date(fixture.now)) };
 };
 const banners = [
   { id: 'data/state/last-run.json', fresh: freshness() },
-  { id: 'r-08-stale-banner', fresh: freshness(stale.last_run, new Date('2026-08-31T00:00:00Z')) },
   // `{}` is what the harvest reads when there is no report; `undefined` would
   // take the default and read the live one.
   { id: 'no run report', fresh: freshness({}) },
   ...[
+    'r-08-stale-banner',
     'r-10-every-source-read',
     'r-11-source-not-read',
     'r-12-source-never-read',
     'r-13-source-read-in-part',
   ].map(atItsMoment),
 ];
-// Every phrase ReadState has, including "read in full", which only the About
-// page's status table shows.
+// Every phrase ReadState has, in a sentence and compact (the About page's "Read"
+// column), including "read in full", which only that column shows.
 const readPhrases: SourceStatus[] = [
   { source: 'zenodo', read: 'read-in-full', lastRead: '2026-12-14T23:27:43Z', neverRead: false },
   { source: 'zenodo', read: 'read-in-part', lastRead: '2026-12-14T23:27:43Z', neverRead: false },
@@ -332,10 +332,10 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       </div>
 
       <div class="case">
-        <h3>Freshness banner — the home page's status card, in every state</h3>
+        <h3>Freshness banner — every state</h3>
         <div class="grid-3">
           {banners.map(({ id, fresh }) => (
-            <figure class="banner-case">
+            <figure class="banner-case" data-fixture={id}>
               <FreshnessBanner freshness={fresh} />
               <figcaption class="secondary"><code>{id}</code></figcaption>
             </figure>
@@ -347,6 +347,13 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
         <h3>Read state — every phrase</h3>
         <ul class="row read-phrases">
           {readPhrases.map((status) => <li><ReadState status={status} /></li>)}
+        </ul>
+      </div>
+
+      <div class="case">
+        <h3>Read state — compact</h3>
+        <ul class="row read-phrases">
+          {readPhrases.map((status) => <li><ReadState status={status} compact /></li>)}
         </ul>
       </div>
 

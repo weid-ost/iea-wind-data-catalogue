@@ -1,19 +1,27 @@
 ---
 /**
  * The catalogue's status, from `data/state/last-run.json` (ADR-0029): when it
- * was last updated, and each source the latest harvest did not read in full,
- * with the date a harvest last read it (#40). The home page places it beside
- * the title; `/dev/components` shows every state.
+ * was last updated, each source a harvest had read and the latest could not,
+ * with the date it was last read, and each source read in part (#40). The home
+ * page places it beside the title; `/dev/components` shows every state.
  *
  * It used to be two things. The home page drew a status card of its own, and
  * this banner, the only one that named an unreadable source, was left in the
  * gallery. So from September 2026 no page said iea-wind.org could not be read,
  * for the seven weeks it could not (F7). One component now, wherever it goes.
  *
+ * A source no harvest has read is not named (`unreadSources`): the Wind Data
+ * Hub has never answered without a credential, and a line that is always there
+ * is one nobody reads. The About page says so, and its status table says
+ * "never". Each phrase links to its definition there (ADR-0040).
+ *
  * The bar colour is the state (design §1): warning past 45 days (fixture r-08)
- * or when a source that had been read could not be read this time. A source
- * never read does not turn it, or the Wind Data Hub, which has never answered
- * without a credential, would keep it amber for good.
+ * or when a source a harvest had read could not be read this time. The site is
+ * rebuilt only after a harvest, so a count made at build time could never reach
+ * 45 days while the harvest is stopped, which is the case the warning is for.
+ * So `<freshness-age>` counts again with the reader's clock, from the date
+ * already in the HTML (ADR-0029, ADR-0036 as amended). Until 45 days have
+ * passed, the date is the whole line.
  *
  * The backlog line is ADR-0031's: pages waiting for the model are a number on
  * the home page, not a line in a log.
@@ -22,19 +30,16 @@ import Panel from './Panel.astro';
 import ReadState from './ReadState.astro';
 import { formatDate, sourceLabel } from '../lib/record';
 import { withBase } from '../lib/url';
-import { safeHref } from '../safety.mjs';
-import type { Freshness } from '../lib/state';
+import { STALE_AFTER_DAYS, type Freshness } from '../lib/state';
 
 interface Props {
   freshness: Freshness;
 }
 const { freshness } = Astro.props;
-const { stale, ageDays, finishedAt, pending, unread, lapsed, runUrl, neverRun } = freshness;
+const { stale, live, ageDays, finishedAt, pending, unread, lapsed, neverRun } = freshness;
 const tone = neverRun ? 'info' : stale || lapsed ? 'warning' : 'success';
 const statusHref = withBase('/about/#status');
-// How each source was read links to the run's log, which says why; without a
-// recorded run it is plain text.
-const runHref = safeHref(runUrl);
+const definitionHref = withBase('/about/#definitions-status');
 ---
 
 <Panel tone={tone}>
@@ -45,18 +50,19 @@ const runHref = safeHref(runUrl);
       <a href={statusHref}>Last updated <time datetime={finishedAt}>{formatDate(finishedAt)}</time></a>
     )}
   </p>
-  {!neverRun && (
-    <p class="freshness__age secondary">
-      {ageDays === 0 ? 'today' : `${ageDays} day${ageDays === 1 ? '' : 's'} ago`}
-      {stale && ' · refresh due'}
-    </p>
+  {!neverRun && (live || stale) && (
+    <freshness-age data-since={live ? finishedAt : undefined} data-stale-after={STALE_AFTER_DAYS}>
+      <p class="freshness__age secondary" hidden={!stale}>
+        {stale && `${ageDays} days ago · refresh due`}
+      </p>
+    </freshness-age>
   )}
 
   {unread.length > 0 && (
     <ul class="freshness__unread">
       {unread.map((status) => (
         <li data-unread={status.source}>
-          {sourceLabel(status.source)} <ReadState status={status} href={runHref} />
+          {sourceLabel(status.source)} <ReadState status={status} href={definitionHref} />
         </li>
       ))}
     </ul>
@@ -69,10 +75,35 @@ const runHref = safeHref(runUrl);
   )}
 </Panel>
 
+<script>
+  // Vanilla custom element (ADR-0036 as amended): progressive enhancement over
+  // the date already in the HTML. Without it the card says what it said when it
+  // was built. It counts UTC calendar days, the date the card prints.
+  class FreshnessAge extends HTMLElement {
+    connectedCallback() {
+      const since = Date.parse(this.dataset.since ?? '');
+      const staleAfter = Number(this.dataset.staleAfter);
+      const line = this.querySelector('p');
+      if (!line || Number.isNaN(since) || Number.isNaN(staleAfter)) return;
+      const days = Math.floor(Date.now() / 86_400_000) - Math.floor(since / 86_400_000);
+      if (days < staleAfter) return;
+      line.textContent = `${days} days ago · refresh due`;
+      line.hidden = false;
+      // The panel draws its bar from --panel-bar: this is its warning tone.
+      this.closest<HTMLElement>('.panel')?.style.setProperty('--panel-bar', 'var(--panel-warning-bar)');
+    }
+  }
+  if (!customElements.get('freshness-age')) customElements.define('freshness-age', FreshnessAge);
+</script>
+
 <style>
   .freshness__updated {
     margin: 0;
     font-size: var(--font-size-small);
+  }
+
+  freshness-age {
+    display: block;
   }
 
   .freshness__age,

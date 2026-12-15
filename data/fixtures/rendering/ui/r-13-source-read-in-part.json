@@ -3,8 +3,9 @@
   "fixture_kind": "ui_state",
   "case": "A data/state/last-run.json in which the latest harvest reached a source but could not read all of it, a later page failing and its host's time budget running out: the status card says the source was read in part, not that it went unread, and its bar stays the ordinary colour",
   "invented": "INVENTED. A hand-built run report, cut to two sources; its dates, counts and failures are illustrative. See data/fixtures/rendering/README.md.",
-  "note": "previous_last_read is the last_read map the run before it carried (#40). A source read in part was read, so its date moves to this run. tests/test_runreport_and_cli.py builds last_run from it through harvest.runreport.RunReport, so this fixture is what the harvest writes, not a guess at it. now is the moment the gallery renders it at.",
+  "note": "previous_last_read is the last_read map the run before it carried (#40). A source read in part was read, so its date moves to this run. tests/test_runreport_and_cli.py builds last_run from it through harvest.runreport.RunReport, so this fixture is what the harvest writes, not a guess at it. now is the moment the gallery renders it at, and expected_named the sources its status card names then; site/scripts/check-render.mjs holds the gallery to both.",
   "now": "2026-12-22T09:00:00Z",
+  "expected_named": ["zenodo"],
   "previous_last_read": {
     "datacite": "2026-12-14T23:27:43Z",
     "zenodo": "2026-12-14T23:27:43Z"

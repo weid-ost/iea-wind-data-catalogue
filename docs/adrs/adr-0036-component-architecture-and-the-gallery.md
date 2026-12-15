@@ -13,9 +13,18 @@ tags: [site, components, tooling]
 
 ## Status
 
-**Accepted.** The author's instinct in turn 10 was web components plus
-Storybook; this ADR takes half of it and pushes back on the other half, which
-the author accepted.
+> **Amended 2026-12-15 (#40): one custom element is a clock, not a control.**
+> `<freshness-age>` on the home page's status card compares the last-updated
+> date already in the HTML with the reader's clock, and past 45 days shows the
+> age and the warning colour ([[adr-0029-scheduling-and-the-heartbeat-commit]] as
+> amended). Nothing is clicked, but a static page cannot know today's date any
+> other way, and it meets the condition this ADR sets: progressive enhancement
+> over content already in the HTML, so without script the card still says when
+> the catalogue was last updated.
+
+**Accepted, then amended (above).** The author's instinct in turn 10 was web
+components plus Storybook; this ADR takes half of it and pushes back on the
+other half, which the author accepted.
 
 ## Context
 

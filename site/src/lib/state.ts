@@ -7,9 +7,10 @@
  * Past 45 days the banner is a warning (fixture r-08). It doubles as honest
  * provenance: this is when the catalogue last looked.
  *
- * It also names each source the latest run did not read in full, with the date
- * a run last read it (#40): iea-wind.org went unread for seven weeks in 2026,
- * and this file was the only place that said so.
+ * It also names each source a run had read and the latest could not, with the
+ * date a run last read it, and each source read in part (#40): iea-wind.org
+ * went unread for seven weeks in 2026, and this file was the only place that
+ * said so.
  */
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,8 +18,9 @@ import { repoRoot } from '../repo-root.mjs';
 
 export const STALE_AFTER_DAYS = 45;
 
-/** How completely a run read one source — a term in `vocabulary.yaml` (#40). */
-export type ReadState = 'read-in-full' | 'read-in-part' | 'not-read';
+/** How completely a run read one source — terms in `vocabulary.yaml` (#40). */
+export const READ_STATES = ['read-in-full', 'read-in-part', 'not-read'] as const;
+export type ReadState = (typeof READ_STATES)[number];
 
 /** One source's entry in the run report (`harvest.adapters.base.SourceResult`). */
 export interface SourceReport {
@@ -70,19 +72,25 @@ export interface SourceStatus {
 export interface Freshness {
   lastRun?: LastRun;
   finishedAt?: string;
+  /** UTC calendar days from `finishedAt` to now: the date `formatDate` prints. */
   ageDays?: number;
   stale: boolean;
+  /**
+   * True when `now` is the build's own clock. The site is rebuilt only after a
+   * harvest, so the reader's browser counts the days again (FreshnessBanner);
+   * false for a fixture rendered at the moment it names.
+   */
+  live: boolean;
   pending: number;
-  /** Sources the latest run did not read in full, in the order to name them. */
+  /** The sources to name, in order: see `unreadSources`. */
   unread: SourceStatus[];
   /**
    * True when a source a run had read could not be read this time, so the
-   * catalogue is falling behind on it. A source never read does not count: the
-   * Wind Data Hub has never answered without a credential, and a warning that
-   * is always on is one nobody reads.
+   * catalogue is falling behind on it. A source never read is not in `unread`,
+   * so it does not count: a warning that is always on is one nobody reads.
    */
   lapsed: boolean;
-  /** The Actions run that wrote the report, when it records one. */
+  /** The Actions run that wrote the report, when it records one (the About page links it). */
   runUrl?: string;
   /** True when there is no run report at all — a fresh checkout, not a stale one. */
   neverRun: boolean;
@@ -129,38 +137,48 @@ export function sourceStatuses(lastRun: LastRun): SourceStatus[] {
   });
 }
 
-/** The sources the run did not read in full. The news comes first: a source
- *  that had been read and now could not be, longest unread first; then one no
- *  run has read; then one read in part. */
+/**
+ * The sources the home page names: each a run had read and the latest could
+ * not, longest unread first, then each read in part. A source no run has read
+ * is not news, and naming it would put the Wind Data Hub on every page view for
+ * good; the About page's status table says "never". Nor is one the report gives
+ * no date for, which only a report written before #40 does.
+ */
 export function unreadSources(lastRun: LastRun): SourceStatus[] {
-  const group = (status: SourceStatus) =>
-    status.read === 'read-in-part' ? 2 : status.neverRead ? 1 : 0;
   return sourceStatuses(lastRun)
-    .filter((status) => status.read !== 'read-in-full')
+    .filter(
+      (status) =>
+        status.read === 'read-in-part' ||
+        (status.read === 'not-read' && status.lastRead !== undefined)
+    )
     .sort(
       (a, b) =>
-        group(a) - group(b) ||
+        Number(a.read === 'read-in-part') - Number(b.read === 'read-in-part') ||
         (a.lastRead ?? '').localeCompare(b.lastRead ?? '') ||
         a.source.localeCompare(b.source)
     );
 }
 
+/** Days since the epoch, by the UTC calendar. */
+const utcDay = (date: Date) => Math.floor(date.getTime() / 86_400_000);
+
 /** Freshness derived from a run report; `now` is injectable so the gallery can
  *  render the stale state from fixture r-08 without waiting 45 days. */
-export function freshness(lastRun = readLastRun(), now = new Date()): Freshness {
+export function freshness(lastRun = readLastRun(), now?: Date): Freshness {
+  const live = now === undefined;
   if (!lastRun?.finished_at)
-    return { lastRun, stale: false, pending: 0, unread: [], lapsed: false, neverRun: true };
-  const finished = new Date(lastRun.finished_at);
-  const ageDays = Math.floor((now.getTime() - finished.getTime()) / 86_400_000);
+    return { lastRun, stale: false, live, pending: 0, unread: [], lapsed: false, neverRun: true };
+  const ageDays = utcDay(now ?? new Date()) - utcDay(new Date(lastRun.finished_at));
   const unread = unreadSources(lastRun);
   return {
     lastRun,
     finishedAt: lastRun.finished_at,
     ageDays,
     stale: ageDays >= STALE_AFTER_DAYS,
+    live,
     pending: lastRun.pending_extraction ?? 0,
     unread,
-    lapsed: unread.some((entry) => entry.read === 'not-read' && entry.lastRead !== undefined),
+    lapsed: unread.some((entry) => entry.read === 'not-read'),
     runUrl: lastRun.run_url ?? undefined,
     neverRun: false,
   };
