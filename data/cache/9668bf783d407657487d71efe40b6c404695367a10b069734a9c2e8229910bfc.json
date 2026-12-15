@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.8,
+    "page_kind": 0.8,
+    "records": 0.8
+  },
+  "content_sha256": "eb77f085e5952a5d12e2d4011feaf9eabf9c37ab270fc962ceffa46581939bde",
+  "extracted_at": "2026-12-15T08:15:44Z",
+  "fields": {
+    "confidence": 0.8,
+    "is_record_bearing": false,
+    "notes": "Resources landing page for IEA Wind Task 50. It lists no individual publications, datasets or reports, only a login prompt. KNOWN_DOIS is empty.",
+    "page_kind": "task-overview",
+    "records": []
+  },
+  "key": "9668bf783d407657487d71efe40b6c404695367a10b069734a9c2e8229910bfc",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}
