@@ -134,9 +134,14 @@ class TestEveryFixture:
         fixture = load(path)
         if fixture["fixture_kind"] != "record":
             pytest.skip("not a record fixture")
-        violations = validate_package(
-            fixture["record"], config.organization_names(), config.group_names()
-        )
+        # A cross-cutting fixture's records are what replay produces, and a
+        # test compares them; one with no events states its record directly.
+        packages = list((fixture.get("expected_records") or {}).values()) or [fixture["record"]]
+        violations = [
+            violation
+            for package in packages
+            for violation in validate_package(package, config.organization_names(), config.group_names())
+        ]
         if fixture.get("expect_violations"):
             assert violations, "this fixture exists to FAIL the CKAN gate"
         else:

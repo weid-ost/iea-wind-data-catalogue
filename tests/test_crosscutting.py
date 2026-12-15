@@ -99,6 +99,14 @@ def replay(raw: dict, root: Path) -> Path:
     return events_dir
 
 
+def the_record(fixture: dict) -> dict:
+    """A one-record fixture's record, as replay produces it (``expected_records``)."""
+    if "expected_records" not in fixture:
+        return fixture["record"]
+    [record] = fixture["expected_records"].values()
+    return record
+
+
 def materialised(root: Path) -> dict[str, dict]:
     result = materialize_all(root / "data" / "events", root / "data" / "records", root=root)
     assert not result.violations, [str(v) for v in result.violations]
@@ -195,7 +203,7 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
     def test_x01_is_one_record_with_four_source_urls(self) -> None:
         fixture, _ = load("x-01-four-way-merge")
         assert fixture["expected_record_names"] == ["doi-10-5072-zenodo-1234566"]
-        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        extras = {e["key"]: e["value"] for e in the_record(fixture)["extras"]}
         assert len(json.loads(extras["source_urls"])) == 4
         assert json.loads(extras["source_systems"]) == [
             "datacite", "github", "ieawind", "zenodo"
@@ -203,7 +211,7 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
 
     def test_x02_keeps_local_and_replaces_source_wholesale(self) -> None:
         fixture, raw = load("x-02-annotation-survives")
-        record = fixture["record"]
+        record = the_record(fixture)
         extras = {e["key"]: e["value"] for e in record["extras"]}
         assert record["title"] == raw["events"][1]["source"]["title"]
         assert "version" not in record, "the source stopped sending it, so the record loses it"
@@ -214,7 +222,7 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
 
     def test_x03_records_the_displacement(self) -> None:
         fixture, _ = load("x-03-scalar-displacement")
-        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        extras = {e["key"]: e["value"] for e in the_record(fixture)["extras"]}
         assert extras["resource_kind"] == "software"
         [notice] = fixture["expected_notices"]
         assert notice["type"] == "displacement"
@@ -222,9 +230,9 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
 
     def test_x04_unions_the_tasks(self) -> None:
         fixture, _ = load("x-04-set-union")
-        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        extras = {e["key"]: e["value"] for e in the_record(fixture)["extras"]}
         assert json.loads(extras["iea_task"]) == ["task-43", "task-49"]
-        assert fixture["record"]["groups"] == [{"name": "task-43"}, {"name": "task-49"}]
+        assert the_record(fixture)["groups"] == [{"name": "task-43"}, {"name": "task-49"}]
 
     def test_x05_badges_exactly_the_machine_inferred_fields(self) -> None:
         """The catalogue's Expected handling for x-05, asserted rather than promised.
@@ -237,7 +245,7 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
         suppressed.
         """
         fixture, _ = load("x-05-low-confidence")
-        record = fixture["record"]
+        record = the_record(fixture)
         extras = {e["key"]: e["value"] for e in record["extras"]}
         provenance = json.loads(extras["provenance"])
 
@@ -274,7 +282,7 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
 
     def test_x09_the_pin_holds_and_the_notice_fires(self) -> None:
         fixture, _ = load("x-09-pinned-extraction")
-        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        extras = {e["key"]: e["value"] for e in the_record(fixture)["extras"]}
         assert extras["pinned"] == "true"
         assert extras["resource_kind"] == "software", "the pin holds"
         [notice] = fixture["expected_notices"]
@@ -283,7 +291,7 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
 
     def test_x10_shows_the_wrong_value_verbatim_with_the_note_beside_it(self) -> None:
         fixture, _ = load("x-10-curator-note")
-        record = fixture["record"]
+        record = the_record(fixture)
         assert record["license_id"] == "cc-by", "exactly what the source said"
         extras = {e["key"]: e["value"] for e in record["extras"]}
         note = json.loads(extras["curator_notes"])[0]
@@ -331,7 +339,7 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
 
     def test_x25_a_curator_suppression_carries_its_reason_and_is_not_a_merge(self) -> None:
         fixture, _ = load("x-25-curator-suppression")
-        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        extras = {e["key"]: e["value"] for e in the_record(fixture)["extras"]}
         assert extras["suppressed"] == "true"
         assert extras["suppressed_reason"].startswith("Not IEA Wind work.")
         assert "merged_into" not in extras, "that is what tells the page it is not a merge"
@@ -392,7 +400,7 @@ class TestX08EndToEnd:
         # The filename stem must be legal even though the record's name is not,
         # or the file could never have been written by materialize in the first place.
         (repo / "data" / "records" / "x-08-ckan-invalid.json").write_text(
-            json.dumps(fixture["record"], indent=2), encoding="utf-8"
+            json.dumps(the_record(fixture), indent=2), encoding="utf-8"
         )
 
         violations = validate_records(repo / "data" / "records", root=repo)

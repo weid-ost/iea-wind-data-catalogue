@@ -423,7 +423,7 @@ class TestOneKeyPerArtifact:
         package = json.loads(
             (records / f"{fixture['expected_record_names'][0]}.json").read_text("utf-8")
         )
-        assert package == fixture["record"]
+        assert package == fixture["expected_records"][fixture["expected_record_names"][0]]
         extras = {extra["key"]: extra["value"] for extra in package["extras"]}
         aliases = json.loads(extras["alias_dois"])
         assert {"10.5281/zenodo.11289823", "10.5281/zenodo.18424146"} <= set(aliases)
