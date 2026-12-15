@@ -118,10 +118,10 @@ const listId = `facet-list-${name}`;
   /* Vertical rhythm — the spacing lives on the <facet-group> WRAPPER, not the
      fieldset and not the legend. A fieldset puts its padding-top BELOW its
      legend, which left a gap under every subtitle but the first; a legend does
-     not reliably honour padding-top at all. Each group after the first opens a
-     generous gap with a divider in it, then the subtitle sits tight to its own
-     filters — big gap above, small gap below, so a subtitle binds to the block
-     it labels.
+     not reliably honour padding-top at all. Each group after the first opens
+     with a divider, --space-4 either side of it; the subtitle then sits
+     tight (--space-1) to its own filters, so a subtitle binds to the block it labels.
+     The list's own bottom margin is zeroed so it cannot add to the gap.
 
      The wrapper is a two-column grid so the expand/collapse button can share
      the legend's row: the fieldset spans both columns, the button sits in the
@@ -132,8 +132,8 @@ const listId = `facet-list-${name}`;
   }
 
   facet-group + facet-group {
-    margin-block-start: var(--space-8);
-    padding-block-start: var(--space-6);
+    margin-block-start: var(--space-4);
+    padding-block-start: var(--space-4);
     border-top: var(--border-width-hairline) solid var(--border-subtle);
   }
 
@@ -164,7 +164,7 @@ const listId = `facet-list-${name}`;
   }
 
   .facet__list {
-    margin-block-start: var(--space-1);
+    margin-block: var(--space-1) 0;
     padding: 0;
     list-style: none;
   }
