@@ -646,7 +646,7 @@ class TestCommunitiesAndTasks:
         """scrape-02: the community slug is stranger-controlled, and it is a build input.
 
         Anyone can create a Zenodo community called ``ieawindtask777``; IEA
-        Wind will one day create a real ``ieawindtask66``. Either way the
+        Wind will one day create a real ``ieawindtask99``. Either way the
         pattern turned it into ``task-777``, which is not in ``groups.yaml``,
         which fails the CKAN gate. And because ``data/events/`` is append-only the
         bad attribution is now permanent: every subsequent run fails the same
@@ -654,7 +654,7 @@ class TestCommunitiesAndTasks:
         stranger's community name must not be able to do that.
         """
         assert tasks_for_community("ieawindtask777") == []
-        assert tasks_for_community("ieawindtask66") == []
+        assert tasks_for_community("ieawindtask99") == []
 
     def test_a_declared_task_is_checked_against_the_register_too(self) -> None:
         """Not just the pattern path: a typo in sources.yaml is caught as well."""
@@ -924,7 +924,7 @@ class TestHarvest:
         client = FakeClient(pages={"communities=": listing(payload)})
         adapter = configured_adapter(client)
         list(adapter.harvest())
-        assert len(client.calls) == len(adapter.communities()) == 9
+        assert len(client.calls) == len(adapter.communities()) == 10
 
     def test_a_total_failure_is_reported_as_unreachable_not_raised(
         self, events_dir: Path

@@ -140,7 +140,7 @@ sources:
     respect_robots: false
     min_request_interval_seconds: 1.0
     # Verified live against https://zenodo.org/api/records?communities=<slug>
-    # on 2026-08-31: all nine return 200 with a non-zero hit count.
+    # on 2026-08-31 (the tenth on 2026-12-15): all return 200 with a non-zero hit count.
     # Catalogue the CONCEPT doi, never the version doi (fixture zen-02).
     communities:
       - slug: "iea_wind_task_43"
@@ -170,6 +170,10 @@ sources:
       - slug: "wakebench"
         title: "IEA-Wind Task 31 Wakebench"
         iea_task: ["task-31"]
+      # Verified live 2026-12-15: the slug carries no number, so it is declared.
+      - slug: "ieawind-digitalisation"
+        title: "IEA Wind Task 66 Digitalisation"
+        iea_task: ["task-66"]
     queries:
       - '"IEA Wind Task"'
 
@@ -314,6 +318,7 @@ sources:
       - { iea_task: "task-61", url: "https://iea-wind.org/task-61/", title: "Task 61 – VRE-H2" }
       - { iea_task: "task-62", url: "https://iea-wind.org/task-62/", title: "Task 62 – Social Science" }
       - { iea_task: "task-65", url: "https://iea-wind.org/task11/", title: "Task 65 – Wind SCOUT (served from /task11/ — do not assume URL == task number)" }
+      - { iea_task: "task-66", url: "https://iea-wind.org/task66/", title: "Task 66 – Digitalisation" }
     directory_url: "https://iea-wind.org/task-directory/"
     # Tier-3 pages are read with trafilatura, sanitised, DOI-swept, and only
     # then — if anything is left unidentified — sent to a model.

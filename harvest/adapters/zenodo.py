@@ -208,7 +208,7 @@ def tasks_for_community(
     **A task the register does not know is dropped, not emitted** (scrape-02).
     The community slug is attacker- and stranger-controlled: anyone can create
     a Zenodo community called ``ieawindtask777``, and IEA Wind itself will one
-    day create a real ``ieawindtask66``. Either way an unknown ``task-N`` would
+    day create a real ``ieawindtask99``. Either way an unknown ``task-N`` would
     become a ``groups[].name`` that is not in ``groups.yaml``, which fails the
     CKAN gate — and since ``data/events/`` is append-only, it would fail it on every
     subsequent run too, blocking the deploy until a human edited the register.
@@ -492,7 +492,7 @@ class ZenodoAdapter(Adapter):
         — that is the record whose metadata the concept identity displays.
         A community that cannot be fetched is logged and skipped; the source is
         only reported unreachable when **no** community could be read at all,
-        so one dead community never costs the other eight.
+        so one dead community never costs the others.
         """
         client = self._ensure_client()
         seen_ids: set[str] = set()
@@ -545,7 +545,7 @@ class ZenodoAdapter(Adapter):
         the title but no ``info:eu-repo/semantics/openAccess`` term, and the
         DataCite adapter refuses — correctly — to infer access from a licence.
         So a Zenodo record that DataCite or an iea-wind.org citation found first,
-        and that sits outside the nine communities the sweep reads, showed as
+        and that sits outside the communities the sweep reads, showed as
         "Access unknown" while Zenodo's own API said ``access_right: open``. That
         was 92 of the 151 unknowns, and it is issue #3 on the repository.
 
