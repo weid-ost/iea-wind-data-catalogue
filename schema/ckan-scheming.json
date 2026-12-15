@@ -100,7 +100,7 @@
     {
       "field_name": "source_system",
       "label": "Source system",
-      "help_text": "The adapter that most recently scraped this record.",
+      "help_text": "The source system that describes this record: the one whose title it shows, or, with no title anywhere, the best-ranked system that has described it (#54). Not the last system to scrape.",
       "choices": [
         {
           "value": "zenodo",
@@ -143,13 +143,13 @@
     {
       "field_name": "source_id",
       "label": "Source identifier",
-      "help_text": "The upstream system's own identifier, as a string.",
+      "help_text": "The describing system's own identifier for the record (see source_system), as a string.",
       "extras": true
     },
     {
       "field_name": "source_key",
       "label": "Source key",
-      "help_text": "The record-level change token (ADR-0026). Semantics are owned by the adapter. Displayed in the mono face as provenance, not as a user-facing identifier.",
+      "help_text": "The describing system's record-level change token (ADR-0026; see source_system). Semantics are owned by the adapter. Displayed in the mono face as provenance, not as a user-facing identifier.",
       "extras": true
     },
     {
@@ -437,7 +437,7 @@
     {
       "field_name": "provenance",
       "label": "Field provenance",
-      "help_text": "JSON string: {field: {extraction_method: api|pattern|llm, model?, prompt_version?, confidence?, source_system?, pinned?}}. Fields with extraction_method 'llm' render with a visible machine-inferred badge (ADR-0028, fixture x-05). This is the field that makes the catalogue credible to a FAIR-literate audience; do not omit it.",
+      "help_text": "JSON string: {field: {extraction_method: api|pattern|llm|curator, model?, prompt_version?, confidence?, source_system?, source_systems?, pinned?}}. Each entry describes the value the record shows (#54): a single-valued field names the system whose value won in source_system; a set-valued field names every system that contributed to it, best ranked first, in source_systems, with the weakest method any of them recorded. Fields with extraction_method 'llm' render with a visible machine-inferred badge (ADR-0028, fixture x-05). This is the field that makes the catalogue credible to a FAIR-literate audience; do not omit it.",
       "json_type": "object",
       "extras": true
     },

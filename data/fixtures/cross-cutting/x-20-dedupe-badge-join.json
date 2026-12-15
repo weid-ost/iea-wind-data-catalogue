@@ -305,7 +305,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"related_identifiers\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+          "value": "{\"related_identifiers\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"github\"]},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
         },
         {
           "key": "related_identifiers",
@@ -573,7 +573,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"related_identifiers\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+          "value": "{\"related_identifiers\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"github\"]},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
         },
         {
           "key": "related_identifiers",

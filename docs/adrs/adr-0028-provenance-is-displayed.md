@@ -15,6 +15,20 @@ tags: [provenance, trust, site]
 
 **Accepted.** Enforced by the data model, not by convention.
 
+> **Amended 2026-12-15 (#54): provenance describes the value the record
+> shows.** Point 1 said each field carries a `source_system` without saying
+> whose. `resolve()` composed each value by `sources.yaml` precedence but kept
+> the provenance of the last system to scrape, so a record could show
+> DataCite's title and say iea-wind.org had supplied it, which is the lie by
+> omission this ADR exists to prevent. Now the composition that picks a value
+> picks its provenance: a single-valued field carries the entry the winning
+> system recorded, naming that system, and none if it recorded none; a
+> set-valued field, whose value every contributor added to, names all of them
+> in `source_systems`, best ranked first, with the weakest method any of them
+> recorded, so one Task a model inferred keeps the field's violet badge. The
+> record-level `source_system` now names the system whose title the record
+> shows. [[record-format]] §4.4, fixture `x-36`.
+
 ## Context
 
 The audience is FAIR-literate — Task 43's remit is literally cataloguing, data
@@ -33,7 +47,9 @@ omission.
 **Every field carries its own provenance, and `llm` provenance renders visibly.**
 
 1. `harvest.models.FieldProvenance` records `extraction_method` — `api` |
-   `pattern` | `llm` — per field, plus `source_system`.
+   `pattern` | `llm` — per field, plus `source_system`: the system whose value
+   the record shows, or, for a set-valued field, `source_systems`, every system
+   that contributed to it (amended, #54).
 2. **`llm` requires `model` and `prompt_version`.** The model raises a
    `ValueError` if they are missing; this is not a lint, it is impossible to
    construct an unattributed LLM field. `confidence` is strongly expected too.

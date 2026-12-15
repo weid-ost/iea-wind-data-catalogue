@@ -110,8 +110,19 @@ class TestWhatItRefusesToGuess:
 
     def test_a_zenodo_deposit_that_states_no_affiliation_says_so_specifically(self) -> None:
         """`zenodo-community` is a truer statement than `unattributed`."""
-        owner, _ = infer_owner_org({"title": "T"}, source_system="zenodo")
+        owner, _ = infer_owner_org({"title": "T"}, source_systems=["zenodo"])
         assert owner == "zenodo-community"
+
+    def test_any_system_that_describes_it_on_zenodo_says_so(self) -> None:
+        """Which systems describe a record decides, not which scraped last (#54).
+
+        Four records DataCite and Zenodo both describe carry "DHI Technical
+        Report" as publisher, which names no register entry; they fell back to
+        `zenodo-community` only while Zenodo happened to be the last to scrape.
+        """
+        effective = {"title": "T", "publisher": "DHI Technical Report"}
+        assert infer_owner_org(effective, ["datacite", "zenodo"])[0] == "zenodo-community"
+        assert infer_owner_org(effective, ["datacite", "ieawind"])[0] == DEFAULT_OWNER_ORG
 
     def test_a_copublished_dataset_is_attributed_to_one_of_its_institutions(self) -> None:
         """Stated plainly: this is attribution, not ownership, and it picks one."""

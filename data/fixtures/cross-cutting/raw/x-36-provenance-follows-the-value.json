@@ -1,0 +1,553 @@
+{
+  "note": "INVENTED, on the reserved 10.5072 prefix, and modelled on two real populations. The first identity is shaped like doi-10-5281-zenodo-13225353: iea-wind.org's Task 43 page cites the DOI, DataCite describes it, and the page is read again twice after DataCite, so iea-wind.org is the last system to scrape it. The second is shaped like the twenty records Zenodo and iea-wind.org both describe: Zenodo's community sweep finds it, and a Task 49 page cites it later. Its publisher names no institution in the register, as \"DHI Technical Report\" does on four real records, so its owner falls back by source system. Each page spells the title its own way here, as it will once iea-wind.org contributes only what its own page states (#53), so the value shown and the system it came from can be told apart. Before #54 every field's provenance, and the source_system, source_id and source_key extras, named the last system to scrape, iea-wind.org, whatever system's value the record showed, and the owner fallback asked the same system whether the deposit was on Zenodo.",
+  "events": [
+    {
+      "observed_at": "2026-08-31T23:03:29Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/zenodo.3500353",
+      "source_system": "ieawind",
+      "source_id": "10.5072/zenodo.3500353",
+      "source_key": "56a50f704dc5d65b",
+      "actor": "harvest/ieawind",
+      "discovered_via": [
+        "task-page:task-43"
+      ],
+      "provenance": {
+        "authors": {
+          "extraction_method": "api"
+        },
+        "doi": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "iea_task": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "license_id": {
+          "extraction_method": "pattern"
+        },
+        "notes": {
+          "extraction_method": "api"
+        },
+        "published_date": {
+          "extraction_method": "api"
+        },
+        "publisher": {
+          "extraction_method": "api"
+        },
+        "resource_kind": {
+          "extraction_method": "api"
+        },
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA Wind Task 43 data standards gap analysis",
+        "doi": "10.5072/zenodo.3500353",
+        "url": "https://zenodo.org/doi/10.5072/zenodo.3500353",
+        "source_urls": [
+          "https://zenodo.org/doi/10.5072/zenodo.3500353",
+          "https://iea-wind.org/task43/t43-publications/"
+        ],
+        "authors": [
+          {
+            "name": "Example, Ada",
+            "family": "Example",
+            "given": "Ada",
+            "affiliation": "Institute of Invented Studies"
+          },
+          {
+            "name": "Sample, Ben",
+            "family": "Sample",
+            "given": "Ben",
+            "affiliation": "Placeholder Laboratory"
+          }
+        ],
+        "publisher": "Zenodo",
+        "published_date": "2024",
+        "notes": "<p>INVENTED. The findings of a Task 43 sub-group on the gaps between existing wind energy data standards.</p>",
+        "license_raw": "cc-by-4.0",
+        "license_id": "cc-by",
+        "resource_kind": "publication",
+        "iea_task": [
+          "task-43"
+        ],
+        "keywords": [],
+        "related_identifiers": [
+          {
+            "identifier": "10.5072/zenodo.3500352",
+            "identifier_type": "DOI",
+            "relation": "IsVersionOf"
+          }
+        ],
+        "resources": [
+          {
+            "description": "Resolved landing page",
+            "name": "DOI",
+            "url": "https://zenodo.org/doi/10.5072/zenodo.3500353"
+          }
+        ],
+        "withdrawn": false,
+        "extra": {
+          "cited_on": [
+            "https://iea-wind.org/task43/t43-publications/"
+          ],
+          "identifier_source": "page-doi-sweep",
+          "resolved_by": "datacite"
+        }
+      }
+    },
+    {
+      "observed_at": "2026-09-08T15:27:56Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/zenodo.3500353",
+      "source_system": "datacite",
+      "source_id": "10.5072/zenodo.3500353",
+      "source_key": "2024-08-26T06:06:30Z~m2",
+      "actor": "harvest/datacite",
+      "discovered_via": [
+        "query:\"IEA Wind Task\""
+      ],
+      "provenance": {
+        "authors": {
+          "extraction_method": "api"
+        },
+        "doi": {
+          "extraction_method": "api"
+        },
+        "keywords": {
+          "extraction_method": "api"
+        },
+        "license_id": {
+          "extraction_method": "pattern"
+        },
+        "notes": {
+          "extraction_method": "api"
+        },
+        "published_date": {
+          "extraction_method": "api"
+        },
+        "publisher": {
+          "extraction_method": "api"
+        },
+        "related_identifiers": {
+          "extraction_method": "api"
+        },
+        "resource_kind": {
+          "extraction_method": "api"
+        },
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "International Energy Agency Wind Task 43 Digitalization: Data Standards Gap Analysis",
+        "doi": "10.5072/zenodo.3500353",
+        "url": "https://zenodo.org/doi/10.5072/zenodo.3500353",
+        "source_urls": [
+          "https://zenodo.org/doi/10.5072/zenodo.3500353"
+        ],
+        "authors": [
+          {
+            "name": "Example, Ada",
+            "family": "Example",
+            "given": "Ada",
+            "affiliation": "Institute of Invented Studies"
+          },
+          {
+            "name": "Sample, Ben",
+            "family": "Sample",
+            "given": "Ben",
+            "affiliation": "Placeholder Laboratory"
+          }
+        ],
+        "publisher": "Zenodo",
+        "published_date": "2024-08-05",
+        "notes": "<p>INVENTED. The findings of a Task 43 sub-group on the gaps between existing wind energy data standards.</p>",
+        "license_raw": "cc-by-4.0",
+        "license_id": "cc-by",
+        "resource_kind": "publication",
+        "iea_task": [],
+        "keywords": [
+          "data standards",
+          "digitalization"
+        ],
+        "related_identifiers": [
+          {
+            "identifier": "10.5072/zenodo.3500352",
+            "identifier_type": "DOI",
+            "relation": "IsVersionOf"
+          }
+        ],
+        "resources": [],
+        "withdrawn": false,
+        "extra": {
+          "datacite_client_id": "cern.zenodo",
+          "datacite_state": "findable",
+          "datacite_types": {
+            "resourceType": "Report",
+            "resourceTypeGeneral": "Text"
+          }
+        }
+      }
+    },
+    {
+      "observed_at": "2026-09-01T23:20:27Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/zenodo.3500411",
+      "source_system": "zenodo",
+      "source_id": "3500412",
+      "source_key": "4@10.5072/zenodo.3500412",
+      "actor": "harvest/zenodo",
+      "discovered_via": [
+        "community:iea_wind_task_43"
+      ],
+      "provenance": {
+        "authors": {
+          "extraction_method": "api"
+        },
+        "doi": {
+          "extraction_method": "api"
+        },
+        "iea_task": {
+          "extraction_method": "pattern"
+        },
+        "license_id": {
+          "extraction_method": "pattern"
+        },
+        "notes": {
+          "extraction_method": "api"
+        },
+        "resource_kind": {
+          "extraction_method": "api"
+        },
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "Wind turbine data standard: reference implementation",
+        "doi": "10.5072/zenodo.3500411",
+        "url": "https://zenodo.org/records/3500412",
+        "source_urls": [
+          "https://zenodo.org/records/3500412"
+        ],
+        "authors": [
+          {
+            "name": "Example, Ada",
+            "affiliation": "Institute of Invented Studies"
+          }
+        ],
+        "publisher": "Placeholder Technical Report",
+        "published_date": "2024-08-06",
+        "version": "1.0.0",
+        "notes": "<p>INVENTED. A reference implementation of the data standard.</p>",
+        "license_raw": "cc-by-4.0",
+        "license_id": "cc-by",
+        "resource_kind": "software",
+        "access_status": "open",
+        "keywords": [
+          "data standard"
+        ],
+        "iea_task": [
+          "task-43"
+        ],
+        "related_identifiers": [
+          {
+            "identifier": "10.5072/zenodo.3500412",
+            "identifier_type": "DOI",
+            "relation": "HasVersion"
+          }
+        ],
+        "withdrawn": false,
+        "extra": {
+          "zenodo_concept_recid": "3500411",
+          "zenodo_record_id": 3500412,
+          "zenodo_version_doi": "10.5072/zenodo.3500412"
+        }
+      }
+    },
+    {
+      "observed_at": "2026-09-08T15:34:55Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/zenodo.3500353",
+      "source_system": "ieawind",
+      "source_id": "10.5072/zenodo.3500353",
+      "source_key": "56a50f704dc5d65b~m2",
+      "actor": "harvest/ieawind",
+      "discovered_via": [
+        "task-page:task-43"
+      ],
+      "provenance": {
+        "authors": {
+          "extraction_method": "api"
+        },
+        "doi": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "iea_task": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "license_id": {
+          "extraction_method": "pattern"
+        },
+        "notes": {
+          "extraction_method": "api"
+        },
+        "published_date": {
+          "extraction_method": "api"
+        },
+        "publisher": {
+          "extraction_method": "api"
+        },
+        "resource_kind": {
+          "extraction_method": "api"
+        },
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA Wind Task 43 data standards gap analysis",
+        "doi": "10.5072/zenodo.3500353",
+        "url": "https://zenodo.org/doi/10.5072/zenodo.3500353",
+        "source_urls": [
+          "https://zenodo.org/doi/10.5072/zenodo.3500353",
+          "https://iea-wind.org/task43/t43-publications/"
+        ],
+        "authors": [
+          {
+            "name": "Example, Ada",
+            "family": "Example",
+            "given": "Ada",
+            "affiliation": "Institute of Invented Studies"
+          },
+          {
+            "name": "Sample, Ben",
+            "family": "Sample",
+            "given": "Ben",
+            "affiliation": "Placeholder Laboratory"
+          }
+        ],
+        "publisher": "Zenodo",
+        "published_date": "2024",
+        "notes": "<p>INVENTED. The findings of a Task 43 sub-group on the gaps between existing wind energy data standards.</p>",
+        "license_raw": "cc-by-4.0",
+        "license_id": "cc-by",
+        "resource_kind": "publication",
+        "iea_task": [
+          "task-43"
+        ],
+        "keywords": [],
+        "related_identifiers": [
+          {
+            "identifier": "10.5072/zenodo.3500352",
+            "identifier_type": "DOI",
+            "relation": "IsVersionOf"
+          }
+        ],
+        "resources": [
+          {
+            "description": "Resolved landing page",
+            "name": "DOI",
+            "url": "https://zenodo.org/doi/10.5072/zenodo.3500353"
+          }
+        ],
+        "withdrawn": false,
+        "extra": {
+          "cited_on": [
+            "https://iea-wind.org/task43/t43-publications/"
+          ],
+          "identifier_source": "page-doi-sweep",
+          "resolved_by": "datacite"
+        }
+      }
+    },
+    {
+      "observed_at": "2026-12-14T23:27:40Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/zenodo.3500353",
+      "source_system": "ieawind",
+      "source_id": "10.5072/zenodo.3500353",
+      "source_key": "f232de6375d3e376~m2",
+      "actor": "harvest/ieawind",
+      "discovered_via": [
+        "task-page:task-43"
+      ],
+      "provenance": {
+        "authors": {
+          "extraction_method": "api"
+        },
+        "doi": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "iea_task": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "license_id": {
+          "extraction_method": "pattern"
+        },
+        "notes": {
+          "extraction_method": "api"
+        },
+        "published_date": {
+          "extraction_method": "api"
+        },
+        "publisher": {
+          "extraction_method": "api"
+        },
+        "resource_kind": {
+          "extraction_method": "api"
+        },
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA Wind Task 43 data standards gap analysis",
+        "doi": "10.5072/zenodo.3500353",
+        "url": "https://zenodo.org/doi/10.5072/zenodo.3500353",
+        "source_urls": [
+          "https://zenodo.org/doi/10.5072/zenodo.3500353",
+          "https://iea-wind.org/task43/t43-publications/"
+        ],
+        "authors": [
+          {
+            "name": "Example, Ada",
+            "family": "Example",
+            "given": "Ada",
+            "affiliation": "Institute of Invented Studies"
+          },
+          {
+            "name": "Sample, Ben",
+            "family": "Sample",
+            "given": "Ben",
+            "affiliation": "Placeholder Laboratory"
+          }
+        ],
+        "publisher": "Zenodo",
+        "published_date": "2024",
+        "notes": "<p>INVENTED. The findings of a Task 43 sub-group on the gaps between existing wind energy data standards.</p>",
+        "license_raw": "cc-by-4.0",
+        "license_id": "cc-by",
+        "resource_kind": "publication",
+        "iea_task": [
+          "task-43"
+        ],
+        "keywords": [],
+        "related_identifiers": [
+          {
+            "identifier": "10.5072/zenodo.3500352",
+            "identifier_type": "DOI",
+            "relation": "IsVersionOf"
+          }
+        ],
+        "resources": [
+          {
+            "description": "Resolved landing page",
+            "name": "DOI",
+            "url": "https://zenodo.org/doi/10.5072/zenodo.3500353"
+          }
+        ],
+        "withdrawn": false,
+        "extra": {
+          "cited_on": [
+            "https://iea-wind.org/task43/t43-publications/"
+          ],
+          "identifier_source": "page-doi-sweep",
+          "resolved_by": "datacite"
+        }
+      }
+    },
+    {
+      "observed_at": "2026-12-14T23:27:41Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/zenodo.3500411",
+      "source_system": "ieawind",
+      "source_id": "10.5072/zenodo.3500411",
+      "source_key": "0b1c2d3e4f5a6b7c~m2",
+      "actor": "harvest/ieawind",
+      "discovered_via": [
+        "task-page:task-49"
+      ],
+      "provenance": {
+        "authors": {
+          "extraction_method": "api"
+        },
+        "doi": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "iea_task": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "license_id": {
+          "extraction_method": "pattern"
+        },
+        "notes": {
+          "extraction_method": "api"
+        },
+        "published_date": {
+          "extraction_method": "api"
+        },
+        "publisher": {
+          "extraction_method": "api"
+        },
+        "resource_kind": {
+          "extraction_method": "api"
+        },
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "Wind turbine data standard (reference implementation)",
+        "doi": "10.5072/zenodo.3500411",
+        "url": "https://zenodo.org/doi/10.5072/zenodo.3500411",
+        "source_urls": [
+          "https://zenodo.org/doi/10.5072/zenodo.3500411",
+          "https://iea-wind.org/task49/t49-publications/"
+        ],
+        "authors": [
+          {
+            "name": "Example, Ada",
+            "affiliation": "Institute of Invented Studies"
+          }
+        ],
+        "publisher": "Placeholder Technical Report",
+        "published_date": "2024",
+        "notes": "<p>INVENTED. A reference implementation of the data standard.</p>",
+        "license_raw": "cc-by-4.0",
+        "license_id": "cc-by",
+        "resource_kind": "software",
+        "iea_task": [
+          "task-49"
+        ],
+        "keywords": [],
+        "related_identifiers": [],
+        "resources": [
+          {
+            "description": "Resolved landing page",
+            "name": "DOI",
+            "url": "https://zenodo.org/doi/10.5072/zenodo.3500411"
+          }
+        ],
+        "withdrawn": false,
+        "extra": {
+          "cited_on": [
+            "https://iea-wind.org/task49/t49-publications/"
+          ],
+          "identifier_source": "page-doi-sweep",
+          "resolved_by": "datacite"
+        }
+      }
+    }
+  ]
+}

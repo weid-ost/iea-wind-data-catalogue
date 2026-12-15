@@ -246,6 +246,13 @@ declared in `sources.yaml` — **lower wins** for scalars, set-valued fields
 union across all of them. Current register: DataCite 10, Crossref 20,
 Zenodo 30, OSTI 40, WDH 50, GitHub 60, `ieawind` 90.
 
+**Provenance follows the value** (#54, fixture `x-36`): the same composition
+says which systems supplied each value, and a field's provenance comes from
+those systems' own entries, never from whichever system scraped last. A
+scalar's names its one winner; a set-valued field's names every system that
+contributed to the union (§4.4). The order in which systems happen to scrape
+changes nothing.
+
 ### 3.2 `local.*` — what we add
 
 `harvest.models.LocalNamespace`, `extra="allow"`. Additive only.
@@ -279,6 +286,8 @@ The set-valued fields are declared once, in
 | only `local` has the field | local value |
 | both, **scalar** | **source displaces local**; local retained in the log; a `displacement` notice appears in `resolved.notices` and the run report (`x-03`) |
 | both, **set-valued** | **union** — a Zenodo community adding Task 43 never erases a hand-added Task 49 (`x-04`) |
+| provenance of a source value | the entry the supplying system recorded: the winner's for a scalar, naming it; every contributor's, named best ranked first, for a union. None if the winner recorded none (`x-36`, §4.4) |
+| provenance of a local value | the annotation's entry, only where no source's entry attributes the field: a displaced local scalar is not shown, so neither is its entry |
 | a `withdrawn` event exists | `withdrawn: true`, metadata retained, record still materialised (`zen-12`) |
 
 `resolve()` raises implicit displacement notices itself, so the behaviour is
@@ -328,9 +337,9 @@ is [[correct-a-record]].
     { "key": "resource_type", "value": "dataset" },              // the specific type (ADR-0040)
     { "key": "inclusion_basis", "value": "direct" },             // why it is here (ADR-0043)
     { "key": "inclusion_evidence", "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution." },
-    { "key": "source_id", "value": "1234567" },
-    { "key": "source_key", "value": "3" },
-    { "key": "source_system", "value": "zenodo" },              // the last system to scrape
+    { "key": "source_id", "value": "1234567" },                 // the describing system's own id
+    { "key": "source_key", "value": "3" },                      // … and its change token (ADR-0026)
+    { "key": "source_system", "value": "zenodo" },              // the system that describes it: the title's source (#54)
     { "key": "source_systems", "value": "[\"zenodo\"]" },        // every system that has (x-01)
     { "key": "source_url", "value": "https://sandbox.zenodo.org/records/1234567" },
     { "key": "source_urls", "value": "[\"https://sandbox.zenodo.org/records/1234567\"]" },
@@ -386,25 +395,55 @@ promotion day; the URL and the citation survive. Procedure:
 
 ```jsonc
 {
-  "title":         { "extraction_method": "api",     "source_system": "zenodo" },
+  "title":         { "extraction_method": "api",     "source_system": "datacite" },
   "doi":           { "extraction_method": "pattern", "source_system": "ieawind" },
   "resource_kind": { "extraction_method": "llm",     "source_system": "ieawind",
                      "model": "claude-haiku-5-5",
                      "prompt_version": "v1",
-                     "confidence": 0.72 }
+                     "confidence": 0.72 },
+  "iea_task":      { "extraction_method": "pattern", "source_systems": ["zenodo", "ieawind"] }
 }
 ```
 
-- `extraction_method` is `api` | `pattern` | `llm`.
+- **Each entry describes the value the record shows** (§3.1, #54). The title
+  above is DataCite's, so its entry is the one DataCite recorded, and says so,
+  however recently iea-wind.org scraped the same work.
+- A **scalar's** entry names the one system whose value won, in
+  `source_system`. If that system recorded no entry for the field, the field
+  has none: another system's entry would describe a value that is not shown.
+  Zenodo states `published_date` and `publisher` without an entry, so a record
+  whose date is Zenodo's carries no provenance for it.
+- A **set-valued field's** entry names, in `source_systems`, every system that
+  contributed to the union, best ranked first, and has no `source_system`.
+  Every one of them put members there; none supplied the whole value. Its
+  method is the weakest any contributor recorded (`llm`, then `curator`,
+  `pattern`, `api`) with that entry's model, prompt and confidence, so one
+  Task a model inferred still badges the field. A contributor that recorded
+  no entry is still named.
+- A value only an annotation supplies carries the annotation's entry
+  (`curator`); a local scalar a source displaced has none, because it is not
+  shown.
+- `extraction_method` is `api` | `pattern` | `llm` | `curator`.
 - `llm` **requires** `model` and `prompt_version` — `FieldProvenance` raises
   otherwise — and should carry `confidence`.
-- Absent keys are omitted, so an ordinary field is exactly
-  `{"extraction_method": "api"}`.
+- Absent keys are omitted, so an adapter's entry is exactly
+  `{"extraction_method": "api"}`; `resolve()` adds the system.
 - `pinned: true` appears only on a pinned Tier-3 extraction.
 
 Every field whose `extraction_method` is `llm` **must render with a visible
 machine-inferred badge** ([[adr-0028-provenance-is-displayed]], fixture
 `x-05`). The design system reserves violet for exactly this.
+
+**`extras.source_system`** names the system that describes the record: the
+one whose title it shows, or, if no system states a title, the best-ranked
+system that scraped it. `extras.source_id` and `extras.source_key` are that
+system's own id and change token. Until #54 all three named the last system to
+scrape, which a reader had no use for: on the record behind
+10.5281/zenodo.13225353 they said iea-wind.org while the page showed
+DataCite's description. The site's Source facet reads `source_systems`, and
+`source_system` where that is absent, until #61 replaces the facet with
+"Published at". `extras.source_systems` lists every system that describes the
+record, in name order.
 
 ### 4.5 The CKAN-compat gate
 

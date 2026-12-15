@@ -61,7 +61,7 @@ flowchart TB
 
     EV[("data/events/&lt;slug&gt;.jsonl<br/><b>SOURCE OF TRUTH</b><br/>append-only, append-on-change")]
     ANN["annotations — curator<br/>events.annotate / withdraw<br/>local.* only, additive"]
-    RS["resolve() / replay()<br/>source.* wholesale per system,<br/>local.* latest-wins,<br/>set-valued fields union"]
+    RS["resolve() / replay()<br/>source.* wholesale per system,<br/>local.* latest-wins,<br/>set-valued fields union,<br/>provenance follows the value"]
     REC[("data/records/&lt;slug&gt;.json<br/>DERIVED — CKAN package dicts<br/>byte-stable")]
     VAL{"validate-ckan-compat<br/>slugs · tags · licences · string extras<br/>owner_org · groups · state"}
     RR[("data/state/last-run.json<br/>run report + HEARTBEAT")]
@@ -109,7 +109,7 @@ visitor rather than only to a CI dashboard.
 | annotate | `harvest.events.annotate` / `withdraw` | `data/events/<slug>.jsonl` | `local.*` only |
 | replay annotations | `harvest.annotations.apply_annotations` | `data/events/<slug>.jsonl` | `data/annotations/*.yaml` → `annotated` events, idempotently; part of `run` and `materialize` |
 | check pins | `harvest.annotations.check_pins` | `data/events/<slug>.jsonl` | one `pin_notice` per observed source key when a pinned page moves (§4.3) |
-| resolve | `harvest.events.resolve` | nothing | folds a log into a `ResolvedRecord` |
+| resolve | `harvest.events.resolve` | nothing | folds a log into a `ResolvedRecord`; each field's provenance comes from the system whose value it shows, by the same precedence (#54) |
 | materialise | `harvest.materialize.materialize_all` | `data/records/<slug>.json` | byte-stable; prunes orphans |
 | validate | `harvest.ckan_compat.validate_records` | nothing | prints **every** violation, not the first |
 | reconcile Task tables | `harvest.tasktables.reconcile` | nothing | each iea-wind.org Task publication table the run read, against the listed records: held, held under another DOI, missing (with cause), unmatched (#41, `iea-18`) |
