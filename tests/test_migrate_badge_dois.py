@@ -119,7 +119,7 @@ class TestTheShippedCatalogue:
         registry record; that is the deposit's statement, not the badge's.)"""
         from harvest.dedupe import find_candidates, load_resolved
 
-        candidates = find_candidates(load_resolved(config.events_dir()), root=config.repo_root())
+        candidates = find_candidates(load_resolved(config.events_dir()))
         assert not [c for c in candidates if c.evidence.startswith("github|")]
 
     def test_no_github_scrape_is_keyed_on_a_doi(self) -> None:

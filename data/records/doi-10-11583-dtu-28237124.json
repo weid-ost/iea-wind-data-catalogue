@@ -9,6 +9,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.11583/dtu.28237124.v1\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Hermes\",\"given\":\"Armin\",\"name\":\"Hermes, Armin\"}]"
     },
@@ -57,10 +61,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.11583/dtu.28237124.v1\",\"url\":\"https://data.dtu.dk/articles/dataset/High_fidelity_aeroelastic_stability_simulations/28237124/1\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -106,7 +106,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://data.dtu.dk/articles/dataset/High_fidelity_aeroelastic_stability_simulations/28237124\",\"https://data.dtu.dk/articles/dataset/High_fidelity_aeroelastic_stability_simulations/28237124/1\"]"
+      "value": "[\"https://data.dtu.dk/articles/dataset/High_fidelity_aeroelastic_stability_simulations/28237124\"]"
     },
     {
       "key": "withdrawn",

@@ -40,12 +40,15 @@ Identity and description
     record the DOI resolved to: a Task table can give one work's title beside
     another's DOI (``iea-18``), and that title is not this record's.
 
-    A cited Zenodo version DOI is keyed on its concept DOI, which the record
-    the resolver returned names (``IsVersionOf``), by the one rule every
-    adapter follows (:func:`harvest.identity.canonical_doi`, #52). Every DOI
-    cited for one record folds into one observation per run, as ``iea-06``'s
-    two pages do (``iea-19``): its tasks and pages union, and each cited
-    version DOI is one of the record's ``alias_dois``.
+    A cited version DOI is keyed on its concept DOI, which the record the
+    resolver returned names (``IsVersionOf``), or, for a version whose record
+    names none, the record of its concept cited beside it, by the one rule
+    every adapter follows (:func:`harvest.identity.canonical_doi`, #52, #63).
+    Every DOI cited for one record folds into one observation per run, as
+    ``iea-06``'s two pages do (``iea-19``): its tasks and pages union, and each
+    cited version DOI is one of the record's ``alias_dois``. The record is
+    described by its own registry record, whatever was cited, in the describe
+    step (#53).
 
 Order of operations — this is the boundary ADR-0024 draws
     1. Classify the page deterministically. A news post or event announcement
@@ -315,9 +318,11 @@ def registered_title(agency: str | None, payload: Any) -> str:
 #: ever applies to records harvested after it ships.
 #:
 #: 2 — record the discovery route as ``discovered_via`` (ADR-0043).
-#: 3 — key a cited Zenodo version DOI on its concept, one observation per
-#:     record, the cited version DOIs as ``alias_dois`` (#52, ``iea-19``).
-#: 4 — record only what the page states: the Task, the page's link, and its
+#: 3 — key a cited version DOI on its concept, one observation per record, the
+#:     cited version DOIs as ``alias_dois``: Zenodo's (#52, ``iea-19``), and
+#:     every other repository's (#63, which took 3 on its own branch; no record
+#:     has been scraped under 3 or later yet, so 5 carries it to the corpus).
+#: 4 —record only what the page states: the Task, the page's link, and its
 #:     table row's title and year. The registry's description is its own
 #:     adapter's, in the describe step (#53).
 #: 5 — record IEA Wind's own listing type for a DOI, from a Task table's
@@ -837,17 +842,20 @@ class IeaWindAdapter(Adapter):
 
     @staticmethod
     def _one_per_record(found: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
-        """Fold the DOIs cited for one record into one entry (#52, ``iea-19``).
+        """Fold the DOIs cited for one record into one entry (#52, #63, ``iea-19``).
 
-        A page may cite a Zenodo concept DOI, another one of its versions, and
+        A page may cite a concept DOI, another one of its versions, and
         another page a third: each resolves to the same record, and two
         observations from one source in one run would take turns as its block.
         The entry is described by the record's own DOI when it was cited, and
         otherwise by the newest version cited.
         """
         groups: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+        # Each DOI read with the other cited DOIs' records: a 4TU.ResearchData
+        # version's own record names no concept, its concept's names it (#63).
+        held = {cited: gathered["resolution"] for cited, gathered in found.items()}
         for cited, gathered in found.items():
-            record = canonical_doi(cited, gathered["resolution"]).doi or cited
+            record = canonical_doi(cited, gathered["resolution"], held).doi or cited
             groups.setdefault(record, []).append((cited, gathered))
 
         records: dict[str, dict[str, Any]] = {}

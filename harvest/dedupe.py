@@ -6,10 +6,10 @@ describe one DOI, all four adapters derive the *same* identity key (the DOI), so
 all four write to one ``data/events/<slug>.jsonl`` and
 :func:`harvest.events.resolve` composes them into one record with four
 ``source_urls`` — fixture ``x-01``, no reconciliation code involved. The same
-holds when they describe one Zenodo artifact by different DOIs: every adapter
-keys a version DOI on its concept on entry (:func:`harvest.identity.canonical_doi`,
-#52, fixture ``x-35``), so a version is an alias of the record, never a record
-of its own.
+holds when they describe one artifact by different DOIs: every adapter keys a
+version DOI on the concept its registry names, on entry
+(:func:`harvest.identity.canonical_doi`, #52 and #63, fixtures ``x-35`` and
+``dc-11``), so a version is an alias of the record, never a record of its own.
 
 What is left for this module is the harder half: artifacts whose identity keys
 **differ** but which are the same thing.
@@ -19,7 +19,33 @@ What is left for this module is the harder half: artifacts whose identity keys
 | a repository record and a DOI record for one artifact (``osti-03``) | shared DOI on a non-DOI identity | automatic |
 | Zenodo software ↔ GitHub repo (``zen-04``, ``gh-02``) | none: two artifacts, two records; the repository's record ``Cites`` its README badge's DOI (#53) | never merged |
 | preprint ↔ published article (``cr-04``) | ``IsPreprintOf`` / ``IsPreviousVersionOf`` | automatic; the published version wins |
+| a concept ↔ a version the canonicaliser could not fold (``x-12``, ``x-41``) | ``IsVersionOf`` / ``HasVersion`` | automatic |
 | same work in Zenodo *and* an institutional repository (``dc-08``) | fuzzy title + first-author surname + year | **proposed only, never applied** |
+
+### Which one is the primary
+
+One rule, :func:`direction`, decides every pair, whatever joined it, and the
+first test that tells the two apart wins (ADR-0042 as amended by #63, fixture
+``x-41``):
+
+1. **the concept beats a version**: the version's DOI is the concept's with a
+   version suffix (``.v1``, ``.1``); else the concept holds the version's DOI
+   among its ``alias_dois``; else a ``HasVersion`` / ``IsVersionOf`` statement
+   says which, and no statement says the opposite;
+2. **the published version beats its preprint**, and a newer version an older
+   one, by ``IsPreprintOf`` / ``IsNewVersionOf`` and their inverses;
+3. **the publishing site beats a listing of it**: a record with a DOI of its own
+   beats one keyed on a source's id, which beats one keyed on a title hash;
+4. **the original beats a copy of it**: the record that declares itself
+   ``IsIdenticalTo``, ``IsVariantFormOf`` or ``IsDerivedFrom`` the other is the
+   copy;
+5. otherwise the identity keys in order, only so that the same pair always
+   comes out the same way. That is no judgement, and a person confirming a
+   pair it decided may turn it round. Two DOI records that no statement
+   relates meet only as a fuzzy proposal, which is never applied.
+
+Which source describes a record best (``sources.yaml`` precedence) is not a
+test: it ranks a description, not the place a work was published.
 
 ### What "merge" means here, given an append-only log
 
@@ -61,14 +87,18 @@ from typing import Any, Iterable, Mapping
 from harvest import config
 from harvest.doi import normalise_doi
 from harvest.events import (
-    DEFAULT_SOURCE_PRECEDENCE,
     annotate,
     iter_identity_keys,
     raise_notice,
     read_events,
     resolve,
 )
-from harvest.identity import identity_kind, normalise_author, normalise_title
+from harvest.identity import (
+    identity_kind,
+    is_suffixed_version,
+    normalise_author,
+    normalise_title,
+)
 from harvest.models import ResolvedRecord
 from harvest.urls import safe_url, safe_urls
 
@@ -80,7 +110,13 @@ __all__ = [
     "VERSION_RELATIONS",
     "SUPERSEDED_BY_RELATIONS",
     "SUPERSEDES_RELATIONS",
+    "COPY_OF_RELATIONS",
+    "ORIGINAL_OF_RELATIONS",
     "DEFAULT_FUZZY_THRESHOLD",
+    "CONCEPT_FIRST",
+    "PUBLISHED_FIRST",
+    "Direction",
+    "direction",
     "MergeCandidate",
     "DedupeResult",
     "load_resolved",
@@ -111,6 +147,15 @@ SAMENESS_RELATIONS = frozenset(
     }
 )
 
+#: "I am a copy of X": the declarer is the copy and X the original, which the
+#: direction rule lists (:func:`direction`): DTU Data's ``.v1`` is
+#: ``IsIdenticalTo`` its concept, a repository's copy of an article
+#: ``IsVariantFormOf`` the article.
+COPY_OF_RELATIONS = frozenset({"isidenticalto", "isvariantformof", "isderivedfrom"})
+
+#: The inverse, declared from the original's side.
+ORIGINAL_OF_RELATIONS = frozenset({"isoriginalformof", "issourceof"})
+
 #: "I am the earlier/lesser one of the pair" — the *target* becomes the primary.
 #: ``cr-04``: a preprint declaring ``IsPreprintOf`` the published article loses
 #: to it, and is linked from it rather than listed separately.
@@ -126,22 +171,25 @@ PREPRINT_RELATIONS = SUPERSEDED_BY_RELATIONS | SUPERSEDES_RELATIONS
 
 #: "I am one deposited version of a thing whose concept DOI is X."
 #:
-#: Zenodo mints a DOI for every version AND a *concept* DOI that always resolves
-#: to the latest — and the catalogue's identity is the concept DOI (``zen-02``).
-#: DataCite's index carries the **version** DOIs, so a record DataCite found
-#: first was once listed under a version DOI while Zenodo listed the same
-#: artifact under its concept: two records, one title, two DOIs. Since #52 no
-#: adapter keys a Zenodo version on its own DOI — the canonicaliser keys it on
-#: the concept its record names, on entry (``x-35``) — and the one-off migration
-#: folded the version records already held into their concepts.
+#: A repository mints a DOI for every version AND a *concept* DOI that always
+#: resolves to the latest — and the catalogue's identity is the concept DOI
+#: (``zen-02``). DataCite's index carries the **version** DOIs, so a record
+#: DataCite found first was once listed under a version DOI while another source
+#: listed the same artifact under its concept: two records, one title, two DOIs.
+#: No adapter keys a version on its own DOI where its registry names the
+#: concept: the canonicaliser keys it on the concept on entry (``x-35``, #52 for
+#: Zenodo; ``dc-11``, #63 for every other repository), and the migration folded
+#: the version records already held into their concepts.
 #:
-#: The pair is kept for what the canonicaliser does not see: the version pairs
-#: other repositories state (figshare's ``.v1``, Mendeley Data's ``.1``), and a
-#: Zenodo version whose record names no concept. DataCite *states*
-#: ``IsVersionOf``, so the pair joins automatically and the concept DOI — the
-#: one worth citing — is the primary. The version is suppressed, not deleted:
-#: still at its own URL, linked from the primary, and the merge annotation
-#: records what was merged and on what evidence (ADR-0042, fixture ``x-12``).
+#: The pair is kept for what the canonicaliser does not see: a version whose
+#: record names no concept and whose concept's record was not read beside it,
+#: and any log written before the canonicaliser read it. The concept DOI — the
+#: one worth citing — is the primary, by the direction rule (:func:`direction`),
+#: never because of which side stated the relation: 4TU.ResearchData's concept
+#: states ``IsVersionOf`` its own ``.v1`` (fixture ``x-41``). The version is
+#: suppressed, not deleted: still at its own URL, linked from the primary, and
+#: the merge annotation records what was merged and on what evidence
+#: (ADR-0042, fixture ``x-12``).
 VERSION_OF_RELATIONS = frozenset({"isversionof"})
 
 #: The inverse, declared from the concept's side.
@@ -154,9 +202,10 @@ VERSION_RELATIONS = VERSION_OF_RELATIONS | HAS_VERSION_RELATIONS
 #: apart while tolerating punctuation and subtitle drift.
 DEFAULT_FUZZY_THRESHOLD = 0.90
 
-#: Which identity rule produced a key, best first. A DOI identity outranks a
-#: source identity outranks a fragile hash, because that is the order in which
-#: the key survives an upstream metadata edit.
+#: Which identity rule produced a key, best first: a record with a DOI of its
+#: own is the work where it was published; one keyed on a source's id is a
+#: catalogue's listing of it, and one keyed on a title hash a page's mention. It
+#: is also the order in which the key survives an upstream metadata edit.
 _KIND_RANK = {"doi": 0, "source": 1, "fragile": 2}
 
 
@@ -234,41 +283,6 @@ def load_resolved(
     }
 
 
-def _precedence(root: Path | None = None) -> dict[str, int]:
-    declared = {
-        name: int(cfg["precedence"])
-        for name, cfg in config.load_sources(root).items()
-        if isinstance(cfg, dict) and cfg.get("precedence") is not None
-    }
-    return declared or dict(DEFAULT_SOURCE_PRECEDENCE)
-
-
-def _rank(record: ResolvedRecord, precedence: Mapping[str, int]) -> tuple:
-    """Sort key for "which of these two is the primary". Lower wins."""
-    best_source = min(
-        (precedence.get(system, 500) for system in record.source_systems),
-        default=500,
-    )
-    return (
-        _KIND_RANK.get(identity_kind(record.identity_key), 3),
-        best_source,
-        -len(record.source_systems),
-        record.identity_key,
-    )
-
-
-def _order(
-    left: ResolvedRecord,
-    right: ResolvedRecord,
-    precedence: Mapping[str, int],
-) -> tuple[ResolvedRecord, ResolvedRecord]:
-    return (
-        (left, right)
-        if _rank(left, precedence) <= _rank(right, precedence)
-        else (right, left)
-    )
-
-
 def _dois(record: ResolvedRecord) -> set[str]:
     """Every DOI this record asserts *for itself* — its identity and its own field."""
     found: set[str] = set()
@@ -322,14 +336,129 @@ def _index_by_alias(records: Mapping[str, ResolvedRecord]) -> dict[str, str]:
 
 
 # ---------------------------------------------------------------------------
+# Which one is the primary
+# ---------------------------------------------------------------------------
+
+#: What a merge's evidence ends with when the rule's first tests decided it.
+CONCEPT_FIRST = "the concept DOI is listed and the version DOI is linked from it"
+PUBLISHED_FIRST = "the published version is listed, the preprint is linked from it"
+
+
+@dataclass(frozen=True)
+class Direction:
+    """Which of two records is listed, which is linked from it, and why."""
+
+    primary: str
+    secondary: str
+    #: :data:`CONCEPT_FIRST` or :data:`PUBLISHED_FIRST` when a statement about
+    #: versions decided; ``None`` when the kind of identity, a copy's relation,
+    #: or only the order of the keys did.
+    reason: str | None = None
+
+
+def _names(record: ResolvedRecord) -> set[str]:
+    """Every identifier another record's statement could point at this one by."""
+    return {record.identity_key, record.identity_key.lower(), *_dois(record)}
+
+
+def _declares(record: ResolvedRecord, relations: frozenset[str], other: ResolvedRecord) -> bool:
+    """Does ``record`` declare one of ``relations`` of ``other``?"""
+    names = _names(other)
+    return any(
+        _relation(item) in relations and bool(_identifier_targets(item) & names)
+        for item in _related(record)
+    )
+
+
+def _suffixed(concept: ResolvedRecord, version: ResolvedRecord) -> bool:
+    """Is one of ``version``'s DOIs one of ``concept``'s with a version suffix?"""
+    return any(
+        is_suffixed_version(doi, base) for base in _dois(concept) for doi in _dois(version)
+    )
+
+
+def _aliased(concept: ResolvedRecord, version: ResolvedRecord) -> bool:
+    """Does ``concept`` hold one of ``version``'s DOIs among its ``alias_dois``?"""
+    aliases = {normalise_doi(doi) for doi in concept.effective.get("alias_dois") or []}
+    return bool(_dois(version) & aliases)
+
+
+def _declared_concept(concept: ResolvedRecord, version: ResolvedRecord) -> bool:
+    return _declares(concept, HAS_VERSION_RELATIONS, version) or _declares(
+        version, VERSION_OF_RELATIONS, concept
+    )
+
+
+def _declared_published(published: ResolvedRecord, earlier: ResolvedRecord) -> bool:
+    return _declares(published, SUPERSEDES_RELATIONS, earlier) or _declares(
+        earlier, SUPERSEDED_BY_RELATIONS, published
+    )
+
+
+def _publishing_site(site: ResolvedRecord, listing: ResolvedRecord) -> bool:
+    return _KIND_RANK.get(identity_kind(site.identity_key), 3) < _KIND_RANK.get(
+        identity_kind(listing.identity_key), 3
+    )
+
+
+def _declared_original(original: ResolvedRecord, copy: ResolvedRecord) -> bool:
+    return _declares(copy, COPY_OF_RELATIONS, original) or _declares(
+        original, ORIGINAL_OF_RELATIONS, copy
+    )
+
+
+#: The rule's tests, in order, each with what it adds to a merge's evidence.
+#: ``test(a, b)`` says ``a`` is the primary; a test that says it both ways
+#: round, or neither, does not decide.
+_TESTS = (
+    (_suffixed, CONCEPT_FIRST),
+    (_aliased, CONCEPT_FIRST),
+    (_declared_concept, CONCEPT_FIRST),
+    (_declared_published, PUBLISHED_FIRST),
+    (_publishing_site, None),
+    (_declared_original, None),
+)
+
+
+def direction(left: ResolvedRecord, right: ResolvedRecord) -> Direction:
+    """Which of two records that are one work is listed, and which is linked from it.
+
+    The one rule every merge and every proposal follows, whatever joined the
+    two and whichever of them stated the relation (ADR-0042 as amended by #63).
+    The first test that tells them apart decides:
+
+    1. the concept beats a version: by the DOI's version suffix, then the
+       concept's ``alias_dois``, then a ``HasVersion`` / ``IsVersionOf`` that
+       nothing contradicts. The suffix comes first because a registry can state
+       the relation backwards: 4TU.ResearchData's concept states
+       ``IsVersionOf`` its own ``.v1`` (fixture ``x-41``);
+    2. the published version beats its preprint, and a newer version an older;
+    3. the publishing site beats a listing of it: a DOI of its own beats a
+       source's id beats a title hash;
+    4. the original beats a copy of it: the record that declares itself
+       identical to, a variant of, or derived from the other is the copy;
+    5. otherwise the keys in order: no judgement, only the same answer for the
+       same pair every time.
+    """
+    for test, reason in _TESTS:
+        forward, backward = test(left, right), test(right, left)
+        if forward != backward:
+            primary, secondary = (left, right) if forward else (right, left)
+            return Direction(primary.identity_key, secondary.identity_key, reason)
+    first, second = sorted((left.identity_key, right.identity_key))
+    return Direction(first, second)
+
+
+def _with_reason(evidence: str, way: Direction) -> str:
+    return f"{evidence}; {way.reason}" if way.reason else evidence
+
+
+# ---------------------------------------------------------------------------
 # Detection
 # ---------------------------------------------------------------------------
 
 
-def _shared_doi_candidates(
-    records: Mapping[str, ResolvedRecord],
-    precedence: Mapping[str, int],
-) -> list[MergeCandidate]:
+def _shared_doi_candidates(records: Mapping[str, ResolvedRecord]) -> list[MergeCandidate]:
     """Two identities asserting one DOI (``osti-03``: a mandated duplicate)."""
     by_doi: dict[str, list[str]] = {}
     for key, record in records.items():
@@ -340,32 +469,35 @@ def _shared_doi_candidates(
     for doi, keys in sorted(by_doi.items()):
         if len(keys) < 2:
             continue
-        ordered = sorted(keys, key=lambda k: _rank(records[k], precedence))
+        ordered = sorted(keys)
         primary = ordered[0]
-        for secondary in ordered[1:]:
+        for other in ordered[1:]:  # the one every other loses to
+            primary = direction(records[primary], records[other]).primary
+        for other in ordered:
+            if other == primary:
+                continue
+            way = direction(records[primary], records[other])
             candidates.append(
                 MergeCandidate(
-                    primary=primary,
-                    secondary=secondary,
+                    primary=way.primary,
+                    secondary=way.secondary,
                     kind="shared-doi",
                     confidence=1.0,
-                    evidence=f"both identities assert DOI {doi}",
+                    evidence=_with_reason(f"both identities assert DOI {doi}", way),
                     automatic=True,
                 )
             )
     return candidates
 
 
-def _relation_candidates(
-    records: Mapping[str, ResolvedRecord],
-    precedence: Mapping[str, int],
-) -> list[MergeCandidate]:
-    """Declared sameness, version and preprint pairs.
+def _relation_candidates(records: Mapping[str, ResolvedRecord]) -> list[MergeCandidate]:
+    """Declared sameness, preprint and version pairs.
 
     A repository and the deposit its README badge names are not one of these:
     the repository's record ``Cites`` the deposit (``gh-02``, #53), and the
     deposit's ``IsSupplementTo`` the repository (``zen-04``). Neither relation
-    is sameness, so the two stay two records.
+    is sameness, so the two stay two records. The relation only joins the
+    two: which is the primary is :func:`direction`'s to say.
     """
     alias = _index_by_alias(records)
     candidates: list[MergeCandidate] = []
@@ -373,69 +505,27 @@ def _relation_candidates(
     for key, record in sorted(records.items()):
         for item in _related(record):
             relation = _relation(item)
-            if (
-                relation not in SAMENESS_RELATIONS
-                and relation not in PREPRINT_RELATIONS
-                and relation not in VERSION_RELATIONS
-            ):
+            if relation in VERSION_RELATIONS:
+                kind, confidence = "version-pair", 0.99
+            elif relation in PREPRINT_RELATIONS:
+                kind, confidence = "preprint-pair", 0.99
+            elif relation in SAMENESS_RELATIONS:
+                kind, confidence = "related-identifier", 0.95
+            else:
                 continue
             for target in sorted(_identifier_targets(item)):
                 other = alias.get(target)
                 if not other or other == key:
                     continue
-                left, right = records[key], records[other]
-                if relation in VERSION_RELATIONS:
-                    # The concept DOI survives, whichever side declared the
-                    # relation: it is the citable "always the latest version"
-                    # identifier, and listing a version DOI instead pins the
-                    # catalogue to a snapshot that a new release silently ages.
-                    primary, secondary = (
-                        (other, key) if relation in VERSION_OF_RELATIONS else (key, other)
-                    )
-                    candidates.append(
-                        MergeCandidate(
-                            primary=primary,
-                            secondary=secondary,
-                            kind="version-pair",
-                            confidence=0.99,
-                            evidence=(
-                                f"{key} declares {item.get('relation')} "
-                                f"{item.get('identifier')}; the concept DOI is listed and the "
-                                "version DOI is linked from it"
-                            ),
-                            automatic=True,
-                        )
-                    )
-                    continue
-                if relation in PREPRINT_RELATIONS:
-                    # The one declaring "I am the preprint of X" loses to X.
-                    primary, secondary = (
-                        (other, key) if relation in SUPERSEDED_BY_RELATIONS else (key, other)
-                    )
-                    candidates.append(
-                        MergeCandidate(
-                            primary=primary,
-                            secondary=secondary,
-                            kind="preprint-pair",
-                            confidence=0.99,
-                            evidence=(
-                                f"{key} declares {item.get('relation')} "
-                                f"{item.get('identifier')}; the published version is listed, "
-                                "the preprint is linked from it"
-                            ),
-                            automatic=True,
-                        )
-                    )
-                    continue
-                first, second = _order(left, right, precedence)
+                way = direction(record, records[other])
                 candidates.append(
                     MergeCandidate(
-                        primary=first.identity_key,
-                        secondary=second.identity_key,
-                        kind="related-identifier",
-                        confidence=0.95,
-                        evidence=(
-                            f"{key} declares {item.get('relation')} {item.get('identifier')}"
+                        primary=way.primary,
+                        secondary=way.secondary,
+                        kind=kind,
+                        confidence=confidence,
+                        evidence=_with_reason(
+                            f"{key} declares {item.get('relation')} {item.get('identifier')}", way
                         ),
                         automatic=True,
                     )
@@ -462,7 +552,6 @@ def _year(record: ResolvedRecord) -> str:
 
 def _fuzzy_candidates(
     records: Mapping[str, ResolvedRecord],
-    precedence: Mapping[str, int],
     threshold: float,
     already: set[frozenset[str]],
 ) -> list[MergeCandidate]:
@@ -492,11 +581,11 @@ def _fuzzy_candidates(
                 ratio = difflib.SequenceMatcher(None, title_a, title_b).ratio()
                 if ratio < threshold:
                     continue
-                first, second = _order(left, right, precedence)
+                way = direction(left, right)
                 candidates.append(
                     MergeCandidate(
-                        primary=first.identity_key,
-                        secondary=second.identity_key,
+                        primary=way.primary,
+                        secondary=way.secondary,
                         kind="fuzzy-title",
                         confidence=ratio,
                         evidence=(
@@ -512,13 +601,13 @@ def _fuzzy_candidates(
 def find_candidates(
     records: Mapping[str, ResolvedRecord],
     threshold: float = DEFAULT_FUZZY_THRESHOLD,
-    root: Path | None = None,
-    precedence: Mapping[str, int] | None = None,
 ) -> list[MergeCandidate]:
-    """Every merge candidate, automatic ones first, deterministically ordered."""
-    ranks = precedence if precedence is not None else _precedence(root)
+    """Every merge candidate, automatic ones first, deterministically ordered.
 
-    automatic = _shared_doi_candidates(records, ranks) + _relation_candidates(records, ranks)
+    Each one's direction is :func:`direction`'s, so one pair is one decision
+    whichever side declared the relation that joined it.
+    """
+    automatic = _shared_doi_candidates(records) + _relation_candidates(records)
 
     # De-duplicate the candidates themselves: one pair, one decision.
     seen: set[frozenset[str]] = set()
@@ -532,7 +621,7 @@ def find_candidates(
         seen.add(pair)
         unique.append(candidate)
 
-    proposals = _fuzzy_candidates(records, ranks, threshold, seen)
+    proposals = _fuzzy_candidates(records, threshold, seen)
     return sorted(
         unique + proposals,
         key=lambda c: (not c.automatic, c.kind, c.primary, c.secondary),
@@ -571,6 +660,17 @@ def is_merged(
         return False
     return bool(secondary.local.get("suppressed")) and (
         secondary.local.get("merged_into") == candidate.primary
+    )
+
+
+def _merged_the_other_way(
+    candidate: MergeCandidate,
+    records: Mapping[str, ResolvedRecord],
+) -> bool:
+    """Is the candidate's primary already merged into its secondary?"""
+    primary = records.get(candidate.primary)
+    return primary is not None and bool(primary.local.get("suppressed")) and (
+        primary.local.get("merged_into") == candidate.secondary
     )
 
 
@@ -685,7 +785,7 @@ def dedupe(
     directory = events_dir if events_dir is not None else config.events_dir(root)
     records = load_resolved(directory, root)
 
-    for candidate in find_candidates(records, threshold=threshold, root=root):
+    for candidate in find_candidates(records, threshold=threshold):
         if not candidate.automatic:
             result.proposals.append(candidate)
             if apply:
@@ -694,6 +794,14 @@ def dedupe(
         result.merges.append(candidate)
         if is_merged(candidate, records):
             result.already_merged.append(candidate)
+            continue
+        if _merged_the_other_way(candidate, records):
+            # Applying it would suppress both: the reversal is a curator's.
+            result.errors.append(
+                f"{candidate.primary} <- {candidate.secondary}: already merged the other "
+                f"way round, into {candidate.secondary}; reversing that merge is a "
+                "person's decision (correct-a-record §6)"
+            )
             continue
         if not apply:
             continue

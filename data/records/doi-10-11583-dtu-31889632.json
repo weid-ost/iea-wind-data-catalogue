@@ -9,6 +9,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.11583/dtu.31889632.v1\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Kitzing\",\"given\":\"Lena\",\"name\":\"Kitzing, Lena\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Ioannou\",\"given\":\"Anastasia\",\"name\":\"Ioannou, Anastasia\"}]"
     },
@@ -57,10 +61,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.11583/dtu.31889632.v1\",\"url\":\"https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632/1\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -106,7 +106,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632\",\"https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632/1\"]"
+      "value": "[\"https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632\"]"
     },
     {
       "key": "withdrawn",

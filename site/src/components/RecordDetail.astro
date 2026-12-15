@@ -94,10 +94,10 @@ const access = extra(pkg, 'access_status');
 const accessBasis = extra(pkg, 'access_basis');
 const retraction = retractionOf(pkg);
 const withdrawn = isWithdrawn(pkg);
-// Merged away into another record — a dataset version at DTU Data or Mendeley Data
-// folded into the dataset (ADR-0042). Kept and citable, but not listed; the
-// "Listed as" row names the record that is, as a page in this catalogue, and
-// that record's "Also catalogued as" row names this one.
+// Merged away into another record — a preprint into its published version, say
+// (ADR-0042). Kept and citable, but not listed; the "Listed as" row names the
+// record that is, as a page in this catalogue, and that record's "Also
+// catalogued as" row names this one.
 const merged = isMergedAway(pkg);
 // Removed from the listings by a curator, who had to say why: the page quotes it.
 const curatorSuppressed = isCuratorSuppressed(pkg);

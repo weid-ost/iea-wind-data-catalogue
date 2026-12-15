@@ -108,7 +108,7 @@ class TestDetection:
                url="https://www.osti.gov/biblio/1854723",
                source_urls=["https://www.osti.gov/biblio/1854723"])
 
-        [candidate] = find_candidates(load_resolved(events_dir), root=repo)
+        [candidate] = find_candidates(load_resolved(events_dir))
         assert candidate.kind == "shared-doi"
         assert candidate.automatic is True
         assert candidate.primary == "10.1088/1742-6596/2265/2/022001"
@@ -128,7 +128,7 @@ class TestDetection:
                                      "identifier": "10.5281/zenodo.7654321",
                                      "identifier_type": "DOI"}])
 
-        [candidate] = find_candidates(load_resolved(events_dir), root=repo)
+        [candidate] = find_candidates(load_resolved(events_dir))
         assert candidate.kind == "related-identifier"
         assert candidate.primary == "10.5281/zenodo.7654321"
         assert candidate.automatic is True
@@ -147,7 +147,7 @@ class TestDetection:
                "IEA-Task-43/digital-wra-data-standard", title="digital-wra-data-standard",
                url="https://github.com/IEA-Task-43/digital-wra-data-standard")
 
-        [candidate] = find_candidates(load_resolved(events_dir), root=repo)
+        [candidate] = find_candidates(load_resolved(events_dir))
         assert candidate.primary == "10.5281/zenodo.7654321"
         assert candidate.secondary == "github|IEA-Task-43/digital-wra-data-standard"
 
@@ -166,7 +166,7 @@ class TestDetection:
                title="Wake turbulence", doi="10.5194/wes-9-101-2024",
                url="https://doi.org/10.5194/wes-9-101-2024")
 
-        [candidate] = find_candidates(load_resolved(events_dir), root=repo)
+        [candidate] = find_candidates(load_resolved(events_dir))
         assert candidate.kind == "preprint-pair"
         assert candidate.primary == "10.5194/wes-9-101-2024"
         assert candidate.secondary == "10.5194/egusphere-2023-1234"
@@ -183,7 +183,184 @@ class TestDetection:
         scrape(events_dir, "10.5194/wes-9-101-2024", "crossref", "10.5194/wes-9-101-2024",
                title="The paper", doi="10.5194/wes-9-101-2024",
                url="https://doi.org/10.5194/wes-9-101-2024")
-        assert find_candidates(load_resolved(events_dir), root=repo) == []
+        assert find_candidates(load_resolved(events_dir)) == []
+
+
+# ---------------------------------------------------------------------------
+# x-41 (#63) — one rule says which of two records is listed
+# ---------------------------------------------------------------------------
+
+#: 4TU.ResearchData's dataset and its .v1 (dc-11, x-41).
+FOUR_TU = "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1"
+
+#: How a merge's evidence ends when a statement about versions decided it: the
+#: words every version-pair merge in the log already ends with (x-12).
+CONCEPT_FIRST = "the concept DOI is listed and the version DOI is linked from it"
+PUBLISHED_FIRST = "the published version is listed, the preprint is linked from it"
+
+
+def related(relation: str, identifier: str) -> list[dict]:
+    return [{"relation": relation, "identifier": identifier,
+             "identifier_type": "DOI" if identifier.startswith("10.") else "URL"}]
+
+
+def doi_record(events_dir: Path, key: str, system: str = "datacite", **source) -> None:
+    scrape(events_dir, key, system, key, doi=key, url=f"https://doi.org/{key}",
+           title=source.pop("title", "Floating wake data"), **source)
+
+
+class TestOneDirectionRule:
+    """The first test that tells two records apart says which is listed, the same
+    whichever side declared the relation that joined them (ADR-0042 as amended
+    by #63). Which source describes a record best decides nothing."""
+
+    def both_ways(self, events_dir: Path, a: str, b: str):
+        from harvest.dedupe import direction
+
+        records = load_resolved(events_dir)
+        forward, backward = direction(records[a], records[b]), direction(records[b], records[a])
+        assert forward == backward, "the order the pair is met in decides nothing"
+        return forward
+
+    def test_a_concept_stating_is_version_of_its_own_version_is_listed(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        """x-41: 4TU.ResearchData's dataset states IsVersionOf its own .v1."""
+        doi_record(events_dir, FOUR_TU, related_identifiers=related("IsVersionOf", f"{FOUR_TU}.v1"))
+        doi_record(events_dir, f"{FOUR_TU}.v1")
+
+        [candidate] = find_candidates(load_resolved(events_dir))
+        assert candidate.kind == "version-pair"
+        assert (candidate.primary, candidate.secondary) == (FOUR_TU, f"{FOUR_TU}.v1")
+        assert candidate.evidence.endswith(f"; {CONCEPT_FIRST}")
+        assert self.both_ways(events_dir, FOUR_TU, f"{FOUR_TU}.v1").reason == CONCEPT_FIRST
+
+    def test_the_suffix_decides_a_version_joined_as_identical(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        """DTU Data's .v1 IsIdenticalTo its dataset: a version, not a copy."""
+        dtu = "10.11583/dtu.28237124"
+        doi_record(events_dir, dtu)
+        doi_record(events_dir, f"{dtu}.v1", related_identifiers=related("IsIdenticalTo", dtu))
+
+        [candidate] = find_candidates(load_resolved(events_dir))
+        assert (candidate.kind, candidate.primary) == ("related-identifier", dtu)
+        assert candidate.evidence == (
+            f"{dtu}.v1 declares IsIdenticalTo {dtu}; the concept DOI is listed and the "
+            "version DOI is linked from it"
+        )
+
+    def test_the_concepts_alias_dois_decide_where_no_suffix_does(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        """Keys chosen so that their order would list the version."""
+        concept, version = "10.5555/z-dataset", "10.5555/a-dataset-2024"
+        doi_record(events_dir, concept, alias_dois=[version])
+        doi_record(events_dir, version)
+        way = self.both_ways(events_dir, concept, version)
+        assert (way.primary, way.secondary, way.reason) == (concept, version, CONCEPT_FIRST)
+
+    @pytest.mark.parametrize("declared_by", ["concept", "version"])
+    def test_a_version_relation_decides_where_nothing_else_does(
+        self, repo: Path, events_dir: Path, declared_by: str
+    ) -> None:
+        concept, version = "10.5555/z-dataset", "10.5555/a-dataset-2024"
+        if declared_by == "concept":
+            doi_record(events_dir, concept, related_identifiers=related("HasVersion", version))
+            doi_record(events_dir, version)
+        else:
+            doi_record(events_dir, concept)
+            doi_record(events_dir, version, related_identifiers=related("IsVersionOf", concept))
+        [candidate] = find_candidates(load_resolved(events_dir))
+        assert (candidate.kind, candidate.primary) == ("version-pair", concept)
+        assert candidate.evidence.endswith(f"; {CONCEPT_FIRST}")
+
+    def test_two_records_each_claiming_the_other_as_concept_fall_to_the_key(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        first, second = "10.5555/a-dataset", "10.5555/b-dataset"
+        doi_record(events_dir, first, related_identifiers=related("IsVersionOf", second))
+        doi_record(events_dir, second, related_identifiers=related("IsVersionOf", first))
+        way = self.both_ways(events_dir, first, second)
+        assert (way.primary, way.reason) == (first, None)
+        candidates = find_candidates(load_resolved(events_dir))
+        assert [(c.primary, c.evidence.endswith(CONCEPT_FIRST)) for c in candidates] == [
+            (first, False)
+        ]
+
+    def test_the_published_version_beats_its_preprint_whatever_the_keys(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        article, preprint = "10.5194/wes-9-101-2024", "10.5194/egusphere-2023-1234"
+        doi_record(events_dir, article, "crossref",
+                   related_identifiers=related("HasPreprint", preprint))
+        doi_record(events_dir, preprint, "crossref")
+        way = self.both_ways(events_dir, article, preprint)
+        assert (way.primary, way.reason) == (article, PUBLISHED_FIRST)
+
+    def test_the_publishing_site_beats_a_listing_of_it(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        """A DOI of its own over a source's id over a title hash."""
+        doi_record(events_dir, "10.5555/z-dataset")
+        scrape(events_dir, "osti|1854723", "osti", "1854723", title="Floating wake data",
+               related_identifiers=related("IsIdenticalTo", "10.5555/z-dataset"))
+        scrape(events_dir, "hash|0000000000000000", "ieawind", "page", title="Floating wake data",
+               related_identifiers=related("IsIdenticalTo", "10.5555/z-dataset"))
+        assert self.both_ways(events_dir, "10.5555/z-dataset", "osti|1854723").primary == (
+            "10.5555/z-dataset")
+        assert self.both_ways(events_dir, "osti|1854723", "hash|0000000000000000").primary == (
+            "osti|1854723")
+
+    def test_the_original_beats_a_copy_whatever_the_source_precedence(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        """An institutional repository's copy of a journal article. DataCite
+        outranks Crossref as a description (sources.yaml), and the copy's key
+        sorts first: neither says where the work was published."""
+        article, copy = "10.5194/wes-11-1531-2026", "10.24406/publica-8751"
+        doi_record(events_dir, article, "crossref")
+        doi_record(events_dir, copy, "datacite",
+                   related_identifiers=related("IsVariantFormOf", article))
+        [candidate] = find_candidates(load_resolved(events_dir))
+        assert (candidate.primary, candidate.secondary) == (article, copy)
+        assert candidate.evidence == f"{copy} declares IsVariantFormOf {article}"
+
+    def test_without_evidence_the_key_decides_not_the_describing_sources(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        """A fuzzy proposal between a dataset two sources describe and an article
+        one does: neither is shown to be the other's copy, so no judgement is
+        made, and the same pair always comes out the same way."""
+        dataset, article = "10.5281/zenodo.19055043", "10.5194/wes-11-1429-2026"
+        for key, system in ((dataset, "zenodo"), (dataset, "datacite"), (article, "osti")):
+            scrape(events_dir, key, system, key, doi=key, url=f"https://doi.org/{key}",
+                   title="Wind farm flow control under uncertainty",
+                   authors=[{"name": "Nowak, Piotr"}], published_date="2026-05-04")
+        [proposal] = find_candidates(load_resolved(events_dir))
+        assert proposal.kind == "fuzzy-title"
+        assert (proposal.primary, proposal.secondary) == (article, dataset)
+
+    def test_a_merge_recorded_the_other_way_round_is_reported_not_applied_again(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        """What --apply would have done to 4TU's pair: the dataset suppressed
+        under its own .v1. Applying the rule's merge too would suppress both."""
+        doi_record(events_dir, FOUR_TU, related_identifiers=related("IsVersionOf", f"{FOUR_TU}.v1"))
+        doi_record(events_dir, f"{FOUR_TU}.v1")
+        records = load_resolved(events_dir)
+        wrong = MergeCandidate(f"{FOUR_TU}.v1", FOUR_TU, "version-pair", 0.99, "the old rule",
+                               automatic=True)
+        apply_merge(wrong, records, events_dir=events_dir, observed_at="2026-10-12T12:00:00Z")
+        before = {key: len(read_events(key, events_dir)) for key in (FOUR_TU, f"{FOUR_TU}.v1")}
+
+        result = dedupe(events_dir, root=repo, apply=True, observed_at="2026-12-15T18:00:00Z")
+        assert result.applied == []
+        assert result.errors == [
+            f"{FOUR_TU} <- {FOUR_TU}.v1: already merged the other way round, into "
+            f"{FOUR_TU}.v1; reversing that merge is a person's decision (correct-a-record §6)"
+        ]
+        assert {key: len(read_events(key, events_dir)) for key in before} == before
 
 
 class TestFuzzyMatchesAreProposalsOnly:
@@ -211,7 +388,7 @@ class TestFuzzyMatchesAreProposalsOnly:
     ) -> None:
         self._two_near_identical(events_dir)
         records = load_resolved(events_dir)
-        [proposal] = [c for c in find_candidates(records, root=repo) if not c.automatic]
+        [proposal] = [c for c in find_candidates(records) if not c.automatic]
         with pytest.raises(ValueError, match="never merges"):
             apply_merge(proposal, records, events_dir=events_dir)
 

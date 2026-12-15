@@ -43,8 +43,9 @@ let cache: CatalogueEntry[] | undefined;
  * Use this to *build* pages. A record merged away into another still has a
  * page, a URL and a citation — it is retained, never deleted (ADR-0027,
  * ADR-0042) — so the page generator, the sitemap and `byName` all work from
- * here. Use `catalogue()` for anything that *lists* records. A Zenodo version
- * DOI is not a record at all: it is one of its concept's `alias_dois` (#52).
+ * here. Use `catalogue()` for anything that *lists* records. A version DOI
+ * whose registry names its concept is not a record at all: it is one of its
+ * concept's `alias_dois` (#52, #63).
  */
 export async function allEntries(): Promise<CatalogueEntry[]> {
   if (cache) return cache;
@@ -66,11 +67,12 @@ export async function allEntries(): Promise<CatalogueEntry[]> {
  * The records the catalogue *lists*, sorted by publication date, newest first.
  *
  * Suppressed records are excluded. A suppressed record is one the reconciler
- * merged into another — a dataset version at DTU Data or Mendeley Data folded into
- * the dataset — or one a curator took out, for a stated reason. Listing both
- * halves of a merge put the same artifact in the results twice under two DOIs,
- * which is what an IEA Wind board member reported seeing. (A Zenodo version DOI
- * no longer gets that far: it is keyed on its concept DOI on the way in, #52.)
+ * merged into another — a preprint into its published version, say — or one a
+ * curator took out, for a stated reason. Listing both halves of a merge put the
+ * same artifact in the results twice under two DOIs, which is what an IEA Wind
+ * board member reported seeing. (A version DOI whose registry names its concept
+ * no longer gets that far: it is keyed on its concept DOI on the way in, #52,
+ * #63.)
  *
  * Out-of-scope records are excluded too. The catalogue's scope rule (ADR-0043)
  * is that a record must be directly attributed to IEA Wind, cite something in

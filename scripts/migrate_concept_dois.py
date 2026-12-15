@@ -1,16 +1,25 @@
-"""One-off migration for #52: a Zenodo version DOI is not a record of its own.
+"""Migration for #52 and #63: a version DOI is not a record of its own.
 
-Since #52 every adapter keys a Zenodo version DOI on its concept DOI on entry
-(:func:`harvest.identity.canonical_doi`, fixture ``x-35``). The event logs
-written before then hold version records: merged away into their concepts by
-dedupe (ADR-0042 before its amendment), keyed on a version and listed, or the
-target of a merge pointing the wrong way. This script folds each into the
-record keyed on its concept, once:
+Every adapter keys a version DOI on its concept DOI on entry, wherever its
+registry names the concept (:func:`harvest.identity.canonical_doi`): Zenodo's
+since #52 (fixture ``x-35``), every other repository's since #63 (``dc-11``).
+The event logs written before then hold version records: merged away into
+their concepts by dedupe (ADR-0042 before its amendments), keyed on a version
+and listed, or the target of a merge pointing the wrong way. This script folds
+each into the record keyed on its concept. It ran for #52, which folded
+Zenodo's, and again for #63, which folded the rest (DTU Data's and
+4TU.ResearchData's ``.v1``, Mendeley Data's ``.1``); a run finds only what the
+canonicaliser would key differently today.
 
-* A version's concept is what its own scrapes said: the concept DOI Zenodo
-  mapped (``source.doi``), or the ``IsVersionOf`` target DataCite or the
-  registry record behind an iea-wind.org citation stated. Exactly one, or the
-  identity is left alone and reported.
+* A version's concept is what the canonicaliser makes of its own scrapes,
+  read with every other log's: the concept DOI Zenodo mapped
+  (``source.doi``), or the concept its relations name where the registry makes
+  it one (an ``IsVersionOf`` between Zenodo DOIs, or to the version's own DOI
+  less its suffix, or answered by the concept's ``HasVersion``; DTU Data's
+  ``IsIdenticalTo``), or, for a version whose own record names none, the
+  concept whose log names it (4TU.ResearchData's concept states
+  ``IsVersionOf`` its ``.v1``). Exactly one, or the identity is left alone and
+  reported.
 * **The concept has a log.** The version's evidence that places the work is
   carried into it, re-keyed, and nothing else: a scrape that brought a route
   or a Task the concept lacks is carried as a scrape of the same source,
@@ -32,8 +41,9 @@ record keyed on its concept, once:
 * Every version DOI removed ends up in its concept's ``alias_dois``, in one
   annotation per concept (``actor: migration``). So does every version DOI the
   logs already named for a record without being a record of their own:
-  Zenodo's version DOI (``extra.zenodo_version_doi``) and ``HasVersion``
-  relations, which the re-mapped adapters write as ``alias_dois``, so that a
+  Zenodo's version DOI (``extra.zenodo_version_doi``) and the versions the
+  canonicaliser reads in its relations (a Zenodo concept's ``HasVersion``),
+  which the re-mapped adapters write as ``alias_dois``, so that a
   search or a citation by one finds the record before the next harvest. Those
   go in an annotation of their own, because the record page's history names
   the DOIs an annotation added and its note says where they came from: pages
@@ -54,6 +64,8 @@ and stops without writing if one would be lost.
 Idempotent: a second run finds no version identity and changes nothing.
 Deterministic: the migration annotation's time is fixed, and every log it
 writes is serialised as :meth:`harvest.models.Event.to_jsonl` does.
+Each run's report is in its commit message: ``53d22b2`` and ``64a8e1a`` for
+#52, and #63's ``DATA:`` commit.
 
 Usage (from the repository root)::
 
@@ -80,13 +92,22 @@ if str(ROOT) not in sys.path:
 from harvest import config  # noqa: E402
 from harvest.doi import normalise_doi  # noqa: E402
 from harvest.events import resolve  # noqa: E402
-from harvest.identity import ZENODO_DOI, alias_order, slug_for_identity  # noqa: E402
+from harvest.identity import (  # noqa: E402
+    ZENODO_DOI,
+    alias_order,
+    canonical_doi,
+    concepts_stated,
+    identity_kind,
+    slug_for_identity,
+)
 from harvest.inclusion import generic_routes  # noqa: E402
 from harvest.models import Event  # noqa: E402
 
 #: The migration annotation's time, fixed so the script is reproducible. Every
-#: event in the logs it ran on was observed before it.
-MIGRATED_AT = "2026-12-15T12:00:00Z"
+#: event in the logs it ran on was observed before it. #52's run wrote its
+#: annotations at 12:00 on 15 December 2026, after the last harvest; #63's
+#: run is this one, after #52's.
+MIGRATED_AT = "2026-12-15T18:00:00Z"
 ACTOR = "migration"
 
 #: What a carried scrape keeps of ``source.extra``: where the work was cited,
@@ -120,6 +141,7 @@ class Log:
 @dataclass
 class Report:
     versions: int = 0
+    by_prefix: Counter = field(default_factory=Counter)
     concepts: int = 0
     concepts_with_log: int = 0
     concepts_from_a_version_log: int = 0
@@ -143,9 +165,10 @@ class Report:
 
     def lines(self) -> list[str]:
         return [
-            f"Zenodo version identities: {self.versions}, folded into {self.concepts} concepts "
+            f"version identities: {self.versions}, folded into {self.concepts} concepts "
             f"({self.concepts_with_log} with a log of their own, "
             f"{self.concepts_from_a_version_log} keyed from a version's log)",
+            f"  by DOI prefix: {dict(sorted(self.by_prefix.items()))}",
             f"  merged away into their concept or another of its versions: {self.merged_away}",
             f"  the target of a merge pointing the wrong way: {self.inverted}",
             f"  listed under a version DOI: {self.listed_on_a_version}",
@@ -157,7 +180,7 @@ class Report:
             f"annotations carried: {dict(sorted(self.annotations_carried.items()))}",
             f"merge annotations dropped: {self.merge_events_dropped}; "
             f"merge proposals dropped: {self.proposals_dropped}",
-            f"version DOIs the logs already named (Zenodo's version DOI, a HasVersion), "
+            f"version DOIs the logs already named (Zenodo's version DOI, a version relation), "
             f"added to alias_dois: {self.named_versions} on {self.named_records} records "
             f"({self.named_outside} of them not folded above)",
             f"logs deleted: {self.logs_deleted}; logs written: {self.logs_written}; "
@@ -178,47 +201,57 @@ def load_logs(events_dir: Path) -> dict[str, Log]:
     return logs
 
 
-def concepts_named(log: Log) -> set[str]:
-    """The concept DOIs this identity's own scrapes say it is a version of."""
-    out: set[str] = set()
+def statements(log: Log) -> dict[str, Any]:
+    """Every relation this identity's scrapes stated, in the catalogue's shape.
+
+    What :func:`harvest.identity.canonical_doi` reads, for this identity and,
+    among the ``others``, for the identities beside it.
+    """
+    related: list[dict[str, Any]] = []
     for event in log.events:
         if event.event_type != "scraped":
             continue
-        source = event.source or {}
-        if event.source_system == "zenodo":
-            doi = normalise_doi(source.get("doi"))
+        for item in (event.source or {}).get("related_identifiers") or []:
+            if isinstance(item, dict) and item not in related:
+                related.append(item)
+    return {"related_identifiers": related}
+
+
+def concepts_named(log: Log, others: dict[str, dict[str, Any]]) -> set[str]:
+    """The concept DOIs this identity's scrapes, read with ``others``, make it a version of."""
+    out: set[str] = set()
+    for event in log.events:
+        if event.event_type == "scraped" and event.source_system == "zenodo":
+            doi = normalise_doi((event.source or {}).get("doi"))
             if doi and doi != log.identity and ZENODO_DOI.match(doi):
                 out.add(doi)
-        for item in source.get("related_identifiers") or []:
-            if not isinstance(item, dict) or str(item.get("relation", "")).lower() != "isversionof":
-                continue
-            doi = normalise_doi(item.get("identifier"))
-            if doi and doi != log.identity and ZENODO_DOI.match(doi):
-                out.add(doi)
+    stated = statements(log)
+    out |= set(concepts_stated(log.identity, stated, others))
+    if not out:  # a version whose own record is silent, named by its concept's
+        canonical = canonical_doi(log.identity, stated, others).doi
+        if canonical and canonical != log.identity:
+            out.add(canonical)
     return out
 
 
-def versions_named(log: Log) -> set[str]:
-    """The Zenodo version DOIs this identity's own scrapes named for the work.
+def versions_named(log: Log, others: dict[str, dict[str, Any]]) -> set[str]:
+    """The version DOIs this identity's own scrapes named for the work.
 
     Before #52 Zenodo's mapping kept the version it described as
     ``extra.zenodo_version_doi``, and DataCite, GitHub and iea-wind.org kept a
-    ``HasVersion`` relation. The re-mapped adapters write both as ``alias_dois``.
+    ``HasVersion`` relation. The re-mapped adapters write both as ``alias_dois``,
+    and the canonicaliser reads the rest of the versions a record's relations
+    name, whichever repository's (#63).
     """
     out: set[str] = set()
     for event in log.events:
         if event.event_type != "scraped":
             continue
-        source = event.source or {}
-        values = [(source.get("extra") or {}).get("zenodo_version_doi")]
-        values += [item.get("identifier") for item in source.get("related_identifiers") or []
-                   if isinstance(item, dict)
-                   and str(item.get("relation", "")).lower() == "hasversion"]
-        for value in values:
-            doi = normalise_doi(value)
-            if doi and doi != log.identity and ZENODO_DOI.match(doi):
-                out.add(doi)
-    return out
+        doi = normalise_doi(((event.source or {}).get("extra") or {}).get("zenodo_version_doi"))
+        if doi and doi != log.identity and ZENODO_DOI.match(doi):
+            out.add(doi)
+    out |= set(canonical_doi(log.identity, statements(log), others).aliases)
+    return out - {log.identity}
 
 
 def mentions(value: Any, dois: set[str]) -> bool:
@@ -331,11 +364,14 @@ def migrate(events_dir: Path, annotations_dir: Path, apply: bool) -> Report:
     logs = load_logs(events_dir)
     generic = set(generic_routes())
 
+    # What each log states, which the canonicaliser reads beside each identity:
+    # a 4TU.ResearchData version is named only by its concept's record.
+    others = {identity: statements(log) for identity, log in logs.items()}
     concept_of: dict[str, str] = {}
     for identity, log in logs.items():
-        if not ZENODO_DOI.match(identity):
+        if identity_kind(identity) != "doi":
             continue
-        named = concepts_named(log)
+        named = concepts_named(log, others)
         if len(named) == 1:
             concept_of[identity] = next(iter(named))
         elif len(named) > 1:
@@ -349,14 +385,15 @@ def migrate(events_dir: Path, annotations_dir: Path, apply: bool) -> Report:
         groups[concept].append(version)
     removed = set(concept_of)
     report.versions, report.concepts = len(removed), len(groups)
+    report.by_prefix = Counter(version.split("/", 1)[0] for version in removed)
 
     # The version DOIs each record's logs already name: its own, and those of
     # the versions folded into it. One another record also claims, or that is
     # another record's key, is left out and reported.
     named: dict[str, set[str]] = defaultdict(set)
     for identity, log in logs.items():
-        if ZENODO_DOI.match(identity):
-            named[concept_of.get(identity, identity)] |= versions_named(log)
+        if identity_kind(identity) == "doi":
+            named[concept_of.get(identity, identity)] |= versions_named(log, others)
     claimants: dict[str, set[str]] = defaultdict(set)
     for owner, dois in named.items():
         for doi in dois:
@@ -589,7 +626,7 @@ def rekey_annotation_files(annotations_dir: Path, concept_of: dict[str, str]) ->
         if text.count(key) != 1:
             raise SystemExit(f"{old.name}: expected one {key}")
         header = (f"# Re-keyed from {version}, the version the page cited, to its concept\n"
-                  f"# {concept} by the #52 migration (scripts/migrate_concept_dois.py).\n#\n")
+                  f"# {concept} by scripts/migrate_concept_dois.py (#52, #63).\n#\n")
         new.write_text(header + text.replace(key, f'identity_key: "{concept}"'), encoding="utf-8")
         old.unlink()
         count += 1

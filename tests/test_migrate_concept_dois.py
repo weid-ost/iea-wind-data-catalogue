@@ -1,7 +1,8 @@
-"""The one-off #52 migration, on a log small enough to read, and as it shipped.
+"""The #52 and #63 migration, on logs small enough to read, and as it shipped.
 
-``scripts/migrate_concept_dois.py`` ran once on the trunk's logs, and what it
-wrote is in ``data/events/``. Every note it wrote is shown on a record page, in
+``scripts/migrate_concept_dois.py`` ran on the trunk's logs for #52 (Zenodo's
+versions) and again for #63 (every other repository's), and what it wrote is
+in ``data/events/``. Every note it wrote is shown on a record page, in
 its history, beside the version DOIs the annotation added (EventHistory names
 them from the data). So each note says only where those DOIs came from, in the
 page's words: they had pages of their own, or the record's own sources had
@@ -31,7 +32,7 @@ VERSION = "10.5072/zenodo.701"
 NAMED = "10.5072/zenodo.702"
 
 #: The pipeline's words, which the record page does not use.
-PIPELINE_WORDS = ("#52", "alias_dois", "keyed", "scrape")
+PIPELINE_WORDS = ("#52", "#63", "alias_dois", "keyed", "scrape")
 
 
 def load_script() -> ModuleType:
@@ -122,6 +123,106 @@ class TestOnALogSmallEnoughToRead:
             assert not [word for word in PIPELINE_WORDS if word in (event.note or "")], event.note
 
 
+#: 4TU.ResearchData's dataset and its .v1, logged as two records before #63 (x-41).
+FOUR_TU = "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1"
+#: Mendeley Data's dataset and its .1, merged by dedupe before #63.
+MENDELEY = "10.17632/vskgsgnwj8"
+
+
+def x41_logs(events_dir: Path) -> None:
+    """The trunk's 4TU logs as they stood before #63, from fixture x-41."""
+    raw = json.loads((config.fixtures_dir() / "cross-cutting" / "raw" /
+                      "x-41-version-pair-direction.json").read_text(encoding="utf-8"))
+    for payload in raw["events"]:
+        event = Event.model_validate(payload)
+        path = events_dir / f"{slug_for_identity(event.identity_key)}.jsonl"
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(f"{event.to_jsonl()}\n")
+
+
+def mendeley_logs(events_dir: Path) -> None:
+    """A dataset whose .1 names it, found by a route only the .1 was, and merged."""
+    def scrape(key: str, route: str, at: str, **source: object) -> Event:
+        return Event(observed_at=at, event_type="scraped", identity_key=key,
+                     source_system="datacite", source_id=key, source_key="1~m2",
+                     actor="harvest/datacite", discovered_via=[route],
+                     source={"doi": key, "title": "Wake measurements", **source})
+
+    def merge(key: str, local: dict, note: str) -> Event:
+        return Event(observed_at="2026-10-12T12:00:00Z", event_type="annotated",
+                     identity_key=key, actor="reconcile", local=local, note=note)
+
+    for event in (
+        scrape(MENDELEY, 'query:"IEA Wind Task"', "2026-09-01T00:00:00Z", iea_task=["task-37"]),
+        merge(MENDELEY, {"merged_from": [f"{MENDELEY}.1"], "source_urls": [
+            f"https://doi.org/{MENDELEY}.1"]}, f"merge (version-pair): absorbed {MENDELEY}.1"),
+    ):
+        write_log(events_dir, event) if event.event_type == "scraped" else append(events_dir, event)
+    for event in (
+        scrape(f"{MENDELEY}.1", "query:creators.affiliation.name:\"IEA Wind\"",
+               "2026-09-02T00:00:00Z",
+               related_identifiers=[{"relation": "IsVersionOf", "identifier": MENDELEY,
+                                     "identifier_type": "DOI"}]),
+        merge(f"{MENDELEY}.1", {"suppressed": True, "merged_into": MENDELEY},
+              f"merge (version-pair): superseded by {MENDELEY}"),
+    ):
+        write_log(events_dir, event) if event.event_type == "scraped" else append(events_dir, event)
+
+
+def append(events_dir: Path, event: Event) -> None:
+    path = events_dir / f"{slug_for_identity(event.identity_key)}.jsonl"
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(f"{event.to_jsonl()}\n")
+
+
+class TestEveryRepositorysVersions:
+    """#63: the second run, for DTU Data's, Mendeley Data's and 4TU.ResearchData's
+    versions, which the canonicaliser reads wherever their registry names a concept."""
+
+    def run(self, tmp_path: Path, *writers) -> tuple[Path, object]:
+        events_dir, annotations_dir = tmp_path / "events", tmp_path / "annotations"
+        events_dir.mkdir()
+        annotations_dir.mkdir()
+        for write in writers:
+            write(events_dir)
+        report = load_script().migrate(events_dir, annotations_dir, apply=True)
+        return events_dir, report
+
+    def test_a_silent_version_named_by_its_concepts_log_is_folded_into_it(
+        self, tmp_path: Path
+    ) -> None:
+        events_dir, report = self.run(tmp_path, x41_logs)
+        assert (report.versions, report.concepts, dict(report.by_prefix)) == (
+            1, 1, {"10.4121": 1})
+        assert not (events_dir / f"{slug_for_identity(FOUR_TU + '.v1')}.jsonl").exists()
+        log = read_log(events_dir, FOUR_TU)
+        assert [(e.event_type, e.actor) for e in log] == [
+            ("scraped", "harvest/datacite"), ("annotated", "migration")]
+        assert (log[-1].local, log[-1].note) == (
+            {"alias_dois": [f"{FOUR_TU}.v1"]}, "It had a page of its own until then.")
+        assert log[-1].observed_at == load_script().MIGRATED_AT
+
+    def test_a_merged_version_loses_its_merges_and_keeps_its_route(self, tmp_path: Path) -> None:
+        events_dir, report = self.run(tmp_path, mendeley_logs)
+        assert (report.versions, report.merged_away, report.merge_events_dropped) == (1, 1, 2)
+        log = read_log(events_dir, MENDELEY)
+        assert not [e for e in log if e.actor == "reconcile"], "the merge was into itself"
+        carried = [e for e in log if e.event_type == "scraped"][-1]
+        assert carried.discovered_via == ['query:creators.affiliation.name:"IEA Wind"']
+        assert carried.note == (
+            f"Seen under version DOI {MENDELEY}.1: only where it was found and its Tasks are kept.")
+        assert "title" not in carried.source, "the dataset keeps its own description"
+        assert log[-1].local == {"alias_dois": [f"{MENDELEY}.1"]}
+
+    def test_a_second_run_finds_nothing(self, tmp_path: Path) -> None:
+        events_dir, _ = self.run(tmp_path, x41_logs, mendeley_logs)
+        before = {path.name: path.read_text("utf-8") for path in events_dir.glob("*.jsonl")}
+        again = load_script().migrate(events_dir, tmp_path / "annotations", apply=True)
+        assert (again.versions, again.logs_written, again.named_versions) == (0, 0, 0)
+        assert {path.name: path.read_text("utf-8")
+                for path in events_dir.glob("*.jsonl")} == before
+
+
 class TestAsItShipped:
     """What ``data/events/`` holds, which every record page's history shows."""
 
@@ -144,4 +245,5 @@ class TestAsItShipped:
         for path in sorted(config.events_dir().glob("*.jsonl")):
             for line in path.read_text(encoding="utf-8").splitlines():
                 note = json.loads(line).get("note") or ""
-                assert "#52" not in note and "alias_dois" not in note, f"{path.name}: {note}"
+                named = [word for word in ("#52", "#63", "alias_dois") if word in note]
+                assert not named, f"{path.name}: {note}"

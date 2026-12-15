@@ -1,4 +1,4 @@
-"""Identity keys and slugs — fixtures dc-05, zen-10, x-06, x-35."""
+"""Identity keys and slugs — fixtures dc-05, zen-10, x-06, x-35, dc-11."""
 
 from __future__ import annotations
 
@@ -209,17 +209,20 @@ class TestCanonicalDoi:
             ("10.5281/zenodo.5", None),
             ("10.5281/zenodo.5", {}),
             ("10.5281/zenodo.5", datacite("10.5281/zenodo.5", ("Cites", "10.5281/zenodo.6"))),
-            # Another repository's version pair: dedupe's to merge (x-12), not an identity.
-            ("10.11583/dtu.28237124.v1",
-             datacite("10.11583/dtu.28237124.v1", ("IsVersionOf", "10.11583/dtu.28237124"))),
+            # A preprint's IsVersionOf the article: no suffix, and nothing declares
+            # HasVersion back, so the registry names no concept (the catalogue's
+            # arXiv record of a Journal of Physics paper).
+            ("10.48550/arxiv.2006.07598",
+             datacite("10.48550/arxiv.2006.07598",
+                      ("IsVersionOf", "10.1088/1742-6596/1618/2/022025"))),
             # A Zenodo version of something that is not a Zenodo concept.
             ("10.5281/zenodo.5", datacite("10.5281/zenodo.5", ("IsVersionOf", "10.1234/x"))),
             # Two concepts: which one is unknowable, so nothing is guessed.
             ("10.5281/zenodo.5", datacite("10.5281/zenodo.5", ("IsVersionOf", "10.5281/zenodo.1"),
                                           ("IsVersionOf", "10.5281/zenodo.2"))),
         ],
-        ids=["no-payload", "empty", "no-version-relation", "not-zenodo", "not-a-zenodo-concept",
-             "two-concepts"],
+        ids=["no-payload", "empty", "no-version-relation", "unconfirmed-version-of",
+             "not-a-zenodo-concept", "two-concepts"],
     )
     def test_a_doi_whose_payload_says_nothing_about_versions_is_its_own_identity(
         self, doi: str, payload: dict | None
@@ -235,6 +238,126 @@ class TestCanonicalDoi:
         dois = ["10.5281/zenodo.11289823", "10.1234/b", "10.5281/zenodo.9", "10.1234/a"]
         assert sorted(dois, key=alias_order) == [
             "10.5281/zenodo.9", "10.5281/zenodo.11289823", "10.1234/a", "10.1234/b",
+        ]
+
+
+#: 4TU.ResearchData's dataset and its .v1 (dc-11); DTU Data's and Mendeley Data's
+#: datasets with the version DOIs their registries mint.
+FOUR_TU = "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1"
+DTU, MENDELEY = "10.11583/dtu.28237124", "10.17632/vskgsgnwj8"
+
+
+class TestEveryRepositorysVersions:
+    """#63: any registry's version DOI is keyed on its concept wherever the
+    registry says so, not only Zenodo's (dc-11)."""
+
+    @pytest.mark.parametrize(
+        "version, concept, relation",
+        [
+            (f"{MENDELEY}.1", MENDELEY, "IsVersionOf"),
+            (f"{DTU}.v1", DTU, "IsVersionOf"),
+            # figshare's way, which DTU Data's records use.
+            (f"{DTU}.v1", DTU, "IsIdenticalTo"),
+        ],
+        ids=["mendeley-data", "is-version-of-v1", "dtu-data"],
+    )
+    def test_a_version_naming_its_own_doi_less_its_suffix_is_keyed_on_it(
+        self, version: str, concept: str, relation: str
+    ) -> None:
+        payload = datacite(version, ("IsSupplementTo", "10.5194/wes-11-3401-2026"),
+                           (relation, concept.upper()))
+        assert canonical_doi(version, payload) == CanonicalDoi(concept, (version,))
+
+    def test_a_concept_naming_its_version_the_wrong_way_round_is_keyed_on_itself(self) -> None:
+        """4TU.ResearchData's dataset states IsVersionOf its own .v1."""
+        concept = datacite(FOUR_TU, ("IsVersionOf", f"{FOUR_TU}.v1"))
+        assert canonical_doi(FOUR_TU, concept) == CanonicalDoi(FOUR_TU, (f"{FOUR_TU}.v1",))
+
+    def test_a_silent_version_is_keyed_on_the_concept_whose_record_names_it(self) -> None:
+        version, concept = f"{FOUR_TU}.v1", datacite(FOUR_TU, ("IsVersionOf", f"{FOUR_TU}.v1"))
+        silent = datacite(version, ("IsSupplementTo", "10.5194/wes-11-3401-2026"))
+        assert canonical_doi(version, silent) == CanonicalDoi(version), "nothing it holds says so"
+        assert canonical_doi(version, silent, {FOUR_TU.upper(): concept}) == CanonicalDoi(
+            FOUR_TU, (version,)
+        )
+        # Read with the version, the concept names it whichever way round.
+        assert canonical_doi(FOUR_TU, concept, {version: silent}) == CanonicalDoi(
+            FOUR_TU, (version,)
+        )
+
+    def test_a_silent_concept_has_the_versions_that_name_it_as_aliases(self) -> None:
+        """Mendeley Data's and DTU Data's datasets name no version; theirs name them."""
+        versions = {f"{MENDELEY}.2": datacite(f"{MENDELEY}.2", ("IsVersionOf", MENDELEY)),
+                    f"{MENDELEY}.10": datacite(f"{MENDELEY}.10", ("IsVersionOf", MENDELEY)),
+                    f"{MENDELEY}.1": datacite(f"{MENDELEY}.1", ("IsVersionOf", MENDELEY)),
+                    "10.17632/other.1": datacite("10.17632/other.1", ("IsVersionOf", "10.17632/other"))}
+        assert canonical_doi(MENDELEY, datacite(MENDELEY), versions) == CanonicalDoi(
+            MENDELEY, (f"{MENDELEY}.1", f"{MENDELEY}.2", f"{MENDELEY}.10")
+        )
+
+    def test_has_version_back_makes_an_is_version_of_a_concept(self) -> None:
+        """No suffix and not Zenodo: the concept's own record has to answer."""
+        version, concept = "10.48436/v-2024", "10.48436/dataset"
+        payload = datacite(version, ("IsVersionOf", concept))
+        assert canonical_doi(version, payload) == CanonicalDoi(version)
+        answer = {concept: datacite(concept, ("HasVersion", version))}
+        assert canonical_doi(version, payload, answer) == CanonicalDoi(concept, (version,))
+        # And the concept, read with the version, has it as its alias; alone, a
+        # HasVersion nothing answers is no version of it.
+        assert canonical_doi(concept, answer[concept], {version: payload}) == CanonicalDoi(
+            concept, (version,)
+        )
+        assert canonical_doi(concept, answer[concept]) == CanonicalDoi(concept)
+
+    @pytest.mark.parametrize(
+        "doi, payload",
+        [
+            (f"{DTU}.v2", datacite(f"{DTU}.v2", ("IsNewVersionOf", f"{DTU}.v1"))),
+            (f"{DTU}.v1", datacite(f"{DTU}.v1", ("IsPreviousVersionOf", f"{DTU}.v2"))),
+            (f"{DTU}.v1", datacite(f"{DTU}.v1", ("IsNewVersionOf", DTU))),
+            (f"{DTU}.v1", datacite(f"{DTU}.v1", ("IsPartOf", DTU))),
+        ],
+        ids=["new-version-of", "previous-version-of", "new-version-of-the-concept", "part-of"],
+    )
+    def test_a_version_to_version_relation_names_no_concept(self, doi: str, payload: dict) -> None:
+        from harvest.identity import concepts_stated
+
+        assert canonical_doi(doi, payload) == CanonicalDoi(doi)
+        assert concepts_stated(doi, payload) == []
+
+    def test_a_concepts_version_to_version_relations_give_it_no_alias(self) -> None:
+        payload = datacite(DTU, ("IsPreviousVersionOf", f"{DTU}.v1"), ("HasPart", f"{DTU}.v2"))
+        assert canonical_doi(DTU, payload) == CanonicalDoi(DTU)
+
+    def test_the_catalogues_own_shape_is_read_too(self) -> None:
+        """What an event log holds, so the migration and the tests read the same rule."""
+        statement = {"related_identifiers": [
+            {"relation": "IsVersionOf", "identifier": MENDELEY, "identifier_type": "DOI"}]}
+        assert canonical_doi(f"{MENDELEY}.1", statement) == CanonicalDoi(
+            MENDELEY, (f"{MENDELEY}.1",)
+        )
+
+    @pytest.mark.parametrize(
+        "version, concept, expected",
+        [
+            (f"{DTU}.v1", DTU, True),
+            (f"{MENDELEY}.12", MENDELEY, True),
+            (f"{DTU}.v1", f"{DTU}.v", False),
+            (f"{DTU}.v1a", DTU, False),
+            (f"{DTU}.1.2", DTU, False),
+            (DTU, DTU, False),
+            (DTU, f"{DTU}.v1", False),
+        ],
+    )
+    def test_the_version_suffix(self, version: str, concept: str, expected: bool) -> None:
+        from harvest.identity import is_suffixed_version
+
+        assert is_suffixed_version(version, concept) is expected
+
+    def test_versions_order_by_their_concept_and_number(self) -> None:
+        dois = [f"{DTU}.v10", "10.5281/zenodo.9", f"{DTU}.v2", "10.1234/a", f"{MENDELEY}.1"]
+        assert sorted(dois, key=alias_order) == [
+            "10.5281/zenodo.9", f"{DTU}.v2", f"{DTU}.v10", "10.1234/a", f"{MENDELEY}.1",
         ]
 
 
@@ -308,14 +431,17 @@ class TestOneKeyPerArtifact:
 
 
 class TestTheShippedCatalogueHoldsNoVersionRecord:
-    """#52's Done-when, checked against ``data/records/`` as it actually is.
+    """#52's and #63's Done-when, checked against ``data/records/`` as it actually is.
 
-    The one-off migration (``scripts/migrate_concept_dois.py``) folded 254
-    Zenodo version identities into their concepts, gave 50 records the 53
-    version DOIs their logs named without a record, and the canonicaliser keeps
-    new ones out; a version record in the shipped data means one of the two
+    The migration (``scripts/migrate_concept_dois.py``) folded 254 Zenodo
+    version identities into their concepts and gave 50 records the 53 version
+    DOIs their logs named without a record (#52), then folded DTU Data's,
+    Mendeley Data's and 4TU.ResearchData's four (#63); the canonicaliser keeps
+    new ones out. A version record in the shipped data means one of the two
     stopped working.
     """
+
+    FOUR_TU = FOUR_TU
 
     OPENOA = "10.5281/zenodo.4549875"
 
@@ -340,24 +466,32 @@ class TestTheShippedCatalogueHoldsNoVersionRecord:
             for alias in json.loads(extras.get("alias_dois", "[]")):
                 assert alias not in claimed, f"{alias} is a version of {claimed[alias]} and {slug}"
                 claimed[alias] = slug
-                if ZENODO_DOI.match(alias):
-                    assert alias not in keys, f"{alias} is {slug}'s version and a record of its own"
+                assert alias not in keys, f"{alias} is {slug}'s version and a record of its own"
 
-    def test_no_zenodo_record_is_keyed_on_a_version_its_payload_names(self) -> None:
-        """What the canonicaliser would say, given what each record states."""
+    def test_no_record_is_keyed_on_a_version_its_registry_names(self) -> None:
+        """What the canonicaliser would say, given what each record and the rest state."""
         import json
 
+        statements = {}
         for slug, extras in self._records().items():
             key = extras["identity_key"]
-            if not ZENODO_DOI.match(key):
-                continue
             related = json.loads(extras.get("related_identifiers", "[]"))
-            payload = {"attributes": {"relatedIdentifiers": [
-                {"relationType": r.get("relation"), "relatedIdentifier": r.get("identifier"),
-                 "relatedIdentifierType": r.get("identifier_type")}
-                for r in related if (r.get("identifier") or "").lower() != key
-            ]}}
-            assert canonical_doi(key, payload).doi == key, slug
+            statements[key] = {"related_identifiers": [
+                r for r in related if (r.get("identifier") or "").lower() != key
+            ]}
+        for key, statement in statements.items():
+            if identity_kind(key) == "doi":
+                assert canonical_doi(key, statement, statements).doi == key, key
+
+    def test_the_4tu_dataset_is_one_record_on_its_concept_doi(self) -> None:
+        import json
+
+        records = self._records()
+        dataset = records[slug_for_identity(self.FOUR_TU)]
+        assert dataset["identity_key"] == dataset["doi"] == self.FOUR_TU
+        assert json.loads(dataset["alias_dois"]) == [f"{self.FOUR_TU}.v1"]
+        assert dataset.get("suppressed") != "true"
+        assert slug_for_identity(f"{self.FOUR_TU}.v1") not in records
 
     def test_openoa_is_one_record_on_its_concept_doi(self) -> None:
         import json

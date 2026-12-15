@@ -169,6 +169,7 @@ def test_every_catalogued_fixture_exists() -> None:
         "dc-07-publisher-object",
         "dc-09-nonstandard-rights",
         "dc-10-version-listed-alone",
+        "dc-11-version-named-by-its-concept",
     }
     assert expected <= set(IDS)
 
@@ -574,6 +575,128 @@ class TestOneRecordPerArtifact:
 
 
 # ---------------------------------------------------------------------------
+# dc-11 (#63) — another repository's versions, whichever record names them
+# ---------------------------------------------------------------------------
+
+#: 4TU.ResearchData's dataset and its .v1: the dataset's record states
+#: ``IsVersionOf`` the .v1, the .v1's states no version relation (dc-11).
+FOUR_TU = "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1"
+FOUR_TU_V1 = f"{FOUR_TU}.v1"
+
+
+def four_tu() -> dict:
+    return raw_payload(fixture_by_id("dc-11-version-named-by-its-concept"))
+
+
+def four_tu_v1() -> dict:
+    fixture = fixture_by_id("dc-11-version-named-by-its-concept")
+    return json.loads((FIXTURES / fixture["version_raw"]).read_text(encoding="utf-8"))
+
+
+def items_page(*items: dict) -> FetchResult:
+    return FetchResult(url="fake", status_code=200, changed=True,
+                       text=json.dumps({"data": list(items), "meta": {"total": len(items)}}))
+
+
+def restated(item: dict, *relations: tuple[str, str]) -> dict:
+    """``item`` stating only ``relations``: how DTU Data's and Mendeley Data's pairs
+    differ from 4TU's, on a payload that is otherwise a real one."""
+    changed = copy.deepcopy(item)
+    changed["attributes"]["relatedIdentifiers"] = [
+        {"relationType": relation, "relatedIdentifier": target, "relatedIdentifierType": "DOI"}
+        for relation, target in relations
+    ]
+    return changed
+
+
+class TestEveryRepositorysVersions:
+    """#63: a version DOI is keyed on its concept wherever the registry says so,
+    not only Zenodo's. The queries list both DOIs of 4TU.ResearchData's dataset;
+    the adapter yields one record, the dataset, with the .v1 as its alias."""
+
+    def test_the_concept_alone_is_keyed_on_itself_with_its_version_as_an_alias(self) -> None:
+        mapped = DataCiteAdapter().map(observation(fixture_by_id(
+            "dc-11-version-named-by-its-concept")))
+        assert (mapped.identity_key, mapped.source.doi) == (FOUR_TU, FOUR_TU)
+        assert mapped.source.alias_dois == [FOUR_TU_V1]
+
+    @pytest.mark.parametrize("order", ["version-first", "concept-first"])
+    def test_a_version_listed_with_its_concept_is_folded_into_it(self, order: str) -> None:
+        items = [four_tu_v1(), four_tu()]
+        adapter = adapter_with([items_page(*(items if order == "version-first" else items[::-1]))])
+        (raw,) = list(adapter.harvest())
+        assert (raw.source_id, raw.payload) == (FOUR_TU, four_tu())
+        assert raw.folded == {FOUR_TU_V1: four_tu_v1()}
+        mapped = DataCiteAdapter().map(raw)
+        assert (mapped.identity_key, mapped.source.alias_dois) == (FOUR_TU, [FOUR_TU_V1])
+
+    def test_two_queries_listing_one_each_give_one_record_with_both_routes(self) -> None:
+        adapter = adapter_with([items_page(four_tu_v1()), items_page(four_tu())],
+                               queries=["first", "second"])
+        (raw,) = list(adapter.harvest())
+        assert raw.source_id == FOUR_TU
+        assert raw.discovered_via == ["query:first", "query:second"]
+
+    def test_a_version_listed_alone_reads_the_concept_the_catalogue_holds(
+        self, tmp_path: Path
+    ) -> None:
+        """The concept's page answered 304, or another query listed it last run."""
+        events = tmp_path / "events"
+        run_adapter(adapter_with([items_page(four_tu())]), max_changes=5, events_dir=events)
+
+        adapter = adapter_with([items_page(four_tu_v1())])
+        adapter.events_dir = events
+        adapter.client.records = {}
+        assert list(adapter.harvest()) == [], "the concept is held, by this route"
+
+        adapter = adapter_with([items_page(four_tu_v1())], queries=["another"])
+        adapter.events_dir = events
+        adapter.client.records = {FOUR_TU: four_tu()}
+        (raw,) = list(adapter.harvest())
+        assert (raw.source_id, raw.folded) == (FOUR_TU, {FOUR_TU_V1: four_tu_v1()})
+        assert raw.discovered_via == ["query:another"]
+        assert [path.stem for path in events.glob("*.jsonl")] == [slug_for_identity(FOUR_TU)]
+
+    def test_a_silent_version_whose_concept_nothing_names_is_its_own_record(self) -> None:
+        """The suffix alone is no statement: ``10.1016/j.renene.2025.123424`` has one."""
+        (raw,) = list(adapter_with([items_page(four_tu_v1())]).harvest())
+        assert raw.source_id == FOUR_TU_V1
+        assert DataCiteAdapter().map(raw).identity_key == FOUR_TU_V1
+
+    @pytest.mark.parametrize(
+        "relation, suffix",
+        [("IsIdenticalTo", ".v1"), ("IsVersionOf", ".1")],
+        ids=["dtu-data", "mendeley-data"],
+    )
+    def test_a_version_naming_its_concept_is_its_alias_though_the_concept_names_none(
+        self, relation: str, suffix: str
+    ) -> None:
+        """DTU Data's .v1 ``IsIdenticalTo`` its dataset, Mendeley Data's .1
+        ``IsVersionOf`` it, and neither dataset names a version."""
+        version = FOUR_TU + suffix
+        concept_item = restated(four_tu())
+        version_item = restated(four_tu_v1(), (relation, FOUR_TU))
+        version_item["id"] = version_item["attributes"]["doi"] = version
+        (raw,) = list(adapter_with([items_page(version_item, concept_item)]).harvest())
+        assert raw.source_id == FOUR_TU
+        mapped = DataCiteAdapter().map(raw)
+        assert (mapped.identity_key, mapped.source.alias_dois) == (FOUR_TU, [version])
+
+        # Listed alone, the version's own statement is enough, and the concept's
+        # own record describes the record (dc-10).
+        adapter = adapter_with([items_page(version_item)])
+        adapter.client.records = {FOUR_TU: concept_item}
+        (alone,) = list(adapter.harvest())
+        assert (alone.source_id, alone.folded) == (FOUR_TU, {version: version_item})
+        assert DataCiteAdapter().map(alone).source.alias_dois == [version]
+
+    def test_a_version_to_version_relation_names_no_concept(self) -> None:
+        version_item = restated(four_tu_v1(), ("IsNewVersionOf", FOUR_TU))
+        (raw,) = list(adapter_with([items_page(version_item)]).harvest())
+        assert DataCiteAdapter().map(raw).identity_key == FOUR_TU_V1
+
+
+# ---------------------------------------------------------------------------
 # dc-07 — publisher as string and as object
 # ---------------------------------------------------------------------------
 
@@ -666,9 +789,9 @@ class TestHarvest:
         ids = [f["fixture_id"] for f in WORKS]
         adapter = adapter_with([listing(*ids)], queries=['"IEA Wind Task"'])
         yielded = [raw.source_id for raw in adapter.harvest()]
-        # dc-05 is dc-01's DOI in another case, so one page holds five works.
-        assert len(ids) == 6
-        assert len(yielded) == len(set(yielded)) == 5
+        # dc-05 is dc-01's DOI in another case, so one page holds six works.
+        assert len(ids) == 7
+        assert len(yielded) == len(set(yielded)) == 6
 
     def test_the_source_key_is_attributes_updated(self) -> None:
         adapter = adapter_with([listing("dc-01-canonical")])

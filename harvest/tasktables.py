@@ -12,8 +12,8 @@ each named. A publication that drops out of the catalogue shows up that week.
 row's position or wording is relied on.
 
 1. **The row's DOI.** A listed record with that DOI holds the row, and so does
-   a listed record that has it among its ``alias_dois``: a Zenodo version DOI is
-   held by the record keyed on its concept (ADR-0042 as amended by #52). A
+   a listed record that has it among its ``alias_dois``: a version DOI is held
+   by the record keyed on its concept (ADR-0042 as amended by #52 and #63). A
    record merged into another holds it under the record it was merged into.
 2. **The row's title**, normalised, when its DOI leads nowhere or it gives none.
    Exactly one listed record must carry that title: two is a guess.

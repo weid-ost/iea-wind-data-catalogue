@@ -554,33 +554,62 @@ from harvest.identity import identity_key, slug_for_identity, slugify
 
 `identity_kind(key)` → `"doi"` | `"source"` | `"fragile"`.
 
-### One key per artifact: the canonical DOI (#52, ADR-0042 as amended)
+### One key per artifact: the canonical DOI (#52, #63, ADR-0042 as amended)
 
 ```python
 from harvest.identity import canonical_doi, alias_order
-canonical = canonical_doi(doi, payload)   # -> CanonicalDoi(doi, aliases)
+canonical = canonical_doi(doi, payload, others)   # -> CanonicalDoi(doi, aliases)
 ```
 
-Zenodo mints a DOI per deposited version and a concept DOI that resolves to the
-latest. Every adapter that keys on a DOI runs it through `canonical_doi()`
-**before** `identity_key()`, so a version DOI is keyed on its concept whichever
-source found it — Zenodo, a DataCite query, an iea-wind.org page. The concept
-comes from the payload the observation already carries, and
-nothing else: Zenodo's `conceptdoi`, or exactly one Zenodo `IsVersionOf` in a
-DataCite record. **No network call**, so `map()` stays pure. A DOI whose
-payload says nothing about versions is its own identity; so is another
-repository's version pair (4TU's `.v1`, left to dedupe, `x-12`) and a version
-naming two concepts.
+A repository mints a DOI per deposited version and a concept DOI that resolves
+to the latest: Zenodo's are two record numbers, DTU Data's and
+4TU.ResearchData's are `<concept>.v1`, Mendeley Data's `<concept>.1`. Every
+adapter that keys on a DOI runs it through `canonical_doi()` **before**
+`identity_key()`, so a version DOI is keyed on its concept whichever source
+found it — Zenodo, a DataCite query, an iea-wind.org page —
+wherever the registry names the concept:
 
-`canonical.aliases` are the version DOIs the observation names — its own DOI
-when that was a version, and the concept's `HasVersion` targets — sorted by
-`alias_order` (Zenodo record id, oldest first). They go in `source.alias_dois`
-(§5). **One observation per canonical identity per run**: an adapter that meets
-a concept and its version, or two versions, folds them into one, or the two
-would take turns replacing that source's block. DataCite fetches the concept's
-own record when its queries list only versions (`dc-10`); iea-wind.org keys the
-record on the concept's resolution when a page cites it, else the newest
-version's (`iea-19`). Fixture `x-35`.
+* Zenodo's `conceptdoi`;
+* a DataCite `IsVersionOf` naming a DOI that is the concept: both are Zenodo
+  DOIs, or the version is that DOI with a version suffix (`.v1`, `.1`), or
+  that DOI's own record declares `HasVersion` back;
+* an `IsIdenticalTo` naming the version's own DOI less its suffix (DTU Data,
+  after figshare);
+* for a version whose own record names no concept (4TU's `.v1`), the record
+  of its DOI less the suffix relating the two, by `IsVersionOf`, `HasVersion`
+  or `IsIdenticalTo`, whichever way round (`dc-11`).
+
+`IsNewVersionOf` and `IsPreviousVersionOf` relate one version to another and are
+never read as a concept, and a suffix with no relation is no evidence. The
+evidence is the payload the observation carries and `others`, the registry
+records the caller already holds, by DOI; nothing else. **No network call**, so
+`map()` stays pure. The registry's statements are read in DataCite's shape (a
+listing item, a `/dois/<doi>` response) or the catalogue's own
+(`related_identifiers` in a scraped `source` block). A DOI whose registry says
+nothing about versions is its own identity, and so is a version naming two
+concepts.
+
+`canonical.aliases` are the version DOIs the observation names: its own DOI when
+that was a version; a Zenodo concept's `HasVersion` targets; a DOI the record
+relates to its own with a version suffix; a `HasVersion` the version answers;
+and each version in `others` that names the record as its concept (Mendeley
+Data's and DTU Data's concepts name no version, their versions name them).
+Sorted by `alias_order`: Zenodo's by record id, another repository's by concept
+and version number, oldest first. They go in `source.alias_dois` (§5). **One
+observation per canonical identity per run**: an adapter that meets a concept
+and its version, or two versions, folds them into one, or the two would take
+turns replacing that source's block. DataCite reads each DOI listed with every
+other record its pages listed, and with the last DataCite observation the
+catalogue holds of the DOI less its suffix when the run did not list it; it
+fetches the concept's own record when its queries list only versions (`dc-10`),
+and passes the folded versions' records to `map()` as `RawObservation.folded`.
+iea-wind.org reads each cited DOI with the other cited DOIs' records, and
+describes the record by the concept's resolution when a page cites it, else the
+newest version's (`iea-19`). Fixtures `x-35`, `dc-11`.
+
+A version whose own record names no concept, met where its concept's record
+was not (no listing, no observation, no citation beside it), is its own record
+until dedupe's safety net joins it (§9a, `x-41`).
 
 ### A repository and the DOI its README badge names (#53)
 
@@ -684,7 +713,7 @@ mapped only in field *names*.
 | `resources` | `list[dict]` | CKAN resource dicts. **Links, never mirrors** |
 | `related_identifiers` | `list[dict]` | **set-valued**; `{relation, identifier, identifier_type}` |
 | `iea_task` | `list[str]` | **set-valued**; group names, when the source states membership (a community, an organisation, a Task page). Never matched from free text: that is §7's claims |
-| `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs, from `canonical_doi()` (§4): every one observed for it or declared by it (`HasVersion`) |
+| `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs, from `canonical_doi()` (§4): every one observed for it or declared by it (`HasVersion`, or any version relation to its DOI with a suffix), whichever repository minted it |
 | `withdrawn` | `bool` | |
 | `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in |
 
@@ -750,7 +779,7 @@ pin against the latest scrape, which it reads from the log itself.
 | `suppressed_reason` | `str` | why, shown on the record page; a curator's `suppressed: true` is refused without one |
 | `pinned` | `bool` | a pinned Tier-3 extraction (ADR-0038) |
 | `pin_source_key` | `str` | the content hash the pin was made against |
-| `alias_dois` | `list[str]` | **set-valued**; written once by `scripts/migrate_concept_dois.py` (`actor: migration`): the version DOIs that were records before #52, and, in an annotation of their own, those the logs named without a record (Zenodo's `extra.zenodo_version_doi`, a `HasVersion`). The record page's history names the DOIs each annotation added, and its note says which of the two they were |
+| `alias_dois` | `list[str]` | **set-valued**; written by `scripts/migrate_concept_dois.py` (`actor: migration`), once for Zenodo's versions (#52) and once for every other repository's (#63): the version DOIs that were records until then, and, in an annotation of their own, those the logs named without a record (Zenodo's `extra.zenodo_version_doi`, a version relation the canonicaliser reads). The record page's history names the DOIs each annotation added, and its note says which of the two they were |
 
 **Latest local event wins, per field** — except set-valued fields, which union
 across every annotation.
@@ -1182,11 +1211,47 @@ rewritten.** Automatic kinds need an explicit join key (`shared-doi`,
 `related-identifier`, `preprint-pair`, `version-pair`); the fuzzy kind
 (`fuzzy-title`, `dc-08`) is **proposed only**, into
 `data/state/merge-proposals.json` and the run report, and `--apply` will not
-touch it. A Zenodo version never reaches dedupe: it is keyed on its concept on
-entry (§4). `version-pair` is the safety net for the pairs `canonical_doi()`
-leaves alone — another repository's versions, a version that names no concept
-(`x-12`). (The version records written before #52 were removed once, by
-`scripts/migrate_concept_dois.py`; nothing else in the harvest deletes a log.)
+touch it. A version whose registry names its concept never reaches dedupe: it
+is keyed on its concept on entry (§4). `version-pair` is the safety net for the
+pairs `canonical_doi()` could not see: a version whose own record names no
+concept, met where its concept's record was not, and a log written before the
+canonicaliser read it (`x-12`, `x-41`). (The version records written before #52
+and #63 were removed by `scripts/migrate_concept_dois.py`; nothing else in the
+harvest deletes a log.)
+
+**Which record is the primary is one rule's**, `harvest.dedupe.direction`, for
+every candidate whatever joined it and whichever side stated the relation
+(#63, ADR-0042 as amended, `x-41`). The first test that tells the two apart
+decides:
+
+1. **the concept beats a version**: the version's DOI is the concept's with a
+   version suffix (`.v1`, `.1`); else the concept holds the version's DOI in
+   its `alias_dois`; else a `HasVersion` / `IsVersionOf` says which, and no
+   statement says the opposite. The suffix comes first because a registry can
+   state the relation backwards: 4TU.ResearchData's concept states
+   `IsVersionOf` its own `.v1`;
+2. **the published version beats its preprint**, and a newer version an older,
+   by `IsPreprintOf`, `IsPreviousVersionOf`, `IsObsoletedBy`, `IsSupersededBy`
+   and their inverses;
+3. **the publishing site beats a listing of it**: a record with a DOI of its own
+   (the repository holding the work) beats one keyed on a source's id, which
+   beats one keyed on a title hash;
+4. **the original beats a copy**: the record declaring itself `IsIdenticalTo`,
+   `IsVariantFormOf` or `IsDerivedFrom` the other is the copy, and so is the
+   other of one declaring `IsOriginalFormOf` or `IsSourceOf`;
+5. otherwise the identity keys in order, so the same pair always comes out the
+   same way. That is no judgement, and a person confirming a pair it decided
+   may turn it round. Two DOI records no statement relates meet only as a fuzzy
+   proposal, which is never applied.
+
+`sources.yaml` precedence decides which source's value a record shows (§5), not
+which of two records is the work: it is not a test. A merge decided by the
+first two tests ends its evidence with what decided it ("…; the concept DOI is
+listed and the version DOI is linked from it"). A candidate whose primary is
+already merged into its secondary, which a rule change can leave behind, is
+reported as a `dedupe_error` and not applied: applying it too would suppress
+both records. Reversing the old merge is a person's decision
+([[correct-a-record]] §6).
 
 **`harvest/linkcheck.py`** checks every record's outbound URLs with the usual
 etiquette and writes `data/state/link-check.json`. It never edits, withdraws or
