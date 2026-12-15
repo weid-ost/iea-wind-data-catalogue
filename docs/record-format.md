@@ -238,7 +238,9 @@ Verbatim in content; mapped only in field *names*.
 successive scrapes: a field the source stops sending disappears from the
 record, because that is what the source now says. **Except `alias_dois`**, which
 accumulates from every scrape: an older version stays a version of the record
-after Zenodo names a newer one.
+after Zenodo names a newer one. Each system's accumulated version DOIs then
+compose like any other set-valued field, so their provenance names every system
+that named one, even one whose latest scrape did not.
 
 When several systems describe one identity (fixture `x-01`), each system's
 block is replaced independently and the blocks compose by the `precedence`

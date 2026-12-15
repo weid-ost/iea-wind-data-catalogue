@@ -608,6 +608,8 @@ def value_for(field: str, system: str) -> object:
         return [f"task-{PRECEDENCE[system]}"]
     if field == "extra":
         return {f"{system}_key": system}
+    if field == "alias_dois":
+        return [f"10.5072/{system}-version"]  # the field keeps only DOIs (#52)
     if field in UNIONS:
         return [f"{system}-{field}"]
     return f"{system}-{field}"
@@ -615,9 +617,10 @@ def value_for(field: str, system: str) -> object:
 
 #: Who states what. DataCite states half the fields, Zenodo some of the rest,
 #: and iea-wind.org all of them, so each scalar has a different winner and
-#: every union a different set of contributors.
+#: every union a different set of contributors. DataCite always states the
+#: title, so it describes the record whatever fields the namespace gains.
 STATES = {
-    "datacite": set(FIELDS[0::2]),
+    "datacite": set(FIELDS[0::2]) | {"title"},
     "zenodo": set(FIELDS[0::3]) | set(FIELDS[1::4]),
     "ieawind": set(FIELDS),
 }
@@ -757,6 +760,48 @@ class TestProvenanceFollowsTheValue:
         entry = resolve(KEY, events_dir=events_dir, precedence=PRECEDENCE).provenance["iea_task"]
         assert entry.source_systems == ["zenodo", "ieawind"], "DataCite stated no Task"
         assert entry.extraction_method == "llm" and entry.model == "claude-haiku-5-5"
+
+    @pytest.mark.parametrize("datacite_first", [True, False])
+    def test_version_dois_from_every_scrape_compose_like_any_other_union(
+        self, events_dir: Path, datacite_first: bool
+    ) -> None:
+        """#52 keeps every version DOI any scrape named; #54 names who named them.
+
+        DataCite listed a version once, then the concept alone; Zenodo named
+        its latest version twice, a newer one each time. The record keeps all
+        three, the same whichever system scraped first, and the field names
+        DataCite, although DataCite's latest scrape named none of them.
+        """
+        datacite = [("d1", ["10.5072/zenodo.2"]), ("d2", None)]
+        zenodo = [("z1", ["10.5072/zenodo.3"]), ("z2", ["10.5072/zenodo.4"])]
+        scrapes = [("datacite", *s) for s in datacite] + [("zenodo", *s) for s in zenodo]
+        if not datacite_first:
+            scrapes = scrapes[2:] + scrapes[:2]
+
+        def write(directory: Path, ordered: list) -> None:
+            for minute, (system, key, aliases) in enumerate(ordered):
+                record_scrape(
+                    KEY, system, f"{system}-id", key,
+                    {"title": system, **({"alias_dois": aliases} if aliases else {})},
+                    provenance={"alias_dois": METHOD[system]} if aliases else {},
+                    events_dir=directory, observed_at=f"2026-01-01T00:0{minute}:00Z",
+                )
+
+        write(events_dir, scrapes)
+        resolved = resolve(KEY, events_dir=events_dir, precedence=PRECEDENCE)
+        reference = Path(str(events_dir) + "-reference")
+        reference.mkdir()
+        write(reference, [("datacite", *s) for s in datacite] + [("zenodo", *s) for s in zenodo])
+        expected = resolve(KEY, events_dir=reference, precedence=PRECEDENCE)
+
+        assert set(resolved.effective["alias_dois"]) == {
+            "10.5072/zenodo.2", "10.5072/zenodo.3", "10.5072/zenodo.4"
+        }
+        assert resolved.effective["alias_dois"] == expected.effective["alias_dois"]
+        entry = resolved.provenance["alias_dois"]
+        assert entry.source_systems == ["datacite", "zenodo"]
+        # Only Zenodo's latest scrape recorded an entry, so the method is its.
+        assert entry.extraction_method == METHOD["zenodo"].extraction_method
 
     def test_the_record_is_described_by_the_system_whose_title_it_shows(
         self, events_dir: Path

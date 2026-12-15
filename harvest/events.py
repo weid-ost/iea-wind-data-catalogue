@@ -22,7 +22,8 @@ URL — and every line carries the unabbreviated ``identity_key`` inside it.
    precedence order declared in ``sources.yaml``. Two things accumulate from
    every scrape instead: the discovery routes (ADR-0043) and the record's
    ``alias_dois`` (#52), because neither stops being true when a later scrape
-   does not repeat it.
+   does not repeat it. Each system's accumulated ``alias_dois`` then compose
+   like any other union, so the order the systems scraped in changes nothing.
 2. ``annotated`` sets ``local`` fields, latest event wins per field — except
    for :data:`~harvest.models.SET_VALUED_FIELDS`, which union.
 3. Effective value = source if the source provides one, else local; set-valued
@@ -663,7 +664,9 @@ def resolve(
     # Every version DOI any scrape named for this record, not only the latest
     # scrape's: Zenodo names the latest version, and the one before it does not
     # stop being a version of this record when a newer one is released (#52).
-    alias_dois: list[str] = []
+    # Kept per system, so the record's union composes in precedence order and
+    # names every system that named one, as any other union does (#54).
+    alias_dois_by_system: dict[str, list[str]] = {}
 
     for event in log_events:
         # "Seen" means seen UPSTREAM. A scrape is an observation of the
@@ -685,7 +688,9 @@ def resolve(
                 reported = routes_by_source.setdefault(system, [])
                 if route not in reported:
                     reported.append(route)
-            alias_dois = _union(alias_dois, event.source.get("alias_dois"))
+            alias_dois_by_system[system] = _union(
+                alias_dois_by_system.get(system), event.source.get("alias_dois")
+            )
             # A scrape replaces that system's block wholesale, provenance and all.
             by_system[system] = {
                 "source": dict(event.source),
@@ -731,8 +736,17 @@ def resolve(
     withdrawn_at = min(withdrawn_by.values()) if withdrawn_by else None
 
     source, supplied_by = _compose_source(by_system, ranks)
-    if alias_dois:
-        source["alias_dois"] = alias_dois
+    # The latest blocks hold only each system's latest version DOIs. The record
+    # shows every one any scrape named, composed by the same rule from what each
+    # system named across all its scrapes: in precedence order, whatever order
+    # they scraped in, and naming each system that named one (#52, #54).
+    aliases, aliases_from = _compose_source(
+        {system: {"source": {"alias_dois": dois}} for system, dois in alias_dois_by_system.items()},
+        ranks,
+    )
+    if aliases.get("alias_dois"):
+        source["alias_dois"] = aliases["alias_dois"]
+        supplied_by["alias_dois"] = aliases_from["alias_dois"]
 
     # --- effective view, and the displacement notices it implies -----------
     effective: dict[str, Any] = {}

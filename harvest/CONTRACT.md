@@ -617,7 +617,10 @@ successive scrapes: a field the source stops sending disappears from the
 record, because that is what the source now says. **Except `alias_dois`**, which
 accumulates from every scrape, like the discovery routes: Zenodo names only the
 latest version, and the one before it does not stop being a version of the
-record when a newer one is released.
+record when a newer one is released. Each system's accumulated version DOIs
+then compose like any other set-valued field, in precedence order, so the order
+the systems scraped in changes nothing, and the field's provenance names every
+system that named one, even if its latest scrape did not (#52, #54).
 
 When several systems describe one identity (fixture `x-01`), each system's
 block is replaced independently and the blocks compose by the `precedence`
