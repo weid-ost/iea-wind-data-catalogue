@@ -332,9 +332,13 @@ def map(self, raw: RawObservation) -> MappedObservation:
   `notspecified`, and the record carries no `license_mapped`; one the register
   does not recognise is `notspecified` + `license_mapped: false`. Never a guess.
 * Match Task names in free text. A Task a title, keyword or publisher names
-  is read at materialise time, for every source alike (§7, "Claims"). `map()`
-  states `iea_task` only where the source states membership: a Zenodo
-  community, a GitHub organisation, an iea-wind.org Task page.
+  is read at materialise time, for every source alike (§7, "Claims"). Nor
+  freeze into the block which Task `sources.yaml` says a route stands for: an
+  org's or a community's Task is read from the register at materialise time
+  (H4), so editing it needs no re-harvest. Zenodo records the communities it
+  states (`extra.zenodo_communities`), GitHub the route that found the
+  repository, and neither states `iea_task`. Only iea-wind.org's Task page,
+  which names its Task itself, states `iea_task`.
 
 ### Failing
 
@@ -742,7 +746,7 @@ mapped only in field *names*.
 | `keywords` | `list[str]` | **set-valued**; become CKAN tags via `tagify` |
 | `resources` | `list[dict]` | CKAN resource dicts. **Links, never mirrors** |
 | `related_identifiers` | `list[dict]` | **set-valued**; `{relation, identifier, identifier_type}` |
-| `iea_task` | `list[str]` | **set-valued**; group names, when the source states membership (a community, an organisation, a Task page). Never matched from free text: that is §7's claims |
+| `iea_task` | `list[str]` | **set-valued**; group names, when the source itself names the Task (an iea-wind.org Task page). Never matched from free text, and never a register's mapping of a community or an org: both are §7's claims (H4) |
 | `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs, from `canonical_doi()` (§4): every one observed for it or declared by it (`HasVersion`, or any version relation to its DOI with a suffix), whichever repository minted it |
 | `withdrawn` | `bool` | |
 | `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in |
@@ -1144,9 +1148,16 @@ close variant, and the label quotes them briefly ("Its description says “in th
 context … IEA TCP Wind Task 53”"). A bare mention ("uses the IEA Wind Task 37
 reference turbine") is no claim: a description names the Tasks whose results a
 work uses as often as the Task it came from (fixture `x-46`); **a Task a source stated** with no route to
-explain it (a Zenodo record in a Task community found by a search gets that
-community), except OSTI's: its adapter wrote description matches as `iea_task`
-until #59, and today's rule re-reads the same block; **a curator's
+explain it, except OSTI's and GitHub's: OSTI's adapter wrote description
+matches as `iea_task` until #59, and today's rule re-reads the same block;
+GitHub's adapter wrote the Tasks its routes' orgs stood for at harvest time,
+and the routes' claims read the register as it stands now (H4); **the Zenodo
+communities a record is in**, as Zenodo states them in
+`extra.zenodo_communities` (MAPPING_VERSION 5), each community's Task by
+`sources.yaml` as it stands now, so a record in a Task community found by a
+search gets that community; Zenodo scrapes older than that stated the Tasks
+themselves, and those are read as stated; **a repository the register names
+(`github.repos`)** with its Tasks; **a curator's
 annotation**; and **citations** to and from records the catalogue holds. The
 reconciler's Task promotions written before #59 are no claims: they were
 description matches, and a Task they name that today's rule finds in the

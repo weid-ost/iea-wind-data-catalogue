@@ -76,9 +76,13 @@ SYSTEM_NAMES = {
     "zenodo": "Zenodo",
 }
 
-#: Systems whose stated ``iea_task`` is an old adapter's description match, not
-#: a statement: what it found is re-read from the same block by today's rule.
-_MATCHED_NOT_STATED = frozenset({"osti"})
+#: Systems whose stated ``iea_task`` in the log is not read, because the Task
+#: is derived here from what the log holds. OSTI's is an old adapter's
+#: description match, re-read from the same block by today's rule (HM-1).
+#: GitHub's is the Task its routes' orgs (and named repositories) stand for in
+#: ``sources.yaml``, frozen in at harvest time; the routes' claims derive it
+#: from the register as it stands now (H4).
+_MATCHED_NOT_STATED = frozenset({"osti", "github"})
 
 #: Where the catalogue's own files are, for a curator's annotation.
 _REPOSITORY = "https://github.com/weid-ost/iea-wind-data-catalogue/blob/main"
@@ -321,6 +325,12 @@ class _Register:
             for system, entry in sources.items()
             if isinstance(entry, dict)
         }
+        #: ``{repository path (lower case): its Tasks}``, from ``github.repos``.
+        self.repos = {
+            str(entry.get("path")).lower(): list(entry.get("iea_task") or [])
+            for entry in (sources.get("github") or {}).get("repos") or []
+            if isinstance(entry, dict) and entry.get("path")
+        }
         self.publications_url = str(
             ((sources.get("ieawind") or {}).get("wordpress") or {}).get("listing_url") or ""
         ) or None
@@ -426,6 +436,11 @@ def _route_claims(
         return [{"label": f"Listed by {name or value}", "url": here, "provenance": "api", "basis": basis}]
 
     if kind == "repo":
+        tasks = known_tasks(register.repos.get(value.lower()) or [], register.root)
+        if tasks:
+            return [{"label": f"Named as {_task_label(task)}'s in the catalogue's register of repositories",
+                     "url": here, "task": task, "provenance": "curator", "basis": basis}
+                    for task in tasks]
         return [{"label": "Named in the catalogue's register of repositories", "url": here,
                  "provenance": "curator", "basis": basis}]
 
@@ -460,17 +475,6 @@ def _stated_task_claim(
         return {"label": f"In a {_task_label(task)} Zenodo community",
                 "url": registry_url(system, block, resolved), "task": task,
                 "provenance": "api", "basis": "direct"}
-    if system == "github":
-        owner = str(block.get("source_id") or "").split("/", 1)[0]
-        logins = [login for login in register.orgs if task in register.org_tasks(login)]
-        login = next((login for login in logins if login.lower() == owner.lower()), None)
-        if login is None and len(logins) == 1:
-            login = logins[0]
-        if login:
-            url, name = register.org_page(login)
-            return {"label": f"In the {_task_label(task)} GitHub organisation {name}",
-                    "url": url, "task": task,
-                    "provenance": "api", "basis": "direct"}
     if system == "ieawind":
         return _task_page_claim(task, block, register, "direct")
     return {"label": f"Stated as {_task_label(task)} by {SYSTEM_NAMES.get(system, system)}",
@@ -596,6 +600,19 @@ def collect(
                                    "url": registry_url(system, block, resolved), "task": task,
                                    "provenance": "pattern", "basis": "direct"})
 
+    # The Zenodo communities a record is in, as Zenodo states them: each
+    # community's Task, by sources.yaml as it stands now (H4). Zenodo's
+    # scrapes before MAPPING_VERSION 5 stated the Tasks instead, read below.
+    for system, block in ranked:
+        communities = ((block.get("source") or {}).get("extra") or {}).get("zenodo_communities")
+        if system != "zenodo" or communities is None:
+            continue
+        for slug in communities:
+            for task in register.community_tasks(str(slug)):
+                claims.append({"label": f"In the {_task_label(task)} Zenodo community",
+                               "url": f"https://zenodo.org/communities/{slug}", "task": task,
+                               "provenance": "api", "basis": "direct", "system": "zenodo"})
+
     # A Task a source stated with no route of its to explain it. OSTI's
     # stated Tasks are not among them: its adapter matched Task names anywhere
     # in a title or a description until #59, and what it wrote is still in the
@@ -603,7 +620,8 @@ def collect(
     # record really names already has its claim, and a bare mention has none.
     supported = {claim.get("task") for claim in claims}
     for system, block in ranked:
-        if system in _MATCHED_NOT_STATED:
+        extra = (block.get("source") or {}).get("extra") or {}
+        if system in _MATCHED_NOT_STATED or (system == "zenodo" and "zenodo_communities" in extra):
             continue
         for task in known_tasks((block.get("source") or {}).get("iea_task") or [], root):
             if task not in supported:

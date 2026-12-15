@@ -209,7 +209,7 @@
         "state": "done",
         "submitted": true
       },
-      "source_key": "4@10.5281/zenodo.18424146~m4"
+      "source_key": "4@10.5281/zenodo.18424146~m5"
     },
     {
       "source_system": "datacite",
@@ -250,9 +250,6 @@
         },
         "doi": {
           "extraction_method": "api"
-        },
-        "iea_task": {
-          "extraction_method": "pattern"
         },
         "license_id": {
           "extraction_method": "pattern"
@@ -336,6 +333,10 @@
         "doi": "10.5281/zenodo.4549875",
         "extra": {
           "zenodo_code_repository": "https://github.com/NatLabRockies/OpenOA",
+          "zenodo_communities": [
+            "openoa",
+            "iea_wind_task_43"
+          ],
           "zenodo_concept_recid": "4549875",
           "zenodo_record_id": 18424146,
           "zenodo_resource_type": {
@@ -343,9 +344,7 @@
             "type": "software"
           }
         },
-        "iea_task": [
-          "task-43"
-        ],
+        "iea_task": [],
         "keywords": [],
         "license_id": "bsd-3-clause",
         "license_raw": "bsd-3-clause",
@@ -376,7 +375,7 @@
         "withdrawn": false
       },
       "source_id": "18424146",
-      "source_key": "4@10.5281/zenodo.18424146~m4",
+      "source_key": "4@10.5281/zenodo.18424146~m5",
       "source_system": "zenodo"
     },
     {

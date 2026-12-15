@@ -602,13 +602,51 @@ class TestCreatorsAndEncoding:
 # ---------------------------------------------------------------------------
 
 
+def community_tasks_of(source: Any, events_dir: Path | None = None, root: Path | None = None) -> list[str]:
+    """The Tasks a record holds from this Zenodo block alone, as materialise derives them."""
+    import tempfile
+
+    from harvest.claims import collect, tasks_of
+    from harvest.events import record_scrape, resolve
+
+    with tempfile.TemporaryDirectory() as scratch:
+        events_dir = events_dir or Path(scratch)
+        key = "10.5072/zenodo.community-test"
+        record_scrape(key, "zenodo", "1", "k",
+                      {**source.model_dump(mode="json", exclude_none=True), "title": "A deposit",
+                       "keywords": [], "notes": None},
+                      events_dir=events_dir, observed_at="2026-01-01T00:00:00Z")
+        return tasks_of(collect(key, resolve(key, events_dir=events_dir), root=root))
+
+
 class TestCommunitiesAndTasks:
     def test_two_communities_give_one_record_with_two_tasks(self) -> None:
         fixture = fixture_by_id("zen-11-multi-community")
         communities = raw_payload(fixture)["metadata"]["communities"]
         assert [c["id"] for c in communities] == ["ieawindtask32", "iea_wind_task_43"]
         source = configured_adapter().map(observation(fixture)).source
-        assert source.iea_task == ["task-32", "task-43"]
+        assert source.extra["zenodo_communities"] == ["ieawindtask32", "iea_wind_task_43"]
+        assert not source.iea_task, "the Tasks are sources.yaml's, read at materialise (H4)"
+        assert community_tasks_of(source) == ["task-32", "task-43"]
+
+    def test_a_community_s_task_edited_in_sources_yaml_needs_no_re_harvest(self, tmp_path: Path) -> None:
+        """H4: Zenodo's map() froze each community's Task into the block, and
+        neither the key nor the routes moved when sources.yaml was edited."""
+        import shutil
+
+        import yaml
+
+        source = configured_adapter().map(observation(fixture_by_id("zen-11-multi-community"))).source
+        root = tmp_path / "edited"
+        root.mkdir()
+        for name in ("groups.yaml", "organizations.yaml"):
+            shutil.copy(config.repo_root() / name, root / name)
+        sources = yaml.safe_load((config.repo_root() / "sources.yaml").read_text(encoding="utf-8"))
+        for entry in sources["sources"]["zenodo"]["communities"]:
+            if entry.get("slug") == "ieawindtask32":
+                entry["iea_task"] = ["task-52"]
+        (root / "sources.yaml").write_text(yaml.safe_dump(sources), encoding="utf-8")
+        assert community_tasks_of(source, tmp_path / "events", root) == ["task-43", "task-52"]
 
     def test_a_double_harvest_writes_exactly_one_event(self, events_dir: Path) -> None:
         """The record is in two configured communities; both listings return it."""
@@ -685,7 +723,7 @@ class TestCommunitiesAndTasks:
         assert [c["id"] for c in raw_payload(fixture)["metadata"]["communities"]] == [
             "iea_wind_task_43", "openoa"
         ]
-        assert configured_adapter().map(observation(fixture)).source.iea_task == ["task-43"]
+        assert community_tasks_of(configured_adapter().map(observation(fixture)).source) == ["task-43"]
 
 
 # ---------------------------------------------------------------------------

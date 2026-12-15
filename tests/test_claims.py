@@ -692,6 +692,16 @@ class TestTheShippedCatalogue:
                 missed.append((package["name"], sorted(missing)))
         assert missed == []
 
+    def test_no_claim_shows_a_route_s_code(self) -> None:
+        """A reader sees "Looked up at Zenodo by its DOI", never ``describe:doi``."""
+        coded = []
+        for package, extras in self._records():
+            for claim in json.loads(extras.get("claims", "[]")):
+                route = claim.get("route") or ""
+                if claim["label"].startswith("Found through ") or (route and route in claim["label"]):
+                    coded.append((package["name"], claim["label"]))
+        assert coded == []
+
     def test_the_groups_are_the_tasks(self) -> None:
         for package, extras in self._records():
             assert [g["name"] for g in package["groups"]] == json.loads(extras.get("iea_task", "[]"))

@@ -146,7 +146,6 @@ Written as one line; shown pretty here. This is the shape
   "provenance": {                         // per field, not per record
     "authors":       { "extraction_method": "api" },
     "doi":           { "extraction_method": "api" },
-    "iea_task":      { "extraction_method": "pattern" },   // inferred from the community slug
     "license_id":    { "extraction_method": "pattern" },   // mapped through the licence table
     "notes":         { "extraction_method": "api" },
     "resource_kind": { "extraction_method": "api" },
@@ -164,10 +163,11 @@ Written as one line; shown pretty here. This is the shape
                                           // the version DOIs (#52) — the concept is the record
     "doi": "10.5072/zenodo.1234566",
     "extra": {                            // anything the mapping has no field for; never rendered
+      "zenodo_communities": ["iea_wind_task_43"],  // as Zenodo states them; each one's Task is
+                                          // sources.yaml's, read at materialise (H4)
       "zenodo_concept_recid": "1234566",
       "zenodo_record_id": 1234567
     },
-    "iea_task": ["task-43"],              // SET-VALUED: unions on collision
     "keywords": ["lidar", "wind energy", "Østerild", "remote sensing"],
     "license_id": "cc-by",                // mapped
     "license_raw": "cc-by-4.0",           // exactly what the source said
@@ -229,7 +229,7 @@ Verbatim in content; mapped only in field *names*.
 | `keywords` | `list[str]` | **set-valued**; become CKAN tags via `tagify` |
 | `resources` | `list[dict]` | CKAN resource dicts. **Links, never mirrors** |
 | `related_identifiers` | `list[dict]` | **set-valued**; `{relation, identifier, identifier_type}` |
-| `iea_task` | `list[str]` | **set-valued**; group names, when the source states membership (a community, an organisation, a Task page). A Task named in free text is a claim, read at materialise time (#59) |
+| `iea_task` | `list[str]` | **set-valued**; group names, when the source itself names the Task (an iea-wind.org Task page). A Task named in free text, and the Task `sources.yaml` says a Zenodo community or a GitHub organisation stands for, are claims, read at materialise time (#59, H4) |
 | `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs (#52, #63): every one observed for it or declared by it (`HasVersion`, or any version relation to its DOI with a suffix, `.v1` or `.1`), whichever repository minted it |
 | `withdrawn` | `bool` | |
 | `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in. Some keys feed a derivation: the registries' types (`datacite_types`, `crossref_type`, `zenodo_resource_type`, `osti_product_type`) and IEA Wind's own listing, `iea_listing: [{type, listing}]` (#56), are what `resource_type` is derived from (ADR-0040); an iea-wind.org publication with no DOI carries `wordpress_id`, `wordpress_type`, `filename` and `listed_on` (#38) |

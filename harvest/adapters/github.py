@@ -526,7 +526,6 @@ class _Candidate(NamedTuple):
     path: str
     #: The repository object a listing gave, or ``None`` for a named repository.
     listed: dict[str, Any] | None
-    tasks: list[str]
     routes: list[str]
 
 
@@ -735,22 +734,6 @@ class GitHubAdapter(Adapter):
             raise SourceUnreachable(result.error or f"HTTP {status} from {url}")
         return result
 
-    def _former_org_tasks(self) -> dict[str, list[str]]:
-        """``{former login (lower case): its Tasks}``, from each org's ``renamed_from``.
-
-        A repository first seen under an org's former login carries that
-        login's Tasks as well as the org's own (#31): ``IEA-Task-43`` became
-        ``iea-wind-digitalisation``, Task 66's org, and what the catalogue
-        found there as Task 43's stays Task 43's. A source block is replaced
-        wholesale by each scrape, so without this the next read would drop it.
-        """
-        tasks: dict[str, list[str]] = {}
-        for org in self.config.get("orgs") or []:
-            former = org.get("renamed_from") if isinstance(org, dict) else None
-            if isinstance(former, dict) and former.get("login"):
-                tasks[str(former["login"]).lower()] = [str(t) for t in former.get("iea_task") or []]
-        return tasks
-
     # -- discovery ---------------------------------------------------------
 
     def _pages(self, first: str, route: str, search: bool) -> Iterator[dict]:
@@ -834,16 +817,16 @@ class GitHubAdapter(Adapter):
         failures: list[str] = []
         reached = False
 
-        def offer(path: str, listed: dict | None, tasks: Iterable[str], route: str) -> None:
+        def offer(path: str, listed: dict | None, route: str) -> None:
             key = path.lower()
             if not path or key in seen:
                 return
             seen.add(key)
-            found.append(_Candidate(path, listed, sorted({str(t) for t in tasks if t}), [route]))
+            found.append(_Candidate(path, listed, [route]))
 
-        # (route, first page, is a search, tasks), orgs first, then the topics;
+        # (route, first page, is a search), orgs first, then the topics;
         # the named repositories are offered between the two, needing no listing.
-        orgs: list[tuple[str, str, bool, list[str]]] = []
+        orgs: list[tuple[str, str, bool]] = []
         for org in self.config.get("orgs") or []:
             login = str(org.get("login") or "").strip()
             if login:
@@ -852,23 +835,21 @@ class GitHubAdapter(Adapter):
                     f"{api}/orgs/{login}/repos?per_page={PAGE_SIZE}&type=public"
                     "&sort=full_name&direction=asc",
                     False,
-                    list(org.get("iea_task") or []),
                 ))
         topics = [
             (f"topic:{topic}",
              f"{api}/search/repositories?q=topic:{topic}&per_page={PAGE_SIZE}"
              "&sort=updated&order=desc",
-             True,
-             [])
+             True)
             for topic in (str(t).strip() for t in self.config.get("topics") or [])
             if topic
         ]
 
-        def read_listing(route: str, first: str, search: bool, tasks: list[str]) -> None:
+        def read_listing(route: str, first: str, search: bool) -> None:
             nonlocal reached
             try:
                 for item in self._pages(first, route, search):
-                    offer(str(item.get("full_name") or ""), item, tasks, route)
+                    offer(str(item.get("full_name") or ""), item, route)
                 reached = True
             except ReadLimitReached:
                 raise
@@ -879,17 +860,16 @@ class GitHubAdapter(Adapter):
 
         current = ""
         try:
-            for route, first, search, tasks in orgs:
+            for route, first, search in orgs:
                 current = route
-                read_listing(route, first, search, tasks)
+                read_listing(route, first, search)
             for entry in self.config.get("repos") or []:
                 path = entry if isinstance(entry, str) else str(entry.get("path") or "")
-                tasks = [] if isinstance(entry, str) else list(entry.get("iea_task") or [])
-                offer(path, None, tasks, f"repo:{path}")
+                offer(path, None, f"repo:{path}")
                 reached = reached or bool(path)
-            for route, first, search, tasks in topics:
+            for route, first, search in topics:
                 current = route
-                read_listing(route, first, search, tasks)
+                read_listing(route, first, search)
         except ReadLimitReached as limit:
             self.unread.append(f"listing stopped at {current} ({limit})")
             return found, limit
@@ -1045,9 +1025,6 @@ class GitHubAdapter(Adapter):
             )
         if badge.get("unanswered") and not badge.get("doi"):
             badge["doi"] = self._badge_last_resolved(source_id)
-        envelope["_resolved"]["iea_task"] = sorted(
-            {*candidate.tasks, *self._former_org_tasks().get(source_id.split("/", 1)[0].lower(), [])}
-        )
 
         observation = RawObservation(
             source_system=self.source_name,
@@ -1222,7 +1199,9 @@ class GitHubAdapter(Adapter):
                 [{"relation": BADGE_RELATION, "identifier": doi, "identifier_type": "DOI"}]
                 if doi else []
             ),
-            iea_task=list(resolved.get("iea_task") or []),
+            # No Task: which Task an org or a named repository stands for is
+            # sources.yaml's word, read from the routes at materialise time
+            # (harvest.claims, H4), so editing it needs no re-harvest.
             withdrawn=False,
             extra=extra,
             **archived_field,
@@ -1242,9 +1221,6 @@ class GitHubAdapter(Adapter):
             provenance["version"] = FieldProvenance(extraction_method="api")
         if doi:
             provenance["related_identifiers"] = FieldProvenance(extraction_method="pattern")
-        if source.iea_task:
-            provenance["iea_task"] = FieldProvenance(extraction_method="pattern")
-
         return MappedObservation(
             identity_key=identity_key(source_system=self.source_name, source_id=raw.source_id),
             source_system=self.source_name,

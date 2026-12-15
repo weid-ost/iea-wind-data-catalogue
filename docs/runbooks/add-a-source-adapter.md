@@ -221,9 +221,12 @@ fixture tests call, and purity is the only reason they run offline. If you need
   an open licence.**
 - match Task names in free text. A Task a title, keyword, publisher or
   description names is read at materialise time by `harvest.claims`, for every
-  source alike (#59, #66). `map()` states `iea_task` only where the source
-  states membership: a Zenodo community, a GitHub organisation, an
-  iea-wind.org Task page.
+  source alike (#59, #66). Nor write the Task `sources.yaml` says a route
+  stands for into the block: record what the source states (the communities
+  a Zenodo record is in, the route that found it) and let `harvest.claims`
+  read the register at materialise time, so editing it needs no re-harvest
+  (H4). `map()` states `iea_task` only where the source names the Task
+  itself, as an iea-wind.org Task page does.
 
 ### Failing
 

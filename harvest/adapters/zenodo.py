@@ -126,7 +126,9 @@ log = logging.getLogger(__name__)
 #: 3 — record the discovery route as ``discovered_via`` (ADR-0043).
 #: 4 — the version DOI is one of the record's ``alias_dois`` (#52), not an
 #:     ``IsVersionOf`` entry naming the record's own DOI, nor ``extra.zenodo_version_doi``.
-MAPPING_VERSION = 4
+#: 5 — record the communities Zenodo states (``extra.zenodo_communities``),
+#:     not the Tasks ``sources.yaml`` gave them at harvest time (H4).
+MAPPING_VERSION = 5
 
 ZENODO_API = "https://zenodo.org/api/records"
 
@@ -725,13 +727,14 @@ class ZenodoAdapter(Adapter):
             "metadata-only" if withdrawn else access_status_for(metadata.get("access_right"))
         )
 
-        declared_tasks = self.community_tasks()
-        tasks: list[str] = []
+        # The communities the record is in, as Zenodo states them. Which Task
+        # a community stands for is sources.yaml's word, read at materialise
+        # time (harvest.claims, H4), so editing it needs no re-harvest.
+        communities: list[str] = []
         for community in metadata.get("communities") or []:
             slug = community.get("id") if isinstance(community, dict) else community
-            for task in tasks_for_community(str(slug or ""), declared_tasks):
-                if task not in tasks:
-                    tasks.append(task)
+            if slug and str(slug) not in communities:
+                communities.append(str(slug))
 
         resources: list[dict[str, Any]] = []
         for entry in payload.get("files") or []:
@@ -748,7 +751,7 @@ class ZenodoAdapter(Adapter):
                 resource["format"] = file_format
             resources.append(resource)
 
-        extra: dict[str, Any] = {}
+        extra: dict[str, Any] = {"zenodo_communities": communities}
         if payload.get("id") is not None:
             extra["zenodo_record_id"] = payload["id"]
         if payload.get("conceptrecid") is not None:
@@ -793,7 +796,6 @@ class ZenodoAdapter(Adapter):
             resources=resources,
             related_identifiers=_related_identifiers(metadata),
             alias_dois=list(canonical.aliases) or None,
-            iea_task=tasks,
             withdrawn=withdrawn,
             extra=extra,
         )
@@ -804,9 +806,6 @@ class ZenodoAdapter(Adapter):
         for field in ("title", "notes", "doi", "authors", "resource_kind"):
             if getattr(source, field):
                 provenance[field] = FieldProvenance(extraction_method="api")
-        if tasks:
-            # Derived from the community slug, not stated as a task by Zenodo.
-            provenance["iea_task"] = FieldProvenance(extraction_method="pattern")
 
         return MappedObservation(
             identity_key=identity_key(doi=doi, source_system=self.source_name, source_id=raw.source_id),
