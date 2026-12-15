@@ -180,12 +180,34 @@ jobs:
         # A condition like `if: steps.harvest.outputs.changed == 'true'` here
         # would skip exactly the no-op runs the keepalive exists for. Do not add
         # one (re-enable-a-dormant-cron §3.3).
+        #
+        # But never commit events without their records (#48). A harvest that
+        # failed or was cancelled can stop after appending events and before
+        # materialising them: on 15 December 2026 the job hit its time limit
+        # inside the Harvest step, and this step committed 33 event files and
+        # no records (c75fb23), which left data/records/ stale against
+        # data/events/ and failed the replay gate on every branch. So unless
+        # the harvest succeeded, its events and records are put back as they
+        # were, and only data/state/ and data/cache/ are committed: the run's
+        # state and the paid-for extraction cache, which is keyed by content
+        # and holds no record. Upstream still has what was put back, so the
+        # next run finds the same changes and writes them. Anything that is
+        # added to data/state/ and assumes the events were kept (a stored
+        # conditional-GET cache, #29) has to be put back here too.
         if: always()
+        env:
+          HARVEST_OUTCOME: ${{ steps.harvest.outcome }}
         run: |
           set -euo pipefail
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ "${HARVEST_OUTCOME}" != "success" ]; then
+            echo "::warning::the Harvest step ended '${HARVEST_OUTCOME}', so its events and records are not committed (#48)"
+            git checkout HEAD -- data/events data/records
+            git clean -fdq -- data/events data/records
+          fi
 
           # Everything the harvest touches lives under data/, so one path
           # covers all of it: data/events/ is the source of truth; data/records/
@@ -196,7 +218,9 @@ jobs:
           git add -A data
 
           stamp="$(date -u +'%Y-%m-%dT%H:%MZ')"
-          if git diff --cached --quiet; then
+          if [ "${HARVEST_OUTCOME}" != "success" ]; then
+            git commit --allow-empty -m "chore(harvest): heartbeat ${stamp} (harvest ${HARVEST_OUTCOME}; events and records not committed)"
+          elif git diff --cached --quiet; then
             # Belt and braces: if the harvest died before RunReport.write could
             # produce a diff, still make a commit, because a run that produces
             # no commit is not repository activity and the 60-day clock keeps
