@@ -68,8 +68,8 @@ flowchart TB
 
     subgraph SITE["site/ — Astro renders, it does not own the data"]
         GL["glob loader over ../records/*.json<br/>Zod schema = the gate again"]
-        PG["astro build → Pagefind index over dist/"]
-        GAL["/dev/components gallery<br/>noindex + data-pagefind-ignore"]
+        PG["astro build → dist/<br/>render gates"]
+        GAL["/dev/components gallery<br/>noindex"]
     end
 
     PAGES["GitHub Pages — HTTPS, custom domain"]
@@ -115,7 +115,7 @@ visitor rather than only to a CI dashboard.
 | reconcile Task tables | `harvest.tasktables.reconcile` | nothing | each iea-wind.org Task publication table the run read, against the listed records: held, held under another DOI, missing (with cause), unmatched (#41, `iea-18`) |
 | keep validators | `harvest.http.save_fetch_states` | `data/state/fetch-state.json` | only after a run that passed the gate, and per source only if it wrote every change it found; ignored beside any other `data/events/` (#29) |
 | report | `harvest.runreport.RunReport.write` | `data/state/last-run.json` | **written every run, always** |
-| render | `astro build` + `pagefind` | `site/dist/` | records load via glob |
+| render | `astro build` | `site/dist/` | records load via glob |
 
 `uv run python -m harvest run` performs harvest → change detection → append →
 replay `data/annotations/` → check pins → materialise → validate → reconcile
@@ -296,7 +296,7 @@ YAML registers, `schema/ckan-scheming.json`, the `Makefile` and
 | the seven adapters' `harvest()` / `map()` — `zenodo`, `datacite`, `crossref`, `github`, `osti`, `ieawind`, `wdh` | tracks A–G | `uv run python -m harvest run` reports `implemented: true` for every source; each has its own `tests/test_<name>.py` and its fixture family |
 | Tier-3 extraction, committed cache, pending queue — `harvest/extract.py` | track H | `uv run python -m harvest extract` exits 0 and prints `extract: resolved N pending extraction(s)`; the committed `data/cache/` entries replay offline |
 | reconciliation, merges, link checking, `data/annotations/` replay, Task-table coverage — `harvest/dedupe.py`, `harvest/annotations.py`, `harvest/linkcheck.py`, `harvest/tasktables.py`, the `dedupe` / `linkcheck` / `annotations` verbs | track I | `uv run python -m harvest dedupe` and `linkcheck` exit 0; notices appear in `data/state/last-run.json` |
-| `site/` — Astro, Pagefind, the gallery, the a11y gate | track J | `make site` and `make gates` succeed |
+| `site/` — Astro, the gallery, the a11y gate | track J | `make site` and `make gates` succeed |
 | `.github/workflows/` | CI track | `catalogue.yml` and `ci.yml` are present; their YAML parses and every command they invoke exists in the `Makefile` or the `harvest` CLI, cross-checked command by command. **They have never executed** — a workflow cannot be run locally and neither has been pushed, so the first real run is the first proof. `catalogue.yml` is the file that will commit `data/state/last-run.json` weekly and deploy in the same job |
 
 What remains is not a track but a **recorded gap**: publication lists that live

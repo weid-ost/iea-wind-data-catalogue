@@ -2,12 +2,6 @@
 /**
  * The whole record page body, as one component so the gallery can render it
  * against a pathological fixture and see exactly what a visitor sees.
- *
- * The Pagefind filter attributes live here: task, resource kind, year, licence,
- * source system and institution are declared in the template, not configured
- * separately (ADR-0023). `data-pagefind-body` marks this element as the only
- * indexed content on the site, which keeps the gallery and the chrome out of
- * search results.
  */
 import AvailabilityBadge from './AvailabilityBadge.astro';
 import Badge from './Badge.astro';
@@ -51,16 +45,13 @@ import {
   sourceSystemsOf,
   sourceUrlsOf,
   tasksOf,
-  yearOf,
-  RESOURCE_KIND_LABELS,
   type CkanPackage,
 } from '../lib/record';
 import { mergedSources, mergedTarget, type EventLine } from '../lib/catalogue';
 import { deadLinksFor, readLinkCheck, type DeadLink } from '../lib/state';
-import { organization, organizationTitle, taskShort } from '../lib/registers';
-import { filterHref } from '../lib/url';
-import { hostTip, kindTip, withdrawnTip, pinnedTip } from '../lib/tooltips';
-import { typeLabel } from '../lib/vocabulary';
+import { organization, organizationTitle } from '../lib/registers';
+import { withdrawnTip, pinnedTip } from '../lib/tooltips';
+import { classificationLabel } from '../lib/vocabulary';
 import { safeHtml, safeLinks } from '../safety.mjs';
 
 interface Props {
@@ -68,14 +59,6 @@ interface Props {
   events?: EventLine[];
   /** h1 on a record page; h2 inside the gallery, where the page owns the h1. */
   headingLevel?: 'h1' | 'h2';
-  /**
-   * Whether this instance is the indexable one. The gallery renders every
-   * record body on one page; if those carried `data-pagefind-body` too, every
-   * facet count would be doubled and "Component gallery" would turn up as a
-   * search result. `data-pagefind-ignore` on the gallery wrapper is not enough
-   * — a `data-pagefind-body` inside it still registers the page.
-   */
-  indexable?: boolean;
   /** Dead links for this record; the gallery injects them from fixture r-09,
    *  the record page reads `data/state/link-check.json`. */
   deadLinks?: DeadLink[];
@@ -86,7 +69,6 @@ const {
   pkg,
   events = [],
   headingLevel = 'h1',
-  indexable = true,
   deadLinks,
   linkCheckedAt,
 } = Astro.props;
@@ -139,7 +121,6 @@ const mergeLinks = new Set([
 ]);
 const links = safeLinks(localLinksOf(pkg)).filter((link) => !mergeLinks.has(link.label ?? ''));
 const resources = safeLinks(pkg.resources ?? []);
-const doi = extra(pkg, 'doi');
 const institution = organizationTitle(pkg.owner_org);
 // The institution is *inferred* from publisher, affiliation or research
 // organisation (harvest/institutions.py) — nobody registers anything here — so
@@ -166,14 +147,15 @@ const licenseRaw = extra(pkg, 'license_raw');
 const licenseUnmapped = extra(pkg, 'license_mapped') === 'false';
 const pinned = boolExtra(pkg, 'pinned');
 
-// Facets are declared on the elements that display the value. Pagefind reads
-// one filter per element, so each of the six lives somewhere different: kind on
-// its badge, task and source on their chips, and year, licence and institution
-// on their metadata rows.
 const rows = [
   ...identifierRows(pkg, { listedAs: target?.pkg, alsoCatalogued: mergedIn.map((entry) => entry.pkg) }),
-  { field: 'resource_kind', label: 'Kind', value: kind && (RESOURCE_KIND_LABELS[kind] ?? kind) },
-  { field: 'resource_type', label: 'Type', value: resourceType && typeLabel(resourceType) },
+  // One classification (#57): "Journal article (Publication)". The record keeps
+  // both fields for CKAN; the reader sees one row.
+  {
+    field: resourceType ? 'resource_type' : 'resource_kind',
+    label: 'Type',
+    value: classificationLabel(resourceType, kind),
+  },
   // Why this record is here at all (ADR-0043). Shown on every record, not just
   // the excluded ones: a catalogue that can say why it holds something is a
   // different proposition from one that cannot.
@@ -182,7 +164,6 @@ const rows = [
     field: 'published_date',
     label: 'Published',
     value: formatDate(extra(pkg, 'published_date')),
-    filter: yearOf(pkg) ? `year:${yearOf(pkg)}` : undefined,
   },
   { field: 'publisher', label: 'Publisher', value: extra(pkg, 'publisher') },
   { field: 'container', label: 'Published in', value: extra(pkg, 'container') },
@@ -195,7 +176,6 @@ const rows = [
     field: 'license_id',
     label: 'Licence',
     value: licenseTitleOf(pkg),
-    filter: `licence:${pkg.license_id}`,
   },
   // What the source actually said, alongside what it was mapped to. The mapping
   // is ours; the string is theirs, and both belong on the page.
@@ -206,7 +186,6 @@ const rows = [
     label: 'Institution',
     value: institution,
     link: institutionRor ? { href: institutionRor, label: institutionRor.replace(/^https?:\/\//, '') } : undefined,
-    filter: pkg.owner_org ? `institution:${pkg.owner_org}` : undefined,
   },
   { field: 'identity_key', label: 'Identity key', value: extra(pkg, 'identity_key'), mono: true },
   { label: 'Identity', value: identityKind && IDENTITY_KIND[identityKind] },
@@ -217,11 +196,7 @@ const rows = [
 ];
 ---
 
-<article
-  class="record"
-  data-pagefind-body={indexable ? true : undefined}
-  data-pagefind-meta={indexable ? `doi:${doi ?? ''}` : undefined}
->
+<article class="record">
   {outOfScope && <OutOfScopeBanner evidence={inclusionEvidenceOf(pkg)} />}
   {curatorSuppressed && <SuppressedBanner reason={extra(pkg, 'suppressed_reason')} />}
   {withdrawn && (
@@ -254,20 +229,7 @@ const rows = [
   )}
 
   <div class="row record__badges">
-    {/* One Pagefind filter per element, so the coarse and the specific value
-        are separately filterable and a reader can narrow from "reports" to
-        "IEA Wind Recommended Practices" without losing the wider net. */}
-    {kind && (
-      <span data-pagefind-filter={`kind:${kind}`}>
-        {resourceType ? (
-          <span data-pagefind-filter={`type:${resourceType}`}>
-            <ResourceTypeBadge kind={kind} type={resourceType} showKind />
-          </span>
-        ) : (
-          <ResourceTypeBadge kind={kind} showKind />
-        )}
-      </span>
-    )}
+    <ResourceTypeBadge kind={kind} type={resourceType} />
     <AvailabilityBadge status={access} embargoDate={extra(pkg, 'embargo_date')} />
     {withdrawn && <Badge tone="withdrawn" icon="⊘" tip={withdrawnTip}>Withdrawn</Badge>}
     {/* Not violet: violet is reserved site-wide for machine inference
@@ -275,11 +237,7 @@ const rows = [
         overruling the model. Painting it violet inverted the signal
         (compliance-12). It reads as curation, like the curator-note panel. */}
     {pinned && <Badge icon="⌾" tip={pinnedTip}>Pinned extraction</Badge>}
-    {/* One value per element: Pagefind takes repeated filter values from
-        separate elements, which is how a record joins five tasks at once. */}
-    {tasks.map((task) => (
-      <span data-pagefind-filter={`task:${task}`}><TaskChip task={task} /></span>
-    ))}
+    {tasks.map((task) => <TaskChip task={task} />)}
   </div>
 
   {/* `set:html` because a description is real markup — paragraphs, lists and
@@ -432,13 +390,11 @@ const rows = [
     </p>
     <div class="row record__sources">
       {systems.map((system) => (
-        <span data-pagefind-filter={`source:${system}`}>
-          <SourceBadge
-            system={system}
-            url={urls.find((url) => url.includes(system === 'ieawind' ? 'iea-wind' : system)) ?? urls[0]}
-            reportUrl={reportIssueUrl(system, pkg)}
-          />
-        </span>
+        <SourceBadge
+          system={system}
+          url={urls.find((url) => url.includes(system === 'ieawind' ? 'iea-wind' : system)) ?? urls[0]}
+          reportUrl={reportIssueUrl(system, pkg)}
+        />
       ))}
     </div>
     {links.length > 0 && (

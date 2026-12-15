@@ -1,6 +1,6 @@
 ---
 /**
- * The catalogue's search-and-filter island (ADR-0023, ADR-0036).
+ * The catalogue's search-and-filter island (ADR-0036).
  *
  * The whole record set is server-rendered here as real `RecordCard`s, each in a
  * `<li>` carrying the facet values as `data-*` attributes. That means the zero-JS
@@ -12,8 +12,11 @@
  * `availability`, `q`, `page`), applies it over the embedded set, updates the list, the live
  * count and the facet counts in place, and rewrites the URL so a filtered view
  * is shareable. It needs no index and no network, so it works identically under
- * `astro dev` (where Pagefind does not exist) and in the built site — which is
- * why there is no `pagefind.js` import here to 404.
+ * `astro dev` and in the built site.
+ *
+ * `kind` and `type` are one filter, the grouped Type facet (#57): a record
+ * matches when its kind or its type is checked. A kind whose types are all
+ * checked is written to the URL as `kind=` alone.
  *
  * Filters are real checkboxes rendered server-side (design §6: "never clickable
  * `<div>`s"); the count and the zero-results state announce through one polite
@@ -107,7 +110,7 @@ const shown = rows.length;
           <Button variant="link" type="reset" data-search-clear>Clear all</Button>
         </div>
         {facets.map((facet) => (
-          <FacetGroup name={facet.name} legend={facet.legend} values={facet.values} />
+          <FacetGroup name={facet.name} legend={facet.legend} values={facet.values} groupName={facet.groupName} />
         ))}
       </div>
 
@@ -153,9 +156,9 @@ const shown = rows.length;
 </search-island>
 
 <script>
-  // Vanilla custom element (design §3.7). No Pagefind, no network: the record
-  // set is embedded in the page, so filtering works under `astro dev` exactly as
-  // it does in the built site, and there is no missing index to 404 on.
+  // Vanilla custom element (design §3.7). No index, no network: the record set
+  // is embedded in the page, so filtering works under `astro dev` exactly as it
+  // does in the built site.
   class SearchIsland extends HTMLElement {
     connectedCallback() {
       const root = this;
@@ -173,6 +176,12 @@ const shown = rows.length;
       const pageSize = Math.max(1, parseInt(root.dataset.pageSize || '20', 10) || 20);
       const FACETS = ['task', 'kind', 'type', 'year', 'licence', 'source', 'institution', 'availability'];
       const MULTI = new Set(['task', 'source']);
+      // Parameters that filter as one: the Type facet's kinds and their types.
+      const groupOf = (facet) => (facet === 'kind' || facet === 'type' ? ['kind', 'type'] : [facet]);
+      const GROUPS = [...new Set(FACETS.map((facet) => groupOf(facet).join(' ')))].map((g) => g.split(' '));
+      const parentOf = new Map(
+        Array.from(root.querySelectorAll('[data-facet-parent]')).map((box) => [box.value, box.dataset.facetParent])
+      );
 
       const valuesOf = (li, facet) => {
         const raw = (li.dataset[facet] || '').trim();
@@ -181,12 +190,11 @@ const shown = rows.length;
       };
 
       const matches = (li, sel, tokens, except) => {
-        for (const facet of FACETS) {
-          if (facet === except) continue;
-          const chosen = sel[facet];
-          if (!chosen || chosen.length === 0) continue;
-          const has = valuesOf(li, facet);
-          if (!chosen.some((value) => has.includes(value))) return false;
+        for (const group of GROUPS) {
+          if (except && group.includes(except)) continue;
+          if (!group.some((facet) => sel[facet]?.length)) continue;
+          const hit = group.some((facet) => (sel[facet] || []).some((value) => valuesOf(li, facet).includes(value)));
+          if (!hit) return false;
         }
         if (tokens.length) {
           const text = li.dataset.text || '';
@@ -209,7 +217,12 @@ const shown = rows.length;
 
       const writeUrl = (sel, q) => {
         const params = new URLSearchParams();
-        for (const facet of FACETS) for (const value of sel[facet] || []) params.append(facet, value);
+        for (const facet of FACETS)
+          for (const value of sel[facet] || []) {
+            // A type whose whole kind is checked is said by the kind.
+            if (facet === 'type' && (sel.kind || []).includes(parentOf.get(value))) continue;
+            params.append(facet, value);
+          }
         if (q) params.set('q', q);
         if (page > 1) params.set('page', String(page));
         // `?theme=` is the a11y gate's and it is not ours to drop.
@@ -336,6 +349,8 @@ const shown = rows.length;
         if (params.getAll(box.name).includes(box.value)) {
           box.checked = true;
           reveal(box);
+          // Lets an upgraded FacetGroup check a kind's types, or mark the kind.
+          box.dispatchEvent(new Event('change', { bubbles: true }));
         }
       }
       const p0 = parseInt(params.get('page') || '1', 10);
@@ -350,14 +365,19 @@ const shown = rows.length;
         window.clearTimeout(timer);
         timer = window.setTimeout(() => apply(), 200);
       });
-      for (const box of root.querySelectorAll('.facet__input')) {
-        box.addEventListener('change', () => apply());
-      }
+      // On the island, not on each box: a FacetGroup inside it settles a kind
+      // and its types first.
+      root.addEventListener('change', (event) => {
+        if (event.target.matches?.('.facet__input')) apply();
+      });
       if (clear) {
         clear.addEventListener('click', () => {
           window.setTimeout(() => {
             input.value = '';
-            for (const box of root.querySelectorAll('.facet__input')) box.checked = false;
+            for (const box of root.querySelectorAll('.facet__input')) {
+              box.checked = false;
+              box.indeterminate = false;
+            }
             apply();
           }, 0);
         });
@@ -391,7 +411,7 @@ const shown = rows.length;
         event.preventDefault();
         box.checked = true; // additive — every other active filter is kept
         reveal(box); // it may sit outside a collapsed facet's top values
-        apply();
+        box.dispatchEvent(new Event('change', { bubbles: true }));
       });
 
       // Initial paint: honour the URL's page without resetting it to 1.

@@ -55,7 +55,7 @@ annotations  ──┤
       data/records/*.json  +  data/cache/*.json   ──commit──► repo
                │
                ▼
-      build (Astro + Pagefind index) ──► GitHub Pages ──► HTTPS, custom domain
+      build (Astro) ──► GitHub Pages ──► HTTPS, custom domain
 ```
 
 1. **Compute is GitHub Actions.** Free on public repositories.

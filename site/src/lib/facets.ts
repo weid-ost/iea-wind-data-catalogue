@@ -1,8 +1,8 @@
 /**
  * Facet values, computed at build time from the record set so the filter list
- * exists in the built HTML. Pagefind then supplies live counts at runtime from
- * the `data-pagefind-filter` attributes on the record pages — the two must use
- * the same facet names, which is why they are declared here once.
+ * exists in the built HTML. The search island recounts them as filters change,
+ * from the `data-*` attributes it puts on each listed record under the same
+ * names.
  */
 import type { CatalogueEntry } from './catalogue';
 import {
@@ -14,29 +14,30 @@ import {
   availabilityOf,
   resourceKindOf,
   resourceTypeOf,
-  RESOURCE_KIND_LABELS,
   ACCESS_LABELS,
 } from './record';
-import { typeLabel } from './vocabulary';
+import { kindLabel, typeLabel } from './vocabulary';
 import { organizationTitle, taskShort } from './registers';
 
 export interface FacetValue {
   value: string;
   label: string;
   count: number;
+  /** A kind's types, in a grouped facet. Checking the kind checks them all. */
+  values?: FacetValue[];
 }
 
 export interface Facet {
   name: string;
   legend: string;
   values: FacetValue[];
+  /** In a grouped facet, the query parameter the group headings set (`kind`). */
+  groupName?: string;
 }
 
 /**
- * The facets ADR-0023 names — task, resource kind, year, licence, source,
- * institution — plus the specific resource type (ADR-0040) and availability,
- * which the catalogue page also filters on (the shared filter vocabulary:
- * `availability=open|restricted|embargoed|…`).
+ * The catalogue's facets: Task, Type (grouped by kind), year, licence, source,
+ * institution and availability (ADR-0040 §2, as amended by #57).
  */
 export function facetsFor(entries: CatalogueEntry[]): Facet[] {
   const tally = (
@@ -61,20 +62,10 @@ export function facetsFor(entries: CatalogueEntry[]): Facet[] {
       legend: 'IEA Wind Task',
       values: tally((e) => tasksOf(e.pkg), taskShort, byTaskNumber),
     },
-    {
-      name: 'kind',
-      legend: 'Kind',
-      values: tally((e) => [resourceKindOf(e.pkg) ?? ''], (v) => RESOURCE_KIND_LABELS[v] ?? v),
-    },
-    // The specific value below `kind` (ADR-0040). A separate facet rather than a
-    // nested one: Pagefind filters are flat, and the two are genuinely
-    // independent questions — "all the reports" and "the Recommended Practices"
-    // are both things a reader asks for.
-    {
-      name: 'type',
-      legend: 'Type',
-      values: tally((e) => [resourceTypeOf(e.pkg) ?? ''], typeLabel),
-    },
+    // One classification (#57): each kind heads its types, and checking it
+    // checks them all, so "every report" and "the Recommended Practices" are
+    // asked in the same list.
+    { name: 'type', legend: 'Type', groupName: 'kind', values: typesByKind(entries) },
     { name: 'year', legend: 'Year', values: tally((e) => [yearOf(e.pkg)], (v) => v) },
     {
       name: 'licence',
@@ -97,6 +88,35 @@ export function facetsFor(entries: CatalogueEntry[]): Facet[] {
       values: tally((e) => [availabilityOf(e.pkg)], (v) => ACCESS_LABELS[v] ?? v),
     },
   ].filter((facet) => facet.values.length > 0);
+}
+
+/**
+ * Kinds, each with the types under it, both largest first. Whatever types the
+ * records carry are grouped, so a type added to `vocabulary.yaml` needs no
+ * change here. A kind whose only type is its generic one ("Dataset") lists
+ * no types: the heading already says it.
+ */
+export function typesByKind(entries: CatalogueEntry[]): FacetValue[] {
+  const kinds = new Map<string, { count: number; types: Map<string, number> }>();
+  for (const entry of entries) {
+    const kind = resourceKindOf(entry.pkg);
+    if (!kind) continue;
+    const group = kinds.get(kind) ?? { count: 0, types: new Map<string, number>() };
+    group.count += 1;
+    const type = resourceTypeOf(entry.pkg);
+    if (type) group.types.set(type, (group.types.get(type) ?? 0) + 1);
+    kinds.set(kind, group);
+  }
+  return [...kinds.entries()]
+    .map(([kind, group]) => {
+      const label = kindLabel(kind);
+      const types = [...group.types.entries()]
+        .map(([value, count]) => ({ value, label: typeLabel(value), count }))
+        .sort(byCount);
+      const redundant = types.length === 1 && types[0].value === kind;
+      return { value: kind, label, count: group.count, values: redundant ? [] : types };
+    })
+    .sort(byCount);
 }
 
 const byCount = (a: FacetValue, b: FacetValue): number =>

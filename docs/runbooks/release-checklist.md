@@ -44,7 +44,7 @@ individually while iterating.
 | 4 | palette + contrast | `make build-tokens` | every pair reports `PASS`; **`design/palette.json` unchanged** unless a colour was deliberately altered |
 | 5 | token discipline | `cd site && npm run gates` | no hex literals, raw `px` colours or off-scale spacing outside `tokens.css` |
 | 6 | accessibility | `cd site && npm run gates` | `pa11y-ci` green over the URL list, **in both themes** |
-| 7 | site build | `make site` | `astro build` **and** Pagefind complete; a malformed record fails the build |
+| 7 | site build | `make site` | `astro build` and the render gates complete; a malformed record fails the build |
 | 8 | pinning | `grep -rn "ubuntu-latest\|lts/\*" .github/workflows/` | **no matches** |
 
 All eight gates run today: `site/` and `.github/workflows/` both exist, and
@@ -121,7 +121,7 @@ was last done.
       without `$GITHUB_TOKEN` (60 requests an hour), or a local one that met
       the host's time budget, reads only part of GitHub (fixture `gh-13`).
 - [ ] Withdrawn records still render, with their banner, at their original URLs.
-- [ ] `/dev/components` is `noindex` **and** `data-pagefind-ignore`.
+- [ ] `/dev/components` is `noindex`.
 - [ ] Every new component appears in the gallery; every new harvest behaviour
       ships with its fixture.
 
@@ -173,6 +173,5 @@ harvest rather than an empty checkout: `2080 passed, 476 skipped`;
 `design/gen.py` reproduces `design/palette.json` exactly with every contrast
 pair PASS; `check-tokens`, `check-ckan-gate` and `check-urls` all OK;
 `pa11y-ci` **14/14 URLs passed** (7 pages × 2 themes, three of them real
-harvested record pages); `astro build` + Pagefind complete, 36 pages, 30
-records indexed; and `grep -rn "ubuntu-latest\|lts/\*" .github/workflows/`
+harvested record pages); `astro build` complete, 36 pages; and `grep -rn "ubuntu-latest\|lts/\*" .github/workflows/`
 returns nothing.

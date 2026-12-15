@@ -76,7 +76,20 @@ export const typeLabel = (name?: string): string => labelOf(typeEntry(name), nam
 export const statusLabel = (name?: string): string => labelOf(statusEntry(name), name);
 export const termLabel = (name?: string): string => labelOf(termEntry(name), name);
 
-export const kindDefinition = (name?: string): string => kindEntry(name)?.definition ?? '';
+/**
+ * The one classification a reader sees (#57): the type, with its kind in
+ * brackets — "Journal article (Publication)". A kind's generic type already
+ * names it ("Dataset", "Report (unspecified)") and stands alone; a record with
+ * a kind but no type shows the kind.
+ */
+export const classificationLabel = (type?: string, kind?: string): string => {
+  const parent = parentKind(type) ?? kind;
+  if (!type) return kindLabel(parent);
+  const label = typeLabel(type);
+  return parent && parent !== type ? `${label} (${kindLabel(parent)})` : label;
+};
+
+export const kindDefinition =(name?: string): string => kindEntry(name)?.definition ?? '';
 export const typeDefinition = (name?: string): string => typeEntry(name)?.definition ?? '';
 export const statusDefinition = (name?: string): string => statusEntry(name)?.definition ?? '';
 export const termDefinition = (name?: string): string => termEntry(name)?.definition ?? '';

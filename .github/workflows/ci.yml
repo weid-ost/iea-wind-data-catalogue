@@ -12,7 +12,7 @@
 #   4  palette          design/gen.py reproduces design/palette.json exactly
 #   5  token discipline cd site && npm run gates  (the hardcoded-value grep)
 #   6  accessibility    cd site && npm run gates  (pa11y-ci, BOTH themes)
-#   7  site build       cd site && npm run build  (astro build + Pagefind)
+#   7  site build       cd site && npm run build  (astro build + render gates)
 #   8  pinning          no floating runner labels or Node aliases in workflows
 #
 # >>> UNTESTED: this file has never executed. It cannot be run locally and has
@@ -244,7 +244,7 @@ jobs:
           done
           exit "$missing"
 
-      - name: Gate 7 — site build (astro build + Pagefind over dist/)
+      - name: Gate 7 — site build (astro build, then the render gates over dist/)
         if: steps.detect.outputs.present == 'true'
         working-directory: site
         run: npm run build

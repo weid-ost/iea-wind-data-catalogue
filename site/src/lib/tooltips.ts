@@ -11,6 +11,7 @@
 import { taskShort, taskTitle } from './registers';
 import { sourceLabel } from './record';
 import {
+  classificationLabel,
   kindDefinition,
   kindLabel,
   statusDefinition,
@@ -18,8 +19,6 @@ import {
   termDefinition,
   termLabel,
   typeDefinition,
-  typeEntry,
-  typeLabel,
 } from './vocabulary';
 
 export interface Tip {
@@ -39,18 +38,13 @@ export const kindTip = (kind: string): Tip => ({
 });
 
 /**
- * The specific type below the kind. The title shows the pair — "Report › IEA
- * Wind Recommended Practice" — because the value is only meaningful under its
- * parent, and the reader is looking at a chip that filters on the specific one.
+ * The type, titled as the record's Type row reads — "IEA Wind Recommended
+ * Practice (Report)" — because the value is only meaningful under its kind.
  */
-export const resourceTypeTip = (type: string): Tip => {
-  const entry = typeEntry(type);
-  const parent = entry?.kind ? `${kindLabel(entry.kind)} › ` : '';
-  return {
-    title: `${parent}${typeLabel(type)}`,
-    body: typeDefinition(type) || 'The specific type of thing this record describes.',
-  };
-};
+export const resourceTypeTip = (type: string): Tip => ({
+  title: classificationLabel(type),
+  body: typeDefinition(type) || 'The specific type of thing this record describes.',
+});
 
 export const availabilityTip = (status: string): Tip => ({
   title: `Availability: ${statusLabel(status) || statusLabel('unknown')}`,

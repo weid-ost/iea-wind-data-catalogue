@@ -13,7 +13,34 @@ tags: [vocabulary, classification, record-format, site, definitions]
 
 ## Status
 
-**Accepted.**
+> **Amended 2026-12-15 (#57): one visible classification.** Kind is derived
+> from type, so showing both as separate facets and separate rows showed one
+> decision twice. The data keeps both fields — `resource_kind` the coarse CKAN
+> field, `resource_type` the specific one — but a reader sees one:
+>
+> - **§2, as amended:** one **Type** facet, grouped. Each kind is a heading
+>   checkbox with its types nested under it; checking the kind checks them
+>   all, and checking some leaves it mixed. A record matches when its kind or
+>   its type is checked, and a kind fully checked is written to the URL as
+>   `kind=` alone, so every `?kind=` link already published still works. The
+>   facet groups whatever types the records carry, so a type added to
+>   `vocabulary.yaml` needs no site change. Collapsed, it shows the kinds. A
+>   record shows one chip (the type) and one row, "Type: Journal article
+>   (Publication)"; a kind's generic type ("Dataset", "Report (unspecified)")
+>   stands alone. The facets are task, type, year, licence, source,
+>   institution and availability (they were ADR-0023 §3's, now superseded).
+> - **§3, as amended:** the order of evidence is unchanged, and so is
+>   "where the specific value implies a different parent, the derived parent
+>   wins": the kind a reader sees is always the type's declared parent, which
+>   is what lets the facet nest types under kinds without a type ever
+>   appearing under two. A type the site's vocabulary does not define (a
+>   record harvested against a newer one) is shown raw under its stored kind
+>   (fixture `r-15`).
+>
+> The About page's Definitions explain kind and type in one place, rendered
+> from this file.
+
+**Accepted 2026-09-08.**
 
 ## Context
 
@@ -102,7 +129,7 @@ existing facet. A new **derived** extra, `resource_type`, carries the specific
 value — `journal-article`, `recommended-practice`, `research-software`,
 `presentation`. Twenty-five values, each with a declared parent kind.
 
-Both are filterable, as separate Pagefind facets, because "show me the reports"
+Both are filterable, as separate facets, because "show me the reports"
 and "show me the Recommended Practices" are both things a reader asks. On a
 record page the pair renders together — **Report › IEA Wind Recommended
 Practice** — so a reader can widen from the specific value to its parent in one

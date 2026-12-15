@@ -13,6 +13,11 @@ tags: [site, components, tooling]
 
 ## Status
 
+> **Amended 2026-12-15 (#58): the gallery needs only `noindex`.** With the
+> search index ADR-0023 chose removed (that ADR is superseded), there is no
+> index to keep the gallery out of; the search island filters the listing
+> embedded in the catalogue page.
+>
 > **Amended 2026-12-15 (#40): one custom element is a clock, not a control.**
 > `<freshness-age>` on the home page's status card compares the last-updated
 > date already in the HTML with the reader's clock, and past 45 days shows the
@@ -97,8 +102,8 @@ low-confidence LLM-extracted fields, a record belonging to five tasks at once.
 That exercises the actual data shape, which is where the bugs will be. Storybook
 stories use synthetic args.
 
-Two build details, both mandatory: the page is **`data-pagefind-ignore`** so it
-stays out of the search index, and **`noindex`** so it stays out of Google.
+One build detail is mandatory: the page is **`noindex`**, so it stays out of
+Google.
 
 **Keep the discipline without the tool.** The valuable part of Storybook is the
 constraint it imposes: components that are isolated, prop-driven and renderable

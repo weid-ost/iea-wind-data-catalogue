@@ -6,7 +6,7 @@
 // site" a trap: do it with the leading slash stripped and the prefix is emitted
 // twice. That shipped once — every `<link rel="canonical">` on the site pointed
 // at `…/iea-wind-data-catalogue/iea-wind-data-catalogue/…`, a URL that 404s —
-// and it was invisible to the a11y gate, to Pagefind and to the tests, because
+// and it was invisible to the a11y gate and to the tests, because
 // nothing on the site follows its own canonical link.
 //
 // So it is checked. Four rules — two over the record set, two over the built

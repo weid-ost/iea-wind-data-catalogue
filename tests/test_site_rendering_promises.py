@@ -6,8 +6,12 @@ gates``. These are the cheap half: the promises are *in the source*, so a
 Python-only checkout still fails when one is quietly dropped. Each maps to a
 finding the site shipped with:
 
-* **product-e2e-02 / site-04** — ADR-0023 §3 names six facets; the institution
-  one existed in code but had nothing to count, and nothing asserted the count.
+* **product-e2e-02 / site-04** — the facets (ADR-0040 §2 as amended); the
+  institution one existed in code but had nothing to count, and nothing
+  asserted the count.
+* **#57** — one classification: a Type facet grouped by kind, one Type row.
+* **#58** — the search island filters the embedded listing; the search index
+  that was built on every deploy and never called is gone, with ADR-0023.
 * **compliance-03** — ADR-0023 wants Google Dataset Search to index the
   catalogue, so a record that holds data must be typed ``Dataset``.
 * **site-03** — DCAT expects a licence IRI, and a human label is not one.
@@ -25,6 +29,7 @@ finding the site shipped with:
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -36,24 +41,24 @@ SITE = config.repo_root() / "site"
 
 pytestmark = pytest.mark.skipif(not SITE.exists(), reason="site/ is not in this checkout")
 
-#: ADR-0023 §3, in the words the ADR uses.
-ADR_0023_FACETS = ("task", "kind", "year", "licence", "source", "institution")
+#: ADR-0040 §2, as amended by #57 (the set was ADR-0023 §3's, now superseded).
+FACETS = ("task", "type", "year", "licence", "source", "institution", "availability")
 
 
 def read(*parts: str) -> str:
     return SITE.joinpath(*parts).read_text(encoding="utf-8")
 
 
-class TestTheSixFacets:
-    def test_the_facet_module_declares_all_six(self) -> None:
+class TestTheFacets:
+    def test_the_facet_module_declares_every_facet(self) -> None:
         source = read("src", "lib", "facets.ts")
-        missing = [facet for facet in ADR_0023_FACETS if f"name: '{facet}'" not in source]
-        assert not missing, f"facets.ts declares no {missing} facet (ADR-0023 §3 names six)"
+        missing = [facet for facet in FACETS if f"name: '{facet}'" not in source]
+        assert not missing, f"facets.ts declares no {missing} facet (ADR-0040 §2 as amended)"
 
-    def test_the_record_page_declares_the_institution_filter(self) -> None:
-        """A facet Pagefind never sees on a record page cannot have values."""
-        detail = read("src", "components", "RecordDetail.astro")
-        assert "institution:${pkg.owner_org}" in detail
+    def test_the_island_filters_on_the_institution(self) -> None:
+        """A facet the listed records carry no value for cannot filter them."""
+        island = read("src", "components", "SearchIsland.astro")
+        assert "data-institution={row.institution}" in island
 
     def test_every_record_carries_an_owning_organisation(self) -> None:
         """Without `owner_org` the facet is filtered out and vanishes silently."""
@@ -69,8 +74,108 @@ class TestTheSixFacets:
 
     def test_the_gate_checks_the_rendered_facet_set(self) -> None:
         gate = read("scripts", "check-render.mjs")
-        for facet in ADR_0023_FACETS:
+        for facet in FACETS[:-1]:
             assert f"'{facet}'" in gate
+
+
+class TestOneClassification:
+    """#57: kind is derived from type, so a reader sees one classification."""
+
+    def test_there_is_no_kind_facet_beside_type(self) -> None:
+        facets = read("src", "lib", "facets.ts")
+        assert "name: 'kind'" not in facets
+        assert "groupName: 'kind'" in facets, "the Type facet is not grouped by kind"
+
+    def test_the_facet_groups_whatever_types_the_records_carry(self) -> None:
+        """A type added to vocabulary.yaml must need no change in the facet code."""
+        import yaml
+
+        vocab = yaml.safe_load((config.repo_root() / "vocabulary.yaml").read_text(encoding="utf-8"))
+        kinds = {kind["name"] for kind in vocab["resource_kinds"]}
+        source = read("src", "lib", "facets.ts") + read("src", "components", "FacetGroup.astro")
+        named = [
+            entry["name"]
+            for entry in vocab["resource_types"]
+            if entry["name"] not in kinds and f"'{entry['name']}'" in source
+        ]
+        assert not named, f"the facet hard-codes types {named}"
+
+    def test_a_kind_heading_selects_its_types(self) -> None:
+        group = read("src", "components", "FacetGroup.astro")
+        assert "data-facet-parent={value.value}" in group
+        assert "indeterminate" in group
+        island = read("src", "components", "SearchIsland.astro")
+        assert "groupName={facet.groupName}" in island
+        # `kind` and `type` filter as one: either checked matches.
+        assert "facet === 'kind' || facet === 'type'" in island
+
+    def test_the_record_page_shows_one_type_row(self) -> None:
+        detail = read("src", "components", "RecordDetail.astro")
+        assert "label: 'Kind'" not in detail
+        assert detail.count("label: 'Type'") == 1
+        assert "classificationLabel(resourceType, kind)" in detail
+
+    def test_the_chip_is_one_chip(self) -> None:
+        badge = read("src", "components", "ResourceTypeBadge.astro")
+        assert "showKind" not in badge
+        assert "showKind" not in read("src", "pages", "dev", "components.astro")
+
+    def test_the_label_names_the_kind_in_brackets(self) -> None:
+        vocabulary = read("src", "lib", "vocabulary.ts")
+        assert "`${label} (${kindLabel(parent)})`" in vocabulary
+
+    def test_the_gate_checks_the_built_pages(self) -> None:
+        gate = read("scripts", "check-render.mjs")
+        assert "renders a Kind facet beside Type" in gate
+        assert "show a Kind row beside Type" in gate
+        assert "board-briefing (Report)" in gate
+
+    def test_the_about_page_defines_type_in_one_place(self) -> None:
+        about = read("src", "pages", "about.astro")
+        assert 'id="definitions-type"' in about
+        assert "typesOfKind(kind.name)" in about
+
+
+class TestNoSearchIndex:
+    """#58: nothing builds, ships or mentions the search index ADR-0023 chose.
+
+    The superseded ADR keeps its words and the decision history keeps the
+    record; a link to the ADR by its file name is a link to the superseded ADR.
+    """
+
+    WORD = "page" + "find"
+    ALLOWED = {
+        "docs/adrs/adr-0023-search-via-pagefind.md",
+        "docs/decision-history.md",
+    }
+    SKIP_DIRS = {"node_modules", "dist", ".astro", ".venv", ".git", "events", "records", "cache"}
+    SUFFIXES = {".md", ".py", ".ts", ".mjs", ".astro", ".json", ".yml", ".yaml", ".toml", ""}
+
+    def test_nothing_else_mentions_it(self) -> None:
+        root = config.repo_root()
+        link = re.compile(r"adr-0023-search-via-" + self.WORD)
+        offenders = []
+        for directory, subdirs, files in os.walk(root):
+            subdirs[:] = [d for d in subdirs if d not in self.SKIP_DIRS]
+            for name in files:
+                path = Path(directory) / name
+                rel = path.relative_to(root).as_posix()
+                if rel in self.ALLOWED or path.suffix not in self.SUFFIXES:
+                    continue
+                try:
+                    text = path.read_text(encoding="utf-8")
+                except (UnicodeDecodeError, OSError):
+                    continue
+                if self.WORD in link.sub("", text).lower():
+                    offenders.append(rel)
+        assert not offenders, f"still mention the removed search index: {offenders}"
+
+    def test_the_adr_is_marked_superseded(self) -> None:
+        adr = (config.repo_root() / "docs" / "adrs" / "adr-0023-search-via-pagefind.md").read_text(
+            encoding="utf-8"
+        )
+        assert "status: superseded" in adr
+        assert "Superseded 2026-12-15 (#58)" in adr
 
 
 class TestSchemaOrgTyping:
@@ -319,7 +424,7 @@ class TestAZenodoDepositIsOneRecord:
         assert rows.index("label: 'DOI'") < rows.index("label: 'Version DOIs'")
         assert "items: aliasDoisOf(pkg)" in rows
         detail = read("src", "components", "RecordDetail.astro")
-        assert detail.index("...identifierRows(pkg") < detail.index("label: 'Kind'"), (
+        assert detail.index("...identifierRows(pkg") < detail.index("label: 'Type'"), (
             "the versions are the record's other DOIs, so they sit with its DOI"
         )
 

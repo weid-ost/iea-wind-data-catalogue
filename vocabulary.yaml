@@ -17,8 +17,10 @@
 # CKAN field, so its six values are fixed by the promotion contract (ADR-0021)
 # and by every /catalogue?kind= URL already in the wild. `resource_type` is the
 # specific one — "Journal article", "IEA Wind Recommended Practice", "Research
-# software" — derived from what the upstream source already told us. Both are
-# filterable; the specific one is what a reader sees on the record.
+# software" — derived from what the upstream source already told us. The data
+# keeps both; a reader sees one classification, the type under its kind: one
+# Type facet with the kinds as its headings, and one row, "Journal article
+# (Publication)" (#57).
 #
 # `authority` names who defines a term when it is not ours to define. The IEA
 # Wind publication types are IEA Wind's own; the research-software definition is

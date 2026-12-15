@@ -12,8 +12,9 @@
 //   B. **The built output, re-read.** Escaping helps nobody if a template
 //      forgets to call it, so `dist/` is checked for what must never appear:
 //      a JSON-LD block that does not parse, a `javascript:` href, a script tag
-//      inside a record description. Plus the promises ADR-0023 makes about the
-//      output — the facets (ADR-0023 §3, ADR-0040), every dataset typed `Dataset`, no
+//      inside a record description. Plus the promises the ADRs make about the
+//      output — the facets and one classification (ADR-0040 as amended by #57),
+//      every dataset typed `Dataset` (ADR-0023's discovery requirement), no
 //      invented DCAT licence, no download list on a withdrawn record — and the
 //      one the home page makes: a source the harvest could not read is named,
 //      and the gallery's status cards say what their fixtures say they do.
@@ -187,11 +188,10 @@ if (!existsSync(catalogPath)) {
   }
 }
 
-// B.4 — the six facets ADR-0023 §3 names, plus `type`, the specific resource
-// type ADR-0040 added; all of them, in the built HTML. The catalogue merged
-// search and browse into the index (`/`), so the filter sidebar — and therefore
-// the facets — now lives there.
-const EXPECTED_FACETS = ['task', 'kind', 'type', 'year', 'licence', 'source', 'institution'];
+// B.4 — the facets (ADR-0040 §2 as amended by #57), in the built HTML of the
+// index (`/`), where the filter sidebar lives. One classification: Type, with
+// the kinds as its group headings, and no Kind facet or Kind row beside it.
+const EXPECTED_FACETS = ['task', 'type', 'year', 'licence', 'source', 'institution'];
 const cataloguePage = join(dist, 'index.html');
 if (!existsSync(cataloguePage)) {
   fail('dist/index.html is missing');
@@ -203,10 +203,22 @@ if (!existsSync(cataloguePage)) {
   if (missing.length) {
     fail(
       `/ renders ${rendered.size} facets, missing ${missing.join(', ')}. ` +
-        'ADR-0023 §3 names task, resource kind, year, licence, source system and ' +
-        'institution; ADR-0040 adds the specific type.'
+        'ADR-0040 §2, as amended by #57, names task, type, year, licence, source ' +
+        'system and institution.'
     );
   }
+  const html = read(cataloguePage);
+  if (rendered.has('kind')) fail('/ renders a Kind facet beside Type: one classification (#57)');
+  const typeFacet = html.match(/data-facet="type"[\s\S]*?<\/fieldset>/)?.[0] ?? '';
+  if (!/name="kind"/.test(typeFacet)) fail('the Type facet has no kind headings (#57)');
+}
+const twoRows = htmlFiles.filter((path) => /<dt class="dl__label"[^>]*>Kind<\/dt>/.test(read(path)));
+if (twoRows.length) fail(`${twoRows.length} page(s) show a Kind row beside Type, e.g. ${rel(twoRows[0])} (#57)`);
+// r-15: a type this build's vocabulary does not define keeps its raw value
+// under its stored kind, rather than rendering an empty chip or row.
+const galleryHtml = join(dist, 'dev', 'components', 'index.html');
+if (existsSync(galleryHtml) && !read(galleryHtml).includes('board-briefing (Report)')) {
+  fail('the gallery does not show r-15 as "board-briefing (Report)" (#57)');
 }
 
 // B.5 — every record that holds data is typed `Dataset` (compliance-03), and

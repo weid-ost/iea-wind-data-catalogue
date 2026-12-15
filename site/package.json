@@ -10,7 +10,7 @@
   "scripts": {
     "tokens": "node ../design/build-css.mjs && node scripts/sync-fonts.mjs",
     "dev": "npm run tokens && astro dev",
-    "build": "npm run tokens && astro build && pagefind --site dist && node scripts/check-tokens.mjs && node scripts/check-ckan-gate.mjs && node scripts/check-urls.mjs && node scripts/check-render.mjs",
+    "build": "npm run tokens && astro build && node scripts/check-tokens.mjs && node scripts/check-ckan-gate.mjs && node scripts/check-urls.mjs && node scripts/check-render.mjs",
     "preview": "node scripts/serve.mjs",
     "check-tokens": "node scripts/check-tokens.mjs",
     "a11y": "node scripts/a11y.mjs",
@@ -22,7 +22,6 @@
     "js-yaml": "4.1.0"
   },
   "devDependencies": {
-    "pa11y-ci": "4.1.1",
-    "pagefind": "1.5.2"
+    "pa11y-ci": "4.1.1"
   }
 }

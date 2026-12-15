@@ -376,9 +376,9 @@ class TestDefensiveLimits:
     """scrape-07 / scrape-11: nothing upstream may inflate this repository.
 
     ``data/events/*.jsonl`` and ``data/records/*.json`` are committed on every change and
-    then rendered as HTML and indexed by Pagefind. With no cap anywhere, one
-    upstream description of ten million characters produced a 10 MB event line,
-    a 10 MB record, a 10 MB page and a Pagefind entry to match — and the CKAN
+    then rendered as HTML. With no cap anywhere, one upstream description of
+    ten million characters produced a 10 MB event line, a 10 MB record and a
+    10 MB page to match — and the CKAN
     gate reported zero violations.
     """
 

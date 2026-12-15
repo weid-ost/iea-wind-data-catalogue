@@ -147,15 +147,14 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
       definition is quoted and the authority named.
     </p>
 
-    <h3 id="definitions-kind">Kind, and the specific type</h3>
+    <h3 id="definitions-type">Type</h3>
     <p>
-      Every record has a <strong>kind</strong> — the wide bucket you filter by
-      first — and a more specific <strong>type</strong> under it. The type is
-      derived from what the source already published: Zenodo's resource type and
-      subtype, OSTI's product type, Crossref's type, DataCite's resource type,
-      and the IEA Wind publication types, which appear only in a document's
-      title. Both are filterable, so you can ask for every report, or only the
-      Recommended Practices.
+      Every record has one <strong>type</strong>, shown with the
+      <strong>kind</strong> it belongs to: “Journal article (Publication)”. The
+      type comes from what the source already published: Zenodo's resource type
+      and subtype, OSTI's product type, Crossref's type, DataCite's resource
+      type, and the IEA Wind publication types, which appear only in a
+      document's title.
     </p>
 
     {kinds.map(({ kind, types }) => (

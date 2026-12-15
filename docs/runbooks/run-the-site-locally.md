@@ -3,18 +3,18 @@ type: runbook
 id: RUN-run-the-site-locally
 status: current
 date: 2026-08-31
-related: [adr-0032-site-framework-astro, adr-0023-search-via-pagefind, adr-0036-component-architecture-and-the-gallery, adr-0034-toolchain-pinning-and-no-auto-updates, run-the-a11y-gate]
+related: [adr-0032-site-framework-astro, adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels, adr-0036-component-architecture-and-the-gallery, adr-0034-toolchain-pinning-and-no-auto-updates, run-the-a11y-gate]
 tags: [runbook, site, astro]
-last_executed: 2026-09-01
+last_executed: 2026-12-15
 ---
 
 # Runbook — run the site locally
 
-**Goal:** build and preview the catalogue site, including the Pagefind index and
-the `/dev/components` gallery.
+**Goal:** build and preview the catalogue site, including the `/dev/components`
+gallery.
 **Governed by:** [[adr-0032-site-framework-astro]],
-[[adr-0023-search-via-pagefind]],
-[[adr-0036-component-architecture-and-the-gallery]].
+[[adr-0036-component-architecture-and-the-gallery]],
+[[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]].
 
 ---
 
@@ -42,18 +42,17 @@ cd site && npm ci && npm run build
 pinned; check `site/.nvmrc` or the `engines` field and match it.
 
 `npm run build` runs, in order: the token compile
-(`design/build-css.mjs` + the font sync), `astro build`, **Pagefind over
-`dist/`**, the token-discipline grep, the proof that the Zod gate still
-refuses fixture `x-08-ckan-invalid`, and the URL check
-(`scripts/check-urls.mjs`). One command produces a complete, searchable,
-checked site.
+(`design/build-css.mjs` + the font sync), `astro build`, the token-discipline
+grep, the proof that the Zod gate still refuses fixture `x-08-ckan-invalid`,
+the URL check (`scripts/check-urls.mjs`) and the render check
+(`scripts/check-render.mjs`). One command produces a complete, checked site.
 
 The URL check exists because the base path is the one thing on a project-site
 deployment that nothing else notices when it is wrong: `Astro.site` already
 contains `/iea-wind-data-catalogue`, so resolving a pathname against it with the
 leading slash stripped emits the prefix **twice**. That shipped once — every
-`<link rel="canonical">` pointed at a 404 — and neither the a11y gate, nor
-Pagefind, nor the test suite caught it, because nothing on the site follows its
+`<link rel="canonical">` pointed at a 404 — and neither the a11y gate nor the
+test suite caught it, because nothing on the site follows its
 own canonical link. The check now asserts that no built URL repeats the base
 segment and that every page's canonical is absolute and matches that page's own
 path.
@@ -68,9 +67,8 @@ npm run dev        # Astro dev server, hot reload
 npm run preview    # serve the built dist/ exactly as Pages will
 ```
 
-Use `preview` whenever search matters: the Pagefind index is a **build**
-artifact, so it does not exist under `dev`. The island degrades to the
-server-rendered list there rather than erroring.
+Search and the filters work the same under both: the search island filters
+the listing embedded in the page, with no index.
 
 `npm run preview` is `scripts/serve.mjs`, a twenty-line static server, **not**
 `astro preview` — Astro 7's preview is a daemon that outlives the process that
@@ -82,8 +80,7 @@ started it, which is the wrong lifecycle for the a11y gate to drive.
 |---|---|
 | `/` | the status card from `data/state/last-run.json`: `finished_at`, the pending backlog, each source a run had read and the latest could not, with the date it was last read, and each read in part. Past 45 days the card says how many, by your browser's clock |
 | `/record/<slug>/` | a canonical record: provenance badges, task chips, source links, JSON-LD |
-| `/search/` (or the home search island) | Pagefind, and its six filters |
-| `/browse/` | the static, paginated, no-JavaScript path |
+| `/` | the search island: the query, the facets (Type grouped by kind), the live count, `?page=N` |
 | `/dev/components` | **the gallery** — every component in every fixture state |
 | `/catalog.jsonld`, `/sitemap.xml` | the machine-readable exports |
 
@@ -132,15 +129,17 @@ of the system.
 
 **Search**
 
-- Pagefind runs after `astro build`, over `dist/`.
-- Filters come from `data-pagefind-filter` attributes on the record page:
-  **task, resource kind, year, licence, source system, institution**.
+- The search island on `/` filters the embedded listing in the browser, from
+  `data-*` attributes on each listed record. There is no index.
+- The facets: **task, type (grouped by kind), year, licence, source system,
+  institution, availability** ([[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]]
+  as amended by #57). A record shows one Type chip and one Type row.
 
 **The gallery**
 
 - `/dev/components` imports every component and renders it against **real
   records from `data/records/` plus the pathological `data/fixtures/` set**.
-- It is `data-pagefind-ignore` **and** `noindex`.
+- It is `noindex`.
 - Every component appears in it. A component that does not is not finished.
 
 **Zero JS by default**
@@ -170,38 +169,20 @@ first**.
 
 ---
 
-**Last executed:** 2026-09-01 — `make site` from a clean tree (`node_modules/`,
-`dist/`, `.astro/` and the generated `tokens.css` all deleted first):
-`npm ci` + `npm run build` green: **36 page(s) built**, Pagefind **indexed 30
-pages** and **6 filters**. `npm run gates` green: 14/14 URLs, both themes,
-0 errors.
+**Last executed:** 2026-12-15 (#57, #58) — `npm ci` + `npm run build` green:
+**569 page(s) built** (566 record pages, the home page, About and the gallery),
+and every build gate OK: `check-tokens`, `check-ckan-gate`, `check-urls`
+(566 unique record slugs, canonicals correct) and `check-render` (6 facets
+rendered, the Type facet grouped by kind, no Kind facet or Kind row on any
+page, `r-15` shown as "board-briefing (Report)"). `npm run gates` green:
+12/12 URLs, both themes, 0 errors.
+
+Verified in a headless browser against the built site: `?kind=report` checks
+the Report heading and its types and lists 72 records; unchecking one type
+leaves the heading mixed and writes the remaining types to the URL; checking
+the heading again writes `kind=report` alone; a type and a Task filter
+together recount every kind under the Task; the Type facet collapses to its
+kinds and "Show all" lists their types.
 
 Those numbers move with `data/records/`, so read them as a shape rather than a
-constant: 30 indexed pages is one per record, 36 built pages is those plus the
-home, search, browse, about and gallery pages. The sixth filter is
-`institution`, which `src/lib/facets.ts` derives from `pkg.owner_org`; it was
-dormant for a while because no record carried one, and the facet list drops any
-facet with no values rather than rendering an empty control. All 30 records now
-carry an `owner_org`, so it is back.
-
-Verified in a headless browser against the built index, not merely built:
-search returns hits and narrows, the facets are real checkboxes and filter,
-filter state round-trips through the query string, a result links to a real
-page, the zero-results state (`r-07`) is announced through the polite live
-region, `?theme=` forces both themes and they render differently, the toggle
-cycles auto → light → dark with `aria-pressed` and `localStorage`, the stored
-choice is applied before first paint, and `prefers-reduced-motion` leaves zero
-animated elements.
-
-Two things this run changed. The canonical-URL doubling described in §1 was
-found and fixed, and `scripts/check-urls.mjs` now guards it. And the gallery
-had been hand-reproducing the search island's empty state instead of rendering
-the island; it now renders the **real** `<SearchIsland>`, so `r-07` comes out of
-the component's own template and cannot drift from it.
-
-**Known limitation:** the copy-citation button's success path cannot be
-exercised headlessly — Chrome denies `navigator.clipboard.writeText` outright
-(`NotAllowedError`, even with permissions overridden and the page focused), so
-what the smoke test verifies is the *fallback*: the button stays a real button
-and announces "Could not copy — select the text and copy it manually" through
-its live region. The success path is one of the manual passes.
+constant.

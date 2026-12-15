@@ -3,7 +3,7 @@ type: runbook
 id: RUN-run-the-a11y-gate
 status: current
 date: 2026-08-31
-related: [adr-0039-design-system, adr-0036-component-architecture-and-the-gallery, adr-0023-search-via-pagefind, run-the-site-locally, release-checklist]
+related: [adr-0039-design-system, adr-0036-component-architecture-and-the-gallery, run-the-site-locally, release-checklist]
 tags: [runbook, accessibility, gate]
 last_executed: 2026-09-01
 ---
@@ -114,19 +114,16 @@ is wrong, the gate is under-specified, not the page correct.
   offset); no keyboard traps; `lang="en"` on the document and `lang` attributes
   on non-English titles.
 
-**Search — the Pagefind island**
+**Search — the search island**
 
 - input is a labelled `role="combobox"` or a plain labelled input;
 - result count announces via a **polite `aria-live` region** ("214 results for
   *lidar*");
 - filters are real `<button>`s or checkboxes with `aria-pressed`/checked state —
-  **never clickable `<div>`s**;
+  **never clickable `<div>`s**; a grouped facet's kind heading is a checkbox
+  whose mixed state is the native `indeterminate`;
 - results are a list;
 - the zero-results state (fixture `r-07`) is **announced**, not merely rendered.
-
-**Audit Pagefind's stock UI against this list before shipping it.** It is
-decent, but the live result count and the filter semantics need verifying
-([[adr-0023-search-via-pagefind]]).
 
 **Record page**
 

@@ -13,6 +13,10 @@ tags: [site, astro, longevity]
 
 ## Status
 
+> **Amended 2026-12-15 (#58): nothing runs after `astro build` but the gates.**
+> The search index ADR-0023 chose is removed, with that ADR (superseded): the
+> catalogue page filters its embedded listing in the browser.
+
 **Accepted.**
 
 ## Context
@@ -28,7 +32,7 @@ inherits.
 
 ## Decision
 
-**Astro**, kept deliberately thin, with Pagefind run afterwards.
+**Astro**, kept deliberately thin.
 
 Three reasons on merits:
 
@@ -67,9 +71,6 @@ Three reasons on merits:
   risk is supply-chain compromise of a build-time dependency, because the build
   runs with a write-capable token; minimal dependencies plus `npm ci` from the
   lockfile is the mitigation.
-
-Pagefind runs after `astro build`, indexing `dist/`
-([[adr-0023-search-via-pagefind]]).
 
 ## Consequences
 

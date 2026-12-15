@@ -20,7 +20,7 @@ make test        # run the test suite
 make harvest     # harvest every enabled source (MAX_CHANGES=N to override the cap on writes) → events → records → validate → report
 make materialize # replay data/annotations/ + data/events/ into data/records/ (derived; delete it freely)
 make validate    # the CKAN-compat gate
-make site        # build the static site + Pagefind index
+make site        # build the static site
 make gates       # everything CI enforces: tests, CKAN gate, palette, tokens, a11y
 make             # list every command
 ```
@@ -42,7 +42,7 @@ The underlying CLI is `uv run python -m harvest
 | `data/cache/` | committed LLM extraction cache, content-hash keyed |
 | `data/state/last-run.json` | the run report, and the cron heartbeat — written on every run |
 | `data/state/fetch-state.json` | conditional-GET validators, committed with the events they stand for, so an unchanged page answers 304 |
-| `site/` | the Astro renderer and Pagefind index build |
+| `site/` | the Astro renderer, the gallery and the site gates |
 | `design/` | DTCG design tokens, the palette derivation script, the design system |
 | `data/fixtures/` | test and gallery fixtures; `fixtures-catalogue.md` is the specification |
 | `data/README.md` | what the `data/` subtree is and the two rules that govern it |

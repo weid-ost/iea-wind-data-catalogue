@@ -346,7 +346,7 @@ jobs:
             exit 1
           fi
 
-      - name: Build (astro build, then Pagefind over dist/)
+      - name: Build (astro build, then the render gates over dist/)
         if: steps.detect.outputs.present == 'true'
         working-directory: site
         # A malformed record fails this build — the Zod collection schema is the
@@ -358,8 +358,8 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site/dist
-          # Pagefind and Astro both emit dot-prefixed assets in some
-          # configurations; excluding hidden files silently breaks search.
+          # Kept in case the build emits a dot-prefixed asset: excluding hidden
+          # files would drop it silently.
           include-hidden-files: true
 
   # ---------------------------------------------------------------------------
