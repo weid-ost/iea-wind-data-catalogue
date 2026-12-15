@@ -480,6 +480,21 @@ sources:
       - { iea_task: "task-62", url: "https://iea-wind.org/task-62/", title: "Task 62 – Social Science" }
       - { iea_task: "task-65", url: "https://iea-wind.org/task11/", title: "Task 65 – Wind SCOUT (served from /task11/ — do not assume URL == task number)" }
       - { iea_task: "task-66", url: "https://iea-wind.org/task66/", title: "Task 66 – Digitalisation" }
+      # Completed Tasks whose pages list publications (#68), measured live on
+      # 2026-12-15: 21 DOIs, 15 new records, each that Task's own benchmark,
+      # case study or roadmap. Where the publications sit on a subpage that the
+      # Task page only links, the subpage is configured itself: a configured
+      # page is read deterministically, while a followed one with no
+      # citation-table markers waits for the model (Task 31's 10 DOIs, Task
+      # 40's 3, which /task40/ never reaches). Tasks 26 to 30 are left out:
+      # their pages list no publications, only annual reports the library
+      # already holds (Task 27's are inside PDFs, iea-11).
+      - { iea_task: "task-31", url: "https://iea-wind.org/task31/t31-publications/", title: "Task 31 – Wakebench publications" }
+      - { iea_task: "task-32", url: "https://iea-wind.org/task32/", title: "Task 32 – Wind Lidar" }
+      - { iea_task: "task-36", url: "https://iea-wind.org/task36/", title: "Task 36 – Forecasting for Wind Energy" }
+      - { iea_task: "task-37", url: "https://iea-wind.org/task37/", title: "Task 37 – Wind Energy Systems Engineering" }
+      - { iea_task: "task-39", url: "https://iea-wind.org/task39/t39-publications/", title: "Task 39 – Quiet Wind Turbine Technology publications" }
+      - { iea_task: "task-40", url: "https://iea-wind.org/task40/t40-publications/", title: "Task 40 – Downwind Turbine Technology publications" }
     directory_url: "https://iea-wind.org/task-directory/"
     # Tier-3 pages are read with trafilatura, sanitised, DOI-swept, and only
     # then — if anything is left unidentified — sent to a model.
