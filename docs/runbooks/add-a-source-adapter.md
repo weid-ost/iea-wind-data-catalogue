@@ -5,7 +5,7 @@ status: current
 date: 2026-08-31
 related: [adr-0026-change-detection-by-source-key, adr-0024-the-llm-boundary, adr-0031-the-harvest-never-fails-on-llm-unavailability, run-a-harvest-locally, record-format]
 tags: [runbook, harvest, adapters]
-last_executed: 2026-08-31
+last_executed: 2026-12-15
 ---
 
 # Runbook — add a source adapter
@@ -35,8 +35,11 @@ first — it is the interface document and it wins over this page.
    `harvest.adapters.base.payload_hash` over **only the fields that mean
    something** — including `pushed_at`, a star count or a `retrieved_at`
    timestamp turns append-on-change into append-always and defeats the design.
-4. **The identity rule.** DOI if there is one; else `source_system|source_id`;
-   else the fragile title-hash, used knowingly. See [[record-format]] §1.
+4. **The identity rule.** DOI if there is one, put through
+   `harvest.identity.canonical_doi(doi, payload)` first, so that a Zenodo
+   version DOI is keyed on its concept DOI (`harvest/CONTRACT.md` §4); else
+   `source_system|source_id`; else the fragile title-hash, used knowingly. See
+   [[record-format]] §1.
 5. **The discovery routes, and whether each one is an IEA Wind attribution.**
    Every observation carries `discovered_via` — why this record was fetched, as
    `"<kind>:<value>"`. Most routes are an attribution by construction: an IEA
@@ -72,13 +75,19 @@ set-valued fields union across all of them regardless.
 ```python
 from typing import Iterable
 
-from harvest.adapters.base import Adapter, SourceUnreachable, register
+from harvest.adapters.base import Adapter, SourceUnreachable, register, stamp
 from harvest.http import HarvestClient
-from harvest.identity import identity_key
+from harvest.identity import canonical_doi, identity_key
 from harvest.models import FieldProvenance, MappedObservation, RawObservation, SourceNamespace
 from harvest.sanitize import sanitize_html
 from harvest.licenses import map_license
-from harvest.doi import normalise_doi
+
+#: Folded into every source key, and bumped whenever map() starts keeping
+#: something new, so the change reaches the records already harvested (ADR-0041).
+#: 1 — first mapping.
+MAPPING_VERSION = 1
+PAGE_SIZE = 100
+MAX_PAGES = 1000                              # a guard, never a budget
 
 
 @register                                     # adds it to the registry
@@ -88,31 +97,47 @@ class MySourceAdapter(Adapter):
     source_key_semantics = "revision_id, bumped on metadata edit"
 
     def harvest(self) -> Iterable[RawObservation]:
-        # Yield EVERYTHING the route lists, unchanged records included. Never
-        # stop early to save a budget: run_adapter caps what a run writes, and
-        # an unchanged record costs nothing (fixture x-26).
-        with HarvestClient() as client:
-            result = client.get(self.config.get("api"))
-            if not result.ok:
-                raise SourceUnreachable(result.error or f"HTTP {result.status_code}")
-            for item in result.json()["records"]:
-                yield RawObservation(
-                    source_system=self.source_name,
-                    source_id=str(item["id"]),
-                    source_key=stamp(str(item["revision_id"]), MAPPING_VERSION),
-                    url=item.get("links", {}).get("html"),
-                    payload=item,                      # VERBATIM. No cleaning.
-                    # WHY this record was fetched. Set here, in harvest(), which
-                    # is the only place that knows; run_adapter carries it onto
-                    # the event so map() stays pure (ADR-0043).
-                    discovered_via=[f"query:{query_name}"],
-                )
+        # Yield EVERYTHING the route lists, to its last page, unchanged records
+        # included. Never stop early to save a budget: run_adapter caps what a
+        # run writes, and an unchanged record costs nothing (fixture x-26).
+        # WHY these records were fetched. Set here, in harvest(), which is the
+        # only place that knows; run_adapter carries it onto the event so map()
+        # stays pure (ADR-0043).
+        route = "query:iea-wind"
+        listed: set[str] = set()
+        with HarvestClient(fetch_state=self.fetch_state) as client:
+            for page in range(1, MAX_PAGES + 1):
+                result = client.get(self.config.get("api"),
+                                    params={"q": "IEA Wind", "page": page, "size": PAGE_SIZE})
+                if not result.ok:
+                    why = result.error or f"HTTP {result.status_code}"
+                    if page == 1:
+                        raise SourceUnreachable(why)        # nothing could be read
+                    self.unread.append(f"{route} page {page}: {why}")   # read in part
+                    break
+                items = result.json()["records"]
+                ids = {str(item["id"]) for item in items}
+                for item in items:
+                    yield RawObservation(
+                        source_system=self.source_name,
+                        source_id=str(item["id"]),
+                        source_key=stamp(str(item["revision_id"]), MAPPING_VERSION),
+                        url=item.get("links", {}).get("html"),
+                        payload=item,                      # VERBATIM. No cleaning.
+                        discovered_via=[route],
+                    )
+                # The last page: a short one, or one the listing already
+                # returned, so a server that ignores `page` cannot loop the run.
+                if len(items) < PAGE_SIZE or ids <= listed:
+                    break
+                listed |= ids
 
     def map(self, raw: RawObservation) -> MappedObservation:
         metadata = raw.payload["metadata"]
-        license_id, _ = map_license(metadata.get("license"))
+        canonical = canonical_doi(metadata.get("doi"), raw.payload)
+        license_id, _ = map_license(metadata.get("license"))   # the record re-derives "mapped"
         return MappedObservation(
-            identity_key=identity_key(doi=metadata.get("doi"),
+            identity_key=identity_key(doi=canonical.doi,
                                       source_system=self.source_name,
                                       source_id=raw.source_id),
             source_system=self.source_name,
@@ -121,7 +146,8 @@ class MySourceAdapter(Adapter):
             source=SourceNamespace(
                 title=metadata["title"],
                 notes=sanitize_html(metadata.get("description")),
-                doi=normalise_doi(metadata.get("doi")),
+                doi=canonical.doi,
+                alias_dois=list(canonical.aliases) or None,
                 url=raw.url,
                 source_urls=[raw.url] if raw.url else [],
                 license_raw=metadata.get("license"),
@@ -134,18 +160,23 @@ class MySourceAdapter(Adapter):
         )
 ```
 
-### `harvest(limit)` — talk to the source
+### `harvest()` — talk to the source
 
-- Yields at most `limit` observations. `_iter_limited` truncates and warns if
-  you forget, but forgetting is still a bug.
+- Takes no cap. Yields every observation the configured routes list,
+  unchanged records included, each listing read to its **last page**: a short
+  page, the total the source states, or a page whose records the listing
+  already returned ends it (`harvest/CONTRACT.md` §2). `run_adapter` writes at
+  most `max_changes` changed records a run and defers the rest to the next
+  (fixture `x-26`); unchanged records cost nothing.
 - `payload` is the upstream response **verbatim**. No cleaning, no
   interpretation, no mapping — what you yield here is what
   `data/fixtures/<source>/raw/<id>.json` holds.
 - Use `harvest.http.HarvestClient`. It sends the project User-Agent, honours
   `robots.txt` per host, throttles to 5 req/s, and **never raises** on a
   transport error. Network etiquette is not yours to reinvent.
-- A page is asked conditionally only if you kept it with
-  `self.fetch_state.keep(result, memo)`, and a 304 for it hands `memo` back
+- A page is asked conditionally only if you pass `fetch_state=self.fetch_state`
+  to your `HarvestClient`, as the sample does, and kept the page with
+  `self.fetch_state.keep(result, memo)`; a 304 for it hands `memo` back
   instead of a body. Read harvest/CONTRACT.md §2, "A page that answers 304",
   before you keep one: a 304 you cannot serve loses records without a trace.
 - **Metadata and links only. Never mirror a file.**
@@ -165,14 +196,23 @@ fixture tests call, and purity is the only reason they run offline. If you need
 - resolve a DOI over the network — resolve in `harvest()`, or hand candidates to
   the reconciler;
 - invent a value the source did not state. **An absent licence is
-  `notspecified` + `license_mapped: false`, never a guess. Never infer an open
-  licence.**
+  `notspecified`, and the record carries no `license_mapped`; a licence the
+  register does not recognise is `notspecified` + `license_mapped: false`,
+  listed in the run report's `unmapped_licenses`. Never a guess. Never infer
+  an open licence.**
 
 ### Failing
 
 ```python
 raise SourceUnreachable("listing endpoint requires a token (Spike 4)")
 ```
+
+Raise `SourceUnreachable` only when nothing could be read. A page, query or
+community that fails while the source otherwise answers is not a reason to
+stop: append a line saying which and why to `self.unread`
+(`"query:x page 3: HTTP 503"`) and go on, as the sample does. The run report
+then shows the source as read in part (#40), and the pages already read are
+kept.
 
 `run_adapter` catches `SourceUnreachable` (→ `reachable: false`),
 `NotImplementedError` (→ `implemented: false`) and **every other exception**
@@ -186,7 +226,8 @@ one record loses that record, not the source.
 finished.**
 
 `data/fixtures/README.md` describes the layout; `data/fixtures/fixtures-catalogue.md` is
-the inventory and **is a specification you do not edit**. Capture the real
+the inventory and the specification: **every fixture has a row there**, added
+in the same commit (below). Capture the real
 payload rather than inventing one:
 
 ```sh
@@ -213,9 +254,22 @@ Then write the expectation, `data/fixtures/mysource/mys-01-canonical.json`:
 }
 ```
 
-`tests/test_fixtures.py` already walks the whole tree and validates every
-fixture generically, so a malformed one fails immediately. Add your own
-parametrised test:
+The suite names the sources, so add yours to its lists in the same change:
+
+- `SOURCE_DIRS` in `tests/test_fixtures.py`, which walks only the directories
+  it names and validates every fixture in them generically, so a malformed one
+  fails immediately. Until your source is there, its fixtures are not walked,
+  and their catalogue rows fail as rows without a fixture;
+- `SEVEN` in `tests/test_registers.py` and `SEVEN_SOURCES` in
+  `tests/conftest.py`, which `sources.yaml` and the run report are checked
+  against;
+- `SOURCE_LABELS` in `harvest/access.py` and in `site/src/lib/record.ts`, the
+  name a reader sees, which `tests/test_site_registers_match.py` keeps equal;
+- `REPOSITORIES` in `harvest/access.py`, only if the source holds works and
+  states their access conditions: otherwise its statement is never read
+  ([[record-format]] §4.6).
+
+Then add your own parametrised test:
 
 ```python
 from conftest import load_fixtures   # tests/conftest.py; pytest puts tests/ on sys.path
@@ -251,15 +305,22 @@ is that a fixture bound to a live DOI makes a claim about somebody's real work.
 ```sh
 make test
 uv run python -m harvest sources                             # your adapter appears
-uv run python -m harvest run --source mysource --dry-run     # exercises harvest() and map(), writes no events
+uv run python -m harvest run --source mysource --dry-run --no-annotations --no-materialize
+                                                             # exercises harvest() and map(), appends no events
 uv run python -m harvest report                              # seen / changed / errors for your source
 uv run python -m harvest run --source mysource               # for real
 make materialize && make validate
 ```
 
-Then run it **twice** and confirm the second run reports `changed: 0` and leaves
-`data/events/` untouched. If it does not, your source key includes something that
-churns — go back to §1.3.
+`--dry-run` alone appends no `scraped` events, but the run still replays
+`data/annotations/` and checks pins, which can append events, and still
+rewrites `data/records/`; the two other flags stop both
+([[run-a-harvest-locally]] §3).
+
+Then run it until it reports `deferred: 0` (a first run writes at most
+`--max-changes`, 50 by default, and defers the rest), and once more: that run
+must report `changed: 0` and leave `data/events/` untouched. If it does not,
+your source key includes something that churns — go back to §1.3.
 
 ## 6. Checklist
 
@@ -274,19 +335,27 @@ churns — go back to §1.3.
       ([[adr-0043-what-belongs-in-the-catalogue]])
 - [ ] `harvest/adapters/<name>.py`, `@register`, `source_name` matching in four
       places
-- [ ] `harvest()` honours `limit`, uses `HarvestClient`, yields verbatim
-      payloads, raises `SourceUnreachable` on failure
+- [ ] `harvest()` reads every route to its last page, uses `HarvestClient`
+      with `fetch_state=self.fetch_state`, yields verbatim payloads, raises
+      `SourceUnreachable` only when nothing could be read, and lists any
+      other failure in `self.unread`
+- [ ] DOIs through `canonical_doi()` before `identity_key()`
+- [ ] the source added to `SOURCE_DIRS`, `SEVEN`, `SEVEN_SOURCES` and both
+      `SOURCE_LABELS` (§4), and to `REPOSITORIES` if it states access
 - [ ] `map()` is pure — no network, no clock, no filesystem
 - [ ] identity rule documented in the class docstring
 - [ ] fixtures for the canonical case and every edge case listed for the source
 - [ ] a parametrised test over your fixture directory
-- [ ] two consecutive runs ⇒ `changed: 0` on the second
+- [ ] once a run reports `deferred: 0`, the next reports `changed: 0`
 - [ ] `make validate` green
 - [ ] `harvest()` reads every configured route in full and never stops early; no per-source cap in `sources.yaml` — the only cap is on writes, `--max-changes`
 
 ---
 
-**Last executed:** 2026-08-31 — verified against the foundation: the registry,
-`sources` listing, `--dry-run` path, `SourceUnreachable` / `NotImplementedError`
-handling and the fixture loader all behave as described. No new adapter shipped
-by this runbook's author.
+**Last executed:** 2026-12-15 — checked against the code: `harvest()` takes no
+cap, the suite's source lists, `canonical_doi()`, the licence rule, the
+`unread` rule and the `--dry-run` caveat are as described. The sample adapter
+was run against a fake listing whose third page fails: 200 observations,
+`unread: ['query:iea-wind page 3: HTTP 503']`, source key `3~m1`, a DOI'd
+record keyed on its DOI and one without keyed `mysource|150`. No new adapter
+shipped by this runbook's author. First verified 2026-08-31.

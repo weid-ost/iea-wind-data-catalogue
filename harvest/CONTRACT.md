@@ -309,7 +309,8 @@ def map(self, raw: RawObservation) -> MappedObservation:
 * Resolve a DOI over the network. Purity. Resolve in `harvest()`, or hand
   candidates to the reconciler.
 * Invent a value the source did not state. An absent licence is
-  `notspecified` + `license_mapped: false`, never a guess.
+  `notspecified`, and the record carries no `license_mapped`; one the register
+  does not recognise is `notspecified` + `license_mapped: false`. Never a guess.
 
 ### Failing
 
