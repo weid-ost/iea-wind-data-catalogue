@@ -93,7 +93,13 @@ jobs:
     # inputs context is empty and the whole clause is false, so the heartbeat
     # path is untouched.
     if: github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.skip_harvest == true)
-    timeout-minutes: 30
+    # The hosts' request-time budgets (sources.yaml -> hosts) add up to 30
+    # minutes; pacing and 429 waits add about 7 more on a bad day, and the run's
+    # deadline (harvest.http.MAX_SECONDS_PER_RUN, 40 minutes) stops all asking
+    # before that can run on. The 10 left cover setup, materialise, the gate and
+    # the commit. A cold read measured 13 minutes from a laptop on 2026-12-15.
+    # tests/test_http.py holds the deadline to this number.
+    timeout-minutes: 50
     permissions:
       contents: write # the heartbeat commit, and only here
       # Workload Identity Federation to Claude's API (ADR-0030 as amended): the

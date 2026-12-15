@@ -55,7 +55,7 @@ hosts:
   # Actions measured (#44), 340 s from a laptop. Since #67 a full read with no
   # fetch state is 941 requests (336 s from a laptop) and one with it 841, 812
   # of them 304s (264 s): a 304 saves the rate limit, not time. 480 s leaves
-  # room for a slow day and still bounds a bad one to 8 of the job's 30
+  # room for a slow day and still bounds a bad one to 8 of the job's 50
   # minutes (x-28).
   # Named here, a 429 from it is also waited out as above, as GitHub's
   # Retry-After asks, before the adapter's clean stop (gh-13) sees it.
@@ -64,8 +64,14 @@ hosts:
   # arXiv's API terms ask for no more than one request every 3 seconds
   # (info.arxiv.org/help/api/tou.html). The arxiv adapter asks about up to 50
   # ids a request, so the catalogue's few arXiv DOIs take one or two (#65).
+  # A cold read on 2026-12-15 spent 0.5 s of request time here, and OSTI's
+  # metadata search (three pages) 1.4 s, so a minute each is ample and keeps
+  # the hosts' budgets together at 30 minutes of the job's 50 (x-28).
   export.arxiv.org:
     min_request_interval_seconds: 3.0
+    max_seconds_per_run: 60
+  www.osti.gov:
+    max_seconds_per_run: 60
 
 sources:
 

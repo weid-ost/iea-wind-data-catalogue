@@ -86,7 +86,7 @@ MAX_WAIT_PER_HOST = 60.0
 FIRST_RETRY_WAIT = 2.0
 
 #: How long one run may wait on any one host, counted in request time: from
-#: sending a request to its answer, or to its timeout. The job has 30 minutes,
+#: sending a request to its answer, or to its timeout. The job had 30 minutes,
 #: and on 15 December 2026 Zenodo timed out on 28 requests at 30 s each, so one
 #: slow host used 24 of them and the job was cancelled before anything was
 #: materialised (x-28). A normal run spends under a minute on most hosts and
@@ -97,15 +97,17 @@ FIRST_RETRY_WAIT = 2.0
 MAX_SECONDS_PER_HOST = 300.0
 
 #: Seconds of wall-clock time the whole harvest may spend asking, from the
-#: moment the pacer is configured. The hosts' budgets together pass the
-#: harvest job's 30 minutes (GitHub 480 s and nine others at 300 s), and the
-#: pacing and throttle sleeps are charged to none of them, so a day on which
-#: several hosts are slow could still reach the job's limit, and the events
-#: would be put back (#48). Past this deadline every host counts as spent:
-#: each source stops cleanly and is read in part, and the run has 8 minutes
-#: left to materialise, pass the gate and commit (H8). A test holds it to the
-#: workflow's timeout-minutes.
-MAX_SECONDS_PER_RUN = 22 * 60.0
+#: moment the pacer is configured. The hosts' budgets together are 30 minutes
+#: of request time (GitHub 480 s, OSTI and arXiv 60 s each, the rest 300 s,
+#: ``sources.yaml -> hosts``), and the pacing and throttle sleeps are charged to
+#: none of them: on 15 December 2026 a cold read spent 233 s outside its
+#: request time, and 429 waits can add 60 s on each paced host. So a day on
+#: which several hosts are slow could still reach the job's limit, and the
+#: events would be put back (#48). Past this deadline every host counts as
+#: spent: each source stops cleanly and is read in part, and the run has the
+#: rest of the job's 50 minutes to materialise, pass the gate and commit (H8).
+#: A test holds it 8 minutes inside the workflow's timeout-minutes.
+MAX_SECONDS_PER_RUN = 40 * 60.0
 
 
 class HostBudgetSpent(httpx.TransportError):

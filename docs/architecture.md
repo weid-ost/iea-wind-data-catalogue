@@ -257,7 +257,7 @@ flowchart LR
     HB --> BANNER["status card on the homepage<br/>warning past 45 days (the reader's clock),<br/>or when a source read before could not be read"]
 ```
 
-Three consequences that bite people:
+Consequences that bite people:
 
 - **`data/state/last-run.json` is written on every run, including a complete no-op
   and including a failed one.** That is the entire keepalive. It is implemented
@@ -276,6 +276,14 @@ Three consequences that bite people:
   for changes the log no longer holds, and the next run would never write
   them. It names the event log it was saved beside and is ignored beside any
   other, so a slip costs a full read, never a record.
+- **The harvest job has 50 minutes, and the run stops asking well before
+  them.** Every host has a budget of request time (300 s; `api.github.com`
+  480 s, `www.osti.gov` and `export.arxiv.org` 60 s, in `sources.yaml ->
+  hosts`), 30 minutes together, and the whole run a 40-minute deadline past
+  which every host counts as spent (`harvest.http.MAX_SECONDS_PER_RUN`), so a
+  slow day ends with sources read in part and a commit, never a cancelled job
+  (`harvest/CONTRACT.md` §2, fixture `x-28`). A cold read took 13 minutes on
+  15 December 2026.
 - **Pushes made with `GITHUB_TOKEN` deliberately do not trigger further
   workflows**, so build and deploy must live in the *same* workflow run as the
   harvest, not in a separate workflow listening for the commit.

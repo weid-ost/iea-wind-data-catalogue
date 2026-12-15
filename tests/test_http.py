@@ -309,6 +309,23 @@ class TestTheTimeBudget:
         minutes = int(re.match(r"\s*(\d+)", job).group(1))
         assert MAX_SECONDS_PER_RUN <= minutes * 60 - 8 * 60, "leave 8 minutes for the rest of the job"
 
+    def test_the_hosts_budgets_fit_inside_the_run_s_deadline(self) -> None:
+        """The deadline is the backstop, not the plan: on a slow day every host
+        the harvest asks spends its budget, and the sleeps charged to none of
+        them come on top. A cold read on 2026-12-15 spent 233 s outside its
+        request time, and 429 waits can add 60 s on each of the three paced
+        hosts, so the budgets leave 7 minutes of the deadline for them."""
+        from harvest import config
+        from harvest.http import MAX_SECONDS_PER_HOST, MAX_SECONDS_PER_RUN
+
+        hosts = config.load_hosts()
+        asked = ("api.github.com", "api.datacite.org", "api.crossref.org", "zenodo.org",
+                 "iea-wind.org", "www.osti.gov", "export.arxiv.org")
+        budgets = sum(float((hosts.get(h) or {}).get("max_seconds_per_run") or MAX_SECONDS_PER_HOST)
+                      for h in asked)
+        assert budgets == 30 * 60
+        assert budgets + 7 * 60 <= MAX_SECONDS_PER_RUN
+
     def test_a_host_that_has_had_its_time_is_not_asked_again(self) -> None:
         pacer, clock = paced(0.5)
         handler = taking(clock, 100.0)

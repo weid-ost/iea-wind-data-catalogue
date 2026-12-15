@@ -228,13 +228,19 @@ timeout, and your adapter must already degrade on that. It is what stops one
 slow or silent host from holding the job past its time limit, which costs the
 whole run.
 
-The budgets together pass the harvest job's 30 minutes, and pacing and throttle
-sleeps are charged to none of them, so the run also has a deadline: 22 minutes
-of wall-clock time from the moment the pacer is configured
+The harvest job has 50 minutes (`timeout-minutes` in
+`.github/workflows/catalogue.yml`). The budgets of the hosts the harvest asks
+add up to 30 minutes of request time (`api.github.com` 480 s, `www.osti.gov`
+and `export.arxiv.org` 60 s each, DataCite, Crossref, Zenodo and iea-wind.org
+300 s each), and pacing and throttle sleeps are charged to none of them: a
+cold read on 15 December 2026 spent 233 s outside its request time, and 429
+waits can add 60 s on each paced host. So the run also has a deadline: 40
+minutes of wall-clock time from the moment the pacer is configured
 (`harvest.http.MAX_SECONDS_PER_RUN`, H8). Past it every host counts as spent:
 `PACER.spent(url)` is true and every request raises `HostBudgetSpent`, so each
-source still to run stops cleanly and is read in part, and the job has 8
-minutes left to materialise, pass the gate and commit. The host's entry in
+source still to run stops cleanly and is read in part, and the job has at
+least 8 minutes left to materialise, pass the gate and commit. That cold read
+took 13 minutes from a laptop, the next one 10. The host's entry in
 `last-run.json -> hosts` counts those requests in `skipped_after_run_deadline`,
 and the `host_time_budget_spent` notice says the run reached its deadline. A
 test holds the deadline to the workflow's `timeout-minutes`.
