@@ -41,18 +41,26 @@ export interface Facet {
 export function facetsFor(entries: CatalogueEntry[]): Facet[] {
   const tally = (
     pick: (entry: CatalogueEntry) => string[],
-    label: (value: string) => string
+    label: (value: string) => string,
+    order: (a: FacetValue, b: FacetValue) => number = byCount
   ): FacetValue[] => {
     const counts = new Map<string, number>();
     for (const entry of entries)
       for (const value of pick(entry)) if (value) counts.set(value, (counts.get(value) ?? 0) + 1);
     return [...counts.entries()]
       .map(([value, count]) => ({ value, label: label(value), count }))
-      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+      .sort(order);
   };
 
   return [
-    { name: 'task', legend: 'IEA Wind Task', values: tally((e) => tasksOf(e.pkg), taskShort) },
+    // Tasks are listed by number, not by size: a reader looks for "Task 43" where
+    // Task 43 should be. FacetGroup still picks the most-populated ones to show
+    // when the list is collapsed.
+    {
+      name: 'task',
+      legend: 'IEA Wind Task',
+      values: tally((e) => tasksOf(e.pkg), taskShort, byTaskNumber),
+    },
     {
       name: 'kind',
       legend: 'Kind',
@@ -90,6 +98,23 @@ export function facetsFor(entries: CatalogueEntry[]): Facet[] {
     },
   ].filter((facet) => facet.values.length > 0);
 }
+
+const byCount = (a: FacetValue, b: FacetValue): number =>
+  b.count - a.count || a.label.localeCompare(b.label);
+
+const natural = new Intl.Collator('en', { numeric: true });
+
+/**
+ * Natural order on the short label ("Task 9" < "Task 25/63" < "Task 66"), never
+ * on the group name, which is not guaranteed to carry the number. Anything that
+ * is not a "Task N" label sorts after the Tasks.
+ */
+export const byTaskNumber = (a: FacetValue, b: FacetValue): number => {
+  const aTask = /^Task \d/.test(a.label);
+  const bTask = /^Task \d/.test(b.label);
+  if (aTask !== bTask) return aTask ? -1 : 1;
+  return natural.compare(a.label, b.label);
+};
 
 function sourceSystems(entry: CatalogueEntry): string[] {
   const raw = (entry.pkg.extras ?? []).find((e) => e.key === 'source_systems')?.value;

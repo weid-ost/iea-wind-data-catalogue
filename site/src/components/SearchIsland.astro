@@ -323,8 +323,17 @@ const shown = rows.length;
       const params = new URLSearchParams(window.location.search);
       const q0 = params.get('q');
       if (q0) input.value = q0;
+      // A collapsed facet (FacetGroup) hides values outside its top N, but never
+      // a checked one: show any value checked here, whichever element upgraded first.
+      const reveal = (box) => {
+        const li = box.closest('li');
+        if (li) li.hidden = false;
+      };
       for (const box of root.querySelectorAll('.facet__input')) {
-        if (params.getAll(box.name).includes(box.value)) box.checked = true;
+        if (params.getAll(box.name).includes(box.value)) {
+          box.checked = true;
+          reveal(box);
+        }
       }
       const p0 = parseInt(params.get('page') || '1', 10);
       page = Number.isFinite(p0) && p0 > 0 ? p0 : 1;
@@ -378,8 +387,7 @@ const shown = rows.length;
         if (!box) return;
         event.preventDefault();
         box.checked = true; // additive — every other active filter is kept
-        const details = box.closest('details');
-        if (details) details.open = true; // reveal it if it was folded away
+        reveal(box); // it may sit outside a collapsed facet's top values
         apply();
       });
 
