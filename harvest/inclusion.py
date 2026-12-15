@@ -123,16 +123,25 @@ def retired_routes(root: Path | None = None) -> dict[str, set[str]]:
 def alias_index(records: Mapping[str, Any]) -> dict[str, str]:
     """``{identifier: identity key}`` for every identifier the catalogue answers to.
 
-    Suppressed records are included on purpose. A record merged into another is
-    the *same artifact*, so a work citing the version DOI has cited something in
-    the catalogue just as surely as one citing the concept DOI (ADR-0042).
+    That is each record's key, the DOI it shows, and its ``alias_dois``: a work
+    citing a Zenodo version DOI has cited the record keyed on its concept just
+    as surely as one citing the concept DOI (ADR-0042 as amended by #52).
+    Suppressed records are included on purpose, for the same reason: a record
+    merged into another is the same artifact. A record's own key wins over
+    another record's alias, and an alias never displaces a shown DOI.
     """
     alias: dict[str, str] = {}
     for key, resolved in records.items():
         alias[key.strip().lower()] = key
+    for key, resolved in records.items():
         doi = normalise_doi(resolved.effective.get("doi"))
         if doi:
             alias.setdefault(doi.lower(), key)
+    for key, resolved in records.items():
+        for other in resolved.effective.get("alias_dois") or []:
+            value = normalise_doi(other)
+            if value:
+                alias.setdefault(value.lower(), key)
     return alias
 
 

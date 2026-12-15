@@ -14,6 +14,8 @@ finding the site shipped with:
 * **product-e2e-05** — link rot is the failure mode the catalogue exists to
   fight, and ``data/state/link-check.json`` was rendered nowhere.
 * **product-e2e-06** — "5 softwares · 2 others": slugs are not English.
+* **#52** — a Zenodo deposit is one record. Its version DOIs stand once, under
+  its DOI, rather than on pages of their own behind a merge banner.
 * **product-e2e-07 / site-08** — the sitemap declares the catalogue's real
   locations. Search and browse were merged into the index (``/``), whose
   pagination is a ``?page=N`` query the island applies over the embedded set, so
@@ -281,3 +283,66 @@ class TestTheSitemap:
 
     def test_the_gallery_stays_out_of_it(self) -> None:
         assert "/dev/" not in read("src", "pages", "sitemap.xml.ts").split("APIRoute")[1]
+
+
+class TestAZenodoDepositIsOneRecord:
+    """#52: a version DOI is one of its concept's ``alias_dois``, not a record.
+
+    The page shows the versions once, quietly, under the DOI: no banner on a
+    page of their own, and not again as ``HasVersion`` related identifiers. The
+    heavy end is check-render's B.9, which reads every built record page.
+    """
+
+    FIXTURE = config.fixtures_dir() / "rendering" / "r-14-many-versions.json"
+
+    def test_the_merge_banner_is_gone(self) -> None:
+        assert not SITE.joinpath("src", "components", "MergedBanner.astro").exists()
+        assert "MergedBanner" not in read("src", "components", "RecordDetail.astro")
+        assert "MergedBanner" not in read("src", "pages", "dev", "components.astro")
+
+    def test_the_versions_stand_under_the_doi(self) -> None:
+        detail = read("src", "components", "RecordDetail.astro")
+        assert "const versions = aliasDoisOf(pkg)" in detail
+        doi_row = detail.index("label: 'DOI'")
+        versions_row = detail.index("label: 'Versions'")
+        assert doi_row < versions_row < detail.index("label: 'Kind'"), (
+            "the versions are the record's other DOIs, so they sit with its DOI"
+        )
+        assert "items: versions" in detail
+
+    def test_a_long_list_folds_behind_its_count(self) -> None:
+        metadata = read("src", "components", "MetadataList.astro")
+        assert "<details" in metadata and "<summary" in metadata
+        assert "FOLD_AFTER" in metadata
+
+    def test_a_version_relation_is_not_shown_twice(self) -> None:
+        record = read("src", "lib", "record.ts")
+        assert "'HasVersion'" in record and "'IsVersionOf'" in record
+        assert "otherRelatedIdentifiersOf(pkg)" in read("src", "components", "RecordDetail.astro")
+
+    def test_a_merged_away_record_names_the_record_it_is_listed_as(self) -> None:
+        detail = read("src", "components", "RecordDetail.astro")
+        assert "label: 'Listed as'" in detail
+        assert "recordPath(target.pkg.name)" in detail
+
+    def test_the_search_finds_a_record_by_a_version_doi(self) -> None:
+        island = read("src", "components", "SearchIsland.astro")
+        search_text = island[island.index("const searchText") : island.index("const rows")]
+        assert "aliasDoisOf(pkg)" in search_text
+
+    def test_the_gallery_folds_forty_eight_versions(self) -> None:
+        fixture = json.loads(self.FIXTURE.read_text(encoding="utf-8"))
+        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        versions = json.loads(extras["alias_dois"])
+        related = json.loads(extras["related_identifiers"])
+        assert len(versions) > 3, "three or fewer never fold"
+        assert {r["identifier"] for r in related if r["relation"] == "HasVersion"} == set(versions), (
+            "the fixture must hold its versions twice over, or it cannot show them shown once"
+        )
+        assert "r-14-many-versions" in read("src", "pages", "dev", "components.astro")
+
+    def test_the_gate_checks_every_built_record_page(self) -> None:
+        gate = read("scripts", "check-render.mjs")
+        assert "B.9" in gate
+        assert "'alias_dois'" in gate
+        assert "r-14-many-versions.json" in gate

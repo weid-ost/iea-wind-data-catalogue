@@ -383,6 +383,54 @@ for (const id of [
   }
 }
 
+// B.9 — a Zenodo deposit is one record (#52). Each version DOI a record holds
+//        stands on its page as a value exactly once — under Versions, not again
+//        as a related identifier — and none of them has a page of its own. A
+//        value is an element whose whole text is the DOI: a source key or a
+//        history note that mentions one is not showing it. The gallery renders
+//        r-14's forty-eight, which must all be there.
+const ZENODO_DOI = /^10\.(?:5281|5072)\/zenodo\.\d+$/i;
+const slugOf = (doi) => `doi-${doi.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+let versionsChecked = 0;
+for (const pkg of recordFiles.map((path) => JSON.parse(read(path)))) {
+  let versions = [];
+  try {
+    versions = JSON.parse(extraOf(pkg, 'alias_dois') ?? '[]');
+  } catch {
+    fail(`record/${pkg.name}/: alias_dois is not a JSON list`);
+  }
+  if (versions.length === 0) continue;
+  const path = join(dist, 'record', pkg.name, 'index.html');
+  if (!existsSync(path)) continue;
+  const page = read(path);
+  for (const version of versions) {
+    versionsChecked += 1;
+    const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const shown = page.match(new RegExp(`>\\s*${escaped}\\s*<`, 'gi'))?.length ?? 0;
+    if (shown !== 1) {
+      fail(`record/${pkg.name}/: the version DOI ${version} appears ${shown} times on the page, not once (#52)`);
+    }
+    // Another repository's version pair (DTU Data's `.v1`) may still be a merged-away
+    // record of its own (ADR-0042); a Zenodo version never is.
+    if (ZENODO_DOI.test(version) && existsSync(join(dist, 'record', slugOf(version)))) {
+      fail(`record/${slugOf(version)}/ exists: the version DOI ${version} is ${pkg.name}'s, not a record (#52)`);
+    }
+  }
+}
+const manyVersions = join(fixturesDir, 'r-14-many-versions.json');
+if (!existsSync(manyVersions)) {
+  fail('data/fixtures/rendering/r-14-many-versions.json is missing — a folded Versions row is then rendered nowhere');
+} else {
+  const pkg = JSON.parse(read(manyVersions)).record;
+  const gallery = join(dist, 'dev', 'components', 'index.html');
+  const rendered = existsSync(gallery) ? read(gallery) : '';
+  for (const version of JSON.parse(extraOf(pkg, 'alias_dois') ?? '[]')) {
+    if (!rendered.includes(version)) {
+      fail(`/dev/components/ does not render r-14's version DOI ${version}`);
+    }
+  }
+}
+
 // ============================================================ verdict
 
 if (failures.length) {
@@ -393,5 +441,6 @@ if (failures.length) {
 console.log(
   `check-render: OK — ${jsonLdBlocks} JSON-LD block(s) parse and cannot break out, ` +
     `${datasetsChecked} dataset(s) typed Dataset, ${EXPECTED_FACETS.length} facets rendered, ` +
-    `${unreadNamed} source(s) not read in full named on /, no unlinkable href`
+    `${unreadNamed} source(s) not read in full named on /, ` +
+    `${versionsChecked} version DOI(s) shown once on their record's page, no unlinkable href`
 );

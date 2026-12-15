@@ -104,12 +104,47 @@ export const relatedIdentifiersOf = (
 ): { relation?: string; identifier: string; identifier_type?: string }[] =>
   jsonExtra(pkg, 'related_identifiers', []);
 
+/**
+ * The record's other DOIs: every version DOI observed for it or declared by it
+ * (#52). A Zenodo deposit is keyed on its concept DOI, and these are the
+ * version DOIs a reader may have cited instead — so they are shown, and
+ * searchable, but never a record of their own.
+ */
+export const aliasDoisOf = (pkg: CkanPackage): string[] => jsonExtra<string[]>(pkg, 'alias_dois', []);
+
+/** A DOI as written anywhere — `https://doi.org/…`, `doi:…`, any case — bare and lower-cased. */
+export const bareDoi = (value: string): string =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)/, '');
+
+/** DataCite's relations between versions of one work. */
+const VERSION_RELATIONS = new Set(['HasVersion', 'IsVersionOf', 'IsNewVersionOf', 'IsPreviousVersionOf']);
+
+/**
+ * The related identifiers worth a line of their own. A version relation that
+ * names the record's own DOI, or one of its versions, is already on the page
+ * as the DOI or under Versions: listing it again as "HasVersion" would show the
+ * same identifier twice.
+ */
+export const otherRelatedIdentifiersOf = (pkg: CkanPackage) => {
+  const own = new Set([extra(pkg, 'doi') ?? '', ...aliasDoisOf(pkg)].filter(Boolean).map(bareDoi));
+  return relatedIdentifiersOf(pkg).filter(
+    (r) => !(VERSION_RELATIONS.has(r.relation ?? '') && own.has(bareDoi(r.identifier)))
+  );
+};
+
 export const isWithdrawn = (pkg: CkanPackage): boolean =>
   extra(pkg, 'lifecycle_state') === 'withdrawn' || boolExtra(pkg, 'withdrawn');
 
 export const isSuppressed = (pkg: CkanPackage): boolean => boolExtra(pkg, 'suppressed');
 
-/** Suppressed by the reconciler: the losing half of a merge (ADR-0041). */
+/**
+ * Suppressed by the reconciler: the losing half of a merge (ADR-0042) — a
+ * dataset version at DTU Data or Mendeley Data folded into the dataset. A Zenodo
+ * version DOI is never one of these: it is one of its concept's `alias_dois`.
+ */
 export const isMergedAway = (pkg: CkanPackage): boolean =>
   isSuppressed(pkg) && Boolean(extra(pkg, 'merged_into'));
 

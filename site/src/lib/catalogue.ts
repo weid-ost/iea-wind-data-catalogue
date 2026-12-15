@@ -42,8 +42,9 @@ let cache: CatalogueEntry[] | undefined;
  *
  * Use this to *build* pages. A record merged away into another still has a
  * page, a URL and a citation — it is retained, never deleted (ADR-0027,
- * ADR-0041) — so the page generator, the sitemap and `byName` all work from
- * here. Use `catalogue()` for anything that *lists* records.
+ * ADR-0042) — so the page generator, the sitemap and `byName` all work from
+ * here. Use `catalogue()` for anything that *lists* records. A Zenodo version
+ * DOI is not a record at all: it is one of its concept's `alias_dois` (#52).
  */
 export async function allEntries(): Promise<CatalogueEntry[]> {
   if (cache) return cache;
@@ -65,12 +66,11 @@ export async function allEntries(): Promise<CatalogueEntry[]> {
  * The records the catalogue *lists*, sorted by publication date, newest first.
  *
  * Suppressed records are excluded. A suppressed record is one the reconciler
- * merged into another — a Zenodo version DOI folded into its concept DOI, a
- * GitHub repository into the Zenodo deposit that releases it. Listing both put
- * the same artifact in the results twice under two DOIs, which is what an IEA
- * Wind board member reported seeing. The merge always intended this ("retained,
- * citable, and out of the listings" — harvest/dedupe.py); the site was the half
- * that never honoured it.
+ * merged into another — a dataset version at DTU Data or Mendeley Data folded into
+ * the dataset — or one a curator took out, for a stated reason. Listing both
+ * halves of a merge put the same artifact in the results twice under two DOIs,
+ * which is what an IEA Wind board member reported seeing. (A Zenodo version DOI
+ * no longer gets that far: it is keyed on its concept DOI on the way in, #52.)
  *
  * Out-of-scope records are excluded too. The catalogue's scope rule (ADR-0043)
  * is that a record must be directly attributed to IEA Wind, cite something in
@@ -116,8 +116,8 @@ export async function byName(name: string): Promise<CatalogueEntry | undefined> 
  *
  * Follows a chain (A merged into B, B later merged into C) to the record that
  * is actually listed, and stops at a cycle or a missing key rather than
- * looping. `undefined` means the catalogue holds no page for it, and the banner
- * falls back to the link the merge stored.
+ * looping. `undefined` means the catalogue holds no page for it, and the page
+ * shows no "Listed as" row: the link the merge stored is still in its links.
  */
 export async function mergedTarget(pkg: CkanPackage): Promise<CatalogueEntry | undefined> {
   const index = new Map<string, CatalogueEntry>();

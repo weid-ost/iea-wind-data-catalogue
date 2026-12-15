@@ -160,11 +160,12 @@ Written as one line; shown pretty here. This is the shape
       { "affiliation": "National Renewable Energy Laboratory",
         "name": "Okafor, Chidi", "orcid": "0000-0001-5109-3700" }
     ],
+    "alias_dois": ["10.5072/zenodo.1234567"],  // SET-VALUED, and accumulates across scrapes:
+                                          // the version DOIs (#52) — the concept is the record
     "doi": "10.5072/zenodo.1234566",
     "extra": {                            // anything the mapping has no field for; never rendered
       "zenodo_concept_recid": "1234566",
-      "zenodo_record_id": 1234567,
-      "zenodo_version_doi": "10.5072/zenodo.1234567"
+      "zenodo_record_id": 1234567
     },
     "iea_task": ["task-43"],              // SET-VALUED: unions on collision
     "keywords": ["lidar", "wind energy", "Østerild", "remote sensing"],
@@ -173,10 +174,6 @@ Written as one line; shown pretty here. This is the shape
     "notes": "<p>Ten-minute statistics from a scanning lidar …</p>",  // sanitize_html'd
     "published_date": "2024-06-01",       // may be year-only; NEVER fabricate a month (cr-02)
     "publisher": "Zenodo",
-    "related_identifiers": [
-      { "identifier": "10.5072/zenodo.1234566",
-        "identifier_type": "DOI", "relation": "IsVersionOf" }
-    ],
     "resource_kind": "dataset",
     "resources": [                        // LINKS, never mirrors
       { "format": "csv", "name": "osterild-lidar-2021.csv",
@@ -233,12 +230,15 @@ Verbatim in content; mapped only in field *names*.
 | `resources` | `list[dict]` | CKAN resource dicts. **Links, never mirrors** |
 | `related_identifiers` | `list[dict]` | **set-valued**; `{relation, identifier, identifier_type}` |
 | `iea_task` | `list[str]` | **set-valued**; group names, when the source states one |
+| `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs (#52): every one observed for it or declared by it (`HasVersion`) |
 | `withdrawn` | `bool` | |
 | `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in |
 
 **Replaced wholesale** on a source-key change. There is no field-level merge of
 successive scrapes: a field the source stops sending disappears from the
-record, because that is what the source now says.
+record, because that is what the source now says. **Except `alias_dois`**, which
+accumulates from every scrape: an older version stays a version of the record
+after Zenodo names a newer one.
 
 When several systems describe one identity (fixture `x-01`), each system's
 block is replaced independently and the blocks compose by the `precedence`
@@ -262,13 +262,14 @@ Zenodo 30, OSTI 40, WDH 50, GitHub 60, `ieawind` 90.
 | `suppressed_reason` | `str` | why, shown on the record page; a curator's `suppressed: true` is refused without one |
 | `pinned` | `bool` | a pinned Tier-3 extraction |
 | `pin_source_key` | `str` | the content hash the pin was made against |
+| `alias_dois` | `list[str]` | **set-valued**; version DOIs that were records before #52, written once by the migration |
 
 **Latest local event wins, per field** — except set-valued fields, which union
 across every annotation.
 
 The set-valued fields are declared once, in
 `harvest.models.SET_VALUED_FIELDS`: `iea_task`, `source_urls`, `keywords`,
-`related_identifiers`, `curator_notes`, `links`.
+`related_identifiers`, `curator_notes`, `links`, `alias_dois`.
 
 ### 3.3 Resolution, in one table
 
@@ -308,6 +309,7 @@ is [[correct-a-record]].
 {
   "extras": [                                   // ALL VALUES ARE STRINGS. Sorted by key.
     { "key": "access_status", "value": "open" },
+    { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },   // the version DOIs; the page's Versions
     { "key": "authors", "value": "[{\"affiliation\":\"Technical University of Denmark\",…}]" },
     { "key": "curator_notes", "value": "[{\"added_at\":\"2026-08-28T09:00:00Z\",\"field\":\"license_id\",…}]" },
     { "key": "doi", "value": "10.5072/zenodo.1234566" },
@@ -322,7 +324,6 @@ is [[correct-a-record]].
     { "key": "provenance", "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},…}" },
     { "key": "published_date", "value": "2024-06-01" },
     { "key": "publisher", "value": "Zenodo" },
-    { "key": "related_identifiers", "value": "[{\"identifier\":\"10.5072/zenodo.1234566\",…}]" },
     { "key": "resource_kind", "value": "dataset" },              // the coarse facet
     { "key": "resource_type", "value": "dataset" },              // the specific type (ADR-0040)
     { "key": "inclusion_basis", "value": "direct" },             // why it is here (ADR-0043)

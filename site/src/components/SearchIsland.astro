@@ -25,6 +25,7 @@ import TextInput from './TextInput.astro';
 import Button from './Button.astro';
 import RecordCard from './RecordCard.astro';
 import {
+  aliasDoisOf,
   extra,
   tasksOf,
   sourceSystemsOf,
@@ -54,6 +55,8 @@ const searchText = (pkg: CkanPackage): string =>
       .join(' '),
     tasksOf(pkg).join(' '),
     extra(pkg, 'doi') ?? '',
+    // A version DOI someone cited finds the record it is a version of (#52).
+    aliasDoisOf(pkg).join(' '),
     plainText(pkg.notes).slice(0, 600),
   ]
     .join(' ')

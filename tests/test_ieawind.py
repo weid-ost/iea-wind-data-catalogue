@@ -474,8 +474,8 @@ class TestIea06MultiTask:
         )
 
     def test_harvest_unions_within_one_run(self) -> None:
-        doi = self.fixture["identity_key"]
         payload = json.loads((FIXTURES / self.fixture["raw"]).read_text(encoding="utf-8"))
+        doi = payload["doi"]  # the version the pages cite (#52)
         pages = {
             page["url"]: (FIXTURES / "raw" / f"iea-06-multi-task-{task}.html").read_text(
                 encoding="utf-8"
@@ -497,6 +497,69 @@ class TestIea06MultiTask:
         assert observations[0].payload["iea_task"] == ["task-43", "task-49"]
         assert len(observations[0].payload["pages"]) == 2
         assert observations[0].source_key == self.fixture["source_key"]
+        assert observations[0].source_id == self.fixture["identity_key"]
+        assert (observations[0].payload["doi"], observations[0].payload["cited_dois"]) == (
+            doi, [doi]
+        )
+
+
+# ---------------------------------------------------------------------------
+# iea-19 (#52) — a concept DOI on one page, its version on another: one record
+# ---------------------------------------------------------------------------
+
+
+class TestIea19ConceptAndVersion:
+    fixture = load("iea-19-concept-and-version")
+    CONCEPT, VERSION = "10.5281/zenodo.4549875", "10.5281/zenodo.11289823"
+    T43, T49 = "https://iea-wind.org/task43/t43-publications/", "https://iea-wind.org/task49/publications/"
+
+    def harvest(self, concept_resolves: bool = True) -> list[RawObservation]:
+        version = json.loads((FIXTURES / "raw" / "iea-06-multi-task.json").read_text("utf-8"))
+        records = {self.VERSION: version["resolution"]}
+        if concept_resolves:
+            records[self.CONCEPT] = json.loads(
+                (FIXTURES / "raw" / "iea-19-concept-and-version-datacite.json").read_text("utf-8")
+            )
+        pages = {self.T43: (FIXTURES / self.fixture["pages"][0]).read_text("utf-8"),
+                 self.T49: (FIXTURES / self.fixture["pages"][1]).read_text("utf-8")}
+        adapter = adapter_for(
+            PageServer(pages), Resolver(datacite=records),
+            task_pages=[{"iea_task": "task-43", "url": self.T43},
+                        {"iea_task": "task-49", "url": self.T49}],
+        )
+        return list(adapter.harvest())
+
+    def test_two_dois_for_one_work_are_one_observation(self) -> None:
+        (raw,) = self.harvest()
+        expected = json.loads((FIXTURES / self.fixture["raw"]).read_text("utf-8"))
+        expected.pop("_invented")
+        assert raw.payload == expected
+        assert (raw.source_id, raw.source_key) == (self.CONCEPT, self.fixture["source_key"])
+        assert raw.discovered_via == ["task-page:task-43", "task-page:task-49"]
+
+    def test_the_record_is_the_concept_and_every_version_is_an_alias(self) -> None:
+        mapped = IeaWindAdapter().map(self.harvest()[0])
+        assert mapped.identity_key == self.fixture["identity_key"] == self.CONCEPT
+        assert mapped.source.model_dump(exclude_none=True) == self.fixture["source"]
+        assert mapped.source.doi == self.CONCEPT
+        assert self.VERSION in mapped.source.alias_dois
+        assert self.CONCEPT not in mapped.source.alias_dois
+
+    def test_the_version_alone_is_keyed_on_the_same_record(self) -> None:
+        """iea-06 cites only the version; it is the same record as this one."""
+        assert load("iea-06-multi-task")["identity_key"] == self.fixture["identity_key"]
+
+    def test_a_concept_that_does_not_resolve_is_still_the_record(self) -> None:
+        """The version's own record names its concept: no second resolution needed.
+
+        The concept DOI cited on the Task 43 page is dropped (iea-05), but the
+        version cited on the Task 49 page is still keyed on it.
+        """
+        (raw,) = self.harvest(concept_resolves=False)
+        mapped = IeaWindAdapter().map(raw)
+        assert (raw.source_id, mapped.identity_key) == (self.CONCEPT, self.CONCEPT)
+        assert mapped.source.alias_dois == [self.VERSION]
+        assert raw.payload["iea_task"] == ["task-49"]
 
 
 # ---------------------------------------------------------------------------

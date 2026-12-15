@@ -427,6 +427,44 @@ class TestX04SetUnion:
         assert resolve(KEY, events_dir=events_dir).local["resource_kind"] == "software"
 
 
+class TestAliasDoisAccumulate:
+    """#52: a record's version DOIs come from every scrape, not the latest one.
+
+    Zenodo names the latest version each time it is read; the version before it
+    is still a version of this record, and a citation of it still finds it.
+    """
+
+    def test_every_version_any_scrape_named_is_kept(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="rev-1", at="2026-01-01T00:00:00Z", title="T",
+               alias_dois=["10.5281/zenodo.1235"])
+        scrape(events_dir, source_key="rev-2", at="2026-02-01T00:00:00Z", title="T",
+               alias_dois=["10.5281/ZENODO.1240"])
+        scrape(events_dir, source_key="k", system="datacite", at="2026-02-02T00:00:00Z",
+               title="T", alias_dois=["10.5281/zenodo.1235", "10.5281/zenodo.1236"])
+        scrape(events_dir, source_key="rev-3", at="2026-03-01T00:00:00Z", title="T")
+
+        resolved = resolve(KEY, events_dir=events_dir)
+        assert resolved.source["alias_dois"] == [
+            "10.5281/zenodo.1235", "10.5281/zenodo.1240", "10.5281/zenodo.1236",
+        ]
+
+    def test_a_migrated_alias_unions_with_the_observed_ones(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="rev-1", at="2026-01-01T00:00:00Z", title="T",
+               alias_dois=["10.5281/zenodo.1235"])
+        annotate(KEY, {"alias_dois": ["10.5281/zenodo.1236", "10.5281/zenodo.1235"]},
+                 actor="migration", events_dir=events_dir, observed_at="2026-01-02T00:00:00Z")
+        resolved = resolve(KEY, events_dir=events_dir)
+        assert resolved.effective["alias_dois"] == ["10.5281/zenodo.1235", "10.5281/zenodo.1236"]
+
+    def test_a_scrape_that_names_no_version_stores_nothing_about_versions(
+        self, events_dir: Path
+    ) -> None:
+        event = scrape(events_dir, source_key="rev-1", at="2026-01-01T00:00:00Z", title="T")
+        assert "alias_dois" not in event.source
+        assert "alias_dois" not in SourceNamespace(title="T").model_dump(exclude_none=True)
+        assert "alias_dois" not in resolve(KEY, events_dir=events_dir).source
+
+
 class TestAnnotatePhantomGuard:
     """annotate() must not silently mint a record for an unharvested identity."""
 

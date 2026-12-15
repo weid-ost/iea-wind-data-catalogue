@@ -19,7 +19,10 @@ URL — and every line carries the unabbreviated ``identity_key`` inside it.
 1. ``scraped`` replaces that *source system's* contribution wholesale. When
    several systems describe one identity (fixture ``x-01``), each system's
    block is replaced independently and the blocks are composed in the
-   precedence order declared in ``sources.yaml``.
+   precedence order declared in ``sources.yaml``. Two things accumulate from
+   every scrape instead: the discovery routes (ADR-0043) and the record's
+   ``alias_dois`` (#52), because neither stops being true when a later scrape
+   does not repeat it.
 2. ``annotated`` sets ``local`` fields, latest event wins per field — except
    for :data:`~harvest.models.SET_VALUED_FIELDS`, which union.
 3. Effective value = source if the source provides one, else local; set-valued
@@ -595,6 +598,10 @@ def resolve(
     # rule should see the strongest claim available (ADR-0043).
     discovered_via: list[str] = []
     routes_by_source: dict[str, list[str]] = {}
+    # Every version DOI any scrape named for this record, not only the latest
+    # scrape's: Zenodo names the latest version, and the one before it does not
+    # stop being a version of this record when a newer one is released (#52).
+    alias_dois: list[str] = []
 
     for event in log_events:
         # "Seen" means seen UPSTREAM. A scrape is an observation of the
@@ -616,6 +623,7 @@ def resolve(
                 reported = routes_by_source.setdefault(system, [])
                 if route not in reported:
                     reported.append(route)
+            alias_dois = _union(alias_dois, event.source.get("alias_dois"))
             by_system[system] = {
                 "source": dict(event.source),
                 "source_key": event.source_key,
@@ -670,6 +678,8 @@ def resolve(
     withdrawn_at = min(withdrawn_by.values()) if withdrawn_by else None
 
     source = _compose_source(by_system, ranks)
+    if alias_dois:
+        source["alias_dois"] = alias_dois
 
     # --- effective view, and the displacement notices it implies -----------
     effective: dict[str, Any] = {}

@@ -23,7 +23,6 @@ import LinkRotNote from '../../components/LinkRotNote.astro';
 import MetadataList from '../../components/MetadataList.astro';
 import Pagination from '../../components/Pagination.astro';
 import Panel from '../../components/Panel.astro';
-import MergedBanner from '../../components/MergedBanner.astro';
 import OutOfScopeBanner from '../../components/OutOfScopeBanner.astro';
 import SuppressedBanner from '../../components/SuppressedBanner.astro';
 import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
@@ -40,7 +39,7 @@ import ThemeToggle from '../../components/ThemeToggle.astro';
 import WithdrawnBanner from '../../components/WithdrawnBanner.astro';
 import Swatches from '../../components/Swatches.astro';
 
-import { catalogue, fixtures } from '../../lib/catalogue';
+import { allEntries, catalogue, fixtures, mergedTarget } from '../../lib/catalogue';
 import { facetsFor } from '../../lib/facets';
 import {
   freshness,
@@ -49,7 +48,15 @@ import {
   type LinkCheck,
   type SourceStatus,
 } from '../../lib/state';
-import { provenanceOf, curatorNotesOf, retractionOf, extra } from '../../lib/record';
+import {
+  aliasDoisOf,
+  curatorNotesOf,
+  extra,
+  isMergedAway,
+  provenanceOf,
+  retractionOf,
+  type CkanPackage,
+} from '../../lib/record';
 import { resourceKinds, typesOfKind } from '../../lib/vocabulary';
 import { recordPath } from '../../lib/url';
 
@@ -60,9 +67,23 @@ const fixtureEntries = await fixtures();
 const real = (await catalogue()).filter((entry) => entry.origin === 'records');
 const byId = new Map(fixtureEntries.map((entry) => [entry.fixtureId!, entry]));
 const pick = (id: string) => byId.get(id)!;
-// Any listed record will do as the merge banner's "listed here as" target: it
-// has a page in whichever mode the site was built, so the link resolves.
-const listedExample = (await catalogue())[0];
+// A record's versions under its DOI (#52): the real record with the most, and
+// r-14's forty-eight, which fold behind their count.
+const versionRows = (pkg: CkanPackage) => {
+  const versions = aliasDoisOf(pkg);
+  return [
+    { field: 'doi', label: 'DOI', value: extra(pkg, 'doi'), mono: true },
+    { field: 'alias_dois', label: 'Versions', items: versions, mono: true, summary: `${versions.length} DOIs` },
+  ];
+};
+const mostVersions = real
+  .filter((entry) => aliasDoisOf(entry.pkg).length > 0)
+  .sort((a, b) => aliasDoisOf(b.pkg).length - aliasDoisOf(a.pkg).length)[0];
+const manyVersions = pick('r-14-many-versions');
+// The record a merged-away one is listed as: a real merge when the build has
+// one, else any listed record, which has a page in either mode.
+const mergedAway = (await allEntries()).find((entry) => isMergedAway(entry.pkg));
+const listedAs = (mergedAway && (await mergedTarget(mergedAway.pkg))) ?? (await catalogue())[0];
 
 const facets = facetsFor(fixtureEntries);
 
@@ -380,41 +401,6 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       </div>
 
       <div class="case">
-        <h3>Merged banner — a version DOI listed under its concept DOI</h3>
-        <p class="secondary">
-          What a visitor sees on a record the reconciler merged away. The page
-          and the URL survive so an existing citation still resolves; only the
-          listing loses it (ADR-0041). The first links to the surviving record's
-          page here, then to it at the source; the second is the fallback when the
-          catalogue holds no page for the surviving record.
-        </p>
-        <div class="stack">
-          <MergedBanner
-            links={[
-              {
-                url: 'https://zenodo.org/doi/10.5281/zenodo.22078127',
-                label: 'Catalogued as 10.5281/zenodo.22078127',
-              },
-            ]}
-            listedAs={
-              listedExample && {
-                href: recordPath(listedExample.pkg.name),
-                title: listedExample.pkg.title,
-              }
-            }
-          />
-          <MergedBanner
-            links={[
-              {
-                url: 'https://zenodo.org/doi/10.5281/zenodo.22078127',
-                label: 'Catalogued as 10.5281/zenodo.22078127',
-              },
-            ]}
-          />
-        </div>
-      </div>
-
-      <div class="case">
         <h3>Suppressed banner — removed from the listings by a curator</h3>
         <p class="secondary">
           What a visitor sees on a record a curator suppressed, as against one
@@ -461,6 +447,36 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
           note sits beside it. Rows with no value are omitted entirely — an
           absent field and an empty one say different things.
         </p>
+      </div>
+
+      <div class="case">
+        <h3>Metadata list — a record's versions under its DOI</h3>
+        <p class="secondary">
+          A Zenodo deposit is one record, keyed on its concept DOI; its version
+          DOIs are its other DOIs (#52). Up to three stand under the DOI; more
+          fold behind their count.
+          {mostVersions && <> The first list is <code>{mostVersions.pkg.name}</code>, the real record with the most.</>}
+          The last is <code>r-14-many-versions</code>.
+        </p>
+        <div class="stack">
+          {mostVersions && <MetadataList rows={versionRows(mostVersions.pkg)} />}
+          <MetadataList rows={versionRows(manyVersions.pkg)} />
+        </div>
+      </div>
+
+      <div class="case">
+        <h3>Metadata list — the record a merged-away record is listed as</h3>
+        <p class="secondary">
+          A dataset version at DTU Data or Mendeley Data, merged into the dataset, keeps
+          its page; the row links to the record the catalogue lists instead.
+          {mergedAway && <> Rendered for <code>{mergedAway.pkg.name}</code>.</>}
+        </p>
+        <MetadataList
+          rows={[
+            { field: 'doi', label: 'DOI', value: mergedAway ? extra(mergedAway.pkg, 'doi') : undefined, mono: true },
+            { label: 'Listed as', value: listedAs?.pkg.title, href: listedAs ? recordPath(listedAs.pkg.name) : undefined },
+          ]}
+        />
       </div>
 
       <div class="case">

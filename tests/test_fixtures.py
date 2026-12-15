@@ -247,6 +247,21 @@ def test_rendering_fixtures_only_cite_reserved_identifiers(path: Path) -> None:
     )
 
 
+
+def test_no_two_rendering_fixtures_share_a_record_name() -> None:
+    """The gallery renders every fixture's record body on one page, and each
+    body's section ids are its record name: two fixtures on one slug give the
+    page duplicate ids, which the a11y gate refuses (r-14 first reused rep-08's)."""
+    names: dict[str, str] = {}
+    for path in rendering_files():
+        fixture = json.loads(path.read_text(encoding="utf-8"))
+        if fixture.get("fixture_kind") != "record":
+            continue
+        name = fixture["record"]["name"]
+        assert name not in names, f"{path.name} and {names[name]} are both {name}"
+        names[name] = path.name
+
+
 CATALOGUE = FIXTURES / "fixtures-catalogue.md"
 
 #: A catalogue table row: `| \`<id>\` | … |`.

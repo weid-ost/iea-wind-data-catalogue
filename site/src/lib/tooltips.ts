@@ -70,17 +70,6 @@ export const hostTip = (host: string): Tip => ({
   body: termDefinition('host'),
 });
 
-/** The banner on a record that was merged away into another. */
-export const mergedTip: Tip = {
-  title: termLabel('merged-record'),
-  body: termDefinition('merged-record'),
-};
-
-export const conceptDoiTip: Tip = {
-  title: termLabel('concept-doi'),
-  body: termDefinition('concept-doi'),
-};
-
 /**
  * A concise scope line per Task. Covers every Task present in the 30 records
  * plus the ones the gallery exercises; anything else falls back to the register

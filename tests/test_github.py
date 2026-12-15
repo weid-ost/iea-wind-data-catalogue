@@ -28,7 +28,6 @@ from harvest.adapters.github import (
     GitHubAdapter,
     ReadLimitReached,
     badge_doi_candidates,
-    concept_doi_of,
     content_bytes,
     exclusion_reason,
     known_repository_paths,
@@ -86,7 +85,11 @@ VERSION_DOI, CONCEPT_DOI = "10.5281/zenodo.15191297", "10.5281/zenodo.15191296"
 
 
 def _zenodo_registry(fake_client: type, concept_resolves: bool = True) -> Any:
-    """A DOI resolver that knows windIO's badge DOI and the concept DOI it is a version of."""
+    """A DOI resolver that knows windIO's badge DOI and the concept DOI it is a version of.
+
+    ``concept_resolves=False`` serves no record for the concept: since #52 the
+    badge DOI's own record names it, and nothing more is asked of the registry.
+    """
 
     class Registry(fake_client):
         def get(self, url: str, **kwargs: Any):
@@ -203,15 +206,14 @@ class TestGh02ZenodoBadge:
         assert fixture["expected_slug"] == "doi-10-5281-zenodo-15191296"
         assert fixture["source"]["doi"] == "10.5281/zenodo.15191296"
 
-    def test_the_version_doi_is_kept_as_a_related_identifier(self) -> None:
+    def test_the_version_doi_is_one_of_the_records_alias_dois(self) -> None:
+        """#52: the badge's version DOI finds the record; it is not a link to another."""
         fixture = fixture_by_id("gh-02-zenodo-badge")
-        assert fixture["source"]["related_identifiers"] == [
-            {
-                "relation": "HasVersion",
-                "identifier": "10.5281/zenodo.15191297",
-                "identifier_type": "DOI",
-            }
-        ]
+        assert fixture["source"]["alias_dois"] == ["10.5281/zenodo.15191297"]
+        assert "related_identifiers" not in fixture["source"] or not any(
+            item["identifier"] == "10.5281/zenodo.15191297"
+            for item in fixture["source"]["related_identifiers"]
+        )
 
     def test_the_doi_is_marked_as_pattern_extracted_not_api(self) -> None:
         fixture = fixture_by_id("gh-02-zenodo-badge")
@@ -285,34 +287,21 @@ class TestGh03StaleBadge:
         }
         assert len(adapter.drop_log) == 0
 
-    def test_a_version_doi_whose_concept_doi_is_dead_keeps_the_version(
-        self, fake_client
-    ) -> None:
-        adapter = GitHubAdapter(doi_client=_zenodo_registry(fake_client, concept_resolves=False))
+    def test_the_badge_dois_own_record_names_the_concept(self, fake_client) -> None:
+        """#52: one resolution, and the canonicaliser reads the record it returned.
+
+        The concept DOI is the identity whether or not the registry is asked
+        about it, as for every other adapter (x-35): a version is never a
+        record of its own because a second request failed.
+        """
+        registry = _zenodo_registry(fake_client, concept_resolves=False)
+        adapter = GitHubAdapter(doi_client=registry)
         outcome = adapter._resolve_badge(
             raw_payload(fixture_by_id("gh-02-zenodo-badge")), "IEAWindSystems/windIO"
         )
-        assert outcome["doi"] == VERSION_DOI
-        assert outcome["dropped_dois"] == [CONCEPT_DOI]
-
-    def test_concept_doi_extraction(self) -> None:
-        payload = {
-            "data": {
-                "attributes": {
-                    "relatedIdentifiers": [
-                        {"relationType": "IsSupplementTo",
-                         "relatedIdentifier": "https://github.com/x/y",
-                         "relatedIdentifierType": "URL"},
-                        {"relationType": "IsVersionOf",
-                         "relatedIdentifier": "10.5281/ZENODO.1",
-                         "relatedIdentifierType": "DOI"},
-                    ]
-                }
-            }
-        }
-        assert concept_doi_of(payload) == "10.5281/zenodo.1"
-        assert concept_doi_of({"data": {"attributes": {}}}) is None
-        assert concept_doi_of(None) is None
+        assert (outcome["doi"], outcome["version_doi"]) == (CONCEPT_DOI, VERSION_DOI)
+        assert outcome["dropped_dois"] == []
+        assert not any(url.endswith(CONCEPT_DOI) for url in registry.calls)
 
 
 class TestGh04Fork:
@@ -523,8 +512,11 @@ class TestTheSourceKey:
         assert source_key_for(payload) == stamp(f"{tag}:{readme_sha}:{digest}", MAPPING_VERSION)
 
     def test_the_mapping_version_was_bumped_for_it(self) -> None:
-        """ADR-0041: without the bump no held record would ever be re-keyed."""
-        assert MAPPING_VERSION == 3
+        """ADR-0041: without the bump no held record would ever be re-keyed.
+
+        3 is #30's key on what the record shows; 4 is #52's ``alias_dois``.
+        """
+        assert MAPPING_VERSION == 4
 
     def test_it_is_stable_across_runs(self) -> None:
         assert source_key_for(self.payload()) == source_key_for(self.payload())

@@ -5,7 +5,11 @@ by design. When Zenodo, DataCite, GitHub and an iea-wind.org citation all
 describe one DOI, all four adapters derive the *same* identity key (the DOI), so
 all four write to one ``data/events/<slug>.jsonl`` and
 :func:`harvest.events.resolve` composes them into one record with four
-``source_urls`` — fixture ``x-01``, no reconciliation code involved.
+``source_urls`` — fixture ``x-01``, no reconciliation code involved. The same
+holds when they describe one Zenodo artifact by different DOIs: every adapter
+keys a version DOI on its concept on entry (:func:`harvest.identity.canonical_doi`,
+#52, fixture ``x-35``), so a version is an alias of the record, never a record
+of its own.
 
 What is left for this module is the harder half: artifacts whose identity keys
 **differ** but which are the same thing.
@@ -125,17 +129,20 @@ PREPRINT_RELATIONS = SUPERSEDED_BY_RELATIONS | SUPERSEDES_RELATIONS
 #:
 #: Zenodo mints a DOI for every version AND a *concept* DOI that always resolves
 #: to the latest — and the catalogue's identity is the concept DOI (``zen-02``).
-#: But DataCite's index carries the **version** DOIs, so a record DataCite found
-#: first was listed under a version DOI while Zenodo listed the same artifact
-#: under its concept: two records, one title, two DOIs. "Perspectives on Wind
-#: Lidar Digitalisation" was the reported case, and there were 24 such pairs.
+#: DataCite's index carries the **version** DOIs, so a record DataCite found
+#: first was once listed under a version DOI while Zenodo listed the same
+#: artifact under its concept: two records, one title, two DOIs. Since #52 no
+#: adapter keys a Zenodo version on its own DOI — the canonicaliser keys it on
+#: the concept its record names, on entry (``x-35``) — and the one-off migration
+#: folded the version records already held into their concepts.
 #:
-#: This is not a fuzzy guess. DataCite *states* ``IsVersionOf``, so the pair
-#: joins automatically and the concept DOI — the one worth citing — is the
-#: primary. The version DOI is suppressed, not deleted: still at its own URL,
-#: still citable, linked from the primary, and the merge annotation records what
-#: was merged and on what evidence, so it can always be shown or undone
-#: (ADR-0041, fixture ``x-12``).
+#: The pair is kept for what the canonicaliser does not see: the version pairs
+#: other repositories state (figshare's ``.v1``, Mendeley Data's ``.1``), and a
+#: Zenodo version whose record names no concept. DataCite *states*
+#: ``IsVersionOf``, so the pair joins automatically and the concept DOI — the
+#: one worth citing — is the primary. The version is suppressed, not deleted:
+#: still at its own URL, linked from the primary, and the merge annotation
+#: records what was merged and on what evidence (ADR-0042, fixture ``x-12``).
 VERSION_OF_RELATIONS = frozenset({"isversionof"})
 
 #: The inverse, declared from the concept's side.

@@ -11,7 +11,7 @@
   "expected_slug": "doi-10-5281-zenodo-15191296",
   "source_system": "github",
   "source_id": "IEAWindSystems/windIO",
-  "source_key": "2.1.1:0df51146cf8562b57388c9a38ebf86396600aee5:429ee593feb12ce9~m3",
+  "source_key": "2.1.1:0df51146cf8562b57388c9a38ebf86396600aee5:429ee593feb12ce9~m4",
   "expected_included": true,
   "source": {
     "title": "IEAWindSystems/windIO",
@@ -42,12 +42,9 @@
         "format": "release"
       }
     ],
-    "related_identifiers": [
-      {
-        "relation": "HasVersion",
-        "identifier": "10.5281/zenodo.15191297",
-        "identifier_type": "DOI"
-      }
+    "related_identifiers": [],
+    "alias_dois": [
+      "10.5281/zenodo.15191297"
     ],
     "iea_task": [
       "task-37"

@@ -35,9 +35,9 @@ Identity
     out of the event log: ``source.*`` is replaced wholesale per scrape and
     ``first_seen`` comes from the first event.
 
-    The version DOI is not thrown away — it is carried in
-    ``source.extra.zenodo_version_doi`` and as an ``IsVersionOf`` entry in
-    ``source.related_identifiers``.
+    The version DOI is not thrown away: it is one of the record's
+    ``alias_dois`` (:func:`harvest.identity.canonical_doi`, ADR-0042 as amended
+    by #52), which is how a search or a citation by it finds the record.
 
 robots.txt
     ``https://zenodo.org/robots.txt`` carries ``Disallow: /api``. That directive
@@ -82,7 +82,7 @@ from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
 from harvest.doi import normalise_doi
 from harvest.http import HarvestClient
-from harvest.identity import identity_key
+from harvest.identity import canonical_doi, identity_key
 from harvest.licenses import map_license
 from harvest.models import (
     Author,
@@ -107,7 +107,9 @@ log = logging.getLogger(__name__)
 #:
 #: 2 — preserve ``metadata.resource_type`` as ``extra.zenodo_resource_type``.
 #: 3 — record the discovery route as ``discovered_via`` (ADR-0043).
-MAPPING_VERSION = 3
+#: 4 — the version DOI is one of the record's ``alias_dois`` (#52), not an
+#:     ``IsVersionOf`` entry naming the record's own DOI, nor ``extra.zenodo_version_doi``.
+MAPPING_VERSION = 4
 
 #: A Zenodo DOI. The numeric suffix IS the record id, so a DOI another source
 #: gave us is enough to ask Zenodo about the record — no search, one GET.
@@ -276,14 +278,9 @@ def _authors(creators: Any) -> list[Author]:
     return authors
 
 
-def _related_identifiers(metadata: dict[str, Any], concept_doi: str | None,
-                         version_doi: str | None) -> list[dict[str, Any]]:
-    """``IsVersionOf`` the concept, then whatever the source states, verbatim."""
+def _related_identifiers(metadata: dict[str, Any]) -> list[dict[str, Any]]:
+    """What the source states, verbatim. The version DOI is an alias, not a relation (#52)."""
     related: list[dict[str, Any]] = []
-    if concept_doi and version_doi and concept_doi != version_doi:
-        related.append(
-            {"relation": "IsVersionOf", "identifier": concept_doi, "identifier_type": "DOI"}
-        )
     for entry in metadata.get("related_identifiers") or []:
         if not isinstance(entry, dict) or not entry.get("identifier"):
             continue
@@ -601,11 +598,10 @@ class ZenodoAdapter(Adapter):
         """Fetch known-but-unscraped Zenodo records, one request each.
 
         Each observation carries ``identity_override``: the artifact is enriched
-        under the identity the catalogue already lists it by. Re-keying it to
-        Zenodo's concept DOI would mint a *second* record for one artifact,
-        because DataCite hands out version DOIs (ADR-0041). Collapsing a version
-        DOI onto its concept is a merge, and merges belong to the reconciler,
-        which now joins on ``IsVersionOf`` and records its evidence.
+        under the identity the catalogue already lists it by. For a Zenodo DOI
+        that identity is the concept DOI, which is also what :meth:`map` derives,
+        because every adapter keys a version DOI on its concept (#52). The
+        override goes when a describe step replaces this backfill (#53).
         """
         client = self._ensure_client()
         for identity, record_id in self.zenodo_dois_to_backfill(events_dir):
@@ -670,9 +666,9 @@ class ZenodoAdapter(Adapter):
         metadata = payload.get("metadata") or {}
         withdrawn = self.is_tombstone(payload)
 
-        version_doi = normalise_doi(payload.get("doi") or metadata.get("doi"))
-        concept_doi = normalise_doi(payload.get("conceptdoi"))
-        doi = concept_doi or version_doi
+        # zen-02: the concept DOI, and the version this payload is, as its alias.
+        canonical = canonical_doi(payload.get("doi") or metadata.get("doi"), payload)
+        doi = canonical.doi
 
         landing = (payload.get("links") or {}).get("self_html") or raw.url
         title = metadata.get("title") or payload.get("title")
@@ -712,8 +708,6 @@ class ZenodoAdapter(Adapter):
             extra["zenodo_record_id"] = payload["id"]
         if payload.get("conceptrecid") is not None:
             extra["zenodo_concept_recid"] = payload["conceptrecid"]
-        if version_doi:
-            extra["zenodo_version_doi"] = version_doi
         resource_type = metadata.get("resource_type")
         if isinstance(resource_type, dict) and resource_type:
             # VERBATIM, and the most specific classification signal any source
@@ -752,7 +746,8 @@ class ZenodoAdapter(Adapter):
             container=_container(metadata),
             keywords=[str(word) for word in metadata.get("keywords") or []],
             resources=resources,
-            related_identifiers=_related_identifiers(metadata, concept_doi, version_doi),
+            related_identifiers=_related_identifiers(metadata),
+            alias_dois=list(canonical.aliases) or None,
             iea_task=tasks,
             withdrawn=withdrawn,
             extra=extra,

@@ -34,6 +34,10 @@
         "value": "open"
       },
       {
+        "key": "alias_dois",
+        "value": "[\"10.5072/zenodo.1234567\"]"
+      },
+      {
         "key": "authors",
         "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Müller, Søren Ø.\",\"orcid\":\"0000-0002-1825-0097\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Okafor, Chidi\",\"orcid\":\"0000-0001-5109-3700\"}]"
       },
@@ -94,10 +98,6 @@
         "value": "Zenodo"
       },
       {
-        "key": "related_identifiers",
-        "value": "[{\"identifier\":\"10.5072/zenodo.1234566\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
-      },
-      {
         "key": "resource_kind",
         "value": "dataset"
       },
@@ -111,7 +111,7 @@
       },
       {
         "key": "source_key",
-        "value": "3~m3"
+        "value": "3~m4"
       },
       {
         "key": "source_system",

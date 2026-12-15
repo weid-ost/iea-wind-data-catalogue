@@ -133,7 +133,7 @@ tabulated in [[ckan-promotion-path]] §11.
 
 - [[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]] — `vocabulary.yaml`, kind › type, IEA Wind's own publication types
 - [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]] — mapping versions and the Zenodo DOI backfill
-- [[adr-0042-the-concept-doi-is-the-record]] — version DOIs merge into the concept, and are kept
+- [[adr-0042-the-concept-doi-is-the-record]] — the concept DOI is the record: a Zenodo version DOI is keyed on it and is one of its `alias_dois` (amended, #52); other repositories' versions merge into it and are kept
 - [[adr-0043-what-belongs-in-the-catalogue]] — attributed to IEA Wind, or citing/cited by something that is
 
 ### The site

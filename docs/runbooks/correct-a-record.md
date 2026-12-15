@@ -356,10 +356,13 @@ PY
 ## 6. Two records that are one artifact
 
 Most of this solves itself: four sources describing one DOI derive one identity
-key and compose into one record with four `source_url`s (fixture `x-01`). What
-needs a decision is a pair whose identity **keys differ** — a Zenodo software
-record and its GitHub repository, an OSTI deposit of an already-published
-article, a preprint and its published version.
+key and compose into one record with four `source_url`s (fixture `x-01`). So do
+a Zenodo deposit's DOIs: a version DOI is keyed on its concept on the way in, and
+is one of the record's `alias_dois` (#52, fixture `x-35`), so there is no version
+record to merge. What needs a decision is a pair whose identity **keys differ** —
+a Zenodo software record and its GitHub repository, an OSTI deposit of an
+already-published article, a preprint and its published version, a 4TU dataset
+and its `.v1`.
 
 ```sh
 uv run python -m harvest dedupe            # propose; writes data/state/merge-proposals.json
@@ -374,7 +377,8 @@ records each as two `annotated` events with `actor: reconcile`:
 - the **primary** gains the other's `source_urls` and a `local.links` entry, so
   one record carries every way in;
 - the **secondary** gains `local.suppressed: true` — **retained, citable, out of
-  the listings.** A merge is a suppression, never a deletion (ADR-0027).
+  the listings.** A merge is a suppression, never a deletion (ADR-0027). Its
+  page names the record it is listed as, in a "Listed as" row.
 
 Re-running `--apply` changes nothing; the merge is already in the log. To
 reverse one, append the opposite annotation — never delete the events.
