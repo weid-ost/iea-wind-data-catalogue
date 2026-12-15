@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Offshore Renewable Energy Catapult, Blyth, Northumberland (United Kingdom)\",\"family\":\"Smart\",\"given\":\"Gavin\",\"name\":\"Smart, Gavin\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Smith\",\"given\":\"Aaron\",\"name\":\"Smith, Aaron\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Warner\",\"given\":\"Ethan\",\"name\":\"Warner, Ethan\"},{\"affiliation\":\"SINTEF Energy Research, Trondheim (Norway)\",\"family\":\"Sperstad\",\"given\":\"Iver\",\"name\":\"Sperstad, Iver\"},{\"affiliation\":\"Ecofys, Utrecht (Netherlands). TKI Wind Op Zee\",\"family\":\"Prinsen\",\"given\":\"Bob\",\"name\":\"Prinsen, Bob\"},{\"affiliation\":\"European Commission Joint Research Centre (JRC), Brussels (Belgium)\",\"family\":\"Lacal-Arantegui\",\"given\":\"Roberto\",\"name\":\"Lacal-Arantegui, Roberto\"}]"
     },

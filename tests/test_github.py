@@ -385,6 +385,55 @@ class TestGh06NoLicense:
         assert mapped.source.license_raw == "NOASSERTION"   # flagged by the gate
 
 
+class TestAccessComesFromTheLicence:
+    """#55: a repository's access is its licence, never its being public.
+
+    The adapter states no access at all; the record is materialised with one
+    (``harvest.access``), so the rule reaches every repository already held.
+    """
+
+    def materialised(self, fixture_id: str, events_dir: Path, records_dir: Path) -> dict:
+        fixture = fixture_by_id(fixture_id)
+        adapter = GitHubAdapter(events_directory=events_dir)
+        run_adapter(_StaticAdapter(adapter, [observation(fixture)]),
+                    max_changes=5, events_dir=events_dir)
+        materialize_all(events_dir, records_dir, validate=False)
+        package = json.loads(
+            (records_dir / f"{fixture['expected_slug']}.json").read_text(encoding="utf-8")
+        )
+        return {extra["key"]: extra["value"] for extra in package["extras"]}
+
+    def test_the_adapter_states_no_access(self) -> None:
+        for fixture in ALL:
+            if fixture.get("fixture_kind") != "source_namespace":
+                continue
+            assert "access_status" not in fixture["source"], fixture["fixture_id"]
+            assert "access_status" not in GitHubAdapter().map(observation(fixture)).provenance
+
+    def test_an_mit_licence_reads_open_with_the_licence_as_its_basis(
+        self, events_dir: Path, records_dir: Path
+    ) -> None:
+        assert raw_payload(fixture_by_id("gh-05-archived"))["repository"]["license"]["spdx_id"] == "MIT"
+        extras = self.materialised("gh-05-archived", events_dir, records_dir)
+        assert extras["access_status"] == "open"
+        assert extras["access_basis"] == (
+            "Derived by the catalogue from the licence: GitHub gives the repository's licence "
+            "as MIT License, which is an open licence, so anyone may read the work."
+        )
+        assert json.loads(extras["provenance"])["access_status"] == {
+            "extraction_method": "pattern", "source_system": "github"
+        }
+
+    def test_no_licence_reads_not_stated_although_the_repository_is_public(
+        self, events_dir: Path, records_dir: Path
+    ) -> None:
+        assert raw_payload(fixture_by_id("gh-06-no-license"))["repository"]["private"] is False
+        extras = self.materialised("gh-06-no-license", events_dir, records_dir)
+        assert extras["access_status"] == "unknown"
+        assert extras["access_basis"].startswith("GitHub states no licence for this repository")
+        assert "access_status" not in json.loads(extras["provenance"])
+
+
 class TestGh07Renamed:
     """The redirect is followed and the identity key survives it."""
 

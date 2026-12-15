@@ -13,8 +13,12 @@
   "record": {
     "extras": [
       {
+        "key": "access_basis",
+        "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      },
+      {
         "key": "access_status",
-        "value": "open"
+        "value": "unknown"
       },
       {
         "key": "first_seen",
@@ -113,8 +117,12 @@
     "ieawind-task43-tools-wra-standard": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
         },
         {
           "key": "first_seen",

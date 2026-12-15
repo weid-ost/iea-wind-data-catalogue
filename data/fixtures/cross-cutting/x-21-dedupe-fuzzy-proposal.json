@@ -15,6 +15,10 @@
   "record": {
     "extras": [
       {
+        "key": "access_basis",
+        "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+      },
+      {
         "key": "access_status",
         "value": "open"
       },
@@ -64,7 +68,7 @@
       },
       {
         "key": "provenance",
-        "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
       },
       {
         "key": "published_date",
@@ -127,6 +131,10 @@
     "doi-10-11583-dtu-6000007": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
@@ -176,7 +184,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
         },
         {
           "key": "published_date",
@@ -238,6 +246,10 @@
     "doi-10-5281-zenodo-6000006": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Stated by Zenodo, the repository that holds the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
@@ -287,7 +299,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
         },
         {
           "key": "published_date",
@@ -366,6 +378,10 @@
     "doi-10-11583-dtu-6000007": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
@@ -415,7 +431,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
         },
         {
           "key": "published_date",
@@ -477,6 +493,10 @@
     "doi-10-5281-zenodo-6000006": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Stated by Zenodo, the repository that holds the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
@@ -526,7 +546,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
         },
         {
           "key": "published_date",

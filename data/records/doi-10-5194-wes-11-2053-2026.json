@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Technical University of Denmark (Kongens Lyngby, Denmark); Cowi (Kongens Lyngby, Denmark)\",\"family\":\"Pedersen\",\"given\":\"Mads Greve\",\"name\":\"Pedersen, Mads Greve\",\"orcid\":\"0000-0003-1061-8923\"},{\"family\":\"Rinker\",\"given\":\"Jennifer Marie\",\"name\":\"Rinker, Jennifer Marie\"},{\"family\":\"Alcover\",\"given\":\"Isaac Farreras\",\"name\":\"Alcover, Isaac Farreras\"},{\"family\":\"Høgsberg\",\"given\":\"Jan\",\"name\":\"Høgsberg, Jan\",\"orcid\":\"0000-0002-1098-3245\"}]"
     },

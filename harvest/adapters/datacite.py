@@ -84,6 +84,11 @@ Watch for
     * A rights string with no SPDX identifier and no recognised text is
       ``notspecified`` AND flagged by ``license_mapped: false``, never silently
       dropped (``dc-09``). An open licence is never inferred.
+    * No ``access_status``. The rights list is kept verbatim in
+      ``source.extra["rights_list"]``, and :mod:`harvest.access` reads the
+      access it states (``info:eu-repo/semantics`` or COAR terms, or "Open
+      Access" in words) and the licence when the record is materialised, so
+      a better reading reaches every record without a re-harvest (#55).
     * ``resourceTypeGeneral: "Other"`` is left for later classification: the
       deterministic mapping yields ``other`` and the whole ``types`` block is
       retained verbatim in ``source.extra["datacite_types"]`` so a classifier
@@ -210,16 +215,6 @@ _FREE_TEXT_HINTS: tuple[tuple[str, str], ...] = (
     ("dataset", "dataset"),
     ("model", "model"),
 )
-
-#: ``info:eu-repo/semantics/*`` is the only access vocabulary DataCite carries.
-#: Anything else leaves ``access_status`` unset — access is never inferred from
-#: the licence.
-_EU_REPO_ACCESS: dict[str, str] = {
-    "openaccess": "open",
-    "closedaccess": "restricted",
-    "restrictedaccess": "restricted",
-    "embargoedaccess": "embargoed",
-}
 
 #: "IEA Wind [TCP] Task 49", "IEA-Wind Task 25/63". The "IEA Wind" adjacency is
 #: required: a bare "Task 4" in a title means nothing.
@@ -572,7 +567,6 @@ class DataCiteAdapter(Adapter):
 
         keywords = self._keywords(attributes)
         related = self._related_identifiers(attributes)
-        access_status = self._access_status(attributes)
         container_block = attributes.get("container")
         if not isinstance(container_block, dict):
             container_block = {}
@@ -598,6 +592,8 @@ class DataCiteAdapter(Adapter):
         if attributes.get("identifiers"):
             extra["datacite_identifiers"] = attributes["identifiers"]
         if attributes.get("rightsList"):
+            # Verbatim: the licence and any access statement are both read from
+            # it when the record is materialised (harvest.access, #55).
             extra["rights_list"] = attributes["rightsList"]
         if alternate_titles:
             extra["alternate_titles"] = alternate_titles
@@ -619,7 +615,6 @@ class DataCiteAdapter(Adapter):
             license_raw=license_raw,
             license_id=license_id,
             resource_kind=resource_kind,
-            access_status=access_status,
             container=container,
             keywords=keywords,
             resources=self._resources(attributes),
@@ -651,8 +646,6 @@ class DataCiteAdapter(Adapter):
             provenance["license_id"] = pattern
         if resource_kind:
             provenance["resource_kind"] = FieldProvenance(extraction_method=kind_method)
-        if access_status:
-            provenance["access_status"] = pattern
 
         return MappedObservation(
             identity_key=identity_key(
@@ -877,21 +870,6 @@ class DataCiteAdapter(Adapter):
             if item not in related:
                 related.append(item)
         return related
-
-    @staticmethod
-    def _access_status(attributes: dict[str, Any]) -> str | None:
-        """``info:eu-repo/semantics/*`` only. Access is never inferred."""
-        for entry in _as_list(attributes.get("rightsList")):
-            if not isinstance(entry, dict):
-                continue
-            for value in (entry.get("rights"), entry.get("rightsUri")):
-                text = str(value or "").strip().lower()
-                if "info:eu-repo/semantics/" not in text:
-                    continue
-                token = text.rsplit("/", 1)[-1]
-                if token in _EU_REPO_ACCESS:
-                    return _EU_REPO_ACCESS[token]
-        return None
 
     @staticmethod
     def _resources(attributes: dict[str, Any]) -> list[dict[str, str]]:

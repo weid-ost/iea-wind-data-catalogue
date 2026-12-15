@@ -19,10 +19,15 @@ annotations:
   # we do. If the source ever starts providing resource_kind, the SOURCE WINS,
   # this value stays in the log forever, and a displacement notice appears in
   # the run report. That is the design, not a bug.
+  #
+  # A repository's access comes from the licence GitHub detects (#55): an open
+  # one makes it open with no annotation at all. A curator's access_status is
+  # for what GitHub could not read, here a licence file it did not recognise;
+  # the record page then says a curator set it.
   - local:
       resource_kind: "software"
       access_status: "open"
-    note: "GitHub does not type repositories; open by observation of the licence file"
+    note: "GitHub does not type repositories, and detects no licence; the LICENSE file is MIT"
     observed_at: "2026-08-28T10:00:00Z"
 
   # §3.1 — task attribution, set-valued as always.

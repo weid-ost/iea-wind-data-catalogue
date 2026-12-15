@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"DTU Wind Energy, Risø, Denmark\",\"family\":\"Giebel\",\"given\":\"G.\",\"name\":\"Giebel, G.\"},{\"affiliation\":\"PNNL, Richland (WA), USA\",\"family\":\"Shaw\",\"given\":\"W.\",\"name\":\"Shaw, W.\"},{\"affiliation\":\"DWD, Offenbach, Germany\",\"family\":\"Frank\",\"given\":\"H.\",\"name\":\"Frank, H.\"},{\"affiliation\":\"NREL, Golden (CO), USA\",\"family\":\"Draxl\",\"given\":\"C.\",\"name\":\"Draxl, C.\"},{\"affiliation\":\"UL Services Group LLC, Troy, USA\",\"family\":\"Zack\",\"given\":\"J.\",\"name\":\"Zack, J.\"},{\"affiliation\":\"DTU Management, Lyngby, Denmark\",\"family\":\"Pinson\",\"given\":\"P.\",\"name\":\"Pinson, P.\"},{\"affiliation\":\"WEPROG, Assens, Denmark\",\"family\":\"Möhrlen\",\"given\":\"C.\",\"name\":\"Möhrlen, C.\"},{\"affiliation\":\"MINES ParisTech, Sophia Antipolis, France\",\"family\":\"Kariniotakis\",\"given\":\"G.\",\"name\":\"Kariniotakis, G.\"},{\"affiliation\":\"INESC TEC, Porto, Portugal\",\"family\":\"Bessa\",\"given\":\"R.\",\"name\":\"Bessa, R.\"}]"
     },

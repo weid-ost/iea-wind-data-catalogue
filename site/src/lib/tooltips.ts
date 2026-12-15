@@ -52,10 +52,14 @@ export const resourceTypeTip = (type: string): Tip => {
   };
 };
 
-export const availabilityTip = (status: string): Tip => ({
-  title: `Availability: ${statusLabel(status) || statusLabel('unknown')}`,
-  body: statusDefinition(status) || statusDefinition('unknown'),
-});
+/** The definition, then the record's own basis for it (`extras.access_basis`, #55). */
+export const availabilityTip = (status: string, basis?: string): Tip => {
+  const definition = statusDefinition(status) || statusDefinition('unknown');
+  return {
+    title: `Availability: ${statusLabel(status) || statusLabel('unknown')}`,
+    body: basis ? `${definition} ${basis}` : definition,
+  };
+};
 
 export const sourceTip = (system: string): Tip => ({
   title: `${termLabel('source')}: ${sourceLabel(system)}`,

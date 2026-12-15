@@ -107,6 +107,15 @@ Licensing
     licence GitHub detected but could not name — maps to ``notspecified`` with
     ``license_mapped: false``, so the run report flags it.
 
+Access
+    **From the licence, never from being public** (#55). The adapter states no
+    ``access_status``: a public repository can be read, but being readable is
+    not a licence to use, and every repository the harvest can see is public.
+    :mod:`harvest.access` reads the licence when the record is materialised: a
+    licence ``harvest.licenses`` marks open makes the record "open", with the
+    licence as its basis, and no licence (or one that is not open) leaves it
+    "Not stated" (``gh-05``, ``gh-06``).
+
 Granularity
     **One record per repository** (``gh-09``). A monorepo holding several
     distinct artifacts becomes one record. That is a documented v1 limitation,
@@ -949,7 +958,6 @@ class GitHubAdapter(Adapter):
             license_raw=license_raw,
             license_id=license_id,
             resource_kind="software",
-            access_status="open" if repository.get("private") is False else "unknown",
             keywords=list(repository.get("topics") or []),
             resources=resources,
             alias_dois=[version_doi] if version_doi else None,

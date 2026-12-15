@@ -41,7 +41,7 @@ Three things follow, and they are the whole runbook:
 | attribute a record to another task | `local.iea_task` | set-valued | **union** — a later Zenodo community adding Task 43 never erases your Task 49 |
 | say the upstream licence is wrong | `local.curator_notes` | set-valued | union; the wrong upstream value is still displayed verbatim, note beside it |
 | type a record the source did not type | `local.resource_kind` | scalar | **the source displaces you** if it ever starts providing it, with a notice |
-| state availability the source did not | `local.access_status` | scalar | as above |
+| state availability no source states | `local.access_status` | scalar | **the repository or the DOI registry displaces you** if either states it, with a notice; you outrank an access the catalogue only derived from an open licence, and the record page says a curator set it (#55) |
 | add a related link | `local.links` | set-valued | union |
 | add a discovery URL | `local.source_urls` | set-valued | union |
 | hide a noise record from listings | `local.suppressed` | scalar | latest local event wins; the record is **retained** |

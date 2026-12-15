@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Univ. of Oldenburg (Germany)\",\"family\":\"Kuhn\",\"given\":\"Martin\",\"name\":\"Kuhn, Martin\"},{\"affiliation\":\"Univ. of Oldenburg (Germany)\",\"family\":\"Trabucchi\",\"given\":\"Davide\",\"name\":\"Trabucchi, Davide\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States). National Wind Technology Center\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark). Wind Energy Department\",\"family\":\"Courtney\",\"given\":\"Mike\",\"name\":\"Courtney, Mike\"},{\"affiliation\":\"Univ. of Stuttgart (Germany)\",\"family\":\"Rettenmeier\",\"given\":\"Andreas\",\"name\":\"Rettenmeier, Andreas\"}]"
     },

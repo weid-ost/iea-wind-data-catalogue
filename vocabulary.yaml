@@ -285,19 +285,30 @@ resource_types:
 
 # ---------------------------------------------------------------------------
 # Availability. What stands between a reader and the files.
+#
+# Derived when a record is materialised, from the strongest evidence it carries
+# (harvest/access.py, ADR-0041 §3 as amended by #55): the repository that holds
+# the work, then the DOI registry, then a curator, then an open licence stated
+# for the work. Every record says which, in one sentence beside the value, and
+# the sentences use the terms "repository", "DOI registry", "curator" and "open
+# licence" defined under `terms` below. Nothing is ever inferred to be
+# restricted.
 # ---------------------------------------------------------------------------
 access_statuses:
   - name: open
     label: Open access
     definition: >-
-      Freely accessible — no account, request or embargo stands between you and
-      the files.
+      Anyone can read it: no account, request or embargo stands between you and
+      the files. The repository that holds the work or its DOI registry says
+      so, or a curator does, or the work carries an open licence, from which
+      the catalogue derives it. The record says which.
 
   - name: restricted
     label: Restricted
     definition: >-
       Access is limited: it may need a request, an approval, or membership at
-      the source.
+      the source. Only a repository, a DOI registry or a curator saying so makes
+      a record restricted; the catalogue never infers it.
 
   - name: registration-required
     label: Registration required
@@ -316,14 +327,17 @@ access_statuses:
       Only the metadata is published. The files themselves are not available,
       here or at the source.
 
+  # The value stays `unknown`, so the facet's links keep working; what a reader
+  # sees is "Not stated" (#3 asked what "Access unknown" meant).
   - name: unknown
-    label: Access unknown
+    label: Not stated
     definition: >-
-      The source does not state the access conditions, so the catalogue does not
-      assume them. It does not mean the record is closed — only that nobody has
-      said. Where a source states access elsewhere (Zenodo does; DataCite's copy
-      of the same record does not) the catalogue goes and asks, so this bucket
-      should keep shrinking.
+      No repository or DOI registry states the access conditions, and the
+      catalogue cannot derive them from an open licence. It does not mean the
+      work is closed, only that nothing says; the catalogue never assumes access
+      a source has not stated. A public GitHub repository with no open licence
+      is "Not stated" too: anyone can see it, but being public is not a licence
+      to use it.
 
 # ---------------------------------------------------------------------------
 # The rest of the vocabulary a reader meets: on a record page, and in the
@@ -371,6 +385,51 @@ terms:
       extracted it from a web page — those are marked on the record, and no
       identifier is ever accepted from a model without resolving it against
       DataCite or Crossref first.
+
+  - name: access-basis
+    label: Access basis
+    definition: >-
+      The sentence beside a record's availability that says what it rests on:
+      the repository or DOI registry that states it, the curator who set it,
+      the open licence the catalogue derived it from, or what was looked at
+      when nothing states it.
+
+  - name: repository
+    label: Repository
+    definition: >-
+      The service that holds a work and serves its files: Zenodo, OSTI or the
+      Wind Data Hub. When it states the access conditions, that is the
+      strongest evidence of access the catalogue has, and it comes first.
+      GitHub holds code, but a repository being public there is not a statement
+      of access; its licence is.
+
+  - name: doi-registry
+    label: DOI registry
+    definition: >-
+      The agency that registered a DOI and keeps its metadata: DataCite for most
+      data and software, Crossref for most published articles. A registry
+      describes the work but does not hold it, so its statement of access comes
+      after the repository's.
+
+  - name: curator
+    label: Curator
+    definition: >-
+      A person who looks after this catalogue. A curator can add to a record (a
+      Task, a note, a link, or an access status no source states) but never
+      edits what a source stated: where a source states a value, the source's
+      value is the one shown.
+
+  - name: open-licence
+    label: Open licence
+    definition: >-
+      A licence that lets anyone read, use and share the work, such as Creative
+      Commons Attribution, CC0, MIT or Apache 2.0; the catalogue's licence
+      register marks which licences are open. A licence that forbids commercial
+      use or derivatives is not open. When no repository or DOI registry states
+      the access conditions, an open licence stated for the work makes it open
+      access, and the record says the catalogue derived it. A Crossref licence
+      counts only if it covers the published version from the day of
+      publication.
 
   - name: concept-doi
     label: Concept DOI

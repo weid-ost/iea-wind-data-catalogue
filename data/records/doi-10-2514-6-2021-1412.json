@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Technical University of Denmark\",\"family\":\"McWilliam\",\"given\":\"Michael K.\",\"name\":\"McWilliam, Michael K.\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Zahle\",\"given\":\"Frederik\",\"name\":\"Zahle, Frederik\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Dykes\",\"given\":\"Katherine\",\"name\":\"Dykes, Katherine\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Bortolotti\",\"given\":\"Pietro\",\"name\":\"Bortolotti, Pietro\"},{\"affiliation\":\"Brigham Young University\",\"family\":\"Ning\",\"given\":\"Andrew\",\"name\":\"Ning, Andrew\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Gaertner\",\"given\":\"Evan\",\"name\":\"Gaertner, Evan\"},{\"affiliation\":\"University of Bristol\",\"family\":\"Macquart\",\"given\":\"Terence\",\"name\":\"Macquart, Terence\"},{\"affiliation\":\"SINTEF\",\"family\":\"Merz\",\"given\":\"Karl\",\"name\":\"Merz, Karl\"},{\"affiliation\":\"National Renewable Energy Centre\",\"family\":\"Ruiz\",\"given\":\"Ainara I.\",\"name\":\"Ruiz, Ainara I.\"}]"
     },

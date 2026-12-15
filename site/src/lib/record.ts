@@ -20,7 +20,7 @@ import {
 export type Extras = Record<string, string>;
 
 export interface Provenance {
-  extraction_method: 'api' | 'pattern' | 'llm';
+  extraction_method: 'api' | 'pattern' | 'llm' | 'curator';
   /** A single-valued field: the system whose value the record shows (#54). */
   source_system?: string;
   /** A set-valued field: every system that contributed to it, best ranked first (#54). */

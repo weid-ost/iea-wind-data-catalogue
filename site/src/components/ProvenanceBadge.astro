@@ -21,11 +21,24 @@ interface Props {
 const { field, provenance } = Astro.props;
 const method = provenance.extraction_method;
 
-const TONE = { api: 'api', pattern: 'pattern', llm: 'llm' } as const;
-const ICON = { api: '⟐', pattern: '⌗', llm: '◈' } as const;
-const LABEL = { api: 'from API', pattern: 'pattern-matched', llm: 'machine-inferred' } as const;
+// `curator`: a value a curator set where no source states one, such as an
+// access status (harvest/access.py, #55). Neutral, like the curator-note panel
+// and the pin: violet is for machine inference only.
+const TONE = { api: 'api', pattern: 'pattern', llm: 'llm', curator: 'neutral' } as const;
+const ICON = { api: '⟐', pattern: '⌗', llm: '◈', curator: '✎' } as const;
+const LABEL = {
+  api: 'from API',
+  pattern: 'pattern-matched',
+  llm: 'machine-inferred',
+  curator: 'set by a curator',
+} as const;
 
-const TITLE = { api: 'Read from an API', pattern: 'Pattern-matched', llm: 'Machine-inferred' } as const;
+const TITLE = {
+  api: 'Read from an API',
+  pattern: 'Pattern-matched',
+  llm: 'Machine-inferred',
+  curator: 'Set by a curator',
+} as const;
 
 const percent = provenance.confidence === undefined
   ? undefined

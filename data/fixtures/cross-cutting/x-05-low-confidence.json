@@ -20,8 +20,12 @@
   "record": {
     "extras": [
       {
+        "key": "access_basis",
+        "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      },
+      {
         "key": "access_status",
-        "value": "open"
+        "value": "unknown"
       },
       {
         "key": "first_seen",
@@ -116,8 +120,12 @@
     "ieawind-task54-example-low-confidence-page": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
         },
         {
           "key": "first_seen",

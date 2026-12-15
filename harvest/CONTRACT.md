@@ -380,7 +380,7 @@ current routes find them now.
 |---|---|---|
 | `zenodo` | `"<revision>@<version DOI>~m<MAPPING_VERSION>"` | **Verified live 2026-08-31**: the field is `revision` (top-level int); there is no `revision_id` on this API surface. The version DOI is load-bearing, not decoration — the identity is the *concept* DOI, so a new version is a different record whose revision counter restarts, and OpenOA's v3.1.4 and v3.2 are both `revision 4`. See the `harvest/adapters/zenodo.py` docstring. The `~m<n>` suffix is the adapter's **mapping version** (ADR-0041) |
 | `datacite` | `attributes.updated` | reflects client metadata pushes |
-| `crossref` | `deposited` | **not** `indexed`, which churns without content change |
+| `crossref` | `"<deposited>~m<MAPPING_VERSION>"` | **not** `indexed`, which churns without content change. Mapping version 3 keeps the `license` array, so each record is re-scraped once (#55) |
 | `github` | `"<latest release tag>:<README blob SHA>:<hash(description, topics, licence, name, archived)>~m<MAPPING_VERSION>"` | What the record shows (ADR-0026 as amended, #30). Not the default-branch head, which moved on every push and wrote an event each time although the record shows nothing a push changes (fixture `gh-11`). See the `harvest/adapters/github.py` docstring |
 | `osti` | metadata-updated field if provided, else fallback | |
 | `wdh` | dataset-updated field if provided, else fallback | |
@@ -601,7 +601,7 @@ mapped only in field *names*.
 | `license_raw` | `str` | exactly what the source said |
 | `license_id` | `str` | mapped through `harvest.licenses.map_license` |
 | `resource_kind` | `str` | `dataset` `publication` `software` `report` `model` `other`. The **coarse** facet, fixed by the CKAN promotion contract |
-| `access_status` | `str` | `open` `restricted` `embargoed` `registration-required` `metadata-only` `unknown` |
+| `access_status` | `str` | `open` `restricted` `embargoed` `registration-required` `metadata-only` `unknown`. Stated only by a repository that holds the work: Zenodo (`access_right`), OSTI (full text), the Wind Data Hub. DataCite, Crossref and GitHub state none; what they say about access stays in `extra` (`rights_list`, `crossref_license`) or in `license_id`, and the record's access is derived from it (§7, "Access") |
 | `embargo_date` | `str` | |
 | `container` | `str` | journal / series / community title |
 | `keywords` | `list[str]` | **set-valued**; become CKAN tags via `tagify` |
@@ -666,7 +666,7 @@ pin against the latest scrape, which it reads from the log itself.
 |---|---|---|
 | `iea_task` | `list[str]` | **set-valued** — the one ADR-0038 names explicitly |
 | `resource_kind` | `str` | where the source does not type it |
-| `access_status` | `str` | |
+| `access_status` | `str` | where no repository or DOI registry states it; a statement from either displaces it, an open licence does not (§7, "Access") |
 | `curator_notes` | `list[dict]` | `{field?, note, added_at?}` — rendered beside the value |
 | `links` | `list[dict]` | `{url, label}` |
 | `source_urls` | `list[str]` | |
@@ -828,7 +828,8 @@ run in which nothing changed produces no diff in `data/records/`.
 ```json
 {
   "extras": [
-    { "key": "access_status", "value": "open" },
+    { "key": "access_basis", "value": "Stated by Zenodo, the repository that holds the work." },
+    { "key": "access_status", "value": "open" },                   // derived (§7, "Access")
     { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },       // its version DOIs (#52)
     { "key": "authors", "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Müller, Søren Ø.\",\"orcid\":\"0000-0002-1825-0097\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Okafor, Chidi\",\"orcid\":\"0000-0001-5109-3700\"}]" },
     { "key": "curator_notes", "value": "[{\"added_at\":\"2026-08-28T09:00:00Z\",\"field\":\"license_id\",\"note\":\"OST note: the licence stated at source appears incorrect; see the LICENCE file in the archive.\"}]" },
@@ -841,7 +842,7 @@ run in which nothing changed produces no diff in `data/records/`.
     { "key": "license_mapped", "value": "true" },
     { "key": "license_raw", "value": "cc-by-4.0" },
     { "key": "lifecycle_state", "value": "active" },
-    { "key": "provenance", "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}" },
+    { "key": "provenance", "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}" },
     { "key": "published_date", "value": "2024-06-01" },
     { "key": "publisher", "value": "Zenodo" },
     { "key": "resource_kind", "value": "dataset" },              // the coarse facet
@@ -900,6 +901,33 @@ The full key list is `harvest.materialize.EXTRA_KEYS`, and every key in it is
 documented in `schema/ckan-scheming.json` — a test enforces that those two
 agree. Add a key to one, add it to the other.
 
+### Access — derived, strongest evidence first (#55)
+
+`extras.access_status` is derived when the record is materialised, by
+`harvest.access.derive_access`, from what each system's block stated
+(`ResolvedRecord.by_system`), not from the composed `source`: precedence would
+put DataCite's word above Zenodo's, and the repository's comes first. The first
+rung that answers decides (ADR-0041 §3, as amended):
+
+| rung | evidence | provenance |
+|---|---|---|
+| 1 | stated by the repository that holds the work: Zenodo, then OSTI, then the Wind Data Hub (`source.access_status`, anything but `unknown`) | `api`, that system |
+| 2 | stated by the DOI registry: an `info:eu-repo/semantics` or COAR access term, or the words ("Open Access"), in DataCite's `extra.rights_list` | `api`, `datacite` |
+| 3 | set by a curator (`local.access_status`) | `curator` |
+| 4 | `open`, from an open licence (`harvest.licenses`, `is_open`) that DataCite gives (`license_id`), that Crossref gives for the version of record or an unspecified version with `delay-in-days` 0 (`extra.crossref_license`), or that GitHub gives for a repository (`license_id`) | `pattern`, that system |
+| 5 | `unknown`, which a reader sees as "Not stated" | none |
+
+Restricted is never inferred. A GitHub repository takes its access from its
+licence only, never from being public, and the GitHub and DataCite adapters'
+own `access_status` in older events is not read. A licence only iea-wind.org's
+adapter read is not evidence (#53 describes those DOIs by their registry).
+
+`extras.access_basis` is always written beside it: one sentence for a reader
+saying which rung answered, naming the source and, for rung 4, the licence; for
+rung 5, what was looked at. The record page shows it under the value and in the
+availability badge's tooltip. Its terms ("repository", "DOI registry",
+"curator", "open licence") are defined in `vocabulary.yaml`. Fixture `x-40`.
+
 ### Provenance encoding — read this before rendering anything
 
 `extras.provenance` is a JSON object string, `{field: FieldProvenance}`:
@@ -920,9 +948,10 @@ agree. Add a key to one, add it to the other.
   the one system whose value won in `source_system`; a set-valued field's
   names every system that contributed to the union in `source_systems`, best
   ranked first, and has no `source_system`.
-* `extraction_method` is `api` | `pattern` | `llm`, or `curator` for a value
-  only an annotation supplies. A union carries the weakest method any
-  contributor recorded.
+* `extraction_method` is `api` | `pattern` | `llm` | `curator`. `curator` is a
+  value a curator set where no source states one, such as an access status
+  (§7, "Access"); it renders as a neutral badge, never violet. A union carries
+  the weakest method any contributor recorded.
 * `llm` **requires** `model` and `prompt_version` — the model raises otherwise
   — and should carry `confidence`.
 * Absent keys are omitted. An adapter's entry in an event is exactly
@@ -1165,8 +1194,10 @@ Per-record rendering notes:
   `role="status"`, at the top of `<main>`. **Keep the page and the URL.**
 * `extras.curator_notes` → rendered *beside* the value it annotates, with the
   upstream value still shown verbatim. Both truths on the page (`x-10`).
-* `extras.access_status` → availability badge. Never imply a download that
-  requires an account or is embargoed.
+* `extras.access_status` → availability badge, labelled from `vocabulary.yaml`
+  (`unknown` reads "Not stated"), with `extras.access_basis` under the value
+  and in the badge's tooltip. Never imply a download that requires an account
+  or is embargoed.
 * `extras.source_urls` → "view at source" links, one per contributing system.
 * `extras.iea_task` → task chips; resolve display names from `groups.yaml`.
 * `extras.alias_dois` → the record's Version DOIs, under its DOI, once: in

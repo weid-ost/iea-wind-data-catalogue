@@ -121,8 +121,10 @@ of the system.
   `role="status"`, at the top of `<main>`. **Keep the page and the URL.**
 - `extras.curator_notes` → rendered *beside* the value they annotate, with the
   upstream value still shown verbatim. Both truths on the page (`x-10`).
-- `extras.access_status` → availability badge. Never imply a download that
-  requires an account or is embargoed.
+- `extras.access_status` → availability badge, labelled from `vocabulary.yaml`
+  (`unknown` reads "Not stated"), with `extras.access_basis` under the value and
+  in the badge's tooltip (#55). Never imply a download that requires an account
+  or is embargoed.
 - `extras.source_urls` → "view at source" links, one per contributing system.
 - `extras.iea_task` → task chips, display names resolved from `groups.yaml`.
 - Record URLs are `/record/<slug>/` where `<slug>` is `package.name` — stable

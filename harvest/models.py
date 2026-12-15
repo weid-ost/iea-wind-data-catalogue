@@ -752,6 +752,12 @@ class ResolvedRecord(BaseModel):
     source_system: str | None = None
     source_id: str | None = None
     source_systems: list[str] = Field(default_factory=list)
+    #: Each system's own block, as its latest scrape stated it, before
+    #: composition. Precedence decides one value per field for ``source``;
+    #: some decisions weigh what each system said instead. Access does: the
+    #: repository's statement comes before the registry's, whatever their
+    #: precedence (``harvest.access``, #55).
+    by_system: dict[str, dict[str, Any]] = Field(default_factory=dict)
     first_seen: str | None = None
     last_seen: str | None = None
     withdrawn: bool = False

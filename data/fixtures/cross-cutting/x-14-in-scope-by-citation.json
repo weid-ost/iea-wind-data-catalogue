@@ -15,6 +15,10 @@
   "record": {
     "extras": [
       {
+        "key": "access_basis",
+        "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as MIT License, which is an open licence, so anyone may read the work."
+      },
+      {
         "key": "access_status",
         "value": "open"
       },
@@ -56,7 +60,7 @@
       },
       {
         "key": "provenance",
-        "value": "{\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+        "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
       },
       {
         "key": "publisher",
@@ -126,6 +130,10 @@
     "doi-10-5281-zenodo-9100001": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Stated by Zenodo, the repository that holds the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
@@ -179,7 +187,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
         },
         {
           "key": "published_date",
@@ -245,6 +253,10 @@
     "github-windlab-rwt-gust-tools": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as MIT License, which is an open licence, so anyone may read the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
@@ -286,7 +298,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
         },
         {
           "key": "publisher",

@@ -72,7 +72,11 @@ const sourceUrl = extra(pkg, 'source_url') ?? sourceUrlsOf(pkg)[0];
     {/* The specific type only: it implies its parent kind, its tooltip names
         it, and two classification chips per card is noise. */}
     {(kind || resourceType) && <ResourceTypeBadge kind={kind} type={resourceType} />}
-    <AvailabilityBadge status={extra(pkg, 'access_status')} embargoDate={extra(pkg, 'embargo_date')} />
+    <AvailabilityBadge
+      status={extra(pkg, 'access_status')}
+      embargoDate={extra(pkg, 'embargo_date')}
+      basis={extra(pkg, 'access_basis')}
+    />
     {withdrawn && <Badge tone="withdrawn" icon="⊘" tip={withdrawnTip}>Withdrawn upstream</Badge>}
     {inferred.length > 0 && (
       <Badge tone="llm" icon="◈" tip={inferredTip(inferred.length)}>

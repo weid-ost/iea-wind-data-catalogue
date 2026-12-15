@@ -561,12 +561,15 @@ class ZenodoAdapter(Adapter):
 
         The gap this closes: **DataCite does not carry access conditions for
         Zenodo deposits.** DataCite's copy of a Zenodo record has the licence and
-        the title but no ``info:eu-repo/semantics/openAccess`` term, and the
-        DataCite adapter refuses — correctly — to infer access from a licence.
-        So a Zenodo record that DataCite or an iea-wind.org citation found first,
-        and that sits outside the communities the sweep reads, showed as
-        "Access unknown" while Zenodo's own API said ``access_right: open``. That
-        was 92 of the 151 unknowns, and it is issue #3 on the repository.
+        the title but no ``info:eu-repo/semantics/openAccess`` term. So a Zenodo
+        record that DataCite or an iea-wind.org citation found first, and that
+        sits outside the communities the sweep reads, showed as "Access unknown"
+        while Zenodo's own API said ``access_right: open``. That was 92 of the
+        151 unknowns, and it is issue #3 on the repository. Since #55 an open
+        licence in DataCite's copy makes the record open, but only as an
+        inference; Zenodo, the repository that holds the work, is the stronger
+        evidence (``harvest.access``), and the only one that can say restricted
+        or embargoed.
 
         Zenodo states it, so the catalogue goes and asks Zenodo. One record id
         per identity, and only for identities no Zenodo scrape has ever touched,

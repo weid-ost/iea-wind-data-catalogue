@@ -72,3 +72,14 @@ def test_the_scheming_schema_and_the_site_agree_on_the_field_list() -> None:
     assert set(EXTRA_KEYS) <= documented or documented, (
         "schema/ckan-scheming.json documents no dataset_fields"
     )
+
+
+def test_the_site_names_each_source_as_the_access_basis_does() -> None:
+    """``harvest.access.SOURCE_LABELS`` names a source in the access basis, and
+    the record page names it in its source chips: one name each, in both."""
+    from harvest.access import SOURCE_LABELS
+
+    source = (SITE / "src" / "lib" / "record.ts").read_text(encoding="utf-8")
+    body = source.split("export const SOURCE_LABELS", 1)[1].split("};", 1)[0]
+    site = dict(re.findall(r"^\s*(\w+):\s*'([^']+)'", body, re.MULTILINE))
+    assert site == SOURCE_LABELS

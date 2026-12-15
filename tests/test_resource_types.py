@@ -56,11 +56,22 @@ class TestTheVocabularyRegister:
         named = {e["name"] for e in config.load_vocabulary()["access_statuses"]}
         assert named == set(ACCESS_STATUSES)
 
-    def test_unknown_is_still_called_unknown(self) -> None:
-        """Deliberate. It is a prototype, other gaps in this area are plausible,
-        and softening the word would hide them."""
-        labels = {e["name"]: e["label"] for e in config.load_vocabulary()["access_statuses"]}
-        assert labels["unknown"] == "Access unknown"
+    def test_unknown_reads_not_stated(self) -> None:
+        """#3 asked what "Access unknown" meant: nothing states it, so it says so.
+
+        The value stays ``unknown``, so the facet's links keep working; only
+        the label a reader sees changes, and the definition says why the
+        catalogue does not guess.
+        """
+        entries = {e["name"]: e for e in config.load_vocabulary()["access_statuses"]}
+        assert entries["unknown"]["label"] == "Not stated"
+        assert "never assumes" in entries["unknown"]["definition"]
+
+    def test_every_term_an_access_basis_uses_is_defined(self) -> None:
+        """The basis sentences name a repository, a DOI registry, a curator and
+        an open licence; the About page defines each (ADR-0040)."""
+        names = {e["name"] for e in config.load_vocabulary()["terms"]}
+        assert {"access-basis", "repository", "doi-registry", "curator", "open-licence"} <= names
 
 
 class TestIeaPublicationTypes:

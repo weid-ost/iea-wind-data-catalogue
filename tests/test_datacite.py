@@ -618,10 +618,15 @@ class TestRights:
         assert mapped.source.license_id == "cc-by"
         assert mapped.source.access_status is None
 
-    def test_eu_repo_access_is_read(self) -> None:
-        mapped = DataCiteAdapter().map(observation(fixture_by_id("dc-03-type-mismatch")))
-        assert mapped.source.access_status == "open"
-        assert mapped.provenance["access_status"].extraction_method == "pattern"
+    def test_the_rights_list_is_kept_for_the_access_to_be_read_later(self) -> None:
+        """#55: the adapter states no access; the record is materialised from
+        the rights list it keeps verbatim (harvest.access), so a better reading
+        of it reaches every record without a re-harvest (ADR-0040)."""
+        fixture = fixture_by_id("dc-03-type-mismatch")
+        mapped = DataCiteAdapter().map(observation(fixture))
+        assert mapped.source.access_status is None
+        assert "access_status" not in mapped.provenance
+        assert mapped.source.extra["rights_list"] == raw_payload(fixture)["attributes"]["rightsList"]
 
 
 # ---------------------------------------------------------------------------

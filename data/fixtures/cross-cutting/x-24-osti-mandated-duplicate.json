@@ -15,8 +15,12 @@
   "record": {
     "extras": [
       {
+        "key": "access_basis",
+        "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+      },
+      {
         "key": "access_status",
-        "value": "open"
+        "value": "unknown"
       },
       {
         "key": "authors",
@@ -131,8 +135,12 @@
     "doi-10-1088-1742-6596-2265-2-022001": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
         },
         {
           "key": "authors",
@@ -246,6 +254,10 @@
     "osti-1854723": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Stated by OSTI, the repository that holds the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
@@ -295,7 +307,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
         },
         {
           "key": "published_date",
@@ -383,8 +395,12 @@
     "doi-10-1088-1742-6596-2265-2-022001": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
         },
         {
           "key": "authors",
@@ -502,6 +518,10 @@
     "osti-1854723": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Stated by OSTI, the repository that holds the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
@@ -559,7 +579,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
         },
         {
           "key": "published_date",
