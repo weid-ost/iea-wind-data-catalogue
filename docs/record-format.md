@@ -263,7 +263,7 @@ changes nothing.
 |---|---|---|
 | `iea_task` | `list[str]` | **set-valued** — the one ADR-0038 names explicitly |
 | `resource_kind` | `str` | where the source does not type it |
-| `access_status` | `str` | where no repository or DOI registry states it; a statement from either displaces it, an open licence does not (§4.6) |
+| `access_status` | `str` | shown only where no source says anything: the repository's statement, the DOI registry's or an open licence published for the work displaces it, with a notice (§4.6) |
 | `curator_notes` | `list[dict]` | `{field?, note, added_at?}` — rendered beside the value |
 | `links` | `list[dict]` | `{url, label}` |
 | `source_urls` | `list[str]` | |
@@ -288,6 +288,7 @@ The set-valued fields are declared once, in
 | only `local` has the field | local value |
 | both, **scalar** | **source displaces local**; local retained in the log; a `displacement` notice appears in `resolved.notices` and the run report (`x-03`) |
 | both, **set-valued** | **union** — a Zenodo community adding Task 43 never erases a hand-added Task 49 (`x-04`) |
+| `local.access_status` | weighed, not composed (§4.6): the evidence a record shows displaces it, and the `displacement` notice names the value shown, the system that gave it (`source_system`) and the record's `access_basis`. An `access_status` no rung reads displaces nothing (`x-41`) |
 | provenance of a source value | the entry the supplying system recorded: the winner's for a scalar, naming it; every contributor's, named best ranked first, for a union. None if the winner recorded none (`x-36`, §4.4) |
 | provenance of a local value | the annotation's entry, only where no source's entry attributes the field: a displaced local scalar is not shown, so neither is its entry |
 | a `withdrawn` event exists | `withdrawn: true`, metadata retained, record still materialised (`zen-12`) |
@@ -485,10 +486,11 @@ Licences map through `harvest.licenses.map_license(raw) -> (license_id, mapped)`
    Wind Data Hub (provenance `api`);
 2. stated by the DOI registry — an `info:eu-repo` or COAR access term, or the
    words ("Open Access"), in DataCite's rights list (`api`);
-3. set by a curator, `local.access_status` (`curator`);
-4. `open`, from an open licence: DataCite's, Crossref's for the version of
+3. `open`, from an open licence: DataCite's, Crossref's for the version of
    record from publication (`delay-in-days` 0), or a GitHub repository's
    (`pattern`), as `harvest/licenses.py` marks it;
+4. set by a curator, `local.access_status` (`curator`), shown only where none
+   of the above answers;
 5. otherwise `unknown`, which reads "Not stated", with no provenance.
 
 Restricted is never inferred, and a GitHub repository is never open for being
@@ -496,6 +498,12 @@ public. `extras.access_basis` is always written beside the status: one sentence
 naming the source, and the licence where one decided it, or saying what was
 looked at. The record page shows it under the value and in the availability
 badge's tooltip. Fixture `x-40`.
+
+Rungs 1 to 3 are the sources' evidence, and each displaces a curator's value
+that it differs from (ADR-0038), with a `displacement` notice in
+`resolved.notices` and the run report (#64, fixture `x-41`). A curator who
+thinks a source wrong adds a `curator_notes` entry with `field: access_status`,
+rendered beside the value, which stays as the source gave it.
 
 ---
 

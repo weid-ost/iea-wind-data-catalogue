@@ -3,7 +3,9 @@
 ``harvest.access.derive_access`` runs when a record is materialised. These tests
 drive it through :func:`harvest.events.resolve`, from events shaped the way the
 adapters write them, so ``by_system`` is filled the way a real replay fills it.
-The end-to-end replay of every rung is ``x-40-access-evidence``.
+The end-to-end replay of every rung is ``x-40-access-evidence``; of what
+displaces a curator's access status, and the notice it raises (#64),
+``x-41-access-displacement``.
 """
 
 from __future__ import annotations
@@ -173,23 +175,139 @@ class TestTheRegistryStatesIt:
         assert result.status == "restricted"
 
 
+def displacements(*events: Event) -> list[dict[str, Any]]:
+    """The ``access_status`` displacement notices ``resolve()`` raises."""
+    return [
+        notice
+        for notice in resolve(IDENTITY, events=list(events)).notices
+        if notice["type"] == "displacement" and notice["field"] == "access_status"
+    ]
+
+
+def displaced(shown, system: str, curator_value: str = "registration-required") -> dict[str, Any]:
+    """The notice a curator's value displaced by ``shown`` raises: it names the
+    value the record shows, who gave it, and the basis the record page shows."""
+    return {
+        "type": "displacement",
+        "identity_key": IDENTITY,
+        "field": "access_status",
+        "displaced_local_value": curator_value,
+        "source_value": shown.status,
+        "source_system": system,
+        "basis": shown.basis,
+        "implicit": True,
+    }
+
+
+#: A curator's value, set where nothing the record carried said anything.
+CURATED = {"access_status": "registration-required"}
+
+
 class TestTheCurator:
-    def test_a_curator_states_what_no_source_does(self) -> None:
-        result = access(crossref(None, license_id="notspecified"), curator({"access_status": "registration-required"}))
+    """ADR-0038 for access (#64): every piece of source evidence displaces a
+    curator's value and says so in a notice. The repository's statement, the
+    DOI registry's and an open licence published for the work each do; the
+    curator's value is shown only when no source says anything."""
+
+    def test_a_curator_alone_is_shown_and_raises_no_notice(self) -> None:
+        events = (crossref(None, license_id="notspecified"), curator(CURATED))
+        result = access(*events)
         assert result.status == "registration-required"
-        assert result.basis.startswith("Set by a curator")
-        assert result.provenance.extraction_method == "curator"
+        assert result.basis == (
+            "Set by a curator of this catalogue, as no repository or DOI registry states "
+            "the access conditions, and none states an open licence for the work."
+        )
+        assert result.provenance.model_dump(exclude_none=True) == {"extraction_method": "curator"}
+        assert displacements(*events) == []
 
-    def test_a_repository_displaces_the_curator(self) -> None:
-        """ADR-0038: a source that states a scalar displaces the local value."""
-        result = access(scraped("zenodo", {"access_status": "open"}), curator({"access_status": "restricted"}))
+    @pytest.mark.parametrize("system", ["zenodo", "osti", "wdh"])
+    def test_the_repository_displaces_the_curator_with_a_notice(self, system: str) -> None:
+        """Rung 1."""
+        events = (scraped(system, {"access_status": "open"}), curator(CURATED))
+        result = access(*events)
         assert result.status == "open"
-        assert result.provenance.source_system == "zenodo"
+        assert result.provenance.source_system == system
+        assert displacements(*events) == [displaced(result, system)]
 
-    def test_a_curator_outranks_an_inference(self) -> None:
-        result = access(datacite(license_id="cc-by"), curator({"access_status": "restricted"}))
+    def test_the_registry_displaces_the_curator_with_a_notice(self) -> None:
+        """Rung 2, the #64 case: DataCite's rights list displaced a curator silently."""
+        events = (datacite([{"rights": "Open Access"}]), curator(CURATED))
+        result = access(*events)
+        assert result.status == "open"
+        assert result.provenance.source_system == "datacite"
+        assert displacements(*events) == [displaced(result, "datacite")]
+
+    @pytest.mark.parametrize(
+        "evidence,system",
+        [
+            (datacite(license_id="cc-by"), "datacite"),
+            (crossref([vor(0)]), "crossref"),
+            (github("mit"), "github"),
+        ],
+        ids=["datacite", "crossref", "github"],
+    )
+    def test_an_open_licence_displaces_the_curator_with_a_notice(
+        self, evidence: Event, system: str
+    ) -> None:
+        """Rung 3: a licence published for the work is the source's word too."""
+        events = (evidence, curator(CURATED))
+        result = access(*events)
+        assert result.status == "open"
+        assert result.provenance.model_dump(exclude_none=True) == {
+            "extraction_method": "pattern",
+            "source_system": system,
+        }
+        assert displacements(*events) == [displaced(result, system)]
+
+    def test_evidence_that_agrees_raises_no_notice(self) -> None:
+        assert displacements(datacite([{"rights": "Open Access"}]), curator({"access_status": "open"})) == []
+        assert displacements(datacite(license_id="cc-by"), curator({"access_status": "open"})) == []
+
+    @pytest.mark.parametrize(
+        "unread",
+        [
+            datacite(license_id="cc-nc-nd"),
+            crossref([vor(365)]),
+            scraped("ieawind", {"license_id": "cc-by"}),
+            github("notspecified", access_status="open"),
+            scraped("ieawind", {"access_status": "open"}),
+            scraped("datacite", {"access_status": "open"}),
+            scraped("zenodo", {"access_status": "unknown"}),
+        ],
+        ids=[
+            "a-licence-that-is-not-open",
+            "a-crossref-licence-a-year-late",
+            "a-licence-only-iea-wind-org-read",
+            "github-public-before-55",
+            "iea-wind-org-access",
+            "datacite-map-before-55",
+            "repository-says-unknown",
+        ],
+    )
+    def test_what_is_not_evidence_leaves_the_curator_standing(self, unread: Event) -> None:
+        """No rung reads these, so no source has said anything. Before #64 the
+        last four raised a notice while the curator's value was shown."""
+        result = access(unread, curator(CURATED))
+        assert result.status == "registration-required"
+        assert result.basis.startswith("Set by a curator of this catalogue, as ")
+        assert displacements(unread, curator(CURATED)) == []
+
+    def test_the_notice_names_the_evidence_shown_not_the_value_precedence_composes(self) -> None:
+        """DataCite outranks Zenodo in sources.yaml, and its block still carries
+        the access_status its map() wrote before #55; the repository's is shown."""
+        events = (
+            scraped("datacite", {"access_status": "open", "extra": {"rights_list": [{"rights": "Open Access"}]}}),
+            scraped("zenodo", {"access_status": "restricted"}),
+            curator(CURATED),
+        )
+        result = access(*events)
         assert result.status == "restricted"
-        assert result.provenance.extraction_method == "curator"
+        assert displacements(*events) == [displaced(result, "zenodo")]
+
+    def test_a_curators_unknown_states_nothing_and_is_never_displaced(self) -> None:
+        events = (scraped("zenodo", {"access_status": "open"}), curator({"access_status": "unknown"}))
+        assert access(*events).status == "open"
+        assert displacements(*events) == []
 
 
 class TestAnOpenLicence:
@@ -271,6 +389,8 @@ class TestTheBasisIsOneSentence:
             [crossref([vor(30)])],
             [scraped("ieawind", {"license_id": "cc-by"})],
             [crossref(None, license_id="notspecified"), curator({"access_status": "restricted"})],
+            [github("notspecified"), curator({"access_status": "restricted"})],
+            [crossref([vor(30)]), curator({"access_status": "restricted"})],
         ],
     )
     def test_it_is_a_sentence(self, events: list[Event]) -> None:

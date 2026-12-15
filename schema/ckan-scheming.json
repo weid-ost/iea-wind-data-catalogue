@@ -376,7 +376,7 @@
           "label": "Not stated"
         }
       ],
-      "help_text": "Availability honesty (fixtures zen-05, zen-06, osti-04, wdh-06, x-40). Derived at materialise time from the strongest evidence the record carries (harvest/access.py, #55): the repository's statement, then the DOI registry's, then a curator's, then an open licence stated for the work. 'unknown' reads 'Not stated': nothing states it. Never inferred to be restricted, and never implies a file is downloadable when it is not.",
+      "help_text": "Availability honesty (fixtures zen-05, zen-06, osti-04, wdh-06, x-40, x-41). Derived at materialise time from the strongest evidence the record carries (harvest/access.py, #55): the repository's statement, then the DOI registry's, then an open licence stated for the work, then a curator's, which any of the three displaces (#64). 'unknown' reads 'Not stated': nothing states it. Never inferred to be restricted, and never implies a file is downloadable when it is not.",
       "extras": true
     },
     {

@@ -1,0 +1,724 @@
+{
+  "fixture_id": "x-41-access-displacement",
+  "fixture_kind": "record",
+  "case": "INVENTED — five curators' access statuses and what displaces each (#64): the repository's statement, the DOI registry's and an open licence published for the work each displace it, with a notice; a curator alone, and a curator beside evidence that is not evidence (a repository's \"unknown\", a licence that is not open), are shown",
+  "raw": "raw/x-41-access-displacement.json",
+  "identity_keys": [
+    "10.5072/zenodo.4100001",
+    "10.5072/tib.4100002",
+    "10.5072/repo.4100003",
+    "10.5072/journal.4100004",
+    "10.5072/zenodo.4100005"
+  ],
+  "expected_record_names": [
+    "doi-10-5072-journal-4100004",
+    "doi-10-5072-repo-4100003",
+    "doi-10-5072-tib-4100002",
+    "doi-10-5072-zenodo-4100001",
+    "doi-10-5072-zenodo-4100005"
+  ],
+  "record": {
+    "extras": [
+      {
+        "key": "access_basis",
+        "value": "Set by a curator of this catalogue, as no repository or DOI registry states the access conditions, and none states an open licence for the work."
+      },
+      {
+        "key": "access_status",
+        "value": "registration-required"
+      },
+      {
+        "key": "authors",
+        "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+      },
+      {
+        "key": "doi",
+        "value": "10.5072/journal.4100004"
+      },
+      {
+        "key": "first_seen",
+        "value": "2026-12-01T07:03:00Z"
+      },
+      {
+        "key": "identity_key",
+        "value": "10.5072/journal.4100004"
+      },
+      {
+        "key": "identity_kind",
+        "value": "doi"
+      },
+      {
+        "key": "inclusion_basis",
+        "value": "direct"
+      },
+      {
+        "key": "inclusion_evidence",
+        "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      },
+      {
+        "key": "last_seen",
+        "value": "2026-12-01T07:03:00Z"
+      },
+      {
+        "key": "lifecycle_state",
+        "value": "active"
+      },
+      {
+        "key": "provenance",
+        "value": "{\"access_status\":{\"extraction_method\":\"curator\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      },
+      {
+        "key": "published_date",
+        "value": "2025-06-01"
+      },
+      {
+        "key": "publisher",
+        "value": "Example Society"
+      },
+      {
+        "key": "resource_kind",
+        "value": "publication"
+      },
+      {
+        "key": "resource_type",
+        "value": "journal-article"
+      },
+      {
+        "key": "source_id",
+        "value": "10.5072/journal.4100004"
+      },
+      {
+        "key": "source_key",
+        "value": "2026-09-04T00:00:00Z~m3"
+      },
+      {
+        "key": "source_system",
+        "value": "crossref"
+      },
+      {
+        "key": "source_systems",
+        "value": "[\"crossref\"]"
+      },
+      {
+        "key": "source_url",
+        "value": "https://doi.org/10.5072/journal.4100004"
+      },
+      {
+        "key": "source_urls",
+        "value": "[\"https://doi.org/10.5072/journal.4100004\"]"
+      },
+      {
+        "key": "withdrawn",
+        "value": "false"
+      }
+    ],
+    "groups": [],
+    "license_id": "notspecified",
+    "name": "doi-10-5072-journal-4100004",
+    "notes": "",
+    "owner_org": "unattributed",
+    "private": false,
+    "resources": [],
+    "state": "active",
+    "tags": [],
+    "title": "IEA Wind Task 25 flexibility study: a review",
+    "url": "https://doi.org/10.5072/journal.4100004"
+  },
+  "expected_records": {
+    "doi-10-5072-journal-4100004": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Set by a curator of this catalogue, as no repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "registration-required"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/journal.4100004"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T07:03:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/journal.4100004"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T07:03:00Z"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"curator\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Example Society"
+        },
+        {
+          "key": "resource_kind",
+          "value": "publication"
+        },
+        {
+          "key": "resource_type",
+          "value": "journal-article"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/journal.4100004"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-09-04T00:00:00Z~m3"
+        },
+        {
+          "key": "source_system",
+          "value": "crossref"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"crossref\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.5072/journal.4100004"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.5072/journal.4100004\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [],
+      "license_id": "notspecified",
+      "name": "doi-10-5072-journal-4100004",
+      "notes": "",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA Wind Task 25 flexibility study: a review",
+      "url": "https://doi.org/10.5072/journal.4100004"
+    },
+    "doi-10-5072-repo-4100003": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+        },
+        {
+          "key": "access_status",
+          "value": "open"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "curator_notes",
+          "value": "[{\"added_at\":\"2026-12-11T09:02:00Z\",\"field\":\"access_status\",\"note\":\"OST note: the repository's landing page lists no files; the licence DataCite gives appears to cover the metadata record only.\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/repo.4100003"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T07:02:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/repo.4100003"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-10T07:02:00Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "cc-by-4.0"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"curator_notes\":{\"extraction_method\":\"curator\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Example University Repository"
+        },
+        {
+          "key": "resource_kind",
+          "value": "dataset"
+        },
+        {
+          "key": "resource_type",
+          "value": "dataset"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/repo.4100003"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-12-09T08:00:00Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.5072/repo.4100003"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.5072/repo.4100003\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [],
+      "license_id": "cc-by",
+      "name": "doi-10-5072-repo-4100003",
+      "notes": "",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA Wind Task 52 nacelle lidar intercomparison data",
+      "url": "https://doi.org/10.5072/repo.4100003"
+    },
+    "doi-10-5072-tib-4100002": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Stated by DataCite, the DOI registry: its record for this DOI gives the access as “Open Access”."
+        },
+        {
+          "key": "access_status",
+          "value": "open"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/tib.4100002"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T07:01:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/tib.4100002"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-09T07:01:00Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "false"
+        },
+        {
+          "key": "license_raw",
+          "value": "Open Access"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Technische Informationsbibliothek (TIB)"
+        },
+        {
+          "key": "resource_kind",
+          "value": "dataset"
+        },
+        {
+          "key": "resource_type",
+          "value": "dataset"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/tib.4100002"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-12-08T08:00:00Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.5072/tib.4100002"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.5072/tib.4100002\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [],
+      "license_id": "notspecified",
+      "name": "doi-10-5072-tib-4100002",
+      "notes": "",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA Wind Task 54 icing measurements, winter 2025 report",
+      "url": "https://doi.org/10.5072/tib.4100002"
+    },
+    "doi-10-5072-zenodo-4100001": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Stated by Zenodo, the repository that holds the work."
+        },
+        {
+          "key": "access_status",
+          "value": "open"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/zenodo.4100001"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T07:00:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/zenodo.4100001"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-08T07:00:00Z"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Zenodo"
+        },
+        {
+          "key": "resource_kind",
+          "value": "dataset"
+        },
+        {
+          "key": "resource_type",
+          "value": "dataset"
+        },
+        {
+          "key": "source_id",
+          "value": "4100001"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-12-07T10:00:00Z@10.5072/zenodo.4100001~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "zenodo"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"zenodo\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://zenodo.org/records/4100001"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://zenodo.org/records/4100001\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [],
+      "license_id": "notspecified",
+      "name": "doi-10-5072-zenodo-4100001",
+      "notes": "",
+      "owner_org": "zenodo-community",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA Wind Task 43 lidar campaign, raw scans",
+      "url": "https://zenodo.org/records/4100001"
+    },
+    "doi-10-5072-zenodo-4100005": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Set by a curator of this catalogue, as no repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "restricted"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/zenodo.4100005"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T07:04:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/zenodo.4100005"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Found through query:\"IEA Wind Task\" and community:iea_wind_task_43, which is an IEA Wind attribution."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T07:05:00Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "cc-by-nc-nd-4.0"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"curator\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Zenodo"
+        },
+        {
+          "key": "resource_kind",
+          "value": "dataset"
+        },
+        {
+          "key": "resource_type",
+          "value": "dataset"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/zenodo.4100005"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-11-23T08:00:00Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\",\"zenodo\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://zenodo.org/records/4100005"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://zenodo.org/records/4100005\",\"https://doi.org/10.5072/zenodo.4100005\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [],
+      "license_id": "cc-nc-nd",
+      "name": "doi-10-5072-zenodo-4100005",
+      "notes": "",
+      "owner_org": "zenodo-community",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA Wind Task 43 met-mast measurements, campaign 3",
+      "url": "https://doi.org/10.5072/zenodo.4100005"
+    }
+  },
+  "expected_notices": [
+    {
+      "type": "displacement",
+      "identity_key": "10.5072/zenodo.4100001",
+      "field": "access_status",
+      "displaced_local_value": "registration-required",
+      "source_value": "open",
+      "source_system": "zenodo",
+      "basis": "Stated by Zenodo, the repository that holds the work.",
+      "implicit": true
+    },
+    {
+      "type": "displacement",
+      "identity_key": "10.5072/tib.4100002",
+      "field": "access_status",
+      "displaced_local_value": "restricted",
+      "source_value": "open",
+      "source_system": "datacite",
+      "basis": "Stated by DataCite, the DOI registry: its record for this DOI gives the access as “Open Access”.",
+      "implicit": true
+    },
+    {
+      "type": "displacement",
+      "identity_key": "10.5072/repo.4100003",
+      "field": "access_status",
+      "displaced_local_value": "metadata-only",
+      "source_value": "open",
+      "source_system": "datacite",
+      "basis": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work.",
+      "implicit": true
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "fixture_id": "x-40-access-evidence",
   "fixture_kind": "record",
-  "case": "INVENTED — one record per rung of the access evidence (#55): stated by the repository, stated by the DOI registry (in words, and as a COAR URI), set by a curator, derived from an open licence (DataCite, Crossref from publication, GitHub), and not stated (a licence that is not open, a Crossref licence that starts a year late, a public GitHub repository with no licence)",
+  "case": "INVENTED — one record per rung of the access evidence (#55): stated by the repository, stated by the DOI registry (in words, and as a COAR URI), derived from an open licence (DataCite, Crossref from publication, GitHub), set by a curator where no source says anything, and not stated (a licence that is not open, a Crossref licence that starts a year late, a public GitHub repository with no licence)",
   "raw": "raw/x-40-access-evidence.json",
   "identity_keys": [
     "10.5072/zenodo.4000401",
@@ -263,7 +263,7 @@
       "extras": [
         {
           "key": "access_basis",
-          "value": "Set by a curator of this catalogue, as neither the repository nor the DOI registry states it."
+          "value": "Set by a curator of this catalogue, as no repository or DOI registry states the access conditions, and none states an open licence for the work."
         },
         {
           "key": "access_status",

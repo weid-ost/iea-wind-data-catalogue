@@ -666,7 +666,7 @@ pin against the latest scrape, which it reads from the log itself.
 |---|---|---|
 | `iea_task` | `list[str]` | **set-valued** — the one ADR-0038 names explicitly |
 | `resource_kind` | `str` | where the source does not type it |
-| `access_status` | `str` | where no repository or DOI registry states it; a statement from either displaces it, an open licence does not (§7, "Access") |
+| `access_status` | `str` | shown only where no source says anything: the repository's statement, the DOI registry's or an open licence published for the work displaces it, with a notice (§7, "Access") |
 | `curator_notes` | `list[dict]` | `{field?, note, added_at?}` — rendered beside the value |
 | `links` | `list[dict]` | `{url, label}` |
 | `source_urls` | `list[str]` | |
@@ -687,6 +687,7 @@ across every annotation.
 | only `local` has the field | local value |
 | both, **scalar** | **source displaces local**; local retained in the log; a `displacement` notice appears in `resolved.notices` and the run report (`x-03`) |
 | both, **set-valued** | **union** — a Zenodo community adding Task 43 never erases a hand-added Task 49 (`x-04`) |
+| `local.access_status` | weighed, not composed (§7, "Access"): rungs 1 to 3 displace it, and the `displacement` notice adds `source_system` (who gave the value shown) and `basis` (the record's `access_basis`) to the usual fields. An `access_status` no rung reads (GitHub's or DataCite's in older events, iea-wind.org's, a repository's `unknown`) displaces nothing and raises nothing (`x-41`) |
 | two source systems both fill `extra` | **merged key by key.** `extra` is a bag of fields, not one value, and each source fills it with keys only that source has. Precedence decides only where two systems use the *same* key. Under the old wholesale replacement, DataCite's bag deleted Zenodo's and the catalogue lost `zenodo_resource_type`, the most specific classification signal it has (`x-11`, ADR-0040) |
 | provenance, value from a source | the entry the system(s) that supplied the value recorded, as above (`x-36`) |
 | provenance, value from `local` | the annotation's entry (`curator`, or `pattern` for a Task the reconciler promoted). It fills only a field no source's entry attributes: a local scalar a source displaced is not shown, so its entry is dropped, and a union whose source contributors recorded an entry keeps theirs (`x-04`) |
@@ -913,8 +914,8 @@ rung that answers decides (ADR-0041 §3, as amended):
 |---|---|---|
 | 1 | stated by the repository that holds the work: Zenodo, then OSTI, then the Wind Data Hub (`source.access_status`, anything but `unknown`) | `api`, that system |
 | 2 | stated by the DOI registry: an `info:eu-repo/semantics` or COAR access term, or the words ("Open Access"), in DataCite's `extra.rights_list` | `api`, `datacite` |
-| 3 | set by a curator (`local.access_status`) | `curator` |
-| 4 | `open`, from an open licence (`harvest.licenses`, `is_open`) that DataCite gives (`license_id`), that Crossref gives for the version of record or an unspecified version with `delay-in-days` 0 (`extra.crossref_license`), or that GitHub gives for a repository (`license_id`) | `pattern`, that system |
+| 3 | `open`, from an open licence (`harvest.licenses`, `is_open`) that DataCite gives (`license_id`), that Crossref gives for the version of record or an unspecified version with `delay-in-days` 0 (`extra.crossref_license`), or that GitHub gives for a repository (`license_id`) | `pattern`, that system |
+| 4 | set by a curator (`local.access_status`), where no rung above answers | `curator` |
 | 5 | `unknown`, which a reader sees as "Not stated" | none |
 
 Restricted is never inferred. A GitHub repository takes its access from its
@@ -922,10 +923,17 @@ licence only, never from being public, and the GitHub and DataCite adapters'
 own `access_status` in older events is not read. A licence only iea-wind.org's
 adapter read is not evidence (#53 describes those DOIs by their registry).
 
+Rungs 1 to 3 are the sources' evidence (`harvest.access.source_evidence`), and
+each displaces a curator's `local.access_status` that it differs from, with a
+`displacement` notice (ADR-0038, #64). `resolve()` raises it from
+`harvest.access.displacing_evidence`, which reads the rungs that pick the value
+shown, so the notice and the value cannot disagree. A curator's `unknown`
+states nothing and is never displaced. Fixture `x-41`.
+
 `extras.access_basis` is always written beside it: one sentence for a reader
-saying which rung answered, naming the source and, for rung 4, the licence; for
-rung 5, what was looked at. The record page shows it under the value and in the
-availability badge's tooltip. Its terms ("repository", "DOI registry",
+saying which rung answered, naming the source and, for rung 3, the licence; for
+rungs 4 and 5, what was looked at. The record page shows it under the value and
+in the availability badge's tooltip. Its terms ("repository", "DOI registry",
 "curator", "open licence") are defined in `vocabulary.yaml`. Fixture `x-40`.
 
 ### Provenance encoding — read this before rendering anything
