@@ -142,6 +142,15 @@ per run. A 429 that survives the retries still reaches you — check
 refusals, retries and give-ups, and the limit it advertised. Crossref is the
 only one so far.
 
+Every host, named or not, also has a time budget per run: 300 s of request
+time, unless its `sources.yaml -> hosts` entry sets `max_seconds_per_run`
+(fixture `x-28`). A host that has spent its budget is not asked again in that
+run. The request raises `harvest.http.HostBudgetSpent`, a transport error, so
+`HarvestClient.get` returns a failed `FetchResult` exactly as it does for a
+timeout, and your adapter must already degrade on that. It is what stops one
+slow or silent host from holding the job past its time limit, which costs the
+whole run.
+
 **Metadata and links only. The catalogue never mirrors a file.** If you are
 writing bytes from a resource URL to disk, stop.
 

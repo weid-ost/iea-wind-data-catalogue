@@ -54,8 +54,9 @@ class RunReport:
     #: a miss one it could not, which then cost a model call or a queue entry.
     cache_hits: int = 0
     cache_misses: int = 0
-    #: ``{host: pacing and counts}`` for each host ``sources.yaml -> hosts``
-    #: paces (x-27): ``harvest.http.Pacer.report``.
+    #: ``{host: pacing, time and counts}`` for every host the run asked, and
+    #: each host ``sources.yaml -> hosts`` paces (x-27, x-28):
+    #: ``harvest.http.Pacer.report``.
     hosts: dict[str, dict[str, Any]] = field(default_factory=dict)
     pending_extraction: int = 0
     validation_violations: list[str] = field(default_factory=list)
@@ -90,14 +91,33 @@ class RunReport:
             self.notices.append(dict(notice))
 
     def add_hosts(self, hosts: Mapping[str, Mapping[str, Any]]) -> None:
-        """Record each paced host, and say so when one refused anything (x-27).
+        """Record every host the run asked, and say so when one refused or stalled.
 
         The pace in ``sources.yaml -> hosts`` is tuned by reading this: a
         refusal means the interval is too short for the limit the host
-        enforced, whatever it advertised.
+        enforced, whatever it advertised (x-27). A host that used up its time
+        budget was slow or silent, and what it was not asked waits for the next
+        run (x-28).
         """
         self.hosts = {host: dict(hosts[host]) for host in sorted(hosts)}
         for host, counts in self.hosts.items():
+            skipped = int(counts.get("skipped", 0) or 0)
+            if skipped:
+                failed = int(counts.get("failed", 0) or 0)
+                self.notices.append({
+                    "type": "host_time_budget_spent",
+                    "host": host,
+                    "detail": (
+                        f"{host} took {float(counts.get('request_seconds', 0) or 0):.0f} s over "
+                        f"{counts.get('requests', 0)} requests"
+                        + (f", {failed} of which failed in transit" if failed else "")
+                        + f", so the run stopped asking it at its "
+                        f"{float(counts.get('max_seconds_per_run', 0) or 0):.0f} s budget; "
+                        f"{skipped} requests were not sent and wait for the next run"
+                    ),
+                    "skipped": skipped,
+                    "failed": failed,
+                })
             refused = int(counts.get("refused", 0) or 0)
             if not refused:
                 continue

@@ -276,13 +276,15 @@ def resolve_doi(doi: str, client: _Fetcher, timeout: float = 20.0) -> DoiResolut
         return DoiResolution(doi=str(doi), resolved=False, reason="malformed")
 
     refused = False
+    answered = False
     for agency, endpoint in (("datacite", DATACITE_ENDPOINT), ("crossref", CROSSREF_ENDPOINT)):
         url = endpoint + normalised
         try:
             response = client.get(url, timeout=timeout)
-        except Exception as exc:  # transport, DNS, TLS, timeout
+        except Exception as exc:  # transport, DNS, TLS, timeout, a host's budget spent
             log.info("DOI resolver %s unreachable for %s: %s", agency, normalised, exc)
             continue
+        answered = True
         status = getattr(response, "status_code", None)
         if status == 200:
             try:
@@ -297,10 +299,16 @@ def resolve_doi(doi: str, client: _Fetcher, timeout: float = 20.0) -> DoiResolut
 
     # x-27: a registry that refused to answer has not said the DOI is wrong. The
     # drop still happens (nothing unresolved becomes a record), but the report
-    # says it was the rate limit, so nobody goes hunting for a typo.
-    return DoiResolution(
-        doi=normalised, resolved=False, reason="rate-limited" if refused else "did-not-resolve"
-    )
+    # says it was the rate limit, so nobody goes hunting for a typo. x-28: the
+    # same goes for registries that never answered at all, because they were
+    # down or the run had stopped asking them.
+    if not answered:
+        reason = "resolver-unreachable"
+    elif refused:
+        reason = "rate-limited"
+    else:
+        reason = "did-not-resolve"
+    return DoiResolution(doi=normalised, resolved=False, reason=reason)
 
 
 def resolve_or_drop(

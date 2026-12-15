@@ -1,10 +1,13 @@
-"""x-27: per-host pacing and 429 handling (``harvest.http.Pacer``).
+"""x-27 and x-28: per-host pacing, 429 handling and time budgets (``harvest.http.Pacer``).
 
 Crossref limits the *harvester*, not a source: three sources reach it through
 separate clients, and the iea-wind.org title search, which had no pacing at
 all, was refused 72 times in 83 on 2026-12-14. These tests pin the pace, the
 retry and the bound on waiting, with a clock that only moves when something
 sleeps, so nothing here waits.
+
+x-28: on 2026-12-15 Zenodo timed out on 28 requests at 30 s each and the job
+was cancelled at its 30-minute limit. Every host now has a time budget per run.
 """
 
 from __future__ import annotations
@@ -16,8 +19,11 @@ from harvest import config
 from harvest.http import (
     FIRST_RETRY_WAIT,
     MAX_RETRIES,
+    MAX_SECONDS_PER_HOST,
     MAX_WAIT_PER_HOST,
     PACER,
+    HarvestClient,
+    HostBudgetSpent,
     PacedTransport,
     Pacer,
     build_client,
@@ -144,10 +150,12 @@ class TestThePace:
             http.get(SEARCH)
         pacer.configure({CROSSREF: {"min_request_interval_seconds": 1.0}})
 
-        assert pacer.report()[CROSSREF] == {
+        assert pacer.report() == {CROSSREF: {
             "min_request_interval_seconds": 1.0, "requests": 0, "refused": 0,
             "retried": 0, "gave_up": 0, "advertised_limits": {},
-        }
+            "request_seconds": 0.0, "max_seconds_per_run": MAX_SECONDS_PER_HOST,
+            "failed": 0, "skipped": 0,
+        }}
 
 
 class TestARefusal:
@@ -225,3 +233,111 @@ class TestTheRealConfiguration:
             assert http.get(LOOKUP).status_code == status
 
         assert pacer.report()[CROSSREF]["retried"] == 0
+
+
+ZENODO = "https://zenodo.org/api/records/1"
+
+
+def taking(clock: Clock, seconds: float, then=ok):
+    """A handler whose host takes ``seconds`` to answer each request."""
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        clock.now += seconds
+        return then(request)
+
+    handler.calls = calls  # type: ignore[attr-defined]
+    return handler
+
+
+def timing_out(clock: Clock, after: float = 30.0):
+    """A handler whose host never answers: each request times out after ``after`` s."""
+    calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        clock.now += after
+        raise httpx.ReadTimeout("The read operation timed out", request=request)
+
+    handler.calls = calls  # type: ignore[attr-defined]
+    return handler
+
+
+class TestTheTimeBudget:
+    """x-28: a slow or silent host costs its own source the rest of the run, never the run."""
+
+    def test_a_host_that_has_had_its_time_is_not_asked_again(self) -> None:
+        pacer, clock = paced(0.5)
+        handler = taking(clock, 100.0)
+        with client(pacer, handler) as http:
+            for _ in range(3):
+                http.get(ZENODO)
+            with pytest.raises(HostBudgetSpent):
+                http.get(ZENODO)
+
+        assert len(handler.calls) == 3, "the fourth request was never sent"
+        report = pacer.report()["zenodo.org"]
+        assert (report["requests"], report["skipped"], report["request_seconds"]) == (3, 1, 300.0)
+
+    def test_a_request_that_times_out_is_charged_to_the_budget(self) -> None:
+        """The 15 December pattern: 30 s timeouts, one after another."""
+        pacer, clock = paced(0.5)
+        handler = timing_out(clock, after=30.0)
+        with client(pacer, handler) as http:
+            for _ in range(int(MAX_SECONDS_PER_HOST // 30)):
+                with pytest.raises(httpx.ReadTimeout):
+                    http.get(ZENODO)
+            with pytest.raises(HostBudgetSpent):
+                http.get(ZENODO)
+
+        report = pacer.report()["zenodo.org"]
+        assert report["failed"] == MAX_SECONDS_PER_HOST // 30
+        assert report["skipped"] == 1
+        assert len(handler.calls) == MAX_SECONDS_PER_HOST // 30
+
+    def test_one_slow_host_costs_only_itself(self) -> None:
+        pacer, clock = paced(0.5)
+        slow = taking(clock, MAX_SECONDS_PER_HOST)
+        with client(pacer, slow) as http:
+            http.get(ZENODO)
+            with pytest.raises(HostBudgetSpent):
+                http.get(ZENODO)
+        with client(pacer, ok) as http:
+            assert http.get(SEARCH).status_code == 200
+
+    def test_a_host_sources_yaml_does_not_name_is_timed_but_neither_paced_nor_retried(self) -> None:
+        pacer, clock = paced(0.5)
+        with client(pacer, answers(429, 200)) as http:
+            assert http.get(ZENODO).status_code == 429, "a 429 goes straight back, as before"
+            http.get(ZENODO)
+
+        assert clock.slept == []
+        assert pacer.report()["zenodo.org"]["requests"] == 2
+        assert pacer.report()["zenodo.org"]["retried"] == 0
+
+    def test_a_host_can_be_given_its_own_budget(self) -> None:
+        clock = Clock()
+        pacer = Pacer(clock=clock, sleep=clock.sleep)
+        pacer.configure({"zenodo.org": {"max_seconds_per_run": 60}})
+        with client(pacer, taking(clock, 30.0)) as http:
+            http.get(ZENODO)
+            http.get(ZENODO)
+            with pytest.raises(HostBudgetSpent):
+                http.get(ZENODO)
+
+        assert pacer.report()["zenodo.org"]["max_seconds_per_run"] == 60.0
+
+    def test_a_spent_budget_reaches_an_adapter_as_a_failed_fetch(self) -> None:
+        """HarvestClient never raises, so the adapter degrades as it does for a timeout."""
+        clock = Clock()
+        pacer = Pacer(clock=clock, sleep=clock.sleep)
+        pacer.configure({"zenodo.org": {"max_seconds_per_run": 10}})
+        http = httpx.Client(transport=PacedTransport(httpx.MockTransport(taking(clock, 10.0)), pacer))
+        harvest_client = HarvestClient(client=http, respect_robots=False, min_interval=0)
+
+        assert harvest_client.get(ZENODO).ok
+        result = harvest_client.get(ZENODO)
+        assert not result.ok
+        assert "zenodo.org" in (result.error or "")
+
