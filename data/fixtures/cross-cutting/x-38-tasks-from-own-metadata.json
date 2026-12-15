@@ -1,8 +1,8 @@
 {
   "fixture_id": "x-38-tasks-from-own-metadata",
   "fixture_kind": "record",
-  "case": "A Task named in the work's own title, keywords or publisher, from every authority, is a claim with pattern provenance; an unknown Task is dropped",
-  "note": "#59: a Task named in the work's own title, keywords or publisher is a claim with pattern provenance, whichever source described it. Five real scrape events, trimmed to the fields the rule reads, and one invented repository: an OSTI record whose subjects name IEA Wind Task 47, found only through a retired query, so its own metadata is now its only grounds; a Crossref article whose title names Task 46; a DataCite deposit whose publisher is IEA Wind Task 49; a DataCite record naming Task 23, which groups.yaml does not know, so it gets no Task; OSTI's 'Task 25 Summary Report', whose title names the Task bare and whose description names IEA Wind; and a repository found through the iea-task-43 GitHub topic, which names the Task in its keywords. The repository is INVENTED.",
+  "case": "A Task named in the work's own title, keywords or publisher, from every authority, is a claim with pattern provenance",
+  "note": "#59: a Task named in the work's own title, keywords or publisher is a claim with pattern provenance, whichever source described it. Five real scrape events, trimmed to the fields the rule reads, and one invented repository: an OSTI record whose subjects name IEA Wind Task 47, found only through a retired query, so its own metadata is now its only grounds; a Crossref article whose title names Task 46; a DataCite deposit whose publisher is IEA Wind Task 49; a DataCite record naming Task 23, which groups.yaml did not know until #66 added the completed Tasks, so it now gets Task 23 (an unknown Task is still dropped: tests/test_claims.py); OSTI's 'Task 25 Summary Report', whose title names the Task bare and whose description names IEA Wind; and a repository found through the iea-task-43 GitHub topic, which names the Task in its keywords. The repository is INVENTED.",
   "raw": "raw/x-38-tasks-from-own-metadata.json",
   "identity_key": "10.1088/1742-6596/3224/4/042046",
   "identity_keys": [
@@ -306,7 +306,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/2.1.3576.5768\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 23\",\"provenance\":\"pattern\",\"task\":\"task-23\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/2.1.3576.5768\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/2.1.3576.5768\"}]"
         },
         {
           "key": "doi",
@@ -325,12 +325,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-23\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found by the DataCite search \"IEA Wind Task\"."
+          "value": "Its title names Task 23; found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -342,7 +346,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+          "value": "{\"iea_task\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
         },
         {
           "key": "published_date",
@@ -389,7 +393,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-23"
+        }
+      ],
       "license_id": "notspecified",
       "name": "doi-10-13140-2-1-3576-5768",
       "notes": "",

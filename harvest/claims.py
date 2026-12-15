@@ -27,7 +27,10 @@ this file reaches every record on the next materialise.
 (subjects) or publisher is a claim with ``pattern`` provenance, whichever source
 described it. :func:`named_tasks` is the one Task-name matcher: the DataCite,
 Crossref and OSTI adapters each had their own, and wrote what they found into
-the log for a reconciler to promote. They no longer match at all.
+the log for a reconciler to promote. They no longer match at all. A work's
+description counts too, but only where it says the work was done in or for
+the Task (:func:`contributed_tasks`, #66): descriptions name the Tasks whose
+results a work uses as often as the Task it came from.
 
 **Every Task on a record has a claim.** A Task a source stated with no route
 that explains it — a Zenodo record in a Task community reached through a
@@ -46,7 +49,7 @@ from urllib.parse import quote
 from harvest import config
 from harvest.doi import normalise_doi
 
-__all__ = ["named_tasks", "known_tasks", "collect", "tasks_of", "render_evidence", "SYSTEM_NAMES"]
+__all__ = ["named_tasks", "contributed_tasks", "task_number", "known_tasks", "collect", "tasks_of", "render_evidence", "SYSTEM_NAMES"]
 
 #: How the reader knows each source system.
 SYSTEM_NAMES = {
@@ -64,25 +67,46 @@ _REPOSITORY = "https://github.com/weid-ost/iea-wind-data-catalogue/blob/main"
 
 _SEP = r"[\s_\-‐-―]"
 
+# A Task number: "43", never a subtask's "2.1"; or, as IEA Wind wrote them until
+# the 2000s, a Roman numeral in capitals, "XXIII" (Task 23), up to LXXXIX. The
+# numeral is case-sensitive, so "Task iv" in running text is not read as one.
+_ROMAN = r"(?-i:(?=[IVXL])L?X{0,3}(?:IX|IV|V?I{0,3}))(?![A-Za-z0-9])"
+_NUMBER = r"(\d{1,3}(?!\d|\.\d)|" + _ROMAN + r")"
+
 # "IEA Wind Task 43", "IEA Wind TCP Task 43", "IEA-Wind Task 43", "(IEA) Wind
 # Task 30", "IEA Wind TCT Task 25/63", "IEA Task 32", "iea-task-43",
-# "IEAWindTask52". Up to three whole words may stand between "Wind" and "Task",
-# never a number, so "IEA Wind 15 MW Reference Wind Turbine" is not read as a
-# Task. "IEA" must be followed by "Wind" or directly by "Task": "IEA PVPS Task
-# 13" is another Technology Collaboration Programme's Task.
+# "IEAWindTask52", "IEA TCP Wind Task 53", "(IEA Wind) Task 49", "IEA Wind Task
+# XXIII", "IEA Wind Task 44/Task 52". Up to three whole words may stand between
+# "Wind" and "Task", never a number, so "IEA Wind 15 MW Reference Wind Turbine"
+# is not read as a Task. "IEA" must be followed by "Wind" or directly by
+# "Task": "IEA PVPS Task 13" is another Technology Collaboration Programme's.
 _TASK_NAME_RE = re.compile(
     r"\(?\bIEA\)?" + _SEP + r"*"
-    r"(?:Wind(?:" + _SEP + r"+[A-Za-z]+){0,3}?" + _SEP + r"*)?"
-    r"Tasks?" + _SEP + r"*(\d{1,3})(?!\d)"
-    r"(?:\s*[/&,]\s*(\d{1,3})(?!\d))?",
+    r"(?:(?:TCP" + _SEP + r"+)?Wind(?:" + _SEP + r"+[A-Za-z]+){0,3}?\)?" + _SEP + r"*)?"
+    r"Tasks?" + _SEP + r"*" + _NUMBER +
+    r"(?:\s*(?:[/&]\s*(?:Tasks?" + _SEP + r"*)?|,\s*Tasks?" + _SEP + r"*)" + _NUMBER + r")?",
     re.IGNORECASE,
 )
 
 # Once a text names an IEA Wind Task, a bare "Task 37" in the same text is one
 # too: "IEA Wind Task 32 and Task 37". So is a bare "Task 25" in the title of a
-# work whose own metadata names IEA Wind: "Task 25 Summary Report".
-_BARE_TASK_RE = re.compile(r"\bTasks?" + _SEP + r"*(\d{1,3})(?!\d)", re.IGNORECASE)
+# work whose own metadata names IEA Wind: "Task 25 Summary Report". Only an
+# Arabic number: a bare "Task I" is too often something else.
+_BARE_TASK_RE = re.compile(r"\bTasks?" + _SEP + r"*(\d{1,3})(?!\d|\.\d)", re.IGNORECASE)
 _IEA_WIND_RE = re.compile(r"\(?\bIEA\)?" + _SEP + r"*Wind", re.IGNORECASE)
+
+_ROMAN_VALUES = {"I": 1, "V": 5, "X": 10, "L": 50}
+
+
+def task_number(text: str) -> int:
+    """``43`` for "43", ``23`` for "XXIII": a number the matcher captured."""
+    if text.isdigit():
+        return int(text)
+    total = 0
+    for here, after in zip(text, [*text[1:], ""]):
+        value = _ROMAN_VALUES[here]
+        total += -value if after and _ROMAN_VALUES[after] > value else value
+    return total
 
 #: The fields of a work's own metadata a Task name is read from, and how the
 #: claim names each.
@@ -110,16 +134,95 @@ def named_tasks(*texts: str | None, about_iea_wind: bool = False) -> list[str]:
         if numbers or about_iea_wind:
             numbers += [match.group(1) for match in _BARE_TASK_RE.finditer(text)]
         for number in numbers:
-            task = f"task-{int(number)}"
+            task = f"task-{task_number(number)}"
             if task not in found:
                 found.append(task)
     return found
 
 
+#: The words that say a work was done in or for a Task, as they stand right
+#: before its name: "a contribution to IEA Wind Task 52", "prepared within Work
+#: Package 1 of IEA Wind Task 49", "run under the International Energy Agency
+#: (IEA) Wind Task 30". Each is a phrase found in the committed descriptions.
+_CONTRIBUTION = (
+    r"contribution\s+to|contributes?\s+to|contributing\s+to"
+    r"|as\s+part\s+of|(?:with)?in\s+the\s+frame(?:work)?\s+of"
+    r"|in\s+the\s+context\s+of|under\s+the\s+umbrella\s+of|in\s+support\s+of"
+    r"|within|(?<=\w\s)under|falls\s+under"
+    r"|deliverable\s+(?:for|of|from|to)"
+    r"|(?:carried\s+out|developed|prepared|produced|created|conducted|performed|done|undertaken|generated)"
+    r"\s+(?:in|for)"
+)
+# Between the phrase and the name: a part of the Task ("Work Package 1 of",
+# "Working Group 1 of the", "the second work package of") and the programme's
+# long name ("the International Energy Agency Wind Technology Collaboration
+# Programme"), each optional.
+_PART_OF = (
+    r"(?:(?:the\s+)?(?:[A-Za-z]+\s+){0,2}?"
+    r"(?:work\s*packages?|working\s+groups?|WG|WP|phase|sub-?tasks?|sub-?groups?)"
+    r"[^.;:]{0,20}?\s+(?:of|for)\s+)?"
+)
+_LEAD_IN = r"(?:the\s+)?(?:International\s+Energy\s+Agency(?:\s*[A-Za-z]+){0,4}\s*)?"
+_CONTRIBUTION_RE = re.compile(
+    r"(?:^|[^\w])(" + _CONTRIBUTION + r")\s+" + _PART_OF + _LEAD_IN + r"$",
+    re.IGNORECASE,
+)
+#: How much text before a Task's name is read for the phrase.
+_REACH = 160
+
+
+def contributed_tasks(text: str | None) -> list[tuple[str, str]]:
+    """``(task-N, quote)`` for each Task the text says the work was done in or for.
+
+    A description names a Task in two ways. "A contribution to IEA Wind Task
+    52", "prepared within Work Package 1 of IEA Wind Task 49", "carried out in
+    the framework of IEA Wind Task 32" say where the work was done, and count.
+    "Uses the IEA Wind Task 37 reference turbine", "IEA Wind Task 52 was formed
+    to ..." mention a Task the work did not come from, and do not. The quote is
+    the phrase and the name, for the claim's label. A sentence that opens with
+    "Under" sets a scene ("Under ... Task 11, researchers started ..."), so
+    "under" counts only after another word ("run under", "an initiative under").
+    """
+    found: list[tuple[str, str]] = []
+    if not text:
+        return found
+    text = _plain(str(text))
+    for match in _TASK_NAME_RE.finditer(text):
+        before = text[max(0, match.start() - _REACH):match.start()]
+        phrase = _CONTRIBUTION_RE.search(before)
+        if phrase is None:
+            continue
+        start = match.start() - len(before) + phrase.start(1)
+        quote = _shorten(text[start:match.end()])
+        for number in match.groups():
+            if number:
+                task = f"task-{task_number(number)}"
+                if task not in [seen for seen, _ in found]:
+                    found.append((task, quote))
+    return found
+
+
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _plain(text: str) -> str:
+    """Markup out, entities decoded, whitespace single: a description as read."""
+    import html
+
+    return re.sub(r"\s+", " ", html.unescape(_TAG_RE.sub(" ", text))).strip()
+
+
+def _shorten(quote: str) -> str:
+    """The phrase as the label quotes it: its first words and the Task's name."""
+    quote = re.sub(r"\s+", " ", quote).strip()
+    words = quote.split(" ")
+    return quote if len(words) <= 9 else " ".join([*words[:3], "…", *words[-5:]])
+
+
 def known_tasks(tasks: Iterable[str], root: Path | None = None) -> list[str]:
     """The canonical group of each Task ``groups.yaml`` knows; the rest are dropped.
 
-    A Task the register does not know (Task 23, or a stranger's "Task 777") is
+    A Task the register does not know (Task 10, or a stranger's "Task 777") is
     not a group the CKAN gate accepts, so it is dropped rather than guessed at
     (scrape-02). Adding it to ``groups.yaml`` brings it in on the next
     materialise.
@@ -434,6 +537,15 @@ def collect(
                 claims.append({"label": f"{phrase} {_task_label(task)}",
                                "url": registry_url(system, block, resolved), "task": task,
                                "provenance": "pattern", "basis": "direct"})
+        # The description, only where it says the work was done in the Task
+        # (#66): "a contribution to IEA Wind Task 52", never "uses the IEA Wind
+        # Task 37 reference turbine".
+        for text in _texts(source.get("notes")):
+            for task, quote in contributed_tasks(text):
+                if task in known_tasks([task], root):
+                    claims.append({"label": f"Its description says “{quote}”",
+                                   "url": registry_url(system, block, resolved), "task": task,
+                                   "provenance": "pattern", "basis": "direct"})
 
     supported = {claim.get("task") for claim in claims}
     for system, block in ranked:
