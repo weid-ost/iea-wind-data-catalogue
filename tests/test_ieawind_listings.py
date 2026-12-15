@@ -275,6 +275,39 @@ class TestIea21ThePublicationsLibrary:
         assert [key for key in made if made[key]["wordpress"] == "attachment"] == ["wp-20481"]
         assert notes == [("pdf_not_a_publication", "https://iea-wind.org/task52/")]
 
+    def test_a_task_page_that_links_a_library_entry_is_a_route_to_it(self, tmp_path: Path) -> None:
+        """H5: a page read in part this run must not take its Task off the record.
+
+        A library entry the Task 49 page links got Task 49 and the page in its
+        block, but no route, so a run in which that page failed wrote an event
+        without the Task, and the record lost it for a week. Routes accumulate
+        across a source's events, so with the route the Task's claim stands.
+        """
+        from harvest import wordpress
+        from harvest.claims import collect, tasks_of
+        from harvest.events import record_scrape, resolve
+
+        library = wordpress.Library(
+            sections={7: ("Technical Reports", "technical-reports")},
+            documents=[{"id": 101, "title": {"rendered": "A technical report"}, "doc_categories": [7],
+                        "download_url": "https://iea-wind.org/wp-content/uploads/2026/01/report.pdf",
+                        "link": "https://iea-wind.org/document/report/"}],
+        )
+        page = {"url": "https://iea-wind.org/task49/", "iea_task": ["task-49"],
+                "content": "[The report](/wp-content/uploads/2026/01/report.pdf)"}
+        with_page, _ = wordpress.publications(library, [page], IEA21["listing_url"])
+        without_page, _ = wordpress.publications(library, [], IEA21["listing_url"])
+        assert "task-page:task-49" in with_page["wp-101"]["routes"]
+
+        events = tmp_path / "events"
+        for day, payload in (("01", with_page["wp-101"]), ("08", without_page["wp-101"])):
+            record_scrape("ieawind|wp-101", "ieawind", "wp-101", f"k{day}",
+                          {"title": payload["title"], "iea_task": payload["tasks"]},
+                          discovered_via=payload["routes"], events_dir=events,
+                          observed_at=f"2026-12-{day}T00:00:00Z")
+        claims = collect("ieawind|wp-101", resolve("ieawind|wp-101", events_dir=events))
+        assert tasks_of(claims) == ["task-49"]
+
     def test_a_library_that_cannot_be_read_in_full_is_a_route_read_in_part(
         self, repo: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:

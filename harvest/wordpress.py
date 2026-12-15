@@ -302,6 +302,12 @@ def publications(
                 record = records[by_file[path]]
                 record["tasks"] = sorted(set(record["tasks"]) | set(page.get("iea_task") or []))
                 record["listed_on"] = sorted({*record["listed_on"], page_url})
+                # The page is a route to it, as it is to a PDF the library does
+                # not list: routes accumulate across a source's events, so a run
+                # in which the page fails does not take its Task off (H5).
+                record["routes"] = sorted(
+                    {*record["routes"], *(f"task-page:{t}" for t in page.get("iea_task") or [])}
+                )
                 continue
             media = library.media.get(path)
             if media is None:

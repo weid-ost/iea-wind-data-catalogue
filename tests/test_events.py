@@ -653,8 +653,16 @@ class TestProvenanceFollowsTheValue:
         resolved = resolve(KEY, events_dir=events_dir, precedence=PRECEDENCE)
         ranked = ["datacite", "zenodo", "ieawind"]
 
+        licence = ("license_id", "license_raw")
         for field in SCALARS:
-            [winner] = [s for s in ranked if field in STATES[s]][:1]
+            if field in licence:
+                # One statement, from the best-placed system that states either.
+                [winner] = [s for s in ranked if STATES[s] & set(licence)][:1]
+                if field not in STATES[winner]:
+                    assert field not in resolved.effective and field not in resolved.provenance, field
+                    continue
+            else:
+                [winner] = [s for s in ranked if field in STATES[s]][:1]
             assert resolved.effective[field] == value_for(field, winner), field
             assert resolved.provenance[field] == METHOD[winner].model_copy(
                 update={"source_system": winner}
@@ -669,7 +677,7 @@ class TestProvenanceFollowsTheValue:
             assert entry.extraction_method == "llm", field
             assert entry.model == "claude-haiku-5-5" and entry.confidence == 0.6
 
-        assert set(resolved.provenance) == set(FIELDS)
+        assert set(resolved.provenance) >= set(FIELDS) - {"license_id", "license_raw"}
 
     @pytest.mark.parametrize(
         "order",
@@ -931,3 +939,53 @@ class TestSeenMeansSeenUpstream:
 
         notices = resolve(KEY, events_dir=events_dir).notices
         assert [n["type"] for n in notices] == ["merge_proposal"]
+
+
+class TestALicenceIsComposedAsAPair:
+    """A system that states no licence never hides another system's licence.
+
+    doi-10-11578-dc-20260708-1: DataCite, ranked above OSTI, stated
+    ``license_id: notspecified`` with no ``license_raw``; OSTI stated
+    ``bsd-3-clause`` and its raw text. The record showed "notspecified" with
+    OSTI's raw text beside it, and the site said "License not specified" for
+    BSD-licensed software. ``license_id`` and ``license_raw`` come from one system.
+    """
+
+    PRECEDENCE = {"datacite": 10, "osti": 30, "ieawind": 90}
+
+    def test_a_licence_stated_lower_down_shows_through_an_unstated_one(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="o1", system="osti", at="2026-01-01T00:00:00Z",
+               license_id="bsd-3-clause", license_raw="BSD 3-clause License")
+        scrape(events_dir, source_key="d1", system="datacite", at="2026-01-02T00:00:00Z",
+               license_id="notspecified", title="FAD-Toolset")
+        resolved = resolve(KEY, events_dir=events_dir, precedence=self.PRECEDENCE)
+        assert resolved.effective["license_id"] == "bsd-3-clause"
+        assert resolved.effective["license_raw"] == "BSD 3-clause License"
+        assert resolved.provenance["license_id"].source_system == "osti"
+        assert resolved.provenance["license_raw"].source_system == "osti"
+
+    def test_the_best_placed_stated_licence_brings_its_own_raw_text(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="o1", system="osti", at="2026-01-01T00:00:00Z",
+               license_id="bsd-3-clause", license_raw="BSD 3-clause License")
+        scrape(events_dir, source_key="d1", system="datacite", at="2026-01-02T00:00:00Z",
+               license_id="cc-by")
+        resolved = resolve(KEY, events_dir=events_dir, precedence=self.PRECEDENCE)
+        assert resolved.effective["license_id"] == "cc-by"
+        assert not resolved.effective.get("license_raw"), "OSTI's text describes a licence not shown"
+        assert "license_raw" not in resolved.provenance
+
+    def test_an_unrecognised_licence_is_a_stated_one(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="o1", system="osti", at="2026-01-01T00:00:00Z",
+               license_id="bsd-3-clause", license_raw="BSD 3-clause License")
+        scrape(events_dir, source_key="d1", system="datacite", at="2026-01-02T00:00:00Z",
+               license_id="notspecified", license_raw="Free for academic use")
+        resolved = resolve(KEY, events_dir=events_dir, precedence=self.PRECEDENCE)
+        assert (resolved.effective["license_id"], resolved.effective["license_raw"]) == (
+            "notspecified", "Free for academic use"
+        )
+
+    def test_nobody_stating_one_is_notspecified(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="d1", system="datacite", at="2026-01-02T00:00:00Z",
+               license_id="notspecified")
+        resolved = resolve(KEY, events_dir=events_dir, precedence=self.PRECEDENCE)
+        assert resolved.effective["license_id"] == "notspecified"

@@ -1,0 +1,105 @@
+{
+ "fixture_id": "dc-12-concept-with-a-depositors-is-version-of",
+ "fixture_kind": "source_namespace",
+ "case": "A Zenodo concept whose record declares HasVersion and, beside it, its depositor's IsVersionOf a separate earlier deposit",
+ "provenance_note": "INVENTED, on the reserved 10.5072 prefix: no live record is known to have this shape (see the raw file's _comment).",
+ "note": "HM-2 (final review of #62). canonical_doi read every IsVersionOf between two Zenodo DOIs as naming the concept, so this concept was keyed on the unrelated deposit 10.5072/zenodo.3900001 and two artifacts became one. A record that declares HasVersion is a concept and names no concept: it is keyed on its own DOI, with its version as an alias. Its IsVersionOf stays a related identifier.",
+ "raw": "raw/dc-12-concept-with-a-depositors-is-version-of.json",
+ "identity_key": "10.5072/zenodo.4100000",
+ "source_system": "datacite",
+ "source_id": "10.5072/zenodo.4100000",
+ "source_key": "2025-03-02T10:00:00Z~m3",
+ "expected_slug": "doi-10-5072-zenodo-4100000",
+ "findable": true,
+ "source": {
+  "title": "Example wake measurements, second campaign",
+  "notes": "INVENTED. Wake measurements from a second campaign, a separate deposit from the first.",
+  "doi": "10.5072/zenodo.4100000",
+  "url": "https://sandbox.zenodo.org/records/4100000",
+  "source_urls": [
+   "https://sandbox.zenodo.org/records/4100000"
+  ],
+  "authors": [
+   {
+    "name": "Example, Ada",
+    "given": "Ada",
+    "family": "Example",
+    "affiliation": "Example University"
+   }
+  ],
+  "publisher": "Zenodo",
+  "published_date": "2025-03-01",
+  "license_raw": "cc-by-4.0",
+  "license_id": "cc-by",
+  "resource_kind": "dataset",
+  "keywords": [
+   "wind energy"
+  ],
+  "resources": [],
+  "related_identifiers": [
+   {
+    "identifier": "10.5072/zenodo.4100001",
+    "identifier_type": "DOI",
+    "relation": "HasVersion"
+   },
+   {
+    "identifier": "10.5072/zenodo.3900001",
+    "identifier_type": "DOI",
+    "relation": "IsVersionOf"
+   }
+  ],
+  "alias_dois": [
+   "10.5072/zenodo.4100001"
+  ],
+  "iea_task": [],
+  "withdrawn": false,
+  "extra": {
+   "datacite_state": "findable",
+   "datacite_types": {
+    "resourceType": "",
+    "resourceTypeGeneral": "Dataset"
+   },
+   "rights_list": [
+    {
+     "rights": "Creative Commons Attribution 4.0 International",
+     "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+     "schemeUri": "https://spdx.org/licenses/",
+     "rightsIdentifier": "cc-by-4.0",
+     "rightsIdentifierScheme": "SPDX"
+    }
+   ]
+  }
+ },
+ "provenance": {
+  "title": {
+   "extraction_method": "api"
+  },
+  "notes": {
+   "extraction_method": "api"
+  },
+  "doi": {
+   "extraction_method": "api"
+  },
+  "authors": {
+   "extraction_method": "api"
+  },
+  "publisher": {
+   "extraction_method": "api"
+  },
+  "published_date": {
+   "extraction_method": "api"
+  },
+  "keywords": {
+   "extraction_method": "api"
+  },
+  "related_identifiers": {
+   "extraction_method": "api"
+  },
+  "license_id": {
+   "extraction_method": "pattern"
+  },
+  "resource_kind": {
+   "extraction_method": "api"
+  }
+ }
+}

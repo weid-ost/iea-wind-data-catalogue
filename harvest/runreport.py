@@ -151,7 +151,18 @@ class RunReport:
         self.hosts = {host: dict(hosts[host]) for host in sorted(hosts)}
         for host, counts in self.hosts.items():
             skipped = int(counts.get("skipped", 0) or 0)
-            if skipped:
+            if skipped and counts.get("skipped_after_run_deadline"):
+                self.notices.append({
+                    "type": "host_time_budget_spent",
+                    "host": host,
+                    "detail": (
+                        f"the run reached its deadline for asking, so {skipped} requests to "
+                        f"{host} were not sent and wait for the next run (H8)"
+                    ),
+                    "skipped": skipped,
+                    "failed": int(counts.get("failed", 0) or 0),
+                })
+            elif skipped:
                 failed = int(counts.get("failed", 0) or 0)
                 self.notices.append({
                     "type": "host_time_budget_spent",

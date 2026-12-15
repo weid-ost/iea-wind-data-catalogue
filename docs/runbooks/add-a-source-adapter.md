@@ -198,7 +198,9 @@ class MySourceAdapter(Adapter):
   (#53): every DOI the catalogue holds that the rule picks is described by its
   authority, newest gaps first, the rest on a rotation. An adapter with a
   `describes` rule runs after every other (`harvest.cli.run_order`), so a DOI
-  found this run is described this run. Read `harvest/describe.py` and
+  a non-describing source found this run is described this run; one a
+  describing source's own routes found waits a run for the describing sources
+  that read before it. Read `harvest/describe.py` and
   `harvest/CONTRACT.md` §3 first; an adapter with no route of its own, like
   arXiv, only describes.
 
@@ -221,9 +223,12 @@ fixture tests call, and purity is the only reason they run offline. If you need
   an open licence.**
 - match Task names in free text. A Task a title, keyword, publisher or
   description names is read at materialise time by `harvest.claims`, for every
-  source alike (#59, #66). `map()` states `iea_task` only where the source
-  states membership: a Zenodo community, a GitHub organisation, an
-  iea-wind.org Task page.
+  source alike (#59, #66). Nor write the Task `sources.yaml` says a route
+  stands for into the block: record what the source states (the communities
+  a Zenodo record is in, the route that found it) and let `harvest.claims`
+  read the register at materialise time, so editing it needs no re-harvest
+  (H4). `map()` states `iea_task` only where the source names the Task
+  itself, as an iea-wind.org Task page does.
 
 ### Failing
 
@@ -288,14 +293,19 @@ The suite names the sources, so add yours to its lists in the same change:
   which `sources.yaml`, `DEFAULT_SOURCE_PRECEDENCE` and the run report are
   checked against.
 
-And the registers that name a source, each in the same change:
+And the registers that name a source, each in the same change.
+`tests/test_registers.py::TestANewSourceJoinsEveryRegister` fails until the
+source is in every one that each source joins (precedence, the labels, the
+scheming choices, and a host pattern unless it is a DOI registry); the last
+three depend on what the source is:
 
 - `DEFAULT_SOURCE_PRECEDENCE` in `harvest/events.py` (§2);
-- `SYSTEM_NAMES` in `harvest/claims.py`, how a claim names the source;
 - the `source_system` choices in `schema/ckan-scheming.json`, or the CKAN
   promotion refuses the records;
 - `SOURCE_LABELS` in `harvest/access.py` and in `site/src/lib/record.ts`, the
-  name a reader sees, which `tests/test_site_registers_match.py` keeps equal;
+  name a reader sees in the access basis and in every claim (a name of several
+  words takes "the" there: "Listed by the Wind Data Hub"), which
+  `tests/test_site_registers_match.py` keeps equal;
 - `AUTHORITY_LABELS` and `SYSTEM_HOSTS` in `site/src/lib/record.ts`, which an
   origin note uses to name the source and link "See it at …" (#60);
 - `vocabulary.yaml` → `hosts`, if the source holds works, so that "Published

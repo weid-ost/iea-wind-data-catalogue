@@ -10,6 +10,8 @@ the code can produce is defined in ``vocabulary.yaml``.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from harvest import config
@@ -28,6 +30,23 @@ class TestTheVocabularyRegister:
     def test_the_register_and_the_code_agree(self) -> None:
         """The gate that stops a chip appearing with no definition behind it."""
         assert check_vocabulary() == []
+
+    @pytest.mark.parametrize("term", ["inclusion-basis", "not-included", "ai-inferred", "derived",
+                                      "curator", "not-recorded", "origin", "iea-task",
+                                      "read-in-full", "read-in-part", "not-read", "access-basis"])
+    def test_a_term_for_a_value_the_harvest_produces_cannot_be_deleted(
+        self, tmp_path: Path, term: str
+    ) -> None:
+        """HM-6: vocabulary.yaml promises `make test` fails if the code knows a
+        value it does not define; the inclusion bases, the extraction methods'
+        origin labels, the read states and the Task field were not checked."""
+        import yaml
+
+        vocab = config.load_vocabulary()
+        vocab["terms"] = [entry for entry in vocab["terms"] if entry["name"] != term]
+        (tmp_path / "vocabulary.yaml").write_text(yaml.safe_dump(vocab), encoding="utf-8")
+        problems = check_vocabulary(tmp_path)
+        assert any(repr(term) in problem for problem in problems), problems
 
     def test_every_type_names_a_kind_that_exists(self) -> None:
         for name, kind in KIND_OF_TYPE.items():

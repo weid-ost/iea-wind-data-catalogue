@@ -71,6 +71,7 @@ __all__ = [
     "HOLDS_NO_COPY",
     "SERVES_FILES",
     "SOURCE_LABELS",
+    "source_name",
     "derive_access",
     "displacing_evidence",
     "registry_statement",
@@ -94,6 +95,16 @@ SOURCE_LABELS: dict[str, str] = {
     "wdh": "Wind Data Hub",
     "ieawind": "iea-wind.org",
 }
+
+def source_name(system: str, article: bool = False) -> str:
+    """How a reader knows a system, from :data:`SOURCE_LABELS`, the one register of its names.
+
+    With ``article``, a name of several words takes "the": "the Wind Data Hub",
+    but "Zenodo" and "iea-wind.org" (HM-11).
+    """
+    label = SOURCE_LABELS.get(system, system)
+    return f"the {label}" if article and " " in label else label
+
 
 #: The sources that hold a work and state its access conditions, in
 #: ``sources.yaml`` precedence order: the first that states one is the one
@@ -242,6 +253,12 @@ def _no_evidence(by_system: Mapping[str, Mapping[str, Any]]) -> str:
     github = by_system.get("github")
     if github is not None and not set(by_system) & {*REPOSITORIES, "datacite", "crossref"}:
         licence = _licence(github.get("license_id"))
+        if str(github.get("license_raw") or "").strip().upper() == "NOASSERTION":
+            # GitHub's "Other": a licence file it found and could not identify (HM-5).
+            return (
+                "GitHub finds a licence file it cannot identify, so the catalogue cannot "
+                f"tell whether it is open, and {_FROM_ITS_LICENCE}"
+            )
         if licence is None or licence.id == "notspecified":
             return f"GitHub states no licence for this repository, and {_FROM_ITS_LICENCE}"
         return (

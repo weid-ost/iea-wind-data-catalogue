@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 11\",\"provenance\":\"pattern\",\"task\":\"task-11\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4817724\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4817724\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4817724\"}]"
     },
     {
       "key": "container",
@@ -42,7 +42,7 @@
     },
     {
       "key": "iea_task",
-      "value": "[\"task-11\",\"task-32\"]"
+      "value": "[\"task-32\"]"
     },
     {
       "key": "inclusion_basis",
@@ -50,7 +50,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 32 Zenodo community; its DataCite record names Task 11; its DataCite record mentions “IEA Wind Task”."
+      "value": "In the Task 32 Zenodo community; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -126,9 +126,6 @@
     }
   ],
   "groups": [
-    {
-      "name": "task-11"
-    },
     {
       "name": "task-32"
     }

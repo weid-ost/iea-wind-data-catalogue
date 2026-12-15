@@ -119,7 +119,7 @@ from typing import Any, Iterable, Iterator
 from urllib.parse import urlencode
 
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
-from harvest.describe import ZENODO_DOI, describe
+from harvest.describe import DESCRIBE_ROUTE, ZENODO_DOI, describe
 from harvest.doi import DoiDropLog, normalise_doi, resolve_or_drop
 from harvest.http import HarvestClient
 from harvest.identity import identity_key
@@ -901,7 +901,12 @@ class CrossrefAdapter(Adapter):
         """One Crossref work → ``source.*`` plus provenance. Pure and total."""
         item = raw.payload
         own_doi = normalise_doi(item.get("DOI")) or normalise_doi(raw.source_id)
-        preprint_of = published_version_doi(item)
+        # A preprint a query listed takes its published version's identity
+        # (cr-04). One the describe step asked about by its own DOI is the
+        # record the catalogue holds, and is described there (H2): its
+        # published version stays a relation, never an identity this path
+        # has not checked against the registries.
+        preprint_of = None if DESCRIBE_ROUTE in raw.discovered_via else published_version_doi(item)
         doi = preprint_of or own_doi
 
         license_raw, license_id, license_mapped = _license(item)

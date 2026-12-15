@@ -262,7 +262,7 @@ your value, with a notice (ADR-0038; ADR-0041 §3 as amended by #64):
 
 | the record also carries | it shows | notice |
 |---|---|---|
-| the repository's statement: Zenodo's, OSTI's or the Wind Data Hub's, anything but `unknown` | the repository's value, "Stated by …" | yes |
+| the repository's statement: Zenodo's, OSTI's, arXiv's or the Wind Data Hub's: `open` where it serves the work's files, otherwise its access status, anything but `unknown` and OSTI's `metadata-only` (OSTI indexing a work without its full text says nothing about access) | the repository's value, "Stated by …" | yes |
 | the DOI registry's statement: an `info:eu-repo` or COAR access term, or the words ("Open Access"), in DataCite's rights list | the registry's value, "Stated by DataCite …" | yes |
 | an open licence published for the work: DataCite's, Crossref's for the version of record from publication, or a GitHub repository's | `open`, "Derived by the catalogue from the licence: …" | yes |
 | none of these | yours, "Set by a curator of this catalogue, as …" and what was looked at | no |
@@ -478,7 +478,8 @@ version (its DOI with a `.v1` or `.1` suffix, then the concept's `alias_dois`,
 then a `HasVersion` / `IsVersionOf` nothing contradicts); the published version
 beats its preprint; a record with a DOI of its own beats a listing of it (a
 source's id, a title hash); the original beats a copy (the record declaring
-itself `IsIdenticalTo`, `IsVariantFormOf` or `IsDerivedFrom` the other).
+itself `IsIdenticalTo` or `IsVariantFormOf` the other; a work derived from or
+compiled by another is its own record, and never merged).
 Otherwise the keys in order, which is no judgement: a pair whose direction
 only the keys decided is yours to turn round when you confirm it. Which source
 describes a record best (`sources.yaml` precedence) never decides it.

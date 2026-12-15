@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “under IEA Wind TCP Tasks 25”\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://www.osti.gov/biblio/1991208\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:42Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1991208\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “under IEA Wind TCP Tasks 25 and 53”\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://www.osti.gov/biblio/1991208\"},{\"basis\":\"direct\",\"label\":\"Its description says “under IEA Wind TCP Tasks 25 and 53”\",\"provenance\":\"pattern\",\"task\":\"task-53\",\"url\":\"https://www.osti.gov/biblio/1991208\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:42Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1991208\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +34,7 @@
     },
     {
       "key": "iea_task",
-      "value": "[\"task-25\"]"
+      "value": "[\"task-25\",\"task-53\"]"
     },
     {
       "key": "inclusion_basis",
@@ -42,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its description says “under IEA Wind TCP Tasks 25”; its OSTI record names IEA Wind."
+      "value": "Its description says “under IEA Wind TCP Tasks 25 and 53”; its description says “under IEA Wind TCP Tasks 25 and 53”; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -112,6 +112,9 @@
   "groups": [
     {
       "name": "task-25"
+    },
+    {
+      "name": "task-53"
     }
   ],
   "license_id": "notspecified",

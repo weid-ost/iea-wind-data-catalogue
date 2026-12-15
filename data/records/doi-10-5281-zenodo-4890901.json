@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4890901\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4890901\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4890901\"}]"
     },
     {
       "key": "doi",
@@ -38,7 +38,7 @@
     },
     {
       "key": "iea_task",
-      "value": "[\"task-32\",\"task-37\"]"
+      "value": "[\"task-32\"]"
     },
     {
       "key": "inclusion_basis",
@@ -46,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 32 Zenodo community; its DataCite record names Task 37; its DataCite record mentions “IEA Wind Task”."
+      "value": "In the Task 32 Zenodo community; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -124,9 +124,6 @@
   "groups": [
     {
       "name": "task-32"
-    },
-    {
-      "name": "task-37"
     }
   ],
   "license_id": "cc-by",

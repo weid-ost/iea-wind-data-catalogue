@@ -170,6 +170,7 @@ def test_every_catalogued_fixture_exists() -> None:
         "dc-09-nonstandard-rights",
         "dc-10-version-listed-alone",
         "dc-11-version-named-by-its-concept",
+        "dc-12-concept-with-a-depositors-is-version-of",
     }
     assert expected <= set(IDS)
 
@@ -789,9 +790,9 @@ class TestHarvest:
         ids = [f["fixture_id"] for f in WORKS]
         adapter = adapter_with([listing(*ids)], queries=['"IEA Wind Task"'])
         yielded = [raw.source_id for raw in adapter.harvest()]
-        # dc-05 is dc-01's DOI in another case, so one page holds six works.
-        assert len(ids) == 7
-        assert len(yielded) == len(set(yielded)) == 6
+        # dc-05 is dc-01's DOI in another case, so one page holds one work fewer.
+        assert len(ids) == 8
+        assert len(yielded) == len(set(yielded)) == 7
 
     def test_the_source_key_is_attributes_updated(self) -> None:
         adapter = adapter_with([listing("dc-01-canonical")])

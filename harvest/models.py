@@ -749,13 +749,6 @@ class ResolvedRecord(BaseModel):
     source_key: str | None = None
     source_system: str | None = None
     source_id: str | None = None
-    source_systems: list[str] = Field(default_factory=list)
-    #: Each system's own block, as its latest scrape stated it, before
-    #: composition. Precedence decides one value per field for ``source``;
-    #: some decisions weigh what each system said instead. Access does: the
-    #: repository's statement comes before the registry's, whatever their
-    #: precedence (``harvest.access``, #55).
-    by_system: dict[str, dict[str, Any]] = Field(default_factory=dict)
     first_seen: str | None = None
     last_seen: str | None = None
     withdrawn: bool = False
@@ -779,7 +772,24 @@ class ResolvedRecord(BaseModel):
     #: Each system's latest account of the work, ``{system: {"source": …,
     #: "source_id": …}}``: what the claims are read from, since a claim says
     #: which system stated it and where to check it (ADR-0043 §3 as amended, #59).
+    #: The one copy: :attr:`by_system` and :attr:`source_systems` read it.
     systems: dict[str, dict[str, Any]] = Field(default_factory=dict)
     #: Every annotation that added a Task, ``{"actor", "iea_task", "method"}``,
     #: in log order: a Task a curator or the reconciler added is a claim too.
     task_annotations: list[dict[str, Any]] = Field(default_factory=list)
+
+    @property
+    def by_system(self) -> dict[str, dict[str, Any]]:
+        """Each system's own block, as its latest scrape stated it, before composition.
+
+        Precedence decides one value per field for ``source``; some decisions
+        weigh what each system said instead. Access does: the repository's
+        statement comes before the registry's, whatever their precedence
+        (``harvest.access``, #55).
+        """
+        return {system: dict(block.get("source") or {}) for system, block in sorted(self.systems.items())}
+
+    @property
+    def source_systems(self) -> list[str]:
+        """Every system that has described the record, in name order."""
+        return sorted(self.systems)

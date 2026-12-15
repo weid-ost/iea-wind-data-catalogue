@@ -342,7 +342,14 @@ def badge_doi_candidates(text: str) -> list[str]:
 #:     not a ``HasVersion`` related identifier.
 #: 5 — keyed on the repository whatever its README's badge says; the record
 #:     cites the badge's concept DOI instead of taking it as its own (#53).
+#: (H1 put the badge's resolved DOI in the key without a bump: a repository
+#: with no resolved badge keeps its key, and one with a badge is re-keyed by
+#: the DOI itself, so no record needs re-reading to reach the new rule.)
 MAPPING_VERSION = 5
+
+#: The drop reasons that mean no registry answered: the badge is not known
+#: not to resolve, so its last resolution stands (H1).
+_UNANSWERED = frozenset({"resolver-unreachable", "rate-limited"})
 
 
 def source_key_for(payload: dict[str, Any]) -> str:
@@ -356,16 +363,21 @@ def source_key_for(payload: dict[str, Any]) -> str:
     repository = payload.get("repository") or {}
     tag = (payload.get("latest_release") or {}).get("tag_name") or ""
     readme_sha = (payload.get("readme") or {}).get("sha") or ""
-    digest = payload_hash(
-        {
-            "description": repository.get("description"),
-            "topics": sorted(repository.get("topics") or []),
-            "license": (repository.get("license") or {}).get("spdx_id"),
-            "full_name": repository.get("full_name"),
-            "archived": bool(repository.get("archived")),
-        }
-    )
-    return stamp(f"{tag}:{readme_sha}:{digest}", MAPPING_VERSION)
+    shown: dict[str, Any] = {
+        "description": repository.get("description"),
+        "topics": sorted(repository.get("topics") or []),
+        "license": (repository.get("license") or {}).get("spdx_id"),
+        "full_name": repository.get("full_name"),
+        "archived": bool(repository.get("archived")),
+    }
+    # The deposit the README's badge resolved to, which the record cites: a
+    # badge that resolves later, or stops resolving, moves the key though the
+    # README has not changed (H1). Only where there is one, so a repository
+    # with no resolved badge keeps the key it had.
+    badge = normalise_doi((payload.get("_resolved") or {}).get("doi"))
+    if badge:
+        shown["badge_doi"] = badge
+    return stamp(f"{tag}:{readme_sha}:{payload_hash(shown)}", MAPPING_VERSION)
 
 
 def content_bytes(repository: dict[str, Any]) -> int:
@@ -514,7 +526,6 @@ class _Candidate(NamedTuple):
     path: str
     #: The repository object a listing gave, or ``None`` for a named repository.
     listed: dict[str, Any] | None
-    tasks: list[str]
     routes: list[str]
 
 
@@ -647,9 +658,7 @@ class GitHubAdapter(Adapter):
 
     def _budget_spent(self) -> bool:
         """Has the host spent its time for this run (``x-28``)?"""
-        host = (urlsplit(self._api()).hostname or "").lower()
-        pace = http_module.PACER.hosts.get(host)
-        return pace is not None and pace.spent >= pace.budget
+        return http_module.PACER.spent(self._api())
 
     def _request(self, url: str) -> Any:
         """One unconditional GitHub GET: the parsed body, or ``None`` for a 404."""
@@ -722,22 +731,6 @@ class GitHubAdapter(Adapter):
         if status != 200 or not result.ok:
             raise SourceUnreachable(result.error or f"HTTP {status} from {url}")
         return result
-
-    def _former_org_tasks(self) -> dict[str, list[str]]:
-        """``{former login (lower case): its Tasks}``, from each org's ``renamed_from``.
-
-        A repository first seen under an org's former login carries that
-        login's Tasks as well as the org's own (#31): ``IEA-Task-43`` became
-        ``iea-wind-digitalisation``, Task 66's org, and what the catalogue
-        found there as Task 43's stays Task 43's. A source block is replaced
-        wholesale by each scrape, so without this the next read would drop it.
-        """
-        tasks: dict[str, list[str]] = {}
-        for org in self.config.get("orgs") or []:
-            former = org.get("renamed_from") if isinstance(org, dict) else None
-            if isinstance(former, dict) and former.get("login"):
-                tasks[str(former["login"]).lower()] = [str(t) for t in former.get("iea_task") or []]
-        return tasks
 
     # -- discovery ---------------------------------------------------------
 
@@ -822,16 +815,16 @@ class GitHubAdapter(Adapter):
         failures: list[str] = []
         reached = False
 
-        def offer(path: str, listed: dict | None, tasks: Iterable[str], route: str) -> None:
+        def offer(path: str, listed: dict | None, route: str) -> None:
             key = path.lower()
             if not path or key in seen:
                 return
             seen.add(key)
-            found.append(_Candidate(path, listed, sorted({str(t) for t in tasks if t}), [route]))
+            found.append(_Candidate(path, listed, [route]))
 
-        # (route, first page, is a search, tasks), orgs first, then the topics;
+        # (route, first page, is a search), orgs first, then the topics;
         # the named repositories are offered between the two, needing no listing.
-        orgs: list[tuple[str, str, bool, list[str]]] = []
+        orgs: list[tuple[str, str, bool]] = []
         for org in self.config.get("orgs") or []:
             login = str(org.get("login") or "").strip()
             if login:
@@ -840,23 +833,21 @@ class GitHubAdapter(Adapter):
                     f"{api}/orgs/{login}/repos?per_page={PAGE_SIZE}&type=public"
                     "&sort=full_name&direction=asc",
                     False,
-                    list(org.get("iea_task") or []),
                 ))
         topics = [
             (f"topic:{topic}",
              f"{api}/search/repositories?q=topic:{topic}&per_page={PAGE_SIZE}"
              "&sort=updated&order=desc",
-             True,
-             [])
+             True)
             for topic in (str(t).strip() for t in self.config.get("topics") or [])
             if topic
         ]
 
-        def read_listing(route: str, first: str, search: bool, tasks: list[str]) -> None:
+        def read_listing(route: str, first: str, search: bool) -> None:
             nonlocal reached
             try:
                 for item in self._pages(first, route, search):
-                    offer(str(item.get("full_name") or ""), item, tasks, route)
+                    offer(str(item.get("full_name") or ""), item, route)
                 reached = True
             except ReadLimitReached:
                 raise
@@ -867,17 +858,16 @@ class GitHubAdapter(Adapter):
 
         current = ""
         try:
-            for route, first, search, tasks in orgs:
+            for route, first, search in orgs:
                 current = route
-                read_listing(route, first, search, tasks)
+                read_listing(route, first, search)
             for entry in self.config.get("repos") or []:
                 path = entry if isinstance(entry, str) else str(entry.get("path") or "")
-                tasks = [] if isinstance(entry, str) else list(entry.get("iea_task") or [])
-                offer(path, None, tasks, f"repo:{path}")
+                offer(path, None, f"repo:{path}")
                 reached = reached or bool(path)
-            for route, first, search, tasks in topics:
+            for route, first, search in topics:
                 current = route
-                read_listing(route, first, search, tasks)
+                read_listing(route, first, search)
         except ReadLimitReached as limit:
             self.unread.append(f"listing stopped at {current} ({limit})")
             return found, limit
@@ -1031,9 +1021,8 @@ class GitHubAdapter(Adapter):
                 "github repository %s was renamed from %s; keeping the original identity",
                 full_name, source_id,
             )
-        envelope["_resolved"]["iea_task"] = sorted(
-            {*candidate.tasks, *self._former_org_tasks().get(source_id.split("/", 1)[0].lower(), [])}
-        )
+        if badge.get("unanswered") and not badge.get("doi"):
+            badge["doi"] = self._badge_last_resolved(source_id)
 
         observation = RawObservation(
             source_system=self.source_name,
@@ -1105,16 +1094,36 @@ class GitHubAdapter(Adapter):
             return outcome
 
         resolver = self._resolver()
+        unanswered = True
         for candidate in candidates:
             resolution = resolve_or_drop(candidate, resolver, self.drop_log, context)
             if resolution is None:
                 outcome["dropped_dois"].append(candidate)
+                reason = self.drop_log.drops[-1]["reason"] if self.drop_log.drops else ""
+                unanswered = unanswered and reason in _UNANSWERED
                 continue
             # The record the registry returned says whether the badge DOI is a
             # version, and of which concept (#52): no second request needed.
             outcome["doi"] = canonical_doi(resolution.doi, resolution.payload).doi
             return outcome
+        # No registry answered at all: an outage says nothing about the badge,
+        # so the caller keeps what the last read resolved (H1).
+        outcome["unanswered"] = unanswered
         return outcome
+
+    def _badge_last_resolved(self, source_id: str) -> str | None:
+        """The badge DOI the repository's last scrape cited, or ``None``."""
+        from harvest.events import last_event
+
+        directory = self._events_directory or self.events_dir
+        if directory is None:
+            return None
+        event = last_event(identity_key(source_system=self.source_name, source_id=source_id),
+                           directory, "scraped", self.source_name)
+        for related in ((event.source if event else {}) or {}).get("related_identifiers") or []:
+            if isinstance(related, dict) and related.get("relation") == BADGE_RELATION:
+                return normalise_doi(related.get("identifier"))
+        return None
 
     def map(self, raw: RawObservation) -> MappedObservation:
         payload = raw.payload
@@ -1188,7 +1197,9 @@ class GitHubAdapter(Adapter):
                 [{"relation": BADGE_RELATION, "identifier": doi, "identifier_type": "DOI"}]
                 if doi else []
             ),
-            iea_task=list(resolved.get("iea_task") or []),
+            # No Task: which Task an org or a named repository stands for is
+            # sources.yaml's word, read from the routes at materialise time
+            # (harvest.claims, H4), so editing it needs no re-harvest.
             withdrawn=False,
             extra=extra,
             **archived_field,
@@ -1208,9 +1219,6 @@ class GitHubAdapter(Adapter):
             provenance["version"] = FieldProvenance(extraction_method="api")
         if doi:
             provenance["related_identifiers"] = FieldProvenance(extraction_method="pattern")
-        if source.iea_task:
-            provenance["iea_task"] = FieldProvenance(extraction_method="pattern")
-
         return MappedObservation(
             identity_key=identity_key(source_system=self.source_name, source_id=raw.source_id),
             source_system=self.source_name,

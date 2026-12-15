@@ -146,7 +146,6 @@ Written as one line; shown pretty here. This is the shape
   "provenance": {                         // per field, not per record
     "authors":       { "extraction_method": "api" },
     "doi":           { "extraction_method": "api" },
-    "iea_task":      { "extraction_method": "pattern" },   // inferred from the community slug
     "license_id":    { "extraction_method": "pattern" },   // mapped through the licence table
     "notes":         { "extraction_method": "api" },
     "resource_kind": { "extraction_method": "api" },
@@ -164,10 +163,11 @@ Written as one line; shown pretty here. This is the shape
                                           // the version DOIs (#52) — the concept is the record
     "doi": "10.5072/zenodo.1234566",
     "extra": {                            // anything the mapping has no field for; never rendered
+      "zenodo_communities": ["iea_wind_task_43"],  // as Zenodo states them; each one's Task is
+                                          // sources.yaml's, read at materialise (H4)
       "zenodo_concept_recid": "1234566",
       "zenodo_record_id": 1234567
     },
-    "iea_task": ["task-43"],              // SET-VALUED: unions on collision
     "keywords": ["lidar", "wind energy", "Østerild", "remote sensing"],
     "license_id": "cc-by",                // mapped
     "license_raw": "cc-by-4.0",           // exactly what the source said
@@ -229,7 +229,7 @@ Verbatim in content; mapped only in field *names*.
 | `keywords` | `list[str]` | **set-valued**; become CKAN tags via `tagify` |
 | `resources` | `list[dict]` | CKAN resource dicts. **Links, never mirrors** |
 | `related_identifiers` | `list[dict]` | **set-valued**; `{relation, identifier, identifier_type}` |
-| `iea_task` | `list[str]` | **set-valued**; group names, when the source states membership (a community, an organisation, a Task page). A Task named in free text is a claim, read at materialise time (#59) |
+| `iea_task` | `list[str]` | **set-valued**; group names, when the source itself names the Task (an iea-wind.org Task page). A Task named in free text, and the Task `sources.yaml` says a Zenodo community or a GitHub organisation stands for, are claims, read at materialise time (#59, H4) |
 | `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs (#52, #63): every one observed for it or declared by it (`HasVersion`, or any version relation to its DOI with a suffix, `.v1` or `.1`), whichever repository minted it |
 | `withdrawn` | `bool` | |
 | `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in. Some keys feed a derivation: the registries' types (`datacite_types`, `crossref_type`, `zenodo_resource_type`, `osti_product_type`) and IEA Wind's own listing, `iea_listing: [{type, listing}]` (#56), are what `resource_type` is derived from (ADR-0040); an iea-wind.org publication with no DOI carries `wordpress_id`, `wordpress_type`, `filename` and `listed_on` (#38) |
@@ -246,7 +246,10 @@ When several systems describe one identity (fixture `x-01`), each system's
 block is replaced independently and the blocks compose by the `precedence`
 declared in `sources.yaml` — **lower wins** for scalars, set-valued fields
 union across all of them. Current register: DataCite 10, Crossref 20,
-Zenodo 30, OSTI 40, WDH 50, GitHub 60, `ieawind` 90.
+Zenodo 30, OSTI 40, arXiv 45, WDH 50, GitHub 60, `ieawind` 90. A licence is one
+statement: `license_id` and `license_raw` come together from the best-placed
+system that states one, so a `notspecified` (the system said nothing) never
+hides another system's licence.
 
 **Provenance follows the value** (#54, fixture `x-36`): the same composition
 says which systems supplied each value, and a field's provenance comes from
@@ -289,7 +292,7 @@ The set-valued fields are declared once, in
 | both, **scalar** | **source displaces local**; local retained in the log; a `displacement` notice appears in `resolved.notices` and the run report (`x-03`) |
 | both, **set-valued** | **union** — a Zenodo community adding Task 43 never erases a hand-added Task 49 (`x-04`) |
 | `local.access_status` | weighed, not composed (§4.6): the evidence a record shows displaces it, and the `displacement` notice names the value shown, the system that gave it (`source_system`) and the record's `access_basis`. An `access_status` no rung reads displaces nothing (`x-42`) |
-| provenance of a source value | the entry the supplying system recorded: the winner's for a scalar, naming it; every contributor's, named best ranked first, for a union. None if the winner recorded none (`x-36`, §4.4) |
+| provenance of a source value | the entry the supplying system recorded: the winner's for a scalar, naming it; every contributor's, named best ranked first, for a union. `api` from the winner if it recorded none (#60, `x-60`, §4.4) |
 | provenance of a local value | the annotation's entry, only where no source's entry attributes the field: a displaced local scalar is not shown, so neither is its entry |
 | a `withdrawn` event exists | `withdrawn: true`, metadata retained, record still materialised (`zen-12`) |
 
@@ -415,10 +418,13 @@ promotion day; the URL and the citation survive. Procedure:
   above is DataCite's, so its entry is the one DataCite recorded, and says so,
   however recently iea-wind.org scraped the same work.
 - A **scalar's** entry names the one system whose value won, in
-  `source_system`. If that system recorded no entry for the field, the field
-  has none: another system's entry would describe a value that is not shown.
-  Zenodo states `published_date` and `publisher` without an entry, so a record
-  whose date is Zenodo's carries no provenance for it.
+  `source_system`. If that system recorded no entry for the field, the entry
+  is `api` from that system (#60), never another system's, which would
+  describe a value that is not shown. Zenodo states `published_date` and
+  `publisher` without an entry, so a record whose date is Zenodo's carries
+  `{"extraction_method": "api", "source_system": "zenodo"}` for it. Only
+  `extra`, `withdrawn` and `archived` keep just the entries their systems
+  recorded.
 - A **set-valued field's** entry names, in `source_systems`, every system that
   contributed to the union, best ranked first, and has no `source_system`.
   Every one of them put members there; none supplied the whole value. Its
@@ -469,6 +475,11 @@ and `url` the work's page there. Derived at materialise time by
 `harvest/published.py` from what each system states; a page that lists the work
 (a Task page) and doi.org are never hosts. The site's Published at facet counts
 a record under each of its hosts (`harvest/CONTRACT.md` §7, fixture `x-61`).
+So a DOI that only an iea-wind.org page has named has no Published at, and is
+described by iea-wind.org, until its registry's description arrives: the
+describe step asks DataCite and Crossref about every held DOI neither has
+described, newest gaps first, but each run writes at most its `max_changes`
+per source, so a backlog takes a few weekly runs to clear (`harvest/CONTRACT.md` §1).
 
 ### 4.5 The CKAN-compat gate
 

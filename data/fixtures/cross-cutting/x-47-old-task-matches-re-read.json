@@ -1,0 +1,423 @@
+{
+  "fixture_id": "x-47-old-task-matches-re-read",
+  "fixture_kind": "record",
+  "case": "Task matches written by the old adapters before #59 (a reconciler promotion, OSTI's stated iea_task), re-read by today's rule, and a title naming two Tasks joined by 'and'",
+  "note": "HM-1 and HM-4, the final review of #62. Before #59 the DataCite and Crossref adapters matched Task names anywhere in a description and a reconciler promoted them; OSTI's adapter wrote its matches into iea_task. #66 says no bare mention counts, so neither is a claim now: a Task today's rule finds in the same metadata already has its own claim. WINPACT ('A reference example case based on the IEA Wind Task 49 floating array is included') and OSTI 2323276 ('The International Energy Agency (IEA) Wind Task 49 is facilitating research collaboration') carry no Task. The Elsevier chapter 'About the IEA Wind TCP and Task 36 and 51' carries both Tasks, where the matcher read only the first.",
+  "raw": "raw/x-47-old-task-matches-re-read.json",
+  "identity_key": "10.1016/b978-0-44-318681-3.00047-7",
+  "identity_keys": [
+    "10.1016/b978-0-44-318681-3.00047-7",
+    "10.5281/zenodo.17641605",
+    "osti|2323276"
+  ],
+  "expected_record_names": [
+    "doi-10-1016-b978-0-44-318681-3-00047-7",
+    "doi-10-5281-zenodo-17641605",
+    "osti-2323276"
+  ],
+  "expected_records": {
+    "doi-10-1016-b978-0-44-318681-3-00047-7": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.1016/b978-0-44-318681-3.00047-7\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://api.crossref.org/works/10.1016/b978-0-44-318681-3.00047-7\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1016/b978-0-44-318681-3.00047-7\"}]"
+        },
+        {
+          "key": "container",
+          "value": "IEA Wind Recommended Practice for the Implementation of Renewable Energy Forecasting Solutions"
+        },
+        {
+          "key": "doi",
+          "value": "10.1016/b978-0-44-318681-3.00047-7"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-09-08T15:28:01Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.1016/b978-0-44-318681-3.00047-7"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-36\",\"task-51\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its title names Task 36; its title names Task 51; its Crossref title names IEA Wind."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-09-08T15:28:01Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"container\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"elsevier\",\"label\":\"Elsevier\",\"url\":\"https://linkinghub.elsevier.com/retrieve/pii/B9780443186813000477\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2023"
+        },
+        {
+          "key": "publisher",
+          "value": "Elsevier"
+        },
+        {
+          "key": "resource_kind",
+          "value": "publication"
+        },
+        {
+          "key": "resource_type",
+          "value": "book-chapter"
+        },
+        {
+          "key": "source_id",
+          "value": "10.1016/b978-0-44-318681-3.00047-7"
+        },
+        {
+          "key": "source_key",
+          "value": "2025-09-05T07:29:04Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "crossref"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"crossref\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.1016/b978-0-44-318681-3.00047-7"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.1016/b978-0-44-318681-3.00047-7\",\"https://linkinghub.elsevier.com/retrieve/pii/B9780443186813000477\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-36"
+        },
+        {
+          "name": "task-51"
+        }
+      ],
+      "license_id": "cc-nc-nd",
+      "name": "doi-10-1016-b978-0-44-318681-3-00047-7",
+      "notes": "",
+      "owner_org": "iea-wind",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "About the IEA Wind TCP and Task 36 and 51",
+      "url": "https://doi.org/10.1016/b978-0-44-318681-3.00047-7"
+    },
+    "doi-10-5281-zenodo-17641605": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Apache License 2.0, which is an open licence, so anyone may read the work."
+        },
+        {
+          "key": "access_status",
+          "value": "open"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"family\":\"Gräfe\",\"given\":\"Moritz\",\"name\":\"Gräfe, Moritz\",\"orcid\":\"0000-0002-8541-2324\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Pettas\",\"given\":\"Vasilis\",\"name\":\"Pettas, Vasilis\",\"orcid\":\"0000-0001-9985-9031\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Ioannou\",\"given\":\"Anastasia\",\"name\":\"Ioannou, Anastasia\",\"orcid\":\"0000-0002-0548-7220\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Shields\",\"given\":\"Matt\",\"name\":\"Shields, Matt\",\"orcid\":\"0000-0002-0698-3816\"},{\"affiliation\":\"University of Strathclyde\",\"family\":\"Kolios\",\"given\":\"Athanasios\",\"name\":\"Kolios, Athanasios\",\"orcid\":\"0000-0001-6711-641X\"},{\"family\":\"Dimitrov\",\"given\":\"Nikolay\",\"name\":\"Dimitrov, Nikolay\",\"orcid\":\"0000-0003-0980-1771\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5281/zenodo.17641605"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-09-01T23:20:26Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5281/zenodo.17641605"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "unassessed"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Harvested before the catalogue recorded discovery routes, and not re-scraped since; its grounds have not been established."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-09-01T23:20:26Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "apache-2.0"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.17641605\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2026-08-16"
+        },
+        {
+          "key": "publisher",
+          "value": "Zenodo"
+        },
+        {
+          "key": "related_identifiers",
+          "value": "[{\"identifier\":\"10.5281/zenodo.17641606\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.21964488\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.19070012\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+        },
+        {
+          "key": "resource_kind",
+          "value": "software"
+        },
+        {
+          "key": "resource_type",
+          "value": "research-software"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5281/zenodo.17641605"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-08-16T10:32:09Z"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://zenodo.org/doi/10.5281/zenodo.17641605"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://zenodo.org/doi/10.5281/zenodo.17641605\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [],
+      "license_id": "apache",
+      "name": "doi-10-5281-zenodo-17641605",
+      "notes": "WINPACT is a Python-based life-cycle modeling tool for impact assessment of wind energy technologies. It simulates the operational life of wind energy assets and their interaction with metocean, technical, and economic environments. The tool quantifies the economic and technical effects of system changes, including wind farm control strategies, turbine design characteristics, external operating conditions, and economic parameters.\n\nWINPACT captures combined system interactions such as control-driven load changes, reliability impacts, O&amp;M cost evolution, market interaction, and revenue potential. It provides aggregated outputs in terms of economic metrics (e.g., LCOE, NPV), environmental metrics (embodied carbon), and technical metrics (e.g., component, turbine, and farm health).\n\nThis release extends WINPACT to floating offshore wind, developed within the Horizon Europe project TAILWIND (Deliverable D5.2). It adds three technology-specific estimator modules — for mooring lines, anchors, and dynamic power cables — that convert a design description into a per-material mass inventory using deterministic, standards-traceable relations. A single shared material inventory ensures that capital cost and life-cycle emissions are derived from the same physical bill of materials. A multi-criteria decision analysis module (TOPSIS) combines the resulting quantitative indicators with qualitative societal criteria. A reference example case based on the IEA Wind Task 49 floating array is included.\n\nThe tool is developed and maintained as a Python software chain by the Integrity and Reliability Section at DTU Wind and Energy Systems. This release received funding from the European Union's Horizon Europe programme under grant agreement No. 101136195 (TAILWIND).",
+      "owner_org": "dtu",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "WINPACT",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.17641605",
+      "version": "v1.2.0"
+    },
+    "osti-2323276": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Devoy McAuliffe, Fiona\"},{\"name\":\"Lozon, Ericka\"},{\"name\":\"Hall, Matthew\",\"orcid\":\"0000-0002-0398-8320\"},{\"name\":\"Ong, Muk Chen\"},{\"name\":\"Lee, Chern Fong\"},{\"name\":\"Feng, Ju\"},{\"name\":\"Moghtadaei, Milad\"},{\"name\":\"Wright, Chris\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:29Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2323276\"}]"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-15T11:39:29Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "osti|2323276"
+        },
+        {
+          "key": "identity_kind",
+          "value": "source"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its OSTI record names IEA Wind."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-15T11:39:29Z"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/2323276\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2024-01-12"
+        },
+        {
+          "key": "publisher",
+          "value": "Trondheim, Norway: SINTEF"
+        },
+        {
+          "key": "related_identifiers",
+          "value": "[{\"identifier\":\"2323276\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/PO-5000-88502\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+        },
+        {
+          "key": "report_number",
+          "value": "NREL/PO-5000-88502"
+        },
+        {
+          "key": "resource_kind",
+          "value": "publication"
+        },
+        {
+          "key": "resource_type",
+          "value": "conference-paper"
+        },
+        {
+          "key": "source_id",
+          "value": "2323276"
+        },
+        {
+          "key": "source_key",
+          "value": "2024-03-13T23:05:47Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "osti"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"osti\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://www.osti.gov/biblio/2323276"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://www.osti.gov/biblio/2323276\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [],
+      "license_id": "notspecified",
+      "name": "osti-2323276",
+      "notes": "Given the immature nature of the Floating Offshore Wind (FLOW) industry, there is a need for reference FLOW farm designs to allow researchers and technology developers to study the behavior of floating wind turbine systems, without having to design every part of those systems or without having to get access to a wide range of information that is often confidential. The International Energy Agency (IEA) Wind Task 49 is facilitating research collaboration on the integrated design of Floating Offshore Wind Arrays (FOWA), and will develop several reference FOWAs to facilitate R&amp;D activities of the floating wind community and efficient scale change of the floating wind industry (from pilot farms to commercial ones). This paper will outline the key design considerations the task has identified for the sustainable deployment of large-scale FOWAs. The aim is to prepare a comprehensive overview of the different elements that impact the design of FOWA to support the development of best practices for FOWA design. The paper will also present three baseline reference design cases that are being prepared for shallow, intermediate and deep water sites. The final designs will be made open access including the engineering and cost inputs to accelerate further innovation, research and the deployment of FOWAs.",
+      "owner_org": "nrel",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [
+        {
+          "name": "array-layout"
+        },
+        {
+          "name": "dynamic-cable"
+        },
+        {
+          "name": "engineering"
+        },
+        {
+          "name": "floating-wind"
+        },
+        {
+          "name": "iea-wind"
+        },
+        {
+          "name": "mooring-system"
+        },
+        {
+          "name": "reference-design"
+        },
+        {
+          "name": "wind-energy"
+        }
+      ],
+      "title": "Reference Design Cases for Floating Offshore Wind Arrays",
+      "url": "https://www.osti.gov/biblio/2323276"
+    }
+  },
+  "expected_notices": []
+}

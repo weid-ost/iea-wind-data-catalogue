@@ -369,7 +369,7 @@ class TestTheFetchStateIsKeptWithItsEvents:
         states["fake"]["code"] = "the code before"
         run_adapter(adapter, max_changes=5, events_dir=events_dir, fetch_states=states)
         assert adapter.asked_with == {}
-        assert states["fake"]["code"] == code_fingerprint()
+        assert states["fake"]["code"] == fetch_state_scope(adapter)["code"]
 
     def test_an_edited_sources_yaml_entry_reads_every_page_in_full(
         self, events_dir: Path
@@ -417,6 +417,48 @@ class TestTheCodeFingerprint:
         one = self._package(tmp_path / "one", **{"a.py": "x = 1\n"})
         two = self._package(tmp_path / "two", **{"a.py": "x = 1\n", "CONTRACT.md": "words\n"})
         assert code_fingerprint(one) == code_fingerprint(two)
+
+    #: An adapter that imports a helper, a helper's own import, and a module
+    #: neither imports (follow-up to #67: one adapter's fetch state is kept by
+    #: the code that shapes it, not by every file in harvest/).
+    SCOPED = {
+        "__init__.py": "",
+        "adapters/__init__.py": "",
+        "adapters/one.py": "from harvest import helper\nimport harvest.adapters.base\n",
+        "adapters/base.py": "def f():\n    from harvest.deep import x\n",
+        "adapters/two.py": "from harvest import unrelated\n",
+        "helper.py": "y = 1\n",
+        "deep.py": "x = 1\n",
+        "unrelated.py": "z = 1\n",
+    }
+
+    def scoped(self, directory: Path, **changes: str) -> str:
+        package = self._package(directory / "harvest", **{**self.SCOPED, **changes})
+        return code_fingerprint(package, package / "adapters" / "one.py")
+
+    def test_a_change_to_a_module_the_adapter_does_not_import_keeps_its_fetch_state(
+        self, tmp_path: Path
+    ) -> None:
+        assert self.scoped(tmp_path / "a") == self.scoped(tmp_path / "b", **{"unrelated.py": "z = 2\n"})
+        assert self.scoped(tmp_path / "a") == self.scoped(tmp_path / "c", **{"adapters/two.py": "\n"})
+
+    @pytest.mark.parametrize("module", ["adapters/one.py", "helper.py", "deep.py", "__init__.py",
+                                        "adapters/__init__.py"])
+    def test_a_change_to_its_own_module_or_what_it_imports_discards_it(
+        self, tmp_path: Path, module: str
+    ) -> None:
+        """Transitively, and a lazy import inside a function counts too."""
+        assert self.scoped(tmp_path / "a") != self.scoped(tmp_path / "b", **{module: "# changed\n"})
+
+    def test_each_real_adapter_is_scoped_to_its_own_imports(self) -> None:
+        from harvest.adapters import load_adapters
+        from harvest.adapters.base import HARVEST_PACKAGE, available_adapters, imported_modules
+
+        load_adapters()
+        for name, adapter in available_adapters().items():
+            modules = imported_modules(HARVEST_PACKAGE, HARVEST_PACKAGE / "adapters" / f"{name}.py")
+            assert HARVEST_PACKAGE / "adapters" / f"{name}.py" in modules, name
+            assert HARVEST_PACKAGE / "claims.py" not in modules, f"{name} does not read claims"
 
 
 class TestDegradation:

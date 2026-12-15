@@ -13,6 +13,16 @@ tags: [vocabulary, classification, record-format, site, definitions]
 
 ## Status
 
+> **Amended 2026-12-15 (HM-6, final review of #62): the gate covers every
+> term a harvest value is shown by.** `check_vocabulary()` checked the kinds,
+> the types and the access statuses only, so deleting `inclusion-basis`,
+> `ai-inferred`, `iea-task`, `origin` or `not-recorded` passed the suite. It
+> now also requires the term each value outside those registers is shown by
+> (`harvest.resource_types.harvest_terms`): the inclusion bases, each
+> extraction method's origin label, a value with no provenance, the read
+> states, and the fields a reader sees labelled (`iea_task`, `access_basis`,
+> `published_at`, `source_system`, `institution`).
+>
 > **Amended 2026-12-15 (#60): §6's "Harvested from" moves into "Technical
 > details", and each value says who stated it.** §6 kept the source badges and
 > report-an-issue links under "Harvested from", with a sentence explaining
@@ -174,7 +184,9 @@ The tooltip on a chip and the paragraph on the About page are now *the same
 sentence from the same file*. They used to be two hardcoded copies, which is
 exactly how a chip and the page explaining it drift apart. `check_vocabulary()`
 fails the test suite if the code can produce a value the register does not
-define: **a term that cannot be defined has no business on a chip.**
+define, a kind, a type, an access status, or a value shown by a term
+(`harvest_terms()`, as amended): **a term that cannot be defined has no
+business on a chip.**
 
 Where a definition is quoted, it is quoted:
 

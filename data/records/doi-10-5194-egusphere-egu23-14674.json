@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu23-14674\"},{\"basis\":\"direct\",\"label\":\"Its Crossref record names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu23-14674\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu23-14674\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu23-14674\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu23-14674\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +34,7 @@
     },
     {
       "key": "iea_task",
-      "value": "[\"task-36\",\"task-51\"]"
+      "value": "[\"task-51\"]"
     },
     {
       "key": "inclusion_basis",
@@ -42,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its title names Task 51; its Crossref record names Task 36; its Crossref title names IEA Wind."
+      "value": "Its title names Task 51; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -106,9 +106,6 @@
     }
   ],
   "groups": [
-    {
-      "name": "task-36"
-    },
     {
       "name": "task-51"
     }

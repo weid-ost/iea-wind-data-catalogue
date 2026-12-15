@@ -10,133 +10,6 @@
   "expected_record_names": [
     "zenodo-3000003"
   ],
-  "record": {
-    "extras": [
-      {
-        "key": "access_basis",
-        "value": "Stated by Zenodo, the repository that holds the work."
-      },
-      {
-        "key": "access_status",
-        "value": "open"
-      },
-      {
-        "key": "authors",
-        "value": "[{\"name\":\"Okafor, Chidi\"}]"
-      },
-      {
-        "key": "claims",
-        "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:11:07Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
-      },
-      {
-        "key": "first_seen",
-        "value": "2026-08-24T03:11:07Z"
-      },
-      {
-        "key": "identity_key",
-        "value": "zenodo|3000003"
-      },
-      {
-        "key": "identity_kind",
-        "value": "source"
-      },
-      {
-        "key": "iea_task",
-        "value": "[\"task-43\"]"
-      },
-      {
-        "key": "inclusion_basis",
-        "value": "direct"
-      },
-      {
-        "key": "inclusion_evidence",
-        "value": "In the Task 43 Zenodo community."
-      },
-      {
-        "key": "last_seen",
-        "value": "2026-08-28T09:00:00Z"
-      },
-      {
-        "key": "license_mapped",
-        "value": "true"
-      },
-      {
-        "key": "license_raw",
-        "value": "cc-by-4.0"
-      },
-      {
-        "key": "lifecycle_state",
-        "value": "active"
-      },
-      {
-        "key": "provenance",
-        "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
-      },
-      {
-        "key": "published_at",
-        "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/3000003\"}]"
-      },
-      {
-        "key": "published_date",
-        "value": "2025-01-15"
-      },
-      {
-        "key": "publisher",
-        "value": "Zenodo"
-      },
-      {
-        "key": "resource_kind",
-        "value": "software"
-      },
-      {
-        "key": "resource_type",
-        "value": "research-software"
-      },
-      {
-        "key": "source_id",
-        "value": "3000003"
-      },
-      {
-        "key": "source_key",
-        "value": "2"
-      },
-      {
-        "key": "source_system",
-        "value": "zenodo"
-      },
-      {
-        "key": "source_systems",
-        "value": "[\"zenodo\"]"
-      },
-      {
-        "key": "source_url",
-        "value": "https://zenodo.org/records/3000003"
-      },
-      {
-        "key": "source_urls",
-        "value": "[\"https://zenodo.org/records/3000003\"]"
-      },
-      {
-        "key": "withdrawn",
-        "value": "false"
-      }
-    ],
-    "groups": [
-      {
-        "name": "task-43"
-      }
-    ],
-    "license_id": "cc-by",
-    "name": "zenodo-3000003",
-    "notes": "",
-    "owner_org": "zenodo-community",
-    "private": false,
-    "resources": [],
-    "state": "active",
-    "tags": [],
-    "title": "Aeroelastic model of the IEA 15MW reference turbine",
-    "url": "https://zenodo.org/records/3000003"
-  },
   "expected_records": {
     "zenodo-3000003": {
       "extras": [
@@ -198,7 +71,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
         },
         {
           "key": "published_at",

@@ -188,7 +188,7 @@ class TestGh01Canonical:
         assert fixture["identity_key"] == "github|IEA-Task-43/digital_wra_data_standard"
         assert source["url"] == "https://github.com/IEA-Task-43/digital_wra_data_standard"
         assert source["license_id"] == "bsd-3-clause"
-        assert source["iea_task"] == ["task-43"]
+        assert not source.get("iea_task"), "the org's Task is read from sources.yaml at materialise (H4)"
         assert source["resources"], "the repository itself is a link resource"
         assert all(resource["url"] for resource in source["resources"])
 
@@ -804,6 +804,13 @@ def _github_adapter(
     )
 
 
+class _DownDois:
+    """A DOI resolver that never answers: an outage, not a DOI that does not resolve."""
+
+    def get(self, url: str, **kwargs: Any):
+        raise httpx.ConnectError("registry down")
+
+
 class _NoDois:
     """A DOI resolver that knows nothing, so no badge ever resolves."""
 
@@ -862,15 +869,49 @@ class TestHarvest:
         adapter = _github_adapter(_fake_github(repos), events_dir)
         assert len(list(adapter.harvest())) == 9
 
-    def test_the_iea_task_comes_from_the_org_configuration(self, events_dir: Path) -> None:
-        fixture = fixture_by_id("gh-01-canonical")
-        adapter = _github_adapter(
-            _fake_github({fixture["source_id"]: raw_payload(fixture)}),
-            events_dir,
-            tasks=["task-43", "task-52"],
-        )
-        observations = list(adapter.harvest())
-        assert adapter.map(observations[0]).source.iea_task == ["task-43", "task-52"]
+    def test_the_iea_task_is_the_org_configuration_as_it_stands_now(
+        self, events_dir: Path, tmp_path: Path
+    ) -> None:
+        """H4: an org's Task edited in sources.yaml reaches its records with no re-harvest.
+
+        The adapter froze the org's Task into the source block, and neither
+        the key nor the routes moved when it was edited, so the old Task stayed
+        on the record beside the new one.
+        """
+        import shutil
+
+        import yaml
+
+        from harvest.claims import collect, tasks_of
+        from harvest.events import resolve
+
+        payload = copy.deepcopy(raw_payload(fixture_by_id("gh-01-canonical")))
+        path = "windlab/wra-tools"
+        payload["repository"].update(full_name=path, html_url=f"https://github.com/{path}",
+                                     description="Tools for wind resource assessment data.")
+        run_adapter(_github_adapter(_fake_github({path: payload}, org="windlab"), events_dir,
+                                    org="windlab", tasks=["task-43"]),
+                    max_changes=5, events_dir=events_dir)
+        [event] = read_events(f"github|{path}", events_dir)
+        assert not event.source.get("iea_task")
+
+        def root_where_windlab_is(task: str) -> Path:
+            root = tmp_path / task
+            root.mkdir()
+            for name in ("groups.yaml", "organizations.yaml"):
+                shutil.copy(config.repo_root() / name, root / name)
+            sources = yaml.safe_load((config.repo_root() / "sources.yaml").read_text(encoding="utf-8"))
+            sources["sources"]["github"]["orgs"].append({"login": "windlab", "iea_task": [task]})
+            (root / "sources.yaml").write_text(yaml.safe_dump(sources), encoding="utf-8")
+            return root
+
+        resolved = resolve(f"github|{path}", events_dir=events_dir)
+        assert tasks_of(collect(f"github|{path}", resolved, root=root_where_windlab_is("task-43"))) == [
+            "task-43"
+        ]
+        assert tasks_of(collect(f"github|{path}", resolved, root=root_where_windlab_is("task-52"))) == [
+            "task-52"
+        ]
 
     def test_a_missing_org_is_reported_not_a_failure(self, events_dir: Path) -> None:
         """A configured org that is gone or renamed reads nothing, and says so every run."""
@@ -1567,8 +1608,10 @@ class TestTheRenamedOrg:
         assert result.unread == []
         identity = f"github|{old_path}"
         assert [event.source_id for event in read_events(identity, events_dir)] == [old_path] * 2
+        from harvest.claims import collect, tasks_of
+
         resolved = resolve(identity, events_dir=events_dir)
-        assert set(resolved.source["iea_task"]) == {"task-43", "task-66"}
+        assert tasks_of(collect(identity, resolved)) == ["task-43", "task-66"]
         assert set(resolved.discovered_via) == {"org:IEA-Task-43", "org:iea-wind-digitalisation"}
 
     def test_a_repository_first_seen_under_the_new_login_is_task_66_only(
@@ -1580,8 +1623,12 @@ class TestTheRenamedOrg:
                                      html_url=f"https://github.com/{path}")
         adapter = _github_adapter(_fake_github({path: payload}, org="iea-wind-digitalisation"),
                                   events_dir, orgs=[config.load_sources()["github"]["orgs"][1]])
-        observations = list(adapter.harvest())
-        assert [raw.payload["_resolved"]["iea_task"] for raw in observations] == [["task-66"]]
+        from harvest.claims import collect, tasks_of
+        from harvest.events import resolve
+
+        run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        identity = f"github|{path}"
+        assert tasks_of(collect(identity, resolve(identity, events_dir=events_dir))) == ["task-66"]
 
 
 # ---------------------------------------------------------------------------
@@ -1773,6 +1820,47 @@ class TestConditionalReads:
         assert f"{API}/repos/{full}/releases?per_page=1" in server.counted
         assert f"{API}/repos/{full}/releases/latest" not in server.counted
         assert (second.changed, second.not_modified) == (0, 3)
+
+    def cites(self, events: Path, envelopes: dict) -> list:
+        key = fixture_by_id("gh-02-zenodo-badge")["identity_key"]
+        [*_, last] = [e for e in read_events(key, events) if e.event_type == "scraped"]
+        return last.source.get("related_identifiers") or []
+
+    def test_a_badge_that_resolves_later_reaches_the_record(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
+    ) -> None:
+        """H1: the badge's resolved DOI is in the source key, so its record follows it."""
+        _, envelopes, _ = self.world(monkeypatch)
+        events = tmp_path / "events"
+        self.run(events, None, _NoDois())
+        assert self.cites(events, envelopes) == []
+        second = self.run(events, None, _zenodo_registry(fake_client))
+        assert second.changed == 1
+        assert self.cites(events, envelopes) == [
+            {"identifier": "10.5281/zenodo.15191296", "relation": "Cites", "identifier_type": "DOI"}
+        ]
+
+    def test_a_badge_that_stops_resolving_leaves_the_record(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
+    ) -> None:
+        _, envelopes, _ = self.world(monkeypatch)
+        events = tmp_path / "events"
+        self.run(events, None, _zenodo_registry(fake_client))
+        assert self.cites(events, envelopes) != []
+        self.run(events, None, _NoDois())
+        assert self.cites(events, envelopes) == []
+
+    def test_a_registry_that_does_not_answer_keeps_the_badge_it_resolved(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
+    ) -> None:
+        """An outage is not a DOI that stopped resolving: nothing is written for it."""
+        _, envelopes, _ = self.world(monkeypatch)
+        events = tmp_path / "events"
+        self.run(events, None, _zenodo_registry(fake_client))
+        before = self.cites(events, envelopes)
+        outage = self.run(events, None, _DownDois())
+        assert outage.changed == 0
+        assert self.cites(events, envelopes) == before
 
     def test_a_readme_whose_badge_did_not_resolve_is_read_again(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client

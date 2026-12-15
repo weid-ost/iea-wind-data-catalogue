@@ -261,12 +261,19 @@ def _held(others: Mapping[str, Any] | None, own: str) -> dict[str, Any]:
     return held
 
 
-def _names_its_concept(own: str, relation: str, target: str, held: Mapping[str, Any]) -> bool:
-    """Does ``own``'s record, stating ``relation`` of ``target``, name ``target`` as its concept?"""
+def _names_its_concept(
+    own: str, relation: str, target: str, held: Mapping[str, Any], is_a_concept: bool = False
+) -> bool:
+    """Does ``own``'s record, stating ``relation`` of ``target``, name ``target`` as its concept?
+
+    ``is_a_concept``: ``own``'s record declares ``HasVersion``, so it is a
+    Zenodo concept, and an ``IsVersionOf`` beside it is its depositor's,
+    pointing at a separate deposit (HM-2).
+    """
     if relation == IS_VERSION_OF:
         return bool(
             # Zenodo's own convention: a version's IsVersionOf names its concept.
-            (ZENODO_DOI.match(own) and ZENODO_DOI.match(target))
+            (ZENODO_DOI.match(own) and ZENODO_DOI.match(target) and not is_a_concept)
             # The version DOI is the concept's with a version suffix (Mendeley Data).
             or is_suffixed_version(own, target)
             # The concept declares it back.
@@ -303,9 +310,13 @@ def concepts_stated(
     if not own:
         return []
     held = _held(others, own)
+    relations = _relations(payload)
+    is_a_concept = any(relation == HAS_VERSION for relation, _ in relations)
     found: list[str] = []
-    for relation, target in _relations(payload):
-        if target != own and target not in found and _names_its_concept(own, relation, target, held):
+    for relation, target in relations:
+        if target != own and target not in found and _names_its_concept(
+            own, relation, target, held, is_a_concept
+        ):
             found.append(target)
     return found
 
@@ -364,7 +375,10 @@ def canonical_doi(
     suffix; a ``HasVersion`` the version's record answers), and so do the
     versions among ``others`` that name it: those come back as its aliases. A
     DOI whose registry says nothing about versions, or names two concepts, is
-    its own identity.
+    its own identity, unless exactly one of the two is the concept whose
+    record, among ``others``, declares ``HasVersion`` back. A Zenodo record
+    that declares ``HasVersion`` is a concept, and its ``IsVersionOf`` (its
+    depositor's, of another deposit) names no concept (HM-2).
 
     ``others`` are other registry records the caller already holds, by DOI:
     the other items of a listing, or the versions an adapter folded into one
@@ -385,6 +399,10 @@ def canonical_doi(
         return CanonicalDoi(own)
 
     concepts = concepts_stated(own, payload, held)
+    if len(concepts) > 1:
+        # A depositor's IsVersionOf an earlier deposit beside Zenodo's own:
+        # the concept is the one whose record answers HasVersion (HM-2).
+        concepts = [c for c in concepts if (HAS_VERSION, own) in _relations(held.get(c))] or concepts
     if len(concepts) == 1:
         return CanonicalDoi(concepts[0], (own,))
     if concepts:

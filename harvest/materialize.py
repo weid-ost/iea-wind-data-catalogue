@@ -168,6 +168,14 @@ def task_provenance(
     out: dict[str, Any] = {"extraction_method": weakest}
     if stated is not None and stated.get("source_systems"):
         out["source_systems"] = list(stated["source_systems"])
+    else:
+        # No source stated a Task: name the systems whose own statements the
+        # claims read (a community's membership, an org's listing), H4.
+        systems = list(dict.fromkeys(
+            str(claim["system"]) for claim in claims if claim.get("task") and claim.get("system")
+        ))
+        if systems:
+            out["source_systems"] = systems
     return out
 
 

@@ -229,6 +229,28 @@ class TestCanonicalDoi:
     ) -> None:
         assert canonical_doi(doi, payload) == CanonicalDoi(doi)
 
+    def test_a_zenodo_concept_that_states_is_version_of_another_deposit_stays_the_concept(self) -> None:
+        """HM-2: a depositor's own IsVersionOf, beside Zenodo's HasVersion.
+
+        A record that declares HasVersion is a concept, and names no concept:
+        the IsVersionOf its depositor added points at a separate earlier
+        deposit, and keying on it would fold two artifacts into one.
+        """
+        payload = datacite("10.5281/zenodo.100", ("HasVersion", "10.5281/zenodo.101"),
+                           ("IsVersionOf", "10.5281/zenodo.50"))
+        assert canonical_doi("10.5281/zenodo.100", payload) == CanonicalDoi(
+            "10.5281/zenodo.100", ("10.5281/zenodo.101",)
+        )
+
+    def test_of_two_concepts_the_one_whose_record_answers_is_the_concept(self) -> None:
+        """HM-2: a version naming its concept and a depositor's earlier deposit."""
+        version = datacite("10.5281/zenodo.101", ("IsVersionOf", "10.5281/zenodo.50"),
+                           ("IsVersionOf", "10.5281/zenodo.100"))
+        concept = datacite("10.5281/zenodo.100", ("HasVersion", "10.5281/zenodo.101"))
+        assert canonical_doi("10.5281/zenodo.101", version, {"10.5281/zenodo.100": concept}) == CanonicalDoi(
+            "10.5281/zenodo.100", ("10.5281/zenodo.101",)
+        )
+
     def test_the_doi_is_normalised_and_nothing_unparseable_is_keyed(self) -> None:
         assert canonical_doi("https://doi.org/10.5281/ZENODO.5").doi == "10.5281/zenodo.5"
         assert canonical_doi("not a doi") == CanonicalDoi(None)
@@ -423,7 +445,7 @@ class TestOneKeyPerArtifact:
         package = json.loads(
             (records / f"{fixture['expected_record_names'][0]}.json").read_text("utf-8")
         )
-        assert package == fixture["record"]
+        assert package == fixture["expected_records"][fixture["expected_record_names"][0]]
         extras = {extra["key"]: extra["value"] for extra in package["extras"]}
         aliases = json.loads(extras["alias_dois"])
         assert {"10.5281/zenodo.11289823", "10.5281/zenodo.18424146"} <= set(aliases)

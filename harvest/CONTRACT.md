@@ -121,7 +121,7 @@ two full reads in a row from a laptop, 412 repositories read each time:
 
 | Read | Counted requests (`X-RateLimit-Remaining`) | Requests in all | Time | Events written |
 |---|---|---|---|---|
-| First, with no fetch state (after any change to `harvest/`, §2) | **934** (4,989 → 4,055): 10 listing pages, 412 READMEs (11 none), 412 release lists, 100 latest releases (3 none: pre-releases only) | 941, none a 304 | 344 s | 412 (the trunk's GitHub events were all keyed before #30) |
+| First, with no fetch state (after a change to the adapter's code, §2) | **934** (4,989 → 4,055): 10 listing pages, 412 READMEs (11 none), 412 release lists, 100 latest releases (3 none: pre-releases only) | 941, none a 304 | 344 s | 412 (the trunk's GitHub events were all keyed before #30) |
 | Second, straight after | **22**: 10 listing pages, 11 READMEs that are not there (a `404` has no validator) and one README whose badge did not resolve | 841, 812 of them `304`s | 267 s | 1: `rvanguita/wind-farm` had been given an MIT licence in between, a change the listing showed while its README and releases answered 304 |
 
 Counted requests are the first read's `X-RateLimit-Remaining` before and
@@ -228,6 +228,17 @@ timeout, and your adapter must already degrade on that. It is what stops one
 slow or silent host from holding the job past its time limit, which costs the
 whole run.
 
+The budgets together pass the harvest job's 30 minutes, and pacing and throttle
+sleeps are charged to none of them, so the run also has a deadline: 22 minutes
+of wall-clock time from the moment the pacer is configured
+(`harvest.http.MAX_SECONDS_PER_RUN`, H8). Past it every host counts as spent:
+`PACER.spent(url)` is true and every request raises `HostBudgetSpent`, so each
+source still to run stops cleanly and is read in part, and the job has 8
+minutes left to materialise, pass the gate and commit. The host's entry in
+`last-run.json -> hosts` counts those requests in `skipped_after_run_deadline`,
+and the `host_time_budget_spent` notice says the run reached its deadline. A
+test holds the deadline to the workflow's `timeout-minutes`.
+
 #### A page that answers 304 (#29)
 
 `data/state/fetch-state.json` carries conditional-GET validators from one run
@@ -270,9 +281,15 @@ on it; each rule below closes a way to lose records without a trace (fixture
    yields nothing, so a change to what `harvest()` yields for a page (a route,
    a DOI's spelling) or to what `map()` makes of it (a `MAPPING_VERSION` bump,
    §3) would reach only the pages that moved. Each entry records a hash of
-   every `.py` file in `harvest/` and of the source's `sources.yaml` entry; if
-   either differs, the source reads every page in full. Nobody has to
-   remember to.
+   the adapter's own module and every `harvest/` module it imports,
+   transitively (read statically with `ast`, an import inside a function
+   included, `harvest.adapters.base.imported_modules`), and of the source's
+   `sources.yaml` entry; if either differs, the source reads every page in
+   full. Nobody has to remember to. The materialiser and what only it imports
+   (claims, inclusion, the record's derivations) are not followed: what they
+   derive is derived again at every materialise (ADR-0040), and a change to
+   them that discarded GitHub's validators would cost a cold read of about
+   935 requests, more than the Actions token's hour leaves.
 5. **A 304 is still a request.** It is paced and charged to its host's time
    budget like any other (`x-28`); `last-run.json -> hosts.<host>.not_modified`
    counts them, and `sources.<name>.not_modified` the records they served.
@@ -285,7 +302,7 @@ Keep a memo to what a 304 needs, because the file is committed every week.
 | Zenodo listings and records | none on listings, compressed or not; a record's `ETag` is never answered with 304 | no |
 | Crossref, OSTI, iea-wind.org pages | none, compressed or not | no |
 | DOI resolution (`harvest.doi`) | DataCite's `ETag` | **never**: the resolver reads a 304 as "did not resolve", so it keeps nothing |
-| GitHub READMEs and release lists | a strong `ETag` on every 200, and a 304 costs an authenticated request no rate limit; a 404 has no validator | **yes** (#67). The README's memo is its blob SHA, whether it has text and what its badge resolved to (none is kept for a badge that did not resolve, so it is tried again); the release list's (`/releases?per_page=1`, asked instead of `/releases/latest`, which answers a repository with no release with a 404) is the newest release on it and the latest release's tag, date and page. A repository whose README and release list both answer 304 is built from the memos, and served (`not_modified`) only if its key has not moved and its routes are recorded; otherwise it is yielded. Fixture `gh-15` |
+| GitHub READMEs and release lists | a strong `ETag` on every 200, and a 304 costs an authenticated request no rate limit; a 404 has no validator | **yes** (#67). The README's memo is its blob SHA, whether it has text and what its badge resolved to (none is kept for a badge that did not resolve, so it is tried again, and the resolved DOI is in the source key, so what the retry finds reaches the record; when no registry answers at all, the DOI the last scrape cited stands, H1); the release list's (`/releases?per_page=1`, asked instead of `/releases/latest`, which answers a repository with no release with a 404) is the newest release on it and the latest release's tag, date and page. A repository whose README and release list both answer 304 is built from the memos, and served (`not_modified`) only if its key has not moved and its routes are recorded; otherwise it is yielded. Fixture `gh-15` |
 | GitHub listings, `/releases/latest`, a repository named by path | as above | no: a listing's repository objects move with every push, and `/releases/latest` is asked only when the release list moved |
 
 **Metadata and links only. The catalogue never mirrors a file.** If you are
@@ -332,9 +349,13 @@ def map(self, raw: RawObservation) -> MappedObservation:
   `notspecified`, and the record carries no `license_mapped`; one the register
   does not recognise is `notspecified` + `license_mapped: false`. Never a guess.
 * Match Task names in free text. A Task a title, keyword or publisher names
-  is read at materialise time, for every source alike (§7, "Claims"). `map()`
-  states `iea_task` only where the source states membership: a Zenodo
-  community, a GitHub organisation, an iea-wind.org Task page.
+  is read at materialise time, for every source alike (§7, "Claims"). Nor
+  freeze into the block which Task `sources.yaml` says a route stands for: an
+  org's or a community's Task is read from the register at materialise time
+  (H4), so editing it needs no re-harvest. Zenodo records the communities it
+  states (`extra.zenodo_communities`), GitHub the route that found the
+  repository, and neither states `iea_task`. Only iea-wind.org's Task page,
+  which names its Task itself, states `iea_task`.
 
 ### Failing
 
@@ -406,7 +427,7 @@ current routes find them now.
 | `zenodo` | `"<revision>@<version DOI>~m<MAPPING_VERSION>"` | **Verified live 2026-08-31**: the field is `revision` (top-level int); there is no `revision_id` on this API surface. The version DOI is load-bearing, not decoration — the identity is the *concept* DOI, so a new version is a different record whose revision counter restarts, and OpenOA's v3.1.4 and v3.2 are both `revision 4`. See the `harvest/adapters/zenodo.py` docstring. The `~m<n>` suffix is the adapter's **mapping version** (ADR-0041) |
 | `datacite` | `attributes.updated` | reflects client metadata pushes |
 | `crossref` | `"<deposited>~m<MAPPING_VERSION>"` | **not** `indexed`, which churns without content change. Mapping version 3 keeps the `license` array, so each record is re-scraped once (#55) |
-| `github` | `"<latest release tag>:<README blob SHA>:<hash(description, topics, licence, name, archived)>~m<MAPPING_VERSION>"` | What the record shows (ADR-0026 as amended, #30). Not the default-branch head, which moved on every push and wrote an event each time although the record shows nothing a push changes (fixture `gh-11`). See the `harvest/adapters/github.py` docstring |
+| `github` | `"<latest release tag>:<README blob SHA>:<hash(description, topics, licence, name, archived, and the badge's resolved DOI where there is one)>~m<MAPPING_VERSION>"` | What the record shows (ADR-0026 as amended, #30). Not the default-branch head, which moved on every push and wrote an event each time although the record shows nothing a push changes (fixture `gh-11`). See the `harvest/adapters/github.py` docstring |
 | `osti` | metadata-updated field if provided, else fallback | |
 | `wdh` | dataset-updated field if provided, else fallback | |
 | `ieawind` | normalised main-content hash | **the same value as the LLM cache key input**. A record the iea-wind.org/publications library also lists hashes the page hashes with the library's section, which no page holds (#56). A publication with no DOI (#38, §9c) is keyed on the hash of what the WordPress API says about it |
@@ -475,15 +496,25 @@ re-maps another source's payload. `harvest/describe.py`; fixture `x-37`.
 * **Where and when in a run.** At the end of each describing adapter's
   `harvest()`, after its own routes, for the DOIs those routes did not read this
   run. `harvest.cli.run_order` runs the describing sources (DataCite, Crossref,
-  Zenodo, arXiv, in that order) after every other, so a DOI found this run is
-  described this run.
+  Zenodo, arXiv, in that order) after every other, so a DOI a source that
+  describes nothing found this run (an iea-wind.org page, a README badge, an
+  OSTI record) is described this run. A DOI a describing source's own routes
+  found (a Zenodo community or subject listing) is described by the sources
+  before it in that order at the next run.
 * **How often.** A DOI that lacks this authority's description is asked every
   run, first. One already described is **refreshed once every four weeks**
   (`describe_refresh_weeks` in `sources.yaml`, default 4), in the week its hash
   picks, so each source's refreshes spread evenly over the period with no state
   to keep. Before each request the step checks the host's time budget (§2,
   #46); when it is spent the step stops, notes in `unread` how many DOIs wait,
-  and the next run takes them first.
+  and the next run takes them first. A request that fails (a timeout, a 5xx,
+  an unreadable body) is a line in `unread` too, so the source is read in
+  part; a registry's 404 or 410 is an answer, not a failure (H3).
+* **Under the DOI asked about.** The description is filed on the record that
+  holds the DOI. Crossref's `map()` keys a preprint a query listed on its
+  published version (`cr-04`), but one the describe step asked about by its
+  own DOI keeps that DOI: the published version stays an `IsPreprintOf`
+  relation, which dedupe's preprint pair reads once both are held (H2).
 * **The route** is `describe:doi`, declared generic (ADR-0043): asking a
   registry about a DOI says nothing about why the work is IEA Wind's. Logs
   written before #53 hold its old name, `backfill:doi`, generic too.
@@ -591,8 +622,10 @@ wherever the registry names the concept:
 
 * Zenodo's `conceptdoi`;
 * a DataCite `IsVersionOf` naming a DOI that is the concept: both are Zenodo
-  DOIs, or the version is that DOI with a version suffix (`.v1`, `.1`), or
-  that DOI's own record declares `HasVersion` back;
+  DOIs and the record declares no `HasVersion` (one that does is a concept,
+  and its `IsVersionOf` is its depositor's, of another deposit, `dc-12`), or
+  the version is that DOI with a version suffix (`.v1`, `.1`), or that DOI's
+  own record declares `HasVersion` back;
 * an `IsIdenticalTo` naming the version's own DOI less its suffix (DTU Data,
   after figshare);
 * for a version whose own record names no concept (4TU's `.v1`), the record
@@ -607,7 +640,8 @@ records the caller already holds, by DOI; nothing else. **No network call**, so
 listing item, a `/dois/<doi>` response) or the catalogue's own
 (`related_identifiers` in a scraped `source` block). A DOI whose registry says
 nothing about versions is its own identity, and so is a version naming two
-concepts.
+concepts, unless exactly one of them is held and declares `HasVersion` back:
+that one is its concept (HM-2).
 
 `canonical.aliases` are the version DOIs the observation names: its own DOI when
 that was a version; a Zenodo concept's `HasVersion` targets; a DOI the record
@@ -732,7 +766,7 @@ mapped only in field *names*.
 | `keywords` | `list[str]` | **set-valued**; become CKAN tags via `tagify` |
 | `resources` | `list[dict]` | CKAN resource dicts. **Links, never mirrors** |
 | `related_identifiers` | `list[dict]` | **set-valued**; `{relation, identifier, identifier_type}` |
-| `iea_task` | `list[str]` | **set-valued**; group names, when the source states membership (a community, an organisation, a Task page). Never matched from free text: that is §7's claims |
+| `iea_task` | `list[str]` | **set-valued**; group names, when the source itself names the Task (an iea-wind.org Task page). Never matched from free text, and never a register's mapping of a community or an org: both are §7's claims (H4) |
 | `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs, from `canonical_doi()` (§4): every one observed for it or declared by it (`HasVersion`, or any version relation to its DOI with a suffix), whichever repository minted it |
 | `withdrawn` | `bool` | |
 | `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in |
@@ -751,7 +785,12 @@ When several systems describe one identity (fixture `x-01`), each system's
 block is replaced independently and the blocks compose by the `precedence`
 declared in `sources.yaml` — lower wins for scalars, set-valued fields union
 across all of them. DataCite (10) outranks Crossref (20) outranks Zenodo (30)
-… outranks `ieawind` (90).
+… outranks `ieawind` (90). **A licence is one statement**: `license_id` and
+`license_raw` both come from the best-placed system that states a licence,
+an id other than `notspecified` or any raw text. An adapter writes
+`notspecified` where its system states none, and that never hides a licence
+another system states, nor leaves one system's raw text beside another's id
+(`events._compose_licence`, `tests/test_events.py`).
 
 **Provenance follows the value shown** (#54, fixture `x-36`). The composition
 that picks each field's value also says which systems supplied it, and the
@@ -827,7 +866,7 @@ across every annotation.
 | `local.access_status` | weighed, not composed (§7, "Access"): rungs 1 to 3 displace it, and the `displacement` notice adds `source_system` (who gave the value shown) and `basis` (the record's `access_basis`) to the usual fields. An `access_status` no rung reads (GitHub's or DataCite's in older events, iea-wind.org's, a repository's `unknown`) displaces nothing and raises nothing (`x-42`) |
 | two source systems both fill `extra` | **merged key by key.** `extra` is a bag of fields, not one value, and each source fills it with keys only that source has. Precedence decides only where two systems use the *same* key. Under the old wholesale replacement, DataCite's bag deleted Zenodo's and the catalogue lost `zenodo_resource_type`, the most specific classification signal it has (`x-11`, ADR-0040) |
 | provenance, value from a source | the entry the system(s) that supplied the value recorded, as above (`x-36`) |
-| provenance, value from `local` | the annotation's entry (`curator`, or `pattern` for a Task the reconciler promoted). It fills only a field no source's entry attributes: a local scalar a source displaced is not shown, so its entry is dropped, and a union whose source contributors recorded an entry keeps theirs (`x-04`) |
+| provenance, value from `local` | the annotation's entry (`curator`, or `pattern` for a Task the reconciler promoted before #59, which no longer reaches `iea_task`: only a claim does). It fills only a field no source's entry attributes: a local scalar a source displaced is not shown, so its entry is dropped, and a union whose source contributors recorded an entry keeps theirs (`x-04`) |
 | a `withdrawn` event exists | `withdrawn: true`, metadata retained, record still materialised (`zen-12`, ADR-0027) |
 
 `resolve()` raises implicit displacement notices itself, so the behaviour is
@@ -1045,7 +1084,8 @@ agree. Add a key to one, add it to the other.
 
 `extras.access_status` is derived when the record is materialised, by
 `harvest.access.derive_access`, from what each system's block stated
-(`ResolvedRecord.by_system`), not from the composed `source`: precedence would
+(`ResolvedRecord.by_system`, read from `ResolvedRecord.systems`, the one copy of
+each system's latest account), not from the composed `source`: precedence would
 put DataCite's word above Zenodo's, and the repository's comes first. The first
 rung that answers decides (ADR-0041 §3, as amended):
 
@@ -1102,7 +1142,7 @@ the log already holds:
 | key | value |
 |---|---|
 | `label` | in the reader's words: "In the Task 43 Zenodo community", "On the Task 43 publications page", "Its keywords name Task 43", "Its description says “as part of IEA Wind Task 43”", "Its DataCite record mentions “IEA Wind Task”", "A curator attributes it to Task 49", "Cites 10.5281/zenodo.1", "Cited by the GitHub repository o/r". A query or route is named by its `sources.yaml` `route_labels` entry, never by its code or query string (#60); every query and retired route has one, and a test holds `sources.yaml` to it |
-| `url` | where to check it: the community, the organisation, the Task page that lists it, the record at its registry (DataCite Commons, `api.crossref.org/works/…`, `osti.gov/biblio/…`), the curator's annotation file, the cited record |
+| `url` | where to check it: the community, the organisation, the Task page that lists it (that Task's own, when several Tasks' pages cite the work), the record at its registry (DataCite Commons, `api.crossref.org/works/…`, `osti.gov/biblio/…`), the curator's annotation file, the cited record |
 | `task` | the Task it supports, when it supports one |
 | `provenance` | `api` (a source stated it: a community's membership, a search's match, a Task page's listing), `pattern` (the catalogue matched it in the work's own metadata), `curator` |
 | `basis` | the inclusion limb it counts towards: `direct`, `cites`, `cited-by`; or `none` for a generic or retired route |
@@ -1117,7 +1157,9 @@ logins and linked to the org's current page, `gh-14`); **the work's own metadata
 source's title, keywords and publisher read by `harvest.claims.named_tasks`,
 the one Task-name matcher (a bare "Task 25" in a title counts when the work's
 own metadata names IEA Wind; a Roman numeral in capitals is a Task number,
-"Task XXIII" being Task 23; a subtask's "Task 2.1" is not, #66); **the work's
+"Task XXIII" being Task 23, up to LXXXIX; a subtask's "Task 2.1" is not, #66;
+a second Task joined by "/", "&", ", Task" or "and" is read too, "IEA Wind
+Tasks 51 and 63", unless a unit follows it, "Task 37 and 15 MW"); **the work's
 description**, every source's, only where it says the work was done in or for
 the Task (`harvest.claims.contributed_tasks`, #66): the words right before the
 Task's name are "a contribution to", "as part of", "within", "under" after
@@ -1127,9 +1169,20 @@ close variant, and the label quotes them briefly ("Its description says “in th
 context … IEA TCP Wind Task 53”"). A bare mention ("uses the IEA Wind Task 37
 reference turbine") is no claim: a description names the Tasks whose results a
 work uses as often as the Task it came from (fixture `x-46`); **a Task a source stated** with no route to
-explain it (a Zenodo record in a Task community found by a search gets that
-community); **annotations** (a curator's, and the reconciler's promotions
-written before #59); and **citations** to and from records the catalogue holds.
+explain it, except OSTI's and GitHub's: OSTI's adapter wrote description
+matches as `iea_task` until #59, and today's rule re-reads the same block;
+GitHub's adapter wrote the Tasks its routes' orgs stood for at harvest time,
+and the routes' claims read the register as it stands now (H4); **the Zenodo
+communities a record is in**, as Zenodo states them in
+`extra.zenodo_communities` (MAPPING_VERSION 5), each community's Task by
+`sources.yaml` as it stands now, so a record in a Task community found by a
+search gets that community; Zenodo scrapes older than that stated the Tasks
+themselves, and those are read as stated; **a repository the register names
+(`github.repos`)** with its Tasks; **a curator's
+annotation**; and **citations** to and from records the catalogue holds. The
+reconciler's Task promotions written before #59 are no claims: they were
+description matches, and a Task they name that today's rule finds in the
+work's own metadata has that claim instead (HM-1, #66).
 A Task `groups.yaml` does not know is never a claim (scrape-02); it knows every
 completed Task iea-wind.org's Task directory lists, `state: completed`, so a
 work from Task 14, 18, 23 or 24 keeps its Task (#66). Claims that support a
@@ -1175,9 +1228,11 @@ Task 43 Zenodo community; on the Task 43 publications page.").
 * Absent keys are omitted. An adapter's entry in an event is exactly
   `{"extraction_method": "api"}`; `resolve()` adds the system.
 * `pinned: true` appears only on a pinned Tier-3 extraction.
-* A field with no entry is one whose winning system recorded none: Zenodo
-  states `published_date` and `publisher` without saying how, so a record
-  whose date is Zenodo's carries no provenance for it.
+* A value its winning system stated with no entry is `api`, naming that
+  system (#60): Zenodo states `published_date` and `publisher` without saying
+  how, and a record whose date is Zenodo's carries `{"extraction_method":
+  "api", "source_system": "zenodo"}` for it. Only `extra`, `withdrawn` and
+  `archived` keep just the entries their systems recorded.
 * `resource_type` is derived (ADR-0040), and its provenance says how the
   *type* was known. When IEA Wind's own listing stated it (#56, §9c) it is
   `{"extraction_method": "api", "source_system": "ieawind", "listing": <the
@@ -1310,7 +1365,10 @@ two `annotated` events with `actor: "reconcile"` — the primary gains the other
 `source_urls` and a `local.links` entry, the secondary gains
 `local.suppressed: true`. **Nothing is deleted and no identity key is
 rewritten.** Automatic kinds need an explicit join key (`shared-doi`,
-`related-identifier`, `preprint-pair`, `version-pair`); the fuzzy kind
+`related-identifier`, `preprint-pair`, `version-pair`), and a relation's
+target is found by the inclusion rule's index (`inclusion.alias_index`: each
+record's key, its DOI and its `alias_dois`), so a statement about a version
+DOI is about the record that holds it (HM-10); the fuzzy kind
 (`fuzzy-title`, `dc-08`) is **proposed only**, into
 `data/state/merge-proposals.json` and the run report, and `--apply` will not
 touch it. A version whose registry names its concept never reaches dedupe: it
@@ -1338,9 +1396,11 @@ decides:
 3. **the publishing site beats a listing of it**: a record with a DOI of its own
    (the repository holding the work) beats one keyed on a source's id, which
    beats one keyed on a title hash;
-4. **the original beats a copy**: the record declaring itself `IsIdenticalTo`,
-   `IsVariantFormOf` or `IsDerivedFrom` the other is the copy, and so is the
-   other of one declaring `IsOriginalFormOf` or `IsSourceOf`;
+4. **the original beats a copy**: the record declaring itself `IsIdenticalTo`
+   or `IsVariantFormOf` the other is the copy, and so is the other of one
+   declaring `IsOriginalFormOf` or `IsSourceOf`. `IsDerivedFrom`,
+   `IsCompiledBy` and `Compiles` are no sameness at all: a derived work is
+   another artifact, and stays its own record (HM-3);
 5. otherwise the identity keys in order, so the same pair always comes out the
    same way. That is no judgement, and a person confirming a pair it decided
    may turn it round. Two DOI records no statement relates meet only as a fuzzy
@@ -1452,8 +1512,12 @@ reads, a hundred at a time and all or nothing:
   One that states nothing — an agenda, a newsletter, a webinar's slides — is not,
   and raises `pdf_not_a_publication`.
 * **Inclusion**: the route is `publications:<section slug>` for a library entry
-  and `task-page:<task>` for a PDF a Task page links; both are IEA Wind
-  attributions (ADR-0043). A library tag "Task N" attributes the Task.
+  and `task-page:<task>` for a PDF a Task page links, whether or not the
+  library lists it too; both are IEA Wind attributions (ADR-0043). A library
+  tag "Task N" attributes the Task. Routes accumulate across a source's
+  events, so a Task page that fails in a run read in part does not take its
+  Task off a record it links (H5); the page drops out of `listed_on` until it
+  is read again.
 * **A listing that cannot be read in full** leaves the route out for the run: a
   `source_read_in_part` notice, and the source counts as read in part (#40).
 

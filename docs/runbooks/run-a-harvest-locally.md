@@ -121,7 +121,7 @@ Prints `data/state/last-run.json`. What to look at, in order:
 | `dropped_dois` | DOIs that failed resolve-or-drop. Never silent |
 | `unmapped_licenses` | the source said something the licence table did not recognise |
 | `cache.hits` / `misses` / `hit_rate` | pages that needed the model: a hit is one the committed cache answered, a miss one it could not, which then cost a model call or a queue entry. A page the patterns classify is neither (fixture `iea-17`) |
-| `hosts.<host>` | pacing for an API that limits the harvester as a whole, from `sources.yaml -> hosts` (fixture `x-27`): `requests`, `refused` (HTTP 429), `retried`, `gave_up`, and `advertised_limits`, the limit the host's own headers stated. Any refusal also raises a `rate_limited` notice. `refused` above 0 means lengthen `min_request_interval_seconds`; `gave_up` above 0 means answers are missing from the run. Every host the run asked also appears, with its time against its budget (fixture `x-28`): `request_seconds`, `max_seconds_per_run`, `failed` (timeouts and refused connections) and `skipped` (requests not sent because the budget was spent), and `not_modified`, the requests answered 304 (`x-34`), which still count. Any skip raises a `host_time_budget_spent` notice, and what that host wasn't asked waits for the next run |
+| `hosts.<host>` | pacing for an API that limits the harvester as a whole, from `sources.yaml -> hosts` (fixture `x-27`): `requests`, `refused` (HTTP 429), `retried`, `gave_up`, and `advertised_limits`, the limit the host's own headers stated. Any refusal also raises a `rate_limited` notice. `refused` above 0 means lengthen `min_request_interval_seconds`; `gave_up` above 0 means answers are missing from the run. Every host the run asked also appears, with its time against its budget (fixture `x-28`): `request_seconds`, `max_seconds_per_run`, `failed` (timeouts and refused connections) and `skipped` (requests not sent because the budget was spent, or the run's 22-minute deadline had passed: those are also `skipped_after_run_deadline`), and `not_modified`, the requests answered 304 (`x-34`), which still count. Any skip raises a `host_time_budget_spent` notice, and what that host wasn't asked waits for the next run |
 | `pending_extraction` | the Tier-3 backlog — see [[drain-the-pending-extraction-queue]] |
 | `task_tables` | each Task publication table on iea-wind.org that the run read (Task 43's, today), against the catalogue: `rows_with_doi_held` of `rows_with_doi` is its figure; `held_under_another_doi`, `missing` (each with its `cause`) and `unmatched` (each with its `reason`) name every row not held under its own DOI. A shortfall in the DOI rows raises a `task_table_rows_not_held` notice (fixture `iea-18`) |
 | `validation_violations` | why `ok` is false |
@@ -147,8 +147,10 @@ read and why it stopped. The next run starts with what this one did not reach
   of them counted against the hour, which took 344 s from a laptop. Once
   `data/state/fetch-state.json` holds GitHub's validators it is about 840,
   812 of them `304`s, which counted 22 and took 267 s (#67,
-  `harvest/CONTRACT.md` §1). Any change to `harvest/` discards the fetch
-  state, so the first run after one is the expensive kind. Both fit the
+  `harvest/CONTRACT.md` §1). A change to the adapter's module, or to any
+  `harvest/` module it imports, discards its fetch state, so the first run
+  after one is the expensive kind; a change to the claims, the materialiser
+  or another adapter does not. Both fit the
   480 s `api.github.com` is allowed per run; a slower connection runs out
   first, and a `host_time_budget_spent` notice comes with the other. To read
   everything in one local run, give `api.github.com` a longer

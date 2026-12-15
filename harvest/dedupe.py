@@ -37,7 +37,7 @@ first test that tells the two apart wins (ADR-0042 as amended by #63, fixture
 3. **the publishing site beats a listing of it**: a record with a DOI of its own
    beats one keyed on a source's id, which beats one keyed on a title hash;
 4. **the original beats a copy of it**: the record that declares itself
-   ``IsIdenticalTo``, ``IsVariantFormOf`` or ``IsDerivedFrom`` the other is the
+   ``IsIdenticalTo`` or ``IsVariantFormOf`` the other is the
    copy;
 5. otherwise the identity keys in order, only so that the same pair always
    comes out the same way. That is no judgement, and a person confirming a
@@ -134,16 +134,16 @@ log = logging.getLogger(__name__)
 
 #: Relations that assert *this is the same artifact by another route*. Kept
 #: deliberately short: ``IsSupplementTo`` and ``References`` do not mean
-#: sameness, and a loose list here silently hides records.
+#: sameness, and a loose list here silently hides records. Nor do
+#: ``IsDerivedFrom``, ``IsCompiledBy`` and ``Compiles``: a derived or compiled
+#: work is another artifact, and one Zenodo deposit absorbed the three GitHub
+#: repositories it was built from while they were read as sameness (HM-3).
 SAMENESS_RELATIONS = frozenset(
     {
         "isidenticalto",
         "isvariantformof",
         "isoriginalformof",
         "issourceof",
-        "isderivedfrom",
-        "iscompiledby",
-        "compiles",
     }
 )
 
@@ -151,7 +151,7 @@ SAMENESS_RELATIONS = frozenset(
 #: direction rule lists (:func:`direction`): DTU Data's ``.v1`` is
 #: ``IsIdenticalTo`` its concept, a repository's copy of an article
 #: ``IsVariantFormOf`` the article.
-COPY_OF_RELATIONS = frozenset({"isidenticalto", "isvariantformof", "isderivedfrom"})
+COPY_OF_RELATIONS = frozenset({"isidenticalto", "isvariantformof"})
 
 #: The inverse, declared from the original's side.
 ORIGINAL_OF_RELATIONS = frozenset({"isoriginalformof", "issourceof"})
@@ -324,17 +324,6 @@ def _identifier_targets(item: Mapping[str, Any]) -> set[str]:
     return targets
 
 
-def _index_by_alias(records: Mapping[str, ResolvedRecord]) -> dict[str, str]:
-    """``{alias -> identity key}`` for every DOI and lowercased key in the log."""
-    index: dict[str, str] = {}
-    for key, record in records.items():
-        index.setdefault(key, key)
-        index.setdefault(key.lower(), key)
-        for doi in _dois(record):
-            index.setdefault(doi, key)
-    return index
-
-
 # ---------------------------------------------------------------------------
 # Which one is the primary
 # ---------------------------------------------------------------------------
@@ -357,8 +346,13 @@ class Direction:
 
 
 def _names(record: ResolvedRecord) -> set[str]:
-    """Every identifier another record's statement could point at this one by."""
-    return {record.identity_key, record.identity_key.lower(), *_dois(record)}
+    """Every identifier another record's statement could point at this one by.
+
+    Its key, its DOI and its ``alias_dois``, as :func:`harvest.inclusion.alias_index`
+    reads them: a statement about a version DOI is about the record that holds it (HM-10).
+    """
+    aliases = {normalise_doi(doi) for doi in record.effective.get("alias_dois") or []} - {None}
+    return {record.identity_key, record.identity_key.lower(), *_dois(record), *aliases}
 
 
 def _declares(record: ResolvedRecord, relations: frozenset[str], other: ResolvedRecord) -> bool:
@@ -499,7 +493,11 @@ def _relation_candidates(records: Mapping[str, ResolvedRecord]) -> list[MergeCan
     is sameness, so the two stay two records. The relation only joins the
     two: which is the primary is :func:`direction`'s to say.
     """
-    alias = _index_by_alias(records)
+    # One rule maps an identifier to its record, the inclusion rule's: each
+    # record's key, its DOI and its alias_dois (HM-10).
+    from harvest.inclusion import alias_index
+
+    alias = alias_index(records)
     candidates: list[MergeCandidate] = []
 
     for key, record in sorted(records.items()):
@@ -514,7 +512,7 @@ def _relation_candidates(records: Mapping[str, ResolvedRecord]) -> list[MergeCan
             else:
                 continue
             for target in sorted(_identifier_targets(item)):
-                other = alias.get(target)
+                other = alias.get(target.lower())
                 if not other or other == key:
                     continue
                 way = direction(record, records[other])

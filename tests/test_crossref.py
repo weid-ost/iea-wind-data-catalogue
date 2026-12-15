@@ -429,6 +429,26 @@ class TestCr04PreprintPair:
         yielded = [raw.source_id for raw in adapter.harvest()]
         assert yielded == [self.preprint]
 
+    def test_a_preprint_the_describe_step_asked_about_is_filed_under_its_own_doi(self) -> None:
+        """H2: the describe step asked about the preprint the catalogue holds.
+
+        iea-wind.org cites 10.5194/wes-2020-1, a preprint whose published
+        version is 10.5194/wes-6-983-2021. Filed under the published DOI, the
+        description reached a record nobody had found (a DOI never checked
+        against the registries on this path), and the held preprint never got
+        one, so it was asked about every run. Asked by its own DOI, it is
+        described under its own DOI; its published version stays a relation,
+        which dedupe's preprint pair reads once both are held (``x-22``).
+        """
+        from harvest.describe import DESCRIBE_ROUTE
+
+        result = mapped("cr-04-preprint-pair", discovered_via=[DESCRIBE_ROUTE])
+        assert result.identity_key == result.source.doi == self.preprint
+        assert result.source.url != f"https://doi.org/{self.published}"
+        assert {"relation": "IsPreprintOf", "identifier": self.published,
+                "identifier_type": "DOI"} in result.source.related_identifiers
+        assert "crossref_preprint_doi" not in result.source.extra
+
     def test_an_asserted_doi_that_does_not_resolve_is_dropped_and_logged(self) -> None:
         """No identifier asserted by a third party is accepted on trust.
 

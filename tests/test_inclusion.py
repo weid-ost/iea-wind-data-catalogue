@@ -403,3 +403,18 @@ class TestTheShippedCatalogue:
     def test_every_record_carries_its_evidence(self) -> None:
         for slug, extras in self._records():
             assert extras.get("inclusion_evidence"), slug
+
+
+class TestOneAccountPerSystem:
+    def test_each_system_s_block_is_kept_once(self) -> None:
+        """Follow-up of #62 (plan, rule 5): by_system and source_systems were
+        copies of systems, and a record built with one could disagree with the
+        others. Both are read from systems now."""
+        found = record("a").model_copy(update={
+            "systems": {"zenodo": {"source": {"title": "A"}, "source_id": "1"},
+                        "datacite": {"source": {"title": "B"}, "source_id": "10.5072/a"}},
+        })
+        assert found.by_system == {"datacite": {"title": "B"}, "zenodo": {"title": "A"}}
+        assert found.source_systems == ["datacite", "zenodo"]
+        assert "by_system" not in ResolvedRecord.model_fields
+        assert "source_systems" not in ResolvedRecord.model_fields

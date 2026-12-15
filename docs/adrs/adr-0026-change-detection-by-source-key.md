@@ -31,8 +31,10 @@ tags: [harvest, reconciliation, events]
 > count as seen and unchanged without their keys being compared, because the
 > page is the one whose changes were all written. Validators are kept only by
 > a run that wrote every change it found, and only beside the event log they
-> stand for; any change to the harvester's code (a `MAPPING_VERSION` bump,
-> [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]], included)
+> stand for; any change to the code the adapter runs (a `MAPPING_VERSION` bump,
+> [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]], included:
+> its module and every harvest module it imports, since the final review of
+> #62, not the materialiser's)
 > or to the source's `sources.yaml` entry discards them. So no change can hide
 > behind a 304. The run report counts these records as `not_modified`, and a
 > no-op run now also changes `data/state/fetch-state.json` wherever a page
@@ -65,8 +67,19 @@ tags: [harvest, reconciliation, events]
 > asked, never what is written. A `404` carries no validator, which is why the
 > release *list* is asked: `/releases/latest` answers most repositories, those
 > with no release, with a 404. Fixture `gh-15`.
+>
+> **Amended 2026-12-15 (H1, final review of #62): GitHub's key holds the
+> badge's resolved DOI.** The record cites the deposit its README's badge
+> resolves to, but the key held only the README's blob SHA, so a badge that
+> failed to resolve on the first read never reached the record, and one that
+> later stopped resolving stayed cited, for as long as the README did not
+> change. The resolved DOI is now hashed with what the record shows, only
+> where there is one, so a repository with no resolved badge keeps its key
+> and no mapping-version bump is needed. A read on which no registry answered
+> at all (`resolver-unreachable`, `rate-limited`) keeps the DOI the last scrape
+> cited: an outage is not a DOI that stopped resolving. Fixture `gh-03`.
 
-**Accepted (revision 2), then amended four times (above).** Revision 1 — a
+**Accepted (revision 2), then amended five times (above).** Revision 1 — a
 value-comparison event stream, agreed in turn 11 — was superseded in turn 12 by
 the author's better model.
 
@@ -103,7 +116,7 @@ whose semantics it owns.**
 | `zenodo` | record revision id (with the version DOI) | InvenioRDM bumps it on metadata edits — **verify the field name against a live payload** |
 | `datacite` | `attributes.updated` | reflects client metadata pushes |
 | `crossref` | `deposited` | **not** `indexed`, which churns without content change |
-| `github` | latest release tag + README blob SHA + `hash(description, topics, licence, name, archived)` | no single trustworthy field exists; what the record shows, never the branch head (amended, #30) |
+| `github` | latest release tag + README blob SHA + `hash(description, topics, licence, name, archived, badge DOI where resolved)` | no single trustworthy field exists; what the record shows, never the branch head (amended, #30) |
 | `osti` | metadata-updated field if provided, else fallback | |
 | `wdh` | dataset-updated field if provided, else fallback | |
 | `ieawind` | normalised main-content hash | **the same value as the LLM cache-key input** |

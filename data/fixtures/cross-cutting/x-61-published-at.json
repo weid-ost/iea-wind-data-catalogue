@@ -15,121 +15,6 @@
     "doi-10-5072-zenodo-6100004",
     "ieawind-wp-6100003"
   ],
-  "record": {
-    "extras": [
-      {
-        "key": "access_basis",
-        "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
-      },
-      {
-        "key": "access_status",
-        "value": "unknown"
-      },
-      {
-        "key": "claims",
-        "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"none\",\"label\":\"Found through describe:doi at Crossref\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5072/wes.6100001\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/10.5072/wes.6100001\"}]"
-      },
-      {
-        "key": "doi",
-        "value": "10.5072/wes.6100001"
-      },
-      {
-        "key": "first_seen",
-        "value": "2026-12-15T06:00:00Z"
-      },
-      {
-        "key": "identity_key",
-        "value": "10.5072/wes.6100001"
-      },
-      {
-        "key": "identity_kind",
-        "value": "doi"
-      },
-      {
-        "key": "iea_task",
-        "value": "[\"task-43\"]"
-      },
-      {
-        "key": "inclusion_basis",
-        "value": "direct"
-      },
-      {
-        "key": "inclusion_evidence",
-        "value": "On the Task 43 page at iea-wind.org."
-      },
-      {
-        "key": "last_seen",
-        "value": "2026-12-15T06:02:00Z"
-      },
-      {
-        "key": "lifecycle_state",
-        "value": "active"
-      },
-      {
-        "key": "provenance",
-        "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
-      },
-      {
-        "key": "published_at",
-        "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/11/61/2026/\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/6100001\"}]"
-      },
-      {
-        "key": "publisher",
-        "value": "Copernicus GmbH"
-      },
-      {
-        "key": "resource_kind",
-        "value": "publication"
-      },
-      {
-        "key": "resource_type",
-        "value": "publication"
-      },
-      {
-        "key": "source_id",
-        "value": "10.5072/wes.6100001"
-      },
-      {
-        "key": "source_key",
-        "value": "2026-12-15T06:01:00Z~m2"
-      },
-      {
-        "key": "source_system",
-        "value": "crossref"
-      },
-      {
-        "key": "source_systems",
-        "value": "[\"crossref\",\"ieawind\",\"osti\"]"
-      },
-      {
-        "key": "source_url",
-        "value": "https://doi.org/10.5072/wes.6100001"
-      },
-      {
-        "key": "source_urls",
-        "value": "[\"https://doi.org/10.5072/wes.6100001\",\"https://iea-wind.org/task43/t43-publications/\",\"https://www.osti.gov/biblio/6100001\",\"https://wes.copernicus.org/articles/11/61/2026/\"]"
-      },
-      {
-        "key": "withdrawn",
-        "value": "false"
-      }
-    ],
-    "groups": [
-      {
-        "name": "task-43"
-      }
-    ],
-    "license_id": "notspecified",
-    "name": "doi-10-5072-wes-6100001",
-    "notes": "",
-    "owner_org": "unattributed",
-    "private": false,
-    "resources": [],
-    "state": "active",
-    "tags": [],
-    "title": "Wake steering in complex terrain",
-    "url": "https://doi.org/10.5072/wes.6100001"
-  },
   "expected_records": {
     "doi-10-5072-uni-6100002": {
       "extras": [
@@ -488,7 +373,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T06:04:00Z\",\"label\":\"Found through ieawind-publications:annual-reports at IEA Wind\",\"provenance\":\"api\",\"route\":\"ieawind-publications:annual-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/annual-report-2025/\"}]"
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T06:04:00Z\",\"label\":\"Found through ieawind-publications:annual-reports at iea-wind.org\",\"provenance\":\"api\",\"route\":\"ieawind-publications:annual-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/annual-report-2025/\"}]"
         },
         {
           "key": "first_seen",
@@ -508,7 +393,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through ieawind-publications:annual-reports at IEA Wind."
+          "value": "Found through ieawind-publications:annual-reports at iea-wind.org."
         },
         {
           "key": "last_seen",
