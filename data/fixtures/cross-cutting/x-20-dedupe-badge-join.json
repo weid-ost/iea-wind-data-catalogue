@@ -1,7 +1,7 @@
 {
   "fixture_id": "x-20-dedupe-badge-join",
   "fixture_kind": "record",
-  "case": "Zenodo software record and GitHub repository joined by the DOI badge, then merged",
+  "case": "Zenodo software record and GitHub repository that declare sameness (IsIdenticalTo, IsSourceOf), then merged",
   "raw": "raw/x-20-dedupe-badge-join.json",
   "identity_key": "10.5281/zenodo.7654321",
   "identity_keys": [

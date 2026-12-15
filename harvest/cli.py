@@ -170,14 +170,28 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 1
 
 
+def run_order(sources: dict, asked: list[str] | None = None) -> list[str]:
+    """The sources a run reads, in the order it reads them.
+
+    ``sources.yaml`` order, except that the sources that describe DOIs (an
+    adapter with a ``describes`` rule: DataCite, Crossref, Zenodo) read after
+    every other, so a DOI any source found this run is described this run (#53).
+    Among them DataCite reads before Crossref, which describes only what
+    DataCite did not. ``asked`` (``--source``) narrows the run, never reorders it.
+    """
+    names = [name for name in sources if not asked or name in asked]
+    names += [name for name in asked or [] if name not in sources]
+    return sorted(names, key=lambda name: hasattr(ADAPTERS.get(name), "describes"))
+
+
 def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
     root: Path | None = args.root
     sources = config.load_sources(root)
     if not sources:
         log.warning("sources.yaml declares no sources; nothing to harvest")
 
-    wanted = args.source or list(sources)
     load_adapters(list(sources), root)
+    wanted = run_order(sources, args.source)
     # x-27: an API's limit is per harvester, not per source, so the pace is
     # set once for the whole run, before any source asks.
     http.PACER.configure(config.load_hosts(root))

@@ -1,20 +1,8 @@
 {
   "extras": [
     {
-      "key": "access_basis",
-      "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
-    },
-    {
       "key": "access_status",
-      "value": "unknown"
-    },
-    {
-      "key": "alias_dois",
-      "value": "[\"10.5281/zenodo.10961975\"]"
-    },
-    {
-      "key": "doi",
-      "value": "10.5281/zenodo.10961974"
+      "value": "open"
     },
     {
       "key": "first_seen",
@@ -22,11 +10,11 @@
     },
     {
       "key": "identity_key",
-      "value": "10.5281/zenodo.10961974"
+      "value": "github|octue/octue-sdk-python"
     },
     {
       "key": "identity_kind",
-      "value": "doi"
+      "value": "source"
     },
     {
       "key": "inclusion_basis",
@@ -54,7 +42,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"related_identifiers\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
     },
     {
       "key": "published_date",
@@ -66,7 +54,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.10961975\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.10961974\",\"identifier_type\":\"DOI\",\"relation\":\"Cites\"}]"
     },
     {
       "key": "resource_kind",
@@ -74,7 +62,7 @@
     },
     {
       "key": "resource_type",
-      "value": "research-software"
+      "value": "other-software"
     },
     {
       "key": "source_id",
@@ -107,7 +95,7 @@
   ],
   "groups": [],
   "license_id": "notspecified",
-  "name": "doi-10-5281-zenodo-10961974",
+  "name": "github-octue-octue-sdk-python",
   "notes": "The python SDK for Twined data services and digital twins.",
   "owner_org": "unattributed",
   "private": false,

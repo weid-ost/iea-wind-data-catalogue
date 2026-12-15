@@ -43,7 +43,7 @@ from typing import Any, Iterable, Iterator, Mapping
 from harvest.doi import extract_dois, normalise_doi
 from harvest.identity import normalise_title
 
-__all__ = ["read_tables", "reconcile", "load_records"]
+__all__ = ["read_tables", "reconcile", "load_records", "same_work"]
 
 #: ``[text](url)``, the form ``main_text`` keeps a link in. A cell reads as its text.
 _LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
@@ -78,9 +78,16 @@ def _cell(cells: list[str], index: int | None) -> str:
     return cells[index] if index is not None and index < len(cells) else ""
 
 
+#: A year in a date cell: ``2024``, ``2024-03-12``, ``12.03.2024``, ``March 2024``.
+_YEAR_RE = re.compile(r"\b(?:19|20)\d{2}\b")
+
+
 def _citation_rows(block: list[str]) -> list[dict[str, str]]:
     headers = _cells(block[0])
     title_at, doi_at = _column(headers, "title"), _column(headers, "doi")
+    date_at = _column(headers, "date")
+    if date_at is None:
+        date_at = _column(headers, "year")
     if title_at is None and doi_at is None:
         return []  # a member list or a work plan, not citations
     rows: list[dict[str, str]] = []
@@ -93,7 +100,12 @@ def _citation_rows(block: list[str]) -> list[dict[str, str]]:
         dois = extract_dois(_cell(cells, doi_at)) or extract_dois(line)
         if not title and not dois:
             continue
-        rows.append({"title": title, **({"doi": dois[0]} if dois else {})})
+        year = _YEAR_RE.search(_cell(cells, date_at))
+        rows.append({
+            "title": title,
+            **({"doi": dois[0]} if dois else {}),
+            **({"year": year.group(0)} if year else {}),
+        })
     return rows
 
 
@@ -103,7 +115,8 @@ def read_tables(text: str) -> list[dict[str, str]]:
     ``main_text`` keeps a table as markdown. A table is a citation table when its
     header names a title or a DOI column, as Task 43's ``Publication Title |
     Authors | Publication Type | URL | DOI | Date of publication`` does. Each row
-    is ``{"title", "doi"}``, the DOI normalised and absent when the row has none.
+    is ``{"title", "doi", "year"}``, the DOI normalised, and the DOI or the year
+    absent when the row gives none.
     """
     rows: list[dict[str, str]] = []
     block: list[str] = []
@@ -134,7 +147,7 @@ def _words(title: str) -> set[str]:
     return {word for word in normalise_title(title).split() if len(word) > 1}
 
 
-def _same_work(a: str, b: str) -> bool:
+def same_work(a: str, b: str) -> bool:
     words_a, words_b = _words(a), _words(b)
     if not words_a or not words_b:
         return True  # nothing to contradict the DOI
@@ -152,8 +165,7 @@ class _Catalogue:
             self.by_key[key] = (str(record.get("title") or ""), extras)
 
         # A DOI finds the record it is the identity of, before any record that
-        # merely displays it: a record enriched under an identity it was handed
-        # (identity_override) may display a DOI that is another record's key.
+        # merely displays it, or names it as one of its aliases.
         self.by_doi: dict[str, str] = {
             normalise_doi(key): key for key in self.by_key if normalise_doi(key)
         }
@@ -224,7 +236,7 @@ class _Catalogue:
         entry = {"title": title, **({"doi": doi} if doi else {})}
         elsewhere = None  # the title the catalogue lists the row's DOI under
         for key, how in self.answering(doi) if doi else ():
-            if _same_work(title, self.by_key[key][0]):
+            if same_work(title, self.by_key[key][0]):
                 if how == "doi":
                     return "held", entry
                 return "held_under_another_doi", {**entry, "held_as": key, "matched_by": how}

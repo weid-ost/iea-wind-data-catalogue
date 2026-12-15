@@ -11,6 +11,7 @@ fake client.
 from __future__ import annotations
 
 import json
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -84,11 +85,11 @@ def observation(fixture: dict[str, Any]) -> RawObservation:
         fetched_at="2026-08-31T00:00:00Z",
         url=(payload.get("links") or {}).get("self_html"),
         payload=payload,
-        # Only the backfill fixture sets one (zen-13): an enrichment is mapped
-        # onto the identity the catalogue already holds, which since #52 is the
-        # one this payload's concept DOI produces.
-        identity_override=fixture.get("identity_override"),
     )
+
+
+#: Four consecutive weeks: every DOI is due a refresh in exactly one of them (#53).
+WEEKS = [date(2026, 12, 14) + timedelta(weeks=n) for n in range(4)]
 
 
 def configured_adapter(client: Any = None) -> ZenodoAdapter:
@@ -792,32 +793,27 @@ class TestTombstone:
 # ---------------------------------------------------------------------------
 
 
-class TestDoiBackfill:
-    """The Zenodo records another source found first (zen-13, ADR-0041).
+class TestDescribe:
+    """The Zenodo records another source found first (zen-13, #53, ADR-0041).
 
     DataCite's copy of a Zenodo deposit does not carry access conditions, and
     the DataCite adapter will not infer them from a licence — so these records
-    sat at "Access unknown" while Zenodo's own API said ``open``. The backfill
-    asks Zenodo directly, one GET per DOI.
+    sat at "Access unknown" while Zenodo's own API said ``open``. The describe
+    step asks Zenodo directly, one GET per DOI.
     """
 
     fixture_id = "zen-13-doi-backfill"
+    CONCEPT, VERSION = "10.5281/zenodo.21619014", "10.5281/zenodo.21619015"
 
-    def test_the_identity_it_is_asked_about_is_the_concept(self) -> None:
-        """#52: the catalogue holds the concept, whichever DOI found the artifact.
-
-        DataCite listed this artifact under its version DOI, and keys it on the
-        concept its record names (x-35), so the identity the backfill asks
-        about is the concept, and the payload's own concept DOI is the same
-        one: the enrichment lands on the one record with or without the
-        override, and the version DOI is that record's alias.
-        """
+    def test_zenodos_own_mapping_files_it_on_the_record_the_catalogue_holds(self) -> None:
+        """#52: the catalogue holds the concept, whichever DOI found the artifact,
+        and Zenodo's own mapping keys the payload on that concept: no override."""
         fixture = fixture_by_id(self.fixture_id)
         payload = raw_payload(fixture)
-        assert payload["conceptdoi"] == fixture["identity_override"] == fixture["identity_key"]
-        unforced = configured_adapter().map(observation({**fixture, "identity_override": None}))
-        assert unforced.identity_key == fixture["identity_key"]
-        assert unforced.source.alias_dois == [payload["doi"]]
+        mapped = configured_adapter().map(observation(fixture))
+        assert payload["conceptdoi"] == mapped.identity_key == fixture["identity_key"]
+        assert mapped.source.alias_dois == [payload["doi"]]
+        assert "identity_override" not in RawObservation.model_fields
 
     def test_it_supplies_the_access_status_datacite_lacks(self) -> None:
         fixture = fixture_by_id(self.fixture_id)
@@ -842,32 +838,54 @@ class TestDoiBackfill:
         effective = mapped.source.model_dump(mode="json", exclude_none=True)
         assert derive(effective, ["zenodo"]) == ("report", "project-deliverable")
 
-    def test_the_queue_only_holds_identities_zenodo_has_never_scraped(
-        self, events_dir: Path
-    ) -> None:
-        """So it empties as it is worked, and no record is fetched twice."""
+    def held(self, events_dir: Path, *systems: str) -> None:
         from harvest.events import record_scrape
 
-        adapter = configured_adapter()
-        record_scrape(
-            identity_key="10.5281/zenodo.21619015", source_system="datacite",
-            source_id="10.5281/zenodo.21619015", source_key="k",
-            source={"doi": "10.5281/zenodo.21619015", "title": "x"},
-            provenance={}, events_dir=events_dir, observed_at="2026-09-01T00:00:00Z",
-        )
-        assert adapter.zenodo_dois_to_backfill(events_dir) == [
-            ("10.5281/zenodo.21619015", "21619015")
-        ]
+        for day, system in enumerate(systems, start=1):
+            record_scrape(
+                identity_key=self.CONCEPT, source_system=system, source_id=self.CONCEPT,
+                source_key=f"k{day}", source={"doi": self.CONCEPT, "title": "x"},
+                events_dir=events_dir, observed_at=f"2026-09-0{day}T00:00:00Z",
+            )
 
-        record_scrape(
-            identity_key="10.5281/zenodo.21619015", source_system="zenodo",
-            source_id="21619015", source_key="4@10.5281/zenodo.21619015~m2",
-            source={"doi": "10.5281/zenodo.21619014", "title": "x"},
-            provenance={}, events_dir=events_dir, observed_at="2026-09-02T00:00:00Z",
-        )
-        assert adapter.zenodo_dois_to_backfill(events_dir) == []
+    def harvest(self, events_dir: Path, today: date) -> tuple[ZenodoAdapter, list]:
+        payload = raw_payload(fixture_by_id(self.fixture_id))
+        client = FakeClient(pages={"communities=": listing(), "/records/21619014": payload})
+        adapter = configured_adapter(client)
+        adapter.events_dir, adapter.today = events_dir, today
+        return adapter, list(adapter.harvest())
 
-    def test_a_non_zenodo_doi_is_never_queued(self, events_dir: Path) -> None:
+    def test_a_deposit_zenodo_has_never_described_is_described_every_run(
+        self, events_dir: Path
+    ) -> None:
+        from harvest.describe import DESCRIBE_ROUTE
+
+        self.held(events_dir, "datacite")
+        for today in WEEKS:
+            adapter, (raw,) = self.harvest(events_dir, today)
+            assert raw.discovered_via == [DESCRIBE_ROUTE]
+            assert configured_adapter().map(raw).identity_key == self.CONCEPT
+            assert adapter.client.calls[-1] == "https://zenodo.org/api/records/21619014"
+
+    def test_one_it_has_described_is_refreshed_once_in_four_weeks(self, events_dir: Path) -> None:
+        """So the describe step fits the host's time budget (#46)."""
+        self.held(events_dir, "datacite", "zenodo")
+        described = [len(self.harvest(events_dir, today)[1]) for today in WEEKS]
+        assert described.count(1) == 1 and described.count(0) == 3
+
+    def test_a_deposit_the_communities_listed_is_not_asked_about_again(
+        self, events_dir: Path
+    ) -> None:
+        payload = raw_payload(fixture_by_id(self.fixture_id))
+        self.held(events_dir, "datacite")
+        client = FakeClient(pages={"communities=": listing(payload)})
+        adapter = configured_adapter(client)
+        adapter.events_dir, adapter.today = events_dir, WEEKS[0]
+        (raw,) = list(adapter.harvest())
+        assert raw.discovered_via[0].startswith("community:")
+        assert not any(url.endswith("/records/21619014") for url in client.calls)
+
+    def test_a_non_zenodo_doi_is_never_asked_about(self, events_dir: Path) -> None:
         from harvest.events import record_scrape
 
         record_scrape(
@@ -876,12 +894,30 @@ class TestDoiBackfill:
             source={"doi": "10.5194/wes-9-101-2024", "title": "x"},
             provenance={}, events_dir=events_dir, observed_at="2026-09-01T00:00:00Z",
         )
-        assert configured_adapter().zenodo_dois_to_backfill(events_dir) == []
+        adapter, observations = self.harvest(events_dir, WEEKS[0])
+        assert observations == []
+        assert all("communities=" in url for url in adapter.client.calls)
+
+    def test_it_stops_when_the_hosts_time_is_spent_and_says_what_waits(
+        self, events_dir: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """#46: whatever a run cannot reach waits for the next run, and the run says so."""
+        from harvest import http as harvest_http
+
+        self.held(events_dir, "datacite")
+        monkeypatch.setattr(harvest_http.PACER, "spent", lambda url: "/records/" in url
+                            and "communities=" not in url)
+        adapter, observations = self.harvest(events_dir, WEEKS[0])
+        assert observations == []
+        assert adapter.unread == [
+            "describe: 1 DOI(s) wait for the next run, because zenodo.org has had its "
+            "time for this run"
+        ]
 
     def test_it_does_not_read_the_event_log_unless_told_where_it_is(self) -> None:
         """`events_dir` is None for a directly-constructed adapter, and a
-        backfill that reached for the default would read the live repository
-        from inside a unit test."""
+        describe step that reached for the default would read the live
+        repository from inside a unit test."""
         adapter = configured_adapter(FakeClient(pages={"communities=": listing()}))
         assert adapter.events_dir is None
         list(adapter.harvest())

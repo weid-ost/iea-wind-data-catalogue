@@ -1,10 +1,6 @@
 {
   "extras": [
     {
-      "key": "access_basis",
-      "value": "Stated by Zenodo, the repository that holds the work."
-    },
-    {
       "key": "access_status",
       "value": "open"
     },
@@ -22,7 +18,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-09-03T09:59:58Z"
+      "value": "2026-09-08T14:05:40Z"
     },
     {
       "key": "identity_key",
@@ -42,11 +38,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and org:IEA-Wind-Task-32, which is an IEA Wind attribution."
+      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:32:07Z"
+      "value": "2026-09-08T15:27:56Z"
     },
     {
       "key": "license_mapped",
@@ -62,7 +58,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\",\"github\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"github\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_date",
@@ -74,7 +70,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.3447756\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.3401424\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.3401425\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.3419514\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.3401424\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.3401425\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.3419514\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.3447756\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -98,15 +94,15 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\",\"github\",\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://github.com/IEA-Wind-Task-32/white-paper-Task32-lidar-digitalisation"
+      "value": "https://zenodo.org/record/3401424"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/IEA-Wind-Task-32/white-paper-Task32-lidar-digitalisation\",\"https://zenodo.org/records/3447756\",\"https://zenodo.org/record/3401424\"]"
+      "value": "[\"https://zenodo.org/record/3401424\",\"https://zenodo.org/records/3447756\"]"
     },
     {
       "key": "withdrawn",
@@ -121,7 +117,7 @@
   "license_id": "cc-by-sa",
   "name": "doi-10-5281-zenodo-3401424",
   "notes": "Wind lidars allow new approaches to building and operating wind plants but also generate huge amounts of data. This white paper provides a short overview of how digitalization -- the process of converting information into discoverable, shareable, and actionable computer-readable data -- could help the wind energy industry benefit from wind lidar, and what needs to be done to make this vision a reality. We welcome feedback on the document. Please go to https://github.com/IEA-Wind-Task-32/white-paper-Task32-lidar-digitalisation to find out how you can help improve this document.",
-  "owner_org": "iea-wind",
+  "owner_org": "zenodo-community",
   "private": false,
   "resources": [
     {

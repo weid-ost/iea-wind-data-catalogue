@@ -196,14 +196,16 @@ sources:
         iea_task: ["task-66"]
     queries:
       - '"IEA Wind Task"'
-    # `backfill:doi` is what the backfill records when it asks Zenodo about a
-    # Zenodo DOI the catalogue already holds, for the access conditions DataCite
-    # does not carry (fixture zen-13). It says nothing about the work: the
-    # record is held for whatever route found it first, so it is not an
-    # attribution. Until #28 it counted as one, and a repository found only
-    # through the generic `wind-energy` topic was listed as soon as its Zenodo
-    # DOI was backfilled (fixture x-33).
+    # `describe:doi` is what the describe step records when it asks a registry,
+    # or Zenodo, about a DOI the catalogue already holds (#53, fixture x-37).
+    # DataCite, Crossref and Zenodo all record it. It says nothing about the
+    # work: the record is held for whatever route found it, so it is not an
+    # attribution. `backfill:doi` is its name before #53, when only Zenodo asked,
+    # and stays on the records it reached. Until #28 it counted as one, and a
+    # repository found only through the generic `wind-energy` topic was listed
+    # as soon as its Zenodo DOI was backfilled (fixture x-33).
     generic_routes:
+      - "describe:doi"
       - "backfill:doi"
 
   # -------------------------------------------------------------------------

@@ -526,7 +526,7 @@ class OstiAdapter(Adapter):
         for. That is an assessment — the record is out of scope on evidence —
         and not the same as never having looked.
         """
-        for identity, osti_id in self.routeless_identities(events_dir):
+        for _identity, osti_id in self.routeless_identities(events_dir):
             if osti_id in seen:
                 continue
             routes, payload = self.confirm_routes(osti_id)
@@ -540,7 +540,6 @@ class OstiAdapter(Adapter):
                 source_key=self.source_key(payload),
                 url=_link_href(payload, "citation") or f"{OSTI_BIBLIO}{osti_id}",
                 payload=payload,
-                identity_override=identity,
                 discovered_via=routes or ["query:no-match"],
             )
 

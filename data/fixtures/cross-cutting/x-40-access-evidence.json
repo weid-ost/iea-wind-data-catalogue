@@ -31,27 +31,31 @@
     "extras": [
       {
         "key": "access_basis",
-        "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as MIT License, which is an open licence, so anyone may read the work."
+        "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
       },
       {
         "key": "access_status",
-        "value": "open"
+        "value": "unknown"
+      },
+      {
+        "key": "authors",
+        "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+      },
+      {
+        "key": "doi",
+        "value": "10.5072/journal.4000407"
       },
       {
         "key": "first_seen",
-        "value": "2026-12-01T06:09:00Z"
+        "value": "2026-12-01T06:07:00Z"
       },
       {
         "key": "identity_key",
-        "value": "github|IEA-Task-43/wra-converter"
+        "value": "10.5072/journal.4000407"
       },
       {
         "key": "identity_kind",
-        "value": "source"
-      },
-      {
-        "key": "iea_task",
-        "value": "[\"task-43\"]"
+        "value": "doi"
       },
       {
         "key": "inclusion_basis",
@@ -59,11 +63,11 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through org:IEA-Task-43, which is an IEA Wind attribution."
+        "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
       },
       {
         "key": "last_seen",
-        "value": "2026-12-01T06:09:00Z"
+        "value": "2026-12-01T06:07:00Z"
       },
       {
         "key": "license_mapped",
@@ -71,7 +75,7 @@
       },
       {
         "key": "license_raw",
-        "value": "MIT"
+        "value": "http://creativecommons.org/licenses/by/4.0/"
       },
       {
         "key": "lifecycle_state",
@@ -79,69 +83,64 @@
       },
       {
         "key": "provenance",
-        "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+        "value": "{\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
       },
       {
         "key": "published_date",
-        "value": "2025-03-01"
+        "value": "2025-06-01"
       },
       {
         "key": "publisher",
-        "value": "GitHub"
+        "value": "Example Publisher"
       },
       {
         "key": "resource_kind",
-        "value": "software"
+        "value": "publication"
       },
       {
         "key": "resource_type",
-        "value": "research-software"
+        "value": "journal-article"
       },
       {
         "key": "source_id",
-        "value": "IEA-Task-43/wra-converter"
+        "value": "10.5072/journal.4000407"
       },
       {
         "key": "source_key",
-        "value": "v1.2.0:3f2e1d:4c5b6a7d8e9f0a1b~m3"
+        "value": "2026-09-02T00:00:00Z~m3"
       },
       {
         "key": "source_system",
-        "value": "github"
+        "value": "crossref"
       },
       {
         "key": "source_systems",
-        "value": "[\"github\"]"
+        "value": "[\"crossref\"]"
       },
       {
         "key": "source_url",
-        "value": "https://github.com/IEA-Task-43/wra-converter"
+        "value": "https://doi.org/10.5072/journal.4000407"
       },
       {
         "key": "source_urls",
-        "value": "[\"https://github.com/IEA-Task-43/wra-converter\"]"
+        "value": "[\"https://doi.org/10.5072/journal.4000407\"]"
       },
       {
         "key": "withdrawn",
         "value": "false"
       }
     ],
-    "groups": [
-      {
-        "name": "task-43"
-      }
-    ],
-    "license_id": "mit",
-    "name": "github-iea-task-43-wra-converter",
-    "notes": "Converts met-mast logger files to the WRA data model.",
+    "groups": [],
+    "license_id": "cc-by",
+    "name": "doi-10-5072-journal-4000407",
+    "notes": "",
     "owner_org": "unattributed",
     "private": false,
     "resources": [],
     "state": "active",
     "tags": [],
-    "title": "IEA-Task-43/wra-converter",
-    "url": "https://github.com/IEA-Task-43/wra-converter",
-    "version": "v1.2.0"
+    "title": "Blade erosion in IEA Wind Task 46: a review",
+    "url": "https://doi.org/10.5072/journal.4000407"
   },
   "expected_records": {
     "doi-10-5072-journal-4000407": {
@@ -1033,11 +1032,11 @@
         },
         {
           "key": "source_url",
-          "value": "https://zenodo.org/records/4000401"
+          "value": "https://doi.org/10.5072/zenodo.4000401"
         },
         {
           "key": "source_urls",
-          "value": "[\"https://zenodo.org/records/4000401\",\"https://doi.org/10.5072/zenodo.4000401\"]"
+          "value": "[\"https://doi.org/10.5072/zenodo.4000401\",\"https://zenodo.org/records/4000401\"]"
         },
         {
           "key": "withdrawn",

@@ -1,0 +1,127 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-09-03T09:59:55Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-32\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through org:IEA-Wind-Task-32, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-09-08T15:32:04Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "MIT"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"related_identifiers\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-07-14"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.3908474\",\"identifier_type\":\"DOI\",\"relation\":\"Cites\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020"
+    },
+    {
+      "key": "source_key",
+      "value": "821a38b03bfed2b9ca99b5fcd65e433eee163da8:v1.0:c879cc2dd0f16d3e~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-32"
+    }
+  ],
+  "license_id": "mit",
+  "name": "github-iea-wind-task-32-webinar-summary-lidar-filtering-7april2020",
+  "notes": "Source code required to create the summary document of an IEA Wind Task 32 webinar.",
+  "owner_org": "iea-wind",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020"
+    },
+    {
+      "format": "release",
+      "name": "Release v1.0",
+      "url": "https://github.com/IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020/releases/tag/v1.0"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020",
+  "url": "https://github.com/IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020",
+  "version": "v1.0"
+}

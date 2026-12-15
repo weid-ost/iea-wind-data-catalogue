@@ -1,10 +1,6 @@
 {
   "extras": [
     {
-      "key": "access_basis",
-      "value": "Stated by Zenodo, the repository that holds the work."
-    },
-    {
       "key": "access_status",
       "value": "open"
     },
@@ -22,7 +18,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-09-03T09:59:57Z"
+      "value": "2026-09-08T14:05:41Z"
     },
     {
       "key": "identity_key",
@@ -42,11 +38,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and org:IEA-Wind-Task-32, which is an IEA Wind attribution."
+      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T08:10:52Z"
+      "value": "2026-09-08T15:27:56Z"
     },
     {
       "key": "license_mapped",
@@ -62,7 +58,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\",\"github\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"github\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_date",
@@ -74,7 +70,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.3414197\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.3414196\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.3414196\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.3414197\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -98,15 +94,15 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\",\"github\",\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://github.com/IEA-Wind-Task-32/wind-lidar-ontology"
+      "value": "https://zenodo.org/record/3414196"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/IEA-Wind-Task-32/wind-lidar-ontology\",\"https://zenodo.org/records/3414197\",\"https://zenodo.org/record/3414196\"]"
+      "value": "[\"https://zenodo.org/record/3414196\",\"https://zenodo.org/records/3414197\"]"
     },
     {
       "key": "withdrawn",
@@ -121,7 +117,7 @@
   "license_id": "cc-by-sa",
   "name": "doi-10-5281-zenodo-3414196",
   "notes": "This white paper describes the OpenLidar initiative for collaborative research on wind lidar hardware and software. We welcome feedback. Please see https://github.com/IEA-Wind-Task-32/white-paper-openLidar for ways you can get in touch with us.",
-  "owner_org": "iea-wind",
+  "owner_org": "zenodo-community",
   "private": false,
   "resources": [
     {
@@ -131,20 +127,7 @@
     }
   ],
   "state": "active",
-  "tags": [
-    {
-      "name": "glossary"
-    },
-    {
-      "name": "ontology"
-    },
-    {
-      "name": "taxonomy"
-    },
-    {
-      "name": "wind-lidar"
-    }
-  ],
+  "tags": [],
   "title": "The OpenLidar Initiative for collaboration on wind lidar hardware and software",
   "url": "https://zenodo.org/record/3414196",
   "version": "0.9"

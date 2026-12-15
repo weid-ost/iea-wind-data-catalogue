@@ -17,7 +17,7 @@ What is left for this module is the harder half: artifacts whose identity keys
 | Case | Join key | Verdict |
 |---|---|---|
 | a repository record and a DOI record for one artifact (``osti-03``) | shared DOI on a non-DOI identity | automatic |
-| Zenodo software ↔ GitHub repo (``zen-04``, ``gh-02``) | the Zenodo DOI badge in the README, carried as a related identifier | automatic |
+| Zenodo software ↔ GitHub repo (``zen-04``, ``gh-02``) | none: two artifacts, two records; the repository's record ``Cites`` its README badge's DOI (#53) | never merged |
 | preprint ↔ published article (``cr-04``) | ``IsPreprintOf`` / ``IsPreviousVersionOf`` | automatic; the published version wins |
 | same work in Zenodo *and* an institutional repository (``dc-08``) | fuzzy title + first-author surname + year | **proposed only, never applied** |
 
@@ -366,12 +366,12 @@ def _relation_candidates(
     records: Mapping[str, ResolvedRecord],
     precedence: Mapping[str, int],
 ) -> list[MergeCandidate]:
-    """Declared sameness and preprint pairs.
+    """Declared sameness, version and preprint pairs.
 
-    This is the free join key of ``gh-02``: the GitHub adapter lifts the Zenodo
-    DOI out of the README badge and records it as a related identifier, and the
-    Zenodo software record of ``zen-04`` points back at the repository. Either
-    direction produces the same merge.
+    A repository and the deposit its README badge names are not one of these:
+    the repository's record ``Cites`` the deposit (``gh-02``, #53), and the
+    deposit's ``IsSupplementTo`` the repository (``zen-04``). Neither relation
+    is sameness, so the two stay two records.
     """
     alias = _index_by_alias(records)
     candidates: list[MergeCandidate] = []

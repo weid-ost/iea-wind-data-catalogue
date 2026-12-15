@@ -15,6 +15,7 @@ from __future__ import annotations
 import pytest
 
 from harvest import config
+from harvest.describe import DESCRIBE_ROUTE
 from harvest.inclusion import (
     INCLUSION_BASES,
     alias_index,
@@ -58,7 +59,9 @@ class TestTheRegisterDeclaresTheGenericRoutes:
     def test_the_generic_routes_are_read_from_sources_yaml(self) -> None:
         """The judgement lives in the register, where a human can see and change
         it, not in the code."""
-        assert generic_routes() == {"topic:wind-energy", "query:no-match", "backfill:doi"}
+        assert generic_routes() == {
+            "topic:wind-energy", "query:no-match", "describe:doi", "backfill:doi",
+        }
 
     def test_every_generic_route_is_one_an_adapter_can_actually_emit(self) -> None:
         """A typo here silently turns an exclusion back into an attribution, and
@@ -68,9 +71,11 @@ class TestTheRegisterDeclaresTheGenericRoutes:
             for route in (source or {}).get("generic_routes") or []:
                 kind, _, value = str(route).partition(":")
                 assert kind in {"topic", "query", "org", "community", "repo", "task-page",
-                                "backfill"}, route
+                                "describe", "backfill"}, route
+                if kind == "describe":
+                    assert route == DESCRIBE_ROUTE, route  # what the describe step records
                 if kind == "backfill":
-                    assert value == "doi", route  # what ZenodoAdapter's backfill records
+                    assert value == "doi", route  # the describe step's name before #53
                 if kind == "topic":
                     assert value in [str(t) for t in source.get("topics") or []], route
                 if kind == "query" and value != "no-match":
@@ -82,6 +87,15 @@ class TestTheRegisterDeclaresTheGenericRoutes:
         source associates the record with none of our queries. That is evidence
         of non-attribution, so it excludes — unlike having never looked."""
         assert "query:no-match" in generic_routes()
+
+    def test_a_description_is_not_an_attribution(self) -> None:
+        """x-37: the describe step asks a registry about a DOI the catalogue
+        already holds. That says nothing about why the work is IEA Wind's."""
+        records = resolve_all(record("10.5281/zenodo.1", routes=["topic:wind-energy", DESCRIBE_ROUTE]))
+        cites, cited_by = citation_edges(records)
+        basis, _ = decide("10.5281/zenodo.1", records["10.5281/zenodo.1"], cites, cited_by,
+                          generic_routes())
+        assert basis == "none"
 
     def test_a_backfill_is_not_an_attribution(self) -> None:
         """x-33: the Zenodo backfill asks about a DOI the catalogue already

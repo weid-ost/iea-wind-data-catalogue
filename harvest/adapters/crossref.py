@@ -122,6 +122,7 @@ from typing import Any, Iterable, Iterator
 from urllib.parse import urlencode
 
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
+from harvest.describe import ZENODO_DOI, describe
 from harvest.doi import DoiDropLog, normalise_doi, resolve_or_drop
 from harvest.http import HarvestClient
 from harvest.identity import identity_key
@@ -775,15 +776,56 @@ class CrossrefAdapter(Adapter):
         client = self._open_client()
         items = self._collect(client)
         for item in self._prefer_published(items, client):
-            doi = str(item.get("DOI", "")).strip()
-            yield RawObservation(
-                source_system=self.source_name,
-                source_id=doi,
-                source_key=source_key_for(item),
-                url=str(item.get("URL") or "") or None,
-                payload=item,  # VERBATIM
-                discovered_via=self._routes.get(normalise_doi(doi) or doi, []),
-            )
+            raw = self._observation(item)
+            routes = self._routes.get(normalise_doi(raw.source_id) or raw.source_id, [])
+            yield raw.model_copy(update={"discovered_via": routes})
+        # #53: every DOI the catalogue holds that Crossref may have minted, and
+        # these queries did not list this run.
+        yield from describe(self, self.describes, self._routes, self._work_url,
+                            lambda doi, url: self._work(client, doi, url))
+
+    def _observation(self, item: dict[str, Any]) -> RawObservation:
+        doi = str(item.get("DOI", "")).strip()
+        return RawObservation(
+            source_system=self.source_name,
+            source_id=doi,
+            source_key=source_key_for(item),
+            url=str(item.get("URL") or "") or None,
+            payload=item,  # VERBATIM
+        )
+
+    @staticmethod
+    def describes(doi: str, described_by: frozenset[str]) -> bool:
+        """Is Crossref the authority for ``doi``? Unless DataCite has described it (#53).
+
+        DataCite is asked first in a run (``sources.yaml`` order), so a DOI it
+        minted is already described by the time Crossref is asked.
+        """
+        return "datacite" not in described_by and not ZENODO_DOI.match(doi)
+
+    def _work_url(self, doi: str) -> str:
+        mailto = str(self.config.get("mailto") or "").strip()
+        return f"{self._api()}/{doi}" + (f"?{urlencode({'mailto': mailto})}" if mailto else "")
+
+    def _work(self, client: HarvestClient, doi: str, url: str) -> RawObservation | None:
+        """Crossref's record of one DOI, or ``None`` if Crossref did not mint it.
+
+        Any other failure is noted in :attr:`unread`, and the DOI is asked again
+        next run.
+        """
+        result = client.get(url)
+        if result.status_code in (404, 410):
+            return None
+        where = f"describe: the Crossref record of {doi}"
+        if not result.ok:
+            self.unread.append(f"{where}: {result.error or f'HTTP {result.status_code}'}")
+            return None
+        try:
+            item = result.json()["message"]
+        except Exception as exc:  # upstream changed its shape
+            self.unread.append(f"{where}: unexpected response shape: {exc}")
+            return None
+        return self._observation(item) if isinstance(item, dict) else None
 
     def _open_client(self) -> HarvestClient:
         if self.client is not None:

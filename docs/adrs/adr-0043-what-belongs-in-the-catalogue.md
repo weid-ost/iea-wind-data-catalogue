@@ -13,6 +13,15 @@ tags: [scope, inclusion, provenance, harvest]
 
 ## Status
 
+> **Amended 2026-12-15 (#53): `describe:doi` is a generic route, and a README
+> badge is a citation.** The describe step asks each DOI's authority about every
+> DOI the catalogue holds and records `describe:doi`, which `sources.yaml`
+> declares generic (the list is a union across sources): being asked about says
+> nothing about why a work is IEA Wind's. A GitHub repository's record now
+> `Cites` the DOI its README badge names instead of taking it as its own
+> identity, so the deposit is in scope by the citation limb (§2) when the
+> repository is, and is otherwise kept but not listed.
+>
 > **Amended 2026-12-15 (#28): a route can be retired, per source, and a query
 > route must be a filter.** Reading every listing to its end showed that three
 > query routes were not filters. OSTI's `"IEA Wind"` and `"IEA Wind Task"` were

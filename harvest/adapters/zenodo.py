@@ -80,6 +80,7 @@ from urllib.parse import quote
 
 from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
+from harvest.describe import ZENODO_DOI, describe
 from harvest.doi import normalise_doi
 from harvest.http import HarvestClient
 from harvest.identity import canonical_doi, identity_key
@@ -110,10 +111,6 @@ log = logging.getLogger(__name__)
 #: 4 — the version DOI is one of the record's ``alias_dois`` (#52), not an
 #:     ``IsVersionOf`` entry naming the record's own DOI, nor ``extra.zenodo_version_doi``.
 MAPPING_VERSION = 4
-
-#: A Zenodo DOI. The numeric suffix IS the record id, so a DOI another source
-#: gave us is enough to ask Zenodo about the record — no search, one GET.
-_ZENODO_DOI = re.compile(r"^10\.5281/zenodo\.(\d+)$")
 
 ZENODO_API = "https://zenodo.org/api/records"
 
@@ -328,6 +325,8 @@ class ZenodoAdapter(Adapter):
         super().__init__(*args, **kwargs)
         self._client: HarvestClient | None = None
         self._owns_client = False
+        #: The concept DOIs the communities listed this run.
+        self._read: set[str] = set()
 
     # -- configuration -----------------------------------------------------
     @property
@@ -489,7 +488,7 @@ class ZenodoAdapter(Adapter):
         )
 
     def harvest(self) -> Iterable[RawObservation]:
-        """Yield every record the configured communities list, then the backfill.
+        """Yield every record the configured communities list, then describe the rest (#53).
 
         Only the latest version of each concept is listed (``all_versions=false``)
         — that is the record whose metadata the concept identity displays.
@@ -540,105 +539,58 @@ class ZenodoAdapter(Adapter):
                     break
                 listed |= ids
 
-        # `events_dir is None` means nobody told this adapter what the catalogue
-        # holds (a map() unit test, a fixture replay), so there is nothing to
-        # backfill and no business reading the live event log.
-        if (
-            reached
-            and self.events_dir is not None
-            and self.config.get("backfill_dois", True) is not False
-        ):
-            yield from self._backfill_observations(seen_ids, self.events_dir)
-
         if not reached:
             raise SourceUnreachable(
                 "; ".join(self.unread) or "no Zenodo community listing could be fetched"
             )
+        # #53: every Zenodo DOI the catalogue holds that the communities did not
+        # list this run (fixture zen-13).
+        yield from describe(self, self.describes, self._read,
+                            lambda doi: f"{self.api}/{ZENODO_DOI.match(doi).group(1)}",
+                            self._record)
 
-    # -- backfill ----------------------------------------------------------
-    def zenodo_dois_to_backfill(self, events_dir: Path | None = None) -> list[tuple[str, str]]:
-        """``[(identity the catalogue holds, Zenodo record id)]``, oldest first.
+    # -- the describe step (#53) -------------------------------------------
+    @staticmethod
+    def describes(doi: str, described_by: frozenset[str]) -> bool:
+        """Zenodo describes every Zenodo DOI the catalogue holds.
 
         The gap this closes: **DataCite does not carry access conditions for
-        Zenodo deposits.** DataCite's copy of a Zenodo record has the licence and
-        the title but no ``info:eu-repo/semantics/openAccess`` term. So a Zenodo
-        record that DataCite or an iea-wind.org citation found first, and that
-        sits outside the communities the sweep reads, showed as "Access unknown"
-        while Zenodo's own API said ``access_right: open``. That was 92 of the
-        151 unknowns, and it is issue #3 on the repository. Since #55 an open
+        Zenodo deposits.** DataCite's copy of a Zenodo record has the licence
+        and the title but no ``info:eu-repo/semantics/openAccess`` term. So a
+        deposit outside the communities showed "Access unknown" while Zenodo's
+        own API said ``access_right: open`` (#3, ADR-0041). Since #55 an open
         licence in DataCite's copy makes the record open, but only as an
         inference; Zenodo, the repository that holds the work, is the stronger
         evidence (``harvest.access``), and the only one that can say restricted
         or embargoed.
-
-        Zenodo states it, so the catalogue goes and asks Zenodo. One record id
-        per identity, and only for identities no Zenodo scrape has ever touched,
-        so the queue empties as it is worked and never re-fetches.
         """
-        from harvest.events import iter_identity_keys, read_events
+        return bool(ZENODO_DOI.match(doi))
 
-        pending: list[tuple[str, str]] = []
-        for identity in iter_identity_keys(events_dir):
-            doi = None
-            scraped_by_zenodo = False
-            for event in read_events(identity, events_dir):
-                if event.event_type != "scraped":
-                    continue
-                if event.source_system == self.source_name:
-                    scraped_by_zenodo = True
-                    break
-                doi = event.source.get("doi") or doi
-            if scraped_by_zenodo:
-                continue
-            match = _ZENODO_DOI.match(normalise_doi(doi) or "")
-            if match:
-                pending.append((identity, match.group(1)))
-        return pending
+    def _record(self, doi: str, url: str) -> RawObservation | None:
+        """Zenodo's record of one DOI, one GET: the DOI's suffix is the record id.
 
-    def _backfill_observations(
-        self, seen_ids: set[str], events_dir: Path | None = None
-    ) -> Iterator[RawObservation]:
-        """Fetch known-but-unscraped Zenodo records, one request each.
-
-        Each observation carries ``identity_override``: the artifact is enriched
-        under the identity the catalogue already lists it by. For a Zenodo DOI
-        that identity is the concept DOI, which is also what :meth:`map` derives,
-        because every adapter keys a version DOI on its concept (#52). The
-        override goes when a describe step replaces this backfill (#53).
+        A concept's id answers with its latest version. A record Zenodo does not
+        serve is not a source failure (the communities answered), and a
+        tombstone is a withdrawal, never a scrape (``zen-12``).
         """
-        client = self._ensure_client()
-        for identity, record_id in self.zenodo_dois_to_backfill(events_dir):
-            if record_id in seen_ids:
-                continue
-            result = client.get(f"{self.api}/{quote(record_id)}")
-            if not result.ok or not result.text:
-                # A backfill miss is not a source failure: the community sweep
-                # already reported the source reachable, and a 404 here just
-                # means this DOI is not a Zenodo record after all.
-                log.info("zenodo backfill: %s unavailable (%s)", record_id, result.status_code)
-                continue
-            try:
-                payload = result.json()
-            except ValueError:
-                log.info("zenodo backfill: %s returned an unreadable body", record_id)
-                continue
-            if not isinstance(payload, dict) or payload.get("id") is None:
-                continue
-            if self.is_tombstone(payload):
-                continue      # zen-12: withdrawal is an event, never a scrape
-            seen_ids.add(record_id)
-            yield RawObservation(
-                source_system=self.source_name,
-                source_id=str(payload["id"]),
-                source_key=self.source_key_for(payload),
-                url=(payload.get("links") or {}).get("self_html"),
-                payload=payload,
-                identity_override=identity,
-                # The backfill is not a discovery: another source found this
-                # record and this run only enriched it. The route that put it in
-                # the catalogue is on that source's own event (ADR-0043).
-                discovered_via=["backfill:doi"],
-            )
+        result = self._ensure_client().get(url)
+        if not result.ok or not result.text:
+            log.info("zenodo describe: %s unavailable (%s)", doi, result.status_code)
+            return None
+        try:
+            payload = result.json()
+        except ValueError:
+            log.info("zenodo describe: %s returned an unreadable body", doi)
+            return None
+        if not isinstance(payload, dict) or payload.get("id") is None or self.is_tombstone(payload):
+            return None
+        return RawObservation(
+            source_system=self.source_name,
+            source_id=str(payload["id"]),
+            source_key=self.source_key_for(payload),
+            url=(payload.get("links") or {}).get("self_html"),
+            payload=payload,
+        )
 
     def _observations(
         self, hits: Iterable[dict[str, Any]], seen_ids: set[str], route: str
@@ -650,6 +602,8 @@ class ZenodoAdapter(Adapter):
             if source_id in seen_ids:
                 continue          # zen-11: two communities, one record, one event
             seen_ids.add(source_id)
+            # What the describe step need not ask about again this run (#53).
+            self._read.add(canonical_doi(hit.get("doi"), hit).doi or "")
             if self.is_tombstone(hit):
                 log.info("zenodo record %s is tombstoned; not scraping it", source_id)
                 continue          # zen-12: withdrawal is an event, never a scrape
@@ -767,8 +721,7 @@ class ZenodoAdapter(Adapter):
             provenance["iea_task"] = FieldProvenance(extraction_method="pattern")
 
         return MappedObservation(
-            identity_key=raw.identity_override
-            or identity_key(doi=doi, source_system=self.source_name, source_id=raw.source_id),
+            identity_key=identity_key(doi=doi, source_system=self.source_name, source_id=raw.source_id),
             source_system=self.source_name,
             source_id=raw.source_id,
             source_key=raw.source_key,

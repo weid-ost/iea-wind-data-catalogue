@@ -80,7 +80,9 @@ Watch for
       ``source.extra["datacite_publisher"]`` (``dc-07``).
     * ``relatedIdentifiers`` feed version resolution and paper<->dataset
       linking. **No record is ever created for a target** (``dc-06``) — this
-      adapter yields exactly the DOIs the queries returned and nothing else.
+      adapter yields the DOIs the queries returned, and, in the describe step
+      (#53, ``harvest.describe``), the DOIs the catalogue already holds;
+      never a DOI a relation merely names.
     * A rights string with no SPDX identifier and no recognised text is
       ``notspecified`` AND flagged by ``license_mapped: false``, never silently
       dropped (``dc-09``). An open licence is never inferred.
@@ -114,6 +116,7 @@ from typing import Any, Iterable, Iterator
 from urllib.parse import urlencode
 
 from harvest.adapters.base import Adapter, SourceUnreachable, register, stamp
+from harvest.describe import describe
 from harvest.doi import normalise_doi
 from harvest.events import last_event, recorded_routes
 from harvest.http import FetchResult, HarvestClient
@@ -395,13 +398,23 @@ class DataCiteAdapter(Adapter):
             )
 
         unwritten: set[str] = set()
-        yield from self._one_per_record(by_record, unwritten)
+        for raw in self._one_per_record(by_record, unwritten):
+            seen.add(raw.source_id)  # described by its own record this run
+            yield raw
         for result, memo in read:
             # Only now: everything the page yielded has been dealt with. A page
             # whose record could not be read is not kept, so it is read in full
             # next run and the record is tried again.
             if result.url not in unwritten:
                 self.fetch_state.keep(result, memo)
+
+        # #53: every DOI the catalogue holds that DataCite may have minted, and
+        # these queries did not list this run. A record only its versions were
+        # listed by, and not fetched because the catalogue holds it (dc-10), is
+        # refreshed on the rotation.
+        api = str(self.config.get("api") or DEFAULT_API)
+        yield from describe(self, self.describes, seen, lambda doi: f"{api}/{doi}",
+                            lambda doi, url: self._own_record(doi, url=url, unregistered_ok=True))
 
         if self.unread:
             log.warning("datacite: %s page(s) or record(s) across %s queries could not be read",
@@ -442,11 +455,30 @@ class DataCiteAdapter(Adapter):
             return False
         return set(routes) <= recorded_routes(record, self.source_name, self.events_dir)
 
-    def _own_record(self, doi: str) -> RawObservation | None:
-        """The DataCite record of ``doi`` itself, or ``None``, saying why in :attr:`unread`."""
+    @staticmethod
+    def describes(doi: str, described_by: frozenset[str]) -> bool:
+        """Is DataCite the authority for ``doi``? Unless Crossref has described it (#53).
+
+        A DOI neither registry has described yet is asked of DataCite first,
+        which answers 404 for one it did not mint.
+        """
+        return "crossref" not in described_by
+
+    def _own_record(
+        self, doi: str, url: str | None = None, unregistered_ok: bool = False
+    ) -> RawObservation | None:
+        """The DataCite record of ``doi`` itself, or ``None``, saying why in :attr:`unread`.
+
+        ``unregistered_ok``: a 404 means DataCite did not mint the DOI, which the
+        describe step expects of a Crossref DOI and does not report.
+        """
         api = str(self.config.get("api") or DEFAULT_API)
-        where = f"the DataCite record of {doi}, whose versions were listed"
-        document = self._document(self._client().get(f"{api}/{doi}"), where)
+        where = (f"the DataCite record of {doi}" if unregistered_ok
+                 else f"the DataCite record of {doi}, whose versions were listed")
+        result = self._client().get(url or f"{api}/{doi}")
+        if unregistered_ok and result.status_code in (404, 410):
+            return None
+        document = self._document(result, where)
         if document is None:
             return None
         item = document.get("data")

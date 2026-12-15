@@ -64,21 +64,31 @@ Source key (ADR-0026 as amended, ``gh-11``)
     and an archived repository never pushes again.
 
 Identity
-    1. The **concept DOI behind the README's Zenodo badge**, when one
-       resolves (``gh-02``). Badges usually carry a *version* DOI —
-       ``IEAWindSystems/windIO``'s badge points at ``10.5281/zenodo.15191297``,
-       which DataCite declares ``IsVersionOf 10.5281/zenodo.15191296`` — so the
-       badge DOI is resolved, and the record DataCite returns for it is put
-       through :func:`harvest.identity.canonical_doi`, the rule every adapter
-       follows (``zen-02``, #52): the **concept** DOI becomes the identity and
-       the badge's version DOI one of the record's ``alias_dois``. That is
-       exactly what makes the DOI a free join key between the code and the
-       archived release.
-    2. Otherwise ``github|<owner>/<repo>``.
+    ``github|<owner>/<repo>``, always. A repository is one artifact and the
+    deposit its README's Zenodo badge names is another: the repository is
+    living code on a default branch, and the deposit is a fixed snapshot (or the
+    concept of all of them) with its own creators, licence, access and files.
+    So they are **two records**, and the repository's record cites the deposit
+    (#53). Keying the repository on its badge's DOI made the badge, not the
+    repository, the identity: two repositories whose READMEs show one badge
+    became one record that took turns between them, writing two events every
+    run, and a repository that gained a badge left its earlier history on a
+    record of its own.
+
+    The badge's DOI is resolved (``gh-02``), and the record the registry
+    returns is put through :func:`harvest.identity.canonical_doi`, the rule
+    every adapter follows (``zen-02``, #52): the repository's record states
+    ``Cites`` the **concept** DOI (``related_identifiers``). The describe step
+    then has the deposit described by its own registry, and by Zenodo
+    (:mod:`harvest.describe`). The relation is a citation because that is what a
+    badge is, "cite this as", and it is how a deposit no other route reaches
+    still earns its place: something in the catalogue cites it (ADR-0043). The
+    deposit's own registry states its side of the relation itself (Zenodo's
+    GitHub integration says ``IsSupplementTo`` the repository).
 
     **Resolve-or-drop applies to badges too** (``gh-03``): a badge pointing at
-    a DOI that no longer resolves is dropped and logged, and the repo falls
-    back to rule 2. No identifier enters a record unresolved.
+    a DOI that no longer resolves is dropped and logged, and the record cites
+    nothing.
 
     **Renames and transfers** (``gh-07``). GitHub 301-redirects the old path,
     so the artifact is never lost — but the redirect resolves to the *new*
@@ -149,6 +159,7 @@ from urllib.parse import urlsplit
 import harvest.http as http_module
 from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
+from harvest.describe import BADGE_RELATION
 from harvest.doi import DoiDropLog, extract_dois, normalise_doi, resolve_or_drop
 from harvest.http import HarvestClient, build_client
 from harvest.identity import canonical_doi, identity_key
@@ -298,7 +309,9 @@ def badge_doi_candidates(text: str) -> list[str]:
 #:     blob SHA as ``github_readme_sha``, and no longer ``github_head_sha``.
 #: 4 — the badge's version DOI is one of the record's ``alias_dois`` (#52),
 #:     not a ``HasVersion`` related identifier.
-MAPPING_VERSION = 4
+#: 5 — keyed on the repository whatever its README's badge says; the record
+#:     cites the badge's concept DOI instead of taking it as its own (#53).
+MAPPING_VERSION = 5
 
 
 def source_key_for(payload: dict[str, Any]) -> str:
@@ -869,7 +882,7 @@ class GitHubAdapter(Adapter):
         envelope's ``_resolved`` block, which is the only channel a pure
         ``map()`` can read it from.
         """
-        outcome: dict[str, Any] = {"doi": None, "version_doi": None, "dropped_dois": []}
+        outcome: dict[str, Any] = {"doi": None, "dropped_dois": []}
         candidates = badge_doi_candidates(readme_text(envelope))
         outcome["badge_candidates"] = candidates
         if not candidates:
@@ -883,10 +896,7 @@ class GitHubAdapter(Adapter):
                 continue
             # The record the registry returned says whether the badge DOI is a
             # version, and of which concept (#52): no second request needed.
-            canonical = canonical_doi(resolution.doi, resolution.payload)
-            outcome["doi"] = canonical.doi
-            if canonical.doi != resolution.doi:
-                outcome["version_doi"] = resolution.doi
+            outcome["doi"] = canonical_doi(resolution.doi, resolution.payload).doi
             return outcome
         return outcome
 
@@ -916,8 +926,6 @@ class GitHubAdapter(Adapter):
                     "format": "release",
                 }
             )
-
-        version_doi = normalise_doi(resolved.get("version_doi")) if doi else None
 
         archived = bool(repository.get("archived"))
         description = (repository.get("description") or "").strip()
@@ -949,7 +957,6 @@ class GitHubAdapter(Adapter):
             # An absent description stays absent: on a record page "no
             # description" and "an empty description" say different things.
             notes=sanitize_html(description) if description else None,
-            doi=doi,
             url=html_url,
             source_urls=source_urls,
             publisher="GitHub",
@@ -960,7 +967,11 @@ class GitHubAdapter(Adapter):
             resource_kind="software",
             keywords=list(repository.get("topics") or []),
             resources=resources,
-            alias_dois=[version_doi] if version_doi else None,
+            # #53: the deposit the README's badge names is another record, cited.
+            related_identifiers=(
+                [{"relation": BADGE_RELATION, "identifier": doi, "identifier_type": "DOI"}]
+                if doi else []
+            ),
             iea_task=list(resolved.get("iea_task") or []),
             withdrawn=False,
             extra=extra,
@@ -980,14 +991,12 @@ class GitHubAdapter(Adapter):
         if release.get("tag_name"):
             provenance["version"] = FieldProvenance(extraction_method="api")
         if doi:
-            provenance["doi"] = FieldProvenance(extraction_method="pattern")
+            provenance["related_identifiers"] = FieldProvenance(extraction_method="pattern")
         if source.iea_task:
             provenance["iea_task"] = FieldProvenance(extraction_method="pattern")
 
         return MappedObservation(
-            identity_key=identity_key(
-                doi=doi, source_system=self.source_name, source_id=raw.source_id
-            ),
+            identity_key=identity_key(source_system=self.source_name, source_id=raw.source_id),
             source_system=self.source_name,
             source_id=raw.source_id,
             source_key=raw.source_key,

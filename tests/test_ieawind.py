@@ -29,8 +29,8 @@ from harvest.adapters.ieawind import (
     MAPPING_VERSION,
     IeaWindAdapter,
     classify_page,
-    map_crossref,
-    map_datacite,
+
+
     page_tasks,
 )
 from harvest.doi import extract_dois
@@ -357,17 +357,36 @@ class TestIea01Canonical:
         content = main_text((FIXTURES / "raw" / "iea-01-canonical.html").read_text(encoding="utf-8"))
         assert stamp(content_hash(content), MAPPING_VERSION) == self.fixture["source_key"]
 
-    def test_the_page_supplies_the_task_and_a_url_and_nothing_else(self) -> None:
+    def test_the_page_supplies_only_what_it_states(self) -> None:
+        """#53: the Task, the page's link, and its table row's title and year."""
         source = self.fixture["source"]
         assert source["iea_task"] == ["task-43"]
-        assert self.fixture["page_url"] in source["source_urls"]
-        assert source["title"] == "Knowledge engineering for wind energy"
-        assert source["publisher"] == "Copernicus GmbH", "publisher comes from Crossref"
-        assert source["extra"]["resolved_by"] == "crossref"
+        assert source["source_urls"] == [self.fixture["page_url"]]
+        assert (source["title"], source["published_date"]) == (
+            "Knowledge Engineering for Wind Energy", "2024"
+        ), "as the Task 43 table's row gives them"
+        for registry_field in ("authors", "publisher", "resource_kind", "notes",
+                               "license_id", "container", "resources", "related_identifiers"):
+            assert not source.get(registry_field), f"{registry_field} is the registry's to state"
+
+    def test_its_registry_describes_it_as_a_journal_article(self) -> None:
+        """#8: the Crossref adapter maps the registry's payload, and keeps its type."""
+        from harvest.adapters.crossref import CrossrefAdapter, source_key_for
+        from harvest.resource_types import derive
+
+        message = json.loads((FIXTURES / "raw" / "iea-01-canonical-crossref.json")
+                             .read_text(encoding="utf-8"))["message"]
+        mapped = CrossrefAdapter().map(RawObservation(
+            source_system="crossref", source_id=message["DOI"],
+            source_key=source_key_for(message), payload=message,
+        ))
+        assert mapped.identity_key == self.fixture["identity_key"]
+        effective = mapped.source.model_dump(mode="json", exclude_none=True)
+        assert derive(effective, ["crossref"])[1] == "journal-article"
 
     def test_no_field_is_attributed_to_a_model(self) -> None:
         methods = {p["extraction_method"] for p in self.fixture["provenance"].values()}
-        assert methods == {"api", "pattern"}, "a deterministic page never spends a model call"
+        assert methods == {"pattern"}, "a deterministic page never spends a model call"
 
     def test_the_real_page_sweeps_thirty_dois(self) -> None:
         content = main_text((FIXTURES / "raw" / "iea-01-canonical.html").read_text(encoding="utf-8"))
@@ -1216,14 +1235,6 @@ class TestTheContract:
         assert first.model_dump(mode="json") == second.model_dump(mode="json")
         assert first.fetched_at == "2026-08-31T00:00:00Z", "'now' is raw.fetched_at"
 
-    def test_map_refuses_an_unknown_resolver_agency(self) -> None:
-        raw = RawObservation(
-            source_system="ieawind", source_id="10.1/x", source_key="k",
-            payload={"doi": "10.1/x", "agency": "vibes", "resolution": {}},
-        )
-        with pytest.raises(ValueError, match="unknown resolver agency"):
-            IeaWindAdapter().map(raw)
-
     def test_unchanged_content_writes_no_event(self, events_dir: Path) -> None:
         fixture = load("iea-05-invalid-doi")
         url = fixture["page_url"]
@@ -1255,27 +1266,48 @@ class TestTheContract:
 
 
 # ---------------------------------------------------------------------------
-# The resolver mappers
+# #53 — a Task table row's title, only when it names the work the DOI is
 # ---------------------------------------------------------------------------
 
 
-class TestTheResolverMappers:
-    def test_datacite_never_fabricates_a_month(self) -> None:
-        fields = map_datacite({"data": {"attributes": {"publicationYear": 2024, "titles": [{"title": "T"}]}}})
-        assert fields["published_date"] == "2024"
+class TestTheTableRow:
+    """iea-01's table gives each DOI a title and a year; iea-18's gives some a
+    DOI belonging to another work, whose title is not this record's."""
 
-    def test_crossref_keeps_a_year_only_date_year_only(self) -> None:
-        fields = map_crossref({"message": {"issued": {"date-parts": [[2024]]}, "title": ["T"]}})
-        assert fields["published_date"] == "2024"
+    URL = "https://iea-wind.org/task43/t43-publications/"
+    DOI = "10.5194/wes-9-883-2024"
 
-    def test_crossref_zero_pads_a_full_date(self) -> None:
-        fields = map_crossref({"message": {"issued": {"date-parts": [[2024, 4, 12]]}, "title": ["T"]}})
-        assert fields["published_date"] == "2024-04-12"
+    def harvest(self, registered: str) -> RawObservation:
+        page = (FIXTURES / "raw" / "iea-01-canonical.html").read_text(encoding="utf-8")
+        resolver = Resolver(crossref={self.DOI: {"message": {"DOI": self.DOI, "title": [registered]}}})
+        adapter = adapter_for(PageServer({self.URL: page}), resolver,
+                              task_pages=[{"iea_task": "task-43", "url": self.URL}])
+        (raw,) = list(adapter.harvest())
+        return raw
 
-    def test_an_absent_licence_is_never_inferred_open(self) -> None:
-        fields = map_crossref({"message": {"title": ["T"]}})
-        assert fields["license_raw"] is None
+    def test_the_row_beside_the_doi_gives_the_title_and_year(self) -> None:
+        raw = self.harvest("Knowledge engineering for wind energy")
+        assert raw.payload["row"] == {
+            "url": self.URL, "title": "Knowledge Engineering for Wind Energy", "year": "2024",
+        }
+        source = IeaWindAdapter().map(raw).source
+        assert (source.title, source.published_date) == (
+            "Knowledge Engineering for Wind Energy", "2024"
+        )
 
-    def test_an_empty_payload_does_not_explode(self) -> None:
-        assert map_datacite({})["title"] is None
-        assert map_crossref({})["title"] is None
+    def test_a_row_naming_another_work_gives_nothing(self) -> None:
+        """The row's DOI resolves to a work with another title: not this record's title."""
+        raw = self.harvest("Wake steering field campaign at a commercial wind farm")
+        assert "row" not in raw.payload
+        source = IeaWindAdapter().map(raw).source
+        assert source.title is None and source.published_date is None
+        assert source.iea_task == ["task-43"], "the page's Task still counts"
+
+    def test_the_page_is_the_lowest_precedence(self) -> None:
+        precedence = {name: entry["precedence"] for name, entry in config.load_sources().items()}
+        assert precedence["ieawind"] == max(precedence.values())
+
+    def test_the_private_mappers_are_gone(self) -> None:
+        import harvest.adapters.ieawind as module
+
+        assert not hasattr(module, "map_datacite") and not hasattr(module, "map_crossref")
