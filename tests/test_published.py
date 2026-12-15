@@ -21,9 +21,8 @@ def record(by_system: dict, publisher: str | None = None) -> ResolvedRecord:
     return ResolvedRecord(
         identity_key="10.5072/x.1",
         slug="doi-10-5072-x-1",
-        by_system=by_system,
+        systems={system: {"source": block, "source_id": "1"} for system, block in by_system.items()},
         effective={"publisher": publisher} if publisher else {},
-        source_systems=sorted(by_system),
     )
 
 

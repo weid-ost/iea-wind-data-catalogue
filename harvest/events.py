@@ -907,8 +907,6 @@ def resolve(
         source_key=describing.get("source_key"),
         source_system=described_by,
         source_id=describing.get("source_id"),
-        source_systems=sorted(by_system),
-        by_system={system: dict(by_system[system]["source"]) for system in sorted(by_system)},
         first_seen=first_seen,
         last_seen=last_seen,
         withdrawn=withdrawn,

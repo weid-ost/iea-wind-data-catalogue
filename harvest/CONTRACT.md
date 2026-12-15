@@ -1084,7 +1084,8 @@ agree. Add a key to one, add it to the other.
 
 `extras.access_status` is derived when the record is materialised, by
 `harvest.access.derive_access`, from what each system's block stated
-(`ResolvedRecord.by_system`), not from the composed `source`: precedence would
+(`ResolvedRecord.by_system`, read from `ResolvedRecord.systems`, the one copy of
+each system's latest account), not from the composed `source`: precedence would
 put DataCite's word above Zenodo's, and the repository's comes first. The first
 rung that answers decides (ADR-0041 §3, as amended):
 
