@@ -1,0 +1,42 @@
+---
+/**
+ * How the latest harvest read one source, in the words the site always uses
+ * for it: "read in full", "read in part", "not read since" a date, "never
+ * read" (#40). The terms are `vocabulary.yaml`'s; the About page defines them.
+ *
+ * With `href`, the phrase is a link: the banner links it to the Actions run
+ * whose log says why.
+ */
+import { formatDate } from '../lib/record';
+import { termLabel } from '../lib/vocabulary';
+import type { SourceStatus } from '../lib/state';
+
+interface Props {
+  status: SourceStatus;
+  href?: string;
+}
+const { status, href } = Astro.props;
+const { read, lastRead, neverRead } = status;
+const Phrase = href ? 'a' : 'span';
+// Mid-sentence, so the label's capital goes.
+const words = (term: string) => termLabel(term).charAt(0).toLowerCase() + termLabel(term).slice(1);
+---
+
+<Phrase href={href} class="read-state">
+  {read !== 'not-read' ? (
+    words(read)
+  ) : neverRead ? (
+    'never read'
+  ) : lastRead ? (
+    <>{words('not-read')} since <time datetime={lastRead}>{formatDate(lastRead)}</time></>
+  ) : (
+    words('not-read')
+  )}
+</Phrase>
+
+<style>
+  /* A date never breaks across lines; the line wraps before it instead. */
+  .read-state time {
+    white-space: nowrap;
+  }
+</style>

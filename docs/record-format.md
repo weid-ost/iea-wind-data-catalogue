@@ -441,9 +441,9 @@ field ever enters the record format
 | what | where | for |
 |---|---|---|
 | records | `data/records/*.json` via glob | list, record pages, JSON-LD, Pagefind index |
-| freshness | `data/state/last-run.json` → `finished_at` | "last updated" banner; warning past 45 days (`r-08`) |
-| backlog | `data/state/last-run.json` → `pending_extraction` | shown next to the freshness banner |
-| unreachable sources | `data/state/last-run.json` → `unreachable_sources` | honest degradation notice |
+| freshness | `data/state/last-run.json` → `finished_at` | the home page's status card ("last updated"); warning past 45 days (`r-08`) |
+| backlog | `data/state/last-run.json` → `pending_extraction` | the same card |
+| sources not read in full | `data/state/last-run.json` → `sources.*.read`, `last_read`, `run_url` | the same card names each, with the date it was last read, linked to the run (`r-10` … `r-13`) |
 | notices | `data/state/last-run.json` → `notices` | the curator's short monthly read |
 | tasks | `groups.yaml` | task chips, task pages, facet labels |
 | institutions | `organizations.yaml` | institution facet |

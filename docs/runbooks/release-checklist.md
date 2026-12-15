@@ -103,8 +103,9 @@ was last done.
 
 ## 3. Content checks
 
-- [ ] `data/state/last-run.json` → `finished_at` is recent, and the freshness banner
-      is **not** in its warning state (past 45 days).
+- [ ] `data/state/last-run.json` → `finished_at` is recent, and the home page's
+      status card is **not** in its warning state (past 45 days, or a source
+      read before that the latest run could not read).
 - [ ] `data/state/last-run.json` → `notices` read and understood. This is the
       curator's short monthly job: displacement and pin notices, not a log.
 - [ ] `unmapped_licenses` is empty, or every entry is a known upstream oddity.

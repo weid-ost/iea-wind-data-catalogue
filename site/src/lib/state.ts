@@ -6,12 +6,33 @@
  *
  * Past 45 days the banner is a warning (fixture r-08). It doubles as honest
  * provenance: this is when the catalogue last looked.
+ *
+ * It also names each source the latest run did not read in full, with the date
+ * a run last read it (#40): iea-wind.org went unread for seven weeks in 2026,
+ * and this file was the only place that said so.
  */
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { repoRoot } from '../repo-root.mjs';
 
 export const STALE_AFTER_DAYS = 45;
+
+/** How completely a run read one source — a term in `vocabulary.yaml` (#40). */
+export type ReadState = 'read-in-full' | 'read-in-part' | 'not-read';
+
+/** One source's entry in the run report (`harvest.adapters.base.SourceResult`). */
+export interface SourceReport {
+  enabled?: boolean;
+  reachable?: boolean;
+  implemented?: boolean;
+  seen?: number;
+  changed?: number;
+  /** Absent from a report written before #40; see `readState`. */
+  read?: ReadState | null;
+  /** What the run could not read from a source it reached. */
+  unread?: string[];
+  [key: string]: unknown;
+}
 
 export interface LastRun {
   ok?: boolean;
@@ -29,7 +50,21 @@ export interface LastRun {
   /** Per-host pacing and its counts (x-27); see `sources.yaml -> hosts`. */
   hosts?: Record<string, Record<string, unknown>>;
   records?: { total?: number; written?: number; unchanged?: number; pruned?: number };
-  sources?: Record<string, Record<string, unknown>>;
+  sources?: Record<string, SourceReport>;
+  /** `{source: when a run last read it}`; a source no run has read is absent (#40). */
+  last_read?: Record<string, string>;
+  /** The GitHub Actions run that wrote the report, when one did. */
+  run_url?: string | null;
+}
+
+/** How the latest run read one source, and when a run last read it. */
+export interface SourceStatus {
+  source: string;
+  read: ReadState;
+  /** When a run last read it. Absent when none has, or when the report cannot say. */
+  lastRead?: string;
+  /** True when the report keeps the dates and no run has read it. */
+  neverRead: boolean;
 }
 
 export interface Freshness {
@@ -38,7 +73,17 @@ export interface Freshness {
   ageDays?: number;
   stale: boolean;
   pending: number;
-  unreachable: string[];
+  /** Sources the latest run did not read in full, in the order to name them. */
+  unread: SourceStatus[];
+  /**
+   * True when a source a run had read could not be read this time, so the
+   * catalogue is falling behind on it. A source never read does not count: the
+   * Wind Data Hub has never answered without a credential, and a warning that
+   * is always on is one nobody reads.
+   */
+  lapsed: boolean;
+  /** The Actions run that wrote the report, when it records one. */
+  runUrl?: string;
   /** True when there is no run report at all — a fresh checkout, not a stale one. */
   neverRun: boolean;
 }
@@ -53,20 +98,70 @@ export function readLastRun(): LastRun | undefined {
   }
 }
 
+/**
+ * How completely the run read one source; `undefined` for a source
+ * `sources.yaml` disables, which it did not ask. The harvest says so in `read`
+ * (`harvest.runreport.read_state`); a report written before that is read the
+ * same way from `reachable`, and cannot know about a source read in part.
+ */
+export function readState(source: SourceReport): ReadState | undefined {
+  if (source.enabled === false) return undefined;
+  if (source.read) return source.read;
+  return source.implemented === false || source.reachable === false ? 'not-read' : 'read-in-full';
+}
+
+/**
+ * Every source the run asked, in the report's order. `last_read` gives the
+ * dates (#40); a report written before it can still say that its own run read
+ * a source, but not when an unread one was last read.
+ */
+export function sourceStatuses(lastRun: LastRun): SourceStatus[] {
+  const dates = lastRun.last_read;
+  return Object.entries(lastRun.sources ?? {}).flatMap(([source, report]) => {
+    const read = readState(report);
+    if (read === undefined) return [];
+    const lastRead = dates
+      ? dates[source]
+      : read !== 'not-read' && lastRun.ok !== false
+        ? lastRun.finished_at
+        : undefined;
+    return [{ source, read, lastRead, neverRead: !!dates && !dates[source] }];
+  });
+}
+
+/** The sources the run did not read in full. The news comes first: a source
+ *  that had been read and now could not be, longest unread first; then one no
+ *  run has read; then one read in part. */
+export function unreadSources(lastRun: LastRun): SourceStatus[] {
+  const group = (status: SourceStatus) =>
+    status.read === 'read-in-part' ? 2 : status.neverRead ? 1 : 0;
+  return sourceStatuses(lastRun)
+    .filter((status) => status.read !== 'read-in-full')
+    .sort(
+      (a, b) =>
+        group(a) - group(b) ||
+        (a.lastRead ?? '').localeCompare(b.lastRead ?? '') ||
+        a.source.localeCompare(b.source)
+    );
+}
+
 /** Freshness derived from a run report; `now` is injectable so the gallery can
  *  render the stale state from fixture r-08 without waiting 45 days. */
 export function freshness(lastRun = readLastRun(), now = new Date()): Freshness {
   if (!lastRun?.finished_at)
-    return { lastRun, stale: false, pending: 0, unreachable: [], neverRun: true };
+    return { lastRun, stale: false, pending: 0, unread: [], lapsed: false, neverRun: true };
   const finished = new Date(lastRun.finished_at);
   const ageDays = Math.floor((now.getTime() - finished.getTime()) / 86_400_000);
+  const unread = unreadSources(lastRun);
   return {
     lastRun,
     finishedAt: lastRun.finished_at,
     ageDays,
     stale: ageDays >= STALE_AFTER_DAYS,
     pending: lastRun.pending_extraction ?? 0,
-    unreachable: lastRun.unreachable_sources ?? [],
+    unread,
+    lapsed: unread.some((entry) => entry.read === 'not-read' && entry.lastRead !== undefined),
+    runUrl: lastRun.run_url ?? undefined,
     neverRun: false,
   };
 }

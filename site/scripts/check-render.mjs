@@ -14,10 +14,11 @@
 //      a JSON-LD block that does not parse, a `javascript:` href, a script tag
 //      inside a record description. Plus the promises ADR-0023 makes about the
 //      output — the facets (ADR-0023 §3, ADR-0040), every dataset typed `Dataset`, no
-//      invented DCAT licence, no download list on a withdrawn record.
+//      invented DCAT licence, no download list on a withdrawn record — and the
+//      one the home page makes: a source the harvest could not read is named.
 //
 // Findings: scrape-01, site-01, site-02, site-03, product-e2e-02/site-04,
-// product-e2e-04, compliance-03.
+// product-e2e-04, compliance-03, F7.
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -296,6 +297,38 @@ if (!existsSync(rotFixture)) {
   }
 }
 
+// B.7 — a source the latest run did not read in full is named on the home
+//        page, with the date a run last read it (#40). iea-wind.org went unread
+//        for seven weeks in 2026 and no page said so (F7): the home page drew a
+//        status card of its own, and the banner that named unread sources was
+//        left in the gallery. `read` is the harvest's word for it; a report
+//        from before #40 has only `unreachable_sources`.
+const lastRunPath = join(repoRoot, 'data', 'state', 'last-run.json');
+let unreadNamed = 0;
+if (existsSync(lastRunPath) && existsSync(cataloguePage)) {
+  const lastRun = JSON.parse(read(lastRunPath));
+  const items = new Map(
+    [...read(cataloguePage).matchAll(/<li[^>]*\bdata-unread="([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/li>/g)].map(
+      (match) => [match[1], match[2]]
+    )
+  );
+  const unread = new Set(lastRun.unreachable_sources ?? []);
+  for (const [name, source] of Object.entries(lastRun.sources ?? {})) {
+    if (source?.read === 'not-read' || source?.read === 'read-in-part') unread.add(name);
+  }
+  for (const name of unread) {
+    const item = items.get(name);
+    const lastRead = lastRun.last_read?.[name];
+    if (item === undefined) {
+      fail(`/ does not name ${name}, which the latest harvest did not read in full (#40)`);
+    } else if (lastRun.sources?.[name]?.read === 'not-read' && lastRead && !item.includes(`datetime="${lastRead}"`)) {
+      fail(`/ names ${name} without the date a harvest last read it, ${lastRead} (#40)`);
+    } else {
+      unreadNamed += 1;
+    }
+  }
+}
+
 // ============================================================ verdict
 
 if (failures.length) {
@@ -306,5 +339,5 @@ if (failures.length) {
 console.log(
   `check-render: OK — ${jsonLdBlocks} JSON-LD block(s) parse and cannot break out, ` +
     `${datasetsChecked} dataset(s) typed Dataset, ${EXPECTED_FACETS.length} facets rendered, ` +
-    'no unlinkable href'
+    `${unreadNamed} source(s) not read in full named on /, no unlinkable href`
 );

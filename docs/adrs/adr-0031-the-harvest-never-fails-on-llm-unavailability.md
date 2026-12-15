@@ -13,7 +13,21 @@ tags: [llm, degradation, operations]
 
 ## Status
 
-**Accepted.** The design called this "the part that actually
+> **Amended 2026-12-15 (#40): the degradation notice is on the home page, and
+> it names each source with the date it was last read.** The mitigation below
+> had lapsed. From September 2026 the home page drew a status card of its own
+> and the banner that rendered `unreachable_sources` was left in the component
+> gallery, so iea-wind.org went unread for seven weeks and no page said so (F7).
+> The banner is now the home page's status card. Each source in the run report
+> says how it was read (`read-in-full`, `read-in-part`, `not-read`, terms in
+> `vocabulary.yaml`), and `last_read` carries the date a run last read it from
+> one report to the next, so the card names each source the latest run did not
+> read in full, with that date, linked to the Actions run. A source read in part
+> (a failed later page, a spent host budget) is named as that, not as stale. The
+> render gate fails a build whose home page does not name one. Fixtures `r-10`
+> to `r-13`.
+
+**Accepted, then amended (above).** The design called this "the part that actually
 matters"; `CLAUDE.md` makes it an invariant.
 
 ## Context
@@ -89,9 +103,9 @@ escaping `run_adapter` is a bug in `run_adapter`.**
 **Costs**
 
 - Silent partial coverage. The mitigation is that the backlog is a number on the
-  homepage rather than a line in a log, and that
-  `data/state/last-run.json` → `unreachable_sources` is rendered as an honest
-  degradation notice.
+  homepage rather than a line in a log, and that the homepage names each source
+  the latest run did not read in full, with the date it was last read
+  (`data/state/last-run.json` → `sources.*.read`, `last_read`; amended above).
 - "Never fails" makes genuine bugs harder to notice, because everything is a
   report rather than an exit code. The countermeasure is that the run report is
   short and human-readable, and reading it is the monthly curator task.
@@ -102,5 +116,6 @@ escaping `run_adapter` is a bug in `run_adapter`.**
 
 ## Source
 
-`harvest/extract.py`; `harvest/adapters/base.py::run_adapter`; fixtures `x-07`,
-`wdh-07`; [[decision-history]] §2 turns 5, 7.
+`harvest/extract.py`; `harvest/adapters/base.py::run_adapter`;
+`harvest/runreport.py`; `site/src/components/FreshnessBanner.astro`; fixtures
+`x-07`, `wdh-07`, `r-10` … `r-13`; [[decision-history]] §2 turns 5, 7.

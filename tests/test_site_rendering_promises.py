@@ -128,6 +128,49 @@ class TestLinkRotIsRendered:
         assert "r-09-dead-link" in read("src", "pages", "dev", "components.astro")
 
 
+class TestAnUnreadSourceIsNamed:
+    """#40 / F7: iea-wind.org went unread for seven weeks in 2026 and no page
+    said so. The banner that named unread sources had been left in the gallery
+    while the home page drew a status card of its own; now there is one."""
+
+    READ_FIXTURES = (
+        "r-10-every-source-read",
+        "r-11-source-not-read",
+        "r-12-source-never-read",
+        "r-13-source-read-in-part",
+    )
+
+    def test_the_home_page_renders_the_banner_and_no_card_of_its_own(self) -> None:
+        index = read("src", "pages", "index.astro")
+        assert "<FreshnessBanner freshness={fresh} />" in index
+        assert "Last updated" not in index, "the status card is the banner's, not the page's"
+
+    def test_the_banner_names_each_unread_source_and_links_its_run(self) -> None:
+        banner = read("src", "components", "FreshnessBanner.astro")
+        assert "unread.map(" in banner and "data-unread={status.source}" in banner
+        assert "sourceLabel(status.source)" in banner
+        assert "<ReadState status={status} href={runHref} />" in banner
+
+    def test_the_read_state_says_when_it_was_last_read(self) -> None:
+        phrase = read("src", "components", "ReadState.astro")
+        assert "<time datetime={lastRead}>" in phrase
+        assert "'never read'" in phrase
+
+    def test_the_state_module_reads_the_dates_and_the_run(self) -> None:
+        state = read("src", "lib", "state.ts")
+        assert "last_read" in state and "run_url" in state
+
+    def test_the_gallery_shows_every_read_state(self) -> None:
+        gallery = read("src", "pages", "dev", "components.astro")
+        for fixture_id in self.READ_FIXTURES:
+            assert (config.fixtures_dir() / "rendering" / "ui" / f"{fixture_id}.json").exists()
+            assert fixture_id in gallery, f"the gallery does not render {fixture_id}"
+
+    def test_the_gate_checks_the_built_home_page(self) -> None:
+        gate = read("scripts", "check-render.mjs")
+        assert "data-unread" in gate and "last_read" in gate
+
+
 class TestTheHomepageCounts:
     def test_kind_counts_are_not_slugs_with_an_s(self) -> None:
         # The catalogue page surfaces per-kind counts through the ``kind`` facet

@@ -29,6 +29,7 @@ import SuppressedBanner from '../../components/SuppressedBanner.astro';
 import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
 import ResourceTypeBadge from '../../components/ResourceTypeBadge.astro';
 import RecordCard from '../../components/RecordCard.astro';
+import ReadState from '../../components/ReadState.astro';
 import RecordDetail from '../../components/RecordDetail.astro';
 import RetractionFlag from '../../components/RetractionFlag.astro';
 import SearchIsland from '../../components/SearchIsland.astro';
@@ -41,7 +42,13 @@ import Swatches from '../../components/Swatches.astro';
 
 import { catalogue, fixtures } from '../../lib/catalogue';
 import { facetsFor } from '../../lib/facets';
-import { freshness, uiFixture, type LastRun, type LinkCheck } from '../../lib/state';
+import {
+  freshness,
+  uiFixture,
+  type LastRun,
+  type LinkCheck,
+  type SourceStatus,
+} from '../../lib/state';
 import { provenanceOf, curatorNotesOf, retractionOf, extra } from '../../lib/record';
 import { resourceKinds, typesOfKind } from '../../lib/vocabulary';
 import { recordPath } from '../../lib/url';
@@ -59,7 +66,35 @@ const listedExample = (await catalogue())[0];
 
 const facets = facetsFor(fixtureEntries);
 
-const stale = uiFixture<{ last_run: LastRun; case: string }>('r-08-stale-banner');
+const stale = uiFixture<{ last_run: LastRun }>('r-08-stale-banner');
+// The status card in every state: the live report, then each fixture at the
+// moment it names, so its "days ago" does not drift with the build date.
+const atItsMoment = (id: string) => {
+  const fixture = uiFixture<{ last_run: LastRun; now: string }>(id);
+  return { id, fresh: freshness(fixture.last_run, new Date(fixture.now)) };
+};
+const banners = [
+  { id: 'data/state/last-run.json', fresh: freshness() },
+  { id: 'r-08-stale-banner', fresh: freshness(stale.last_run, new Date('2026-08-31T00:00:00Z')) },
+  // `{}` is what the harvest reads when there is no report; `undefined` would
+  // take the default and read the live one.
+  { id: 'no run report', fresh: freshness({}) },
+  ...[
+    'r-10-every-source-read',
+    'r-11-source-not-read',
+    'r-12-source-never-read',
+    'r-13-source-read-in-part',
+  ].map(atItsMoment),
+];
+// Every phrase ReadState has, including "read in full", which only the About
+// page's status table shows.
+const readPhrases: SourceStatus[] = [
+  { source: 'zenodo', read: 'read-in-full', lastRead: '2026-12-14T23:27:43Z', neverRead: false },
+  { source: 'zenodo', read: 'read-in-part', lastRead: '2026-12-14T23:27:43Z', neverRead: false },
+  { source: 'ieawind', read: 'not-read', lastRead: '2026-10-19T09:58:08Z', neverRead: false },
+  { source: 'wdh', read: 'not-read', neverRead: true },
+  { source: 'wdh', read: 'not-read', neverRead: false },
+];
 const empty = uiFixture<{ query: string; expected_announcement: string; case: string }>(
   'r-07-empty-search'
 );
@@ -297,13 +332,22 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       </div>
 
       <div class="case">
-        <h3>Freshness banner — fresh, stale (r-08), never run</h3>
-        <div class="stack">
-          <FreshnessBanner freshness={freshness()} />
-          <FreshnessBanner freshness={freshness(stale.last_run, new Date('2026-08-31T00:00:00Z'))} />
-          <FreshnessBanner freshness={freshness(undefined)} />
+        <h3>Freshness banner — the home page's status card, in every state</h3>
+        <div class="grid-3">
+          {banners.map(({ id, fresh }) => (
+            <figure class="banner-case">
+              <FreshnessBanner freshness={fresh} />
+              <figcaption class="secondary"><code>{id}</code></figcaption>
+            </figure>
+          ))}
         </div>
-        <p class="secondary">{stale.case}</p>
+      </div>
+
+      <div class="case">
+        <h3>Read state — every phrase</h3>
+        <ul class="row read-phrases">
+          {readPhrases.map((status) => <li><ReadState status={status} /></li>)}
+        </ul>
       </div>
 
       <div class="case">
@@ -544,6 +588,20 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
 
   .case--detail {
     background: var(--surface-raised);
+  }
+
+  .banner-case {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    margin: 0;
+  }
+
+  .read-phrases {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    column-gap: var(--space-6);
   }
 
   .grid-2,

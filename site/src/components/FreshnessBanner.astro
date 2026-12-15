@@ -1,70 +1,93 @@
 ---
 /**
- * "Last updated", from `data/state/last-run.json` (ADR-0029).
+ * The catalogue's status, from `data/state/last-run.json` (ADR-0029): when it
+ * was last updated, and each source the latest harvest did not read in full,
+ * with the date a harvest last read it (#40). The home page places it beside
+ * the title; `/dev/components` shows every state.
  *
- * Past 45 days it becomes a warning (fixture r-08). This is deliberately on the
- * front page rather than in the Actions tab: nobody checks a CI dashboard for a
- * dormant project, and a stale banner is seen by whoever next visits —
- * including the person who could restart the cron. It doubles as honest
- * provenance: this is when the catalogue last looked.
+ * It used to be two things. The home page drew a status card of its own, and
+ * this banner, the only one that named an unreadable source, was left in the
+ * gallery. So from September 2026 no page said iea-wind.org could not be read,
+ * for the seven weeks it could not (F7). One component now, wherever it goes.
  *
- * The pending-extraction backlog sits beside it, because "some Tier-3 records
- * are waiting for someone to run `make extract`" is the same kind of fact.
+ * The bar colour is the state (design §1): warning past 45 days (fixture r-08)
+ * or when a source that had been read could not be read this time. A source
+ * never read does not turn it, or the Wind Data Hub, which has never answered
+ * without a credential, would keep it amber for good.
+ *
+ * The backlog line is ADR-0031's: pages waiting for the model are a number on
+ * the home page, not a line in a log.
  */
 import Panel from './Panel.astro';
-import { formatDate } from '../lib/record';
-import { sourceLabel } from '../lib/record';
+import ReadState from './ReadState.astro';
+import { formatDate, sourceLabel } from '../lib/record';
+import { withBase } from '../lib/url';
+import { safeHref } from '../safety.mjs';
 import type { Freshness } from '../lib/state';
 
 interface Props {
   freshness: Freshness;
 }
 const { freshness } = Astro.props;
-const { stale, ageDays, finishedAt, pending, unreachable, neverRun } = freshness;
-const tone = neverRun ? 'info' : stale ? 'warning' : 'success';
-const icon = neverRun ? 'ℹ' : stale ? '⚠' : '✓';
+const { stale, ageDays, finishedAt, pending, unread, lapsed, runUrl, neverRun } = freshness;
+const tone = neverRun ? 'info' : stale || lapsed ? 'warning' : 'success';
+const statusHref = withBase('/about/#status');
+// How each source was read links to the run's log, which says why; without a
+// recorded run it is plain text.
+const runHref = safeHref(runUrl);
 ---
 
-<Panel tone={tone} icon={icon} class="freshness">
-  {neverRun ? (
-    <p>
-      No harvest has run in this checkout yet. Run <code>make harvest</code> to
-      populate <code>data/records/</code>.
+<Panel tone={tone}>
+  <p class="freshness__updated">
+    {neverRun ? (
+      <a href={statusHref}>Not harvested yet</a>
+    ) : (
+      <a href={statusHref}>Last updated <time datetime={finishedAt}>{formatDate(finishedAt)}</time></a>
+    )}
+  </p>
+  {!neverRun && (
+    <p class="freshness__age secondary">
+      {ageDays === 0 ? 'today' : `${ageDays} day${ageDays === 1 ? '' : 's'} ago`}
+      {stale && ' · refresh due'}
     </p>
-  ) : (
-    <p>
-      <strong>Last updated {formatDate(finishedAt)}</strong>
-      <span class="secondary">
-        {' '}— {ageDays === 0 ? 'today' : `${ageDays} day${ageDays === 1 ? '' : 's'} ago`}.
-      </span>
-      {stale && (
-        <>
-          {' '}The catalogue has not been refreshed for more than 45 days, so
-          some entries may be out of date. The harvest runs weekly; a gap this
-          long usually means the scheduled workflow needs restarting.
-        </>
-      )}
-    </p>
+  )}
+
+  {unread.length > 0 && (
+    <ul class="freshness__unread">
+      {unread.map((status) => (
+        <li data-unread={status.source}>
+          {sourceLabel(status.source)} <ReadState status={status} href={runHref} />
+        </li>
+      ))}
+    </ul>
   )}
 
   {pending > 0 && (
-    <p class="secondary">
-      {pending} page{pending === 1 ? '' : 's'} waiting on Tier-3 extraction — Tier-1
-      sources are unaffected.
-    </p>
-  )}
-
-  {unreachable.length > 0 && (
-    <p class="secondary">
-      Unreachable at the last run: {unreachable.map(sourceLabel).join(', ')}. Existing
-      records from {unreachable.length === 1 ? 'that source' : 'those sources'} are
-      retained unchanged.
+    <p class="freshness__pending secondary">
+      {pending} page{pending === 1 ? '' : 's'} waiting for the language model
     </p>
   )}
 </Panel>
 
 <style>
-  .freshness :global(p) {
-    margin-bottom: var(--space-1);
+  .freshness__updated {
+    margin: 0;
+    font-size: var(--font-size-small);
+  }
+
+  .freshness__age,
+  .freshness__pending {
+    margin: var(--space-1) 0 0;
+    font-size: var(--font-size-caption);
+  }
+
+  /* One line per source, the source first: a reader scans for the name. */
+  .freshness__unread {
+    display: grid;
+    gap: var(--space-1);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-size-small);
   }
 </style>

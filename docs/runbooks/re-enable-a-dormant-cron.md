@@ -33,7 +33,7 @@ catches up completely.
 |---|---|
 | "Scheduled workflow disabled due to repository inactivity" email | the repository owner's inbox |
 | the workflow shows **"This workflow was disabled because…"** | Actions → the harvest workflow |
-| the homepage freshness banner is in its **warning state** | the site — past 45 days since `finished_at` |
+| the homepage status card is in its **warning state** | the site — past 45 days since `finished_at` |
 | `data/state/last-run.json` → `finished_at` is old | `uv run python -m harvest report` |
 
 The banner is the one you will actually notice, which is why it exists: nobody
