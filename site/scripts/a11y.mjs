@@ -54,7 +54,46 @@ const pa11y = spawn(
   { cwd: site, stdio: 'inherit' }
 );
 
-pa11y.on('exit', (code) => {
+// Reflow (WCAG 1.4.10, and the release checklist): no page scrolls sideways
+// at a phone's width or a laptop's. axe does not test it. A tooltip bubble
+// that ran past the right edge made /not-included/ scroll 112 px at 1280 px,
+// and a record page 162 px at 390 px, with every bubble closed (ux-01).
+const REFLOW_WIDTHS = [390, 1280];
+async function reflow() {
+  const { default: puppeteer } = await import('puppeteer');
+  const browser = await puppeteer.launch({ args: config.defaults.chromeLaunchConfig?.args ?? [] });
+  const problems = [];
+  try {
+    const page = await browser.newPage();
+    for (const width of REFLOW_WIDTHS) {
+      await page.setViewport({ width, height: 900 });
+      for (const path of config.paths) {
+        await page.goto(`${origin}${base}${path}`, { waitUntil: 'load' });
+        const { scroll, client } = await page.evaluate(() => ({
+          scroll: document.documentElement.scrollWidth,
+          client: document.documentElement.clientWidth,
+        }));
+        if (scroll > client) problems.push(`${path} at ${width} px is ${scroll - client} px wider than the viewport`);
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+  return problems;
+}
+
+pa11y.on('exit', async (code) => {
+  if (code !== 0) {
+    stop();
+    process.exit(code ?? 1);
+  }
+  const problems = await reflow();
   stop();
-  process.exit(code ?? 1);
+  if (problems.length) {
+    console.error(`a11y: FAIL — ${problems.length} page(s) scroll sideways (WCAG 1.4.10 reflow):`);
+    for (const problem of problems) console.error(`  - ${problem}`);
+    process.exit(1);
+  }
+  console.log(`a11y: reflow OK — ${config.paths.length} pages at ${REFLOW_WIDTHS.join(' and ')} px, none scrolls sideways`);
+  process.exit(0);
 });
