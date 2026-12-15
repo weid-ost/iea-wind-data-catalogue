@@ -9,6 +9,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.17632/vskgsgnwj8.1\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"name\":\"Ramya Niranjan\"}]"
     },
@@ -57,10 +61,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.17632/vskgsgnwj8.1\",\"url\":\"https://data.mendeley.com/datasets/vskgsgnwj8/1\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://data.mendeley.com/datasets/vskgsgnwj8\",\"https://data.mendeley.com/datasets/vskgsgnwj8/1\"]"
+      "value": "[\"https://data.mendeley.com/datasets/vskgsgnwj8\"]"
     },
     {
       "key": "withdrawn",

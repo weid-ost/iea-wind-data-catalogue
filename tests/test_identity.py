@@ -431,14 +431,17 @@ class TestOneKeyPerArtifact:
 
 
 class TestTheShippedCatalogueHoldsNoVersionRecord:
-    """#52's Done-when, checked against ``data/records/`` as it actually is.
+    """#52's and #63's Done-when, checked against ``data/records/`` as it actually is.
 
-    The one-off migration (``scripts/migrate_concept_dois.py``) folded 254
-    Zenodo version identities into their concepts, gave 50 records the 53
-    version DOIs their logs named without a record, and the canonicaliser keeps
-    new ones out; a version record in the shipped data means one of the two
+    The migration (``scripts/migrate_concept_dois.py``) folded 254 Zenodo
+    version identities into their concepts and gave 50 records the 53 version
+    DOIs their logs named without a record (#52), then folded DTU Data's,
+    Mendeley Data's and 4TU.ResearchData's four (#63); the canonicaliser keeps
+    new ones out. A version record in the shipped data means one of the two
     stopped working.
     """
+
+    FOUR_TU = FOUR_TU
 
     OPENOA = "10.5281/zenodo.4549875"
 
@@ -463,24 +466,32 @@ class TestTheShippedCatalogueHoldsNoVersionRecord:
             for alias in json.loads(extras.get("alias_dois", "[]")):
                 assert alias not in claimed, f"{alias} is a version of {claimed[alias]} and {slug}"
                 claimed[alias] = slug
-                if ZENODO_DOI.match(alias):
-                    assert alias not in keys, f"{alias} is {slug}'s version and a record of its own"
+                assert alias not in keys, f"{alias} is {slug}'s version and a record of its own"
 
-    def test_no_zenodo_record_is_keyed_on_a_version_its_payload_names(self) -> None:
-        """What the canonicaliser would say, given what each record states."""
+    def test_no_record_is_keyed_on_a_version_its_registry_names(self) -> None:
+        """What the canonicaliser would say, given what each record and the rest state."""
         import json
 
+        statements = {}
         for slug, extras in self._records().items():
             key = extras["identity_key"]
-            if not ZENODO_DOI.match(key):
-                continue
             related = json.loads(extras.get("related_identifiers", "[]"))
-            payload = {"attributes": {"relatedIdentifiers": [
-                {"relationType": r.get("relation"), "relatedIdentifier": r.get("identifier"),
-                 "relatedIdentifierType": r.get("identifier_type")}
-                for r in related if (r.get("identifier") or "").lower() != key
-            ]}}
-            assert canonical_doi(key, payload).doi == key, slug
+            statements[key] = {"related_identifiers": [
+                r for r in related if (r.get("identifier") or "").lower() != key
+            ]}
+        for key, statement in statements.items():
+            if identity_kind(key) == "doi":
+                assert canonical_doi(key, statement, statements).doi == key, key
+
+    def test_the_4tu_dataset_is_one_record_on_its_concept_doi(self) -> None:
+        import json
+
+        records = self._records()
+        dataset = records[slug_for_identity(self.FOUR_TU)]
+        assert dataset["identity_key"] == dataset["doi"] == self.FOUR_TU
+        assert json.loads(dataset["alias_dois"]) == [f"{self.FOUR_TU}.v1"]
+        assert dataset.get("suppressed") != "true"
+        assert slug_for_identity(f"{self.FOUR_TU}.v1") not in records
 
     def test_openoa_is_one_record_on_its_concept_doi(self) -> None:
         import json
