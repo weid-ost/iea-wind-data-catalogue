@@ -1,6 +1,10 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
@@ -14,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/24274481\"},{\"basis\":\"none\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+      "value": "[{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/24274481\"},{\"basis\":\"cited-by\",\"label\":\"Cited by github|kwwaleszczynski-del/res-asset-kpi\",\"provenance\":\"api\",\"url\":\"https://github.com/kwwaleszczynski-del/res-asset-kpi\"}]"
     },
     {
       "key": "doi",
@@ -22,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-11-16T12:48:03Z"
+      "value": "2026-12-15T08:00:40Z"
     },
     {
       "key": "identity_key",
@@ -34,11 +38,11 @@
     },
     {
       "key": "inclusion_basis",
-      "value": "none"
+      "value": "cited-by"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Looked up at Zenodo by its DOI; tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Cited by github|kwwaleszczynski-del/res-asset-kpi, which the catalogue holds."
     },
     {
       "key": "last_seen",
@@ -58,7 +62,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
     {
       "key": "published_date",
@@ -94,15 +98,15 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"github\",\"zenodo\"]"
+      "value": "[\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://github.com/kwwaleszczynski-del/res-asset-kpi"
+      "value": "https://zenodo.org/records/24274481"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/kwwaleszczynski-del/res-asset-kpi\",\"https://zenodo.org/records/24274481\"]"
+      "value": "[\"https://zenodo.org/records/24274481\"]"
     },
     {
       "key": "withdrawn",
@@ -134,12 +138,6 @@
       "name": "battery-energy-storage"
     },
     {
-      "name": "battery-storage"
-    },
-    {
-      "name": "kpi"
-    },
-    {
       "name": "performance-ratio"
     },
     {
@@ -147,12 +145,6 @@
     },
     {
       "name": "power-curve"
-    },
-    {
-      "name": "python"
-    },
-    {
-      "name": "rainflow"
     },
     {
       "name": "reliability"

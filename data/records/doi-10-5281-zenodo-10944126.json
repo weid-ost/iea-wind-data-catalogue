@@ -1,6 +1,10 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
@@ -14,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 37 GitHub organisation IEAWindSystems\",\"provenance\":\"api\",\"task\":\"task-37\",\"url\":\"https://github.com/IEAWindSystems\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://zenodo.org/records/10944127\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://zenodo.org/records/10944127\"},{\"basis\":\"cited-by\",\"label\":\"Cited by github|IEAWindSystems/IEA-22-280-RWT\",\"provenance\":\"api\",\"url\":\"https://github.com/IEAWindSystems/IEA-22-280-RWT\"}]"
     },
     {
       "key": "doi",
@@ -22,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-08-31T23:03:10Z"
+      "value": "2026-09-08T14:04:52Z"
     },
     {
       "key": "identity_key",
@@ -42,11 +46,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 37 GitHub organisation IEAWindSystems; its title names Task 37."
+      "value": "Its title names Task 37."
     },
     {
       "key": "last_seen",
-      "value": "2026-10-19T09:56:16Z"
+      "value": "2026-09-08T14:04:52Z"
     },
     {
       "key": "license_mapped",
@@ -62,7 +66,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
     {
       "key": "published_date",
@@ -74,7 +78,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.10944127\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.10944126\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://github.com/IEAWindTask37/IEA-22-280-RWT/tree/v1.0.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.10944126\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://github.com/IEAWindTask37/IEA-22-280-RWT/tree/v1.0.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"}]"
     },
     {
       "key": "resource_kind",
@@ -86,27 +90,27 @@
     },
     {
       "key": "source_id",
-      "value": "IEAWindSystems/IEA-22-280-RWT"
+      "value": "10944127"
     },
     {
       "key": "source_key",
-      "value": "7c3cf5df656774bafc6909a92dae8d12f734b122:v1.1.0:2464eb2ff98df051~m2"
+      "value": "6@10.5281/zenodo.10944127~m2"
     },
     {
       "key": "source_system",
-      "value": "github"
+      "value": "zenodo"
     },
     {
       "key": "source_systems",
-      "value": "[\"github\",\"zenodo\"]"
+      "value": "[\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://github.com/IEAWindSystems/IEA-22-280-RWT"
+      "value": "https://zenodo.org/records/10944127"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/IEAWindSystems/IEA-22-280-RWT\",\"https://zenodo.org/records/10944127\"]"
+      "value": "[\"https://zenodo.org/records/10944127\"]"
     },
     {
       "key": "withdrawn",
@@ -121,7 +125,7 @@
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-10944126",
   "notes": "v1.0.1\n<p>This release corresponds to the version used in the technical report available at https://doi.org/10.11581/DTU.00000317. The release contains minor fixes to the HAWC2 and OpenFAST model definitions and includes additional outputs for these two codes. Additionally, the release contains a complete turbine model for the aeroelastic code QBlade.</p>",
-  "owner_org": "iea-wind",
+  "owner_org": "dtu",
   "private": false,
   "resources": [
     {

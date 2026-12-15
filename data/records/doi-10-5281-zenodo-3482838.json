@@ -1,6 +1,10 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
@@ -14,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 GitHub organisation IEA-Wind-Task-32\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3482838\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3482838\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3482838\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3482838\"},{\"basis\":\"cited-by\",\"label\":\"Cited by github|IEA-Wind-Task-32/white-paper-Task32-overview\",\"provenance\":\"api\",\"url\":\"https://github.com/IEA-Wind-Task-32/white-paper-Task32-overview\"}]"
     },
     {
       "key": "doi",
@@ -22,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-09-03T10:00:00Z"
+      "value": "2026-09-08T14:05:42Z"
     },
     {
       "key": "identity_key",
@@ -42,11 +46,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 32 GitHub organisation IEA-Wind-Task-32; its title names Task 32; found by the DataCite search \"IEA Wind Task\"."
+      "value": "Its title names Task 32; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:32:09Z"
+      "value": "2026-09-08T15:27:56Z"
     },
     {
       "key": "license_mapped",
@@ -62,7 +66,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_date",
@@ -74,7 +78,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.3482839\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.3482838\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.3482838\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.3482839\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -86,27 +90,27 @@
     },
     {
       "key": "source_id",
-      "value": "IEA-Wind-Task-32/white-paper-Task32-overview"
+      "value": "10.5281/zenodo.3482838"
     },
     {
       "key": "source_key",
-      "value": "ab8c10143acd54c2b108175ddc535135e93d7ebf:1.0:35a415d7d66ebab5~m2"
+      "value": "2020-07-30T06:25:30Z~m2"
     },
     {
       "key": "source_system",
-      "value": "github"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\",\"github\",\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://github.com/IEA-Wind-Task-32/white-paper-Task32-overview"
+      "value": "https://zenodo.org/record/3482838"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/IEA-Wind-Task-32/white-paper-Task32-overview\",\"https://zenodo.org/records/3482839\",\"https://zenodo.org/record/3482838\"]"
+      "value": "[\"https://zenodo.org/record/3482838\",\"https://zenodo.org/records/3482839\"]"
     },
     {
       "key": "withdrawn",
@@ -121,7 +125,7 @@
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-3482838",
   "notes": "This white paper describes the IEA Wind Task 32 collaborative research program on wind lidar. We welcome your feedback. Please visit https://github.com/IEA-Wind-Task-32/white-paper-Task32-overview to find out how you can get in touch with us.",
-  "owner_org": "iea-wind",
+  "owner_org": "zenodo-community",
   "private": false,
   "resources": [
     {
