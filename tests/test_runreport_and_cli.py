@@ -372,7 +372,7 @@ class TestCli:
     ) -> None:
         main(["--root", str(repo), "run", "--source", "crossref"])
         hosts = read_run_report(root=repo)["hosts"]
-        assert hosts["api.crossref.org"]["min_request_interval_seconds"] == 0.5
+        assert hosts["api.crossref.org"]["min_request_interval_seconds"] == 1.0
         assert hosts["api.crossref.org"]["requests"] > 0, "the crossref adapter was paced"
 
     def test_extract_drains_an_empty_queue_and_exits_zero(self, repo: Path, capsys) -> None:  # noqa: ANN001

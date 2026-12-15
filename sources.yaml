@@ -35,17 +35,19 @@ defaults:
 # refusals and give-ups, and the limit the host advertised: if `refused` is not
 # 0, lengthen the interval; if it stays 0 for a few runs, it may be shortened.
 hosts:
-  # Crossref's polite pool (requests that carry a mailto, as ours do) allows 3
-  # requests a second for searches and filtered lists, and 10 for single DOI
-  # lookups (crossref.org/documentation/retrieve-metadata/rest-api/
-  # access-and-authentication, checked 2026-12-15; the x-api-pool and
-  # x-rate-limit-* headers on every answer say the same). Three sources reach
-  # it: the crossref adapter, the DOI resolver and the iea-wind.org title
-  # search. One request every 0.5 s is two a second, under the tighter limit
-  # with room to spare. Unpaced, the title search was refused 72 times in 83 on
-  # 2026-12-14.
+  # Crossref's documentation gives its polite pool (requests that carry a
+  # mailto) 3 requests a second for searches and filtered lists, and 10 for
+  # single DOI lookups (crossref.org/documentation/retrieve-metadata/rest-api/
+  # access-and-authentication, checked 2026-12-15). Its answers say which pool
+  # served each request and that pool's limit (x-api-pool, x-rate-limit-*), and
+  # on 2026-12-15 they named its public pool too, at 1 request a second for
+  # lists and 5 for single DOIs. Three sources reach it: the crossref adapter,
+  # the DOI resolver and the iea-wind.org title search. At one request every
+  # 0.5 s it refused about 8% of them (each retried); one a second keeps every
+  # limit it advertised. Unpaced, the title search was refused 72 times in 83
+  # on 2026-12-14.
   api.crossref.org:
-    min_request_interval_seconds: 0.5
+    min_request_interval_seconds: 1.0
   # GitHub is not paced (its limit is the token's hour, which the adapter
   # watches), but a full read needs more than the default 300 s of request
   # time. On 2026-12-15, with the five Task orgs and the renamed Task 66 org

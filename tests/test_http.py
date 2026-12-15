@@ -40,10 +40,13 @@ CROSSREF = "api.crossref.org"
 SEARCH = "https://api.crossref.org/works?query.bibliographic=wake"
 LOOKUP = "https://api.crossref.org/works/10.5072/x-27"
 
-#: Crossref's polite-pool limit for searches and filtered lists, in requests a
-#: second (crossref.org/documentation/retrieve-metadata/rest-api/
-#: access-and-authentication, checked 2026-12-15). The tighter of its two.
-POLITE_SEARCH_LIMIT = 3
+#: The tightest limit Crossref's answers advertised to the harvest, in requests
+#: a second: its public pool's for searches and lists (``x-api-pool:
+#: public-array``, ``x-rate-limit-limit: 1``, ``x-rate-limit-interval: 1s``),
+#: beside the polite pool's 3 and the public pool's 5 for single DOIs, in
+#: ``data/state/last-run.json -> hosts`` on 2026-12-15. Paced at one request
+#: every 0.5 s, Crossref refused about 8% of the harvest's requests.
+TIGHTEST_ADVERTISED_LIMIT = 1
 
 
 class Clock:
@@ -216,12 +219,14 @@ class TestARefusal:
 
 
 class TestTheRealConfiguration:
-    def test_sources_yaml_paces_crossref_under_its_polite_search_limit(self) -> None:
+    def test_sources_yaml_paces_crossref_within_every_limit_it_advertised(self) -> None:
+        """Whichever pool Crossref serves a request from, one request a second
+        keeps its limit: the public pool's for lists is the tightest."""
         hosts = config.load_hosts()
         interval = float(hosts[CROSSREF]["min_request_interval_seconds"])
 
-        assert 1 / interval < POLITE_SEARCH_LIMIT, (
-            "the pace must stay under 3 requests a second, Crossref's limit for searches"
+        assert 1 / interval <= TIGHTEST_ADVERTISED_LIMIT, (
+            "the pace must stay within 1 request a second, the public pool's limit for lists"
         )
 
     def test_build_client_puts_every_request_through_the_process_pacer(self) -> None:

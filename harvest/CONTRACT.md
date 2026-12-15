@@ -216,8 +216,14 @@ a 429 is waited out and retried at most twice, within 60 s of waiting per host
 per run. A 429 that survives the retries still reaches you — check
 `status_code` before reading a body, because a refusal is not JSON.
 `data/state/last-run.json -> hosts` reports each named host's requests,
-refusals, retries and give-ups, and the limit it advertised. Crossref is the
-only one so far.
+refusals, retries and give-ups, and the limit it advertised. Two are paced:
+`api.crossref.org` at one request a second, and `export.arxiv.org` at one
+every 3 s, as arXiv's API terms ask. Crossref's answers name the pool that
+served each request and its limit (`x-api-pool`, `x-rate-limit-*`); on 15
+December 2026 they named its public pool as well as the polite one, at 1
+request a second for lists and searches, and at one request every 0.5 s it
+refused about 8% of the harvest's requests. One a second keeps every limit it
+advertised.
 
 Every host, named or not, also has a time budget per run: 300 s of request
 time, unless its `sources.yaml -> hosts` entry sets `max_seconds_per_run`
