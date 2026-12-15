@@ -12,17 +12,28 @@
  * under the value above; past `FOLD_AFTER` they fold behind "Show all N", in a
  * native disclosure that needs no script and opens for find-in-page.
  */
+import Badge from './Badge.astro';
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import Panel from './Panel.astro';
 import type { CuratorNote, Provenance } from '../lib/record';
+import type { Tip } from '../lib/tooltips';
 import { safeHref, safeHtml } from '../safety.mjs';
 
 /** One of several values; with an `href`, a link to that record's page here. */
 export interface Item {
   value: string;
   href?: string;
+  /** A badge after the value: a defined term that qualifies it ("Retired search"). */
+  tag?: Tag;
   /** Plain text after the value: when a route first found the record. */
   detail?: string;
+}
+
+/** A defined term beside a value, as a `Badge`; with an `href`, a filter link. */
+export interface Tag {
+  label: string;
+  tip?: Tip;
+  href?: string;
 }
 
 export interface Row {
@@ -40,6 +51,8 @@ export interface Row {
   /** An outbound link shown beside the value — a ROR record, say. The href is
    *  scheme-checked here, so a caller cannot make an unlinkable one. */
   link?: { href: string; label: string };
+  /** A badge after the value, as on an item. */
+  tag?: Tag;
   /** One sentence under the value saying what it rests on: the access basis
    *  (#55). Plain text, never HTML. */
   detail?: string;
@@ -86,6 +99,7 @@ const itemOf = (item: string | Item): Item =>
                       {items.map((item) => (
                         <li class:list={[row.mono && 'meta']}>
                           {item.href ? <a href={item.href}>{item.value}</a> : item.value}
+                          {item.tag && <Badge class="dl__item-tag" href={item.tag.href} tip={item.tag.tip}>{item.tag.label}</Badge>}
                           {item.detail && <span class="dl__item-detail secondary">{item.detail}</span>}
                         </li>
                       ))}
@@ -96,6 +110,7 @@ const itemOf = (item: string | Item): Item =>
                     {items.map((item) => (
                       <li class:list={[row.mono && 'meta']}>
                           {item.href ? <a href={item.href}>{item.value}</a> : item.value}
+                          {item.tag && <Badge class="dl__item-tag" href={item.tag.href} tip={item.tag.tip}>{item.tag.label}</Badge>}
                           {item.detail && <span class="dl__item-detail secondary">{item.detail}</span>}
                         </li>
                     ))}
@@ -118,6 +133,7 @@ const itemOf = (item: string | Item): Item =>
                   {row.link.label}
                 </a>
               )}
+              {row.tag && <Badge href={row.tag.href} tip={row.tag.tip}>{row.tag.label}</Badge>}
               {fieldProvenance && <ProvenanceBadge provenance={fieldProvenance} />}
             </div>
             {row.detail && <p class="dl__detail secondary">{row.detail}</p>}
@@ -180,6 +196,10 @@ const itemOf = (item: string | Item): Item =>
   .dl__item-detail {
     margin-inline-start: var(--space-2);
     font-size: var(--font-size-small);
+  }
+
+  .dl__items :global(.dl__item-tag) {
+    margin-inline-start: var(--space-2);
   }
 
   .dl__note {

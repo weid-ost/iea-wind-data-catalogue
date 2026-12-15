@@ -43,14 +43,17 @@ export interface Route {
 }
 
 /**
- * Why a record is not listed: each is a term in `vocabulary.yaml`. By rule
- * (ADR-0043), the routes that found it are not attributions — generic, or a
- * search its source retired — and it cites nothing in the catalogue, nor is
- * cited by anything in it. Or a curator removed it, or it was merged into
+ * Why a record is not listed: each is a term in `vocabulary.yaml`. Out of scope
+ * under the inclusion rule (ADR-0043): every route that found it is generic or
+ * retired — each route says which — and it cites nothing in the catalogue, nor
+ * is cited by anything in it. Or a curator removed it, or it was merged into
  * another record. #16's relevance verdict joins these as one more reason.
  */
-export const REASONS = ['generic-route', 'retired-route', 'suppressed-record', 'merged-record'] as const;
+export const REASONS = ['out-of-scope', 'suppressed-record', 'merged-record'] as const;
 export type Reason = (typeof REASONS)[number];
+
+/** The vocabulary term a discounted route carries as its tag. */
+export const DISCOUNT_TERMS = { generic: 'generic-route', retired: 'retired-route' } as const;
 
 const routeClaimsOf = (pkg: CkanPackage): RouteClaim[] =>
   claimsOf(pkg).filter((claim): claim is RouteClaim => Boolean((claim as RouteClaim).route));
@@ -62,11 +65,32 @@ export const routeId = (claim: Pick<RouteClaim, 'route' | 'system'>): string =>
     .replace(/^-|-$/g, '');
 
 /**
- * A route's name for a reader. The claim's label for now; origin-notes (#60)
- * gives routes reader-facing labels in `sources.yaml`, and this is the one
- * place to read them from.
+ * A search's query in words, where the query itself is syntax or a slug. A
+ * plain phrase ("IEA Wind Task") reads as it is. origin-notes (#60) gives
+ * routes reader-facing labels in `sources.yaml`; this table goes when it does.
  */
-export const routeLabel = (claim: RouteClaim): string => claim.label;
+const QUERY_WORDS: Record<string, string> = {
+  'subjects.subject:"IEA Wind Task"': '"IEA Wind Task" in subjects',
+  'creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"':
+    '"IEA Wind" in affiliations or descriptions',
+  'iea-wind-task-by-title': '"IEA Wind Task" in titles',
+  'wind-energy-science-iea-wind': 'Wind Energy Science',
+};
+
+/**
+ * A route's name for a reader, and the one place it is made. The claim's own
+ * label (harvest/claims.py) is written to stand alone, as a record's inclusion
+ * evidence: "Found by the OSTI search "IEA Wind", which no longer counts".
+ * Under a Route heading, beside a Retired search tag, a search is just "OSTI
+ * search for "IEA Wind"".
+ */
+export const routeLabel = (claim: RouteClaim): string => {
+  const search = /^Found by the (.*\bsearch)\b/.exec(claim.label);
+  if (!search || !claim.route.startsWith('query:')) return claim.label;
+  const query = claim.route.slice('query:'.length);
+  const name = search[1].charAt(0).toUpperCase() + search[1].slice(1);
+  return `${name} for ${QUERY_WORDS[query] ?? query}`;
+};
 
 /** Each route that found the record, once, earliest first. */
 export function routesOf(pkg: CkanPackage): Route[] {
@@ -106,13 +130,7 @@ export function reasonsOf(pkg: CkanPackage): Reason[] {
   const reasons: Reason[] = [];
   if (isMergedAway(pkg)) reasons.push('merged-record');
   if (isCuratorSuppressed(pkg)) reasons.push('suppressed-record');
-  if (isOutOfScope(pkg)) {
-    // Out of scope means every route it has is discounted, so a route that
-    // is not retired is generic.
-    const discounted = new Set(routesOf(pkg).map((route) => route.discounted));
-    if (discounted.has('generic') || !discounted.has('retired')) reasons.push('generic-route');
-    if (discounted.has('retired')) reasons.push('retired-route');
-  }
+  if (isOutOfScope(pkg)) reasons.push('out-of-scope');
   return reasons;
 }
 
@@ -206,7 +224,7 @@ export function notIncludedFacets(entries: CatalogueEntry[]): Facet[] {
         count: reasons.get(reason) ?? 0,
       })),
     },
-    { name: 'route', legend: 'Found by', multi: true, values: routeValues.sort(byCount) },
+    { name: 'route', legend: termLabel('discovery-route'), multi: true, values: routeValues.sort(byCount) },
   ].filter((facet) => facet.values.length > 0);
 }
 

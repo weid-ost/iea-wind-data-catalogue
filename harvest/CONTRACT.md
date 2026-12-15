@@ -1405,11 +1405,12 @@ Per-record rendering notes:
   `institution`, `availability`, `q` and `page`, and `kind` and `type` filter
   as one (a record matches when either is checked). There is no search index.
 * `/not-included/` (#39, linked from About) lists every record `allEntries()`
-  holds and `catalogue()` does not: each with its routes (a route claim's
-  label, linked to its `url`, with its `first_seen`) and its reason, by rule
-  (`generic-route` or `retired-route`, from the claims' `discounted`), by a
-  curator (`suppressed_reason`, verbatim) or by a merge (the record listed
-  instead). The same search island filters it on its own facets, `reason` and
+  holds and `catalogue()` does not: each with its routes (`routeLabel()` of a
+  route claim's label, a search named by its query in words; linked to its
+  `url`, with its `first_seen`, and tagged `generic-route` or `retired-route`
+  from the claim's `discounted`) and its reason: `out-of-scope` by rule, by a
+  curator (`suppressed_reason`, verbatim) or by a merge ("Merged into" the
+  record listed instead). The same search island filters it on its own facets, `reason` and
   `route`. Its yield table counts, per route, the records found, listed and not
   listed; a record several routes found counts under each, and the last row
   counts every record once, which is the catalogue's own total. Each unlisted

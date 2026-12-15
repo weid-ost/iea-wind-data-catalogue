@@ -512,6 +512,11 @@ if (recordFiles.length && !existsSync(notIncludedPath)) {
   fail('not-included/ was not built (#39)');
 } else if (recordFiles.length) {
   const page = read(notIncludedPath);
+  // A route reads as words under a Route heading: no "Found by" before it and
+  // no "which no longer counts" after it, which its tag says (#39).
+  for (const phrase of ['Found by the ', 'which no longer counts']) {
+    if (page.includes(phrase)) fail(`not-included/ names a route with "${phrase.trim()}" (#39)`);
+  }
   const listedOnPage = new Map();
   // Attribute values may hold a `>` (data-text is the record's own words).
   const ROW_RE = /<li\b(?=(?:[^>"]|"[^"]*")*\bdata-reason=")((?:[^>"]|"[^"]*")*)>[\s\S]*?\/record\/([^/"]+)\//g;
@@ -535,8 +540,8 @@ if (recordFiles.length && !existsSync(notIncludedPath)) {
     }
     if (claims.some((claim) => claim.system === 'github' && claim.route === 'topic:wind-energy') &&
         extraOf(pkg, 'inclusion_basis') === 'none' &&
-        !(row.route.includes('github-topic-wind-energy') && row.reason.includes('generic-route'))) {
-      fail(`not-included/ lists ${pkg.name} without the GitHub topic route and the generic-route reason`);
+        !(row.route.includes('github-topic-wind-energy') && row.reason.includes('out-of-scope'))) {
+      fail(`not-included/ lists ${pkg.name} without the GitHub topic route and the out-of-scope reason`);
     }
     const own = join(dist, 'record', pkg.name, 'index.html');
     if (existsSync(own) && !/href="[^"]*\/not-included\/[^"]*"/.test(read(own))) {

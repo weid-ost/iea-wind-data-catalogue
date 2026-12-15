@@ -17,7 +17,7 @@
  * it keep working, and the suppression is reversed by a later annotation.
  */
 import Panel from './Panel.astro';
-import { termDefinition } from '../lib/vocabulary';
+import { termDefinition, termLabel } from '../lib/vocabulary';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -27,10 +27,10 @@ interface Props {
 const { reason } = Astro.props;
 ---
 
-<Panel tone="warning" icon="⊖" role="status" heading="Removed from the listings" headingLevel="p">
+<Panel tone="warning" icon="⊖" role="status" heading={termLabel('suppressed-record')} headingLevel="p">
   <p>
-    A curator removed this record from the catalogue's listings. It is listed
-    under <a href={withBase('/not-included/')}>Not included</a>.
+    A curator <a href={withBase('/not-included/?reason=suppressed-record')}>removed
+    this record from the catalogue's listings</a>.
     {reason ? (
       <> <strong>Reason:</strong> {reason}</>
     ) : (

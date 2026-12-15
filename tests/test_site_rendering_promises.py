@@ -508,7 +508,7 @@ class TestAZenodoDepositIsOneRecord:
         assert "export async function mergedSources" in read("src", "lib", "catalogue.ts")
         detail = read("src", "components", "RecordDetail.astro")
         assert "await mergedSources(pkg)" in detail
-        assert "listedAs: target?.pkg, alsoCatalogued:" in detail
+        assert "listedAs: target?.pkg" in detail and "alsoCatalogued: mergedIn" in detail
 
     def test_neither_side_of_a_merge_is_named_again(self) -> None:
         """Not as a related identifier, and not as the link the merge wrote."""
@@ -577,6 +577,7 @@ class TestNotIncluded:
         assert "/not-included/" in read("src", "components", "OutOfScopeBanner.astro")
         assert "/not-included/" in read("src", "components", "SuppressedBanner.astro")
         assert "/not-included/?reason=merged-record" in read("src", "components", "RecordDetail.astro")
+        assert "/not-included/?reason=suppressed-record" in read("src", "components", "SuppressedBanner.astro")
 
     def test_the_island_filters_on_whatever_facets_a_page_gives_it(self) -> None:
         island = read("src", "components", "SearchIsland.astro")
@@ -608,6 +609,18 @@ class TestNotIncluded:
         assert '"/not-included/"' in read(".pa11yci")
         assert "${base}/not-included/`" in read("src", "pages", "sitemap.xml.ts")
         assert "not-included/ does not list" in read("scripts", "check-render.mjs")
+        assert "which no longer counts" in read("scripts", "check-render.mjs")
+
+    def test_a_route_carries_its_own_discount_and_the_reason_is_the_rule(self) -> None:
+        """Generic and retired are facts about a route, tagged on it; the record
+        is out of scope. A search is named by its query in words."""
+        source = read("src", "lib", "notIncluded.ts")
+        assert "REASONS = ['out-of-scope'," in source
+        assert "'generic-route'" not in source.split("REASONS =")[1].split("]")[0]
+        assert "QUERY_WORDS" in source
+        note = read("src", "components", "NotListedNote.astro")
+        assert "DISCOUNT_TERMS[route.discounted]" in note
+        assert "No IEA Wind attribution" not in note
 
     def test_every_unlisted_record_says_which_routes_found_it_and_why_they_do_not_count(self) -> None:
         records = sorted(config.records_dir().glob("*.json"))

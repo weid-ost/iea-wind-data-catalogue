@@ -518,9 +518,9 @@ terms:
   - name: retired-route
     label: Retired search
     definition: >-
-      A search a source no longer runs, because it matched words anywhere in a
-      work's full text rather than in its own metadata. The records it found
-      keep it as their route, but it no longer attributes them to IEA Wind.
+      A search a source no longer runs, because it found works that are not
+      IEA Wind's. The records it found keep it as their route, but it no longer
+      attributes them to IEA Wind.
 
   - name: withdrawn
     label: Withdrawn

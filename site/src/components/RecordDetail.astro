@@ -51,7 +51,7 @@ import {
 import { mergedSources, mergedTarget, type EventLine } from '../lib/catalogue';
 import { deadLinksFor, readLinkCheck, type DeadLink } from '../lib/state';
 import { organization, organizationTitle } from '../lib/registers';
-import { withdrawnTip, pinnedTip } from '../lib/tooltips';
+import { withdrawnTip, pinnedTip, termTip } from '../lib/tooltips';
 import { classificationLabel, statusLabel, termLabel } from '../lib/vocabulary';
 import { withBase } from '../lib/url';
 import { safeHtml, safeLinks } from '../safety.mjs';
@@ -157,14 +157,17 @@ const pinned = boolExtra(pkg, 'pinned');
 const inclusionClaim = inclusionClaimOf(pkg);
 
 const rows = [
-  ...identifierRows(pkg, { listedAs: target?.pkg, alsoCatalogued: mergedIn.map((entry) => entry.pkg) }),
-  // A merged-away record has no banner; this row says it is not listed, and
-  // links to the page that lists every record that is not (#39).
-  {
-    label: 'Not listed',
-    value: merged ? termLabel('merged-record') : undefined,
-    href: withBase('/not-included/?reason=merged-record'),
-  },
+  // A merged-away record has no banner: its "Listed as" row carries the term,
+  // linked to every record merged away, on the Not included page (#39).
+  ...identifierRows(pkg, {
+    listedAs: target?.pkg,
+    alsoCatalogued: mergedIn.map((entry) => entry.pkg),
+    listedAsTag: {
+      label: termLabel('merged-record'),
+      tip: termTip('merged-record'),
+      href: withBase('/not-included/?reason=merged-record'),
+    },
+  }),
   // One classification (#57): "Journal article (Publication)". The record keeps
   // both fields for CKAN; the reader sees one row.
   {

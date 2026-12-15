@@ -9,11 +9,14 @@
  * the catalogue's own search island, on this page's facets (reason and route).
  */
 import Base from '../layouts/Base.astro';
+import Badge from '../components/Badge.astro';
 import SearchIsland from '../components/SearchIsland.astro';
 import NotListedNote from '../components/NotListedNote.astro';
 import { allEntries } from '../lib/catalogue';
 import { CATALOGUE_PAGE_SIZE } from '../lib/paginate';
-import { isListed, notIncludedFacets, notIncludedFields, routeYield } from '../lib/notIncluded';
+import { DISCOUNT_TERMS, isListed, notIncludedFacets, notIncludedFields, routeYield } from '../lib/notIncluded';
+import { termTip } from '../lib/tooltips';
+import { termLabel } from '../lib/vocabulary';
 import { safeHref } from '../safety.mjs';
 
 const entries = await allEntries();
@@ -55,9 +58,13 @@ const filtered = (route: string) => `?route=${encodeURIComponent(route)}#records
           <tbody>
             {rows.map(({ route, found, listed, notListed }) => {
               const href = route.url && safeHref(route.url);
+              const term = route.discounted && DISCOUNT_TERMS[route.discounted];
               return (
                 <tr>
-                  <th scope="row">{href ? <a href={href}>{route.label}</a> : route.label}</th>
+                  <th scope="row">
+                    {href ? <a href={href}>{route.label}</a> : route.label}
+                    {term && <Badge tip={termTip(term)}>{termLabel(term)}</Badge>}
+                  </th>
                   <td class="data-table__count">{found}</td>
                   <td class="data-table__count">{listed}</td>
                   <td class="data-table__count">
@@ -92,7 +99,7 @@ const filtered = (route: string) => `?route=${encodeURIComponent(route)}#records
     </section>
 
     <section class="stack" aria-labelledby="records">
-      <h2 id="records">Records not listed</h2>
+      <h2 id="records">{unlisted.length} records</h2>
       <SearchIsland
         facets={notIncludedFacets(unlisted)}
         initial={unlisted.map((entry) => entry.pkg)}

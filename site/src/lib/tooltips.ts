@@ -69,6 +69,12 @@ export const hostTip = (host: string): Tip => ({
   body: termDefinition('host'),
 });
 
+/** Any term in the register, as its label and its definition. */
+export const termTip = (name: string): Tip => ({
+  title: termLabel(name),
+  body: termDefinition(name),
+});
+
 /**
  * A concise scope line per Task. Covers every Task present in the 30 records
  * plus the ones the gallery exercises; anything else falls back to the register
