@@ -102,6 +102,7 @@ def records(tmp_path_factory: pytest.TempPathFactory) -> dict[str, dict]:
             "basis": extras["inclusion_basis"],
             "evidence": extras["inclusion_evidence"],
             "groups": [group["name"] for group in package["groups"]],
+            "task_provenance": json.loads(extras["provenance"]).get("iea_task"),
         }
     return out
 
@@ -139,6 +140,58 @@ class TestTasksFromTheWorksOwnMetadata:
         record = records["doi-10-13140-2-1-3576-5768"]
         assert record["tasks"] == [] and record["groups"] == []
         assert not any(claim.get("task") for claim in record["claims"])
+
+
+class TestTheTaskProvenanceFollowsTheClaims:
+    """#54 meets #59: the Tasks shown are the claims', so their provenance is too.
+
+    ``resolve()`` attributes the union the sources stated; a Task only the
+    work's own metadata names was stated by no source, and showing it without
+    the ``pattern`` badge would pass a match off as a statement (ADR-0028).
+    """
+
+    @pytest.mark.parametrize(
+        "name",
+        [
+            "doi-10-1088-1742-6596-3224-4-042046",
+            "doi-10-5194-wes-11-4521-2026",
+            "doi-10-5281-zenodo-20211172",
+            "osti-1891471",
+            "github-example-lab-wind-metadata-tools",
+        ],
+    )
+    def test_a_task_only_the_metadata_names_is_badged_pattern(
+        self, records: dict[str, dict], name: str
+    ) -> None:
+        assert records[name]["task_provenance"] == {"extraction_method": "pattern"}
+
+    def test_no_task_shown_means_no_task_provenance(self, records: dict[str, dict]) -> None:
+        assert records["doi-10-13140-2-1-3576-5768"]["task_provenance"] is None
+
+    def test_a_stated_union_stands_when_every_task_was_stated(self) -> None:
+        from harvest.materialize import task_provenance
+
+        stated = {"extraction_method": "api", "source_systems": ["zenodo", "ieawind"]}
+        claims = [{"label": "In the Task 43 Zenodo community", "task": "task-43", "provenance": "api"},
+                  {"label": "Its title names Task 43", "task": "task-43", "provenance": "pattern"}]
+        assert task_provenance(stated, {"task-43"}, claims) == stated
+
+    def test_a_matched_task_beside_stated_ones_weakens_the_method(self) -> None:
+        from harvest.materialize import task_provenance
+
+        stated = {"extraction_method": "api", "source_systems": ["zenodo"]}
+        claims = [{"label": "In the Task 43 Zenodo community", "task": "task-43", "provenance": "api"},
+                  {"label": "Its title names Task 49", "task": "task-49", "provenance": "pattern"}]
+        assert task_provenance(stated, {"task-43"}, claims) == {
+            "extraction_method": "pattern", "source_systems": ["zenodo"]}
+
+    def test_a_model_inferred_task_keeps_its_badge(self) -> None:
+        from harvest.materialize import task_provenance
+
+        stated = {"extraction_method": "llm", "source_systems": ["ieawind"], "model": "m", "confidence": 0.7}
+        claims = [{"label": "Its title names Task 49", "task": "task-49", "provenance": "pattern"}]
+        assert task_provenance(stated, {"task-43"}, claims + [
+            {"label": "x", "task": "task-43", "provenance": "llm"}]) == stated
 
 
 class TestTheClaimsSayWhyOpenOAIsHere:

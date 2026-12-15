@@ -27,11 +27,15 @@
       },
       {
         "key": "authors",
-        "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        "value": "[{\"name\":\"Okafor, Chidi\"}]"
       },
       {
         "key": "claims",
-        "value": "[{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900001\"}]"
+        "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/osti.9900002\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900002\"}]"
+      },
+      {
+        "key": "doi",
+        "value": "10.5072/osti.9900002"
       },
       {
         "key": "first_seen",
@@ -39,23 +43,23 @@
       },
       {
         "key": "identity_key",
-        "value": "osti|9900001"
+        "value": "10.5072/osti.9900002"
       },
       {
         "key": "identity_kind",
-        "value": "source"
+        "value": "doi"
       },
       {
         "key": "inclusion_basis",
-        "value": "none"
+        "value": "direct"
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found by the OSTI search \"IEA Wind\", which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
+        "value": "Found by the DataCite search \"IEA Wind Task\"."
       },
       {
         "key": "last_seen",
-        "value": "2026-09-07T03:15:00Z"
+        "value": "2026-09-14T03:15:00Z"
       },
       {
         "key": "lifecycle_state",
@@ -63,11 +67,11 @@
       },
       {
         "key": "provenance",
-        "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+        "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
       },
       {
         "key": "published_date",
-        "value": "2024-02-12"
+        "value": "2024-05-01"
       },
       {
         "key": "publisher",
@@ -83,27 +87,27 @@
       },
       {
         "key": "source_id",
-        "value": "9900001"
+        "value": "10.5072/osti.9900002"
       },
       {
         "key": "source_key",
-        "value": "2024-03-01T00:00:00Z"
+        "value": "2024-05-21T08:00:00Z~m1"
       },
       {
         "key": "source_system",
-        "value": "osti"
+        "value": "datacite"
       },
       {
         "key": "source_systems",
-        "value": "[\"osti\"]"
+        "value": "[\"datacite\",\"osti\"]"
       },
       {
         "key": "source_url",
-        "value": "https://www.osti.gov/biblio/9900001"
+        "value": "https://www.osti.gov/biblio/9900002"
       },
       {
         "key": "source_urls",
-        "value": "[\"https://www.osti.gov/biblio/9900001\"]"
+        "value": "[\"https://www.osti.gov/biblio/9900002\",\"https://doi.org/10.5072/osti.9900002\"]"
       },
       {
         "key": "withdrawn",
@@ -112,15 +116,15 @@
     ],
     "groups": [],
     "license_id": "notspecified",
-    "name": "osti-9900001",
+    "name": "doi-10-5072-osti-9900002",
     "notes": "",
     "owner_org": "nrel",
     "private": false,
     "resources": [],
     "state": "active",
     "tags": [],
-    "title": "Grid Integration Costs of Wind Power in Three US Balancing Areas",
-    "url": "https://www.osti.gov/biblio/9900001"
+    "title": "Offshore Code Comparison Collaboration, Continuation, with Correlation and unCertainty (OC6) Phase III: Results",
+    "url": "https://www.osti.gov/biblio/9900002"
   },
   "expected_records": {
     "doi-10-5072-osti-9900002": {
@@ -393,7 +397,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+          "value": "{\"iea_task\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
         },
         {
           "key": "published_date",

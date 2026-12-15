@@ -74,7 +74,7 @@
       },
       {
         "key": "provenance",
-        "value": "{\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"suppressed\":{\"extraction_method\":\"curator\"},\"suppressed_reason\":{\"extraction_method\":\"curator\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+        "value": "{\"iea_task\":{\"extraction_method\":\"api\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"suppressed\":{\"extraction_method\":\"curator\"},\"suppressed_reason\":{\"extraction_method\":\"curator\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
       },
       {
         "key": "published_date",
@@ -214,7 +214,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"suppressed\":{\"extraction_method\":\"curator\"},\"suppressed_reason\":{\"extraction_method\":\"curator\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+          "value": "{\"iea_task\":{\"extraction_method\":\"api\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"suppressed\":{\"extraction_method\":\"curator\"},\"suppressed_reason\":{\"extraction_method\":\"curator\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
         },
         {
           "key": "published_date",

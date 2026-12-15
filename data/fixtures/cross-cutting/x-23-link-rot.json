@@ -74,7 +74,7 @@
       },
       {
         "key": "provenance",
-        "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"}}"
+        "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"api\"}}"
       },
       {
         "key": "published_date",
@@ -207,7 +207,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"}}"
+          "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"api\"}}"
         },
         {
           "key": "published_date",

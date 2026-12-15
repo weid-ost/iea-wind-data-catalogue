@@ -1020,7 +1020,12 @@ A Task `groups.yaml` does not know is never a claim (scrape-02). Claims that
 support a Task come first; two with the same label and Task are one.
 
 `iea_task` and `groups` are the Tasks the claims support, so **every Task on a
-record has a claim**, and a test holds the shipped catalogue to it.
+record has a claim**, and a test holds the shipped catalogue to it. Their
+provenance follows the Tasks shown (#54): `resolve()`'s entry for the sources'
+union stands while every Task shown was stated by a source or a curator; a Task
+only a claim supplies (a community route, or the work's own title) brings its
+strongest claim's method, and the field takes the weakest, so a Task matched in
+a title keeps the `pattern` badge (`materialize.task_provenance`, fixture `x-38`).
 `inclusion_basis` is the strongest limb any claim counts towards, and
 `inclusion_evidence` is those claims' labels as one sentence of clauses ("In the
 Task 43 Zenodo community; on the Task 43 publications page.").

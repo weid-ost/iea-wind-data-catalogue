@@ -827,10 +827,10 @@ class TestProvenanceFollowsTheValue:
         """A method added to the model without a strength would crash every union."""
         from typing import get_args
 
-        from harvest.events import _METHOD_STRENGTH
+        from harvest.events import METHOD_STRENGTH
         from harvest.models import ExtractionMethod
 
-        assert sorted(_METHOD_STRENGTH) == sorted(get_args(ExtractionMethod))
+        assert sorted(METHOD_STRENGTH) == sorted(get_args(ExtractionMethod))
 
     def test_with_no_title_anywhere_the_best_ranked_system_describes_it(
         self, events_dir: Path

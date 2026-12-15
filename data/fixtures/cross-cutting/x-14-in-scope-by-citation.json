@@ -16,39 +16,51 @@
     "extras": [
       {
         "key": "access_basis",
-        "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as MIT License, which is an open licence, so anyone may read the work."
+        "value": "Stated by Zenodo, the repository that holds the work."
       },
       {
         "key": "access_status",
         "value": "open"
       },
       {
+        "key": "authors",
+        "value": "[{\"name\":\"Gaertner, E.\"}]"
+      },
+      {
         "key": "claims",
-        "value": "[{\"basis\":\"none\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"url\":\"https://github.com/topics/wind-energy\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.9100001\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.9100001\"}]"
+        "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"In a Task 37 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-37\",\"url\":\"https://zenodo.org/records/9100001\"},{\"basis\":\"cited-by\",\"label\":\"Cited by github|windlab/rwt-gust-tools\",\"provenance\":\"api\",\"url\":\"https://github.com/windlab/rwt-gust-tools\"}]"
+      },
+      {
+        "key": "doi",
+        "value": "10.5281/zenodo.9100001"
       },
       {
         "key": "first_seen",
-        "value": "2026-09-08T06:05:00Z"
+        "value": "2026-09-08T06:00:00Z"
       },
       {
         "key": "identity_key",
-        "value": "github|windlab/rwt-gust-tools"
+        "value": "10.5281/zenodo.9100001"
       },
       {
         "key": "identity_kind",
-        "value": "source"
+        "value": "doi"
+      },
+      {
+        "key": "iea_task",
+        "value": "[\"task-37\",\"task-43\"]"
       },
       {
         "key": "inclusion_basis",
-        "value": "cites"
+        "value": "direct"
       },
       {
         "key": "inclusion_evidence",
-        "value": "Cites 10.5281/zenodo.9100001, which the catalogue holds."
+        "value": "In the Task 43 Zenodo community; in a Task 37 Zenodo community."
       },
       {
         "key": "last_seen",
-        "value": "2026-09-08T06:05:00Z"
+        "value": "2026-09-08T06:00:00Z"
       },
       {
         "key": "license_mapped",
@@ -56,7 +68,7 @@
       },
       {
         "key": "license_raw",
-        "value": "MIT"
+        "value": "cc-by-4.0"
       },
       {
         "key": "lifecycle_state",
@@ -64,71 +76,71 @@
       },
       {
         "key": "provenance",
-        "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+        "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      },
+      {
+        "key": "published_date",
+        "value": "2024-02-01"
       },
       {
         "key": "publisher",
-        "value": "GitHub"
-      },
-      {
-        "key": "related_identifiers",
-        "value": "[{\"identifier\":\"10.5281/zenodo.9100001\",\"identifier_type\":\"DOI\",\"relation\":\"References\"}]"
+        "value": "Zenodo"
       },
       {
         "key": "resource_kind",
-        "value": "software"
+        "value": "model"
       },
       {
         "key": "resource_type",
-        "value": "other-software"
+        "value": "model"
       },
       {
         "key": "source_id",
-        "value": "windlab/rwt-gust-tools"
+        "value": "9100001"
       },
       {
         "key": "source_key",
-        "value": "d4e5f6:: 9a8b7c6d5e4f3a2b~m2"
+        "value": "2@10.5281/zenodo.9100001~m3"
       },
       {
         "key": "source_system",
-        "value": "github"
+        "value": "zenodo"
       },
       {
         "key": "source_systems",
-        "value": "[\"github\"]"
+        "value": "[\"zenodo\"]"
       },
       {
         "key": "source_url",
-        "value": "https://github.com/windlab/rwt-gust-tools"
+        "value": "https://zenodo.org/records/9100001"
       },
       {
         "key": "source_urls",
-        "value": "[\"https://github.com/windlab/rwt-gust-tools\"]"
+        "value": "[\"https://zenodo.org/records/9100001\"]"
       },
       {
         "key": "withdrawn",
         "value": "false"
       }
     ],
-    "groups": [],
-    "license_id": "mit",
-    "name": "github-windlab-rwt-gust-tools",
-    "notes": "Extreme-gust post-processing for the IEA 15 MW reference rotor.",
-    "owner_org": "unattributed",
+    "groups": [
+      {
+        "name": "task-37"
+      },
+      {
+        "name": "task-43"
+      }
+    ],
+    "license_id": "cc-by",
+    "name": "doi-10-5281-zenodo-9100001",
+    "notes": "",
+    "owner_org": "zenodo-community",
     "private": false,
     "resources": [],
     "state": "active",
-    "tags": [
-      {
-        "name": "openfast"
-      },
-      {
-        "name": "wind-energy"
-      }
-    ],
-    "title": "windlab/rwt-gust-tools",
-    "url": "https://github.com/windlab/rwt-gust-tools"
+    "tags": [],
+    "title": "IEA Wind 15 MW offshore reference wind turbine",
+    "url": "https://zenodo.org/records/9100001"
   },
   "expected_records": {
     "doi-10-5281-zenodo-9100001": {
@@ -195,7 +207,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
         },
         {
           "key": "published_date",

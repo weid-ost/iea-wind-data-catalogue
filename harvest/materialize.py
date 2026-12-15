@@ -24,7 +24,7 @@ from harvest import config
 from harvest.access import derive_access
 from harvest.claims import collect as collect_claims, tasks_of
 from harvest.ckan_compat import Violation, tagify, validate_records
-from harvest.events import iter_identity_keys, log_problems, resolve
+from harvest.events import METHOD_STRENGTH, iter_identity_keys, log_problems, resolve
 from harvest.institutions import infer_owner_org
 from harvest.licenses import is_known_license, map_license
 from harvest.models import ResolvedRecord, json_extra
@@ -126,6 +126,49 @@ def _string(value: Any) -> str:
     return str(value)
 
 
+def task_provenance(
+    stated: dict[str, Any] | None,
+    stated_tasks: Iterable[str],
+    claims: Iterable[dict[str, Any]],
+) -> dict[str, Any] | None:
+    """``iea_task``'s provenance once the claims decide which Tasks are shown (#54, #59).
+
+    ``stated`` is what ``resolve()`` attributed to the sources' union, and it
+    stands while every Task shown is one a source or a curator stated. A Task
+    only a claim supplies (one the work's own title, keywords or publisher
+    names) was stated by nobody, so the field takes the weakest method of the
+    stated union and of each such Task's strongest claim, the rule #54 applies
+    to any union: one matched Task keeps the field's ``pattern`` badge. No Task
+    shown, no provenance.
+    """
+    def strength(method: Any) -> int:
+        return METHOD_STRENGTH.index(method) if method in METHOD_STRENGTH else len(METHOD_STRENGTH)
+
+    claims = list(claims)
+    shown = {str(claim["task"]) for claim in claims if claim.get("task")}
+    if not shown:
+        return None
+    stated_tasks = set(stated_tasks)
+    methods = [
+        min((claim.get("provenance") for claim in claims if claim.get("task") == task), key=strength)
+        for task in sorted(shown - stated_tasks)
+    ]
+    if not methods:
+        return stated
+    if stated is not None:
+        methods.append(stated.get("extraction_method"))
+    weakest = max(methods, key=strength)
+    if stated is not None and weakest == stated.get("extraction_method"):
+        return stated
+    # The method changed, so the stated entry's model, prompt and confidence
+    # describe a weaker or stronger inference than the one shown; only the
+    # systems that contributed to the union are still true.
+    out: dict[str, Any] = {"extraction_method": weakest}
+    if stated is not None and stated.get("source_systems"):
+        out["source_systems"] = list(stated["source_systems"])
+    return out
+
+
 def build_extras(
     resolved: ResolvedRecord,
     inclusion: tuple[str, str] | None = None,
@@ -176,6 +219,15 @@ def build_extras(
     provenance.pop("access_status", None)
     if access.provenance is not None:
         provenance["access_status"] = access.provenance.model_dump(mode="json", exclude_none=True)
+
+    # The Tasks shown are the ones the claims support (#59), which may include a
+    # Task no source stated: one the work's own title names is a `pattern`
+    # claim. Its provenance must follow the value shown (#54), so it covers
+    # those Tasks too.
+    stated_tasks = {config.canonical_group(task) for task in (effective.get("iea_task") or []) if task}
+    iea_task = task_provenance(provenance.pop("iea_task", None), stated_tasks, claims or [])
+    if iea_task is not None:
+        provenance["iea_task"] = iea_task
 
     candidates: dict[str, Any] = {
         "identity_key": resolved.identity_key,

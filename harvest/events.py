@@ -592,7 +592,7 @@ def _compose_source(
 
 #: Strongest first: stated by an API, derived by a rule, asserted by a person,
 #: inferred by a model. A union is only as certain as its least certain member.
-_METHOD_STRENGTH = ("api", "pattern", "curator", "llm")
+METHOD_STRENGTH = ("api", "pattern", "curator", "llm")
 
 
 def _attribute(
@@ -625,7 +625,7 @@ def _attribute(
         if not recorded:
             continue
         if field_name in SET_VALUED_FIELDS or field_name == "extra":
-            weakest = max(recorded, key=lambda entry: _METHOD_STRENGTH.index(entry.extraction_method))
+            weakest = max(recorded, key=lambda entry: METHOD_STRENGTH.index(entry.extraction_method))
             attributed[field_name] = weakest.model_copy(
                 update={"source_system": None, "source_systems": list(systems)}
             )

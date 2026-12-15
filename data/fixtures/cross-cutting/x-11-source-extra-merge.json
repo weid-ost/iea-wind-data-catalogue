@@ -74,7 +74,7 @@
       },
       {
         "key": "provenance",
-        "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
       },
       {
         "key": "published_date",
@@ -110,11 +110,11 @@
       },
       {
         "key": "source_url",
-        "value": "https://zenodo.org/records/9000012"
+        "value": "https://zenodo.org/doi/10.5281/zenodo.9000011"
       },
       {
         "key": "source_urls",
-        "value": "[\"https://zenodo.org/records/9000012\",\"https://zenodo.org/doi/10.5281/zenodo.9000011\"]"
+        "value": "[\"https://zenodo.org/doi/10.5281/zenodo.9000011\",\"https://zenodo.org/records/9000012\"]"
       },
       {
         "key": "withdrawn",
@@ -205,7 +205,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
         },
         {
           "key": "published_date",
