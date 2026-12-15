@@ -23,7 +23,7 @@ const kind = parentKind(type) ?? rawKind;
 ---
 
 {type ? (
-  <Badge icon="▤" href={filterHref('type', type)} tip={resourceTypeTip(type)}>
+  <Badge icon="▤" href={filterHref('type', type)} tip={resourceTypeTip(type, kind)}>
     {typeLabel(type)}
   </Badge>
 ) : (

@@ -290,9 +290,8 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       <div class="case">
         <h3>Resource type badge</h3>
         <p class="secondary">
-          Every value in <code>vocabulary.yaml</code>, in register order: each
-          kind (shown for a record with no type), then its types. Each tooltip
-          carries the definition the About page prints (ADR-0040).
+          Every value in <code>vocabulary.yaml</code>, in register order; a
+          kind's chip appears only on a record with no type.
         </p>
         <div class="stack">
           {vocabularyKinds.map(({ kind, types }) => (

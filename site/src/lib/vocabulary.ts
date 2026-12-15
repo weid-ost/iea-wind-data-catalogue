@@ -28,6 +28,8 @@ export interface VocabEntry {
   definition: string;
   /** Only on `resource_types`: the coarse kind this sits under. */
   kind?: string;
+  /** Only on a kind's generic type: its label under the kind's own heading ("Unspecified"). */
+  short_label?: string;
   /** Only on `resource_kinds`: the written-out plural ("software", not "softwares"). */
   plural?: string;
   /** Key into `authorities` — who defines the term, when it is not ours to define. */

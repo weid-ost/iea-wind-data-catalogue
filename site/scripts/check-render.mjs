@@ -211,6 +211,11 @@ if (!existsSync(cataloguePage)) {
   if (rendered.has('kind')) fail('/ renders a Kind facet beside Type: one classification (#57)');
   const typeFacet = html.match(/data-facet="type"[\s\S]*?<\/fieldset>/)?.[0] ?? '';
   if (!/name="kind"/.test(typeFacet)) fail('the Type facet has no kind headings (#57)');
+  // Under its kind's heading a generic type is "Unspecified", and the toggle
+  // uses the other facets' words rather than naming kinds nowhere else named.
+  if (/class="facet__text"[^>]*>[^<]*\(unspecified\)</.test(typeFacet))
+    fail('the Type facet repeats its kind in a generic type ("Report (unspecified)" under Report)');
+  if (html.includes('Kinds only')) fail('the Type facet toggle reads "Kinds only", a term the facet uses nowhere else');
 }
 const twoRows = htmlFiles.filter((path) => /<dt class="dl__label"[^>]*>Kind<\/dt>/.test(read(path)));
 if (twoRows.length) fail(`${twoRows.length} page(s) show a Kind row beside Type, e.g. ${rel(twoRows[0])} (#57)`);

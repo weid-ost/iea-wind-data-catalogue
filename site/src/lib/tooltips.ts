@@ -39,11 +39,12 @@ export const kindTip = (kind: string): Tip => ({
 
 /**
  * The type, titled as the record's Type row reads — "IEA Wind Recommended
- * Practice (Report)" — because the value is only meaningful under its kind.
+ * Practice (Report)" — because the value is only meaningful under its kind. The
+ * stored kind places a type the vocabulary does not define (fixture r-15).
  */
-export const resourceTypeTip = (type: string): Tip => ({
-  title: classificationLabel(type),
-  body: typeDefinition(type) || 'The specific type of thing this record describes.',
+export const resourceTypeTip = (type: string, kind?: string): Tip => ({
+  title: classificationLabel(type, kind),
+  body: typeDefinition(type) || "Not yet defined in the catalogue's vocabulary; shown as the source gave it.",
 });
 
 export const availabilityTip = (status: string): Tip => ({

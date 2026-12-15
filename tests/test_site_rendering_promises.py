@@ -136,6 +136,61 @@ class TestOneClassification:
         assert "typesOfKind(kind.name)" in about
 
 
+class TestTheTypeFacetSaysEachThingOnce:
+    """The verbosity review of #57: no word the facet does not need."""
+
+    def test_the_toggle_names_no_kinds(self) -> None:
+        group = read("src", "components", "FacetGroup.astro")
+        assert "Kinds only" not in group
+        assert "'Show fewer'" in group
+        assert "Kinds only" in read("scripts", "check-render.mjs")
+
+    def test_a_generic_type_is_unspecified_under_its_kind(self) -> None:
+        import yaml
+
+        vocab = yaml.safe_load((config.repo_root() / "vocabulary.yaml").read_text(encoding="utf-8"))
+        kinds = {kind["name"] for kind in vocab["resource_kinds"]}
+        generic = {
+            entry["name"]: entry.get("short_label")
+            for entry in vocab["resource_types"]
+            if entry["name"] in kinds and "(unspecified)" in entry["label"]
+        }
+        assert generic and set(generic.values()) == {"Unspecified"}, generic
+        facets = read("src", "lib", "facets.ts")
+        assert "short_label" in facets
+        # The full label stays in the accessible name.
+        assert '<span class="visually-hidden">{child.fullLabel}</span>' in read(
+            "src", "components", "FacetGroup.astro"
+        )
+
+    def test_a_kind_with_one_type_lists_none(self) -> None:
+        """Software with only research software: the kind heading selects the same set."""
+        facets = read("src", "lib", "facets.ts")
+        assert "types.length === 1 && types[0].count === group.count" in facets
+        assert "types[0].value === kind" not in facets
+        # A card's ?type= link to that type still checks the kind.
+        assert "data-facet-alias={value.alias}" in read("src", "components", "FacetGroup.astro")
+        assert "params.getAll('type').includes(alias)" in read("src", "components", "SearchIsland.astro")
+
+    def test_about_does_not_define_a_kind_twice(self) -> None:
+        about = read("src", "pages", "about.astro")
+        assert "type.name !== kind.name" in about
+        assert "shown with the" not in about
+
+    def test_an_undefined_type_tooltip_states_a_fact(self) -> None:
+        tips = read("src", "lib", "tooltips.ts")
+        assert "The specific type of thing this record describes." not in tips
+        assert "classificationLabel(type, kind)" in tips
+        assert "resourceTypeTip(type, kind)" in read("src", "components", "ResourceTypeBadge.astro")
+
+    def test_definitions_speak_to_the_reader(self) -> None:
+        text = (config.repo_root() / "vocabulary.yaml").read_text(encoding="utf-8")
+        assert "does not say which kind" not in text
+        assert "add it here." not in text.split("resource_types:")[1].split("access_statuses:")[0].replace(
+            "  # Many of these means the vocabulary needs a new value: add it here.", ""
+        )
+
+
 class TestNoSearchIndex:
     """#58: nothing builds, ships or mentions the search index ADR-0023 chose.
 

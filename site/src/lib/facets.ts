@@ -16,7 +16,7 @@ import {
   resourceTypeOf,
   ACCESS_LABELS,
 } from './record';
-import { kindLabel, typeLabel } from './vocabulary';
+import { kindLabel, typeLabel, typeEntry } from './vocabulary';
 import { organizationTitle, taskShort } from './registers';
 
 export interface FacetValue {
@@ -25,6 +25,10 @@ export interface FacetValue {
   count: number;
   /** A kind's types, in a grouped facet. Checking the kind checks them all. */
   values?: FacetValue[];
+  /** A generic type's full label, when `label` is its short one under its kind. */
+  fullLabel?: string;
+  /** A kind that lists no types: the one type its box stands for. */
+  alias?: string;
 }
 
 export interface Facet {
@@ -93,8 +97,11 @@ export function facetsFor(entries: CatalogueEntry[]): Facet[] {
 /**
  * Kinds, each with the types under it, both largest first. Whatever types the
  * records carry are grouped, so a type added to `vocabulary.yaml` needs no
- * change here. A kind whose only type is its generic one ("Dataset") lists
- * no types: the heading already says it.
+ * change here. A kind with one type that every record of the kind carries
+ * ("Dataset", "Software" when all of it is research software) lists no types:
+ * the heading selects the same records. Under its kind's heading, a generic
+ * type is labelled by its `short_label` ("Unspecified"), not "Report
+ * (unspecified)" again.
  */
 export function typesByKind(entries: CatalogueEntry[]): FacetValue[] {
   const kinds = new Map<string, { count: number; types: Map<string, number> }>();
@@ -111,10 +118,16 @@ export function typesByKind(entries: CatalogueEntry[]): FacetValue[] {
     .map(([kind, group]) => {
       const label = kindLabel(kind);
       const types = [...group.types.entries()]
-        .map(([value, count]) => ({ value, label: typeLabel(value), count }))
+        .map(([value, count]) => {
+          const short = typeEntry(value)?.short_label;
+          return short
+            ? { value, label: short, fullLabel: typeLabel(value), count }
+            : { value, label: typeLabel(value), count };
+        })
         .sort(byCount);
-      const redundant = types.length === 1 && types[0].value === kind;
-      return { value: kind, label, count: group.count, values: redundant ? [] : types };
+      if (types.length === 1 && types[0].count === group.count)
+        return { value: kind, label, count: group.count, values: [], alias: types[0].value };
+      return { value: kind, label, count: group.count, values: types };
     })
     .sort(byCount);
 }

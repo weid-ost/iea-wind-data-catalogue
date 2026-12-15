@@ -92,7 +92,9 @@ resource_kinds:
       presentations, posters and meeting records from IEA Wind Task events.
 
 # ---------------------------------------------------------------------------
-# The specific vocabulary. Every value names its parent kind.
+# The specific vocabulary. Every value names its parent kind. A kind's generic
+# type carries a `short_label`, its name under the kind's heading in the Type
+# facet, where the kind is already given.
 # ---------------------------------------------------------------------------
 resource_types:
 
@@ -144,9 +146,10 @@ resource_types:
   - name: publication
     kind: publication
     label: Publication (unspecified)
+    short_label: Unspecified
     definition: >-
-      The source says this is a publication but does not say which kind. The
-      catalogue does not guess.
+      The source says this is a publication but not which type. The catalogue
+      does not guess.
 
   # -- report ---------------------------------------------------------------
   - name: recommended-practice
@@ -214,6 +217,7 @@ resource_types:
   - name: report
     kind: report
     label: Report (unspecified)
+    short_label: Unspecified
     definition: >-
       A report whose publisher states no narrower type.
 
@@ -278,12 +282,13 @@ resource_types:
     definition: >-
       A recording of a talk, a demonstration or an experiment.
 
+  # Many of these means the vocabulary needs a new value: add it here.
   - name: other
     kind: other
     label: Other (unspecified)
+    short_label: Unspecified
     definition: >-
-      The source states a type the catalogue has no narrower term for. If you
-      see many of these, the vocabulary needs a new value — add it here.
+      The source states a type the catalogue has no narrower term for.
 
 # ---------------------------------------------------------------------------
 # Availability. What stands between a reader and the files.
