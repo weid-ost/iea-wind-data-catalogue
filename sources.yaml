@@ -105,7 +105,7 @@ sources:
       'query:"IEA Wind Task"': "Its DataCite record mentions “IEA Wind Task”"
       'query:"IEA Wind TCP"': "Its DataCite record mentions “IEA Wind TCP”"
       'query:subjects.subject:"IEA Wind Task"': "Its DataCite subjects mention “IEA Wind Task”"
-      'query:creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"': "Its DataCite record names IEA Wind as an affiliation or in its description"
+      'query:creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"': "Its DataCite record names IEA Wind"
 
   # -------------------------------------------------------------------------
   crossref:

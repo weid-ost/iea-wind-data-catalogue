@@ -64,8 +64,9 @@ import {
 } from '../../lib/record';
 import { resourceKinds, statusLabel, typesOfKind } from '../../lib/vocabulary';
 import {
-  claimGroups,
-  claimsOrigin,
+  notCountedRow,
+  sectionOrigin,
+  whyRows,
   curatorOrigin,
   fromProvenance,
   originOf,
@@ -174,7 +175,24 @@ const authorityOrigins = Object.entries(AUTHORITY_LABELS).map(([system, label]) 
     origin: fromProvenance(pkg, 'title', { extraction_method: 'api', source_system: system }, dates),
   };
 });
-const withType = real.find((entry) => provenanceOf(entry.pkg).resource_type?.listing)?.pkg ?? stand.pkg;
+// A type from IEA Wind's listing (#56): a real record when the build holds
+// one, otherwise rep-01 as fixture iea-18's Task table lists a poster.
+const iea18 = JSON.parse(
+  readFileSync(join(repoRoot, 'data', 'fixtures', 'ieawind', 'iea-18-task-table-coverage.json'), 'utf8')
+) as { page_url: string };
+const listedProvenance = {
+  ...provenanceOf(stand.pkg),
+  resource_type: { extraction_method: 'api', source_system: 'ieawind', listing: iea18.page_url, listed_as: 'Poster' },
+};
+const withType =
+  real.find((entry) => provenanceOf(entry.pkg).resource_type?.listing)?.pkg ?? {
+    ...stand.pkg,
+    extras: [
+      ...(stand.pkg.extras ?? []).filter((entry) => entry.key !== 'provenance' && entry.key !== 'resource_type'),
+      { key: 'provenance', value: JSON.stringify(listedProvenance) },
+      { key: 'resource_type', value: 'poster' },
+    ],
+  };
 const derivedType = real.find((entry) => !provenanceOf(entry.pkg).resource_type?.listing)?.pkg ?? stand.pkg;
 const otherOrigins = [
   { label: 'Type, from IEA Wind’s listing', value: resourceTypeOf(withType), origin: originOf(withType, 'resource_type') },
@@ -190,16 +208,6 @@ const otherOrigins = [
 // holds it; the real record with the most claims; and r-03's five Tasks.
 const openoa = real.find((entry) => entry.pkg.name === 'doi-10-5281-zenodo-4549875');
 const mostClaims = [...real].sort((a, b) => claimsOf(b.pkg).length - claimsOf(a.pkg).length)[0];
-const whyRows = (pkg: CkanPackage) => {
-  const groups = claimGroups(pkg);
-  const items = (claims: ReturnType<typeof claimsOf>) =>
-    claims.map((claim) => ({ value: claim.label, href: claim.url, external: true }));
-  return [
-    ...groups.tasks.map(({ task, claims }) => ({ label: task, task, items: items(claims), origin: claimsOrigin(pkg, claims, task) })),
-    ...(groups.grounds.length ? [{ label: 'Also', items: items(groups.grounds), origin: claimsOrigin(pkg, groups.grounds) }] : []),
-    ...(groups.notCounted.length ? [{ label: 'Not counted', items: items(groups.notCounted), origin: claimsOrigin(pkg, groups.notCounted) }] : []),
-  ];
-};
 const whyCases = [openoa, mostClaims].filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 // The whole vocabulary, straight from the register, so a value added to
 // vocabulary.yaml appears in the gallery without anyone remembering to add it.
@@ -310,7 +318,7 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
           <Badge tone="restricted" icon="◑">Restricted</Badge>
           <Badge tone="embargoed" icon="◐">Embargoed</Badge>
           <Badge tone="withdrawn" icon="⊘">Withdrawn</Badge>
-          <Badge icon="⌾">Pinned extraction</Badge>
+          <Badge icon="⌾">Pinned by a curator</Badge>
         </div>
         <p class="secondary">
           The pin is deliberately <em>not</em> violet: violet means a model
@@ -346,10 +354,6 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
 
       <div class="case">
         <h3>Origin — every authority, derived, AI-inferred, curator, pinned, and none</h3>
-        <p class="secondary">
-          Every value on a record page ends with who said it. Open a label for
-          the sentence and its links.
-        </p>
         <MetadataList rows={[...authorityOrigins, ...otherOrigins]} />
         <Origin origin={originOf(stand.pkg, 'title')}>
           <p>A value outside a list: rep-01's title.</p>
@@ -358,12 +362,19 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
 
       <div class="case">
         <h3>Why it's here — each Task with its evidence, linked (#10)</h3>
-        {whyCases.map((entry) => (
-          <>
-            <p class="secondary">Rendered for <code>{entry.pkg.name}</code>.</p>
-            <MetadataList rows={whyRows(entry.pkg)} />
-          </>
-        ))}
+        {whyCases.map((entry) => {
+          const why = sectionOrigin(whyRows(entry.pkg));
+          const notCounted = notCountedRow(entry.pkg);
+          return (
+            <>
+              <Origin origin={why.origin} section>
+                <p class="secondary">Rendered for <code>{entry.pkg.name}</code>.</p>
+              </Origin>
+              <MetadataList rows={why.rows} inheritOrigin={Boolean(why.origin)} />
+              {notCounted && <MetadataList rows={[notCounted]} />}
+            </>
+          );
+        })}
       </div>
 
       <div class="case">

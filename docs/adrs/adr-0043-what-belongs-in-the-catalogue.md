@@ -17,15 +17,16 @@ tags: [scope, inclusion, provenance, harvest]
 > Task, and every route is named in the reader's words.** §3's claims reached
 > the page as one sentence and one "Check it" link. The record page's "Why
 > it's here" now shows one chip per Task, each followed by the claims that
-> support it as links to where each was made (OpenOA: "In the Task 43 Zenodo
-> community ↗", "On the Task 43 publications page ↗"), then the other grounds
-> and the routes that do not count. A claim no longer names a route by its
-> code or query string ("Found by the DataCite search
-> creators.affiliation.name:…"): `sources.yaml` gives each query and retired
-> route a `route_labels` entry ("Its DataCite record names IEA Wind as an
-> affiliation or in its description"), a test holds every query to having
-> one, and the iea-wind.org library, Zenodo keyword and describe routes have
-> labels of their own. A citation of a record with no DOI names it ("Cited by
+> support it as links to where each was made, worded so as not to repeat the
+> chip beside them (OpenOA: "In its Zenodo community ↗", "On its publications
+> page ↗"; the record keeps the full label, "In the Task 43 Zenodo
+> community"), then the other grounds. The routes that do not count are not a
+> reason the work is here, so they stand in Technical details. A claim no
+> longer names a route by its code or query string ("Found by the DataCite
+> search creators.affiliation.name:…"): `sources.yaml` gives each query and
+> retired route a `route_labels` entry ("Its DataCite record names IEA
+> Wind"), a test holds every query to having one, and the iea-wind.org
+> library, Zenodo keyword and describe routes have labels of their own. A citation of a record with no DOI names it ("Cited by
 > the GitHub repository o/r").
 >
 > **Amended 2026-12-15 (#53): `describe:doi` is a generic route, and a README

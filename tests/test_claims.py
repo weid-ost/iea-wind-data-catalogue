@@ -326,7 +326,7 @@ class TestEveryRouteSpeaksToTheReader:
         "system, route, label",
         [
             ("datacite", 'query:creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"',
-             "Its DataCite record names IEA Wind as an affiliation or in its description"),
+             "Its DataCite record names IEA Wind"),
             ("crossref", "query:iea-wind-task-by-title", "Its Crossref title names IEA Wind"),
             ("zenodo", "subject:IEA Wind", "Its Zenodo keywords name “IEA Wind”"),
             ("datacite", "describe:doi", "Looked up at DataCite by its DOI"),

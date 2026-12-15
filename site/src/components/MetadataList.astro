@@ -3,7 +3,7 @@
  * Metadata as a `<dl>` — the semantically correct structure for label/value
  * pairs, and the one screen readers navigate well (design §6).
  *
- * Each row carries its value's origin (#60) and any curator note attached to
+ * Each row carries its value's origin (#60), or has its section's, and any curator note attached to
  * that field. The upstream value is always rendered verbatim, with the note
  * *beside* it: both truths on the page (ADR-0038, fixture x-10).
  *
@@ -53,8 +53,10 @@ interface Props {
   notes?: CuratorNote[];
   /** The origin of a curator's note: a curator's, on this record. */
   noteOrigin?: OriginNote;
+  /** A row with no origin of its own has its section's (`sectionOrigin`). */
+  inheritOrigin?: boolean;
 }
-const { rows, notes = [], noteOrigin } = Astro.props;
+const { rows, notes = [], noteOrigin, inheritOrigin = false } = Astro.props;
 const visible = rows.filter((row) => row.value || row.html || row.items?.length);
 // Ten lines is as long as a list gets before it pushes the rows below it out of
 // view. No record the catalogue holds has more than four version DOIs, so every
@@ -81,7 +83,7 @@ const rel = (item: Item) => (item.external ? { rel: 'noopener external' } : {});
         <div class="dl__row">
           <dt class="dl__label">{row.task ? <TaskChip task={row.task} /> : row.label}</dt>
           <dd class="dl__value">
-            <Origin origin={row.origin}>
+            <Origin origin={row.origin} inherited={inheritOrigin}>
             <div class="dl__value-line">
               {items.length ? (
                 items.length > FOLD_AFTER ? (

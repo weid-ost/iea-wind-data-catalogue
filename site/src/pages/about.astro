@@ -71,7 +71,7 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
         <strong>It never edits a source.</strong> If a Zenodo record has a typo'd
         title, then a typo'd title is what Zenodo says, and the fix belongs at
         Zenodo — where the author can make it and every other consumer benefits.
-        Every value on a record links to where a correction to it sticks.
+        Every value on a record links to where it can be corrected.
       </li>
       <li>
         <strong>It never accepts an identifier from a model.</strong> Where a
@@ -233,8 +233,6 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
 
     <h2>Origin</h2>
     <p>
-      Every value on a record says who said it: the system that stated it, or
-      that the catalogue derived it, a model inferred it or a curator added it.
       AI-inferred values are marked in violet, with the model and its
       confidence, everywhere on the site. Being honest about
       which metadata is inferred is the difference between a catalogue people

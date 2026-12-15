@@ -20,7 +20,6 @@ import {
   curatorNotesOf,
   extra,
   formatDate,
-  inferredFields,
   inclusionEvidenceOf,
   isOutOfScope,
   isCuratorSuppressed,
@@ -37,16 +36,16 @@ import {
   sourceLabel,
   sourceSystemsOf,
   availabilityOf,
-  type Claim,
   type CkanPackage,
 } from '../lib/record';
 import {
-  claimGroups,
-  claimsOrigin,
   curatorOrigin,
   mergeOrigin,
+  notCountedRow,
   originOf,
   readDatesOf,
+  sectionOrigin,
+  whyRows,
   type OriginField,
 } from '../lib/origin';
 import { mergedSources, mergedTarget, type EventLine } from '../lib/catalogue';
@@ -102,7 +101,6 @@ const mergedIn = await mergedSources(pkg);
 // Out of scope: meets none of the three inclusion tests (ADR-0043). Kept and
 // citable, not listed — and the page has to say which, and why.
 const outOfScope = isOutOfScope(pkg);
-const inferred = inferredFields(pkg);
 // The other side of a merge stands in a row of its own, by its DOI.
 const otherSide = [target, ...mergedIn].map((entry) => (entry && extra(entry.pkg, 'doi')) || '');
 // The retraction has its own flag. Compared by value: each accessor parses the
@@ -177,9 +175,14 @@ const rows: Row[] = [
   { field: 'report_number', label: 'Report number', value: extra(pkg, 'report_number'), mono: true },
   { field: 'version', label: 'Version', value: pkg.version, mono: true },
   { field: 'license_id', label: 'Licence', value: licenseTitleOf(pkg) },
-  // What the source actually said, alongside what it was mapped to. The mapping
-  // is ours; the string is theirs, and both belong on the page.
-  { field: 'license_raw', label: 'Licence as stated', value: extra(pkg, 'license_raw'), mono: true },
+  // What the source actually said, when the register could not map it: the
+  // warning above points here. A mapped licence quotes it in its origin note.
+  {
+    field: 'license_raw',
+    label: 'Licence as stated',
+    value: licenseUnmapped ? extra(pkg, 'license_raw') : undefined,
+    mono: true,
+  },
   {
     field: 'access_status',
     label: 'Availability',
@@ -199,29 +202,21 @@ const rows: Row[] = [
     items: related.map((item) => `${item.relation ?? 'related'} ${item.identifier}`),
     mono: true,
   },
-].map(withOrigin);
+]
+  .filter((row) => row.value || row.items?.length)
+  .map(withOrigin);
+// The origin most of "What it is" shares is said once, beside its heading;
+// the description and each row name their own only where it differs.
+const what = sectionOrigin([...(pkg.notes ? [{ origin: origin('notes') }] : []), ...rows]);
+const descriptionOrigin = pkg.notes ? what.rows[0].origin : undefined;
+const whatRows = (pkg.notes ? what.rows.slice(1) : what.rows) as Row[];
 
 // Why it's here (ADR-0043 §3 as amended): each Task with the claims behind it,
 // as links to where each was made (#10), then the other grounds.
-const groups = claimGroups(pkg);
-const evidence = (claims: Claim[]) =>
-  claims.map((claim) => ({ value: claim.label, href: claim.url, external: true }));
-const why: Row[] = [
-  ...groups.tasks.map(({ task, claims }) => ({
-    label: task,
-    task,
-    items: evidence(claims),
-    origin: claimsOrigin(pkg, claims, task),
-  })),
-  ...(groups.grounds.length
-    ? [{ label: groups.tasks.length ? 'Also' : 'Grounds', items: evidence(groups.grounds), origin: claimsOrigin(pkg, groups.grounds) }]
-    : []),
-  ...(groups.notCounted.length
-    ? [{ label: 'Not counted', items: evidence(groups.notCounted), origin: claimsOrigin(pkg, groups.notCounted) }]
-    : []),
-];
+const why = sectionOrigin(whyRows(pkg));
 // A record written before claims (#59) says why in one sentence.
-const whySentence = why.length ? undefined : inclusionEvidenceOf(pkg);
+const whySentence = why.rows.length ? undefined : inclusionEvidenceOf(pkg);
+const notCounted = notCountedRow(pkg);
 
 // The catalogue's own bookkeeping, for whoever needs it.
 const technical: Row[] = [
@@ -232,6 +227,7 @@ const technical: Row[] = [
   { label: 'Source key', value: extra(pkg, 'source_key'), mono: true },
   { label: 'First seen', value: formatDate(extra(pkg, 'first_seen')) },
   { label: 'Last confirmed', value: formatDate(extra(pkg, 'last_seen')) },
+  ...(notCounted ? [notCounted] : []),
 ];
 ---
 
@@ -278,29 +274,8 @@ const technical: Row[] = [
           (ADR-0028 §5, ADR-0039 §4), and a pin is the opposite — a human
           overruling the model. Painting it violet inverted the signal
           (compliance-12). It reads as curation, like the curator-note panel. */}
-      {pinned && <Badge icon="⌾" tip={pinnedTip}>Pinned extraction</Badge>}
+      {pinned && <Badge icon="⌾" tip={pinnedTip}>Pinned by a curator</Badge>}
     </div>
-  )}
-
-  {/* `set:html` because a description is real markup — paragraphs, lists and
-      links — but through the allow-list, not raw. The adapters sanitise on the
-      way in; this is the boundary refusing to depend on that (site-02). */}
-  {pkg.notes && (
-    <Origin origin={origin('notes')}>
-      <div class="record__notes prose" set:html={safeHtml(pkg.notes)} />
-    </Origin>
-  )}
-
-  {inferred.length > 0 && (
-    <Panel tone="violet" icon="◈" heading="Some of this metadata was inferred by a model" headingLevel="h2">
-      <p>
-        {inferred.length} field{inferred.length === 1 ? '' : 's'} on this record
-        {inferred.length === 1 ? ' was' : ' were'} read from a web page by a
-        model, and each is marked AI-inferred. Identifiers are never accepted
-        from a model: every DOI here resolved against DataCite or Crossref
-        before the record existed.
-      </p>
-    </Panel>
   )}
 
   {licenseUnmapped && (
@@ -314,19 +289,19 @@ const technical: Row[] = [
     </Panel>
   )}
 
-  {pinned && (
-    <Panel tone="info" icon="⌾" heading="This extraction is pinned" headingLevel="h2">
-      <p>
-        A curator corrected the machine extraction for this record. The
-        correction holds even when the source page changes; when it does change,
-        a notice fires in the run report so a human can look again.
-      </p>
-    </Panel>
-  )}
-
   <section aria-labelledby={`${uid}-what-heading`}>
-    <h2 id={`${uid}-what-heading`}>What it is</h2>
-    <MetadataList rows={rows} notes={notes} noteOrigin={curatorOrigin(pkg)} />
+    <Origin origin={what.origin} section>
+      <h2 id={`${uid}-what-heading`}>What it is</h2>
+    </Origin>
+    {/* `set:html` because a description is real markup — paragraphs, lists and
+        links — but through the allow-list, not raw. The adapters sanitise on the
+        way in; this is the boundary refusing to depend on that (site-02). */}
+    {pkg.notes && (
+      <Origin origin={descriptionOrigin} inherited={Boolean(what.origin)}>
+        <div class="record__notes prose" set:html={safeHtml(pkg.notes)} />
+      </Origin>
+    )}
+    <MetadataList rows={whatRows} notes={notes} noteOrigin={curatorOrigin(pkg)} inheritOrigin={Boolean(what.origin)} />
     {notes
       .filter((note) => !note.field)
       .map((note) => (
@@ -340,8 +315,10 @@ const technical: Row[] = [
   </section>
 
   <section aria-labelledby={`${uid}-why-heading`}>
-    <h2 id={`${uid}-why-heading`}>Why it's here</h2>
-    {why.length > 0 ? <MetadataList rows={why} /> : <p>{whySentence}</p>}
+    <Origin origin={why.origin} section>
+      <h2 id={`${uid}-why-heading`}>Why it's here</h2>
+    </Origin>
+    {why.rows.length > 0 ? <MetadataList rows={why.rows} inheritOrigin={Boolean(why.origin)} /> : <p>{whySentence}</p>}
   </section>
 
   <section aria-labelledby={`${uid}-where-heading`}>
@@ -461,7 +438,8 @@ const technical: Row[] = [
   }
 
   .record__notes {
-    margin-block-start: var(--space-4);
+    margin-block-start: var(--space-3);
+    margin-block-end: var(--space-4);
   }
 
   .record__files,

@@ -440,11 +440,12 @@ A value a system stated with no entry of its own is `api` from that system,
 and an annotation with none is `pattern` (the catalogue's own rule) or
 `curator`, so every value a record shows has an origin (#60). `owner_org`'s
 entry is `pattern` with a `basis` naming what the institution was matched
-from. The record page names the origin after every value
-([[adr-0028-provenance-is-displayed]] as amended).
+from. The record page names each section's common origin beside its heading
+and any other beside its value ([[adr-0028-provenance-is-displayed]] as
+amended).
 
 Every field whose `extraction_method` is `llm` **must render with a visible
-"AI-inferred" origin** ([[adr-0028-provenance-is-displayed]], fixture
+"AI-inferred" origin of its own**, never a section's ([[adr-0028-provenance-is-displayed]], fixture
 `x-05`). The design system reserves violet for exactly this.
 
 **`extras.source_system`** names the system that describes the record: the

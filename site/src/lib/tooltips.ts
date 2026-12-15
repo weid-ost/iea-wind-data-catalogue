@@ -106,6 +106,6 @@ export const inferredTip = (count: number): Tip => ({
 });
 
 export const pinnedTip: Tip = {
-  title: 'Pinned extraction',
+  title: 'Pinned by a curator',
   body: 'A curator corrected the machine extraction; the correction holds even when the source page changes.',
 };

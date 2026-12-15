@@ -21,7 +21,6 @@ import {
   type CkanPackage,
   type Provenance,
 } from './record';
-import { taskShort } from './registers';
 import { termLabel } from './vocabulary';
 
 export type OriginKind = 'stated' | 'derived' | 'inferred' | 'curator' | 'unknown';
@@ -35,8 +34,9 @@ export interface Origin {
   kind: OriginKind;
   /** The quiet label: an authority's name, or the term for a method. */
   label: string;
-  /** One sentence: who said it and when, or the rule that worked it out. */
-  sentence: string;
+  /** What the label does not say: when it was read, or what it was worked out
+   *  from. Absent when the label and the links say it all. */
+  sentence?: string;
   /** Where the value can be checked. */
   see?: OriginLink;
   /** Where a fix sticks. */
@@ -96,30 +96,34 @@ const INFERRED = () => term('ai-inferred');
 const CURATOR = () => term('curator');
 const NOT_RECORDED = () => term('not-recorded');
 
-/** "this DOI's metadata", as each system holds its account of a work. */
-const WHERE: Record<string, string> = {
-  datacite: "in this DOI's metadata",
-  crossref: "in this DOI's metadata",
-  zenodo: "in this deposit's metadata",
-  github: "in this repository's metadata",
-  osti: 'in its OSTI record',
-  wdh: 'in its Wind Data Hub record',
-  ieawind: 'on iea-wind.org',
-};
-
 const english = (values: string[]): string =>
   values.length <= 1 ? values.join('') : `${values.slice(0, -1).join(', ')} and ${values.at(-1)}`;
 
-const readOn = (system: string, dates: ReadDates): string =>
-  dates[system] ? `, read ${formatDate(dates[system].slice(0, 10))}` : '';
+const dateOf = (system: string, dates: ReadDates): string | undefined =>
+  dates[system] ? formatDate(dates[system].slice(0, 10)) : undefined;
+
+/**
+ * When the catalogue read each system's account: "Read 8 September 2026.", or
+ * for several, "Read from DataCite on 8 September and from Zenodo on …". The
+ * label already names who stated it, so the note opens with what is new.
+ */
+const readSentence = (systems: string[], dates: ReadDates): string | undefined => {
+  const read = systems.filter((system) => dateOf(system, dates));
+  if (!read.length) return undefined;
+  if (systems.length === 1) return `Read ${dateOf(read[0], dates)}.`;
+  return `Read ${english(read.map((system) => `from ${authorityLabel(system)} on ${dateOf(system, dates)}`))}.`;
+};
 
 const seeAt = (pkg: CkanPackage, system: string): OriginLink | undefined => {
   const href = statedAt(pkg, system);
   return href ? { href, label: `See it at ${authorityLabel(system)}` } : undefined;
 };
 
-const correctAt = (link?: { href: string; label: string }): OriginLink | undefined =>
-  link ? { href: link.href, label: `Correct it at ${link.label}` } : undefined;
+/** "Correct it at GitHub", or "Correct it" when the link beside it already names GitHub. */
+const correctAt = (link?: { href: string; label: string }, see?: OriginLink): OriginLink | undefined =>
+  link
+    ? { href: link.href, label: see?.label === `See it at ${link.label}` ? 'Correct it' : `Correct it at ${link.label}` }
+    : undefined;
 
 const reportToCatalogue = (pkg: CkanPackage, field: string, label = 'Report a wrong value'): OriginLink | undefined => {
   const link = reportIssueUrl(pkg, { kind: 'classification', field });
@@ -137,7 +141,6 @@ const systemsOf = (provenance: Provenance): string[] =>
 export const unknownOrigin = (pkg: CkanPackage, field: string): Origin => ({
   kind: 'unknown',
   label: NOT_RECORDED(),
-  sentence: 'The catalogue kept no record of who stated this value.',
   correct: reportToCatalogue(pkg, field),
 });
 
@@ -154,27 +157,24 @@ export function fromProvenance(
 
   if (method === 'llm') {
     const page = first ? statedAt(pkg, first) : extra(pkg, 'source_url');
-    const how = [
-      provenance.model,
-      provenance.prompt_version && `prompt ${provenance.prompt_version}`,
-      provenance.confidence !== undefined && `${Math.round(provenance.confidence * 100)}% confident`,
-    ]
-      .filter(Boolean)
-      .join(', ');
+    const confidence =
+      provenance.confidence !== undefined ? `, ${Math.round(provenance.confidence * 100)}% confident` : '';
+    const by = provenance.model ? `by ${provenance.model}${confidence}` : `by a model${confidence}`;
+    const see = page ? { href: page, label: 'See the page it read' } : undefined;
     if (provenance.pinned) {
       return {
         kind: 'curator',
         label: CURATOR(),
-        sentence: `Read from the page by a model${how ? ` (${how})` : ''}, and pinned by a curator: it holds when the page changes.`,
-        see: page ? { href: page, label: 'See the page it read' } : undefined,
+        sentence: `Read from the page ${by}, and pinned by a curator: it holds when the page changes.`,
+        see,
         correct: reportToCatalogue(pkg, field),
       };
     }
     return {
       kind: 'inferred',
       label: INFERRED(),
-      sentence: `Inferred from the page by a model${how ? ` (${how})` : ''}.`,
-      see: page ? { href: page, label: 'See the page it read' } : undefined,
+      sentence: `Inferred from the page ${by}.`,
+      see,
       correct: reportToCatalogue(pkg, field),
     };
   }
@@ -183,7 +183,6 @@ export function fromProvenance(
     return {
       kind: 'curator',
       label: CURATOR(),
-      sentence: 'Set by a curator of this catalogue, where no source states it.',
       see: { href: `${CATALOGUE_REPOSITORY}/blob/main/data/annotations/${pkg.name}.yaml`, label: 'See the annotation' },
       correct: reportToCatalogue(pkg, field),
     };
@@ -193,34 +192,30 @@ export function fromProvenance(
     return {
       kind: 'derived',
       label: DERIVED(),
-      sentence: 'Derived by the catalogue from what its sources state.',
+      sentence: field === 'alias_dois' ? 'Other versions of this deposit that the catalogue has seen.' : undefined,
       correct: reportToCatalogue(pkg, field),
     };
   }
 
   const names = systems.map(authorityLabel);
   if (method === 'pattern') {
+    const read = systems.length === 1 && dateOf(first, dates) ? `, read ${dateOf(first, dates)}` : '';
     return {
       kind: 'derived',
       label: DERIVED(),
-      sentence:
-        systems.length === 1
-          ? `Derived by the catalogue from what ${names[0]} states ${WHERE[first] ?? ''}${readOn(first, dates)}.`.replace(' .', '.')
-          : `Derived by the catalogue from what ${english(names)} state.`,
+      sentence: `From what ${english(names)} ${systems.length === 1 ? 'states' : 'state'}${read}.`,
       see: seeAt(pkg, first),
       correct: reportToCatalogue(pkg, field),
     };
   }
 
+  const see = seeAt(pkg, first);
   return {
     kind: 'stated',
     label: names.join(', '),
-    sentence:
-      systems.length === 1
-        ? `Stated by ${names[0]} ${WHERE[first] ?? ''}${readOn(first, dates)}.`.replace(' .', '.')
-        : `Stated by ${english(names)}.`,
-    see: seeAt(pkg, first),
-    correct: correctAt(reportIssueUrl(pkg, { kind: 'description', system: first })),
+    sentence: readSentence(systems, dates),
+    see,
+    correct: correctAt(reportIssueUrl(pkg, { kind: 'description', system: first }), see),
   };
 }
 
@@ -230,12 +225,23 @@ export function originOf(pkg: CkanPackage, field: OriginField, dates: ReadDates 
   if (field === 'access_status') return accessOrigin(pkg, provenance, dates);
   if (field === 'resource_type') return typeOrigin(pkg, provenance, dates);
   if (field === 'owner_org') return institutionOrigin(pkg, provenance, dates);
+  if (field === 'license_id' && provenance) return licenceOrigin(pkg, provenance, dates);
   // The licence as stated is the licence's own statement, before the mapping.
   if (field === 'license_raw' && !provenance) {
     const licence = provenanceOf(pkg).license_id;
     if (licence) return fromProvenance(pkg, field, { ...licence, extraction_method: 'api' }, dates);
   }
   return provenance ? fromProvenance(pkg, field, provenance, dates) : unknownOrigin(pkg, field);
+}
+
+/** A mapped licence: the note quotes the source's own wording, which then needs no row of its own. */
+function licenceOrigin(pkg: CkanPackage, provenance: Provenance, dates: ReadDates): Origin {
+  const origin = fromProvenance(pkg, 'license_id', provenance, dates);
+  const raw = extra(pkg, 'license_raw');
+  const [system] = systemsOf(provenance);
+  if (!raw || !system || origin.kind !== 'derived' || extra(pkg, 'license_mapped') === 'false') return origin;
+  const read = dateOf(system, dates);
+  return { ...origin, sentence: `${authorityLabel(system)} states it as “${raw}”${read ? `, read ${read}` : ''}.` };
 }
 
 /** Access: the sentence `harvest/access.py` wrote is the note (#55). */
@@ -256,10 +262,11 @@ function accessOrigin(pkg: CkanPackage, provenance: Provenance | undefined, date
 /** The type: IEA Wind's listing (#56), a source's own type, or the catalogue's rules. */
 function typeOrigin(pkg: CkanPackage, provenance: Provenance | undefined, dates: ReadDates): Origin {
   if (provenance?.listing) {
+    const read = dateOf('ieawind', dates);
     return {
       kind: 'stated',
       label: authorityLabel('ieawind'),
-      sentence: `Listed by IEA Wind as “${provenance.listed_as}”${readOn('ieawind', dates)}.`,
+      sentence: `Listed as “${provenance.listed_as}”${read ? `, read ${read}` : ''}.`,
       see: { href: provenance.listing, label: 'See the listing' },
       correct: correctAt(reportIssueUrl(pkg, { kind: 'listing', url: provenance.listing, label: 'IEA Wind' })),
     };
@@ -273,8 +280,8 @@ function typeOrigin(pkg: CkanPackage, provenance: Provenance | undefined, dates:
     label: DERIVED(),
     sentence:
       provenance?.extraction_method === 'api' && stated
-        ? `Derived by the catalogue from the type ${authorityLabel(stated)} states, in the catalogue's own words.`
-        : "Derived by the catalogue's classification rules, from the work's title and the types its sources state.",
+        ? `From the type ${authorityLabel(stated)} states.`
+        : "From the work's title and the types its sources state.",
     see: stated ? seeAt(pkg, stated) : undefined,
     correct: reportToCatalogue(pkg, 'resource_type'),
   };
@@ -294,13 +301,15 @@ function institutionOrigin(pkg: CkanPackage, provenance: Provenance | undefined,
     return fromProvenance(pkg, 'owner_org', provenance, dates);
   }
   const basis = provenance?.basis ?? '';
-  const from = basis.startsWith('extra.') ? 'the research organisation its source records' : INSTITUTION_BASIS[basis];
+  // `extra.osti_research_orgs`: the research organisation a system records.
+  const system = basis.match(/^extra\.([a-z]+)_/)?.[1];
+  const from = basis.startsWith('extra.')
+    ? `the research organisation ${system ? authorityLabel(system) : 'its source'} records`
+    : INSTITUTION_BASIS[basis];
   return {
     kind: 'derived',
     label: DERIVED(),
-    sentence: from
-      ? `Derived by the catalogue: ${from} names this organisation in its register.`
-      : "Derived by the catalogue: nothing its sources state names an organisation in its register, so this is the catalogue's default.",
+    sentence: from ? `Matched from ${from}.` : 'No source names a known organisation, so this is the default.',
     correct: reportToCatalogue(pkg, 'owner_org'),
   };
 }
@@ -309,7 +318,7 @@ function institutionOrigin(pkg: CkanPackage, provenance: Provenance | undefined,
 export const mergeOrigin = (pkg: CkanPackage): Origin => ({
   kind: 'derived',
   label: DERIVED(),
-  sentence: 'Derived by the catalogue, which found that both records describe one work.',
+  sentence: 'Both records describe one work.',
   correct: reportToCatalogue(pkg, 'merged_into'),
 });
 
@@ -331,54 +340,122 @@ const claimSystem = (claim: Claim): string | undefined =>
 
 /**
  * The origin of a group of claims: one Task's evidence, or the other grounds
- * (ADR-0043 §3 as amended). The claims are on the page as links, so the note
- * names who made them; a wrong listing is corrected where it was made.
+ * (ADR-0043 §3 as amended). The claims are on the page as links, so the label
+ * names who made them and the note links where a wrong one is corrected: an
+ * IEA Wind page where IEA Wind listed it, the work's own record otherwise.
  */
-export function claimsOrigin(pkg: CkanPackage, claims: Claim[], task?: string): Origin {
-  const derived = (claim: Claim) => claim.provenance === 'pattern' || claim.basis === 'cites' || claim.basis === 'cited-by';
+export function claimsOrigin(pkg: CkanPackage, claims: Claim[]): Origin {
+  const cites = (claim: Claim) => claim.basis === 'cites' || claim.basis === 'cited-by';
+  const derived = (claim: Claim) => claim.provenance === 'pattern' || cites(claim);
   const stated = claims.filter((claim) => claim.provenance === 'api' && !derived(claim));
   const systems = [...new Set(stated.map(claimSystem).filter((system): system is string => Boolean(system)))];
-  const sentences: string[] = [];
-  const labels: string[] = [];
-  if (stated.length) {
-    const names = systems.map(authorityLabel);
-    labels.push(...names);
-    sentences.push(
-      names.length
-        ? `Stated by ${english(names)}; a wrong listing is corrected there, and the catalogue follows on its next run.`
-        : 'Stated by the sources the catalogue reads.'
-    );
-  }
-  if (claims.some(derived)) {
-    labels.push(DERIVED());
-    sentences.push(
-      claims.some((claim) => claim.basis === 'cites' || claim.basis === 'cited-by')
-        ? 'Derived by the catalogue from the references and related identifiers its sources state.'
-        : `Derived by the catalogue: the work's own metadata names ${task ? taskShort(task) : 'it'}.`
-    );
-  }
-  if (claims.some((claim) => claim.provenance === 'curator')) {
-    labels.push(CURATOR());
-    sentences.push('Attributed by a curator of this catalogue.');
-  }
-  const kind: OriginKind = stated.length ? 'stated' : claims.some(derived) ? 'derived' : 'curator';
+  const labels = [
+    ...systems.map(authorityLabel),
+    ...(stated.length && !systems.length ? ['the sources it reads'] : []),
+    ...(claims.some(derived) ? [DERIVED()] : []),
+    ...(claims.some((claim) => claim.provenance === 'curator') ? [CURATOR()] : []),
+  ];
+  const [system] = systems;
+  const listing = stated.find((claim) => claimSystem(claim) === 'ieawind');
+  const correct = system
+    ? correctAt(
+        system === 'ieawind' && listing
+          ? reportIssueUrl(pkg, { kind: 'listing', url: listing.url, label: 'IEA Wind' })
+          : reportIssueUrl(pkg, { kind: 'description', system })
+      )
+    : reportToCatalogue(pkg, claims.some((claim) => claim.task) ? 'iea_task' : 'claims');
   return {
-    kind,
+    kind: stated.length ? 'stated' : claims.some(derived) ? 'derived' : 'curator',
     label: [...new Set(labels)].join(', ') || NOT_RECORDED(),
-    sentence: sentences.join(' ') || 'The catalogue kept no record of who stated this.',
-    correct: stated.length ? undefined : reportToCatalogue(pkg, task ? 'iea_task' : 'claims'),
+    sentence: claims.some(cites) ? 'From the references and related identifiers its sources state.' : undefined,
+    correct,
   };
 }
 
-/** The claims grouped as "Why it's here" shows them: each Task, then the other grounds. */
-export function claimGroups(pkg: CkanPackage) {
+/**
+ * A claim as it reads under its Task's chip, which already names the Task:
+ * "In its Zenodo community", "Named in its title". Anywhere else, the claim's
+ * own label stands, Task and all.
+ */
+export function underChip(label: string, task: string): string {
+  const name = `Task ${task.startsWith('task-') ? task.slice(5) : task}`.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const rules: [RegExp, string][] = [
+    [new RegExp(`^(In|On) the ${name} `), '$1 its '],
+    [new RegExp(`^In a ${name} Zenodo community$`), 'In one of its Zenodo communities'],
+    [new RegExp(`^Its (.+?) names? ${name}$`), 'Named in its $1'],
+    [new RegExp(`^Stated as ${name} by (.+)$`), 'Stated by $1'],
+    [new RegExp(`^A curator attributes it to ${name}$`), 'Attributed by a curator'],
+  ];
+  const rule = rules.find(([pattern]) => pattern.test(label));
+  return rule ? label.replace(rule[0], rule[1]) : label;
+}
+
+/** One row of "Why it's here", as `MetadataList` renders it. */
+export interface ClaimRow {
+  label: string;
+  task?: string;
+  items: { value: string; href?: string; external: true }[];
+  origin?: Origin;
+}
+
+const linked = (claims: Claim[], label: (claim: Claim) => string = (claim) => claim.label) =>
+  claims.map((claim) => ({ value: label(claim), href: claim.url, external: true as const }));
+
+/**
+ * "Why it's here" (ADR-0043 §3 as amended): each Task's chip with the claims
+ * behind it, as links to where each was made (#10), then the other grounds.
+ */
+export function whyRows(pkg: CkanPackage): ClaimRow[] {
   const claims = claimsOf(pkg);
   const tasks = [...new Set([...tasksOf(pkg), ...claims.map((claim) => claim.task ?? '')])].filter(
     (task) => task && claims.some((claim) => claim.task === task)
   );
+  const grounds = claims.filter((claim) => !claim.task && claim.basis !== 'none');
+  return [
+    ...tasks.map((task) => {
+      const own = claims.filter((claim) => claim.task === task);
+      return { label: task, task, items: linked(own, (claim) => underChip(claim.label, task)), origin: claimsOrigin(pkg, own) };
+    }),
+    ...(grounds.length ? [{ label: 'Other grounds', items: linked(grounds), origin: claimsOrigin(pkg, grounds) }] : []),
+  ];
+}
+
+/**
+ * The routes that found the work but do not attribute it (a generic search, a
+ * retired route). Not a reason it is here, so it stands in Technical details,
+ * under a label that already says they do not count.
+ */
+export function notCountedRow(pkg: CkanPackage): ClaimRow | undefined {
+  const claims = claimsOf(pkg).filter((claim) => !claim.task && claim.basis === 'none');
+  return claims.length
+    ? { label: 'Not counted', items: linked(claims, (claim) => claim.label.replace(/, which no longer counts$/, '')) }
+    : undefined;
+}
+
+const keyOf = (origin: Origin): string =>
+  JSON.stringify([origin.kind, origin.label, origin.sentence, origin.see?.href, origin.correct?.href]);
+
+/**
+ * A section's own origin: the one most of its values share, said once under
+ * its heading. Each value then names its origin only where it differs, so an
+ * unmarked value inherits the heading's and every value keeps one. A section
+ * where no origin repeats has none.
+ */
+export function sectionOrigin<T extends { origin?: Origin }>(rows: T[]): { origin?: Origin; rows: T[] } {
+  const counts = new Map<string, { origin: Origin; count: number }>();
+  for (const { origin } of rows) {
+    // An AI-inferred value is always marked where it stands (ADR-0028), and
+    // a missing origin is a fault to see, so neither is ever a section's.
+    if (!origin || origin.kind === 'inferred' || origin.kind === 'unknown') continue;
+    const entry = counts.get(keyOf(origin)) ?? { origin, count: 0 };
+    entry.count += 1;
+    counts.set(keyOf(origin), entry);
+  }
+  const common = [...counts.values()].sort((a, b) => b.count - a.count)[0];
+  if (!common || common.count < 2) return { rows };
+  const key = keyOf(common.origin);
   return {
-    tasks: tasks.map((task) => ({ task, claims: claims.filter((claim) => claim.task === task) })),
-    grounds: claims.filter((claim) => !claim.task && claim.basis !== 'none'),
-    notCounted: claims.filter((claim) => !claim.task && claim.basis === 'none'),
+    origin: common.origin,
+    rows: rows.map((row) => (row.origin && keyOf(row.origin) === key ? { ...row, origin: undefined } : row)),
   };
 }

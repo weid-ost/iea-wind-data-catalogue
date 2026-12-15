@@ -1387,13 +1387,17 @@ other's landing page ("Catalogued as …", "Also catalogued as …" in
 
 Per-record rendering notes:
 
-* `extras.provenance` → an **origin note** after every value the page shows
+* `extras.provenance` → an **origin** for every value the page shows
   (`site/src/components/Origin.astro`, #60): the authority that stated it, or
-  "derived", "AI-inferred" (violet) or "curator", opening on one sentence with
-  where to see it and where a fix sticks. `site/src/lib/origin.ts` lists the
-  fields (`ORIGIN_FIELDS`).
+  "derived", "AI-inferred" (violet) or "curator". Each section names the
+  origin most of its values share beside its heading, and a value names its
+  own only where it differs (`sectionOrigin`). Opened, a note gives the read
+  date or what a derived value was worked out from, where to see it and where
+  to correct it. `site/src/lib/origin.ts` lists the fields (`ORIGIN_FIELDS`).
 * `extras.claims` → "Why it's here": one Task chip per Task, each followed by
-  its claims as links, then the other grounds (#10).
+  its claims as links worded beside the chip ("In its Zenodo community"), then
+  the other grounds (#10). Claims with `basis: none` stand in Technical
+  details, as "Not counted".
 * Correction links go where a fix sticks (`reportIssueUrl`,
   `site/src/lib/record.ts`): a value a system stated → the repository's
   record of the work (the Zenodo deposit, the GitHub repository's issues, the

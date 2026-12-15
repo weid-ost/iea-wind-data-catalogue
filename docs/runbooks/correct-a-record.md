@@ -24,7 +24,7 @@ said.
 
 If a Zenodo record has a typo'd title, then "a typo'd title" is *what Zenodo
 says*, and the fix belongs at Zenodo. Report it there; every value's origin
-note on the record page links to where its fix sticks ("Correct it at
+note on the record page links to where it can be corrected ("Correct it at
 Zenodo"). What you can do here is
 add a **curator note** so both truths appear on the page.
 

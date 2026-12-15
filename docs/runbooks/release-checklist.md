@@ -94,7 +94,8 @@ was last done.
 - [ ] **Screen-reader smoke test.** VoiceOver or NVDA, following search → result
       → record. Listen for the live result count, the zero-results announcement
       (`r-07`), the withdrawn banner (`r-04`, `role="status"`), whether each
-      origin note reads as "Origin: DataCite, collapsed" and opens from the
+      origin note reads as "Origin: DataCite, collapsed" (a section's as "Origin
+      of the values below, unless one names its own: DataCite") and opens from the
       keyboard (`x-05`, #60), and whether print shows every note open.
       *Last done: ________*
 - [ ] **200% zoom / 320px reflow.** No horizontal scrolling, nothing clipped,

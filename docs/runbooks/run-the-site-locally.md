@@ -112,7 +112,8 @@ of the system.
 
 **Per-record rendering**
 
-- `extras.provenance` → an **origin note** after every value, violet
+- `extras.provenance` → an **origin** for every value: once beside each
+  section's heading, and beside each value whose origin differs; violet
   "AI-inferred" on every `llm` field ([[adr-0028-provenance-is-displayed]],
   fixture `x-05`).
 - `extras.lifecycle_state == "withdrawn"` → the withdrawal banner,

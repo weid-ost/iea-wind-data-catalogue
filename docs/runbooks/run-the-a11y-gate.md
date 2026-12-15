@@ -130,8 +130,10 @@ is wrong, the gate is under-specified, not the page correct.
 - an `<h1>` title; metadata as `<dl>` definition lists; badges carry **text**,
   with `aria-hidden` icons; the withdrawn banner is `role="status"` at the top
   of `<main>`; the event-history list is a real list with meaningful text, not
-  icon soup; every value's origin note is a native `<details>` whose summary
-  names the origin, and "Correct it at …" is a link that says where it goes.
+  icon soup; every origin note is a native `<details>` whose summary names the
+  origin (beside a section's heading it is announced as the origin of the
+  values below, unless one names its own), and "Correct it at …" is a link
+  that says where it goes.
 
 **Cards and lists**
 
