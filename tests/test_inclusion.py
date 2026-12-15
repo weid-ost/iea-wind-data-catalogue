@@ -159,7 +159,7 @@ class TestRetiredRoutes:
         basis, evidence = basis_with_retired(resolved, {"osti": {'query:"IEA Wind"'}})
         assert basis == "none"
         # The page that lists what is not included (#39) quotes this.
-        assert evidence.startswith('Found by the OSTI search "IEA Wind", which no longer counts')
+        assert evidence.startswith("Its OSTI full text mentions IEA Wind, which no longer counts")
 
     def test_the_same_route_reported_by_a_source_that_still_runs_it_still_attributes(self) -> None:
         """DataCite and OSTI both ran "IEA Wind Task": DataCite's is a metadata
@@ -167,7 +167,7 @@ class TestRetiredRoutes:
         resolved = routed_by("a", osti=['query:"IEA Wind Task"'], datacite=['query:"IEA Wind Task"'])
         basis, evidence = basis_with_retired(resolved, {"osti": {'query:"IEA Wind Task"'}})
         assert basis == "direct"
-        assert evidence == 'Found by the DataCite search "IEA Wind Task".'
+        assert evidence == "Its DataCite record mentions “IEA Wind Task”."
 
     def test_a_retired_route_beside_a_current_one_changes_nothing(self) -> None:
         resolved = routed_by("a", osti=['query:"IEA Wind"', "query:(title:...)"])

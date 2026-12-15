@@ -13,6 +13,21 @@ tags: [scope, inclusion, provenance, harvest]
 
 ## Status
 
+> **Amended 2026-12-15 (#60, #10): the claims are shown, linked, under each
+> Task, and every route is named in the reader's words.** §3's claims reached
+> the page as one sentence and one "Check it" link. The record page's "Why
+> it's here" now shows one chip per Task, each followed by the claims that
+> support it as links to where each was made (OpenOA: "In the Task 43 Zenodo
+> community ↗", "On the Task 43 publications page ↗"), then the other grounds
+> and the routes that do not count. A claim no longer names a route by its
+> code or query string ("Found by the DataCite search
+> creators.affiliation.name:…"): `sources.yaml` gives each query and retired
+> route a `route_labels` entry ("Its DataCite record names IEA Wind as an
+> affiliation or in its description"), a test holds every query to having
+> one, and the iea-wind.org library, Zenodo keyword and describe routes have
+> labels of their own. A citation of a record with no DOI names it ("Cited by
+> the GitHub repository o/r").
+>
 > **Amended 2026-12-15 (#53): `describe:doi` is a generic route, and a README
 > badge is a citation.** The describe step asks each DOI's authority about every
 > DOI the catalogue holds and records `describe:doi`, which `sources.yaml`
@@ -58,7 +73,7 @@ tags: [scope, inclusion, provenance, harvest]
 > qualifies it (§3), and its evidence names the retired route. Fixture `x-29`;
 > the companion change to change detection is ADR-0026 as amended.
 
-**Accepted, then amended twice (above).**
+**Accepted, then amended (above).**
 
 ## Context
 

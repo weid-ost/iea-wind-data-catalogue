@@ -152,7 +152,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2265/2/022001\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2265/2/022001\"}]"
         },
         {
           "key": "container",
@@ -180,7 +180,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found by the Crossref search iea-wind-task-by-title."
+          "value": "Its Crossref title names IEA Wind."
         },
         {
           "key": "last_seen",
@@ -200,7 +200,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
         },
         {
           "key": "published_date",
@@ -275,7 +275,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the OSTI search (title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/1854723\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/1854723\"}]"
         },
         {
           "key": "doi",
@@ -299,7 +299,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found by the OSTI search (title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\")."
+          "value": "Its OSTI record names IEA Wind."
         },
         {
           "key": "last_seen",
@@ -319,7 +319,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
         },
         {
           "key": "published_date",
@@ -420,7 +420,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2265/2/022001\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2265/2/022001\"}]"
         },
         {
           "key": "container",
@@ -448,7 +448,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found by the Crossref search iea-wind-task-by-title."
+          "value": "Its Crossref title names IEA Wind."
         },
         {
           "key": "last_seen",
@@ -472,7 +472,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"links\":{\"extraction_method\":\"pattern\"},\"merged_from\":{\"extraction_method\":\"pattern\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
         },
         {
           "key": "published_date",
@@ -547,7 +547,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the OSTI search (title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/1854723\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/1854723\"}]"
         },
         {
           "key": "doi",
@@ -571,7 +571,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found by the OSTI search (title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\")."
+          "value": "Its OSTI record names IEA Wind."
         },
         {
           "key": "last_seen",
@@ -599,7 +599,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"links\":{\"extraction_method\":\"pattern\"},\"merged_into\":{\"extraction_method\":\"pattern\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"suppressed\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
         },
         {
           "key": "published_date",

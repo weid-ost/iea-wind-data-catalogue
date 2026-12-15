@@ -297,6 +297,72 @@ class TestTheEvidenceIsRenderedFromTheClaims:
         )
 
 
+class TestEveryRouteSpeaksToTheReader:
+    """#60: a claim names a route in the reader's words, never by its code or query string."""
+
+    def test_every_query_and_retired_route_has_a_label(self) -> None:
+        sources = config.load_sources()
+        missing = []
+        for name, entry in sources.items():
+            if not isinstance(entry, dict):
+                continue
+            labels = entry.get("route_labels") or {}
+            routes = [
+                f"query:{query.get('name') if isinstance(query, dict) else query}"
+                for query in entry.get("queries") or []
+            ] + list(entry.get("retired_routes") or [])
+            missing += [(name, route) for route in routes if route not in labels]
+        assert missing == []
+
+    def label(self, tmp_path: Path, system: str, route: str) -> str:
+        key = "10.5072/zenodo.60"
+        record_scrape(key, system, key, "k1", {"title": "A work", "doi": key},
+                      discovered_via=[route], events_dir=tmp_path,
+                      observed_at="2026-01-01T00:00:00Z")
+        [claim] = collect(key, resolve(key, events_dir=tmp_path))
+        return claim["label"]
+
+    @pytest.mark.parametrize(
+        "system, route, label",
+        [
+            ("datacite", 'query:creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"',
+             "Its DataCite record names IEA Wind as an affiliation or in its description"),
+            ("crossref", "query:iea-wind-task-by-title", "Its Crossref title names IEA Wind"),
+            ("zenodo", "subject:IEA Wind", "Its Zenodo keywords name “IEA Wind”"),
+            ("datacite", "describe:doi", "Looked up at DataCite by its DOI"),
+            ("ieawind", "publications:technical-reports", "In IEA Wind's publications, under Technical reports"),
+            ("ieawind", "task-page:iea-wind.org", "On a page at iea-wind.org"),
+        ],
+    )
+    def test_the_label(self, tmp_path: Path, system: str, route: str, label: str) -> None:
+        assert self.label(tmp_path, system, route) == label
+
+    def test_a_retired_route_says_so(self, tmp_path: Path) -> None:
+        key = "10.5072/osti.60"
+        record_scrape(key, "osti", "60", "k1", {"title": "A report", "doi": key},
+                      discovered_via=['query:"IEA Wind"'], events_dir=tmp_path,
+                      observed_at="2026-01-01T00:00:00Z")
+        [claim] = collect(key, resolve(key, events_dir=tmp_path), retired={"osti": {'query:"IEA Wind"'}})
+        assert claim["label"] == "Its OSTI full text mentions IEA Wind, which no longer counts"
+
+    def test_a_citation_of_a_repository_names_the_repository(self, tmp_path: Path) -> None:
+        key = "10.5072/zenodo.61"
+        record_scrape(key, "zenodo", "61", "k1", {"title": "A deposit", "doi": key},
+                      events_dir=tmp_path, observed_at="2026-01-01T00:00:00Z")
+        [claim] = collect(key, resolve(key, events_dir=tmp_path),
+                          cited_by={key: ["github|ieawindsystems/windio"]})
+        assert claim["label"] == "Cited by the GitHub repository ieawindsystems/windio"
+
+    def test_no_shipped_claim_names_a_route_by_its_code(self) -> None:
+        codes = []
+        for path in sorted(config.records_dir().glob("*.json")):
+            extras = {e["key"]: e["value"] for e in json.loads(path.read_text("utf-8"))["extras"]}
+            for claim in json.loads(extras.get("claims", "[]")):
+                if any(code in claim["label"] for code in ("Found through", "Found by the", "|", "query:")):
+                    codes.append((path.stem, claim["label"]))
+        assert codes == []
+
+
 class TestTheShippedCatalogue:
     """The Done-when of #59, held against the committed records."""
 

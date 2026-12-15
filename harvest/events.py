@@ -34,7 +34,8 @@ URL — and every line carries the unabbreviated ``identity_key`` inside it.
    entry the winning system recorded for it, naming that system; a
    set-valued field's names every system that contributed to the union. The
    composition that picks the value is the one that picks its provenance, so
-   the two cannot disagree.
+   the two cannot disagree. A value a system's block states with no entry of
+   its own was stated by that system: ``api``, naming it (#60).
 """
 
 from __future__ import annotations
@@ -590,6 +591,10 @@ def _compose_source(
     return composed, supplied_by
 
 
+#: Source fields given no ``api`` entry by default: ``extra`` is each source's
+#: own keys, and the lifecycle flags are stated by the record itself.
+_UNATTRIBUTED_FIELDS = frozenset({"extra", "withdrawn", "archived"})
+
 #: Strongest first: stated by an API, derived by a rule, asserted by a person,
 #: inferred by a model. A union is only as certain as its least certain member.
 METHOD_STRENGTH = ("api", "pattern", "curator", "llm")
@@ -602,26 +607,35 @@ def _attribute(
     """Each composed field's provenance, taken from the systems that supplied it (#54).
 
     * **A scalar** shows one system's value, so its provenance is the entry that
-      system recorded for the field, with ``source_system`` naming it. A system
-      that recorded no entry for the value it supplied leaves the field with
-      none: another system's entry describes a value that is not shown.
-    * **A set-valued field** (and ``extra``) shows every contributor's members,
-      so its provenance names them all in ``source_systems``, best first, and
-      has no single ``source_system``. Its method is the weakest any contributor
+      system recorded for the field, with ``source_system`` naming it.
+    * **A set-valued field** shows every contributor's members, so its
+      provenance names them all in ``source_systems``, best first, and has no
+      single ``source_system``. Its method is the weakest any contributor
       recorded, with that entry's model, prompt and confidence: one member a
-      model inferred keeps the field's machine-inferred badge (ADR-0028). The
-      field has an entry only if some contributor recorded one.
+      model inferred keeps the field's machine-inferred badge (ADR-0028).
+
+    **A value stated with no entry is ``api`` from the system that stated it**
+    (#60). An adapter records an entry where it pattern-matched or a model
+    read the value; a field it copied from the structured response it was
+    given (Zenodo's publication date, publisher and version) often has none,
+    and the record page must still say who said it. Another system's entry is
+    never borrowed: it describes a value that is not shown. ``extra`` is a bag
+    of each source's own keys, not a value anyone reads, and the lifecycle
+    flags are stated by the record in other words: they keep only the entries
+    their systems recorded.
 
     The label is stamped here rather than trusted from the event: ``resolve()``
     knows which system supplied the value, and that is what the label claims.
     """
     attributed: dict[str, FieldProvenance] = {}
     for field_name, systems in supplied_by.items():
+        stated = FieldProvenance(extraction_method="api")
         recorded = [
-            by_system[system]["provenance"][field_name]
+            by_system[system]["provenance"].get(field_name)
+            or (None if field_name in _UNATTRIBUTED_FIELDS else stated)
             for system in systems
-            if field_name in by_system[system]["provenance"]
         ]
+        recorded = [entry for entry in recorded if entry is not None]
         if not recorded:
             continue
         if field_name in SET_VALUED_FIELDS or field_name == "extra":
@@ -726,6 +740,13 @@ def resolve(
                 else:
                     local[key] = value
             local_provenance.update(event.provenance)
+            # An annotation with no entry of its own is a curator's when a
+            # curator wrote it, and otherwise the catalogue's own rule at work:
+            # the reconciler's merge, a migration's version DOIs (#60).
+            unstated = "curator" if (event.actor or "").startswith("curator") else "pattern"
+            for key in event.local:
+                if key not in event.provenance:
+                    local_provenance[key] = FieldProvenance(extraction_method=unstated)
 
         elif event.event_type == "withdrawn":
             withdrawn_by[event.source_system or ""] = event.observed_at

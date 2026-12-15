@@ -255,7 +255,7 @@ class TestIea21ThePublicationsLibrary:
         report = held["ieawind|wp-18451"]
         assert json.loads(report["iea_task"]) == ["task-49"]
         assert report["inclusion_basis"] == "direct"
-        assert "publications:technical-reports" in report["inclusion_evidence"]
+        assert "in IEA Wind's publications, under Technical reports" in report["inclusion_evidence"]
         routes = read_events("ieawind|wp-18451", repo / "data" / "events")[-1].discovered_via
         assert routes == ["publications:technical-reports"]
 

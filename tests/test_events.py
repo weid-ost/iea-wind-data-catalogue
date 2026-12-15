@@ -697,14 +697,15 @@ class TestProvenanceFollowsTheValue:
             "datacite", "datacite-id", "datacite-key"
         )
 
-    def test_a_winner_that_recorded_nothing_leaves_its_field_without_provenance(
+    def test_a_winner_that_recorded_nothing_stated_its_value(
         self, events_dir: Path
     ) -> None:
         """Zenodo's publication date beats iea-wind.org's; only iea-wind.org said how.
 
         Twenty records Zenodo and iea-wind.org both describe were in this state
         on 15 December 2026. iea-wind.org's entry describes iea-wind.org's
-        date, which the record does not show.
+        date, which the record does not show; Zenodo stated the date it shows,
+        so the origin is Zenodo's API (#60).
         """
         record_scrape(KEY, "zenodo", "1234", "r1", {"title": "T", "published_date": "2024-08-06"},
                       provenance={"title": FieldProvenance(extraction_method="api")},
@@ -716,7 +717,9 @@ class TestProvenanceFollowsTheValue:
 
         resolved = resolve(KEY, events_dir=events_dir, precedence=PRECEDENCE)
         assert resolved.effective["published_date"] == "2024-08-06"
-        assert "published_date" not in resolved.provenance
+        assert resolved.provenance["published_date"] == FieldProvenance(
+            extraction_method="api", source_system="zenodo"
+        )
         assert resolved.provenance["title"].source_system == "zenodo"
 
     def test_a_field_no_system_states_has_no_provenance(self, events_dir: Path) -> None:
@@ -741,7 +744,9 @@ class TestProvenanceFollowsTheValue:
                       events_dir=events_dir, observed_at="2026-01-03T00:00:00Z")
         resolved = resolve(KEY, events_dir=events_dir)
         assert resolved.effective["resource_kind"] == "software"
-        assert "resource_kind" not in resolved.provenance
+        assert resolved.provenance["resource_kind"] == FieldProvenance(
+            extraction_method="api", source_system="zenodo"
+        )
 
     def test_a_union_names_every_contributor_and_its_weakest_method(
         self, events_dir: Path
