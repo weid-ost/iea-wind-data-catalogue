@@ -1488,8 +1488,12 @@ reads, a hundred at a time and all or nothing:
   One that states nothing — an agenda, a newsletter, a webinar's slides — is not,
   and raises `pdf_not_a_publication`.
 * **Inclusion**: the route is `publications:<section slug>` for a library entry
-  and `task-page:<task>` for a PDF a Task page links; both are IEA Wind
-  attributions (ADR-0043). A library tag "Task N" attributes the Task.
+  and `task-page:<task>` for a PDF a Task page links, whether or not the
+  library lists it too; both are IEA Wind attributions (ADR-0043). A library
+  tag "Task N" attributes the Task. Routes accumulate across a source's
+  events, so a Task page that fails in a run read in part does not take its
+  Task off a record it links (H5); the page drops out of `listed_on` until it
+  is read again.
 * **A listing that cannot be read in full** leaves the route out for the run: a
   `source_read_in_part` notice, and the source counts as read in part (#40).
 
