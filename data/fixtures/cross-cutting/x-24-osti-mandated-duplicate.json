@@ -322,6 +322,10 @@
           "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
         },
         {
+          "key": "published_at",
+          "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1854723\"}]"
+        },
+        {
           "key": "published_date",
           "value": "2022-05-30"
         },
@@ -600,6 +604,10 @@
         {
           "key": "provenance",
           "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"links\":{\"extraction_method\":\"pattern\"},\"merged_into\":{\"extraction_method\":\"pattern\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"suppressed\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1854723\"}]"
         },
         {
           "key": "published_date",

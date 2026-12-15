@@ -8,7 +8,7 @@
  * is a progressive enhancement layered on top, not a prerequisite for reading.
  *
  * The island reads the shared filter vocabulary from the query string
- * (`task`, `kind`, `type`, `year`, `licence`, `source`, `institution`,
+ * (`task`, `kind`, `type`, `year`, `licence`, `host`, `institution`,
  * `availability`, `q`, `page`), applies it over the embedded set, updates the list, the live
  * count and the facet counts in place, and rewrites the URL so a filtered view
  * is shareable. It needs no index and no network, so it works identically under
@@ -31,7 +31,7 @@ import {
   aliasDoisOf,
   extra,
   tasksOf,
-  sourceSystemsOf,
+  publishedAtOf,
   yearOf,
   plainText,
   authorsOf,
@@ -72,7 +72,7 @@ const rows = initial.map((pkg) => ({
   type: resourceTypeOf(pkg) ?? '',
   year: yearOf(pkg),
   licence: pkg.license_id ?? '',
-  source: sourceSystemsOf(pkg).join(' '),
+  host: publishedAtOf(pkg).map((h) => h.host).join(' '),
   institution: pkg.owner_org ?? '',
   availability: availabilityOf(pkg),
   text: searchText(pkg),
@@ -127,7 +127,7 @@ const shown = rows.length;
               data-type={row.type}
               data-year={row.year}
               data-licence={row.licence}
-              data-source={row.source}
+              data-host={row.host}
               data-institution={row.institution}
               data-availability={row.availability}
               data-text={row.text}
@@ -142,8 +142,8 @@ const shown = rows.length;
           <div class="search__empty-card">
             <p><strong>No results.</strong></p>
             <p class="secondary">
-              Try fewer filters, or a broader term. The catalogue only holds what
-              its sources publish, so an absent record usually means nobody has
+              Try fewer filters, or a broader term. The catalogue holds only what
+              has been published, so an absent record usually means nobody has
               deposited it yet.
             </p>
           </div>
@@ -174,8 +174,8 @@ const shown = rows.length;
 
       const items = Array.from(list.querySelectorAll('li'));
       const pageSize = Math.max(1, parseInt(root.dataset.pageSize || '20', 10) || 20);
-      const FACETS = ['task', 'kind', 'type', 'year', 'licence', 'source', 'institution', 'availability'];
-      const MULTI = new Set(['task', 'source']);
+      const FACETS = ['task', 'kind', 'type', 'year', 'licence', 'host', 'institution', 'availability'];
+      const MULTI = new Set(['task', 'host']);
       // Parameters that filter as one: the Type facet's kinds and their types.
       const groupOf = (facet) => (facet === 'kind' || facet === 'type' ? ['kind', 'type'] : [facet]);
       const GROUPS = [...new Set(FACETS.map((facet) => groupOf(facet).join(' ')))].map((g) => g.split(' '));

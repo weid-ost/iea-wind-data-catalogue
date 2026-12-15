@@ -30,7 +30,7 @@ import {
   localLinksOf,
   otherRelatedIdentifiersOf,
   retractionOf,
-  hostsOf,
+  publishedAtRow,
   resourceKindOf,
   resourceTypeOf,
   sourceLabel,
@@ -43,6 +43,7 @@ import {
   mergeOrigin,
   notCountedRow,
   originOf,
+  publishedAtOrigin,
   readDatesOf,
   sectionOrigin,
   whyRows,
@@ -53,7 +54,7 @@ import { deadLinksFor, readLinkCheck, type DeadLink } from '../lib/state';
 import { organization, organizationTitle } from '../lib/registers';
 import { filterHref } from '../lib/url';
 import { withdrawnTip, pinnedTip } from '../lib/tooltips';
-import { classificationLabel, statusLabel } from '../lib/vocabulary';
+import { classificationLabel, statusLabel, termLabel } from '../lib/vocabulary';
 import { safeHtml, safeLinks } from '../safety.mjs';
 
 interface Props {
@@ -83,8 +84,6 @@ const notes = curatorNotesOf(pkg);
 const authors = authorsOf(pkg);
 const kind = resourceKindOf(pkg);
 const resourceType = resourceTypeOf(pkg);
-// Where the artifact lives, as against which adapter read about it (issue #2).
-const hosts = hostsOf(pkg);
 const access = extra(pkg, 'access_status');
 const embargo = extra(pkg, 'embargo_date');
 const retraction = retractionOf(pkg);
@@ -137,8 +136,8 @@ const uid = pkg.name;
 // all three kinds as equally solid.
 const IDENTITY_KIND: Record<string, string> = {
   doi: 'derived from the DOI, and stable across a retitle',
-  source: "derived from the source system's own id",
-  fragile: 'hashed from title, first author and year — fragile, and liable to split if the source is corrected',
+  source: 'derived from its id at the system that describes it',
+  fragile: 'hashed from title, first author and year — fragile, and liable to split if the title is corrected',
 };
 const identityKind = extra(pkg, 'identity_kind');
 const licenseUnmapped = extra(pkg, 'license_mapped') === 'false';
@@ -166,7 +165,7 @@ const rows: Row[] = [
     value: classificationLabel(resourceType, kind),
     href: resourceType ? filterHref('type', resourceType) : kind && filterHref('kind', kind),
   },
-  { field: 'published_date', label: 'Published', value: formatDate(extra(pkg, 'published_date')) },
+  { field: 'published_date', label: 'Publication date', value: formatDate(extra(pkg, 'published_date')) },
   { field: 'publisher', label: 'Publisher', value: extra(pkg, 'publisher') },
   { field: 'container', label: 'Published in', value: extra(pkg, 'container') },
   // Grey literature — an OSTI report, a laboratory technical note — often has
@@ -175,7 +174,7 @@ const rows: Row[] = [
   { field: 'report_number', label: 'Report number', value: extra(pkg, 'report_number'), mono: true },
   { field: 'version', label: 'Version', value: pkg.version, mono: true },
   { field: 'license_id', label: 'Licence', value: licenseTitleOf(pkg) },
-  // What the source actually said, when the register could not map it: the
+  // The licence as stated, when the register could not map it: the
   // warning above points here. A mapped licence quotes it in its origin note.
   {
     field: 'license_raw',
@@ -218,13 +217,26 @@ const why = sectionOrigin(whyRows(pkg));
 const whySentence = why.rows.length ? undefined : inclusionEvidenceOf(pkg);
 const notCounted = notCountedRow(pkg);
 
-// The catalogue's own bookkeeping, for whoever needs it.
+// Where it is published (#61): each host that holds the work or a copy, the
+// landing page's first. The harvest derives them from every system's links.
+const where: Row[] = [{ ...publishedAtRow(pkg), origin: publishedAtOrigin(pkg) }];
+
+// The catalogue's own bookkeeping, for whoever needs it: how it keys the record,
+// which system's account it shows (#61), and which it has read. The system's
+// own id is left out where it is the DOI, already shown above.
+const describedBy = extra(pkg, 'source_system') && sourceLabel(extra(pkg, 'source_system') as string);
+const sourceId = extra(pkg, 'source_id');
 const technical: Row[] = [
   { label: 'Identity key', value: extra(pkg, 'identity_key'), mono: true },
   { label: 'Identity', value: identityKind && IDENTITY_KIND[identityKind] },
-  { label: 'Harvested from', value: sourceSystemsOf(pkg).map(sourceLabel).join(', ') },
-  { label: 'Source id', value: extra(pkg, 'source_id'), mono: true },
-  { label: 'Source key', value: extra(pkg, 'source_key'), mono: true },
+  { label: termLabel('described-by'), value: describedBy },
+  {
+    label: `Id at ${describedBy || 'that system'}`,
+    value: sourceId !== extra(pkg, 'doi') ? sourceId : undefined,
+    mono: true,
+  },
+  { label: termLabel('change-token'), value: extra(pkg, 'source_key'), mono: true },
+  { label: termLabel('read-from'), items: sourceSystemsOf(pkg).map(sourceLabel) },
   { label: 'First seen', value: formatDate(extra(pkg, 'first_seen')) },
   { label: 'Last confirmed', value: formatDate(extra(pkg, 'last_seen')) },
   ...(notCounted ? [notCounted] : []),
@@ -281,10 +293,10 @@ const technical: Row[] = [
   {licenseUnmapped && (
     <Panel tone="warning" icon="⚠" heading="The stated licence was not recognised" headingLevel="h2">
       <p>
-        The source states a licence this catalogue's register does not know, so
+        The licence stated for this work is not in the catalogue's register, so
         it is recorded as “not specified”. <strong>It has not been assumed to be
-        open.</strong> The exact wording the source used is below; check it
-        before reusing anything here.
+        open.</strong> The exact wording is below; check it before reusing
+        anything here.
       </p>
     </Panel>
   )}
@@ -324,27 +336,17 @@ const technical: Row[] = [
   <section aria-labelledby={`${uid}-where-heading`}>
     <h2 id={`${uid}-where-heading`}>Where it is</h2>
 
-    {/* Published at: where the artifact itself is. #61 replaces this list
-        with its PublishedAt component, here, holding the same links. */}
-    {hosts.length > 0 && (
-      <ul class="record__hosts">
-        {hosts.map((host) => (
-          <li>
-            <a href={host.url} rel="noopener external">{host.label}</a>
-            <span class="record__host-url secondary">{host.url}</span>
-          </li>
-        ))}
-      </ul>
-    )}
+    {/* Published at (#61): where the work itself is, one link per host. */}
+    <MetadataList rows={where} />
 
     {/* Withdrawn records keep their files section *off*. The runbook is
         explicit — "never imply the artifact is downloadable" — and a live
         download list under a withdrawal banner says exactly that
-        (product-e2e-04). The links are not lost: the banner points at the
-        source, and the event history records what was seen and when. */}
+        (product-e2e-04). The links are not lost: the banner points at where
+        it was published, and the event history records what was seen and when. */}
     {resources.length > 0 && !withdrawn && (
       <>
-        <h3 id={`${uid}-files-heading`}>Files at the source</h3>
+        <h3 id={`${uid}-files-heading`}>Files</h3>
         <Origin origin={origin('resources')}>
           <ul class="record__files">
             {resources.map((resource) => (
@@ -363,7 +365,7 @@ const technical: Row[] = [
         <h3 id={`${uid}-files-withdrawn-heading`}>Files as last seen</h3>
         <p class="secondary">
           {resources.length === 1 ? 'One file was' : `${resources.length} files were`}
-          {' '}listed at the source when this record was last confirmed. The record
+          {' '}listed where it was published when this record was last confirmed. The record
           has since been withdrawn upstream, so they are recorded here as history —
           not offered as downloads, and not expected to resolve.
         </p>
@@ -448,22 +450,6 @@ const technical: Row[] = [
     padding: 0 0 0 var(--space-4);
   }
 
-  /* "Published at": the destination named, then the URL itself, quietly. A
-     reader deciding whether to follow a link wants to see where it goes. */
-  .record__hosts {
-    margin: var(--space-2) 0 var(--space-4);
-    padding: 0;
-    list-style: none;
-  }
-
-  .record__hosts li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2);
-    padding-block: var(--space-1);
-  }
-
   /* The catalogue's own bookkeeping: closed until asked for, its heading the
      control, with the site's disclosure glyph turning over when open. */
   .record__technical-summary {
@@ -494,11 +480,5 @@ const technical: Row[] = [
 
   .record__technical > :global(* + *) {
     margin-block-start: var(--space-4);
-  }
-
-  .record__host-url {
-    font-family: var(--font-family-mono);
-    font-size: var(--font-size-caption);
-    overflow-wrap: anywhere;
   }
 </style>

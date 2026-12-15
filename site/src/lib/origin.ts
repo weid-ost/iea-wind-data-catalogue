@@ -322,6 +322,17 @@ export const mergeOrigin = (pkg: CkanPackage): Origin => ({
   correct: reportToCatalogue(pkg, 'merged_into'),
 });
 
+/**
+ * "Published at" (#61): the harvest names each host from the landing page and
+ * the links the systems it reads give for the work (harvest/published.py).
+ */
+export const publishedAtOrigin = (pkg: CkanPackage): Origin => ({
+  kind: 'derived',
+  label: DERIVED(),
+  sentence: "From the work's links at each system the catalogue reads.",
+  correct: reportToCatalogue(pkg, 'published_at'),
+});
+
 /** A curator's note on the record. */
 export const curatorOrigin = (pkg: CkanPackage): Origin => fromProvenance(pkg, 'curator_notes', { extraction_method: 'curator' });
 

@@ -143,7 +143,8 @@ gate and the manual passes audit it directly.
   icon soup; every origin note is a native `<details>` whose summary names the
   origin (beside a section's heading it is announced as the origin of the
   values below, unless one names its own), and "Correct it at …" is a link
-  that says where it goes.
+  that says where it goes; each "Published at"
+  link is named for where it goes.
 
 **Cards and lists**
 

@@ -23,8 +23,7 @@ import {
   plainText,
   resourceKindOf,
   resourceTypeOf,
-  sourceSystemsOf,
-  sourceUrlsOf,
+  publishedAtOf,
   tasksOf,
   truncate,
   yearOf,
@@ -49,10 +48,10 @@ const doi = extra(pkg, 'doi');
 const withdrawn = isWithdrawn(pkg);
 const inferred = inferredFields(pkg);
 // A straight line to the original: the DOI resolves to the publisher, otherwise
-// the first source URL. The <SourceLink> names the destination and puts the
-// upstream URL through the scheme allow-list itself (site-01).
-const source = sourceSystemsOf(pkg)[0];
-const sourceUrl = extra(pkg, 'source_url') ?? sourceUrlsOf(pkg)[0];
+// the first place it is published. The <SourceLink> names the destination and
+// puts the upstream URL through the scheme allow-list itself (site-01).
+const publishedAt = publishedAtOf(pkg)[0];
+const sourceUrl = publishedAt?.url ?? extra(pkg, 'source_url');
 ---
 
 <article class="card">
@@ -88,7 +87,7 @@ const sourceUrl = extra(pkg, 'source_url') ?? sourceUrlsOf(pkg)[0];
 
   {(doi || sourceUrl) && (
     <div class="card__footer">
-      <SourceLink source={source} doi={doi} url={sourceUrl} title={pkg.title} />
+      <SourceLink host={publishedAt?.label} doi={doi} url={sourceUrl} title={pkg.title} />
     </div>
   )}
 </article>

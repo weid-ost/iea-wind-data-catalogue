@@ -14,6 +14,7 @@ import {
   asLabels,
   parentKind,
   resourceKinds,
+  termLabel,
   typeLabel,
 } from './vocabulary';
 
@@ -335,7 +336,7 @@ export function citationFor(pkg: CkanPackage): string {
     .trim();
 }
 
-/** Human label for a source system, used by the source badge and the facet. */
+/** The reader's name for each system the catalogue reads ("Read from", "Described by"). */
 export const SOURCE_LABELS: Record<string, string> = {
   zenodo: 'Zenodo',
   datacite: 'DataCite',
@@ -348,69 +349,11 @@ export const SOURCE_LABELS: Record<string, string> = {
 
 export const sourceLabel = (system: string): string => SOURCE_LABELS[system] ?? system;
 
-/**
- * Hostnames the catalogue can name, for the "Published at" line.
- *
- * `SOURCE_LABELS` above answers a different question — which of our seven
- * adapters read this record — and conflating the two is what made a Zenodo
- * deposit found by reading a Task publication list say "Source: iea-wind.org"
- * with no mention of Zenodo anywhere (issue #2). One is provenance, the other
- * is where the files are; a record page owes the reader both.
- */
-const HOST_LABELS: Record<string, string> = {
-  'zenodo.org': 'Zenodo',
-  'sandbox.zenodo.org': 'Zenodo (sandbox)',
-  'github.com': 'GitHub',
-  'osti.gov': 'OSTI',
-  'www.osti.gov': 'OSTI',
-  'wdh.energy.gov': 'Wind Data Hub',
-  'a2e.energy.gov': 'Wind Data Hub',
-  'iea-wind.org': 'iea-wind.org',
-  'doi.org': 'doi.org',
-  'dx.doi.org': 'doi.org',
-};
-
+/** One place the work is published: a host from the `hosts` register, or a bare hostname. */
 export interface Host {
-  /** "Zenodo", or the bare hostname when the catalogue has no name for it. */
+  host: string;
   label: string;
   url: string;
-  hostname: string;
-}
-
-const hostnameOf = (url: string): string => {
-  try {
-    return new URL(url).hostname.toLowerCase();
-  } catch {
-    return '';
-  }
-};
-
-/**
- * Every distinct place this artifact actually lives, in the order the record
- * lists them, de-duplicated by hostname.
- *
- * This is the link a reader wants: the DOI first when there is one, because it
- * is the citable, persistent route, then each landing page the sources gave us.
- * A record with a Zenodo DOI now says "Published at Zenodo" even when the only
- * system that ever saw it was iea-wind.org.
- */
-export function hostsOf(pkg: CkanPackage): Host[] {
-  const doi = extra(pkg, 'doi');
-  const candidates = [
-    ...(doi ? [`https://doi.org/${doi}`] : []),
-    ...(pkg.url ? [pkg.url] : []),
-    ...(extra(pkg, 'source_url') ? [extra(pkg, 'source_url') as string] : []),
-    ...sourceUrlsOf(pkg),
-  ];
-  const seen = new Set<string>();
-  const hosts: Host[] = [];
-  for (const url of candidates) {
-    const hostname = hostnameOf(url);
-    if (!hostname || seen.has(hostname)) continue;
-    seen.add(hostname);
-    hosts.push({ label: HOST_LABELS[hostname] ?? hostname.replace(/^www\./, ''), url, hostname });
-  }
-  return hosts;
 }
 
 /** The catalogue's own repository: its code, its annotations and its issue forms. */
@@ -506,6 +449,24 @@ export function reportIssueUrl(pkg: CkanPackage, problem: Problem): { href: stri
   const page = statedAt(pkg, system);
   return page ? { href: page, label: authorityLabel(system) } : undefined;
 }
+
+/**
+ * Where the work is published (`extras.published_at`, #61): each host that
+ * holds it or a copy, named and linked, the landing page's first. The harvest
+ * derives and names them (harvest/published.py); the site only reads them.
+ */
+export const publishedAtOf = (pkg: CkanPackage): Host[] => jsonExtra<Host[]>(pkg, 'published_at', []);
+
+/**
+ * The record page's "Published at" row: each host by name, linked to the work
+ * there. With no host it has no values, so the row is left out, as every
+ * empty row is.
+ */
+export const publishedAtRow = (pkg: CkanPackage) => ({
+  field: 'published_at',
+  label: termLabel('published-at'),
+  items: publishedAtOf(pkg).map((host) => ({ value: host.label, href: host.url, external: true })),
+});
 
 /**
  * The availability value a filter uses (the shared `availability=` facet). It

@@ -41,8 +41,8 @@ SITE = config.repo_root() / "site"
 
 pytestmark = pytest.mark.skipif(not SITE.exists(), reason="site/ is not in this checkout")
 
-#: ADR-0040 §2, as amended by #57 (the set was ADR-0023 §3's, now superseded).
-FACETS = ("task", "type", "year", "licence", "source", "institution", "availability")
+#: ADR-0040 §2, as amended by #57 and #61 (the set was ADR-0023 §3's, now superseded).
+FACETS = ("task", "type", "year", "licence", "host", "institution", "availability")
 
 
 def read(*parts: str) -> str:
@@ -555,3 +555,96 @@ class TestAZenodoDepositIsOneRecord:
         assert "'alias_dois'" in gate
         assert "r-14-many-versions.json" in gate
         assert "B.10" in gate and "'merged_into'" in gate
+
+
+class TestPublishedAt:
+    """"Source" named the adapter that read a record; the reader asked where the
+    work is (#61, #2). The site reads `extras.published_at` and guesses nothing."""
+
+    def test_the_facet_is_published_at_by_host(self) -> None:
+        facets = read("src", "lib", "facets.ts")
+        assert "legend: 'Published at'" in facets
+        assert "publishedAtOf(e.pkg).map((h) => h.host)" in facets
+        assert "legend: 'Source'" not in facets
+        island = read("src", "components", "SearchIsland.astro")
+        assert "data-host={row.host}" in island and "data-source" not in island
+
+    def test_the_record_page_shows_published_at_and_no_source_badge(self) -> None:
+        assert not (SITE / "src" / "components" / "SourceBadge.astro").exists()
+        detail = read("src", "components", "RecordDetail.astro")
+        assert "publishedAtRow(pkg)" in detail
+        assert "Harvested from" not in detail
+        assert "label: 'Source id'" not in detail and "label: 'Source key'" not in detail
+
+    def test_no_host_is_guessed_from_a_url_in_the_site(self) -> None:
+        record = read("src", "lib", "record.ts")
+        assert "HOST_LABELS" not in record and "hostsOf" not in record
+        assert "SOURCE_LABEL" not in read("src", "components", "SourceLink.astro")
+
+    def test_about_shows_the_five_steps_each_linking_a_definition(self) -> None:
+        about = read("src", "pages", "about.astro")
+        assert "<StepDiagram steps={HOW_IT_WORKS}" in about
+        assert 'id={`def-${term.name}`}' in about
+        steps = read("src", "lib", "how-it-works.ts")
+        names = re.findall(r"name: '(\w+)'", steps)
+        assert names == ["Find", "Describe", "Decide", "Classify", "Show"]
+        assert steps.count("href: about(") >= 5
+
+    def test_the_run_table_says_read_from(self) -> None:
+        about = read("src", "pages", "about.astro")
+        assert '<th scope="col">System</th>' in about
+        assert '<th scope="col">Source</th>' not in about
+
+
+class TestTheRecordPageSaysItOnce:
+    """The verbosity review of #61: one row instead of a section, bookkeeping
+    folded, badges that name the system, and no "the source" left undefined."""
+
+    def test_published_at_is_a_metadata_row_that_opens_where_it_is(self) -> None:
+        # #60 gave the record page a "Where it is" section; the merge put #61's
+        # row at its head, as one MetadataList row like every other value.
+        detail = read("src", "components", "RecordDetail.astro")
+        assert "publishedAtRow(pkg)" in detail
+        heading = detail.index("Where it is</h2>")
+        assert heading < detail.index("<MetadataList rows={where} />") < detail.index("Files</h3>")
+        assert not (SITE / "src" / "components" / "PublishedAt.astro").exists()
+
+    def test_the_catalogue_record_is_folded_with_defined_labels(self) -> None:
+        detail = read("src", "components", "RecordDetail.astro")
+        assert "Technical details</h2>" in detail and "<details class=\"record__technical\">" in detail
+        assert "Its id there" not in detail
+        for term in ("read-from", "described-by", "change-token"):
+            assert f"termLabel('{term}')" in detail
+        assert "change token" not in read("src", "components", "EventHistory.astro")
+
+    def test_the_files_section_has_no_explainer(self) -> None:
+        assert "never mirrors" not in read("src", "components", "RecordDetail.astro")
+
+    def test_an_api_origin_names_its_system(self) -> None:
+        # #60 replaced the provenance badge with an origin note, whose label is
+        # the authority's name.
+        assert not (SITE / "src" / "components" / "ProvenanceBadge.astro").exists()
+        assert "const names = systems.map(authorityLabel);" in read("src", "lib", "origin.ts")
+
+    def test_a_card_link_does_not_repeat_its_host(self) -> None:
+        link = read("src", "components", "SourceLink.astro")
+        assert "address.replace(/^[^/]+\\/?/, '')" in link
+
+    def test_about_does_not_repeat_the_steps(self) -> None:
+        about = read("src", "pages", "about.astro")
+        assert "<h2>What it does</h2>" not in about
+        assert "in five steps" not in about
+
+    def test_no_definition_says_the_source(self) -> None:
+        import yaml
+
+        vocab = yaml.safe_load((config.repo_root() / "vocabulary.yaml").read_text(encoding="utf-8"))
+        names = {t["name"] for t in vocab["terms"]}
+        assert {"published-at", "described-by", "listed-by", "read-from", "change-token"} <= names
+        for section in ("resource_types", "access_statuses", "terms"):
+            for entry in vocab[section]:
+                definition = entry.get("definition", "")
+                assert not re.search(r"\b(the|a|no) source\b", definition, re.I), entry["name"]
+        for name in ("WithdrawnBanner", "LinkRotNote", "RetractionFlag"):
+            assert "the source" not in read("src", "components", f"{name}.astro").split("---")[-1].lower()
+

@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Panel from '../components/Panel.astro';
 import ReadState from '../components/ReadState.astro';
+import StepDiagram from '../components/StepDiagram.astro';
+import { HOW_IT_WORKS } from '../lib/how-it-works';
 import { withBase } from '../lib/url';
 import { READ_STATES, readLastRun, freshness, sourceStatuses } from '../lib/state';
 import { formatDate, sourceLabel } from '../lib/record';
@@ -56,22 +58,21 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
       it finds.
     </p>
 
-    <h2>What it does</h2>
+    <StepDiagram steps={HOW_IT_WORKS} label="How the catalogue works" />
+
     <p>
-      A scheduled job reads Zenodo, DataCite, Crossref, GitHub, OSTI and
-      iea-wind.org, and writes what it finds into an append-only event log. The
-      Wind Data Hub's listing needs a credential the catalogue does not have, so
-      it is not read. The records you see are derived from that log and
-      regenerated from it; delete them and they come back byte for byte.
+      Each run writes what it finds to an append-only log, and every record is
+      regenerated from it. The Wind Data Hub's listing needs a credential the
+      catalogue does not have, so it is not read.
     </p>
 
     <h2>What it will not do</h2>
     <ul>
       <li>
-        <strong>It never edits a source.</strong> If a Zenodo record has a typo'd
-        title, then a typo'd title is what Zenodo says, and the fix belongs at
-        Zenodo — where the author can make it and every other consumer benefits.
-        Every value on a record links to where it can be corrected.
+        <strong>It never edits a description.</strong> If a Zenodo record has a
+        typo'd title, then a typo'd title is what Zenodo says, and the fix belongs
+        at Zenodo — where the author can make it and every other consumer
+        benefits. Every value on a record links to where it can be corrected.
       </li>
       <li>
         <strong>It never accepts an identifier from a model.</strong> Where a
@@ -155,7 +156,7 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
     <h3 id="definitions-type">Type</h3>
     <p>
       Each <strong>type</strong> belongs to one <strong>kind</strong>, the
-      headings below. Both come from what the source already published:
+      headings below. Both come from what was already published:
       Zenodo's resource type and subtype, OSTI's product type, Crossref's type,
       DataCite's resource type, and the IEA Wind publication types, which
       appear only in a document's title.
@@ -197,10 +198,10 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
       What stands between you and the files. The catalogue takes it from the
       strongest evidence a record carries: what the repository that holds the
       work states, then what its DOI registry states, then an open licence
-      stated for the work, then a curator, where no source says anything.
+      stated for the work, then a curator, where nothing else says anything.
       Every record says which, in a sentence beside its availability. The
       catalogue never implies a download that needs an account, never assumes
-      access no source has stated, and never infers that a work is restricted.
+      access nothing has stated, and never infers that a work is restricted.
     </p>
     <dl class="defs__list">
       {accessStatuses.map((status) => (
@@ -215,7 +216,7 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
     <dl class="defs__list">
       {recordTerms.map((term) => (
         <>
-          <dt>{term.label}</dt>
+          <dt id={`def-${term.name}`}>{term.label}</dt>
           <dd>{term.definition}</dd>
         </>
       ))}
@@ -225,7 +226,7 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
     <dl class="defs__list">
       {statusTerms.map((term) => (
         <>
-          <dt>{term.label}</dt>
+          <dt id={`def-${term.name}`}>{term.label}</dt>
           <dd>{term.definition}</dd>
         </>
       ))}
@@ -269,9 +270,9 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
         </p>
         {sources.length > 0 && (
           <table class="sources scroll-x">
-            <caption class="visually-hidden">Per-source result of the last harvest</caption>
+            <caption class="visually-hidden">What the last harvest read from each system</caption>
             <thead>
-              <tr><th scope="col">Source</th><th scope="col">Seen</th><th scope="col">Changed</th><th scope="col">Read</th></tr>
+              <tr><th scope="col">System</th><th scope="col">Seen</th><th scope="col">Changed</th><th scope="col">Read</th></tr>
             </thead>
             <tbody>
               {sources.map(([name, result]) => (

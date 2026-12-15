@@ -963,6 +963,7 @@ run in which nothing changed produces no diff in `data/records/`.
     { "key": "license_raw", "value": "cc-by-4.0" },
     { "key": "lifecycle_state", "value": "active" },
     { "key": "provenance", "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}" },
+    { "key": "published_at", "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://sandbox.zenodo.org/records/1234567\"}]" },   // where it is (#61)
     { "key": "published_date", "value": "2024-06-01" },
     { "key": "publisher", "value": "Zenodo" },
     { "key": "resource_kind", "value": "dataset" },              // the coarse facet
@@ -1130,11 +1131,32 @@ Task 43 Zenodo community; on the Task 43 publications page.").
   `{"extraction_method": "api", "source_system": "ieawind", "listing": <the
   listing's URL>, "listed_as": <IEA Wind's words>}`: the listing is named.
 
-`extras.source_system` names the system that describes the record, the one
-whose title it shows, and `extras.source_id` and `extras.source_key` are that
-system's own id and change token (§5). `extras.source_systems` lists every
-system that describes it. The site's Source facet reads them until #61
-replaces the facet with "Published at".
+`extras.source_system` names the system that describes the record ("Described
+by"): the one whose title it shows, and `extras.source_id` and
+`extras.source_key` are that system's own id and change token (§5), so the
+three name one system's account, which a CKAN harvester can fetch again.
+`extras.source_systems` lists every system that has read it ("Read from").
+The record page folds these under "Technical details", names the id "Id at
+<system>" and leaves it out where it is the DOI; the change token is shown
+there, not under every event. None
+of them says where the work is: that is `extras.published_at` (below, #61).
+
+### Published at (#61, ADR-0040 §6 as amended)
+
+`extras.published_at` is a JSON list of `{host, label, url}`, one per place
+that holds the work or a copy of it: the repository, or the journal's site for
+an article. `harvest/published.py` derives it at materialise time from what
+each system states, best first: every system's `url` and `source_urls`, the
+work's landing page (`source_url`) leading, then in `sources.yaml` precedence.
+Not hosts: doi.org (a resolver), and the pages a system records as listing the
+work (`extra.cited_on`, `extra.listed_on`, and every page of an iea-wind.org
+DOI block written before `cited_on`), which are claims, not places. `host` is
+the name of the `hosts` entry in `vocabulary.yaml` whose `hostnames` the URL's
+hostname is, or is a subdomain of (the longest match), and `label` its name. A
+host the register does not name has its bare hostname as `host`, and as
+`label` the publisher the record states when a DOI registry gave the URL (the
+journal's site), else the hostname. Name such a host in the register when a
+record shows its hostname. Fixture `x-61`.
 
 `owner_org`, which `harvest/institutions.py` matches against
 `organizations.yaml`, has `{"extraction_method": "pattern", "basis": <what it
@@ -1443,6 +1465,7 @@ const records = defineCollection({
 | notices | `data/state/last-run.json` → `notices` | the curator's short monthly read |
 | tasks | `groups.yaml` | task chips, task pages, facet labels |
 | institutions | `organizations.yaml` | institution facet |
+| hosts | `extras.published_at`, named in the harvest by `vocabulary.yaml` → `hosts` | the Published at facet and row; the site names no host itself |
 | dead links | `data/state/link-check.json` → `dead_by_record` | optional "source link unreachable" note. **Never** in the record: HTTP status would churn byte-stable records |
 | merge proposals | `data/state/merge-proposals.json` | curator review queue; not rendered publicly |
 
@@ -1457,7 +1480,7 @@ an "Also catalogued as" row (found by following `merged_into` the other way;
 its page here, so neither repeats it as a same-work related identifier
 (`IsIdenticalTo`, a version relation), nor lists the link the merge wrote to the
 other's landing page ("Catalogued as …", "Also catalogued as …" in
-`extras.local_links`) beside the source badges (check-render B.10).
+`extras.local_links`) under "Links" (check-render B.10).
 
 Per-record rendering notes:
 
@@ -1488,7 +1511,10 @@ Per-record rendering notes:
   `vocabulary.yaml` (`unknown` reads "Not stated"), with `extras.access_basis`
   as its origin note and in the availability badge's tooltip on a card. Never
   imply a download that requires an account or is embargoed.
-* `extras.source_urls` → "Where it is", with the DOI and landing pages.
+* `extras.published_at` → the catalogue's "Published at" facet, which counts a
+  record under each of its hosts, the "Published at" row that opens the record
+  page's "Where it is", and the host a card's link names when the record has
+  no DOI.
 * `extras.iea_task` → task chips; resolve display names from `groups.yaml`.
 * `extras.alias_dois` → the record's Version DOIs, under its DOI, once: in
   full up to ten, folded behind "Show all N" past that, searchable, and not
@@ -1503,10 +1529,10 @@ Per-record rendering notes:
   kinds. A kind's generic type ("Dataset", "Report (unspecified)") stands
   without the bracket. A type the vocabulary does not define shows its raw
   value under its stored kind (fixture `r-15`).
-* The facets are task, type (grouped by kind), year, licence, source system,
-  institution and availability. The search island filters the embedded listing
-  client-side from `data-*` attributes on each listed record; the query
-  parameters are `task`, `kind`, `type`, `year`, `licence`, `source`,
+* The facets are task, type (grouped by kind), year, licence, Published at
+  (`host`), institution and availability. The search island filters the
+  embedded listing client-side from `data-*` attributes on each listed record;
+  the query parameters are `task`, `kind`, `type`, `year`, `licence`, `host`,
   `institution`, `availability`, `q` and `page`, and `kind` and `type` filter
   as one (a record matches when either is checked). There is no search index.
 * `/dev/components` is `noindex`.
