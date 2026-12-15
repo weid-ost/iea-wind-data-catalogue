@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 31\",\"provenance\":\"pattern\",\"task\":\"task-31\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3332645\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3332645\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-09-08T15:29:13Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/3332646\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “in the frame of the IEA-Wind Task 31”\",\"provenance\":\"pattern\",\"task\":\"task-31\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3332645\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3332645\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-09-08T15:29:13Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/3332646\"}]"
     },
     {
       "key": "doi",
@@ -46,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its DataCite record names Task 31; its DataCite record mentions “IEA Wind Task”."
+      "value": "Its description says “in the frame of the IEA-Wind Task 31”; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",

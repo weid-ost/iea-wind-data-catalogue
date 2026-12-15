@@ -60,6 +60,25 @@ class TestMatchingAgainstTheRegister:
         assert match_organization("National Renewable Energy Laboratory (NREL)") == "nrel"
 
 
+class TestATaskOrganisationIsIEAWind:
+    """#66: the Task GitHub organisations' logins have no separator an alias finds."""
+
+    @pytest.mark.parametrize(
+        "login",
+        ["IEAWindTask37", "IEAWindTask44", "IEAWindTask48", "IEAWindTask49", "IEAWindTask50",
+         "IEAWindTask52", "IEAWind-Task19", "IEA-Task-43", "IEA-Wind-Task-32", "IEAWindSystems"],
+    )
+    def test_every_task_login_is_iea_wind(self, login: str) -> None:
+        assert match_organization(login) == "iea-wind"
+
+    @pytest.mark.parametrize("login", ["IEA-PVPS-Task13", "IEAWindTask37-fork", "notIEAWindTask37"])
+    def test_the_rule_matches_the_whole_login(self, login: str) -> None:
+        assert match_organization(login) is None
+
+    def test_the_github_owner_signal_uses_the_rule(self) -> None:
+        assert infer_owner_org({"extra": {"github_owner": "IEAWindTask50"}}) == ("iea-wind", "github-owner")
+
+
 class TestTheSignalOrder:
     def test_a_stated_owner_org_is_taken_as_stated(self) -> None:
         assert infer_owner_org({"owner_org": "dtu"}) == ("dtu", "stated")

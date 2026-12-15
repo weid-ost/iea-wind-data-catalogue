@@ -13,6 +13,20 @@ tags: [scope, inclusion, provenance, harvest]
 
 ## Status
 
+> **Amended 2026-12-15 (#66): a description that says where the work was done
+> is a claim, and the completed Tasks are known.** §3 as amended by #59 read a
+> Task only from a work's title, keywords and publisher, because a description
+> names the Tasks whose results a work uses as often as the Task it came from.
+> That left works whose description alone says so ("developed in the context of
+> the IEA TCP Wind Task 53") with no Task. A description now counts where the
+> words right before the Task's name say the work was done in or for it ("a
+> contribution to", "as part of", "within", "in the framework of", "carried out
+> in" and close variants); a bare mention ("uses the IEA Wind Task 37 reference
+> turbine") still does not. The matcher reads Roman numerals ("Task XXIII"), and
+> `groups.yaml` holds every completed Task iea-wind.org lists, so a claim for
+> Task 14, 18, 23 or 24 is no longer dropped as unknown. On 15 December 2026, 57
+> of 371 listed records have no Task, against 63 before. See §3.
+
 > **Amended 2026-12-15 (#60, #10): the claims are shown, linked, under each
 > Task, and every route is named in the reader's words.** §3's claims reached
 > the page as one sentence and one "Check it" link. The record page's "Why
@@ -184,9 +198,11 @@ it, read by one matcher and checked against `groups.yaml`; one for a Task a
 source stated with no route to explain it; one per annotation that adds a Task;
 and one per citation. `direct` now reads "an attributing route, or a claim for
 an IEA Wind Task". `iea_task` and the groups are the Tasks with a claim, so a
-Task chip can always show its evidence. A Task named only in a description is
-not a claim: descriptions name the Tasks whose results a work uses as often as
-the Task it came from.
+Task chip can always show its evidence. A Task named in a description is a
+claim only where the description says the work was done in or for it ("a
+contribution to", "as part of", "within", "in the framework of" IEA Wind Task
+N, amended by #66): descriptions name the Tasks whose results a work uses as
+often as the Task it came from, so a bare mention is not one.
 
 Citation edges come from Crossref reference lists — `reference` is now in
 `SELECT_FIELDS`, having been deliberately excluded as bulky and useless right up

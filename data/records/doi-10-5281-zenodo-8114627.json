@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its publisher names Task 48\",\"provenance\":\"pattern\",\"task\":\"task-48\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8114627\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8114627\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-09-08T15:30:51Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/10959930\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its publisher names Task 48\",\"provenance\":\"pattern\",\"task\":\"task-48\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8114627\"},{\"basis\":\"direct\",\"label\":\"Its description says “falls under the IEA Wind Task 48”\",\"provenance\":\"pattern\",\"task\":\"task-48\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8114627\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8114627\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-09-08T15:30:51Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/10959930\"}]"
     },
     {
       "key": "doi",
@@ -46,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its publisher names Task 48; its DataCite record mentions “IEA Wind Task”."
+      "value": "Its publisher names Task 48; its description says “falls under the IEA Wind Task 48”; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",

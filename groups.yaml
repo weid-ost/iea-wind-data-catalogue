@@ -9,9 +9,21 @@
 # number, sometimes in the same sentence, and both must resolve to one group.
 # Resolve through harvest.config.canonical_group(); never string-match.
 #
-# Task titles and URLs marked "verified" were read from iea-wind.org on
-# 2026-08-31. Completed tasks predating that navigation are marked
-# `unverified: true` and carry no URL rather than a guessed one.
+# The fields of a group:
+#   name              the group's CKAN slug, "task-N", the number IEA Wind gives it
+#   title             "Task N — <the name IEA Wind gives the Task>"
+#   url               the Task's page at iea-wind.org, only where one answered
+#   state             `active` for a running Task, `completed` for one that has
+#                     finished; a completed Task keeps its group, so its work
+#                     keeps its Task
+#   unverified        true where the title is not one iea-wind.org gives
+#   zenodo_community  the Task's Zenodo community, where it has one
+#   github_orgs       the Task's GitHub organisations, where it has them
+#   aliases           every other string that means this Task (above)
+#
+# Current Tasks were read from the iea-wind.org navigation on 2026-08-31, and
+# the completed ones from its Task directory on 2026-12-15. No URL is guessed:
+# a Task page's slug is not always its number (Task 65 is /task11/).
 
 version: 1
 
@@ -24,24 +36,6 @@ groups:
     url: "https://iea-wind.org/task25-63/"
     state: active
     aliases: ["task-63", "task 25", "task 63", "task 25/63", "twenty-five"]
-
-  - name: task-31
-    title: "Task 31 — Wakebench: Benchmarking of Wind Farm Flow Models"
-    state: completed
-    zenodo_community: "wakebench"
-    aliases: ["task 31", "wakebench"]
-
-  - name: task-32
-    title: "Task 32 — Wind Lidar Systems for Wind Energy Deployment"
-    state: completed
-    zenodo_community: "ieawindtask32"
-    aliases: ["task 32", "wind lidar"]
-
-  - name: task-37
-    title: "Task 37 — Wind Energy Systems Engineering: Integrated RD&D"
-    state: completed
-    github_orgs: ["IEAWindSystems", "IEAWindTask37"]
-    aliases: ["task 37", "systems engineering"]
 
   - name: task-41
     title: "Task 41 — Enabling Wind to Contribute to a Distributed Energy Future"
@@ -113,12 +107,6 @@ groups:
     zenodo_community: "ieawindtask51_austria"
     aliases: ["task 51", "forecasting"]
 
-  - name: task-52
-    title: "Task 52 — Large-scale Deployment of Wind Lidar"
-    url: "https://iea-wind.org/task52/"
-    state: active
-    zenodo_community: "ieawindtask52"
-    aliases: ["task 52", "large-scale wind lidar", "lidar ontology"]
 
   - name: task-53
     title: "Task 53 — Wind Energy Economics"
@@ -188,6 +176,14 @@ groups:
     state: active
     aliases: ["task 62", "social science"]
 
+  - name: task-64
+    title: "Task 64 — RESONATE: Research on Emissions, Sound, Noise, Acoustics, Transmission & Community Experiences"
+    # Verified from https://iea-wind.org/task-64/ and the Task directory on
+    # 2026-12-15.
+    url: "https://iea-wind.org/task-64/"
+    state: active
+    aliases: ["task 64", "resonate"]
+
   - name: task-65
     title: "Task 65 — Wind SCOUT"
     # Served from https://iea-wind.org/task11/ — the URL slug is NOT the task
@@ -207,84 +203,219 @@ groups:
     github_orgs: ["iea-wind-digitalisation"]
     aliases: ["task 66"]
 
-  # --- completed tasks, retained for attribution of historical output ------
-  # Titles here are from institutional memory rather than a live page. Marked
-  # unverified so a later pass can confirm or correct them without guessing
-  # which entries were checked.
+  # --- completed tasks --------------------------------------------------------
+  # Every Task iea-wind.org's Task directory (https://iea-wind.org/task-directory/,
+  # "Completed tasks") listed on 2026-12-15, under the name it gives there, with
+  # its Task page where the directory links one (each answered on 2026-12-15).
+  # Retained so a work from a Task that has finished keeps its Task (#66). Two
+  # entries the directory lists are not groups of their own: Task 19 and Task 34
+  # were renumbered as Tasks 54 and 59 (aliases above). Task 10 is not listed.
+
+  - name: task-1
+    title: "Task 1 — Environmental and Meteorological Aspects of Wind Energy Conversion Systems"
+    state: completed
+    aliases: ["task 1"]
+
+  - name: task-2
+    title: "Task 2 — Evaluation of Wind Models for Wind Energy Siting"
+    state: completed
+    aliases: ["task 2"]
+
+  - name: task-3
+    title: "Task 3 — Integration of Wind Power into National Electricity Supply Systems"
+    state: completed
+    aliases: ["task 3"]
+
+  - name: task-4
+    title: "Task 4 — Investigation of Rotor Stressing and Smoothness of Operation of large-Scale Wind Energy Conversion Systems"
+    state: completed
+    aliases: ["task 4"]
+
+  - name: task-5
+    title: "Task 5 — Study of Wake Effects Behind Single Turbines and in Wind Turbine Parks"
+    state: completed
+    aliases: ["task 5"]
+
+  - name: task-6
+    title: "Task 6 — Study of Local Flow at Potential WECS Hill Sites"
+    state: completed
+    aliases: ["task 6"]
+
+  - name: task-7
+    title: "Task 7 — Study of Offshore WECS"
+    state: completed
+    aliases: ["task 7"]
+
+  - name: task-8
+    title: "Task 8 — Study of Decentralized Applications for Wind Energy"
+    state: completed
+    aliases: ["task 8"]
+
+  - name: task-9
+    title: "Task 9 — Intensified Study of Wind Turbine Wake Effects"
+    state: completed
+    aliases: ["task 9"]
 
   - name: task-11
     title: "Task 11 — Base Technology Information Exchange"
     state: completed
-    unverified: true
+    # Continued as Task 65 Wind SCOUT: a successor, not a renumbering.
     aliases: ["task 11"]
+
+  - name: task-12
+    title: "Task 12 — Universal Wind Turbine for Experiments (UNIWEX)"
+    state: completed
+    aliases: ["task 12", "uniwex"]
+
+  - name: task-13
+    title: "Task 13 — Cooperation in the Development of Large-Scale Wind Systems"
+    state: completed
+    aliases: ["task 13"]
+
+  - name: task-14
+    title: "Task 14 — Field Rotor Aerodynamics"
+    state: completed
+    aliases: ["task 14"]
+
+  - name: task-15
+    title: "Task 15 — Annual Review of Progress in the Implementation of Wind Energy by the Member Countries of the IEA"
+    state: completed
+    aliases: ["task 15"]
+
+  - name: task-16
+    title: "Task 16 — Wind Turbine Round Robin Test Program"
+    state: completed
+    aliases: ["task 16"]
+
+  - name: task-17
+    title: "Task 17 — Data Base on Wind Characteristics"
+    state: completed
+    aliases: ["task 17"]
+
+  - name: task-18
+    title: "Task 18 — Enhanced Field Rotor Aerodynamics Database (EFRAD)"
+    state: completed
+    aliases: ["task 18", "efrad"]
+
+  - name: task-20
+    title: "Task 20 — HAWT Aerodynamics and Models from Wind Tunnel Measurements"
+    state: completed
+    aliases: ["task 20"]
+
+  - name: task-21
+    title: "Task 21 — Dynamic Models of Wind Farms for Power System Studies"
+    state: completed
+    aliases: ["task 21"]
+
+  - name: task-22
+    title: "Task 22 — Wind Energy Market Acceleration"
+    state: completed
+    aliases: ["task 22"]
+
+  - name: task-23
+    title: "Task 23 — Offshore Wind Technology and Deployment"
+    state: completed
+    aliases: ["task 23"]
+
+  - name: task-24
+    title: "Task 24 — Integration of Wind and Hydropower Systems"
+    state: completed
+    aliases: ["task 24"]
 
   - name: task-26
     title: "Task 26 — Cost of Wind Energy"
+    url: "https://iea-wind.org/task26/"
     state: completed
-    unverified: true
     aliases: ["task 26", "cost of wind energy"]
 
   - name: task-27
     title: "Task 27 — Small Wind Turbines in High Turbulence Sites"
+    url: "https://iea-wind.org/task27/"
     state: completed
-    unverified: true
     aliases: ["task 27", "small wind turbines"]
 
   - name: task-28
     title: "Task 28 — Social Acceptance of Wind Energy Projects"
+    url: "https://iea-wind.org/task28/"
     state: completed
-    unverified: true
     aliases: ["task 28", "social acceptance"]
 
   - name: task-29
-    title: "Task 29 — Analysis of Aerodynamic Measurements (MexNext)"
+    title: "Task 29 — Mexnext III: Analysis of Wind Tunnel Measurements and Improvements of Aerodynamic Models"
+    url: "https://iea-wind.org/task29/"
     state: completed
-    unverified: true
     aliases: ["task 29", "mexnext"]
 
   - name: task-30
-    title: "Task 30 — Offshore Code Comparison Collaboration Continued (OC5/OC6)"
+    title: "Task 30 — Offshore Code Comparison Collaboration, Continued, with Correlation (OC5)"
+    url: "https://iea-wind.org/task30/"
     state: completed
-    unverified: true
     aliases: ["task 30", "oc4", "oc5", "oc6"]
 
-  - name: task-33
-    title: "Task 33 — Reliability Data: Standardising Collection and Assessment"
+  - name: task-31
+    title: "Task 31 — Wakebench: International Wind farm Flow Modelling and Evaluation Framework"
+    url: "https://iea-wind.org/task31/"
     state: completed
-    unverified: true
+    zenodo_community: "wakebench"
+    aliases: ["task 31", "wakebench"]
+
+  - name: task-32
+    title: "Task 32 — LIDAR: Wind Lidar Systems for Wind Energy Deployment"
+    url: "https://iea-wind.org/task32/"
+    state: completed
+    zenodo_community: "ieawindtask32"
+    aliases: ["task 32", "wind lidar"]
+
+  - name: task-33
+    title: "Task 33 — Reliability Data: Standardizing Wind Turbines Data Collection"
+    state: completed
     aliases: ["task 33", "reliability data"]
 
   - name: task-35
-    title: "Task 35 — Full-Size, Ground Testing of Wind Turbines and Components"
+    title: "Task 35 — Full-Size Ground Testing for Wind Turbines and their Components"
     state: completed
-    unverified: true
     aliases: ["task 35", "ground testing"]
 
   - name: task-36
     title: "Task 36 — Forecasting for Wind Energy"
+    url: "https://iea-wind.org/task36/"
     state: completed
-    unverified: true
     # NOT aliased to task-51: Task 51 is a successor with a different scope,
     # not a renumbering. Only 19->54 and 34->59 are renumberings.
     aliases: ["task 36"]
 
+  - name: task-37
+    title: "Task 37 — Wind Energy Systems Engineering"
+    url: "https://iea-wind.org/task37/"
+    state: completed
+    github_orgs: ["IEAWindSystems", "IEAWindTask37"]
+    aliases: ["task 37", "systems engineering"]
+
   - name: task-38
     title: "Task 38 — Hybrid Power Plants (scoping)"
     state: completed
+    # Not in iea-wind.org's directory: the title is from institutional memory.
     unverified: true
     aliases: ["task 38"]
 
   - name: task-39
     title: "Task 39 — Quiet Wind Turbine Technology"
+    url: "https://iea-wind.org/task39/"
     state: completed
-    unverified: true
     aliases: ["task 39", "quiet wind turbine"]
 
   - name: task-40
-    title: "Task 40 — Downwind Turbine Technologies"
+    title: "Task 40 — Downwind Turbine Technology"
+    url: "https://iea-wind.org/task40/"
     state: completed
-    unverified: true
     aliases: ["task 40", "downwind turbines"]
+
+  - name: task-52
+    title: "Task 52 — Large-Scale Deployment of Wind Lidar"
+    url: "https://iea-wind.org/task52/"
+    state: completed
+    zenodo_community: "ieawindtask52"
+    aliases: ["task 52", "large-scale wind lidar", "lidar ontology"]
 
   # --- non-task grouping ---------------------------------------------------
 

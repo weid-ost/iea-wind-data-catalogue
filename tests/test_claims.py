@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 from harvest import config
-from harvest.claims import collect, known_tasks, named_tasks, render_evidence
+from harvest.claims import collect, contributed_tasks, known_tasks, named_tasks, render_evidence, task_number
 from harvest.events import record_scrape, resolve
 
 REPO = Path(__file__).resolve().parent.parent
@@ -73,8 +73,8 @@ class TestOneTaskNameMatcher:
 
     def test_an_unknown_task_is_dropped_not_guessed(self) -> None:
         """scrape-02: a group groups.yaml does not know fails the CKAN gate."""
-        assert named_tasks("IEA Wind Task 23") == ["task-23"]
-        assert known_tasks(named_tasks("IEA Wind Task 23")) == []
+        assert named_tasks("IEA Wind Task 777") == ["task-777"]
+        assert known_tasks(named_tasks("IEA Wind Task 777")) == []
 
     def test_first_mention_order_is_kept_and_repeats_dropped(self) -> None:
         assert named_tasks("IEA Wind Task 43 and IEA Wind Task 25 and IEA Wind Task 43") == [
@@ -136,10 +136,11 @@ class TestTasksFromTheWorksOwnMetadata:
         assert record["basis"] == "direct"
         assert record["evidence"] == "Its keywords name Task 47."
 
-    def test_an_unknown_task_gives_no_task_and_no_claim(self, records: dict[str, dict]) -> None:
+    def test_a_completed_task_is_carried_with_its_claim(self, records: dict[str, dict]) -> None:
+        """Task 23 finished in 2011; until #66 groups.yaml did not know it."""
         record = records["doi-10-13140-2-1-3576-5768"]
-        assert record["tasks"] == [] and record["groups"] == []
-        assert not any(claim.get("task") for claim in record["claims"])
+        assert record["tasks"] == ["task-23"] and record["groups"] == ["task-23"]
+        assert [claim["label"] for claim in record["claims"] if claim.get("task")] == ["Its title names Task 23"]
 
 
 class TestTheTaskProvenanceFollowsTheClaims:
@@ -165,8 +166,13 @@ class TestTheTaskProvenanceFollowsTheClaims:
     ) -> None:
         assert records[name]["task_provenance"] == {"extraction_method": "pattern"}
 
-    def test_no_task_shown_means_no_task_provenance(self, records: dict[str, dict]) -> None:
-        assert records["doi-10-13140-2-1-3576-5768"]["task_provenance"] is None
+    def test_no_task_shown_means_no_task_provenance(self, tmp_path: Path) -> None:
+        _, raw = cross.load("x-46-tasks-from-descriptions")
+        root = cross.build_root(tmp_path)
+        cross.replay(raw, root)
+        package = cross.materialised(root)["doi-10-48550-arxiv-2610-35975"]
+        extras = {extra["key"]: extra["value"] for extra in package["extras"]}
+        assert "iea_task" not in json.loads(extras["provenance"])
 
     def test_a_stated_union_stands_when_every_task_was_stated(self) -> None:
         from harvest.materialize import task_provenance
@@ -405,6 +411,191 @@ class TestEveryRouteSpeaksToTheReader:
                 if any(code in claim["label"] for code in ("Found through", "Found by the", "|", "query:")):
                     codes.append((path.stem, claim["label"]))
         assert codes == []
+
+
+class TestRomanNumerals:
+    """#66: IEA Wind numbered its Tasks in Roman numerals until the 2000s."""
+
+    @pytest.mark.parametrize(
+        "text, expected",
+        [
+            ("Verification of aero-elastic offshore wind turbine design codes under IEA Wind Task XXIII",
+             ["task-23"]),
+            ("IEA Wind Task XI: Base Technology Information Exchange", ["task-11"]),
+            ("IEA Wind Task XIX Wind Energy in Cold Climates", ["task-54"]),
+            ("IEA Wind Task XXIV", ["task-24"]),
+            ("IEA Wind Task XIV and XVIII", ["task-14"]),
+            ("IEA Wind Task XIV/XVIII", ["task-14", "task-18"]),
+            ("IEA Wind Task XXXVII", ["task-37"]),
+            ("IEA Wind Task 44/Task 52", ["task-44", "task-52"]),
+            ("IEA TCP Wind Task 53 Wind Energy Economics", ["task-53"]),
+            ("(IEA Wind) Task 49 on Integrated Design", ["task-49"]),
+            ("IEAWind Task 19", ["task-54"]),
+        ],
+    )
+    def test_the_forms_iea_wind_uses_are_read(self, text: str, expected: list[str]) -> None:
+        assert known_tasks(named_tasks(text)) == expected
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "IEA Wind Task iv",              # lower case is running text, not a numeral
+            "IEA Wind Task Vestas",          # a word that starts like one
+            "IEA Wind Task IIII",            # not a numeral
+            "IEA Wind Task 45, Subtask 2.1",  # a subtask is not Task 2
+        ],
+    )
+    def test_what_only_looks_like_a_numeral_is_not(self, text: str) -> None:
+        assert [task for task in known_tasks(named_tasks(text)) if task != "task-45"] == []
+
+    def test_a_task_number_after_a_comma_must_be_named_a_task(self) -> None:
+        """"IEA Wind Task 37, 15 MW" is not Task 15, now that Task 15 is known."""
+        assert known_tasks(named_tasks("the IEA Wind Task 37, 15 MW turbine")) == ["task-37"]
+        assert known_tasks(named_tasks("IEA Wind Task 37, Task 55")) == ["task-37", "task-55"]
+
+    @pytest.mark.parametrize("numeral, number", [("I", 1), ("IV", 4), ("IX", 9), ("XIV", 14),
+                                                  ("XIX", 19), ("XXIII", 23), ("XL", 40), ("LXVI", 66)])
+    def test_numerals_are_converted(self, numeral: str, number: int) -> None:
+        assert task_number(numeral) == number
+
+
+class TestADescriptionCountsWhereItSaysTheWorkWasDoneInATask:
+    """#66: "a contribution to IEA Wind Task 52" counts; "uses the Task 37 turbine" does not."""
+
+    @pytest.mark.parametrize(
+        "text, task",
+        [
+            ("This is a contribution to IEA Wind Task 52.", "task-52"),
+            ("Ireland's contribution to the IEA Wind Task 49.", "task-49"),
+            ("This work was done as part of IEA Wind Task 43 on Digitalisation.", "task-43"),
+            ("conducted by multiple partners within the framework of the International Energy Agency "
+             "(IEA) Wind TCP Task 47 TURBINIA", "task-47"),
+            ("conducted from 2019 to 2022 in the framework of IEA Wind Task 32/52", "task-32"),
+            ("the challenge will continue in the frame of the IEA-Wind Task 31", "task-31"),
+            ("developed in the context of the IEA TCP Wind Task 53 Wind Energy Economics project", "task-53"),
+            ("The OC5 project is run under the International Energy Agency (IEA) Wind Task 30.", "task-30"),
+            ("The project is organized under International Energy Agency Wind Technology Collaboration "
+             "Programme (IEA Wind) Task 49.", "task-49"),
+            ("This work falls under the IEA Wind Task 48 activity.", "task-48"),
+            ("a unified research program under the umbrella of the IEA-Wind Task 31.", "task-31"),
+            ("This report, prepared within Work package 1 of IEA Wind Task 49, presents", "task-49"),
+            ("This document was created as part of Working Group 1 of the IEA Wind Task 43", "task-43"),
+            ("prepared within Work Package (WP) 3 of the International Energy AgencyWind Technology "
+             "Collaboration Programme (IEA Wind) Task 49 on", "task-49"),
+            ("The two plants have been developed within the second work package of IEA Wind Task 37", "task-37"),
+            ("This document has been prepared in support of IEA Wind Task 45, Subtask 2.1", "task-45"),
+            ("This document represents the second deliverable from the IEA Wind Task 45 Work Package 4",
+             "task-45"),
+            ("The Baseline Offshore Wind Farm established within IEA Wind Task 26--Cost of Wind Energy.", "task-26"),
+            ("<p>carried out in IEA Wind Task XXIII</p>", "task-23"),
+        ],
+    )
+    def test_a_sentence_that_says_where_the_work_was_done_counts(self, text: str, task: str) -> None:
+        found = contributed_tasks(text)
+        assert task in [found_task for found_task, _ in found]
+        assert all(len(quote.split()) <= 9 for _, quote in found)
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "It uses the IEA Wind Task 37 reference turbine.",
+            "achieves competitive solutions for the IEA Wind Task 37 benchmark",
+            "IEA Wind Task 32 exists to identify and mitigate barriers to the adoption of lidar.",
+            "The IEA Wind TCP Task 54 deals with \"Cold Climate Wind Power\".",
+            "IEA Wind Task 52 was formed to investigate the challenges.",
+            "as tested in the UNAFLOW and IEA Wind Task 30 OC6 Phase III campaigns.",
+            "A new capability accepts input from the International Energy Agency (IEA) Wind Task 37 blade ontology.",
+            "Ergänzende Datensätze wurden über den IEA Wind TCP Task 52 bereitgestellt.",
+            "This deliverable is aligned with the scope of work defined in the (IEA Wind TCP) Task 49.",
+            "Presentation at the IEA Wind Task 52 Working Group on Lidar-Assisted Control",
+            "developed as part of the CHORD-IEA project and in collaboration with IEA Wind Task 43.",
+            "Under the International Energy Agency Wind Implementing Agreement (IEA Wind) Task 11, "
+            "researchers started examining novel applications.",
+            "This report is part of the project. IEA Wind Task 52 was formed in 2022.",
+            "a contribution to IEA PVPS Task 13",
+        ],
+    )
+    def test_a_bare_mention_does_not(self, text: str) -> None:
+        assert contributed_tasks(text) == []
+
+    def test_the_label_quotes_the_phrase_briefly(self) -> None:
+        [(task, quote)] = contributed_tasks(
+            "This report has been prepared within Work Package (WP) 3 of the International Energy Agency "
+            "Wind Technology Collaboration Programme (IEA Wind) Task 49 on Integrated Design."
+        )
+        assert task == "task-49"
+        assert quote.startswith("within Work Package") and quote.endswith("Task 49")
+        assert len(quote.split()) <= 9
+
+
+@pytest.fixture(scope="module")
+def x46(tmp_path_factory: pytest.TempPathFactory) -> dict[str, dict]:
+    """x-46, replayed and materialised once."""
+    _, raw = cross.load("x-46-tasks-from-descriptions")
+    root = cross.build_root(tmp_path_factory.mktemp("x46"))
+    cross.replay(raw, root)
+    return cross.materialised(root)
+
+
+def _extras(package: dict) -> dict:
+    return {extra["key"]: extra["value"] for extra in package["extras"]}
+
+
+class TestTasksFromDescriptionsAndCompletedTasks:
+    """x-46: the four gaps #66 closes."""
+
+    def test_a_roman_numeral_in_the_title_gives_the_completed_task(self, x46: dict) -> None:
+        extras = _extras(x46["doi-10-1002-we-1588"])
+        assert json.loads(extras["iea_task"]) == ["task-23"]
+        [claim] = [claim for claim in json.loads(extras["claims"]) if claim.get("task")]
+        assert claim == {"basis": "direct", "label": "Its title names Task 23", "provenance": "pattern",
+                         "task": "task-23", "url": "https://api.crossref.org/works/10.1002/we.1588"}
+
+    def test_a_description_that_says_where_the_work_was_done_is_a_claim(self, x46: dict) -> None:
+        extras = _extras(x46["doi-10-11583-dtu-31889632"])
+        assert json.loads(extras["iea_task"]) == ["task-53"]
+        [claim] = [claim for claim in json.loads(extras["claims"]) if claim.get("task")]
+        assert claim["label"] == "Its description says “in the context … IEA TCP Wind Task 53”"
+        assert claim["provenance"] == "pattern" and claim["basis"] == "direct"
+        assert claim["url"] == "https://commons.datacite.org/doi.org/10.11583/dtu.31889632"
+
+    def test_a_bare_mention_gives_no_task(self, x46: dict) -> None:
+        extras = _extras(x46["doi-10-48550-arxiv-2610-35975"])
+        assert "iea_task" not in extras
+        assert not any(claim.get("task") for claim in json.loads(extras["claims"]))
+
+    def test_a_scene_set_by_under_is_not_where_the_work_was_done(self, x46: dict) -> None:
+        extras = _extras(x46["doi-10-2172-1255206"])
+        assert json.loads(extras["iea_task"]) == ["task-32"]
+
+    def test_two_completed_tasks_in_one_title(self, x46: dict) -> None:
+        extras = _extras(x46["doi-10-5281-zenodo-10619555"])
+        assert json.loads(extras["iea_task"]) == ["task-14", "task-18"]
+
+    def test_a_task_org_without_a_separator_is_owned_by_iea_wind(self, x46: dict) -> None:
+        package = x46["github-ieawindtask49-example-array-layouts"]
+        assert package["owner_org"] == "iea-wind"
+        assert json.loads(_extras(package)["iea_task"]) == ["task-49"]
+
+
+class TestTheCompletedTasksAreKnown:
+    """#66: groups.yaml holds every completed Task iea-wind.org's directory lists."""
+
+    def test_the_completed_tasks_are_groups(self) -> None:
+        names = config.group_names()
+        listed = {*range(1, 10), *range(11, 19), *range(20, 25), 26, 27, 28, 29, 30, 31, 32, 33, 35,
+                  36, 37, 39, 40, 52}
+        assert {f"task-{n}" for n in listed} <= names
+
+    def test_each_is_marked_completed(self) -> None:
+        groups = {group["name"]: group for group in config.load_groups()}
+        for name in ("task-14", "task-18", "task-23", "task-24", "task-37", "task-52"):
+            assert groups[name]["state"] == "completed", name
+            assert groups[name]["title"].startswith(f"Task {name.split('-')[1]} — "), name
+
+    def test_the_renumbered_tasks_are_not_groups_of_their_own(self) -> None:
+        assert config.canonical_group("task-19") == "task-54"
+        assert config.canonical_group("task-34") == "task-59"
 
 
 class TestTheShippedCatalogue:

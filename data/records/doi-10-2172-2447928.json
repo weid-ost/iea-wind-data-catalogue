@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-49\",\"system\":\"ieawind\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://api.crossref.org/works/10.2172/2447928\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/2447928\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:02Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2447928\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/2875/1/012009\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/2875/1/012009\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-49\",\"system\":\"ieawind\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://api.crossref.org/works/10.2172/2447928\"},{\"basis\":\"direct\",\"label\":\"Its description says “within Work package 1 of IEA Wind Task 49”\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://www.osti.gov/biblio/2447928\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/2447928\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:02Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2447928\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/2875/1/012009\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/2875/1/012009\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "On the Task 49 page at iea-wind.org; its title names Task 49; its Crossref title names IEA Wind."
+      "value": "On the Task 49 page at iea-wind.org; its title names Task 49; its description says “within Work package 1 of IEA Wind Task 49”; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",

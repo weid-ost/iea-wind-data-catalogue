@@ -314,7 +314,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/2.1.3576.5768\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 23\",\"provenance\":\"pattern\",\"task\":\"task-23\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/2.1.3576.5768\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/2.1.3576.5768\"}]"
         },
         {
           "key": "doi",
@@ -333,12 +333,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-23\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Its DataCite record mentions “IEA Wind Task”."
+          "value": "Its title names Task 23; its DataCite record mentions “IEA Wind Task”."
         },
         {
           "key": "last_seen",
@@ -350,7 +354,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+          "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
         },
         {
           "key": "published_at",
@@ -401,7 +405,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-23"
+        }
+      ],
       "license_id": "notspecified",
       "name": "doi-10-13140-2-1-3576-5768",
       "notes": "",

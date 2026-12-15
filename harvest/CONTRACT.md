@@ -1087,7 +1087,7 @@ the log already holds:
 
 | key | value |
 |---|---|
-| `label` | in the reader's words: "In the Task 43 Zenodo community", "On the Task 43 publications page", "Its keywords name Task 43", "Its DataCite record mentions “IEA Wind Task”", "A curator attributes it to Task 49", "Cites 10.5281/zenodo.1", "Cited by the GitHub repository o/r". A query or route is named by its `sources.yaml` `route_labels` entry, never by its code or query string (#60); every query and retired route has one, and a test holds `sources.yaml` to it |
+| `label` | in the reader's words: "In the Task 43 Zenodo community", "On the Task 43 publications page", "Its keywords name Task 43", "Its description says “as part of IEA Wind Task 43”", "Its DataCite record mentions “IEA Wind Task”", "A curator attributes it to Task 49", "Cites 10.5281/zenodo.1", "Cited by the GitHub repository o/r". A query or route is named by its `sources.yaml` `route_labels` entry, never by its code or query string (#60); every query and retired route has one, and a test holds `sources.yaml` to it |
 | `url` | where to check it: the community, the organisation, the Task page that lists it, the record at its registry (DataCite Commons, `api.crossref.org/works/…`, `osti.gov/biblio/…`), the curator's annotation file, the cited record |
 | `task` | the Task it supports, when it supports one |
 | `provenance` | `api` (a source stated it: a community's membership, a search's match, a Task page's listing), `pattern` (the catalogue matched it in the work's own metadata), `curator` |
@@ -1102,12 +1102,24 @@ retired route is a claim with basis `none`; a renamed org's former login, its
 logins and linked to the org's current page, `gh-14`); **the work's own metadata**, every
 source's title, keywords and publisher read by `harvest.claims.named_tasks`,
 the one Task-name matcher (a bare "Task 25" in a title counts when the work's
-own metadata names IEA Wind); **a Task a source stated** with no route to
+own metadata names IEA Wind; a Roman numeral in capitals is a Task number,
+"Task XXIII" being Task 23; a subtask's "Task 2.1" is not, #66); **the work's
+description**, every source's, only where it says the work was done in or for
+the Task (`harvest.claims.contributed_tasks`, #66): the words right before the
+Task's name are "a contribution to", "as part of", "within", "under" after
+another word, "in the framework of", "in the context of", "in support of",
+"deliverable for", "carried out in", "prepared within Work Package 1 of" or a
+close variant, and the label quotes them briefly ("Its description says “in the
+context … IEA TCP Wind Task 53”"). A bare mention ("uses the IEA Wind Task 37
+reference turbine") is no claim: a description names the Tasks whose results a
+work uses as often as the Task it came from (fixture `x-46`); **a Task a source stated** with no route to
 explain it (a Zenodo record in a Task community found by a search gets that
 community); **annotations** (a curator's, and the reconciler's promotions
 written before #59); and **citations** to and from records the catalogue holds.
-A Task `groups.yaml` does not know is never a claim (scrape-02). Claims that
-support a Task come first; two with the same label and Task are one.
+A Task `groups.yaml` does not know is never a claim (scrape-02); it knows every
+completed Task iea-wind.org's Task directory lists, `state: completed`, so a
+work from Task 14, 18, 23 or 24 keeps its Task (#66). Claims that support a
+Task come first; two with the same label and Task are one.
 
 `iea_task` and `groups` are the Tasks the claims support, so **every Task on a
 record has a claim**, and a test holds the shipped catalogue to it. Their

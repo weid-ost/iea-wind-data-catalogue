@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:10Z\",\"label\":\"In the Task 51 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask51_austria\",\"system\":\"zenodo\",\"task\":\"task-51\",\"url\":\"https://zenodo.org/communities/ieawindtask51_austria\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.17605818\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.17605818\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:10Z\",\"label\":\"In the Task 51 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask51_austria\",\"system\":\"zenodo\",\"task\":\"task-51\",\"url\":\"https://zenodo.org/communities/ieawindtask51_austria\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.17605818\"},{\"basis\":\"direct\",\"label\":\"Its description says “within IEA Wind TCP Task 51”\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.17605818\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.17605818\"}]"
     },
     {
       "key": "container",
@@ -50,7 +50,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 51 Zenodo community; its title names Task 51; its DataCite record mentions “IEA Wind Task”."
+      "value": "In the Task 51 Zenodo community; its title names Task 51; its description says “within IEA Wind TCP Task 51”; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",

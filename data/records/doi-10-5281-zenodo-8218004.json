@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-11-23T14:40:57Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8218004\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-15T08:09:19Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/10014602\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 18\",\"provenance\":\"pattern\",\"task\":\"task-18\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8218004\"},{\"basis\":\"direct\",\"first_seen\":\"2026-11-23T14:40:57Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8218004\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-15T08:09:19Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/10014602\"}]"
     },
     {
       "key": "doi",
@@ -37,12 +37,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-18\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its DataCite record mentions “IEA Wind Task”."
+      "value": "Its keywords name Task 18; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -62,7 +66,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -117,7 +121,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-18"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-8218004",
   "notes": "In these full scale aerodynamic test program local aerodynamic quantities (forces, inflow velocities, inflow angles) are measured at several radial positions along the blade.The aerodynamic experiments at ECN were performed in two different phases:\n\n\n\nThe non-rotating phase (1993-1994). In this phase the blade was mounted vertically on a non-rotating facility in the free stream. This test aimed at acquiring data at free stream conditions without rotational effects. Furthermore the instrumentation could be tested relatively easy in order to prepare for the next phase.\n\nThe rotating phase (1995-1997). In this phase the blade was mounted on the HAT-25 experimental wind turbine and data were acquired under rotation. Furthermore some non-rotating measurements have been repeated. In this report the measurements from the rotating phase are reported only.\n\n\nThe HAT-25 wind turbine is located at ECN near Petten in the Netherlands. The prevailing wind direction is from South-West, at which most of the measurements are taken. In this direction, the terrain upstream of the turbine is obscured by dunes over around 600 m. As a result, the turbulence intensities at the site may depend strongly on the conditions. Generally, the values of the turbulence intensities are between 5% and 20%.Time series measurements are supplied, in which the angle of attack ranges from negative values to deep stall values. Also measurements at yaw misalignment and at stand still have been supplied. Also sectional profile coefficients under rotating and 2D conditions are stored. \n\nThe SourceDatabase.zip archive contains original database with data file formats and conventions harmonized (across all IEA Wind Task 18: Enhanced Field Rotor Aerodynamics experiments) in order to make the full database easy accessible (see \"Related works\"). The rotating phase measurements have been merged into two files: \"rottim_prof_merged.csv\" (containing profile, SCADA and SHM data) and \"rottim_p_merged.csv\" (containing aerodynamic pressure measurements) to facilitate import of all the data.",

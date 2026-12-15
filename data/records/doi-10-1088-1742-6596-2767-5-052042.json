@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 55\",\"provenance\":\"pattern\",\"task\":\"task-55\",\"url\":\"https://www.osti.gov/biblio/2395895\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:15Z\",\"label\":\"Its OSTI full text mentions “IEA Wind Task”, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2395895\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “as part of … Agency (IEA) Wind Task 55”\",\"provenance\":\"pattern\",\"task\":\"task-55\",\"url\":\"https://www.osti.gov/biblio/2395895\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:15Z\",\"label\":\"Its OSTI full text mentions “IEA Wind Task”, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2395895\"}]"
     },
     {
       "key": "container",
@@ -46,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its OSTI record names Task 55."
+      "value": "Its description says “as part of … Agency (IEA) Wind Task 55”."
     },
     {
       "key": "last_seen",

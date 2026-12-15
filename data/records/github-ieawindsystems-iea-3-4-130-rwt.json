@@ -10,7 +10,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:31:22Z\",\"label\":\"In the Task 37 GitHub organisation IEAWindSystems\",\"provenance\":\"api\",\"route\":\"org:IEAWindSystems\",\"system\":\"github\",\"task\":\"task-37\",\"url\":\"https://github.com/IEAWindSystems\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:31:22Z\",\"label\":\"In the Task 37 GitHub organisation IEAWindSystems\",\"provenance\":\"api\",\"route\":\"org:IEAWindSystems\",\"system\":\"github\",\"task\":\"task-37\",\"url\":\"https://github.com/IEAWindSystems\"},{\"basis\":\"direct\",\"label\":\"Its description says “within IEA Wind Task 37”\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://github.com/IEAWindSystems/IEA-3.4-130-RWT\"}]"
     },
     {
       "key": "first_seen",
@@ -34,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 37 GitHub organisation IEAWindSystems."
+      "value": "In the Task 37 GitHub organisation IEAWindSystems; its description says “within IEA Wind Task 37”."
     },
     {
       "key": "last_seen",
