@@ -18,7 +18,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-09-03T10:00:06Z"
+      "value": "2026-09-08T14:05:15Z"
     },
     {
       "key": "identity_key",
@@ -30,15 +30,15 @@
     },
     {
       "key": "inclusion_basis",
-      "value": "direct"
+      "value": "cited-by"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through topic:iea-wind, which is an IEA Wind attribution."
+      "value": "Cited by github|ksk5429/numerical_model, which the catalogue holds."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:32:16Z"
+      "value": "2026-09-08T14:05:15Z"
     },
     {
       "key": "license_mapped",
@@ -54,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
     {
       "key": "published_date",
@@ -78,27 +78,27 @@
     },
     {
       "key": "source_id",
-      "value": "ksk5429/numerical_model"
+      "value": "19476543"
     },
     {
       "key": "source_key",
-      "value": "532dfa93020b4ceba467c12bedc9f9cabb4c0ef4:v1.0.0:7728d81627639a7a~m2"
+      "value": "3@10.5281/zenodo.19476543~m2"
     },
     {
       "key": "source_system",
-      "value": "github"
+      "value": "zenodo"
     },
     {
       "key": "source_systems",
-      "value": "[\"github\",\"zenodo\"]"
+      "value": "[\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://github.com/ksk5429/numerical_model"
+      "value": "https://zenodo.org/records/19476543"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/ksk5429/numerical_model\",\"https://zenodo.org/records/19476543\"]"
+      "value": "[\"https://zenodo.org/records/19476543\"]"
     },
     {
       "key": "withdrawn",
@@ -124,28 +124,10 @@
       "name": "beam-on-winkler-foundation"
     },
     {
-      "name": "digital-twin"
-    },
-    {
       "name": "gunsan-4.2-mw"
     },
     {
-      "name": "iea-wind"
-    },
-    {
-      "name": "jacket"
-    },
-    {
-      "name": "monopile"
-    },
-    {
-      "name": "nrel"
-    },
-    {
       "name": "nrel-reference-wind-turbine"
-    },
-    {
-      "name": "offshore-wind"
     },
     {
       "name": "offshore-wind-turbine"
@@ -160,16 +142,7 @@
       "name": "optumgx"
     },
     {
-      "name": "phd-dissertation"
-    },
-    {
       "name": "pisa"
-    },
-    {
-      "name": "plaxis"
-    },
-    {
-      "name": "scour"
     },
     {
       "name": "scour-monitoring"
@@ -178,16 +151,7 @@
       "name": "soil-structure-interaction"
     },
     {
-      "name": "structural-dynamics"
-    },
-    {
-      "name": "suction-bucket"
-    },
-    {
       "name": "suction-bucket-foundation"
-    },
-    {
-      "name": "tripod"
     }
   ],
   "title": "Op^3: OptumGX-OpenSeesPy-OpenFAST integrated numerical modeling framework for offshore wind turbines",

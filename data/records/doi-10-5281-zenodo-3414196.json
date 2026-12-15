@@ -18,7 +18,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-09-03T09:59:57Z"
+      "value": "2026-09-08T14:05:41Z"
     },
     {
       "key": "identity_key",
@@ -38,11 +38,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and org:IEA-Wind-Task-32, which is an IEA Wind attribution."
+      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T08:10:52Z"
+      "value": "2026-09-08T15:27:56Z"
     },
     {
       "key": "license_mapped",
@@ -58,7 +58,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_date",
@@ -70,7 +70,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.3414197\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.3414196\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.3414196\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.3414197\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -82,27 +82,27 @@
     },
     {
       "key": "source_id",
-      "value": "IEA-Wind-Task-32/wind-lidar-ontology"
+      "value": "10.5281/zenodo.3414196"
     },
     {
       "key": "source_key",
-      "value": "5582afb0213cacd68d59a8ca5ee01d9be44038bd::e8e996a39f87edd4~m2"
+      "value": "2020-07-30T04:31:09Z~m2"
     },
     {
       "key": "source_system",
-      "value": "github"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\",\"github\",\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://github.com/IEA-Wind-Task-32/wind-lidar-ontology"
+      "value": "https://zenodo.org/record/3414196"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/IEA-Wind-Task-32/wind-lidar-ontology\",\"https://zenodo.org/records/3414197\",\"https://zenodo.org/record/3414196\"]"
+      "value": "[\"https://zenodo.org/record/3414196\",\"https://zenodo.org/records/3414197\"]"
     },
     {
       "key": "withdrawn",
@@ -117,7 +117,7 @@
   "license_id": "cc-by-sa",
   "name": "doi-10-5281-zenodo-3414196",
   "notes": "This white paper describes the OpenLidar initiative for collaborative research on wind lidar hardware and software. We welcome feedback. Please see https://github.com/IEA-Wind-Task-32/white-paper-openLidar for ways you can get in touch with us.",
-  "owner_org": "iea-wind",
+  "owner_org": "zenodo-community",
   "private": false,
   "resources": [
     {
@@ -127,20 +127,7 @@
     }
   ],
   "state": "active",
-  "tags": [
-    {
-      "name": "glossary"
-    },
-    {
-      "name": "ontology"
-    },
-    {
-      "name": "taxonomy"
-    },
-    {
-      "name": "wind-lidar"
-    }
-  ],
+  "tags": [],
   "title": "The OpenLidar Initiative for collaboration on wind lidar hardware and software",
   "url": "https://zenodo.org/record/3414196",
   "version": "0.9"
