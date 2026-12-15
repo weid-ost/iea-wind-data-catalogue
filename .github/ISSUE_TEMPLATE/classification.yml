@@ -1,0 +1,25 @@
+name: Something the catalogue worked out is wrong
+description: A record's type, access, institution, Task or other value the catalogue derived or a model inferred.
+title: "Classification: "
+labels: ["classification"]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Record
+      description: The record's name, the last part of its page's address.
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field
+      description: Which value is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What it should be, and how you know
+    validations:
+      required: true

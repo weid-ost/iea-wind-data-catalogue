@@ -130,7 +130,8 @@ is wrong, the gate is under-specified, not the page correct.
 - an `<h1>` title; metadata as `<dl>` definition lists; badges carry **text**,
   with `aria-hidden` icons; the withdrawn banner is `role="status"` at the top
   of `<main>`; the event-history list is a real list with meaningful text, not
-  icon soup; "report an issue at source" is a link that says where it goes.
+  icon soup; every value's origin note is a native `<details>` whose summary
+  names the origin, and "Correct it at …" is a link that says where it goes.
 
 **Cards and lists**
 
@@ -152,8 +153,8 @@ release, not optional extras ([[release-checklist]]):
    always visible, focus order matching reading order.
 2. **Screen-reader smoke test** — VoiceOver or NVDA, following search → result →
    record. Listen specifically for: the live result count, the zero-results
-   announcement, the withdrawn banner, and whether provenance badges read as
-   meaningful text rather than as colour.
+   announcement, the withdrawn banner, and whether each origin note is announced
+   as a collapsed or expanded disclosure named by its origin.
 3. **200% zoom / 320px reflow** — no horizontal scrolling, no clipped content,
    the 300-character title (`r-01`) still wrapping with dignity, task chips
    (`r-03`) overflowing gracefully.

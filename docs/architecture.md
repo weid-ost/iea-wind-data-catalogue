@@ -109,13 +109,13 @@ visitor rather than only to a CI dashboard.
 | annotate | `harvest.events.annotate` / `withdraw` | `data/events/<slug>.jsonl` | `local.*` only |
 | replay annotations | `harvest.annotations.apply_annotations` | `data/events/<slug>.jsonl` | `data/annotations/*.yaml` → `annotated` events, idempotently; part of `run` and `materialize` |
 | check pins | `harvest.annotations.check_pins` | `data/events/<slug>.jsonl` | one `pin_notice` per observed source key when a pinned page moves (§4.3) |
-| resolve | `harvest.events.resolve` | nothing | folds a log into a `ResolvedRecord`; each field's provenance comes from the system whose value it shows, by the same precedence (#54) |
+| resolve | `harvest.events.resolve` | nothing | folds a log into a `ResolvedRecord`; each field's provenance comes from the system whose value it shows, by the same precedence (#54), and a value stated with no entry is `api` from that system, so every value shown has an origin (#60) |
 | materialise | `harvest.materialize.materialize_all` | `data/records/<slug>.json` | byte-stable; prunes orphans. Derives what no source states alone: the specific type, IEA Wind's own listing type first ([[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]] as amended by #56); each record's claims (`harvest.claims`: every route, every Task its own title, keywords or publisher names, every annotation and citation, each with a link), and from them its Tasks and its inclusion basis and evidence ([[adr-0043-what-belongs-in-the-catalogue]] §3 as amended, #59); and the access status with its basis, strongest evidence first (`harvest.access`, #55) |
 | validate | `harvest.ckan_compat.validate_records` | nothing | prints **every** violation, not the first |
 | reconcile Task tables | `harvest.tasktables.reconcile` | nothing | each iea-wind.org Task publication table the run read, against the listed records: held, held under another DOI, missing (with cause), unmatched (#41, `iea-18`) |
 | keep validators | `harvest.http.save_fetch_states` | `data/state/fetch-state.json` | only after a run that passed the gate, and per source only if it wrote every change it found; ignored beside any other `data/events/` (#29) |
 | report | `harvest.runreport.RunReport.write` | `data/state/last-run.json` | **written every run, always** |
-| render | `astro build` | `site/dist/` | records load via glob |
+| render | `astro build` | `site/dist/` | records load via glob; a record page says what the work is, why it's here (each Task with its claims as links) and where it is, with an origin note after every value (`Origin.astro`, #60) and the internals in a collapsed "Technical details" |
 
 `uv run python -m harvest run` performs harvest → change detection → append →
 replay `data/annotations/` → check pins → materialise → validate → reconcile

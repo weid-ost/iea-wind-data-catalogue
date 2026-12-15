@@ -21,18 +21,17 @@ import FacetGroup from '../../components/FacetGroup.astro';
 import FreshnessBanner from '../../components/FreshnessBanner.astro';
 import LinkRotNote from '../../components/LinkRotNote.astro';
 import MetadataList from '../../components/MetadataList.astro';
+import Origin from '../../components/Origin.astro';
 import Pagination from '../../components/Pagination.astro';
 import Panel from '../../components/Panel.astro';
 import OutOfScopeBanner from '../../components/OutOfScopeBanner.astro';
 import SuppressedBanner from '../../components/SuppressedBanner.astro';
-import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
 import ResourceTypeBadge from '../../components/ResourceTypeBadge.astro';
 import RecordCard from '../../components/RecordCard.astro';
 import ReadState from '../../components/ReadState.astro';
 import RecordDetail from '../../components/RecordDetail.astro';
 import RetractionFlag from '../../components/RetractionFlag.astro';
 import SearchIsland from '../../components/SearchIsland.astro';
-import SourceBadge from '../../components/SourceBadge.astro';
 import TaskChip from '../../components/TaskChip.astro';
 import TextInput from '../../components/TextInput.astro';
 import ThemeToggle from '../../components/ThemeToggle.astro';
@@ -62,9 +61,18 @@ import {
   resourceTypeOf,
   retractionOf,
   type CkanPackage,
-  type Provenance,
 } from '../../lib/record';
 import { resourceKinds, statusLabel, typesOfKind } from '../../lib/vocabulary';
+import {
+  claimGroups,
+  claimsOrigin,
+  curatorOrigin,
+  fromProvenance,
+  originOf,
+  readDatesOf,
+  unknownOrigin,
+} from '../../lib/origin';
+import { AUTHORITY_LABELS, claimsOf } from '../../lib/record';
 
 // The gallery renders real records from `data/records/` when they exist, plus the
 // pathological fixtures always. Storybook stories use synthetic args; this
@@ -144,16 +152,55 @@ const accessExamples = Object.entries(accessFixture.expected_records).map(([name
   label: pkg.title,
   value: statusLabel(extra(pkg, 'access_status')),
   basis: extra(pkg, 'access_basis'),
-  provenance: provenanceOf(pkg).access_status as Provenance | undefined,
 }));
 const accessExample = (name: string) => accessExamples.find((example) => example.name === name)!;
-const accessProvenance = Object.fromEntries(
-  accessExamples.flatMap((example) => (example.provenance ? [[example.field, example.provenance]] : []))
-);
+
 
 const llm = pick('rep-05-llm-inferred');
 const llmProvenance = provenanceOf(llm.pkg);
 const curated = pick('rep-07-curator-note');
+
+// Every kind of origin (#60): each authority, on a real record whose title it
+// stated where the build has one, and on fixture rep-01 where it has none; then
+// derived, AI-inferred, a curator's, a pinned extraction and the fallback.
+const stand = pick('rep-01-lidar-dataset');
+const authorityOrigins = Object.entries(AUTHORITY_LABELS).map(([system, label]) => {
+  const record = real.find((entry) => provenanceOf(entry.pkg).title?.source_system === system);
+  const pkg = record?.pkg ?? stand.pkg;
+  const dates = record ? readDatesOf(readEvents(pkg.name)) : {};
+  return {
+    label,
+    value: pkg.title,
+    origin: fromProvenance(pkg, 'title', { extraction_method: 'api', source_system: system }, dates),
+  };
+});
+const withType = real.find((entry) => provenanceOf(entry.pkg).resource_type?.listing)?.pkg ?? stand.pkg;
+const derivedType = real.find((entry) => !provenanceOf(entry.pkg).resource_type?.listing)?.pkg ?? stand.pkg;
+const otherOrigins = [
+  { label: 'Type, from IEA Wind’s listing', value: resourceTypeOf(withType), origin: originOf(withType, 'resource_type') },
+  { label: 'Type, derived', value: resourceTypeOf(derivedType), origin: originOf(derivedType, 'resource_type') },
+  { label: 'Institution, derived', value: derivedType.owner_org, origin: originOf(derivedType, 'owner_org') },
+  { label: 'AI-inferred (rep-05)', value: 'Description', origin: originOf(llm.pkg, 'notes') },
+  { label: 'Pinned (rep-05)', value: 'IEA Wind Task', origin: fromProvenance(llm.pkg, 'iea_task', llmProvenance.iea_task) },
+  { label: 'Curator (rep-07)', value: 'A note', origin: curatorOrigin(curated.pkg) },
+  { label: 'Not recorded', value: 'A value with no provenance', origin: unknownOrigin(stand.pkg, 'publisher') },
+];
+
+// "Why it's here": OpenOA's Task 43 and its two listings (#10), when the build
+// holds it; the real record with the most claims; and r-03's five Tasks.
+const openoa = real.find((entry) => entry.pkg.name === 'doi-10-5281-zenodo-4549875');
+const mostClaims = [...real].sort((a, b) => claimsOf(b.pkg).length - claimsOf(a.pkg).length)[0];
+const whyRows = (pkg: CkanPackage) => {
+  const groups = claimGroups(pkg);
+  const items = (claims: ReturnType<typeof claimsOf>) =>
+    claims.map((claim) => ({ value: claim.label, href: claim.url, external: true }));
+  return [
+    ...groups.tasks.map(({ task, claims }) => ({ label: task, task, items: items(claims), origin: claimsOrigin(pkg, claims, task) })),
+    ...(groups.grounds.length ? [{ label: 'Also', items: items(groups.grounds), origin: claimsOrigin(pkg, groups.grounds) }] : []),
+    ...(groups.notCounted.length ? [{ label: 'Not counted', items: items(groups.notCounted), origin: claimsOrigin(pkg, groups.notCounted) }] : []),
+  ];
+};
+const whyCases = [openoa, mostClaims].filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 // The whole vocabulary, straight from the register, so a value added to
 // vocabulary.yaml appears in the gallery without anyone remembering to add it.
 const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(kind.name) }));
@@ -298,23 +345,25 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       <h2 id="g-catalogue">3 · Catalogue components</h2>
 
       <div class="case">
-        <h3>Provenance badge — the three extraction methods</h3>
-        <div class="row">
-          <ProvenanceBadge provenance={{ extraction_method: 'api', source_system: 'zenodo' }} />
-          <ProvenanceBadge provenance={{ extraction_method: 'pattern', source_system: 'ieawind' }} />
-          <ProvenanceBadge field="iea_task" provenance={{ extraction_method: 'pattern', source_systems: ['zenodo', 'ieawind'] }} />
-          <ProvenanceBadge field="resource_kind" provenance={llmProvenance.resource_kind} />
-          <ProvenanceBadge field="notes" provenance={llmProvenance.notes} />
-          <ProvenanceBadge field="iea_task" provenance={llmProvenance.iea_task} />
-        </div>
+        <h3>Origin — every authority, derived, AI-inferred, curator, pinned, and none</h3>
         <p class="secondary">
-          Rendered from fixture <code>rep-05-llm-inferred</code>, which is what
-          the inventory's <code>x-05</code> row stands for here: the violet badge
-          is the only place violet is used, and it always carries the model and
-          the confidence. A badge names the source whose value the record
-          shows; the Task badge names both sources that contributed Tasks
-          (<code>x-36</code>).
+          Every value on a record page ends with who said it. Open a label for
+          the sentence and its links.
         </p>
+        <MetadataList rows={[...authorityOrigins, ...otherOrigins]} />
+        <Origin origin={originOf(stand.pkg, 'title')}>
+          <p>A value outside a list: rep-01's title.</p>
+        </Origin>
+      </div>
+
+      <div class="case">
+        <h3>Why it's here — each Task with its evidence, linked (#10)</h3>
+        {whyCases.map((entry) => (
+          <>
+            <p class="secondary">Rendered for <code>{entry.pkg.name}</code>.</p>
+            <MetadataList rows={whyRows(entry.pkg)} />
+          </>
+        ))}
       </div>
 
       <div class="case">
@@ -340,15 +389,6 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       </div>
 
       <div class="case">
-        <h3>Source badge</h3>
-        <div class="row">
-          <SourceBadge system="zenodo" url="https://zenodo.org/records/1234567" reportUrl="https://zenodo.org/records/1234567" />
-          <SourceBadge system="github" url="https://github.com/IEA-Task-43/digital-wra-data-standard" reportUrl="https://github.com/IEA-Task-43/digital-wra-data-standard/issues" />
-          <SourceBadge system="ieawind" url="https://iea-wind.org/task43/" />
-        </div>
-      </div>
-
-      <div class="case">
         <h3>Availability badge — every access status</h3>
         <div class="row">
           <AvailabilityBadge status="open" />
@@ -364,8 +404,8 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       <div class="case">
         <h3>Availability with its basis — what the record page shows (#55)</h3>
         <p class="secondary">
-          Every record says what its availability rests on, in one sentence under
-          the value and in the badge's tooltip: the repository or DOI registry
+          Every record says what its availability rests on, in its origin note
+          and in the badge's tooltip: the repository or DOI registry
           that states it, the curator who set it, or the open licence the
           catalogue derived it from. "Not stated" says what was looked at. The
           rows are the bases <code>x-40-access-evidence</code> materialises.
@@ -382,12 +422,10 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
         </div>
         <MetadataList
           rows={accessExamples.map((example) => ({
-            field: example.field,
             label: example.label,
             value: example.value,
-            detail: example.basis,
+            origin: originOf(accessFixture.expected_records[example.name], 'access_status'),
           }))}
-          provenance={accessProvenance}
         />
       </div>
 
@@ -485,13 +523,13 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
         <h3>Metadata list, with a curator note beside the value it annotates</h3>
         <MetadataList
           rows={[
-            { field: 'doi', label: 'DOI', value: extra(curated.pkg, 'doi'), mono: true },
-            { field: 'license_id', label: 'Licence', value: 'Creative Commons Non-Commercial (Any)' },
-            { field: 'publisher', label: 'Publisher', value: extra(curated.pkg, 'publisher') },
+            { field: 'doi', label: 'DOI', value: extra(curated.pkg, 'doi'), mono: true, origin: originOf(curated.pkg, 'doi') },
+            { field: 'license_id', label: 'Licence', value: 'Creative Commons Non-Commercial (Any)', origin: originOf(curated.pkg, 'license_id') },
+            { field: 'publisher', label: 'Publisher', value: extra(curated.pkg, 'publisher'), origin: originOf(curated.pkg, 'publisher') },
             { label: 'Absent field', value: undefined },
           ]}
-          provenance={provenanceOf(curated.pkg)}
           notes={curatorNotesOf(curated.pkg)}
+          noteOrigin={curatorOrigin(curated.pkg)}
         />
         <p class="secondary">
           Fixture <code>x-10</code>: the upstream value is shown verbatim; the

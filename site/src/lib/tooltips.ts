@@ -56,13 +56,6 @@ export const availabilityTip = (status: string, basis?: string): Tip => {
   };
 };
 
-export const sourceTip = (system: string): Tip => ({
-  title: `${termLabel('source')}: ${sourceLabel(system)}`,
-  body: `${termDefinition('source')} This record's metadata was harvested from ${sourceLabel(
-    system
-  )}; the chip filters the catalogue to everything that came from there.`,
-});
-
 /** Where the artifact itself lives, as against where we read about it. */
 export const hostTip = (host: string): Tip => ({
   title: `${termLabel('host')}: ${host}`,

@@ -3,30 +3,36 @@
  * Metadata as a `<dl>` — the semantically correct structure for label/value
  * pairs, and the one screen readers navigate well (design §6).
  *
- * Each row optionally carries its provenance badge and any curator note
- * attached to that field. The upstream value is always rendered verbatim, with
- * the note *beside* it: both truths on the page (ADR-0038, fixture x-10).
+ * Each row carries its value's origin (#60) and any curator note attached to
+ * that field. The upstream value is always rendered verbatim, with the note
+ * *beside* it: both truths on the page (ADR-0038, fixture x-10).
  *
  * A row may hold several values — a record's version DOIs (#52), or the records
  * merged into it. They stand one per line, so tabular figures line them up
  * under the value above; past `FOLD_AFTER` they fold behind "Show all N", in a
  * native disclosure that needs no script and opens for find-in-page.
  */
-import ProvenanceBadge from './ProvenanceBadge.astro';
+import Origin from './Origin.astro';
 import Panel from './Panel.astro';
-import type { CuratorNote, Provenance } from '../lib/record';
+import TaskChip from './TaskChip.astro';
+import type { CuratorNote } from '../lib/record';
+import type { Origin as OriginNote } from '../lib/origin';
 import { safeHref, safeHtml } from '../safety.mjs';
 
-/** One of several values; with an `href`, a link to that record's page here. */
+/** One of several values; with an `href`, a link to that record's page here,
+ *  or, `external`, to the place that states it. */
 export interface Item {
   value: string;
   href?: string;
+  external?: boolean;
 }
 
 export interface Row {
-  /** The field name, used to look up provenance and curator notes. */
+  /** The field name, used to look up curator notes. */
   field?: string;
   label: string;
+  /** A Task's chip stands as the label, for a row of that Task's evidence (#10). */
+  task?: string;
   value?: string;
   /** Rendered in the mono face — DOIs, identifiers, versions, source keys. */
   mono?: boolean;
@@ -38,17 +44,17 @@ export interface Row {
   /** An outbound link shown beside the value — a ROR record, say. The href is
    *  scheme-checked here, so a caller cannot make an unlinkable one. */
   link?: { href: string; label: string };
-  /** One sentence under the value saying what it rests on: the access basis
-   *  (#55). Plain text, never HTML. */
-  detail?: string;
+  /** Who said the value, and where to check and correct it (#60). */
+  origin?: OriginNote;
 }
 
 interface Props {
   rows: Row[];
-  provenance?: Record<string, Provenance>;
   notes?: CuratorNote[];
+  /** The origin of a curator's note: a curator's, on this record. */
+  noteOrigin?: OriginNote;
 }
-const { rows, provenance = {}, notes = [] } = Astro.props;
+const { rows, notes = [], noteOrigin } = Astro.props;
 const visible = rows.filter((row) => row.value || row.html || row.items?.length);
 // Ten lines is as long as a list gets before it pushes the rows below it out of
 // view. No record the catalogue holds has more than four version DOIs, so every
@@ -58,19 +64,24 @@ const FOLD_AFTER = 10;
 const itemOf = (item: string | Item): Item =>
   typeof item === 'string'
     ? { value: item }
-    : { value: item.value, href: item.href && safeHref(item.href, { allowRelative: true }) };
+    : {
+        value: item.value,
+        href: item.href && safeHref(item.href, { allowRelative: !item.external }),
+        external: item.external,
+      };
+const rel = (item: Item) => (item.external ? { rel: 'noopener external' } : {});
 ---
 
 {visible.length > 0 && (
   <dl class="dl">
     {visible.map((row) => {
-      const fieldProvenance = row.field ? provenance[row.field] : undefined;
       const fieldNotes = notes.filter((note) => note.field === row.field);
       const items = (row.items ?? []).map(itemOf);
       return (
         <div class="dl__row">
-          <dt class="dl__label">{row.label}</dt>
+          <dt class="dl__label">{row.task ? <TaskChip task={row.task} /> : row.label}</dt>
           <dd class="dl__value">
+            <Origin origin={row.origin}>
             <div class="dl__value-line">
               {items.length ? (
                 items.length > FOLD_AFTER ? (
@@ -82,14 +93,14 @@ const itemOf = (item: string | Item): Item =>
                     </summary>
                     <ul class="dl__items">
                       {items.map((item) => (
-                        <li class:list={[row.mono && 'meta']}>{item.href ? <a href={item.href}>{item.value}</a> : item.value}</li>
+                        <li class:list={[row.mono && 'meta']}>{item.href ? <a href={item.href} {...rel(item)}>{item.value}{item.external && <span class="icon" aria-hidden="true" data-icon=" ↗"></span>}</a> : item.value}</li>
                       ))}
                     </ul>
                   </details>
                 ) : (
                   <ul class="dl__items">
                     {items.map((item) => (
-                      <li class:list={[row.mono && 'meta']}>{item.href ? <a href={item.href}>{item.value}</a> : item.value}</li>
+                      <li class:list={[row.mono && 'meta']}>{item.href ? <a href={item.href} {...rel(item)}>{item.value}{item.external && <span class="icon" aria-hidden="true" data-icon=" ↗"></span>}</a> : item.value}</li>
                     ))}
                   </ul>
                 )
@@ -110,12 +121,11 @@ const itemOf = (item: string | Item): Item =>
                   {row.link.label}
                 </a>
               )}
-              {fieldProvenance && <ProvenanceBadge provenance={fieldProvenance} />}
             </div>
-            {row.detail && <p class="dl__detail secondary">{row.detail}</p>}
+            </Origin>
             {fieldNotes.map((note) => (
               <Panel tone="info" icon="✎" class="dl__note">
-                <p>{note.note}</p>
+                <Origin origin={noteOrigin}><p>{note.note}</p></Origin>
               </Panel>
             ))}
           </dd>
@@ -162,11 +172,6 @@ const itemOf = (item: string | Item): Item =>
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-2);
-  }
-
-  .dl__detail {
-    margin: var(--space-1) 0 0;
-    font-size: var(--font-size-small);
   }
 
   .dl__note {

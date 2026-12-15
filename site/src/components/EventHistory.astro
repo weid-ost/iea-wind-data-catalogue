@@ -17,8 +17,11 @@ interface Props {
   lastSeen?: string;
   /** Scopes the heading id — the gallery renders several of these on one page. */
   id?: string;
+  /** h3 inside the record page's "Technical details". */
+  headingLevel?: 'h2' | 'h3';
 }
-const { events, firstSeen, lastSeen, id = 'history' } = Astro.props;
+const { events, firstSeen, lastSeen, id = 'history', headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
 const headingId = `${id}-heading`;
 
 const DESCRIPTION: Record<string, string> = {
@@ -49,7 +52,7 @@ const ordered = [...events].sort((a, b) =>
 ---
 
 <section class="history" aria-labelledby={headingId}>
-  <h2 id={headingId}>Record history</h2>
+  <Heading id={headingId}>Record history</Heading>
 
   {ordered.length === 0 ? (
     <p class="secondary">

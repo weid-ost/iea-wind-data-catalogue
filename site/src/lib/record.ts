@@ -29,6 +29,11 @@ export interface Provenance {
   prompt_version?: string;
   confidence?: number;
   pinned?: boolean;
+  /** `resource_type` only: the iea-wind.org listing that stated the type, and its words (#56). */
+  listing?: string;
+  listed_as?: string;
+  /** `owner_org` only: what the institution was matched from (`harvest/institutions.py`, #60). */
+  basis?: string;
 }
 
 export interface Author {
@@ -223,10 +228,6 @@ export interface Claim {
 
 export const claimsOf = (pkg: CkanPackage): Claim[] => jsonExtra<Claim[]>(pkg, 'claims', []);
 
-/** The first claim behind the record's inclusion basis that a reader can open. */
-export const inclusionClaimOf = (pkg: CkanPackage): Claim | undefined =>
-  claimsOf(pkg).find((claim) => claim.basis === inclusionBasisOf(pkg) && claim.url);
-
 /**
  * Out of scope: it meets none of the three inclusion tests, so it is not
  * listed. It is **not** deleted — the page and the URL stay, and the decision
@@ -411,29 +412,98 @@ export function hostsOf(pkg: CkanPackage): Host[] {
   return hosts;
 }
 
+/** The catalogue's own repository: its code, its annotations and its issue forms. */
+export const CATALOGUE_REPOSITORY = 'https://github.com/weid-ost/iea-wind-data-catalogue';
+
+/** How the reader knows each system that states something about a work. */
+export const AUTHORITY_LABELS: Record<string, string> = {
+  datacite: 'DataCite',
+  crossref: 'Crossref',
+  zenodo: 'Zenodo',
+  github: 'GitHub',
+  osti: 'OSTI',
+  wdh: 'Wind Data Hub',
+  ieawind: 'IEA Wind',
+};
+
+export const authorityLabel = (system: string): string => AUTHORITY_LABELS[system] ?? system;
+
+const SYSTEM_HOSTS: Record<string, RegExp> = {
+  zenodo: /^https?:\/\/(?:sandbox\.)?zenodo\.org\//,
+  github: /^https?:\/\/github\.com\//,
+  osti: /^https?:\/\/(?:www\.)?osti\.gov\//,
+  wdh: /^https?:\/\/(?:wdh|a2e)\.energy\.gov\//,
+  ieawind: /^https?:\/\/(?:www\.)?iea-wind\.org\//,
+};
+
+/** Every URL the record names for the work, its own landing page first. */
+const urlsOf = (pkg: CkanPackage): string[] =>
+  [pkg.url, extra(pkg, 'source_url'), ...sourceUrlsOf(pkg)].filter((url): url is string => Boolean(url));
+
 /**
- * Where a reader should go to report a metadata problem. Corrections belong at
- * the source, where the author can actually make them and every other consumer
- * benefits (ADR-0038).
+ * Where a reader can see what `system` states about the work: the DOI's record
+ * at its registry, or the work's page at the system that holds or lists it.
  */
-export function reportIssueUrl(system: string, pkg: CkanPackage): string | undefined {
-  const url = sourceUrlsOf(pkg).find((u) => matchesSystem(u, system)) ?? extra(pkg, 'source_url');
-  if (!url) return undefined;
-  if (system === 'github') return `${url.replace(/\/$/, '')}/issues`;
-  return url;
+export function statedAt(pkg: CkanPackage, system: string): string | undefined {
+  const doi = extra(pkg, 'doi');
+  if (system === 'datacite' && doi) return `https://commons.datacite.org/doi.org/${doi}`;
+  if (system === 'crossref' && doi) return `https://search.crossref.org/search/works?q=${encodeURIComponent(doi)}&from_ui=yes`;
+  const pattern = SYSTEM_HOSTS[system];
+  const url = pattern && urlsOf(pkg).find((candidate) => pattern.test(candidate));
+  if (url) return url;
+  return system === 'zenodo' && doi ? `https://doi.org/${doi}` : undefined;
 }
 
-function matchesSystem(url: string, system: string): boolean {
-  const host: Record<string, RegExp> = {
-    zenodo: /zenodo\.org/,
-    github: /github\.com/,
-    osti: /osti\.gov/,
-    wdh: /(wdh|a2e)\.energy\.gov/,
-    ieawind: /iea-wind\.org/,
-    crossref: /doi\.org|crossref/,
-    datacite: /doi\.org|datacite/,
-  };
-  return (host[system] ?? /$^/).test(url);
+/** What is wrong, which decides where a fix sticks. */
+export type Problem =
+  /** A value a system states about the work: its title, its date, its licence. */
+  | { kind: 'description'; system: string }
+  /** That the work is in a community, an organisation or on a Task page. */
+  | { kind: 'listing'; url?: string; label: string }
+  /** Something the catalogue worked out: a type, an access status, a Task it matched. */
+  | { kind: 'classification'; field: string };
+
+/**
+ * Where a reader goes to correct something, so that the fix sticks (#60,
+ * ADR-0038). The catalogue shows what its sources state, so a description is
+ * corrected in the repository's record of the work: the Zenodo deposit, the
+ * GitHub repository, the report's OSTI record, or the publisher's page for a DOI
+ * with no repository record here. A listing is corrected on the community or
+ * Task page that made it. Only what the catalogue itself worked out is reported
+ * to the catalogue, through its issue form.
+ */
+export function reportIssueUrl(pkg: CkanPackage, problem: Problem): { href: string; label: string } | undefined {
+  if (problem.kind === 'listing') {
+    return problem.url ? { href: problem.url, label: problem.label } : undefined;
+  }
+  if (problem.kind === 'classification') {
+    const query = new URLSearchParams({
+      template: 'classification.yml',
+      title: `Classification: ${pkg.title}`.slice(0, 200),
+      record: pkg.name,
+      field: problem.field,
+    });
+    return { href: `${CATALOGUE_REPOSITORY}/issues/new?${query}`, label: 'this catalogue' };
+  }
+  const { system } = problem;
+  const doi = extra(pkg, 'doi');
+  if (system === 'github') {
+    const repository = statedAt(pkg, 'github');
+    return repository ? { href: `${repository.replace(/\/$/, '')}/issues`, label: 'GitHub' } : undefined;
+  }
+  if (system === 'datacite' || system === 'zenodo') {
+    const deposit = statedAt(pkg, 'zenodo');
+    if (deposit && (system === 'zenodo' || urlsOf(pkg).some((url) => SYSTEM_HOSTS.zenodo.test(url)))) {
+      return { href: deposit, label: 'Zenodo' };
+    }
+  }
+  if (system === 'datacite' || system === 'crossref' || system === 'zenodo') {
+    // A DOI is corrected by whoever registered it, at its landing page.
+    const landing = pkg.url ?? (doi ? `https://doi.org/${doi}` : undefined);
+    return landing ? { href: landing, label: extra(pkg, 'publisher') ?? 'its publisher' } : undefined;
+  }
+  const page = statedAt(pkg, system);
+  return page ? { href: page, label: authorityLabel(system) } : undefined;
 }
 
 /**

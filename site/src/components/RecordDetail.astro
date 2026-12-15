@@ -3,19 +3,15 @@
  * The whole record page body, as one component so the gallery can render it
  * against a pathological fixture and see exactly what a visitor sees.
  */
-import AvailabilityBadge from './AvailabilityBadge.astro';
 import Badge from './Badge.astro';
 import CitationBlock from './CitationBlock.astro';
 import EventHistory from './EventHistory.astro';
 import LinkRotNote from './LinkRotNote.astro';
 import OutOfScopeBanner from './OutOfScopeBanner.astro';
-import MetadataList from './MetadataList.astro';
+import MetadataList, { type Row } from './MetadataList.astro';
+import Origin from './Origin.astro';
 import Panel from './Panel.astro';
-import ProvenanceBadge from './ProvenanceBadge.astro';
 import RetractionFlag from './RetractionFlag.astro';
-import ResourceTypeBadge from './ResourceTypeBadge.astro';
-import SourceBadge from './SourceBadge.astro';
-import TaskChip from './TaskChip.astro';
 import WithdrawnBanner from './WithdrawnBanner.astro';
 import SuppressedBanner from './SuppressedBanner.astro';
 import {
@@ -25,8 +21,6 @@ import {
   extra,
   formatDate,
   inferredFields,
-  inclusionBasisOf,
-  inclusionClaimOf,
   inclusionEvidenceOf,
   isOutOfScope,
   isCuratorSuppressed,
@@ -36,21 +30,29 @@ import {
   identifierRows,
   localLinksOf,
   otherRelatedIdentifiersOf,
-  provenanceOf,
-  reportIssueUrl,
   retractionOf,
   hostsOf,
   resourceKindOf,
   resourceTypeOf,
   sourceLabel,
   sourceSystemsOf,
-  sourceUrlsOf,
-  tasksOf,
+  availabilityOf,
+  type Claim,
   type CkanPackage,
 } from '../lib/record';
+import {
+  claimGroups,
+  claimsOrigin,
+  curatorOrigin,
+  mergeOrigin,
+  originOf,
+  readDatesOf,
+  type OriginField,
+} from '../lib/origin';
 import { mergedSources, mergedTarget, type EventLine } from '../lib/catalogue';
 import { deadLinksFor, readLinkCheck, type DeadLink } from '../lib/state';
 import { organization, organizationTitle } from '../lib/registers';
+import { filterHref } from '../lib/url';
 import { withdrawnTip, pinnedTip } from '../lib/tooltips';
 import { classificationLabel, statusLabel } from '../lib/vocabulary';
 import { safeHtml, safeLinks } from '../safety.mjs';
@@ -78,20 +80,14 @@ const dead = deadLinks ?? deadLinksFor(pkg.name, linkCheck);
 const deadCheckedAt = linkCheckedAt ?? linkCheck?.finished_at;
 const Heading = headingLevel;
 
-const provenance = provenanceOf(pkg);
 const notes = curatorNotesOf(pkg);
 const authors = authorsOf(pkg);
-const tasks = tasksOf(pkg);
-const systems = sourceSystemsOf(pkg);
-const urls = sourceUrlsOf(pkg);
 const kind = resourceKindOf(pkg);
 const resourceType = resourceTypeOf(pkg);
 // Where the artifact lives, as against which adapter read about it (issue #2).
 const hosts = hostsOf(pkg);
 const access = extra(pkg, 'access_status');
-// One sentence: who stated the access, or what the catalogue derived it from
-// (harvest/access.py, #55). Shown under the value and in the badge's tooltip.
-const accessBasis = extra(pkg, 'access_basis');
+const embargo = extra(pkg, 'embargo_date');
 const retraction = retractionOf(pkg);
 const withdrawn = isWithdrawn(pkg);
 // Merged away into another record — a dataset version at DTU Data or Mendeley Data
@@ -147,36 +143,32 @@ const IDENTITY_KIND: Record<string, string> = {
   fragile: 'hashed from title, first author and year — fragile, and liable to split if the source is corrected',
 };
 const identityKind = extra(pkg, 'identity_kind');
-const licenseRaw = extra(pkg, 'license_raw');
 const licenseUnmapped = extra(pkg, 'license_mapped') === 'false';
 const pinned = boolExtra(pkg, 'pinned');
 
-// The evidence sentence, with a link to the first claim behind it; #60 shows
-// every claim, with its Task.
-const inclusionClaim = inclusionClaimOf(pkg);
+// Who said each value, and when the catalogue read it (#60).
+const dates = readDatesOf(events);
+const origin = (field: OriginField) => originOf(pkg, field, dates);
+// A row names its field, and its origin follows from it; a merge row is the
+// catalogue's own doing.
+const withOrigin = (row: Row): Row => ({
+  ...row,
+  origin: row.origin ?? (row.field ? originOf(pkg, row.field as OriginField, dates) : mergeOrigin(pkg)),
+});
 
-const rows = [
+// What it is.
+const rows: Row[] = [
   ...identifierRows(pkg, { listedAs: target?.pkg, alsoCatalogued: mergedIn.map((entry) => entry.pkg) }),
-  // One classification (#57): "Journal article (Publication)". The record keeps
-  // both fields for CKAN; the reader sees one row.
+  // One classification (#57), shown once: "Journal article (Publication)",
+  // linked to everything else of its type. The record keeps both fields for
+  // CKAN; the reader sees one row.
   {
-    field: resourceType ? 'resource_type' : 'resource_kind',
+    field: 'resource_type',
     label: 'Type',
     value: classificationLabel(resourceType, kind),
+    href: resourceType ? filterHref('type', resourceType) : kind && filterHref('kind', kind),
   },
-  // Why this record is here at all (ADR-0043). Shown on every record, not just
-  // the excluded ones: a catalogue that can say why it holds something is a
-  // different proposition from one that cannot.
-  {
-    label: 'In the catalogue because',
-    value: inclusionEvidenceOf(pkg),
-    link: inclusionClaim?.url ? { href: inclusionClaim.url, label: 'Check it' } : undefined,
-  },
-  {
-    field: 'published_date',
-    label: 'Published',
-    value: formatDate(extra(pkg, 'published_date')),
-  },
+  { field: 'published_date', label: 'Published', value: formatDate(extra(pkg, 'published_date')) },
   { field: 'publisher', label: 'Publisher', value: extra(pkg, 'publisher') },
   { field: 'container', label: 'Published in', value: extra(pkg, 'container') },
   // Grey literature — an OSTI report, a laboratory technical note — often has
@@ -184,30 +176,60 @@ const rows = [
   // human-facing identifier there is (fixture osti-05).
   { field: 'report_number', label: 'Report number', value: extra(pkg, 'report_number'), mono: true },
   { field: 'version', label: 'Version', value: pkg.version, mono: true },
-  {
-    field: 'license_id',
-    label: 'Licence',
-    value: licenseTitleOf(pkg),
-  },
+  { field: 'license_id', label: 'Licence', value: licenseTitleOf(pkg) },
   // What the source actually said, alongside what it was mapped to. The mapping
   // is ours; the string is theirs, and both belong on the page.
-  { label: 'Licence as stated', value: licenseRaw, mono: true },
+  { field: 'license_raw', label: 'Licence as stated', value: extra(pkg, 'license_raw'), mono: true },
   {
     field: 'access_status',
     label: 'Availability',
-    value: access && statusLabel(access),
-    detail: accessBasis,
+    value: statusLabel(access ?? 'unknown') + (access === 'embargoed' && embargo ? ` until ${formatDate(embargo)}` : ''),
+    href: filterHref('availability', availabilityOf(pkg)),
   },
-  { field: 'embargo_date', label: 'Embargoed until', value: formatDate(extra(pkg, 'embargo_date')) },
+  { field: 'embargo_date', label: 'Embargoed until', value: access === 'embargoed' ? undefined : formatDate(embargo) },
   {
+    field: 'owner_org',
     label: 'Institution',
     value: institution,
     link: institutionRor ? { href: institutionRor, label: institutionRor.replace(/^https?:\/\//, '') } : undefined,
   },
-  { field: 'identity_key', label: 'Identity key', value: extra(pkg, 'identity_key'), mono: true },
+  {
+    field: 'related_identifiers',
+    label: 'Related',
+    items: related.map((item) => `${item.relation ?? 'related'} ${item.identifier}`),
+    mono: true,
+  },
+].map(withOrigin);
+
+// Why it's here (ADR-0043 §3 as amended): each Task with the claims behind it,
+// as links to where each was made (#10), then the other grounds.
+const groups = claimGroups(pkg);
+const evidence = (claims: Claim[]) =>
+  claims.map((claim) => ({ value: claim.label, href: claim.url, external: true }));
+const why: Row[] = [
+  ...groups.tasks.map(({ task, claims }) => ({
+    label: task,
+    task,
+    items: evidence(claims),
+    origin: claimsOrigin(pkg, claims, task),
+  })),
+  ...(groups.grounds.length
+    ? [{ label: groups.tasks.length ? 'Also' : 'Grounds', items: evidence(groups.grounds), origin: claimsOrigin(pkg, groups.grounds) }]
+    : []),
+  ...(groups.notCounted.length
+    ? [{ label: 'Not counted', items: evidence(groups.notCounted), origin: claimsOrigin(pkg, groups.notCounted) }]
+    : []),
+];
+// A record written before claims (#59) says why in one sentence.
+const whySentence = why.length ? undefined : inclusionEvidenceOf(pkg);
+
+// The catalogue's own bookkeeping, for whoever needs it.
+const technical: Row[] = [
+  { label: 'Identity key', value: extra(pkg, 'identity_key'), mono: true },
   { label: 'Identity', value: identityKind && IDENTITY_KIND[identityKind] },
-  { field: 'source_id', label: 'Source id', value: extra(pkg, 'source_id'), mono: true },
-  { field: 'source_key', label: 'Source key', value: extra(pkg, 'source_key'), mono: true },
+  { label: 'Harvested from', value: sourceSystemsOf(pkg).map(sourceLabel).join(', ') },
+  { label: 'Source id', value: extra(pkg, 'source_id'), mono: true },
+  { label: 'Source key', value: extra(pkg, 'source_key'), mono: true },
   { label: 'First seen', value: formatDate(extra(pkg, 'first_seen')) },
   { label: 'Last confirmed', value: formatDate(extra(pkg, 'last_seen')) },
 ];
@@ -225,55 +247,59 @@ const rows = [
 
   <LinkRotNote links={dead} checkedAt={deadCheckedAt} headingLevel={headingLevel === 'h1' ? 'h2' : 'h3'} />
 
-  <Heading class="record__title">{pkg.title}</Heading>
+  <Origin origin={origin('title')}>
+    <Heading class="record__title">{pkg.title}</Heading>
+  </Origin>
 
   {authors.length > 0 && (
-    <p class="record__authors">
-      {authors.map((author, index) => (
-        <>
-          {index > 0 && <span class="icon" aria-hidden="true" data-icon="; "></span>}
-          <span class="record__author">
-            {author.name}
-            {author.orcid && (
-              <a class="record__orcid meta" href={`https://orcid.org/${author.orcid}`} rel="noopener external">
-                <span class="visually-hidden">ORCID for {author.name}: </span>{author.orcid}
-              </a>
-            )}
-          </span>
-        </>
-      ))}
-    </p>
+    <Origin origin={origin('authors')}>
+      <p class="record__authors">
+        {authors.map((author, index) => (
+          <>
+            {index > 0 && <span class="icon" aria-hidden="true" data-icon="; "></span>}
+            <span class="record__author">
+              {author.name}
+              {author.orcid && (
+                <a class="record__orcid meta" href={`https://orcid.org/${author.orcid}`} rel="noopener external">
+                  <span class="visually-hidden">ORCID for {author.name}: </span>{author.orcid}
+                </a>
+              )}
+            </span>
+          </>
+        ))}
+      </p>
+    </Origin>
   )}
 
-  <div class="row record__badges">
-    <ResourceTypeBadge kind={kind} type={resourceType} />
-    <AvailabilityBadge status={access} embargoDate={extra(pkg, 'embargo_date')} basis={accessBasis} />
-    {withdrawn && <Badge tone="withdrawn" icon="⊘" tip={withdrawnTip}>Withdrawn</Badge>}
-    {/* Not violet: violet is reserved site-wide for machine inference
-        (ADR-0028 §5, ADR-0039 §4), and a pin is the opposite — a human
-        overruling the model. Painting it violet inverted the signal
-        (compliance-12). It reads as curation, like the curator-note panel. */}
-    {pinned && <Badge icon="⌾" tip={pinnedTip}>Pinned extraction</Badge>}
-    {tasks.map((task) => <TaskChip task={task} />)}
-  </div>
+  {(withdrawn || pinned) && (
+    <div class="row record__badges">
+      {withdrawn && <Badge tone="withdrawn" icon="⊘" tip={withdrawnTip}>Withdrawn</Badge>}
+      {/* Not violet: violet is reserved site-wide for machine inference
+          (ADR-0028 §5, ADR-0039 §4), and a pin is the opposite — a human
+          overruling the model. Painting it violet inverted the signal
+          (compliance-12). It reads as curation, like the curator-note panel. */}
+      {pinned && <Badge icon="⌾" tip={pinnedTip}>Pinned extraction</Badge>}
+    </div>
+  )}
 
   {/* `set:html` because a description is real markup — paragraphs, lists and
       links — but through the allow-list, not raw. The adapters sanitise on the
       way in; this is the boundary refusing to depend on that (site-02). */}
-  {pkg.notes && <div class="record__notes prose" set:html={safeHtml(pkg.notes)} />}
+  {pkg.notes && (
+    <Origin origin={origin('notes')}>
+      <div class="record__notes prose" set:html={safeHtml(pkg.notes)} />
+    </Origin>
+  )}
 
   {inferred.length > 0 && (
     <Panel tone="violet" icon="◈" heading="Some of this metadata was inferred by a model" headingLevel="h2">
       <p>
         {inferred.length} field{inferred.length === 1 ? '' : 's'} on this record
-        {inferred.length === 1 ? ' was' : ' were'} extracted from an unstructured page
-        rather than read from an API. Inferred values are marked below.
-        Identifiers are never accepted from a model: every DOI here resolved
-        against DataCite or Crossref before the record existed.
+        {inferred.length === 1 ? ' was' : ' were'} read from a web page by a
+        model, and each is marked AI-inferred. Identifiers are never accepted
+        from a model: every DOI here resolved against DataCite or Crossref
+        before the record existed.
       </p>
-      <div class="row record__inferred">
-        {inferred.map((field) => <ProvenanceBadge field={field} provenance={provenance[field]} />)}
-      </div>
     </Panel>
   )}
 
@@ -298,139 +324,109 @@ const rows = [
     </Panel>
   )}
 
-  <section aria-labelledby={`${uid}-metadata-heading`}>
-    <h2 id={`${uid}-metadata-heading`}>Metadata</h2>
-    <MetadataList rows={rows} provenance={provenance} notes={notes} />
-  </section>
-
-  {notes.filter((note) => !note.field).length > 0 && (
-    <section aria-labelledby={`${uid}-notes-heading`}>
-      <h2 id={`${uid}-notes-heading`}>Curator notes</h2>
-      {notes
-        .filter((note) => !note.field)
-        .map((note) => (
-          <Panel tone="info" icon="✎">
+  <section aria-labelledby={`${uid}-what-heading`}>
+    <h2 id={`${uid}-what-heading`}>What it is</h2>
+    <MetadataList rows={rows} notes={notes} noteOrigin={curatorOrigin(pkg)} />
+    {notes
+      .filter((note) => !note.field)
+      .map((note) => (
+        <Panel tone="info" icon="✎" class="record__note">
+          <Origin origin={curatorOrigin(pkg)}>
             <p>{note.note}</p>
             {note.added_at && <p class="meta secondary">{formatDate(note.added_at)}</p>}
-          </Panel>
-        ))}
-    </section>
-  )}
+          </Origin>
+        </Panel>
+      ))}
+  </section>
 
-  {/* Withdrawn records keep their files section *off*. The runbook is explicit
-      — "never imply the artifact is downloadable" — and a live download list
-      under a withdrawal banner says exactly that (product-e2e-04). The links
-      are not lost: the banner points at the source, and the event history
-      records what was seen and when. */}
-  {resources.length > 0 && !withdrawn && (
-    <section aria-labelledby={`${uid}-files-heading`}>
-      <h2 id={`${uid}-files-heading`}>Files at the source</h2>
-      <p class="secondary">
-        The catalogue links; it never mirrors. These files live at the source and
-        are subject to its access conditions.
-      </p>
-      <ul class="record__files">
-        {resources.map((resource) => (
-          <li>
-            <a href={resource.url} rel="noopener external">{resource.name ?? resource.url}</a>
-            {resource.format && <span class="meta secondary"> · {resource.format}</span>}
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+  <section aria-labelledby={`${uid}-why-heading`}>
+    <h2 id={`${uid}-why-heading`}>Why it's here</h2>
+    {why.length > 0 ? <MetadataList rows={why} /> : <p>{whySentence}</p>}
+  </section>
 
-  {resources.length > 0 && withdrawn && (
-    <section aria-labelledby={`${uid}-files-withdrawn-heading`}>
-      <h2 id={`${uid}-files-withdrawn-heading`}>Files as last seen</h2>
-      <p class="secondary">
-        {resources.length === 1 ? 'One file was' : `${resources.length} files were`}
-        {' '}listed at the source when this record was last confirmed. The record
-        has since been withdrawn upstream, so they are recorded here as history —
-        not offered as downloads, and not expected to resolve.
-      </p>
-      <ul class="record__files">
-        {resources.map((resource) => (
-          <li>
-            <span class="meta">{resource.name ?? resource.url}</span>
-            {resource.format && <span class="meta secondary"> · {resource.format}</span>}
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+  <section aria-labelledby={`${uid}-where-heading`}>
+    <h2 id={`${uid}-where-heading`}>Where it is</h2>
 
-  {related.length > 0 && (
-    <section aria-labelledby={`${uid}-related-heading`}>
-      <h2 id={`${uid}-related-heading`}>Related identifiers</h2>
-      <ul class="record__related">
-        {related.map((item) => (
-          <li>
-            <span class="secondary">{item.relation ?? 'related'}</span>{' '}
-            <span class="meta">{item.identifier}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
-
-  <section aria-labelledby={`${uid}-source-heading`}>
-    <h2 id={`${uid}-source-heading`}>Where this lives, and where we read it</h2>
-
+    {/* Published at: where the artifact itself is. #61 replaces this list
+        with its PublishedAt component, here, holding the same links. */}
     {hosts.length > 0 && (
+      <ul class="record__hosts">
+        {hosts.map((host) => (
+          <li>
+            <a href={host.url} rel="noopener external">{host.label}</a>
+            <span class="record__host-url secondary">{host.url}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {/* Withdrawn records keep their files section *off*. The runbook is
+        explicit — "never imply the artifact is downloadable" — and a live
+        download list under a withdrawal banner says exactly that
+        (product-e2e-04). The links are not lost: the banner points at the
+        source, and the event history records what was seen and when. */}
+    {resources.length > 0 && !withdrawn && (
       <>
+        <h3 id={`${uid}-files-heading`}>Files at the source</h3>
+        <Origin origin={origin('resources')}>
+          <ul class="record__files">
+            {resources.map((resource) => (
+              <li>
+                <a href={resource.url} rel="noopener external">{resource.name ?? resource.url}</a>
+                {resource.format && <span class="meta secondary"> · {resource.format}</span>}
+              </li>
+            ))}
+          </ul>
+        </Origin>
+      </>
+    )}
+
+    {resources.length > 0 && withdrawn && (
+      <>
+        <h3 id={`${uid}-files-withdrawn-heading`}>Files as last seen</h3>
         <p class="secondary">
-          <strong>Published at.</strong> Where the artifact itself is — this is
-          the link to follow for the files.
+          {resources.length === 1 ? 'One file was' : `${resources.length} files were`}
+          {' '}listed at the source when this record was last confirmed. The record
+          has since been withdrawn upstream, so they are recorded here as history —
+          not offered as downloads, and not expected to resolve.
         </p>
-        <ul class="record__hosts">
-          {hosts.map((host) => (
+        <ul class="record__files">
+          {resources.map((resource) => (
             <li>
-              <a href={host.url} rel="noopener external">{host.label}</a>
-              <span class="record__host-url secondary">{host.url}</span>
+              <span class="meta">{resource.name ?? resource.url}</span>
+              {resource.format && <span class="meta secondary"> · {resource.format}</span>}
             </li>
           ))}
         </ul>
       </>
     )}
 
-    <p class="secondary">
-      <strong>Harvested from.</strong> The system whose description of this
-      artifact the catalogue read — not necessarily where it is published. A
-      deposit found by reading a Task publication list on iea-wind.org, but
-      hosted on Zenodo, shows both.
-    </p>
-    <p class="secondary">
-      This catalogue reflects what its sources say, verbatim as of the last
-      scrape. If something here is wrong, it is wrong at the source — and fixing
-      it there fixes it for everyone.
-    </p>
-    <div class="row record__sources">
-      {systems.map((system) => (
-        <SourceBadge
-          system={system}
-          url={urls.find((url) => url.includes(system === 'ieawind' ? 'iea-wind' : system)) ?? urls[0]}
-          reportUrl={reportIssueUrl(system, pkg)}
-        />
-      ))}
-    </div>
     {links.length > 0 && (
-      <ul class="record__links">
-        {links.map((link) => (
-          <li><a href={link.url} rel="noopener external">{link.label ?? link.url}</a></li>
-        ))}
-      </ul>
+      <Origin origin={curatorOrigin(pkg)}>
+        <ul class="record__links">
+          {links.map((link) => (
+            <li><a href={link.url} rel="noopener external">{link.label ?? link.url}</a></li>
+          ))}
+        </ul>
+      </Origin>
     )}
   </section>
 
   <CitationBlock pkg={pkg} />
 
-  <EventHistory
-    events={events}
-    id={`${uid}-history`}
-    firstSeen={extra(pkg, 'first_seen')}
-    lastSeen={extra(pkg, 'last_seen')}
-  />
+  <details class="record__technical">
+    <summary class="record__technical-summary">
+      <h2 id={`${uid}-technical-heading`}>Technical details</h2>
+    </summary>
+    <MetadataList rows={technical} />
+    <EventHistory
+      events={events}
+      id={`${uid}-history`}
+      firstSeen={extra(pkg, 'first_seen')}
+      lastSeen={extra(pkg, 'last_seen')}
+      headingLevel="h3"
+    />
+  </details>
 </article>
 
 <style>
@@ -456,10 +452,12 @@ const rows = [
     font-size: var(--font-size-caption);
   }
 
-  .record__badges,
-  .record__sources,
-  .record__inferred {
+  .record__badges {
     gap: var(--space-2);
+  }
+
+  .record__note {
+    margin-block-start: var(--space-3);
   }
 
   .record__notes {
@@ -467,15 +465,9 @@ const rows = [
   }
 
   .record__files,
-  .record__related,
   .record__links {
     margin: var(--space-3) 0 0;
     padding: 0 0 0 var(--space-4);
-  }
-
-  .record__related {
-    list-style: none;
-    padding-inline-start: 0;
   }
 
   /* "Published at": the destination named, then the URL itself, quietly. A
@@ -492,6 +484,38 @@ const rows = [
     align-items: baseline;
     gap: var(--space-2);
     padding-block: var(--space-1);
+  }
+
+  /* The catalogue's own bookkeeping: closed until asked for, its heading the
+     control, with the site's disclosure glyph turning over when open. */
+  .record__technical-summary {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .record__technical-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .record__technical-summary::after {
+    content: '▸';
+    color: var(--text-secondary);
+    transition: transform var(--duration-fast) var(--easing-standard);
+  }
+
+  .record__technical[open] > .record__technical-summary::after {
+    transform: rotate(90deg);
+  }
+
+  .record__technical-summary h2 {
+    margin: 0;
+  }
+
+  .record__technical > :global(* + *) {
+    margin-block-start: var(--space-4);
   }
 
   .record__host-url {

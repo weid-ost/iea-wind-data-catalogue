@@ -290,7 +290,7 @@ class TestTheSinksAreGuarded:
         detail = self._read("src", "components", "RecordDetail.astro")
         assert "safeLinks(localLinksOf(pkg))" in detail
         assert "safeLinks(pkg.resources" in detail
-        for component in ("SourceBadge.astro", "WithdrawnBanner.astro", "RetractionFlag.astro"):
+        for component in ("Origin.astro", "WithdrawnBanner.astro", "RetractionFlag.astro"):
             assert "safeHref(" in self._read("src", "components", component), component
 
     def test_a_withdrawn_record_offers_no_downloads(self) -> None:

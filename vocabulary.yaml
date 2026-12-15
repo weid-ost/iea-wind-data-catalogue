@@ -383,15 +383,38 @@ terms:
       organizations.yaml. It is the depositing or publishing organisation, not
       necessarily every author's affiliation.
 
-  - name: provenance
-    label: Provenance
+  - name: origin
+    label: Origin
     definition: >-
-      How the catalogue came to know a field's value, recorded per field. "API"
-      means a structured API stated it. "Pattern" means a deterministic rule
-      derived it from what the source stated. "Model" means a language model
-      extracted it from a web page — those are marked on the record, and no
-      identifier is ever accepted from a model without resolving it against
-      DataCite or Crossref first.
+      Who said a value, shown after every value on a record page: the system
+      that stated it (DataCite, Crossref, Zenodo, GitHub, OSTI, the Wind Data
+      Hub or IEA Wind), or "derived", "AI-inferred" or "curator". Opening it
+      says when the catalogue read the value, where it can be checked, and
+      where a correction sticks.
+
+  - name: derived
+    label: Derived
+    definition: >-
+      Worked out by one of the catalogue's own rules from what its sources
+      state, rather than stated by any of them: a licence mapped onto the
+      catalogue's register, a type in the catalogue's vocabulary, access from
+      an open licence, an institution matched against its register, a Task the
+      work's own title names, a citation between two records it holds.
+
+  - name: ai-inferred
+    label: AI-inferred
+    definition: >-
+      Read from a web page by a language model, because no source states the
+      value in a form the catalogue can read. The note names the model, the
+      prompt version and its confidence, and links the page it read. Only
+      pages on iea-wind.org are read this way, and no identifier is ever
+      accepted from a model.
+
+  - name: not-recorded
+    label: Not recorded
+    definition: >-
+      The catalogue kept no record of who stated the value. No record the
+      catalogue publishes should show it; one that does is a fault to report.
 
   - name: access-basis
     label: Access basis
