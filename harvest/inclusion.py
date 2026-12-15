@@ -70,6 +70,7 @@ __all__ = [
     "retired_routes",
     "alias_index",
     "citation_edges",
+    "placing_edges",
     "decide",
 ]
 
@@ -204,6 +205,46 @@ def citation_edges(records: Mapping[str, Any]) -> tuple[dict[str, set[str]], dic
                 cites[source].add(key)
 
     return cites, cited_by
+
+
+def placing_edges(
+    records: Mapping[str, Any],
+    generic: set[str],
+    retired: Mapping[str, set[str]] | None = None,
+    root: Path | None = None,
+) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+    """The citation edges that place a work: those whose other end is attributed.
+
+    "In the catalogue" means placed there by an attribution, not merely held.
+    Without this, two records that nothing attributes could each be held
+    because the other cites it: on 15 December 2026, 32 listed records were
+    such pairs, most of them a repository found only by ``topic:wind-energy``
+    and its own Zenodo deposit or paper, which the describe step fetched from
+    its README badge (ADR-0043 as amended). So the direct limb is decided
+    first, alone, and a record ``cites`` B only when B is ``direct``, and is
+    ``cited-by`` A only when A is: one citation away, never a chain.
+    """
+    from harvest.claims import collect
+
+    attributed = {
+        key
+        for key, resolved in records.items()
+        if any(
+            claim.get("basis") == "direct"
+            for claim in collect(key, resolved, generic=generic, retired=retired, root=root)
+        )
+    }
+    # A record merged into another is the same artifact (ADR-0042), so it is
+    # attributed where the record it was merged into is.
+    attributed |= {
+        key for key, resolved in records.items()
+        if (getattr(resolved, "local", None) or {}).get("merged_into") in attributed
+    }
+    cites, cited_by = citation_edges(records)
+    return (
+        {key: {other for other in targets if other in attributed} for key, targets in cites.items()},
+        {key: {other for other in sources if other in attributed} for key, sources in cited_by.items()},
+    )
 
 
 def decide(

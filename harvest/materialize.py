@@ -29,7 +29,7 @@ from harvest.institutions import infer_owner_org
 from harvest.licenses import is_known_license, map_license
 from harvest.models import ResolvedRecord, json_extra
 from harvest.inclusion import (
-    citation_edges,
+    placing_edges,
     decide as decide_inclusion,
     generic_routes,
     retired_routes,
@@ -514,9 +514,11 @@ def materialize_all(
         identity_key: resolve(identity_key, events_dir=events_directory)
         for identity_key in sorted(keys)
     }
-    cites, cited_by = citation_edges(resolved_by_key)
     generic = generic_routes(root)
     retired = retired_routes(root)
+    # A citation counts only towards a record placed by an attribution
+    # (ADR-0043 as amended).
+    cites, cited_by = placing_edges(resolved_by_key, generic, retired, root)
 
     expected: set[str] = set()
     claimed: dict[str, str] = {}   # slug -> identity key, to catch collisions

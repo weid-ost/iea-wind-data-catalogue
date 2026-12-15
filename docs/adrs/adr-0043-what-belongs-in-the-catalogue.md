@@ -13,6 +13,24 @@ tags: [scope, inclusion, provenance, harvest]
 
 ## Status
 
+> **Amended 2026-12-15 (#17, #39): a citation places a work only when the
+> other end is attributed.** §3 had a record `cites` when it cites "an
+> identity the catalogue holds", and the catalogue holds what it does not
+> list. So two records nothing attributes could each be listed because the
+> other cites it. The live harvest of 15 December listed 32 such records,
+> most of them a repository found only by `topic:wind-energy` paired with its
+> own Zenodo deposit or paper, which the describe step fetched from its README
+> badge (`kwwaleszczynski-del/res-asset-kpi` with `zenodo.23742958`, among
+> them): the generic route that this ADR keeps out of the listings was letting
+> them in by the back door. The owner's words are "cited by work which is in
+> the catalogue, or cite things which are in the catalogue", and a record is
+> in the catalogue by an attribution. So a citation edge counts only where its
+> other end has a `direct` claim (`harvest.inclusion.placing_edges`), decided
+> first and alone, one citation away, never by a chain. A record's claims show
+> the same edges. On the committed corpus 2 records left the listings (that
+> pair) and 14 direct records lost a citation claim to a record nothing
+> attributes.
+
 > **Amended 2026-12-15 (#66): a description that says where the work was done
 > is a claim, and the completed Tasks are known.** §3 as amended by #59 read a
 > Task only from a work's title, keywords and publisher, because a description
@@ -172,8 +190,8 @@ ranking, is retired rather than kept.
 | `inclusion_basis` | Meaning |
 |---|---|
 | `direct` | an attributing discovery route, or an IEA Wind Task attribution |
-| `cites` | it cites an identity the catalogue holds |
-| `cited-by` | an identity the catalogue holds cites it |
+| `cites` | it cites an identity the catalogue holds directly (amended, see Status) |
+| `cited-by` | an identity the catalogue holds directly cites it |
 | `unassessed` | no route was ever recorded, so nothing is established either way. **Must be zero**; see §5 |
 | `none` | out of scope |
 

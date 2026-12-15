@@ -1186,7 +1186,10 @@ communities a record is in**, as Zenodo states them in
 search gets that community; Zenodo scrapes older than that stated the Tasks
 themselves, and those are read as stated; **a repository the register names
 (`github.repos`)** with its Tasks; **a curator's
-annotation**; and **citations** to and from records the catalogue holds. The
+annotation**; and **citations** to and from records the catalogue holds
+directly, that is with a `direct` claim of their own
+(`harvest.inclusion.placing_edges`): two records nothing attributes do not
+place each other by citing each other (ADR-0043 as amended). The
 reconciler's Task promotions written before #59 are no claims: they were
 description matches, and a Task they name that today's rule finds in the
 work's own metadata has that claim instead (HM-1, #66).

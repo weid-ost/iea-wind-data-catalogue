@@ -22,6 +22,7 @@ from harvest.inclusion import (
     citation_edges,
     decide,
     generic_routes,
+    placing_edges,
     retired_routes,
 )
 from harvest.models import ResolvedRecord
@@ -51,7 +52,7 @@ def resolve_all(*records: ResolvedRecord) -> dict[str, ResolvedRecord]:
 
 
 def basis_of(records, key, generic=frozenset()):
-    cites, cited_by = citation_edges(records)
+    cites, cited_by = placing_edges(records, set(generic))
     return decide(key, records[key], cites, cited_by, set(generic))
 
 
@@ -236,11 +237,31 @@ class TestCitationLimbs:
         """Crossref publishes reference lists but not citing-work lists, so the
         citing side's metadata has to settle the question for the cited side."""
         cited = record("10.5281/zenodo.1", routes=["topic:wind-energy"], doi="10.5281/zenodo.1")
-        citing = record("10.5194/wes-1", routes=["topic:wind-energy"],
+        citing = record("10.5194/wes-1", routes=["community:iea_wind_task_43"],
                         references=["10.5281/zenodo.1"])
         records = resolve_all(cited, citing)
-        assert basis_of(records, "10.5194/wes-1", {"topic:wind-energy"})[0] == "cites"
         assert basis_of(records, "10.5281/zenodo.1", {"topic:wind-energy"})[0] == "cited-by"
+
+    def test_two_works_nothing_attributes_do_not_place_each_other(self) -> None:
+        """Measured 2026-12-15: 32 listed records were a repository found only by
+        topic:wind-energy and its own deposit, each listed because the other
+        cites it (ADR-0043 as amended)."""
+        deposit = record("10.5281/zenodo.23742958", routes=["describe:doi"], doi="10.5281/zenodo.23742958")
+        repository = record("github|o/res-asset-kpi", routes=["topic:wind-energy"],
+                            references=["10.5281/zenodo.23742958"])
+        records = resolve_all(deposit, repository)
+        generic = {"topic:wind-energy", "describe:doi"}
+        assert basis_of(records, "github|o/res-asset-kpi", generic)[0] == "none"
+        assert basis_of(records, "10.5281/zenodo.23742958", generic)[0] == "none"
+
+    def test_a_citation_counts_one_step_from_an_attribution_never_two(self) -> None:
+        held = record("10.5281/zenodo.1", routes=["community:iea_wind_task_43"], doi="10.5281/zenodo.1")
+        near = record("10.5194/wes-1", routes=["topic:wind-energy"], doi="10.5194/wes-1",
+                      references=["10.5281/zenodo.1"])
+        far = record("10.5194/wes-2", routes=["topic:wind-energy"], references=["10.5194/wes-1"])
+        records = resolve_all(held, near, far)
+        assert basis_of(records, "10.5194/wes-1", {"topic:wind-energy"})[0] == "cites"
+        assert basis_of(records, "10.5194/wes-2", {"topic:wind-energy"})[0] == "none"
 
     def test_citing_something_the_catalogue_does_not_hold_does_not_qualify(self) -> None:
         records = resolve_all(
@@ -319,7 +340,7 @@ class TestTheAliasIndex:
         citing the version DOI has cited something in the catalogue (ADR-0042)."""
         primary = record("10.5281/zenodo.1", routes=["community:jam"], doi="10.5281/zenodo.1")
         merged = record("10.5281/zenodo.2", doi="10.5281/zenodo.2")
-        merged.local["suppressed"] = True
+        merged.local.update(suppressed=True, merged_into="10.5281/zenodo.1")
         citing = record("github|x/y", routes=["topic:wind-energy"],
                         references=["10.5281/zenodo.2"])
         records = resolve_all(primary, merged, citing)
