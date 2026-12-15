@@ -59,7 +59,7 @@
 | `cr-01-canonical` | Journal article in *Wind Energy Science* | Baseline | `resource_kind: publication` |
 | `cr-02-partial-date` | `date-parts` with year only | Date handling | Year-precision date; never fabricate a month or day |
 | `cr-03-proceedings` | *J. Phys. Conf. Series* paper — `type: proceedings-article` | Container semantics | Series as container; volume/issue retained |
-| `cr-04-preprint-pair` | Preprint (`posted-content`) with `is-preprint-of` the published article | Duplicate suppression | Prefer the published version; link the preprint, don't list it separately |
+| `cr-04-preprint-pair` | Preprint (`posted-content`) with `is-preprint-of` the published article | Duplicate suppression | Prefer the published version; link the preprint, don't list it separately. A preprint the describe step asked about by its own DOI (one the catalogue holds, as iea-wind.org cites `10.5194/wes-2020-1`) is described under that DOI, its published version a relation that dedupe's preprint pair reads (H2, `tests/test_crossref.py::TestCr04PreprintPair`) |
 | `cr-05-markup-in-title` | Title containing `<i>`, `&amp;`, or LaTeX math | Escaping | Rendered correctly in HTML *and* in JSON-LD |
 | `cr-06-collaboration-author` | Author entry with no given name, or a collaboration name | Author model | Tolerate; don't crash on missing `given` |
 | `cr-07-retraction` | Work with an `update-to` retraction notice | Integrity | Prominent retraction flag on the record |

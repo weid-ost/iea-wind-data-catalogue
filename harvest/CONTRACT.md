@@ -486,6 +486,11 @@ re-maps another source's payload. `harvest/describe.py`; fixture `x-37`.
   and the next run takes them first. A request that fails (a timeout, a 5xx,
   an unreadable body) is a line in `unread` too, so the source is read in
   part; a registry's 404 or 410 is an answer, not a failure (H3).
+* **Under the DOI asked about.** The description is filed on the record that
+  holds the DOI. Crossref's `map()` keys a preprint a query listed on its
+  published version (`cr-04`), but one the describe step asked about by its
+  own DOI keeps that DOI: the published version stays an `IsPreprintOf`
+  relation, which dedupe's preprint pair reads once both are held (H2).
 * **The route** is `describe:doi`, declared generic (ADR-0043): asking a
   registry about a DOI says nothing about why the work is IEA Wind's. Logs
   written before #53 hold its old name, `backfill:doi`, generic too.
