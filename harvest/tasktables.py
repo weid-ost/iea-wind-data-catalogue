@@ -88,6 +88,7 @@ def _citation_rows(block: list[str]) -> list[dict[str, str]]:
     date_at = _column(headers, "date")
     if date_at is None:
         date_at = _column(headers, "year")
+    type_at = _column(headers, "type")
     if title_at is None and doi_at is None:
         return []  # a member list or a work plan, not citations
     rows: list[dict[str, str]] = []
@@ -101,10 +102,12 @@ def _citation_rows(block: list[str]) -> list[dict[str, str]]:
         if not title and not dois:
             continue
         year = _YEAR_RE.search(_cell(cells, date_at))
+        kind = " ".join(_LINK_RE.sub(r"\1", _cell(cells, type_at)).split())
         rows.append({
             "title": title,
             **({"doi": dois[0]} if dois else {}),
             **({"year": year.group(0)} if year else {}),
+            **({"type": kind} if kind else {}),
         })
     return rows
 
@@ -115,8 +118,9 @@ def read_tables(text: str) -> list[dict[str, str]]:
     ``main_text`` keeps a table as markdown. A table is a citation table when its
     header names a title or a DOI column, as Task 43's ``Publication Title |
     Authors | Publication Type | URL | DOI | Date of publication`` does. Each row
-    is ``{"title", "doi", "year"}``, the DOI normalised, and the DOI or the year
-    absent when the row gives none.
+    is ``{"title", "doi", "year", "type"}``: the DOI normalised, the year from
+    the row's date, and the type in the Task's own words for what the work is
+    (its "Publication Type" cell, #56); each is absent when the row has none.
     """
     rows: list[dict[str, str]] = []
     block: list[str] = []
@@ -148,6 +152,7 @@ def _words(title: str) -> set[str]:
 
 
 def same_work(a: str, b: str) -> bool:
+    """Whether two titles name the same work: half the shorter one's words shared."""
     words_a, words_b = _words(a), _words(b)
     if not words_a or not words_b:
         return True  # nothing to contradict the DOI

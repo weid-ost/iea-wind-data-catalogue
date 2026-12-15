@@ -471,7 +471,7 @@ class TestThePendingQueue:
         assert entry["cache_key"] == "abc"
         assert entry["queued_at"].endswith("Z")
 
-    def test_dedupe_is_on_cache_key_and_keeps_the_first_sighting(self, tmp_path: Path) -> None:
+    def test_a_page_queued_twice_is_one_entry_and_keeps_the_first_sighting(self, tmp_path: Path) -> None:
         queue_pending("https://iea-wind.org/task43/", "abc", "first", tmp_path)
         first_seen = read_pending(tmp_path)[0]["queued_at"]
         queue_pending("https://iea-wind.org/task43/", "abc", "second", tmp_path)
@@ -1240,3 +1240,53 @@ class TestExtractReallyNeverRaises:
         from harvest.extract import cache_path
 
         assert cache_path("k", str(tmp_path)) == tmp_path / "k.json"
+
+
+# ---------------------------------------------------------------------------
+# #37 — one queue entry per URL (iea-22)
+# ---------------------------------------------------------------------------
+
+
+class TestOneQueueEntryPerUrl:
+    URL = "https://iea-wind.org/task43/"
+
+    def test_a_page_queued_again_keeps_its_place_and_takes_the_latest_key(
+        self, tmp_path: Path
+    ) -> None:
+        queue_pending(self.URL, "first-content", "no model", tmp_path)
+        queue_pending("https://iea-wind.org/task44/", "other", "no model", tmp_path)
+        first_seen = read_pending(tmp_path)[0]["queued_at"]
+        queue_pending(self.URL, "changed-content", "still no model", tmp_path)
+
+        entries = read_pending(tmp_path)
+        assert [(e["url"], e["cache_key"], e["reason"]) for e in entries] == [
+            (self.URL, "changed-content", "still no model"),
+            ("https://iea-wind.org/task44/", "other", "no model"),
+        ]
+        assert entries[0]["queued_at"] == first_seen
+
+    def test_a_queue_written_before_this_rule_collapses_to_one_entry_per_url(
+        self, tmp_path: Path
+    ) -> None:
+        old = [
+            {"url": self.URL, "cache_key": "a", "reason": "r1", "queued_at": "2026-09-01T00:00:00Z"},
+            {"url": self.URL, "cache_key": "b", "reason": "r2", "queued_at": "2026-09-08T00:00:00Z"},
+        ]
+        (tmp_path / "pending-extraction.json").write_text(json.dumps(old), encoding="utf-8")
+        queue_pending("https://iea-wind.org/task44/", "c", "r3", tmp_path)
+        entries = read_pending(tmp_path)
+        assert [(e["url"], e["cache_key"], e["queued_at"]) for e in entries] == [
+            (self.URL, "b", "2026-09-01T00:00:00Z"),
+            ("https://iea-wind.org/task44/", "c", entries[1]["queued_at"]),
+        ]
+
+    def test_drop_pending_forgets_only_the_urls_it_is_given(self, tmp_path: Path) -> None:
+        from harvest.extract import drop_pending
+
+        queue_pending(self.URL, "a", "r", tmp_path)
+        queue_pending("https://iea-wind.org/publications/x/", "b", "r", tmp_path)
+        assert drop_pending(["https://iea-wind.org/publications/x/"], tmp_path) == [
+            "https://iea-wind.org/publications/x/"
+        ]
+        assert [e["url"] for e in read_pending(tmp_path)] == [self.URL]
+        assert drop_pending(["https://nowhere.example/"], tmp_path) == []

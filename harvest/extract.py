@@ -63,7 +63,7 @@ import logging
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Literal, Mapping
+from typing import Any, Iterable, Literal, Mapping
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -847,20 +847,42 @@ def write_pending(entries: list[dict], state_directory: Path | None = None) -> P
     return path
 
 
+def one_per_url(entries: list[dict]) -> list[dict]:
+    """The queue with one entry per URL (#37), in the order URLs were first queued.
+
+    A page whose content changes while it waits is one page to extract, not
+    two: its entry keeps the first sighting's ``queued_at`` and takes the
+    latest ``cache_key`` and ``reason``, which describe the page as it now is.
+    On 2026-09-07 the queue held 26 entries for 17 pages.
+    """
+    by_url: dict[str, dict] = {}
+    for entry in entries:
+        url = str(entry.get("url") or "")
+        held = by_url.get(url)
+        if held is None:
+            by_url[url] = dict(entry)
+        else:
+            held.update({k: v for k, v in entry.items() if k != "queued_at" and v is not None})
+    return list(by_url.values())
+
+
 def queue_pending(url: str, key: str, reason: str,
                   state_directory: Path | None = None) -> None:
-    """Append a cache miss to ``data/state/pending-extraction.json`` (fixture ``x-07``).
+    """Queue a cache miss in ``data/state/pending-extraction.json`` (fixture ``x-07``).
 
-    The queue is a list of ``{url, cache_key, reason, queued_at}``, deduped on
-    ``cache_key``. Its length is reported next to the freshness banner.
+    The queue is a list of ``{url, cache_key, reason, queued_at}``, one entry
+    per URL (#37, fixture ``iea-22``): a page queued again keeps its place and its
+    first ``queued_at``, and takes the latest content key. Its length is
+    reported next to the freshness banner.
 
     This never raises. A queue that cannot be written costs one page, not the
     run — which is the whole point of ADR-0031.
     """
     try:
-        entries = read_pending(state_directory)
+        entries = one_per_url(read_pending(state_directory))
         for entry in entries:
-            if entry.get("cache_key") == key:
+            if entry.get("url") == url:
+                entry["cache_key"] = key  # the page as it now is
                 entry["reason"] = reason  # newest reason wins; queued_at is the first sighting
                 write_pending(entries, state_directory)
                 return
@@ -870,6 +892,25 @@ def queue_pending(url: str, key: str, reason: str,
         write_pending(entries, state_directory)
     except Exception as exc:  # pragma: no cover - defensive; the run must survive
         log.warning("could not queue %s for extraction: %s", url, exc)
+
+
+def drop_pending(urls: Iterable[str], state_directory: Path | None = None) -> list[str]:
+    """Drop the queued pages a deterministic route now reads; the URLs dropped.
+
+    The iea-wind.org WordPress route reads its publications as JSON (#38), so a
+    page of it waiting for the model is waiting for nothing (#37). Never raises.
+    """
+    try:
+        wanted = {str(url) for url in urls}
+        entries = read_pending(state_directory)
+        kept = [entry for entry in entries if str(entry.get("url") or "") not in wanted]
+        if len(kept) == len(entries):
+            return []
+        write_pending(kept, state_directory)
+        return sorted({str(e.get("url")) for e in entries if str(e.get("url") or "") in wanted})
+    except Exception as exc:  # pragma: no cover - defensive; the run must survive
+        log.warning("could not drop pages from the extraction queue: %s", exc)
+        return []
 
 
 # ---------------------------------------------------------------------------

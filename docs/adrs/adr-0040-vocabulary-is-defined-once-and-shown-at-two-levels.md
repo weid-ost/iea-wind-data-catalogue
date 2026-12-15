@@ -13,6 +13,22 @@ tags: [vocabulary, classification, record-format, site, definitions]
 
 ## Status
 
+> **Amended 2026-12-15 (#56): IEA Wind's own listing type comes first.** §3's
+> evidence order put an IEA Wind type in the title first, because the title was
+> the only place an IEA Wind type appeared. It is not: iea-wind.org lists its
+> publications under Annual Reports, Recommended Practices, Technical Reports
+> and Topical Expert Meeting proceedings, and Task 43's publication table has a
+> "Publication Type" column. What IEA Wind calls a work where it lists it is
+> better evidence than a phrase in its title, so the order is now: (1) IEA
+> Wind's listing type, `api`, with the provenance naming the listing (§2's
+> `resource_type` provenance gains `listing` and `listed_as`); (2) the
+> registry's vocabulary; (3) the title regex, which refines a generic registry
+> type but never a specific one, as before; (4) Tier 3, for publications
+> without a DOI only, and for those a document's title and file name before
+> it; (5) the generic type. The listings' words are mapped onto the existing
+> vocabulary; none needed a new type. The vocabulary itself is still to be
+> signed off by the board (#1, #9). Fixtures `iea-20`, `iea-21`.
+
 **Accepted.**
 
 ## Context
@@ -123,7 +139,9 @@ already work exactly this way. **Deleting `data/records/` and running
 and no new events — which is the only reason this could be applied to a corpus
 whose sources have not changed.
 
-Order of evidence, most specific first:
+Order of evidence, most specific first (*amended by #56: IEA Wind's own
+listing type now comes before all of these, and the title regex after the
+registry's vocabulary; see Status*):
 
 1. **An IEA Wind publication type in the title.** No upstream vocabulary can
    express one; they are IEA Wind's own types and the title is the only place

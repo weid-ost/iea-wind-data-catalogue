@@ -232,7 +232,7 @@ Verbatim in content; mapped only in field *names*.
 | `iea_task` | `list[str]` | **set-valued**; group names, when the source states membership (a community, an organisation, a Task page). A Task named in free text is a claim, read at materialise time (#59) |
 | `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs (#52): every one observed for it or declared by it (`HasVersion`) |
 | `withdrawn` | `bool` | |
-| `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in |
+| `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in. Some keys feed a derivation: the registries' types (`datacite_types`, `crossref_type`, `zenodo_resource_type`, `osti_product_type`) and IEA Wind's own listing, `iea_listing: [{type, listing}]` (#56), are what `resource_type` is derived from (ADR-0040); an iea-wind.org publication with no DOI carries `wordpress_id`, `wordpress_type`, `filename` and `listed_on` (#38) |
 
 **Replaced wholesale** on a source-key change. There is no field-level merge of
 successive scrapes: a field the source stops sending disappears from the

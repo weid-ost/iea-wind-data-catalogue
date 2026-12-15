@@ -78,7 +78,8 @@ class TestEveryFixture:
         fixture = load(path)
         assert fixture["fixture_id"] == path.stem
         assert fixture["fixture_kind"] in (
-            "source_namespace", "record", "page", "degradation", "ui_state"
+            "source_namespace", "record", "page", "degradation", "ui_state",
+            "api_capture",  # a source API's own responses, trimmed (iea-21)
         )
         assert fixture.get("case"), "say what the fixture is for"
 
