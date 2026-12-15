@@ -1396,6 +1396,12 @@ class TestConfiguration:
             "IEAWindTask48": ["task-48"],
         }
 
+    def test_a_full_read_has_more_than_the_default_time(self) -> None:
+        """#31: with the new orgs, a full read is about 850 requests, about
+        250 s in Actions and 340 s from a laptop, past the default 300 s."""
+        budget = config.load_hosts()["api.github.com"]["max_seconds_per_run"]
+        assert budget > http.MAX_SECONDS_PER_HOST and budget == 480
+
     def test_every_configured_task_is_in_the_register(self) -> None:
         known = config.group_names()
         for org in config.load_sources()["github"]["orgs"]:

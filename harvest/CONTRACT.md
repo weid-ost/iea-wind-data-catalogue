@@ -97,9 +97,9 @@ There is no per-source cap in `sources.yaml`; do not add one.
 GitHub is the one source whose limits a full read comes near. Measured live and
 read-only on 15 December 2026, its routes listed 403 repositories: 375 for
 `topic:wind-energy` (four pages), 29 in the four orgs that answer and 2 for
-`topic:iea-wind`, less 3 listed twice. `org:IEA-Task-43` answers 404: the org
-was renamed `iea-wind-digitalisation`, and `sources.yaml` still names the old
-login. A listing returns whole repository objects, so a repository costs two
+`topic:iea-wind`, less 3 listed twice. (`org:IEA-Task-43` answered 404: the
+org was renamed `iea-wind-digitalisation`, which #31 reads instead.) A listing
+returns whole repository objects, so a repository costs two
 requests of its own, its README and its latest release (four before #30), and
 one the listing excludes (fork, template, under `min_content_bytes`) costs
 none. A full read was **802 requests**: 11 listing pages, 395 READMEs (7 none),
@@ -107,10 +107,15 @@ none. A full read was **802 requests**: 11 listing pages, 395 READMEs (7 none),
 the hour: the search has its own allowance of 30 a minute, and `robots.txt` is
 not the API.
 
+#31 added five Task orgs and the renamed Task 66 org. On 15 December 2026 the
+routes then listed **425** repositories, and a read from a laptop spent its
+300 s on 742 requests (0.40 s each) and stopped after 374 of them, the
+attributed ones all read. A full read is now about **850** requests.
+
 | Limit | Allows | A full read |
 |---|---|---|
-| The Actions `GITHUB_TOKEN`'s hour, shared with the deploy job | 1,000 requests; the harvest stops with `rate_limit_reserve` (100) left | 795 requests: room for about 50 more repositories |
-| The host's time per run (`x-28`) | 300 s of request time | about 230 s in Actions (0.29 s a request, run 49530871125); 241–284 s from a laptop |
+| The Actions `GITHUB_TOKEN`'s hour, shared with the deploy job | 1,000 requests; the harvest stops with `rate_limit_reserve` (100) left | about 850 requests (795 before #31): room for about 25 more repositories |
+| The host's time per run (`x-28`) | 480 s of request time, `sources.yaml -> hosts -> api.github.com` (300 s before #31) | about 250 s in Actions (0.29 s a request, run 49530871125, 230 s before #31); about 340 s from a laptop |
 
 So one scheduled run reads every repository the routes list. When a limit runs
 out all the same (the topic outgrows the hour, another run spent it, GitHub
@@ -131,7 +136,8 @@ validators kept for every README and release, a third consecutive full read
 cost 313 counted requests rather than 795, in much the same time (241 s against
 248): a `304` still takes its turn. A `404` carries no validator, so the 307
 answers that said "no release" or "no README" count every run. Validators kept
-between runs are #29's, and the adapter does not ask for them yet.
+between runs are #29's, and the adapter does not ask for them yet. They are
+the next step when the hour runs short: they would save requests, not time.
 
 ---
 

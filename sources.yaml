@@ -46,6 +46,18 @@ hosts:
   # 2026-12-14.
   api.crossref.org:
     min_request_interval_seconds: 0.5
+  # GitHub is not paced (its limit is the token's hour, which the adapter
+  # watches), but a full read needs more than the default 300 s of request
+  # time. On 2026-12-15, with the five Task orgs and the renamed Task 66 org
+  # added (#31), the routes listed 425 repositories; a read from a laptop spent
+  # its 300 s on 742 requests (0.40 s each) and stopped after 374 of them.
+  # A full read is about 850 requests: about 250 s at the 0.29 s a request
+  # Actions measured (#44), 340 s from a laptop. 480 s leaves room for a slow
+  # day and still bounds a bad one to 8 of the job's 30 minutes (x-28).
+  # Named here, a 429 from it is also waited out as above, as GitHub's
+  # Retry-After asks, before the adapter's clean stop (gh-13) sees it.
+  api.github.com:
+    max_seconds_per_run: 480
 
 sources:
 
