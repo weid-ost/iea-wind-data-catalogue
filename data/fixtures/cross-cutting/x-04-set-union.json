@@ -66,7 +66,7 @@
       },
       {
         "key": "provenance",
-        "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+        "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
       },
       {
         "key": "published_date",
@@ -193,7 +193,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+          "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
         },
         {
           "key": "published_date",

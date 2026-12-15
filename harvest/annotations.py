@@ -503,28 +503,31 @@ def check_pins(
         if not resolved.local.get("pinned"):
             continue
         pin_source_key = resolved.local.get("pin_source_key")
-        if not pin_source_key or not resolved.source_key:
-            continue
-        if resolved.source_key == pin_source_key:
+        if not pin_source_key:
             continue
 
+        # The latest scrape, read from the log: the record's own source key is
+        # the describing system's (#54), not the page's latest observation.
         events = read_events(identity_key, directory)
+        triggering_scrape = next(
+            (event for event in reversed(events) if event.event_type == "scraped"), None
+        )
+        observed = triggering_scrape.source_key if triggering_scrape else None
+        if not observed or observed == pin_source_key:
+            continue
         already = {
             (event.notice or {}).get("observed_source_key")
             for event in events
             if event.event_type == "pin_notice"
         }
-        if resolved.source_key in already:
+        if observed in already:
             continue
-        triggering_scrape = next(
-            (event for event in reversed(events) if event.event_type == "scraped"), None
-        )
 
         notice = {
             "reason": "page-content-hash-changed",
             "pin_source_key": str(pin_source_key),
-            "observed_source_key": str(resolved.source_key),
-            "source_system": resolved.source_system,
+            "observed_source_key": str(observed),
+            "source_system": triggering_scrape.source_system,
             "action": "the pin holds; a human decides whether it is still right",
         }
         if not dry_run:
@@ -533,10 +536,10 @@ def check_pins(
                 "pin_notice",
                 notice,
                 events_dir=directory,
-                observed_at=triggering_scrape.observed_at if triggering_scrape else None,
+                observed_at=triggering_scrape.observed_at,
                 note=(
                     "the page moved beneath a pinned extraction "
-                    f"({pin_source_key} -> {resolved.source_key})"
+                    f"({pin_source_key} -> {observed})"
                 ),
             )
         notices.append({"type": "pin_notice", "identity_key": identity_key, **notice})
@@ -544,7 +547,7 @@ def check_pins(
             "pin_notice: %s — page content hash moved from %s to %s",
             identity_key,
             pin_source_key,
-            resolved.source_key,
+            observed,
         )
     return notices
 

@@ -26,6 +26,11 @@ URL — and every line carries the unabbreviated ``identity_key`` inside it.
    fields union both. A scalar the source has taken over is a **displacement**:
    the local value is still in the log, and a notice is raised.
 4. ``withdrawn`` marks the record withdrawn. It is never deleted (ADR-0027).
+5. **Provenance follows the value shown** (#54). A scalar's provenance is the
+   entry the winning system recorded for it, naming that system; a
+   set-valued field's names every system that contributed to the union. The
+   composition that picks the value is the one that picks its provenance, so
+   the two cannot disagree.
 """
 
 from __future__ import annotations
@@ -526,10 +531,15 @@ def _load_precedence(precedence: dict[str, int] | None) -> dict[str, int]:
     return declared or DEFAULT_SOURCE_PRECEDENCE
 
 
+def _ranked(systems: Iterable[str], precedence: dict[str, int]) -> list[str]:
+    """Systems best first: the lowest precedence number, then by name."""
+    return sorted(systems, key=lambda system: (precedence.get(system, 500), system))
+
+
 def _compose_source(
     by_system: dict[str, dict[str, Any]],
     precedence: dict[str, int],
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], dict[str, list[str]]]:
     """Compose several systems' source blocks into one ``source`` view.
 
     Higher-precedence systems (lower number) win scalars; set-valued fields
@@ -544,27 +554,81 @@ def _compose_source(
     Zenodo's resource type — the single most specific classification signal in
     the catalogue (ADR-0040, fixture ``x-11``). It is therefore merged key by
     key, with precedence deciding only where two systems use the *same* key.
+
+    Returns ``(composed, supplied_by)``. ``supplied_by[field]`` names the
+    systems whose value the composed field shows, best first: the one winner of
+    a scalar, and every system that put something in a set-valued field or in
+    ``extra``. A field no system states a value for has no entry. Provenance is
+    read from this (#54), so it follows the value by construction.
     """
-    order = sorted(
-        by_system,
-        key=lambda system: (precedence.get(system, 500), system),
-        reverse=True,  # apply worst first so the best overwrites last
-    )
     composed: dict[str, Any] = {}
-    for system in order:
+    supplied_by: dict[str, list[str]] = {}
+    # Apply worst first so the best overwrites last.
+    for system in reversed(_ranked(by_system, precedence)):
         block = by_system[system]["source"]
         for key, value in block.items():
             if key in SET_VALUED_FIELDS:
                 composed[key] = _union(composed.get(key), value)
+                if not _is_empty(value):
+                    supplied_by.setdefault(key, []).insert(0, system)
             elif key == "extra" and isinstance(value, dict):
                 merged = dict(composed.get("extra") or {})
-                merged.update({k: v for k, v in value.items() if not _is_empty(v)})
+                stated = {k: v for k, v in value.items() if not _is_empty(v)}
+                merged.update(stated)
                 composed["extra"] = merged
+                if stated:
+                    supplied_by.setdefault(key, []).insert(0, system)
             elif not _is_empty(value):
                 composed[key] = value
+                supplied_by[key] = [system]
             else:
                 composed.setdefault(key, value)
-    return composed
+    return composed, supplied_by
+
+
+#: Strongest first: stated by an API, derived by a rule, asserted by a person,
+#: inferred by a model. A union is only as certain as its least certain member.
+_METHOD_STRENGTH = ("api", "pattern", "curator", "llm")
+
+
+def _attribute(
+    supplied_by: dict[str, list[str]],
+    by_system: dict[str, dict[str, Any]],
+) -> dict[str, FieldProvenance]:
+    """Each composed field's provenance, taken from the systems that supplied it (#54).
+
+    * **A scalar** shows one system's value, so its provenance is the entry that
+      system recorded for the field, with ``source_system`` naming it. A system
+      that recorded no entry for the value it supplied leaves the field with
+      none: another system's entry describes a value that is not shown.
+    * **A set-valued field** (and ``extra``) shows every contributor's members,
+      so its provenance names them all in ``source_systems``, best first, and
+      has no single ``source_system``. Its method is the weakest any contributor
+      recorded, with that entry's model, prompt and confidence: one member a
+      model inferred keeps the field's machine-inferred badge (ADR-0028). The
+      field has an entry only if some contributor recorded one.
+
+    The label is stamped here rather than trusted from the event: ``resolve()``
+    knows which system supplied the value, and that is what the label claims.
+    """
+    attributed: dict[str, FieldProvenance] = {}
+    for field_name, systems in supplied_by.items():
+        recorded = [
+            by_system[system]["provenance"][field_name]
+            for system in systems
+            if field_name in by_system[system]["provenance"]
+        ]
+        if not recorded:
+            continue
+        if field_name in SET_VALUED_FIELDS or field_name == "extra":
+            weakest = max(recorded, key=lambda entry: _METHOD_STRENGTH.index(entry.extraction_method))
+            attributed[field_name] = weakest.model_copy(
+                update={"source_system": None, "source_systems": list(systems)}
+            )
+        else:
+            [winner] = systems
+            attributed[field_name] = recorded[0].model_copy(update={"source_system": winner})
+    return attributed
 
 
 def resolve(
@@ -580,7 +644,6 @@ def resolve(
     by_system: dict[str, dict[str, Any]] = {}
     local: dict[str, Any] = {}
     local_provenance: dict[str, FieldProvenance] = {}
-    source_provenance: dict[str, FieldProvenance] = {}
     notices: list[dict] = []
     # Withdrawal is a *positive assertion by one source system*, and only that
     # system can take it back (ADR-0027, eventlog-01). ``{system: observed_at}``
@@ -589,7 +652,6 @@ def resolve(
     withdrawn_by: dict[str, str] = {}
     first_seen: str | None = None
     last_seen: str | None = None
-    last_scrape: Event | None = None
     # Union across every scrape: a record reachable through an IEA Wind org AND
     # a generic topic search was, in fact, reachable both ways, and the scope
     # rule should see the strongest claim available (ADR-0043).
@@ -616,23 +678,14 @@ def resolve(
                 reported = routes_by_source.setdefault(system, [])
                 if route not in reported:
                     reported.append(route)
+            # A scrape replaces that system's block wholesale, provenance and all.
             by_system[system] = {
                 "source": dict(event.source),
+                "provenance": dict(event.provenance),
                 "source_key": event.source_key,
                 "source_id": event.source_id,
                 "observed_at": event.observed_at,
             }
-            # A scrape replaces that system's provenance wholesale too.
-            source_provenance = {
-                key: value
-                for key, value in source_provenance.items()
-                if value.source_system and value.source_system != system
-            }
-            for key, value in event.provenance.items():
-                source_provenance[key] = value.model_copy(
-                    update={"source_system": value.source_system or system}
-                )
-            last_scrape = event
             claim = event.source.get("withdrawn")
             if claim is True:
                 withdrawn_by[system] = event.observed_at
@@ -669,7 +722,7 @@ def resolve(
     #: available, not when the last system noticed.
     withdrawn_at = min(withdrawn_by.values()) if withdrawn_by else None
 
-    source = _compose_source(by_system, ranks)
+    source, supplied_by = _compose_source(by_system, ranks)
 
     # --- effective view, and the displacement notices it implies -----------
     effective: dict[str, Any] = {}
@@ -701,11 +754,19 @@ def resolve(
     # slug contributed ``task-43`` and a curator added ``task-49``, stamping
     # the whole field ``curator`` would erase the fact that a source stated
     # part of it — the exact inversion of the honesty this provenance exists
-    # for. The source's claim is the stronger one and stays.
-    provenance = {**source_provenance}
+    # for. The source's claim is the stronger one and stays. A local scalar a
+    # source displaced is not shown, so its entry describes nothing shown.
+    provenance = _attribute(supplied_by, by_system)
     for key, value in local_provenance.items():
-        if key not in source_provenance:
+        displaced = key in supplied_by and key not in SET_VALUED_FIELDS
+        if key not in provenance and not displaced:
             provenance[key] = value
+
+    # The system that describes the record: the one whose title it shows,
+    # else the best-ranked system that scraped it. Its id and change token go
+    # with it, so the three extras name one system's account (#54).
+    described_by = (supplied_by.get("title") or _ranked(by_system, ranks) or [None])[0]
+    describing = by_system.get(described_by, {}) if described_by else {}
 
     return ResolvedRecord(
         identity_key=identity_key,
@@ -717,9 +778,9 @@ def resolve(
         local=local,
         effective=effective,
         provenance=provenance,
-        source_key=last_scrape.source_key if last_scrape else None,
-        source_system=last_scrape.source_system if last_scrape else None,
-        source_id=last_scrape.source_id if last_scrape else None,
+        source_key=describing.get("source_key"),
+        source_system=described_by,
+        source_id=describing.get("source_id"),
         source_systems=sorted(by_system),
         first_seen=first_seen,
         last_seen=last_seen,

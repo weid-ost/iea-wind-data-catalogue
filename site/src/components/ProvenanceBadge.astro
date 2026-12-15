@@ -31,8 +31,11 @@ const percent = provenance.confidence === undefined
   ? undefined
   : `${Math.round(provenance.confidence * 100)}%`;
 
+// A value one source supplied names it; a set several sources contributed to
+// (Tasks, keywords) names each of them, best ranked first (#54).
 const detail = [
   provenance.source_system && `source: ${provenance.source_system}`,
+  provenance.source_systems?.length && `sources: ${provenance.source_systems.join(', ')}`,
   method === 'llm' && provenance.model && `model: ${provenance.model}`,
   method === 'llm' && provenance.prompt_version && `prompt: ${provenance.prompt_version}`,
   percent && `confidence: ${percent}`,

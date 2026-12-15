@@ -255,6 +255,7 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
         <div class="row">
           <ProvenanceBadge provenance={{ extraction_method: 'api', source_system: 'zenodo' }} />
           <ProvenanceBadge provenance={{ extraction_method: 'pattern', source_system: 'ieawind' }} />
+          <ProvenanceBadge field="iea_task" provenance={{ extraction_method: 'pattern', source_systems: ['zenodo', 'ieawind'] }} />
           <ProvenanceBadge field="resource_kind" provenance={llmProvenance.resource_kind} />
           <ProvenanceBadge field="notes" provenance={llmProvenance.notes} />
           <ProvenanceBadge field="iea_task" provenance={llmProvenance.iea_task} />
@@ -263,7 +264,9 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
           Rendered from fixture <code>rep-05-llm-inferred</code>, which is what
           the inventory's <code>x-05</code> row stands for here: the violet badge
           is the only place violet is used, and it always carries the model and
-          the confidence.
+          the confidence. A badge names the source whose value the record
+          shows; the Task badge names both sources that contributed Tasks
+          (<code>x-35</code>).
         </p>
       </div>
 

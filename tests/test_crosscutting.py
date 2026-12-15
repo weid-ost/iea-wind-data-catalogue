@@ -287,6 +287,40 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
         note = json.loads(extras["curator_notes"])[0]
         assert note["field"] == "license_id" and "CC-BY-NC" in note["note"]
 
+    def test_x35_each_field_names_the_system_whose_value_it_shows(self) -> None:
+        """#54, on the shape of the record behind 10.5281/zenodo.13225353.
+
+        iea-wind.org scraped both records last. The first shows DataCite's
+        title, and its provenance says so; the second shows Zenodo's.
+        """
+        fixture, raw = load("x-35-provenance-follows-the-value")
+        records = fixture["expected_records"]
+
+        described = records["doi-10-5072-zenodo-3500353"]
+        extras = {e["key"]: e["value"] for e in described["extras"]}
+        provenance = json.loads(extras["provenance"])
+        datacite = next(e for e in raw["events"] if e["source_system"] == "datacite")
+        assert described["title"] == datacite["source"]["title"]
+        assert provenance["title"] == {"extraction_method": "api", "source_system": "datacite"}
+        assert {p.get("source_system") for p in provenance.values()} <= {"datacite", None}
+        assert provenance["iea_task"]["source_systems"] == ["ieawind"]
+        assert (extras["source_system"], extras["source_id"], extras["source_key"]) == (
+            "datacite", datacite["source_id"], datacite["source_key"]
+        )
+
+        zenodo_ieawind = records["doi-10-5072-zenodo-3500411"]
+        extras = {e["key"]: e["value"] for e in zenodo_ieawind["extras"]}
+        provenance = json.loads(extras["provenance"])
+        assert provenance["title"]["source_system"] == "zenodo"
+        assert extras["published_date"] == "2024-08-06", "Zenodo's date, not the page's year"
+        assert "published_date" not in provenance and "publisher" not in provenance
+        assert provenance["iea_task"]["source_systems"] == ["zenodo", "ieawind"]
+        assert json.loads(extras["iea_task"]) == ["task-43", "task-49"]
+        assert extras["source_system"] == "zenodo"
+        assert zenodo_ieawind["owner_org"] == "zenodo-community", (
+            "Zenodo describes it; who scraped last does not decide the fallback"
+        )
+
     def test_x25_a_curator_suppression_carries_its_reason_and_is_not_a_merge(self) -> None:
         fixture, _ = load("x-25-curator-suppression")
         extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}

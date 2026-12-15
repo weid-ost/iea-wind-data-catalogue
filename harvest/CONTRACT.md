@@ -591,6 +591,36 @@ declared in `sources.yaml` — lower wins for scalars, set-valued fields union
 across all of them. DataCite (10) outranks Crossref (20) outranks Zenodo (30)
 … outranks `ieawind` (90).
 
+**Provenance follows the value shown** (#54, fixture `x-35`). The composition
+that picks each field's value also says which systems supplied it, and the
+field's provenance is read from those systems' own `provenance` blocks, never
+from whichever system scraped last:
+
+* a **scalar** shows one system's value, so its provenance is the entry that
+  system recorded for the field, with `source_system` naming it. If that system
+  recorded none, the field has none: another system's entry describes a value
+  that is not shown;
+* a **set-valued field** (and the `extra` bag) shows every contributor's
+  members, so its provenance names all of them, best ranked first, in
+  `source_systems`, and has no `source_system`. Its method is the weakest any
+  contributor recorded (`llm` below `curator` below `pattern` below `api`),
+  carrying that entry's model, prompt and confidence: one Task a model
+  inferred keeps the field's machine-inferred badge (ADR-0028). A contributor
+  that recorded nothing is still named, and the field has an entry only if
+  some contributor recorded one;
+* a field no system gives a value has no provenance, whatever an adapter
+  recorded for it.
+
+The label is stamped by `resolve()`, which knows which system supplied the
+value: an adapter need not set `source_system` on its entries, and one it sets
+is replaced.
+
+The record-level `source_system`, `source_id` and `source_key` name **the
+system that describes the record**: the one whose title it shows, or, if no
+system states a title, the best-ranked system that scraped it. Until #54 they
+named the last system to scrape. `harvest.annotations.check_pins` compares a
+pin against the latest scrape, which it reads from the log itself.
+
 ### `local.*` — what we add
 
 `LocalNamespace`, `extra="allow"`. Additive only.
@@ -620,6 +650,8 @@ across every annotation.
 | both, **scalar** | **source displaces local**; local retained in the log; a `displacement` notice appears in `resolved.notices` and the run report (`x-03`) |
 | both, **set-valued** | **union** — a Zenodo community adding Task 43 never erases a hand-added Task 49 (`x-04`) |
 | two source systems both fill `extra` | **merged key by key.** `extra` is a bag of fields, not one value, and each source fills it with keys only that source has. Precedence decides only where two systems use the *same* key. Under the old wholesale replacement, DataCite's bag deleted Zenodo's and the catalogue lost `zenodo_resource_type`, the most specific classification signal it has (`x-11`, ADR-0040) |
+| provenance, value from a source | the entry the system(s) that supplied the value recorded, as above (`x-35`) |
+| provenance, value from `local` | the annotation's entry (`curator`, or `pattern` for a Task the reconciler promoted). It fills only a field no source's entry attributes: a local scalar a source displaced is not shown, so its entry is dropped, and a union whose source contributors recorded an entry keeps theirs (`x-04`) |
 | a `withdrawn` event exists | `withdrawn: true`, metadata retained, record still materialised (`zen-12`, ADR-0027) |
 
 `resolve()` raises implicit displacement notices itself, so the behaviour is
@@ -774,7 +806,7 @@ run in which nothing changed produces no diff in `data/records/`.
     { "key": "license_mapped", "value": "true" },
     { "key": "license_raw", "value": "cc-by-4.0" },
     { "key": "lifecycle_state", "value": "active" },
-    { "key": "provenance", "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}" },
+    { "key": "provenance", "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}" },
     { "key": "published_date", "value": "2024-06-01" },
     { "key": "publisher", "value": "Zenodo" },
     { "key": "related_identifiers", "value": "[{\"identifier\":\"10.5072/zenodo.1234566\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]" },
@@ -840,21 +872,37 @@ agree. Add a key to one, add it to the other.
 
 ```jsonc
 {
-  "title":         { "extraction_method": "api",     "source_system": "zenodo" },
+  "title":         { "extraction_method": "api",     "source_system": "datacite" },
   "doi":           { "extraction_method": "pattern", "source_system": "ieawind" },
   "resource_kind": { "extraction_method": "llm",     "source_system": "ieawind",
                      "model": "claude-haiku-5-5",
                      "prompt_version": "v1",
-                     "confidence": 0.72 }
+                     "confidence": 0.72 },
+  "iea_task":      { "extraction_method": "pattern", "source_systems": ["zenodo", "ieawind"] }
 }
 ```
 
-* `extraction_method` is `api` | `pattern` | `llm`.
+* Each entry describes **the value the record shows** (§5): a scalar's names
+  the one system whose value won in `source_system`; a set-valued field's
+  names every system that contributed to the union in `source_systems`, best
+  ranked first, and has no `source_system`.
+* `extraction_method` is `api` | `pattern` | `llm`, or `curator` for a value
+  only an annotation supplies. A union carries the weakest method any
+  contributor recorded.
 * `llm` **requires** `model` and `prompt_version` — the model raises otherwise
   — and should carry `confidence`.
-* Absent keys are omitted, so an ordinary field is exactly
-  `{"extraction_method": "api"}`.
+* Absent keys are omitted. An adapter's entry in an event is exactly
+  `{"extraction_method": "api"}`; `resolve()` adds the system.
 * `pinned: true` appears only on a pinned Tier-3 extraction.
+* A field with no entry is one whose winning system recorded none: Zenodo
+  states `published_date` and `publisher` without saying how, so a record
+  whose date is Zenodo's carries no provenance for it.
+
+`extras.source_system` names the system that describes the record, the one
+whose title it shows, and `extras.source_id` and `extras.source_key` are that
+system's own id and change token (§5). `extras.source_systems` lists every
+system that describes it. The site's Source facet reads them until #61
+replaces the facet with "Published at".
 
 Every field whose `extraction_method` is `llm` **must render with a visible
 machine-inferred badge** (ADR-0028, fixture `x-05`). The design system reserves

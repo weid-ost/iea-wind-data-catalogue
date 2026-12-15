@@ -258,6 +258,10 @@ class FieldProvenance(BaseModel):
                   No source stated it, so the record must not imply one did
                   (eventlog-04). Deliberately *not* violet: violet stays
                   exclusive to machine inference (ADR-0039 §4).
+
+    On a record, provenance follows the value shown (#54): a scalar's names the
+    one system whose value won (``source_system``); a set-valued field's names
+    every system that contributed to the union (``source_systems``).
     """
 
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
@@ -267,6 +271,9 @@ class FieldProvenance(BaseModel):
     prompt_version: str | None = None
     confidence: float | None = Field(default=None, ge=0.0, le=1.0)
     source_system: str | None = None
+    #: Set-valued fields only: every system whose members the union shows, best
+    #: ranked first. Written by ``resolve()``, never by an adapter.
+    source_systems: list[str] | None = None
     #: Optional-and-None-by-default so that an ordinary field's provenance
     #: serialises as exactly ``{"extraction_method": "api"}`` — the encoded
     #: provenance blob is on every record and terseness is worth having.
@@ -684,7 +691,11 @@ class ResolvedRecord(BaseModel):
     source: dict[str, Any] = Field(default_factory=dict)
     local: dict[str, Any] = Field(default_factory=dict)
     effective: dict[str, Any] = Field(default_factory=dict)
+    #: Per field, from the system(s) whose value ``effective`` shows (#54).
     provenance: dict[str, FieldProvenance] = Field(default_factory=dict)
+    #: The system that describes the record — the one whose title it shows,
+    #: else the best-ranked system that scraped it — and that system's own id
+    #: and change token. Not the last system to scrape (#54).
     source_key: str | None = None
     source_system: str | None = None
     source_id: str | None = None
