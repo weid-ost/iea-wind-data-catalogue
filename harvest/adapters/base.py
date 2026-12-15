@@ -342,8 +342,9 @@ def _module_file(package: Path, dotted: str) -> list[Path]:
 #: them: ``events.replay`` shapes a record by way of the materialiser, which
 #: reads the claims, the inclusion rule and the rest of the derivation. What
 #: they derive is re-derived at every materialise, so a change to them needs
-#: no page read again (ADR-0040).
-MATERIALISE_SIDE = frozenset({"materialize.py"})
+#: no page read again (ADR-0040). The inclusion rule, and the claims it reads,
+#: is that derivation too, though the vocabulary gate names its bases.
+MATERIALISE_SIDE = frozenset({"materialize.py", "inclusion.py"})
 
 
 def imported_modules(package: Path, entry: Path) -> set[Path]:
