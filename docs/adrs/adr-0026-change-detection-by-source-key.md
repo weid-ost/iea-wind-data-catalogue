@@ -37,8 +37,24 @@ tags: [harvest, reconciliation, events]
 > retiring a query (ADR-0043 §2, as amended) would take the grounds away from
 > every record it once reached, however many current routes find them now.
 > Fixture `x-30`.
+>
+> **Amended 2026-12-15 (#30): GitHub's key is what the record shows.** The
+> default-branch head SHA moved on every push, so every push wrote an event
+> although the record shows nothing a push changes unless the README changes:
+> by December, 150 of the log's 453 GitHub events had been written because the
+> branch head moved and nothing else had. The key is now the latest release
+> tag, the README blob SHA and a hash of description, topics, licence, name and
+> archived flag, and the branch head is no longer requested. Name and archived
+> flag are new to the key: the record shows both, and an archived repository
+> never pushes again, so archiving used to reach the record only with some
+> later, unrelated change. The adapter's mapping version went to 3
+> ([[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]]), so each
+> GitHub record is re-keyed once. Fixture `gh-11`. Two Task 32 repositories
+> whose README badges name the same Zenodo DOI share one identity, and each
+> still writes an event every run (34 so far, unchanged keys): an identity
+> collision, which no key can fix (#18).
 
-**Accepted (revision 2), then amended (above).** Revision 1 — a value-comparison
+**Accepted (revision 2), then amended twice (above).** Revision 1 — a value-comparison
 event stream, agreed in turn 11 — was superseded in turn 12 by the author's
 better model.
 
@@ -75,7 +91,7 @@ whose semantics it owns.**
 | `zenodo` | record revision id (with the version DOI) | InvenioRDM bumps it on metadata edits — **verify the field name against a live payload** |
 | `datacite` | `attributes.updated` | reflects client metadata pushes |
 | `crossref` | `deposited` | **not** `indexed`, which churns without content change |
-| `github` | default-branch SHA + latest release tag + `hash(description, topics, licence)` | no single trustworthy field exists |
+| `github` | latest release tag + README blob SHA + `hash(description, topics, licence, name, archived)` | no single trustworthy field exists; what the record shows, never the branch head (amended, #30) |
 | `osti` | metadata-updated field if provided, else fallback | |
 | `wdh` | dataset-updated field if provided, else fallback | |
 | `ieawind` | normalised main-content hash | **the same value as the LLM cache-key input** |

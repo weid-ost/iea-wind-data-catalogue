@@ -271,10 +271,18 @@ sources:
     enabled: true
     tier: 1
     precedence: 60
-    source_key: "default-branch SHA + latest release tag + hash(description, topics, licence)"
+    # What the record shows, so a push that changes none of it writes no event
+    # (ADR-0026 as amended, #30; fixture gh-11).
+    source_key: "latest release tag + README blob SHA + hash(description, topics, licence, name, archived)"
     api: "https://api.github.com"
-    # Authenticate with the Actions GITHUB_TOKEN: 5,000/hr vs 60/hr.
+    # Authenticate with the Actions GITHUB_TOKEN: 1,000 requests an hour per
+    # repository, against 60 unauthenticated. A full read of every route costs
+    # about 800 (harvest/CONTRACT.md §1, "Reading GitHub within its limits").
     token_env: "GITHUB_TOKEN"
+    # Requests the harvest leaves unspent from that hour: the deploy job that
+    # follows it spends from the same allowance. At the reserve the read stops
+    # cleanly and the next run picks up (fixture gh-13).
+    rate_limit_reserve: 100
     # Re-verified live on 2026-08-31 against GET /orgs/<login>: every login
     # below returned 200. `IEAWindTask43` and `IEAWindTask32` do NOT exist —
     # Task 43's org is `IEA-Task-43`. Never guess an org name from a task
@@ -283,7 +291,10 @@ sources:
       - login: "IEAWindSystems"                  # verified: 12 public repos
         title: "IEA Wind Systems"
         iea_task: ["task-37"]
-      - login: "IEA-Task-43"                     # verified: 7 public repos
+      # 404 since 2026-12: renamed iea-wind-digitalisation, "IEA Wind Task 66
+      # Digitalisation" (8 public repos). Every run reports it until the login
+      # and its iea_task are decided here.
+      - login: "IEA-Task-43"
         title: "IEA Wind Digitalization (Task 43)"
         iea_task: ["task-43"]
       - login: "IEAWindTask37"                   # verified: 1 public repo
@@ -301,7 +312,7 @@ sources:
     repos: []
     # Code also lives in individuals' accounts (fixture gh-08); topic search
     # is the other way to reach it. Read after the orgs and named repos, every
-    # run.
+    # page, every run (fixture gh-12). The search serves 1,000 results a query.
     topics:
       - "iea-wind"
       - "iea-task-43"
