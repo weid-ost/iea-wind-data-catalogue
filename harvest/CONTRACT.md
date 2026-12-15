@@ -483,7 +483,9 @@ re-maps another source's payload. `harvest/describe.py`; fixture `x-37`.
   picks, so each source's refreshes spread evenly over the period with no state
   to keep. Before each request the step checks the host's time budget (§2,
   #46); when it is spent the step stops, notes in `unread` how many DOIs wait,
-  and the next run takes them first.
+  and the next run takes them first. A request that fails (a timeout, a 5xx,
+  an unreadable body) is a line in `unread` too, so the source is read in
+  part; a registry's 404 or 410 is an answer, not a failure (H3).
 * **The route** is `describe:doi`, declared generic (ADR-0043): asking a
   registry about a DOI says nothing about why the work is IEA Wind's. Logs
   written before #53 hold its old name, `backfill:doi`, generic too.

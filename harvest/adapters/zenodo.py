@@ -650,17 +650,25 @@ class ZenodoAdapter(Adapter):
         """Zenodo's record of one DOI, one GET: the DOI's suffix is the record id.
 
         A concept's id answers with its latest version. A record Zenodo does not
-        serve is not a source failure (the communities answered), and a
-        tombstone is a withdrawal, never a scrape (``zen-12``).
+        serve (404, 410) is an answer, and a tombstone is a withdrawal, never a
+        scrape (``zen-12``). Any other failure is a DOI the run asked about and
+        did not read, so it goes in ``self.unread`` and the run reports Zenodo
+        read in part (#40, H3).
         """
         result = self._ensure_client().get(url)
+        if result.status_code in (404, 410):
+            log.info("zenodo describe: %s is not a record Zenodo serves (%s)", doi, result.status_code)
+            return None
+        where = f"describe: the Zenodo record of {doi}"
         if not result.ok or not result.text:
-            log.info("zenodo describe: %s unavailable (%s)", doi, result.status_code)
+            self.unread.append(f"{where}: {result.error or f'HTTP {result.status_code}'}")
+            log.warning("zenodo %s", self.unread[-1])
             return None
         try:
             payload = result.json()
         except ValueError:
-            log.info("zenodo describe: %s returned an unreadable body", doi)
+            self.unread.append(f"{where}: an unreadable body")
+            log.warning("zenodo %s", self.unread[-1])
             return None
         if not isinstance(payload, dict) or payload.get("id") is None or self.is_tombstone(payload):
             return None

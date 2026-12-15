@@ -923,6 +923,35 @@ class TestDescribe:
             "time for this run"
         ]
 
+    def describe_with(self, events_dir: Path, client: "FakeClient") -> ZenodoAdapter:
+        self.held(events_dir, "datacite")
+        adapter = configured_adapter(client)
+        adapter.events_dir, adapter.today = events_dir, WEEKS[0]
+        assert list(adapter.harvest()) == []
+        return adapter
+
+    def test_a_record_that_does_not_answer_is_reported_unread(self, events_dir: Path) -> None:
+        """H3: read-in-full means every DOI the catalogue asked about was answered (#40)."""
+        adapter = self.describe_with(events_dir, FakeClient(
+            pages={"communities=": listing(), "?q=": listing()},
+            failures={"/records/21619014": "timed out"},
+        ))
+        assert adapter.unread == [f"describe: the Zenodo record of {self.CONCEPT}: timed out"]
+
+    def test_an_unreadable_record_is_reported_unread(self, events_dir: Path) -> None:
+        adapter = self.describe_with(events_dir, FakeClient(
+            pages={"communities=": listing(), "?q=": listing()},
+            statuses={"/records/21619014": 502},
+        ))
+        assert adapter.unread == [f"describe: the Zenodo record of {self.CONCEPT}: HTTP 502"]
+
+    def test_a_record_zenodo_does_not_serve_is_no_failure(self, events_dir: Path) -> None:
+        """A 404 is an answer: Zenodo does not hold it, and the run read what it asked."""
+        adapter = self.describe_with(events_dir, FakeClient(
+            pages={"communities=": listing(), "?q=": listing()},
+        ))
+        assert adapter.unread == []
+
     def test_it_does_not_read_the_event_log_unless_told_where_it_is(self) -> None:
         """`events_dir` is None for a directly-constructed adapter, and a
         describe step that reached for the default would read the live
