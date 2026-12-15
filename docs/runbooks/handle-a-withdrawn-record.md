@@ -31,11 +31,13 @@ cited `/record/<slug>/` must still land somewhere that explains what happened.
 | GitHub repository deleted | — | **yes** |
 | GitHub repository *archived* | `gh-05` | no — mark archived, keep listing it |
 | GitHub repository renamed or transferred | `gh-07` | no — follow the redirect; the identity key must survive |
-| a task page 404s | `iea-12` | no — existing records are retained, the *source* is marked unreachable |
+| DataCite marks the DOI inactive (`isActive: false`) | — | no — the DataCite adapter withdraws the record itself |
+| Crossref records a retraction of the work (`update-to` naming its own DOI) | `cr-07` | no — the Crossref adapter withdraws the record itself and flags it retracted (`extra.crossref_retraction`) |
+| a task page 404s | `iea-12` | no — existing records are retained; the page gets a `page_unreachable` notice and the source is read in part. Only if every configured Task page fails is the *source* unreachable |
 | the record is noise and should not be listed | — | no — that is `suppressed`, see [[correct-a-record]] §3.5 |
 | the whole source is behind an auth wall | `wdh-07` | no — the adapter disables itself; existing records untouched |
 
-Only the first three are withdrawal. **A source being unreachable is never
+Only the first three are withdrawals you record by hand; the next two are recorded by the adapters. **A source being unreachable is never
 withdrawal** — an adapter that cannot reach its API must not conclude that every
 record it used to see has vanished. If you are writing adapter code, withdrawal
 must come from a positive upstream signal (a tombstone, a 410, an explicit
@@ -85,11 +87,19 @@ purgeable", which is exactly what ADR-0027 forbids ([[record-format]] §4.3).
 
 ## 4. Reversal
 
-If the artifact reappears, do **not** delete the withdrawal event. A later
-`scraped` event whose `source.withdrawn` is `false` clears the flag —
-`harvest.events.resolve` implements exactly that, so an ordinary re-harvest
-undoes it. If you need to force it by hand, append a scrape rather than editing
-the log.
+If the artifact reappears, do **not** delete the withdrawal event. A
+withdrawal belongs to the system that recorded it, and only a later `scraped`
+event **from that system** whose `source.withdrawn` is `false` clears it
+(`harvest.events.resolve`). A scrape from any other system, or one that says
+nothing about `withdrawn`, leaves it standing. Two consequences:
+
+- **Always pass `source_system` to `withdraw()`.** A withdrawal recorded
+  without one belongs to no system, and no scrape can ever clear it.
+- **A re-harvest clears it only if the source key has moved.** An artifact
+  that reappears exactly as it was before writes no scrape (ADR-0026), and so
+  stays withdrawn. To force it, append a `scraped` event for that system,
+  carrying its full source block with `withdrawn: false` (a scrape replaces
+  the system's whole block), rather than editing the log.
 
 ## 5. What must never happen
 
@@ -105,13 +115,13 @@ the orphaned record file into the *only* case where `materialize_all(prune=True)
 deletes anything — you will see `pruning orphaned record with no events` in the
 log, and by then it is too late.
 
-`make clean` is safe: it removes `data/records/*.json`, `.pytest_cache`, `site/dist`
-and `site/.astro`, and explicitly never touches `data/events/`.
+`make clean` is safe: it removes `data/records/*.json`, `.pytest_cache`, `site/dist`,
+`site/.astro` and every `__pycache__`, and explicitly never touches `data/events/`.
 
 ## 6. Commit
 
 ```sh
-git add events records
+git add data/events data/records
 git commit -m "withdraw: 10.5072/zenodo.1234566 — tombstoned at Zenodo"
 ```
 
