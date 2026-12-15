@@ -478,7 +478,8 @@ version (its DOI with a `.v1` or `.1` suffix, then the concept's `alias_dois`,
 then a `HasVersion` / `IsVersionOf` nothing contradicts); the published version
 beats its preprint; a record with a DOI of its own beats a listing of it (a
 source's id, a title hash); the original beats a copy (the record declaring
-itself `IsIdenticalTo`, `IsVariantFormOf` or `IsDerivedFrom` the other).
+itself `IsIdenticalTo` or `IsVariantFormOf` the other; a work derived from or
+compiled by another is its own record, and never merged).
 Otherwise the keys in order, which is no judgement: a pair whose direction
 only the keys decided is yours to turn round when you confirm it. Which source
 describes a record best (`sources.yaml` precedence) never decides it.
