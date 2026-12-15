@@ -11,7 +11,8 @@
 
 ``run`` does the whole pipeline: harvest every enabled source, append events on
 change only, replay ``data/annotations/`` into ``annotated`` events, replay
-everything into ``data/records/``, validate, and write ``data/state/last-run.json`` —
+everything into ``data/records/``, validate, reconcile the iea-wind.org Task
+tables against the records, and write ``data/state/last-run.json`` —
 **always**, including when a source failed, because that file is the cron
 keepalive (ADR-0029).
 
@@ -174,6 +175,10 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
         config.fetch_state_path(root), beside=event_log.fingerprint(config.events_dir(root))
     )
 
+    # Task publication tables read this run, and the records the cap held back,
+    # for the reconciliation once the run's records are materialised (#41).
+    tables: list[dict] = []
+    deferred: list[str] = []
     for name in wanted:
         source_config = SourceConfig.from_mapping(name, sources.get(name))
         try:
@@ -200,6 +205,8 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
         if drop_log is not None and len(drop_log):
             report.dropped_dois.extend(drop_log.as_notices())
         report.add_notices(getattr(adapter, "notices", []) or [])
+        tables.extend(getattr(adapter, "tables", []) or [])
+        deferred.extend(result.deferred_keys)
 
     # Tier-3 accounting (ADR-0025, ADR-0031). Written even when no Tier-3
     # source ran, because the site renders the backlog unconditionally.
@@ -231,6 +238,14 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
         report.inclusion = outcome.inclusion
         report.validation_violations = [str(v) for v in outcome.violations]
         report.ok = outcome.ok
+
+    if tables:
+        from harvest.tasktables import load_records, reconcile
+
+        report.add_task_tables(reconcile(
+            tables, load_records(config.records_dir(root)),
+            dropped=report.dropped_dois, deferred=deferred,
+        ))
 
     if args.linkcheck:
         from harvest.linkcheck import check_records, write_link_report

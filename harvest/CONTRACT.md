@@ -26,6 +26,8 @@ sources.yaml ──► Adapter.harvest()  ──►  RawObservation
                         │                (CKAN package dicts, byte-stable)
                  validate_records() ──►  the CKAN-compat gate
                         │
+                 reconcile()        ──►  each Task table's coverage (§9b)
+                        │
                  save_fetch_states() ─►  data/state/fetch-state.json     ← only beside its events
                         │
                  RunReport.write()  ──►  data/state/last-run.json        ← WRITTEN EVERY RUN
@@ -928,6 +930,49 @@ record would churn `data/records/` every run.
 
 ---
 
+## 9b. Task-table coverage (#41)
+
+Some Tasks list their work in a table on iea-wind.org (Task 43: 37 rows, 32 with
+a DOI). Every run reconciles each such table against the records it has just
+materialised, so a publication that drops out of the catalogue shows up in that
+week's report (fixture `iea-18`).
+
+**No second scraper.** `IeaWindAdapter._read()` takes the table from the main
+text its DOI sweep reads (`harvest.tasktables.read_tables`) and keeps it in
+`adapter.tables` as `{url, iea_task, rows}`, each row `{title, doi?}`. A table is a
+citation table when its header names a title or a DOI column. Only
+record-bearing pages are read. Prose lists are not reconciled: their rows cannot
+be told apart without the model.
+
+**Matching is never a guess.** After materialise, `reconcile()` matches each row
+against the records the site lists (not suppressed, `inclusion_basis` not
+`none`):
+
+1. **By DOI**: the record with that identity, the record it was merged into
+   (ADR-0042, `matched_by: merge`), or a record stating the DOI as a version
+   (`HasVersion`/`IsVersionOf`, `matched_by: version`). A DOI whose record shares
+   under half the words of the row's title (words of two letters or more, counted
+   against the shorter title) is another work's DOI, and is not trusted.
+2. **By normalised title**, when exactly one listed record carries it
+   (`matched_by: title`).
+
+`last-run.json → task_tables` holds one entry per table, in crawl order:
+
+| field | holds |
+|---|---|
+| `rows`, `rows_with_doi` | the table's size |
+| `rows_with_doi_held` | the table's figure: rows with a DOI that a listed record holds |
+| `held` | the number of rows held under their own DOI |
+| `held_under_another_doi` | each row held by another record: `held_as` and `matched_by` |
+| `missing` | each row whose DOI no listed record holds, with its `cause`: dropped this run, deferred by the cap, suppressed by a curator, merged into an unlisted record, out of scope, or not in the catalogue |
+| `unmatched` | each row nothing places, with the `reason`: no DOI and no listed title, a title two listed records share, or a DOI the catalogue lists under another title |
+
+A table holding fewer than all of its DOI rows raises one
+`task_table_rows_not_held` notice, naming those DOIs. Rows without a DOI never
+raise it: they are mostly videos and talks the catalogue has no record of.
+
+---
+
 ## 10. Tier 3 and the LLM boundary
 
 `harvest/extract.py` documents the interface precisely; the implementation is
@@ -1055,7 +1100,7 @@ If you are certain you need a fifth, that is an ADR, not a commit.
 | F | iea-wind.org (Tier 3) | `harvest/adapters/ieawind.py` |
 | G | Wind Data Hub | `harvest/adapters/wdh.py` |
 | H | LLM extraction, cache, pending queue | `harvest/extract.py` |
-| I | Reconciliation, merges, notices, link checking, `data/annotations/` replay | `harvest/dedupe.py`, `harvest/annotations.py`, `harvest/linkcheck.py` |
+| I | Reconciliation, merges, notices, link checking, `data/annotations/` replay, Task-table coverage | `harvest/dedupe.py`, `harvest/annotations.py`, `harvest/linkcheck.py`, `harvest/tasktables.py` |
 | J | The Astro site | `site/` |
 
 Each stub's docstring names its source key, its identity rule, its fixtures and
