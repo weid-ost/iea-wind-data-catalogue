@@ -21,6 +21,8 @@ import { safeHref, safeHtml } from '../safety.mjs';
 export interface Item {
   value: string;
   href?: string;
+  /** Plain text after the value: when a route first found the record. */
+  detail?: string;
 }
 
 export interface Row {
@@ -58,7 +60,7 @@ const FOLD_AFTER = 10;
 const itemOf = (item: string | Item): Item =>
   typeof item === 'string'
     ? { value: item }
-    : { value: item.value, href: item.href && safeHref(item.href, { allowRelative: true }) };
+    : { ...item, href: item.href && safeHref(item.href, { allowRelative: true }) };
 ---
 
 {visible.length > 0 && (
@@ -82,14 +84,20 @@ const itemOf = (item: string | Item): Item =>
                     </summary>
                     <ul class="dl__items">
                       {items.map((item) => (
-                        <li class:list={[row.mono && 'meta']}>{item.href ? <a href={item.href}>{item.value}</a> : item.value}</li>
+                        <li class:list={[row.mono && 'meta']}>
+                          {item.href ? <a href={item.href}>{item.value}</a> : item.value}
+                          {item.detail && <span class="dl__item-detail secondary">{item.detail}</span>}
+                        </li>
                       ))}
                     </ul>
                   </details>
                 ) : (
                   <ul class="dl__items">
                     {items.map((item) => (
-                      <li class:list={[row.mono && 'meta']}>{item.href ? <a href={item.href}>{item.value}</a> : item.value}</li>
+                      <li class:list={[row.mono && 'meta']}>
+                          {item.href ? <a href={item.href}>{item.value}</a> : item.value}
+                          {item.detail && <span class="dl__item-detail secondary">{item.detail}</span>}
+                        </li>
                     ))}
                   </ul>
                 )
@@ -166,6 +174,11 @@ const itemOf = (item: string | Item): Item =>
 
   .dl__detail {
     margin: var(--space-1) 0 0;
+    font-size: var(--font-size-small);
+  }
+
+  .dl__item-detail {
+    margin-inline-start: var(--space-2);
     font-size: var(--font-size-small);
   }
 

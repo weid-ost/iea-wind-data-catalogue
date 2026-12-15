@@ -127,8 +127,8 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
     </dl>
 
     <p>
-      A record meeting none of the three is <strong>not listed</strong> — but it
-      is not deleted either. Its page and its URL stay, so anything already
+      A record meeting none of the three is <strong><a href={withBase('/not-included/')}>not
+      listed</a></strong> — but it is not deleted either. Its page and its URL stay, so anything already
       pointing at it keeps working, and the test is re-applied every time the
       catalogue is rebuilt: something that later gets cited by a Task report
       appears in the listings on its own.
@@ -269,7 +269,7 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
           and wrote {written === 0 ? 'no' : written} record{written === 1 ? '' : 's'}.
         </p>
         {sources.length > 0 && (
-          <table class="sources scroll-x">
+          <table class="data-table scroll-x">
             <caption class="visually-hidden">Per-source result of the last harvest</caption>
             <thead>
               <tr><th scope="col">Source</th><th scope="col">Seen</th><th scope="col">Changed</th><th scope="col">Read</th></tr>
@@ -292,27 +292,6 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
 </Base>
 
 <style>
-  .sources {
-    display: block;
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--font-size-small);
-  }
-
-  .sources th,
-  .sources td {
-    padding: var(--space-2) var(--space-3);
-    border-bottom: var(--border-width-hairline) solid var(--border-subtle);
-    text-align: start;
-  }
-
-  .sources thead th {
-    color: var(--text-secondary);
-    font-size: var(--font-size-caption);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
   ul {
     padding-inline-start: var(--space-4);
   }

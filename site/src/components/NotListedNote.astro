@@ -1,0 +1,56 @@
+---
+/**
+ * How a record that is not listed was found, and why it is not listed (#39).
+ *
+ * Each route that found it, linked to the evidence its claim gives (the topic,
+ * the community, the record at the registry a search returned), with the date
+ * it first found it. Then the reason: the inclusion rule (ADR-0043), with the
+ * three tests it failed; a curator's removal, in the curator's words; or the
+ * merge, with the record listed in its place. #16's relevance verdict will be
+ * one more reason, with its own row.
+ */
+import MetadataList, { type Row } from './MetadataList.astro';
+import { extra, formatDate, isMergedAway, type CkanPackage } from '../lib/record';
+import { mergedTarget } from '../lib/catalogue';
+import { curatorReasonOf, reasonLabel, reasonsOf, routesOf } from '../lib/notIncluded';
+import { recordPath } from '../lib/url';
+
+interface Props {
+  pkg: CkanPackage;
+}
+const { pkg } = Astro.props;
+
+const reasons = reasonsOf(pkg);
+const byRule = reasons.includes('generic-route') || reasons.includes('retired-route');
+const target = isMergedAway(pkg) ? await mergedTarget(pkg) : undefined;
+
+const rows: Row[] = [
+  {
+    label: 'Found by',
+    items: routesOf(pkg).map((route) => ({
+      value: route.label,
+      href: route.url,
+      detail: route.firstSeen ? `first seen ${formatDate(route.firstSeen)}` : undefined,
+    })),
+  },
+  {
+    label: 'Not listed',
+    value: reasons.map(reasonLabel).join('; '),
+    detail: byRule
+      ? 'No IEA Wind attribution; it cites nothing in the catalogue, and nothing in the catalogue cites it.'
+      : curatorReasonOf(pkg),
+  },
+  ...(target
+    ? [
+        {
+          label: 'Listed as',
+          value: extra(target.pkg, 'doi') ?? target.pkg.title,
+          href: recordPath(target.pkg.name),
+          mono: Boolean(extra(target.pkg, 'doi')),
+        },
+      ]
+    : []),
+];
+---
+
+<MetadataList rows={rows} />

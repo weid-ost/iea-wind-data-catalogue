@@ -30,7 +30,7 @@ const { evidence } = Astro.props;
     The catalogue lists work that is <strong>directly attributed to IEA Wind</strong>,
     or that <strong>cites</strong> something in the catalogue, or that is
     <strong>cited by</strong> something in the catalogue. This record meets none
-    of the three, so it is kept but not listed.
+    of the three, so it is kept but <a href={withBase('/not-included/')}>not listed</a>.
     {evidence && <> <span class="secondary">{evidence}</span></>}
   </p>
   <p>

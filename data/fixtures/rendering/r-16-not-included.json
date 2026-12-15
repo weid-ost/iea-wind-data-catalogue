@@ -1,0 +1,118 @@
+{
+  "fixture_id": "r-16-not-included",
+  "fixture_kind": "record",
+  "case": "A record found by three routes and listed by none of them: a generic GitHub topic, an OSTI search since retired, and a lookup with no date and no link of its own. The Not included page lists it under both rule reasons, generic route and retired search, with each route's link and the date it first found the record, earliest first; the route with neither shows its name alone (#39).",
+  "invented": "INVENTED. Every rendering fixture is hand-built — there is no upstream artifact with a fabricated 300-character title, and binding one to a live DOI would make a false claim about somebody's work. Identifiers use the reserved 10.5072 DataCite test prefix and the Zenodo sandbox host, and no author named here is a real person. See data/fixtures/rendering/README.md.",
+  "note": "inclusion_basis 'none'; its claims carry route, system, first_seen and discounted as harvest/claims.py writes them.",
+  "record": {
+    "name": "osti-90000016",
+    "title": "Wind farm layout sandbox",
+    "notes": "<p>A layout toy that mentions IEA Wind in its acknowledgements.</p>",
+    "license_id": "notspecified",
+    "tags": [
+      {
+        "name": "wind-energy"
+      }
+    ],
+    "extras": [
+      {
+        "key": "access_basis",
+        "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+      },
+      {
+        "key": "access_status",
+        "value": "unknown"
+      },
+      {
+        "key": "authors",
+        "value": "[{\"name\":\"Okonkwo, Adaeze\"}]"
+      },
+      {
+        "key": "claims",
+        "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-11-02T03:00:00Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-07T03:15:00Z\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/90000016\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\"}]"
+      },
+      {
+        "key": "first_seen",
+        "value": "2026-09-07T03:15:00Z"
+      },
+      {
+        "key": "identity_key",
+        "value": "osti|90000016"
+      },
+      {
+        "key": "identity_kind",
+        "value": "source"
+      },
+      {
+        "key": "inclusion_basis",
+        "value": "none"
+      },
+      {
+        "key": "inclusion_evidence",
+        "value": "Tagged wind-energy on GitHub; found by the OSTI search \"IEA Wind\", which no longer counts; looked up at Zenodo by its DOI. No IEA Wind attribution, and no citation link to anything in the catalogue."
+      },
+      {
+        "key": "last_seen",
+        "value": "2026-12-14T03:00:00Z"
+      },
+      {
+        "key": "lifecycle_state",
+        "value": "active"
+      },
+      {
+        "key": "provenance",
+        "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      },
+      {
+        "key": "published_date",
+        "value": "2026-08-30"
+      },
+      {
+        "key": "publisher",
+        "value": "GitHub"
+      },
+      {
+        "key": "resource_kind",
+        "value": "software"
+      },
+      {
+        "key": "resource_type",
+        "value": "other-software"
+      },
+      {
+        "key": "source_id",
+        "value": "90000016"
+      },
+      {
+        "key": "source_key",
+        "value": "2026-08-30T00:00:00Z"
+      },
+      {
+        "key": "source_system",
+        "value": "osti"
+      },
+      {
+        "key": "source_systems",
+        "value": "[\"github\",\"osti\",\"zenodo\"]"
+      },
+      {
+        "key": "source_url",
+        "value": "https://www.osti.gov/biblio/90000016"
+      },
+      {
+        "key": "source_urls",
+        "value": "[\"https://www.osti.gov/biblio/90000016\"]"
+      },
+      {
+        "key": "withdrawn",
+        "value": "false"
+      }
+    ],
+    "resources": [],
+    "groups": [],
+    "state": "active",
+    "private": false,
+    "owner_org": "unattributed",
+    "url": "https://www.osti.gov/biblio/90000016"
+  }
+}

@@ -500,6 +500,62 @@ for (const pkg of allRecords) {
   }
 }
 
+// B.11 — Not included (#39). The page lists every record the catalogue does
+//         not, and no other: each out-of-scope record (inclusion_basis `none`)
+//         and each suppressed one, with its routes and reason. The GitHub
+//         topic route's records are there under that route, by rule. The yield
+//         table's last row is the catalogue's own count, and each unlisted
+//         record's page links back here.
+let unlistedChecked = 0;
+const notIncludedPath = join(dist, 'not-included', 'index.html');
+if (recordFiles.length && !existsSync(notIncludedPath)) {
+  fail('not-included/ was not built (#39)');
+} else if (recordFiles.length) {
+  const page = read(notIncludedPath);
+  const listedOnPage = new Map();
+  // Attribute values may hold a `>` (data-text is the record's own words).
+  const ROW_RE = /<li\b(?=(?:[^>"]|"[^"]*")*\bdata-reason=")((?:[^>"]|"[^"]*")*)>[\s\S]*?\/record\/([^/"]+)\//g;
+  for (const match of page.matchAll(ROW_RE)) {
+    const attr = (name) => (match[1].match(new RegExp(`\\bdata-${name}="([^"]*)"`)) ?? [])[1] ?? '';
+    listedOnPage.set(match[2], { reason: attr('reason').split(' '), route: attr('route').split(' ') });
+  }
+  const unlisted = allRecords.filter(
+    (pkg) => extraOf(pkg, 'suppressed') === 'true' || extraOf(pkg, 'inclusion_basis') === 'none'
+  );
+  for (const pkg of unlisted) {
+    unlistedChecked += 1;
+    const row = listedOnPage.get(pkg.name);
+    if (!row || !row.reason.filter(Boolean).length) {
+      fail(`not-included/ does not list ${pkg.name} with a reason (#39)`);
+      continue;
+    }
+    const claims = JSON.parse(extraOf(pkg, 'claims') ?? '[]');
+    if (claims.some((claim) => claim.route && !row.route.filter(Boolean).length)) {
+      fail(`not-included/ lists ${pkg.name} with no route, though its claims name one`);
+    }
+    if (claims.some((claim) => claim.system === 'github' && claim.route === 'topic:wind-energy') &&
+        extraOf(pkg, 'inclusion_basis') === 'none' &&
+        !(row.route.includes('github-topic-wind-energy') && row.reason.includes('generic-route'))) {
+      fail(`not-included/ lists ${pkg.name} without the GitHub topic route and the generic-route reason`);
+    }
+    const own = join(dist, 'record', pkg.name, 'index.html');
+    if (existsSync(own) && !/href="[^"]*\/not-included\/[^"]*"/.test(read(own))) {
+      fail(`record/${pkg.name}/ is not listed and does not link to not-included/ (#39)`);
+    }
+  }
+  if (listedOnPage.size !== unlisted.length) {
+    fail(`not-included/ lists ${listedOnPage.size} records; ${unlisted.length} are not listed (#39)`);
+  }
+  const total = (name) => Number((page.match(new RegExp(`data-yield-total="${name}"[^>]*>(\\d+)<`)) ?? [])[1]);
+  const listed = allRecords.length - unlisted.length;
+  if (total('found') !== allRecords.length || total('listed') !== listed || total('not-listed') !== unlisted.length) {
+    fail(
+      `not-included/: the yield table's totals (${total('found')}, ${total('listed')}, ${total('not-listed')}) ` +
+        `are not the catalogue's (${allRecords.length}, ${listed}, ${unlisted.length})`
+    );
+  }
+}
+
 // ============================================================ verdict
 
 if (failures.length) {
@@ -512,5 +568,6 @@ console.log(
     `${datasetsChecked} dataset(s) typed Dataset, ${EXPECTED_FACETS.length} facets rendered, ` +
     `${unreadNamed} source(s) not read in full named on /, ` +
     `${versionsChecked} version DOI(s) shown once on their record's page, ` +
-    `${mergesChecked} merge(s) named once from each side, no unlinkable href`
+    `${mergesChecked} merge(s) named once from each side, ` +
+    `${unlistedChecked} record(s) not listed each on not-included/ with route and reason, no unlinkable href`
 );

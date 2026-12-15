@@ -86,6 +86,12 @@ const sourceUrl = extra(pkg, 'source_url') ?? sourceUrlsOf(pkg)[0];
     {tasksOf(pkg).map((task) => <TaskChip task={task} />)}
   </div>
 
+  {Astro.slots.has('default') && (
+    <div class="card__note">
+      <slot />
+    </div>
+  )}
+
   {(doi || sourceUrl) && (
     <div class="card__footer">
       <SourceLink source={source} doi={doi} url={sourceUrl} title={pkg.title} />
@@ -135,6 +141,11 @@ const sourceUrl = extra(pkg, 'source_url') ?? sourceUrlsOf(pkg)[0];
 
   .card__meta {
     gap: var(--space-2);
+  }
+
+  /* What a page adds about the record: the Not included page's routes and reason. */
+  .card__note {
+    margin-block-start: var(--space-3);
   }
 
   /* Bottom-right: the source pill sits at the trailing edge of the card. */

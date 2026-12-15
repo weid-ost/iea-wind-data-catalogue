@@ -37,6 +37,8 @@ export interface Facet {
   values: FacetValue[];
   /** In a grouped facet, the query parameter the group headings set (`kind`). */
   groupName?: string;
+  /** A record can carry several values (its Tasks, its sources). */
+  multi?: boolean;
 }
 
 /**
@@ -64,6 +66,7 @@ export function facetsFor(entries: CatalogueEntry[]): Facet[] {
     {
       name: 'task',
       legend: 'IEA Wind Task',
+      multi: true,
       values: tally((e) => tasksOf(e.pkg), taskShort, byTaskNumber),
     },
     // One classification (#57): each kind heads its types, and checking it
@@ -79,6 +82,7 @@ export function facetsFor(entries: CatalogueEntry[]): Facet[] {
     {
       name: 'source',
       legend: 'Source',
+      multi: true,
       values: tally((e) => sourceSystems(e), sourceLabel),
     },
     {

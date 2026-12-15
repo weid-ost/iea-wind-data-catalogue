@@ -18,6 +18,7 @@
  */
 import Panel from './Panel.astro';
 import { termDefinition } from '../lib/vocabulary';
+import { withBase } from '../lib/url';
 
 interface Props {
   /** The curator's stated reason, verbatim. */
@@ -28,7 +29,8 @@ const { reason } = Astro.props;
 
 <Panel tone="warning" icon="⊖" role="status" heading="Removed from the listings" headingLevel="p">
   <p>
-    A curator removed this record from the catalogue's listings.
+    A curator removed this record from the catalogue's listings. It is listed
+    under <a href={withBase('/not-included/')}>Not included</a>.
     {reason ? (
       <> <strong>Reason:</strong> {reason}</>
     ) : (

@@ -265,6 +265,48 @@ main {
 /* Wide content scrolls inside its own box; the page body never does. */
 .scroll-x { overflow-x: auto; }
 
+/* --- tables -------------------------------------------------------------- */
+
+/* The one table: the About page's run, the Not included page's yield. Hairline
+   rules between rows, no fills; counts in tabular figures, right-aligned so
+   their digits line up. */
+.data-table {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-small);
+}
+
+.data-table th,
+.data-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width-hairline) solid var(--border-subtle);
+  text-align: start;
+}
+
+.data-table thead th {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.data-table th[scope='row'] {
+  font-weight: var(--font-weight-medium);
+}
+
+.data-table .data-table__count {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.data-table tfoot th,
+.data-table tfoot td {
+  border-bottom: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
 /* --- motion -------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {

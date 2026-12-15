@@ -25,6 +25,8 @@ import Pagination from '../../components/Pagination.astro';
 import Panel from '../../components/Panel.astro';
 import OutOfScopeBanner from '../../components/OutOfScopeBanner.astro';
 import SuppressedBanner from '../../components/SuppressedBanner.astro';
+import NotListedNote from '../../components/NotListedNote.astro';
+import { REASONS, reasonsOf } from '../../lib/notIncluded';
 import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
 import ResourceTypeBadge from '../../components/ResourceTypeBadge.astro';
 import RecordCard from '../../components/RecordCard.astro';
@@ -151,6 +153,13 @@ const accessProvenance = Object.fromEntries(
   accessExamples.flatMap((example) => (example.provenance ? [[example.field, example.provenance]] : []))
 );
 
+// A record not listed, for each reason a real one has (#39), and r-16: three
+// routes, two reasons, one route with no link and no date.
+const everyEntry = await allEntries();
+const unlistedByReason = REASONS.flatMap((reason) => {
+  const entry = everyEntry.find((candidate) => candidate.origin === 'records' && reasonsOf(candidate.pkg).includes(reason));
+  return entry ? [entry] : [];
+});
 const llm = pick('rep-05-llm-inferred');
 const llmProvenance = provenanceOf(llm.pkg);
 const curated = pick('rep-07-curator-note');
@@ -595,6 +604,26 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
           place.
         </p>
         <SearchIsland facets={facets} initial={fixtureEntries.slice(0, 3).map((e) => e.pkg)} total={fixtureEntries.length} />
+      </div>
+
+      <div class="case">
+        <h3>Not included — how a record was found, and why it is not listed (r-16)</h3>
+        <p class="secondary">
+          The card the Not included page lists: each route with its link and the
+          date it first found the record, then the reason. r-16 has three routes
+          and both rule reasons; one route has neither link nor date. Then a real
+          record for each reason one has.
+        </p>
+        <div class="stack">
+          <RecordCard pkg={pick('r-16-not-included').pkg} headingLevel="h4">
+            <NotListedNote pkg={pick('r-16-not-included').pkg} />
+          </RecordCard>
+          {unlistedByReason.map((entry) => (
+            <RecordCard pkg={entry.pkg} headingLevel="h4">
+              <NotListedNote pkg={entry.pkg} />
+            </RecordCard>
+          ))}
+        </div>
       </div>
 
       <div class="case">
