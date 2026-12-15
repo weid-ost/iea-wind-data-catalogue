@@ -10,7 +10,9 @@
  * A row may hold several values — a record's version DOIs (#52), or the records
  * merged into it. They stand one per line, so tabular figures line them up
  * under the value above; past `FOLD_AFTER` they fold behind "Show all N", in a
- * native disclosure that needs no script and opens for find-in-page.
+ * native disclosure that needs no script and opens for find-in-page. With
+ * `fold`, the whole list stands behind that same disclosure, named by it: the
+ * catalogue's own bookkeeping on a record page.
  */
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import Panel from './Panel.astro';
@@ -47,8 +49,10 @@ interface Props {
   rows: Row[];
   provenance?: Record<string, Provenance>;
   notes?: CuratorNote[];
+  /** Fold the whole list behind a disclosure with this name. */
+  fold?: string;
 }
-const { rows, provenance = {}, notes = [] } = Astro.props;
+const { rows, provenance = {}, notes = [], fold } = Astro.props;
 const visible = rows.filter((row) => row.value || row.html || row.items?.length);
 // Ten lines is as long as a list gets before it pushes the rows below it out of
 // view. No record the catalogue holds has more than four version DOIs, so every
@@ -61,7 +65,17 @@ const itemOf = (item: string | Item): Item =>
     : { value: item.value, href: item.href && safeHref(item.href, { allowRelative: true }) };
 ---
 
-{visible.length > 0 && (
+{visible.length > 0 && fold && (
+  <details class="dl__fold dl__fold--list">
+    <summary class="dl__summary">
+      {fold}
+      <span class="icon dl__icon" aria-hidden="true" data-icon="▾"></span>
+    </summary>
+    <Astro.self rows={visible} provenance={provenance} notes={notes} />
+  </details>
+)}
+
+{visible.length > 0 && !fold && (
   <dl class="dl">
     {visible.map((row) => {
       const fieldProvenance = row.field ? provenance[row.field] : undefined;
@@ -191,6 +205,10 @@ const itemOf = (item: string | Item): Item =>
     color: var(--text-link);
     list-style: none;
     cursor: pointer;
+  }
+
+  .dl__fold--list {
+    margin-block-start: var(--space-2);
   }
 
   .dl__summary::-webkit-details-marker {

@@ -79,8 +79,9 @@ tags: [vocabulary, classification, record-format, site, definitions]
 >   (`host=`), counting a record under each of its hosts. The facets are
 >   task, type, year, licence, Published at, institution and availability.
 > - The record page's "Harvested from" section and source badges are gone;
->   its `PublishedAt` row says where the work is. The About page's run table
->   names each adapter under "Read from", and About opens with the five steps
+>   its "Published at" row, after "Published in", says where the work is.
+>   "Read from" (`extras.source_systems`) is defined too. The About page's run
+>   table names each adapter under "System", and About opens with the five steps
 >   (find, describe, decide, classify, show) that `docs/architecture.md` §2.1
 >   draws against the code.
 >

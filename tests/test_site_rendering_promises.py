@@ -572,7 +572,7 @@ class TestPublishedAt:
     def test_the_record_page_shows_published_at_and_no_source_badge(self) -> None:
         assert not (SITE / "src" / "components" / "SourceBadge.astro").exists()
         detail = read("src", "components", "RecordDetail.astro")
-        assert "<PublishedAt pkg={pkg} />" in detail
+        assert "publishedAtRow(pkg)" in detail
         assert "Harvested from" not in detail
         assert "label: 'Source id'" not in detail and "label: 'Source key'" not in detail
 
@@ -592,5 +592,56 @@ class TestPublishedAt:
 
     def test_the_run_table_says_read_from(self) -> None:
         about = read("src", "pages", "about.astro")
-        assert '<th scope="col">Read from</th>' in about
+        assert '<th scope="col">System</th>' in about
         assert '<th scope="col">Source</th>' not in about
+
+
+class TestTheRecordPageSaysItOnce:
+    """The verbosity review of #61: one row instead of a section, bookkeeping
+    folded, badges that name the system, and no "the source" left undefined."""
+
+    def test_published_at_is_a_metadata_row_after_published_in(self) -> None:
+        detail = read("src", "components", "RecordDetail.astro")
+        assert "Where it is" not in detail
+        assert detail.index("label: 'Published in'") < detail.index("publishedAtRow(pkg),")
+        assert not (SITE / "src" / "components" / "PublishedAt.astro").exists()
+
+    def test_the_catalogue_record_is_folded_with_defined_labels(self) -> None:
+        detail = read("src", "components", "RecordDetail.astro")
+        assert 'fold="Catalogue record"' in detail
+        assert "Its id there" not in detail
+        for term in ("read-from", "described-by", "change-token"):
+            assert f"termLabel('{term}')" in detail
+        assert "change token" not in read("src", "components", "EventHistory.astro")
+
+    def test_the_files_section_has_no_explainer(self) -> None:
+        assert "never mirrors" not in read("src", "components", "RecordDetail.astro")
+
+    def test_an_api_badge_names_its_system(self) -> None:
+        badge = read("src", "components", "ProvenanceBadge.astro")
+        assert "'from API'" not in badge
+        assert "How this field came to be known" not in badge
+        assert "'s API`" in badge
+
+    def test_a_card_link_does_not_repeat_its_host(self) -> None:
+        link = read("src", "components", "SourceLink.astro")
+        assert "address.replace(/^[^/]+\\/?/, '')" in link
+
+    def test_about_does_not_repeat_the_steps(self) -> None:
+        about = read("src", "pages", "about.astro")
+        assert "<h2>What it does</h2>" not in about
+        assert "in five steps" not in about
+
+    def test_no_definition_says_the_source(self) -> None:
+        import yaml
+
+        vocab = yaml.safe_load((config.repo_root() / "vocabulary.yaml").read_text(encoding="utf-8"))
+        names = {t["name"] for t in vocab["terms"]}
+        assert {"published-at", "described-by", "listed-by", "read-from", "change-token"} <= names
+        for section in ("resource_types", "access_statuses", "terms"):
+            for entry in vocab[section]:
+                definition = entry.get("definition", "")
+                assert not re.search(r"\b(the|a|no) source\b", definition, re.I), entry["name"]
+        for name in ("WithdrawnBanner", "LinkRotNote", "RetractionFlag"):
+            assert "the source" not in read("src", "components", f"{name}.astro").split("---")[-1].lower()
+

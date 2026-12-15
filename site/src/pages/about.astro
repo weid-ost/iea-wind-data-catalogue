@@ -58,15 +58,12 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
       it finds.
     </p>
 
-    <StepDiagram steps={HOW_IT_WORKS} label="How the catalogue works, in five steps" />
+    <StepDiagram steps={HOW_IT_WORKS} label="How the catalogue works" />
 
-    <h2>What it does</h2>
     <p>
-      A scheduled job reads Zenodo, DataCite, Crossref, GitHub, OSTI and
-      iea-wind.org, and writes what it finds into an append-only event log. The
-      Wind Data Hub's listing needs a credential the catalogue does not have, so
-      it is not read. The records you see are derived from that log and
-      regenerated from it; delete them and they come back byte for byte.
+      Each run writes what it finds to an append-only log, and every record is
+      regenerated from it. The Wind Data Hub's listing needs a credential the
+      catalogue does not have, so it is not read.
     </p>
 
     <h2>What it will not do</h2>
@@ -276,7 +273,7 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
           <table class="sources scroll-x">
             <caption class="visually-hidden">What the last harvest read from each system</caption>
             <thead>
-              <tr><th scope="col">Read from</th><th scope="col">Seen</th><th scope="col">Changed</th><th scope="col">Read</th></tr>
+              <tr><th scope="col">System</th><th scope="col">Seen</th><th scope="col">Changed</th><th scope="col">Read</th></tr>
             </thead>
             <tbody>
               {sources.map(([name, result]) => (

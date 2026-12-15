@@ -32,7 +32,6 @@ import ReadState from '../../components/ReadState.astro';
 import RecordDetail from '../../components/RecordDetail.astro';
 import RetractionFlag from '../../components/RetractionFlag.astro';
 import SearchIsland from '../../components/SearchIsland.astro';
-import PublishedAt from '../../components/PublishedAt.astro';
 import StepDiagram from '../../components/StepDiagram.astro';
 import TaskChip from '../../components/TaskChip.astro';
 import TextInput from '../../components/TextInput.astro';
@@ -62,6 +61,7 @@ import {
   isMergedAway,
   provenanceOf,
   publishedAtOf,
+  publishedAtRow,
   resourceTypeOf,
   retractionOf,
   type CkanPackage,
@@ -325,8 +325,8 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
           Rendered from fixture <code>rep-05-llm-inferred</code>, which is what
           the inventory's <code>x-05</code> row stands for here: the violet badge
           is the only place violet is used, and it always carries the model and
-          the confidence. A badge names the source whose value the record
-          shows; the Task badge names both sources that contributed Tasks
+          the confidence. An API badge names the system whose value the record
+          shows; the Task badge names both systems that contributed Tasks
           (<code>x-36</code>).
         </p>
       </div>
@@ -354,12 +354,14 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       </div>
 
       <div class="case">
-        <h3>Published at</h3>
+        <h3>Published at — the Metadata row</h3>
         <div class="stack">
           {publishedCases.map((entry) => (
             <div>
               <p class="secondary"><code>{entry.fixtureId ?? entry.pkg.name}</code></p>
-              <PublishedAt pkg={entry.pkg} />
+              {publishedAtOf(entry.pkg).length > 0
+                ? <MetadataList rows={[publishedAtRow(entry.pkg)]} />
+                : <p class="secondary">No host is known, so the record page has no row.</p>}
             </div>
           ))}
         </div>
@@ -367,7 +369,7 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
 
       <div class="case">
         <h3>Step diagram — About, “How this works”</h3>
-        <StepDiagram steps={HOW_IT_WORKS} label="How the catalogue works, in five steps" />
+        <StepDiagram steps={HOW_IT_WORKS} label="How the catalogue works" />
       </div>
 
       <div class="case">

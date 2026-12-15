@@ -22,14 +22,14 @@ const sourceUrl = safeHref(rawSourceUrl);
 
 <Panel tone="danger" icon="⊘" role="status" heading="Withdrawn upstream" headingLevel="p">
   <p>
-    This artifact is no longer available from its source{
+    This artifact is no longer available where it was published{
       withdrawnAt ? `, as of ${formatDate(withdrawnAt)}` : ''
     }. The record and its URL are kept so existing citations keep resolving, and
-    the metadata below is what the source last stated.
+    the metadata below is what was last stated.
     {sourceUrl && (
       <>
         {' '}
-        <a href={sourceUrl} rel="noopener external">Check the source page</a>.
+        <a href={sourceUrl} rel="noopener external">Check the page where it was published</a>.
       </>
     )}
   </p>

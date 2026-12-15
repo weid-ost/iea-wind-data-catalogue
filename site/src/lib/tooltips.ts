@@ -20,7 +20,8 @@ import {
 
 export interface Tip {
   title: string;
-  body: string;
+  /** Omitted when the title says it all. */
+  body?: string;
 }
 
 /**
@@ -41,7 +42,7 @@ export const kindTip = (kind: string): Tip => ({
  */
 export const resourceTypeTip = (type: string, kind?: string): Tip => ({
   title: classificationLabel(type, kind),
-  body: typeDefinition(type) || "Not yet defined in the catalogue's vocabulary; shown as the source gave it.",
+  body: typeDefinition(type) || "Not yet defined in the catalogue's vocabulary; shown as stated.",
 });
 
 /** The definition, then the record's own basis for it (`extras.access_basis`, #55). */
@@ -88,7 +89,7 @@ export const taskTip = (task: string): Tip => {
 
 export const withdrawnTip: Tip = {
   title: 'Withdrawn upstream',
-  body: 'The source has removed or retracted this record. The catalogue keeps it, but no longer offers its files.',
+  body: 'Removed or retracted where it was published. The catalogue keeps the record, but no longer offers its files.',
 };
 
 export const inferredTip = (count: number): Tip => ({
@@ -98,5 +99,5 @@ export const inferredTip = (count: number): Tip => ({
 
 export const pinnedTip: Tip = {
   title: 'Pinned extraction',
-  body: 'A curator corrected the machine extraction; the correction holds even when the source page changes.',
+  body: 'A curator corrected the machine extraction; the correction holds even when the page it was read from changes.',
 };

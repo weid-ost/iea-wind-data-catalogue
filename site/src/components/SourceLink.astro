@@ -25,8 +25,11 @@ const { host, doi, url, title } = Astro.props;
 const href = doi ? `https://doi.org/${doi}` : safeHref(url ?? undefined);
 // A DOI resolves through doi.org to whichever host registered it, so it is
 // labelled "DOI"; a record without one links straight to its host, by name.
-const value = doi ?? (href ? href.replace(/^https?:\/\//, '').replace(/\/$/, '') : '');
-const key = doi ? 'DOI' : host ?? value.split('/')[0];
+const address = doi ?? (href ? href.replace(/^https?:\/\//, '').replace(/\/$/, '') : '');
+const key = doi ? 'DOI' : host ?? address.split('/')[0];
+// Where the key names the host, the value is the path there: "GitHub |
+// IEAWindSystems/windIO", not "github.com/IEAWindSystems/windIO".
+const value = doi || !host ? address : address.replace(/^[^/]+\/?/, '') || address;
 const dest = doi ? 'its DOI' : key;
 ---
 
@@ -38,7 +41,7 @@ const dest = doi ? 'its DOI' : key;
     aria-label={`Open “${title}” at ${dest}`}
   >
     <span class="source-link__key">{key}</span>
-    <span class="source-link__val" title={value}>{value}</span>
+    <span class="source-link__val" title={address}>{value}</span>
     <span class="source-link__go icon" aria-hidden="true" data-icon="↗"></span>
   </a>
 )}

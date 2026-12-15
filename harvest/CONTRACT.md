@@ -1085,7 +1085,10 @@ Task 43 Zenodo community; on the Task 43 publications page.").
 by"): the one whose title it shows, and `extras.source_id` and
 `extras.source_key` are that system's own id and change token (§5), so the
 three name one system's account, which a CKAN harvester can fetch again.
-`extras.source_systems` lists every system that has read it ("Read from"). None
+`extras.source_systems` lists every system that has read it ("Read from").
+The record page folds these under "Catalogue record", names the id "Id at
+<system>" and leaves it out where it is the DOI; the change token is shown
+there, not under every event. None
 of them says where the work is: that is `extras.published_at` (below, #61).
 
 ### Published at (#61, ADR-0040 §6 as amended)
@@ -1384,7 +1387,7 @@ an "Also catalogued as" row (found by following `merged_into` the other way;
 its page here, so neither repeats it as a same-work related identifier
 (`IsIdenticalTo`, a version relation), nor lists the link the merge wrote to the
 other's landing page ("Catalogued as …", "Also catalogued as …" in
-`extras.local_links`) under "Where it is" (check-render B.10).
+`extras.local_links`) under "Links" (check-render B.10).
 
 Per-record rendering notes:
 
@@ -1398,8 +1401,9 @@ Per-record rendering notes:
   and in the badge's tooltip. Never imply a download that requires an account
   or is embargoed.
 * `extras.published_at` → the catalogue's "Published at" facet, which counts a
-  record under each of its hosts, the record page's `PublishedAt` row, and the
-  host a card's link names when the record has no DOI.
+  record under each of its hosts, the record page's "Published at" row after
+  "Published in" (left out when no host is known), and the host a card's link
+  names when the record has no DOI.
 * `extras.iea_task` → task chips; resolve display names from `groups.yaml`.
 * `extras.claims` → why the record is here, and why it is in each Task: each
   claim's label, linked to its `url` (#60). Until then, "In the catalogue

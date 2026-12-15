@@ -1,6 +1,6 @@
 ---
 /**
- * "A link at the source did not respond."
+ * "A link on the work's page did not respond."
  *
  * Link rot is the failure mode this catalogue says it exists to fight, and
  * `harvest linkcheck` has been recording it into `data/state/link-check.json` while
@@ -26,7 +26,7 @@ const { links, checkedAt, headingLevel = 'h2' } = Astro.props;
   <Panel
     tone="warning"
     icon="⚠"
-    heading={links.length === 1 ? 'A link at the source did not respond' : 'Links at the source did not respond'}
+    heading={links.length === 1 ? 'A link on the work\'s page did not respond' : 'Links on the work\'s page did not respond'}
     headingLevel={headingLevel}
   >
     <p>

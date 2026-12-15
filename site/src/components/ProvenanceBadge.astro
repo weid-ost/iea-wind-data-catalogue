@@ -28,7 +28,7 @@ const method = provenance.extraction_method;
 const TONE = { api: 'api', pattern: 'pattern', llm: 'llm', curator: 'neutral' } as const;
 const ICON = { api: '⟐', pattern: '⌗', llm: '◈', curator: '✎' } as const;
 const LABEL = {
-  api: 'from API',
+  api: 'API',
   pattern: 'pattern-matched',
   llm: 'machine-inferred',
   curator: 'set by a curator',
@@ -45,11 +45,20 @@ const percent = provenance.confidence === undefined
   ? undefined
   : `${Math.round(provenance.confidence * 100)}%`;
 
-// A value one source supplied names it; a set several sources contributed to
-// (Tasks, keywords) names each of them, best ranked first (#54).
+// The systems whose value the record shows: one for a single value, each that
+// contributed to a set (Tasks, keywords), best ranked first (#54).
+const systems = [
+  ...(provenance.source_system ? [provenance.source_system] : []),
+  ...(provenance.source_systems ?? []),
+].map(sourceLabel);
+const from = systems.join(', ');
+
+// A value read from an API is named by the system that served it: the badge
+// says "Crossref", the tooltip "Read from Crossref's API".
+const named = method === 'api' && systems.length > 0;
+
 const detail = [
-  provenance.source_system && `from ${sourceLabel(provenance.source_system)}`,
-  provenance.source_systems?.length && `from ${provenance.source_systems.map(sourceLabel).join(', ')}`,
+  !named && from && `from ${from}`,
   method === 'llm' && provenance.model && `model: ${provenance.model}`,
   method === 'llm' && provenance.prompt_version && `prompt: ${provenance.prompt_version}`,
   percent && `confidence: ${percent}`,
@@ -61,14 +70,13 @@ const detail = [
 // Provenance is not a facet (it labels how a value was known, it does not
 // filter): the badge carries a tooltip and stays a non-interactive span, never
 // a link. The description names the model and confidence for machine inference.
-const tip = {
-  title: TITLE[method],
-  body: detail || 'How this field came to be known.',
-};
+const tip = named
+  ? { title: systems.length === 1 ? `Read from ${from}'s API` : `Read from the APIs of ${from}` }
+  : { title: TITLE[method], body: detail || undefined };
 ---
 
 <Badge tone={TONE[method]} icon={ICON[method]} tip={tip}>
-  {field ? `${field}: ` : ''}{LABEL[method]}{
+  {field ? `${field}: ` : ''}{named ? from : LABEL[method]}{
     method === 'llm' && percent ? ` (${percent})` : ''
   }
 </Badge>

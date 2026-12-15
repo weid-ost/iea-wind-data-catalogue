@@ -14,6 +14,7 @@ import {
   asLabels,
   parentKind,
   resourceKinds,
+  termLabel,
   typeLabel,
 } from './vocabulary';
 
@@ -359,6 +360,17 @@ export interface Host {
  * derives and names them (harvest/published.py); the site only reads them.
  */
 export const publishedAtOf = (pkg: CkanPackage): Host[] => jsonExtra<Host[]>(pkg, 'published_at', []);
+
+/**
+ * The record page's "Published at" row: each host by name, linked to the work
+ * there. With no host it has no values, so the row is left out, as every
+ * empty row is.
+ */
+export const publishedAtRow = (pkg: CkanPackage) => ({
+  field: 'published_at',
+  label: termLabel('published-at'),
+  items: publishedAtOf(pkg).map((host) => ({ value: host.label, href: host.url })),
+});
 
 /**
  * The availability value a filter uses (the shared `availability=` facet). It

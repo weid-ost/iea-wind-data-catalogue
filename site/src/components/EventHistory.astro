@@ -24,7 +24,7 @@ const headingId = `${id}-heading`;
 const DESCRIPTION: Record<string, string> = {
   scraped: 'Upstream metadata observed and taken wholesale',
   annotated: 'Local annotation added',
-  withdrawn: 'Artifact no longer available at the source',
+  withdrawn: 'No longer available where it was published',
   displacement_notice: 'A source value displaced a locally-added one',
   pin_notice: 'The page changed beneath a pinned extraction',
   merge_proposal: 'The reconciler found a probable duplicate — awaiting review, not merged',
@@ -69,9 +69,6 @@ const ordered = [...events].sort((a, b) =>
             {event.actor && <span class="secondary"> · by {event.actor}</span>}
           </p>
           {event.note && <p class="history__note secondary">{event.note}</p>}
-          {event.source_key && (
-            <p class="history__key meta secondary">change token {event.source_key}</p>
-          )}
         </li>
       ))}
     </ol>
@@ -94,8 +91,7 @@ const ordered = [...events].sort((a, b) =>
     margin: 0;
   }
 
-  .history__when,
-  .history__key {
+  .history__when {
     font-size: var(--font-size-caption);
   }
 

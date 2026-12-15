@@ -103,7 +103,7 @@ resource_types:
     kind: dataset
     label: Dataset
     definition: >-
-      A published data collection. The source states no narrower type.
+      A published data collection, with no narrower type stated.
 
   # -- publication ----------------------------------------------------------
   - name: journal-article
@@ -148,8 +148,7 @@ resource_types:
     label: Publication (unspecified)
     short_label: Unspecified
     definition: >-
-      The source says this is a publication but not which type. The catalogue
-      does not guess.
+      A publication whose type is not stated. The catalogue does not guess.
 
   # -- report ---------------------------------------------------------------
   - name: recommended-practice
@@ -288,7 +287,7 @@ resource_types:
     label: Other (unspecified)
     short_label: Unspecified
     definition: >-
-      The source states a type the catalogue has no narrower term for.
+      A stated type the catalogue has no narrower term for.
 
 # ---------------------------------------------------------------------------
 # Availability. What stands between a reader and the files.
@@ -313,26 +312,26 @@ access_statuses:
   - name: restricted
     label: Restricted
     definition: >-
-      Access is limited: it may need a request, an approval, or membership at
-      the source. Only a repository, a DOI registry or a curator saying so makes
+      Access is limited: it may need a request, an approval, or membership
+      where it is published. Only a repository, a DOI registry or a curator saying so makes
       a record restricted; the catalogue never infers it.
 
   - name: registration-required
     label: Registration required
     definition: >-
-      You must create an account or sign in at the source before you can access
-      it.
+      You must create an account or sign in where it is published before you
+      can access it.
 
   - name: embargoed
     label: Embargoed
     definition: >-
-      Under embargo now; the source states a date on which access opens.
+      Under embargo now; a date is stated on which access opens.
 
   - name: metadata-only
     label: Metadata only
     definition: >-
       Only the metadata is published. The files themselves are not available,
-      here or at the source.
+      here or where it is published.
 
   # The value stays `unknown`, so the facet's links keep working; what a reader
   # sees is "Not stated" (#3 asked what "Access unknown" meant).
@@ -342,7 +341,7 @@ access_statuses:
       No repository or DOI registry states the access conditions, and the
       catalogue cannot derive them from an open licence. It does not mean the
       work is closed, only that nothing says; the catalogue never assumes access
-      a source has not stated. A public GitHub repository with no open licence
+      nothing has stated. A public GitHub repository with no open licence
       is "Not stated" too: anyone can see it, but being public is not a licence
       to use it.
 
@@ -358,9 +357,7 @@ terms:
     definition: >-
       Where the work is: each repository or journal site that holds it or a
       copy of it, such as Zenodo, GitHub, OSTI or a journal's own site, with a
-      link to the work there. It is taken from the work's own pages, as its DOI
-      registry and its repositories state them. A Task page that lists the work
-      is not where it is published.
+      link to the work there.
 
   - name: described-by
     label: Described by
@@ -368,7 +365,21 @@ terms:
       The system whose description of the work the record shows: its DOI
       registry (DataCite or Crossref), the repository that holds it, or, for
       IEA Wind's own documents, iea-wind.org. Where several describe a work,
-      the DOI registry and the repository come before a web page.
+      the DOI registry and the repository come before a web page. The record
+      gives the work's id at that system.
+
+  - name: change-token
+    label: Change token
+    definition: >-
+      A value the describing system changes whenever its description of the
+      work changes, such as a version number or a modification time. A new
+      token is how the catalogue knows to record the work again.
+
+  - name: read-from
+    label: Read from
+    definition: >-
+      Every system the catalogue has read the work from: its DOI registry, the
+      repositories that hold it, and the pages that list it.
 
   - name: listed-by
     label: Listed by
@@ -376,8 +387,8 @@ terms:
       A page, community, organisation or search that names the work as IEA
       Wind's: a Task's publications page, a Task's Zenodo community or GitHub
       organisation, or a search for IEA Wind at DataCite, Crossref or OSTI. A
-      listing is why a work is in the catalogue and which Task it belongs to;
-      it says nothing about where the work is published.
+      listing is why a work is in the catalogue and which Task it belongs to,
+      not where it is published.
 
   - name: iea-task
     label: IEA Wind Task
@@ -398,7 +409,7 @@ terms:
     definition: >-
       How the catalogue came to know a field's value, recorded per field. "API"
       means a structured API stated it. "Pattern" means a deterministic rule
-      derived it from what the source stated. "Model" means a language model
+      derived it from what was stated. "Model" means a language model
       extracted it from a web page — those are marked on the record, and no
       identifier is ever accepted from a model without resolving it against
       DataCite or Crossref first.
@@ -432,9 +443,8 @@ terms:
     label: Curator
     definition: >-
       A person who looks after this catalogue. A curator can add to a record (a
-      Task, a note, a link, or an access status no source states) but never
-      edits what a source stated: where a source states a value, the source's
-      value is the one shown.
+      Task, a note, a link, or an access status nothing states) but never
+      edits a stated value: where one is stated, that value is shown.
 
   - name: open-licence
     label: Open licence
@@ -501,7 +511,7 @@ terms:
   - name: withdrawn
     label: Withdrawn
     definition: >-
-      The source has removed or retracted the artifact. The catalogue keeps the
+      Removed or retracted where it was published. The catalogue keeps the
       record and stops offering the files. Link rot is the thing a catalogue
       exists to resist, so nothing is ever deleted.
 

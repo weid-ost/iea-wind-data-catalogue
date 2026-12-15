@@ -39,7 +39,7 @@ const uid = `tt-${(globalThis as any).__ttSeq = ((globalThis as any).__ttSeq ?? 
     <slot />
     <span class="tooltip__bubble" role="tooltip" id={uid}>
       <span class="tooltip__title">{tip.title}</span>
-      <span class="tooltip__body">{tip.body}</span>
+      {tip.body && <span class="tooltip__body">{tip.body}</span>}
     </span>
   </catalogue-tooltip>
 ) : (
