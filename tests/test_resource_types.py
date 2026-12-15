@@ -227,3 +227,108 @@ class TestPurity:
         }
         first = derive(effective, ["datacite"])
         assert first == derive(dict(effective), ["datacite"]) == ("report", "recommended-practice")
+
+
+# ---------------------------------------------------------------------------
+# #56 — IEA Wind's own listing type first (ADR-0040 §3 as amended)
+# ---------------------------------------------------------------------------
+
+from harvest.resource_types import (  # noqa: E402
+    derive_with_evidence,
+    document_name_type,
+    listing_type,
+)
+
+#: Every value IEA Wind's listings used on 2026-12-15: the six sections of the
+#: iea-wind.org/publications library, and the "Publication Type" cells of the
+#: one Task table that has the column (Task 43's).
+LIVE_LISTING_VALUES = {
+    "Annual Reports": "annual-report",
+    "Datasheets": "dataset",
+    "NEW! AR25": "annual-report",
+    "Recommended Practices": "recommended-practice",
+    "Technical Reports": "technical-report",
+    "Topical Expert Meeting (TEM)": "tem-proceedings",
+    "Presentation": "presentation",
+    "Poster": "poster",
+    "Journal paper": "journal-article",
+    "Software": "research-software",
+    "Youtube": "video",
+    "Presentation on Zenodo": "presentation",
+    "Technical note": "technical-report",
+    "Report": "report",
+    "Conference poster": "poster",
+}
+
+
+class TestIeaWindsOwnListingFirst:
+    LISTING = "https://iea-wind.org/publications/"
+
+    @pytest.mark.parametrize("words, expected", sorted(LIVE_LISTING_VALUES.items()))
+    def test_every_live_listing_value_has_a_defined_type(self, words: str, expected: str) -> None:
+        assert listing_type([{"type": words, "listing": self.LISTING}])[0] == expected
+        assert expected in KIND_OF_TYPE
+
+    def test_the_listing_beats_the_registrys_vocabulary(self) -> None:
+        effective = {
+            "resource_kind": "publication",
+            "title": "IEA Wind TCP Recommended practice 13: Wind energy in cold climates",
+            "extra": {
+                "datacite_types": {"resourceTypeGeneral": "JournalArticle"},
+                "iea_listing": [{"type": "Technical Reports", "listing": self.LISTING}],
+            },
+        }
+        assert derive_with_evidence(effective, ["datacite", "ieawind"]) == (
+            "report", "technical-report", "api",
+            {"listing": self.LISTING, "listed_as": "Technical Reports"},
+        )
+
+    def test_an_unknown_listing_word_falls_through_to_the_registry(self) -> None:
+        effective = {
+            "resource_kind": "publication",
+            "extra": {
+                "crossref_type": "journal-article",
+                "iea_listing": [{"type": "Flyer", "listing": self.LISTING}],
+            },
+        }
+        assert derive_with_evidence(effective, ["crossref"]) == (
+            "publication", "journal-article", "api", None,
+        )
+
+    def test_a_listed_software_record_is_still_split_by_provenance(self) -> None:
+        effective = {
+            "resource_kind": "software",
+            "iea_task": ["task-43"],
+            "extra": {"iea_listing": [{"type": "Software", "listing": self.LISTING}]},
+        }
+        kind, rtype, method, listing = derive_with_evidence(effective, ["ieawind"])
+        assert (kind, rtype, method) == ("software", "research-software", "api")
+        assert listing == {"listing": self.LISTING, "listed_as": "Software"}
+
+    @pytest.mark.parametrize("names, expected", [
+        (("Shallow Reference Floating Array report",
+          "IEAWind_Task49_RFA1_Shallow_Reference_Floating_Array_Report.pdf"), "report"),
+        (("IEA_Wind_Task49_WP4_Deliverable_4",), "project-deliverable"),
+        (("D2.1-IEA-Wind-Task-46-P2-PIRT-analysis.pdf",), "project-deliverable"),
+        (("RP-13-Cold-Climate.pdf",), "recommended-practice"),
+        (("Task-25_NetZeroTEM_RecommendedPractices_Holttinen_Apr2024.pdf",), "recommended-practice"),
+        (("IEA_Wind_TCP_AR2021_France", "Annual Report 2021, France"), "annual-report"),
+        (("IEAWind-Task52_GM-2026_AGENDA-sessions.pdf",), None),
+        (("Newsletter-August-2026.pdf",), None),
+        (("IEA-Task46-Phase2-Webinar1-12May2026-WP4-materials.pdf",), None),
+    ])
+    def test_a_documents_name_states_its_type_or_nothing(self, names, expected) -> None:
+        assert document_name_type(*names) == expected
+
+    def test_a_document_with_no_doi_is_typed_by_its_name(self) -> None:
+        effective = {
+            "resource_kind": "report",
+            "title": "Shallow Reference Floating Array report",
+            "extra": {"wordpress_id": "21272",
+                      "filename": "IEAWind_Task49_RFA1_Shallow_Reference_Floating_Array_Report.pdf"},
+        }
+        assert derive_with_evidence(effective, ["ieawind"]) == ("report", "report", "pattern", None)
+
+    def test_a_kind_tier_3_read_gives_a_type_that_inherits_its_provenance(self) -> None:
+        effective = {"resource_kind": "other", "title": "Kickoff", "extra": {"wordpress_id": "1"}}
+        assert derive_with_evidence(effective, ["ieawind"]) == ("other", "other", None, None)

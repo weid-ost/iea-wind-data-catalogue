@@ -32,7 +32,7 @@ from harvest.inclusion import (
     generic_routes,
     retired_routes,
 )
-from harvest.resource_types import derive_with_method as derive_resource_type
+from harvest.resource_types import derive_with_evidence as derive_resource_type
 
 __all__ = [
     "MaterializeResult",
@@ -144,7 +144,7 @@ def build_extras(
     if effective.get("url") and effective["url"] not in source_urls:
         source_urls = [effective["url"], *source_urls]
 
-    resource_kind, resource_type, resource_type_method = derive_resource_type(
+    resource_kind, resource_type, resource_type_method, listing = derive_resource_type(
         effective, resolved.source_systems or [], (inclusion or ("none", ""))[0]
     )
 
@@ -157,7 +157,12 @@ def build_extras(
     # a model guessed the kind; a type that is merely the generic child of a
     # model's guess inherits the kind's provenance, badge and all.
     if resource_type:
-        if resource_type_method:
+        if listing:
+            # IEA Wind's own listing stated it (#56): `api`, naming the listing.
+            provenance["resource_type"] = {
+                "extraction_method": "api", "source_system": "ieawind", **listing,
+            }
+        elif resource_type_method:
             provenance["resource_type"] = {"extraction_method": resource_type_method}
         elif "resource_kind" in provenance:
             provenance["resource_type"] = dict(provenance["resource_kind"])

@@ -97,12 +97,14 @@ from urllib.parse import urljoin, urlsplit
 from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
 from harvest.doi import DoiDropLog, extract_dois, normalise_doi, resolve_or_drop
+from harvest import wordpress as _wordpress
 from harvest.extract import (
     PROMPT_VERSION,
     RECORD_BEARING_PAGE_KINDS,
     cache_key,
     content_hash,
     document_type,
+    drop_pending,
     extract as llm_extract,
     lookup_cache,
     main_text,
@@ -122,7 +124,7 @@ from harvest.models import (
     normalise_dois,
 )
 from harvest.sanitize import sanitize_html
-from harvest.tasktables import read_tables
+from harvest.tasktables import read_tables, same_work
 
 __all__ = [
     "IeaWindAdapter",
@@ -461,6 +463,19 @@ def map_crossref(payload: dict[str, Any]) -> dict[str, Any]:
 _MAPPERS = {"datacite": map_datacite, "crossref": map_crossref}
 
 
+def _resolved_title(resolution: Any) -> str:
+    """The title a DataCite or Crossref resolution gives, read straight from it."""
+    resolution = resolution if isinstance(resolution, dict) else {}
+    attributes = (resolution.get("data") or {}).get("attributes") or {}
+    for title in attributes.get("titles") or []:
+        if isinstance(title, dict) and title.get("title"):
+            return str(title["title"])
+    for title in (resolution.get("message") or {}).get("title") or []:
+        if title:
+            return str(title)
+    return ""
+
+
 #: Bumped when ``map()`` or ``harvest()`` starts recording something they did
 #: not record before, and folded into the change token so the improvement
 #: reaches records already harvested (ADR-0041). Without it a change here only
@@ -469,7 +484,10 @@ _MAPPERS = {"datacite": map_datacite, "crossref": map_crossref}
 #: 2 — record the discovery route as ``discovered_via`` (ADR-0043).
 #: 3 — key a cited Zenodo version DOI on its concept, one observation per
 #:     record, the cited version DOIs as ``alias_dois`` (#52, ``iea-19``).
-MAPPING_VERSION = 3
+#: 4 — record IEA Wind's own listing type for a DOI, from a Task table's
+#:     "Publication Type" cell or the iea-wind.org/publications section that
+#:     lists it, as ``extra.iea_listing`` (#56, ``iea-20``).
+MAPPING_VERSION = 4
 
 @register
 class IeaWindAdapter(Adapter):
@@ -540,6 +558,8 @@ class IeaWindAdapter(Adapter):
         found: dict[str, dict[str, Any]] = {}
         seen_urls: set[str] = set()
         reachable_pages = 0
+        #: Every record-bearing page read, for the PDFs they link (#38).
+        read_pages: list[dict[str, Any]] = []
 
         for entry in pages:
             url = str(entry.get("url") or "").strip()
@@ -566,8 +586,11 @@ class IeaWindAdapter(Adapter):
                     if sub.get("record_bearing"):
                         batch.append(sub)
             self._collect(batch, found)
+            read_pages.extend(batch)
 
-        if reachable_pages == 0:
+        published = self._wordpress(found, read_pages)
+
+        if reachable_pages == 0 and not published:
             # iea-12: every configured page failed. The source is unreachable;
             # run_adapter records it and existing records are untouched.
             raise SourceUnreachable(
@@ -575,12 +598,16 @@ class IeaWindAdapter(Adapter):
             )
 
         for record, gathered in self._one_per_record(found).items():
-            hashes = sorted({page["content_hash"] for page in gathered["pages"]})
+            hashes = sorted({page["content_hash"] for page in gathered["pages"]} - {""})
+            # A Task table's type is in its page's hash already; the section of
+            # the publications library a work is listed under is not (#56).
+            library = [entry for entry in gathered.get("listings") or [] if "section" in entry]
             yield RawObservation(
                 source_system=self.source_name,
                 source_id=record,
                 source_key=stamp(
-                    hashes[0] if len(hashes) == 1 else payload_hash(hashes),
+                    payload_hash([hashes, library]) if library
+                    else hashes[0] if len(hashes) == 1 else payload_hash(hashes),
                     MAPPING_VERSION,
                 ),
                 url=gathered["pages"][0]["url"],
@@ -592,12 +619,25 @@ class IeaWindAdapter(Adapter):
                     "iea_task": sorted(gathered["tasks"]),
                     "pages": gathered["pages"],
                     "identifier_source": gathered.get("identifier_source", "page-doi-sweep"),
+                    **({"listings": gathered["listings"]} if gathered.get("listings") else {}),
                 },
                 # Every iea-wind.org page IS an IEA Wind attribution: the DOI was
-                # found because IEA Wind published it on a Task page (ADR-0043).
+                # found because IEA Wind published it on a Task page, or listed
+                # it on iea-wind.org/publications (ADR-0043).
                 discovered_via=sorted(
                     {f"task-page:{task}" for task in gathered["tasks"] if task}
+                    | set(gathered.get("routes") or ())
                 ) or ["task-page:iea-wind.org"],
+            )
+
+        for source_id, payload in sorted(published.items()):
+            yield RawObservation(
+                source_system=self.source_name,
+                source_id=source_id,
+                source_key=stamp(payload_hash(payload), MAPPING_VERSION),
+                url=payload.get("landing") or payload.get("file"),
+                payload=payload,
+                discovered_via=list(payload["routes"]),
             )
 
     # -- one page ----------------------------------------------------------
@@ -694,6 +734,7 @@ class IeaWindAdapter(Adapter):
         page["record_bearing"] = True
         page["dois"] = extract_dois(content)
         rows = read_tables(content)
+        page["rows"] = rows
         if rows:
             self.tables.append({"url": url, "iea_task": page["iea_task"], "rows": rows})
         if cached is not None:
@@ -701,9 +742,20 @@ class IeaWindAdapter(Adapter):
             # from the committed cache only — an unambiguous publication list
             # never spends a model call.
             try:
-                page["titles_without_doi"] = [
-                    record.title for record in cached.page().records if not record.doi
-                ]
+                undoid = [record for record in cached.page().records if not record.doi]
+                page["titles_without_doi"] = [record.title for record in undoid]
+                # #38: the kind Tier 3 read for a citation with no DOI, by its
+                # title, for a PDF the page links that nothing else can type.
+                page["llm_records"] = {
+                    normalise_title(record.title): {
+                        "resource_kind": record.resource_kind,
+                        "model": cached.model,
+                        "prompt_version": cached.prompt_version,
+                        "confidence": record.confidence,
+                    }
+                    for record in undoid
+                    if normalise_title(record.title)
+                }
             except Exception as exc:  # a malformed cache entry costs nothing
                 log.warning("cache entry for %s is not a valid extraction: %s", url, exc)
         if not page["dois"]:
@@ -805,6 +857,11 @@ class IeaWindAdapter(Adapter):
         """Resolve each page's DOIs and fold them into ``found``."""
         client = self._resolver_client()
         for page in pages:
+            # A DOI may sit on two rows, one of them another work's (iea-18).
+            typed: dict[str, list[dict[str, str]]] = {}
+            for row in page.get("rows") or []:
+                if row.get("doi") and row.get("type"):
+                    typed.setdefault(normalise_doi(row["doi"]), []).append(row)
             for doi in page["dois"]:
                 normalised = normalise_doi(doi)
                 if not normalised:
@@ -816,6 +873,7 @@ class IeaWindAdapter(Adapter):
                     known = {ref["url"] for ref in found[normalised]["pages"]}
                     if page["url"] not in known:
                         found[normalised]["pages"].append(self._page_ref(page))
+                    self._listed(found[normalised], typed.get(normalised), page["url"])
                     continue
                 # iea-05: resolve or drop. Never a record from an unresolved DOI.
                 resolution = resolve_or_drop(
@@ -829,7 +887,112 @@ class IeaWindAdapter(Adapter):
                     "tasks": set(page["iea_task"]),
                     "pages": [self._page_ref(page)],
                 }
+                self._listed(found[normalised], typed.get(normalised), page["url"])
             self._title_search(page, found)
+
+    @staticmethod
+    def _listed(gathered: dict[str, Any], rows: list[dict[str, str]] | None, url: str) -> None:
+        """A Task table's "Publication Type" for the DOI, when the row is that work (#56).
+
+        A table row's DOI is not trusted against its title (``iea-18``): six of
+        Task 43's 32 DOIs belonged to other works. A row's type goes to the
+        DOI's record only when the row's title names the work the DOI resolved
+        to, so another work's type never reaches it.
+        """
+        title = _resolved_title(gathered.get("resolution"))
+        for row in rows or []:
+            if not title or not same_work(row.get("title") or "", title):
+                continue
+            listing = {"type": row["type"], "listing": url}
+            listings = gathered.setdefault("listings", [])
+            if listing not in listings:
+                listings.append(listing)
+            return
+
+    # -- iea-wind.org/publications (#38) ------------------------------------
+    def _wordpress(
+        self, found: dict[str, dict[str, Any]], pages: list[dict[str, Any]]
+    ) -> dict[str, dict[str, Any]]:
+        """IEA Wind's own publications, through the WordPress JSON API.
+
+        Returns the records with no DOI, ``{source_id: payload}``, and folds
+        what the library says about a DOI into ``found``: its section as IEA
+        Wind's listing type (#56), its Task tags and its route. See
+        :mod:`harvest.wordpress`.
+        """
+        options = self.config.get("wordpress") or {}
+        api = str(options.get("api") or "").strip()
+        if not api:
+            return {}
+        library, why = _wordpress.read_library(
+            lambda url: self._http().get(url, conditional=False), api
+        )
+        if library is None:
+            self._note("source_read_in_part", api, f"the publications library: {why}")
+            self.unread.append(f"{api}: {why}")
+            return {}
+
+        records, cited = _wordpress.publications(
+            library,
+            pages,
+            str(options.get("listing_url") or "https://iea-wind.org/publications/"),
+            known=_wordpress.known_in(self.events_dir, self.source_name),
+            note=self._note,
+        )
+
+        client = self._resolver_client()
+        for doi, listed in cited.items():
+            normalised = normalise_doi(doi)
+            if not normalised:
+                continue
+            if normalised not in found:
+                resolution = resolve_or_drop(
+                    normalised, client, self.drop_log,
+                    context=(listed["pages"] or [api])[0],
+                )
+                if resolution is None:
+                    for record in records.values():
+                        if record.get("doi") == doi:
+                            record["doi"] = None  # never an identifier that does not resolve
+                    continue
+                found[normalised] = {
+                    "agency": resolution.agency,
+                    "resolution": resolution.payload,
+                    "tasks": set(),
+                    "pages": [],
+                    "identifier_source": "publications-library",
+                }
+            gathered = found[normalised]
+            gathered["tasks"].update(listed["tasks"])
+            gathered.setdefault("routes", set()).update(listed["routes"])
+            # The library's section first: IEA Wind's own word for the work.
+            earlier = gathered.get("listings") or []
+            gathered["listings"] = [
+                *[entry for entry in listed["listings"] if entry not in earlier], *earlier
+            ]
+            known = {ref["url"] for ref in gathered["pages"]}
+            gathered["pages"].extend(
+                {
+                    "url": url,
+                    "iea_task": sorted(listed["tasks"]),
+                    "content_hash": "",
+                    "classified_as": "publication-list",
+                    "classification_method": "api",
+                    "classification_evidence": "the iea-wind.org/publications library",
+                }
+                for url in listed["pages"]
+                if url not in known
+            )
+
+        # #37: a page this route now reads is no longer waiting for the model.
+        dropped = drop_pending(library.urls)
+        if dropped:
+            self._note(
+                "extraction_dequeued", api,
+                f"{len(dropped)} queued page(s) the publications library now reads",
+                urls=dropped,
+            )
+        return records
 
     @staticmethod
     def _one_per_record(found: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
@@ -863,7 +1026,14 @@ class IeaWindAdapter(Adapter):
                 "tasks": set().union(*(gathered["tasks"] for _, gathered in group)),
                 "pages": pages,
                 "identifier_source": "page-doi-sweep" if "page-doi-sweep" in how else min(how),
+                "listings": [],
+                "routes": set().union(*(gathered.get("routes") or set() for _, gathered in group)),
             }
+            # Each listing once, in the order read: the library before a table.
+            for _, gathered in group:
+                for listing in gathered.get("listings") or []:
+                    if listing not in records[record]["listings"]:
+                        records[record]["listings"].append(listing)
         return records
 
     @staticmethod
@@ -967,6 +1137,8 @@ class IeaWindAdapter(Adapter):
         on ``raw.payload`` by :meth:`harvest`.
         """
         payload = raw.payload
+        if payload.get("wordpress"):
+            return _wordpress.map_publication(raw, self.source_name)
         described = normalise_doi(payload.get("doi")) or str(payload.get("doi") or "")
         agency = str(payload.get("agency") or "")
         mapper = _MAPPERS.get(agency)
@@ -1052,6 +1224,14 @@ class IeaWindAdapter(Adapter):
                     "llm_influenced": any(
                         page.get("classification_method") == "llm" for page in pages
                     ),
+                    # #56: what IEA Wind calls the work where it lists it — a
+                    # Task table's "Publication Type", or the section of
+                    # iea-wind.org/publications. The type is derived from it at
+                    # materialise time (ADR-0040 as amended).
+                    **({"iea_listing": [
+                        {"type": entry.get("type"), "listing": entry.get("listing")}
+                        for entry in payload.get("listings") or []
+                    ]} if payload.get("listings") else {}),
                 },
             ),
             provenance=provenance,

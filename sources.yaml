@@ -377,3 +377,14 @@ sources:
     # then — if anything is left unidentified — sent to a model.
     extract_main_content: true
     pdf_publication_lists: false   # fixture iea-11: out of scope for v1, recorded
+    # IEA Wind's own publications, most of them PDFs with no DOI (#38, F13), read
+    # as JSON from the site's WordPress API: the iea-wind.org/publications
+    # document library (/dlp_document, with its sections /doc_categories and
+    # its tags /doc_tags) and every PDF the site holds (/media), for the ones a
+    # Task page links without listing them. Verified live 2026-12-15: 483
+    # library entries in six sections, 1,345 PDFs; about twenty requests a run,
+    # inside the 300 s iea-wind.org shares with the Task pages. Each entry is
+    # routed as publications:<section>, an IEA Wind attribution (ADR-0043).
+    wordpress:
+      api: "https://iea-wind.org/wp-json/wp/v2"
+      listing_url: "https://iea-wind.org/publications/"

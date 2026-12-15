@@ -1,0 +1,567 @@
+{
+  "fixture_id": "iea-21-publications-library",
+  "fixture_kind": "api_capture",
+  "case": "REAL, captured 2026-12-15 from iea-wind.org's WordPress JSON API, trimmed to the entries named here: the seven sections of the iea-wind.org/publications document library (/wp-json/wp/v2/doc_categories), its 66 tags (/doc_tags), ten of its 483 entries (/dlp_document) and the PDFs (/media?mime_type=application/pdf) they and the Task 49 page link. The entries cover every section, a DOI'd entry (the ontology Recommended Practice, which IEA Wind lists under Technical Reports), one PDF listed twice under two titles (RP 19), a ZIP (TEM 113), a spreadsheet (the 2022 data sheets) and an entry in no section (a Task 61 newsletter). The media include the Task 49 shallow reference floating array report the Task 49 page links and the library does not list (#34, #38), a Task 49 deliverable, and a Task 52 meeting agenda.",
+  "api": "https://iea-wind.org/wp-json/wp/v2",
+  "listing_url": "https://iea-wind.org/publications/",
+  "doc_categories": [
+    {
+      "id": 177,
+      "name": "Annual Reports",
+      "slug": "annual-reports"
+    },
+    {
+      "id": 264,
+      "name": "Datasheets",
+      "slug": "datasheets"
+    },
+    {
+      "id": 270,
+      "name": "NEW! AR25",
+      "slug": "new-ar25"
+    },
+    {
+      "id": 178,
+      "name": "Recommended Practices",
+      "slug": "recommended-practices"
+    },
+    {
+      "id": 179,
+      "name": "Technical Reports",
+      "slug": "technical-reports"
+    },
+    {
+      "id": 263,
+      "name": "TEMs",
+      "slug": "tems"
+    },
+    {
+      "id": 257,
+      "name": "Topical Expert Meeting (TEM)",
+      "slug": "topical-expert-meeting-tem"
+    }
+  ],
+  "doc_tags": [
+    {
+      "id": 218,
+      "name": "Austria"
+    },
+    {
+      "id": 217,
+      "name": "Belgium"
+    },
+    {
+      "id": 216,
+      "name": "Canada"
+    },
+    {
+      "id": 219,
+      "name": "CWEA"
+    },
+    {
+      "id": 215,
+      "name": "Denmark"
+    },
+    {
+      "id": 220,
+      "name": "European Commission"
+    },
+    {
+      "id": 223,
+      "name": "Finland"
+    },
+    {
+      "id": 226,
+      "name": "France"
+    },
+    {
+      "id": 214,
+      "name": "Germany"
+    },
+    {
+      "id": 213,
+      "name": "Greece"
+    },
+    {
+      "id": 211,
+      "name": "India"
+    },
+    {
+      "id": 229,
+      "name": "Ireland"
+    },
+    {
+      "id": 212,
+      "name": "Italy"
+    },
+    {
+      "id": 210,
+      "name": "Japan"
+    },
+    {
+      "id": 209,
+      "name": "Korea"
+    },
+    {
+      "id": 238,
+      "name": "Mexico"
+    },
+    {
+      "id": 208,
+      "name": "Netherlands"
+    },
+    {
+      "id": 207,
+      "name": "Norway"
+    },
+    {
+      "id": 251,
+      "name": "Poland"
+    },
+    {
+      "id": 230,
+      "name": "Portugal"
+    },
+    {
+      "id": 231,
+      "name": "Spain"
+    },
+    {
+      "id": 232,
+      "name": "Sweden"
+    },
+    {
+      "id": 233,
+      "name": "Switzerland"
+    },
+    {
+      "id": 180,
+      "name": "Task 11"
+    },
+    {
+      "id": 240,
+      "name": "Task 19"
+    },
+    {
+      "id": 225,
+      "name": "Task 25"
+    },
+    {
+      "id": 181,
+      "name": "Task 25/63"
+    },
+    {
+      "id": 243,
+      "name": "Task 26"
+    },
+    {
+      "id": 245,
+      "name": "Task 27"
+    },
+    {
+      "id": 182,
+      "name": "Task 28"
+    },
+    {
+      "id": 239,
+      "name": "Task 29"
+    },
+    {
+      "id": 183,
+      "name": "Task 30"
+    },
+    {
+      "id": 227,
+      "name": "Task 31"
+    },
+    {
+      "id": 242,
+      "name": "Task 32"
+    },
+    {
+      "id": 244,
+      "name": "Task 33"
+    },
+    {
+      "id": 184,
+      "name": "Task 34"
+    },
+    {
+      "id": 224,
+      "name": "Task 36"
+    },
+    {
+      "id": 185,
+      "name": "Task 37"
+    },
+    {
+      "id": 186,
+      "name": "Task 39"
+    },
+    {
+      "id": 241,
+      "name": "Task 40"
+    },
+    {
+      "id": 187,
+      "name": "Task 41"
+    },
+    {
+      "id": 188,
+      "name": "Task 42"
+    },
+    {
+      "id": 189,
+      "name": "Task 43"
+    },
+    {
+      "id": 190,
+      "name": "Task 44"
+    },
+    {
+      "id": 191,
+      "name": "Task 45"
+    },
+    {
+      "id": 192,
+      "name": "Task 46"
+    },
+    {
+      "id": 193,
+      "name": "Task 47"
+    },
+    {
+      "id": 194,
+      "name": "Task 48"
+    },
+    {
+      "id": 195,
+      "name": "Task 49"
+    },
+    {
+      "id": 196,
+      "name": "Task 50"
+    },
+    {
+      "id": 197,
+      "name": "Task 51"
+    },
+    {
+      "id": 198,
+      "name": "Task 52"
+    },
+    {
+      "id": 199,
+      "name": "Task 53"
+    },
+    {
+      "id": 200,
+      "name": "Task 54"
+    },
+    {
+      "id": 201,
+      "name": "Task 55"
+    },
+    {
+      "id": 202,
+      "name": "Task 56"
+    },
+    {
+      "id": 203,
+      "name": "Task 57"
+    },
+    {
+      "id": 266,
+      "name": "Task 58"
+    },
+    {
+      "id": 254,
+      "name": "Task 59"
+    },
+    {
+      "id": 255,
+      "name": "Task 60"
+    },
+    {
+      "id": 267,
+      "name": "Task 61"
+    },
+    {
+      "id": 256,
+      "name": "Task 62"
+    },
+    {
+      "id": 272,
+      "name": "task 64"
+    },
+    {
+      "id": 206,
+      "name": "UK"
+    },
+    {
+      "id": 234,
+      "name": "USA"
+    },
+    {
+      "id": 268,
+      "name": "WindEurope"
+    }
+  ],
+  "dlp_document": [
+    {
+      "id": 22305,
+      "date": "2026-10-02T14:01:31",
+      "modified": "2026-10-02T14:12:25",
+      "link": "https://iea-wind.org/publications/system-boundaries-and-functional-unit-in-life-cycle-assessment-of-wind-energy-systems-task-60/",
+      "title": {
+        "rendered": "System Boundaries and Functional Unit in Life Cycle Assessment of Wind Energy Systems, Task 60"
+      },
+      "doc_categories": [
+        179
+      ],
+      "doc_tags": [
+        255
+      ],
+      "download_url": "https://iea-wind.org/wp-content/uploads/2026/10/IEA-WIND-TASK-60-CYCLEWIND-WP1_2-Technical-Report-System-Boundaries.pdf"
+    },
+    {
+      "id": 23282,
+      "date": "2025-04-30T12:00:17",
+      "modified": "2026-10-22T15:28:18",
+      "link": "https://iea-wind.org/publications/recommended-practice-ontology-creation-publication-and-maintenance-for-wind-energy-domain-experts/",
+      "title": {
+        "rendered": "Recommended Practice: Ontology Creation, Publication, and Maintenance for Wind Energy Domain Experts"
+      },
+      "doc_categories": [
+        179
+      ],
+      "doc_tags": [
+        189
+      ],
+      "download_url": "https://doi.org/10.5281/zenodo.15308604"
+    },
+    {
+      "id": 18443,
+      "date": "2018-10-01T18:07:48",
+      "modified": "2026-10-22T14:39:49",
+      "link": "https://iea-wind.org/publications/iea_wind_rp_19_micro_siting_small_wind_turbines_in_highly_turbulent_sites1/",
+      "title": {
+        "rendered": "Micro Siting Small Wind Turbines in Highly Turbulent Sites"
+      },
+      "doc_categories": [
+        178
+      ],
+      "doc_tags": [
+        245
+      ],
+      "download_url": "https://iea-wind.org/wp-content/uploads/2020/12/IEA_Wind_RP_19_Micro_Siting_Small_Wind_Turbines_in_Highly_Turbulent_Sites1.pdf"
+    },
+    {
+      "id": 18630,
+      "date": "2018-10-01T16:25:21",
+      "modified": "2026-10-22T14:39:53",
+      "link": "https://iea-wind.org/publications/iea_wind_rp_19_micro_siting_small_wind_turbines_in_highly_turbulent_sites1-2/",
+      "title": {
+        "rendered": "MICRO-SITING SMALL WIND TURBINES FOR HIGHLY TURBULENT SITES"
+      },
+      "doc_categories": [
+        178
+      ],
+      "doc_tags": [
+        245
+      ],
+      "download_url": "https://iea-wind.org/wp-content/uploads/2020/12/IEA_Wind_RP_19_Micro_Siting_Small_Wind_Turbines_in_Highly_Turbulent_Sites1.pdf"
+    },
+    {
+      "id": 22888,
+      "date": "2011-01-01T12:00:00",
+      "modified": "2026-10-22T12:01:56",
+      "link": "https://iea-wind.org/publications/rp-13-1-wind-energy-projects-in-cold-climates/",
+      "title": {
+        "rendered": "RP 13.1 Wind Energy Projects in Cold Climates"
+      },
+      "doc_categories": [
+        178
+      ],
+      "doc_tags": [
+        240
+      ],
+      "download_url": "https://iea-wind.org/wp-content/uploads/2022/12/RP-13-Cold-Climate.pdf"
+    },
+    {
+      "id": 19143,
+      "date": "2025-10-03T14:06:46",
+      "modified": "2026-10-22T14:25:03",
+      "link": "https://iea-wind.org/publications/task49-annual-report-2024-publish/",
+      "title": {
+        "rendered": "Annual.Report 2024, Task 49, Integrated Design on Floating  Wind Arrays (IDeA)"
+      },
+      "doc_categories": [
+        177
+      ],
+      "doc_tags": [
+        195
+      ],
+      "download_url": "https://iea-wind.org/wp-content/uploads/2025/10/Task49.Annual.Report.2024.Publish.pdf"
+    },
+    {
+      "id": 19455,
+      "date": "2024-04-08T19:35:36",
+      "modified": "2026-10-22T14:27:38",
+      "link": "https://iea-wind.org/publications/tem-113_net-zero-electricity-system-studies/",
+      "title": {
+        "rendered": "TEM 113 &#8211; Net Zero Electricity System Studies &#8211; Presentations and Proceedings"
+      },
+      "doc_categories": [
+        257
+      ],
+      "doc_tags": [
+        180
+      ],
+      "download_url": "https://iea-wind.org/wp-content/uploads/2025/01/TEM-113_Net-Zero-Electricity-System-Studies.zip"
+    },
+    {
+      "id": 19460,
+      "date": "2022-10-29T10:14:11",
+      "modified": "2026-10-22T14:33:01",
+      "link": "https://iea-wind.org/publications/public_iea-wind-tcp_ar-2022-data-sheet/",
+      "title": {
+        "rendered": "IEA WInd TCP Data Sheets, 2022"
+      },
+      "doc_categories": [
+        264
+      ],
+      "doc_tags": [],
+      "download_url": "https://iea-wind.org/wp-content/uploads/2025/10/Public_IEA-WInd-TCP_AR-2022-Data-sheet.xlsx"
+    },
+    {
+      "id": 20819,
+      "date": "2026-03-17T20:19:39",
+      "modified": "2026-10-22T14:23:11",
+      "link": "https://iea-wind.org/publications/task-61-wp-update-march-2026/",
+      "title": {
+        "rendered": "Task 61 WP Update March 2026"
+      },
+      "doc_categories": [],
+      "doc_tags": [],
+      "download_url": "https://iea-wind.org/wp-content/uploads/2026/03/T61_Newletter_2026-1.pdf"
+    },
+    {
+      "id": 18451,
+      "date": "2025-04-01T20:23:43",
+      "modified": "2026-10-22T14:26:16",
+      "link": "https://iea-wind.org/publications/iea-wind-task-49-wp4-report-3-supply-chain-consultation/",
+      "title": {
+        "rendered": "Supply Chain Capability Consultation Report"
+      },
+      "doc_categories": [
+        179
+      ],
+      "doc_tags": [
+        195
+      ],
+      "download_url": "https://iea-wind.org/wp-content/uploads/2025/06/IEA-Wind-Task-49-WP4-Report-3-Supply-Chain-Consultation.pdf"
+    }
+  ],
+  "media": [
+    {
+      "id": 22301,
+      "date": "2026-10-02T13:59:54",
+      "modified": "2026-10-02T13:59:54",
+      "link": "https://iea-wind.org/iea-wind-task-60-cyclewind-wp1_2-technical-report-system-boundaries/",
+      "title": {
+        "rendered": "IEA WIND TASK 60- CYCLEWIND &#8211; WP1_2 Technical Report &#8211; System Boundaries"
+      },
+      "source_url": "https://iea-wind.org/wp-content/uploads/2026/10/IEA-WIND-TASK-60-CYCLEWIND-WP1_2-Technical-Report-System-Boundaries.pdf",
+      "post": null
+    },
+    {
+      "id": 21892,
+      "date": "2026-09-09T12:06:54",
+      "modified": "2026-09-09T12:06:54",
+      "link": "https://iea-wind.org/task52/t52-events/ieawind-task52_gm-2026_agenda-sessions-2/",
+      "title": {
+        "rendered": "IEAWind-Task52_GM-2026_AGENDA &#8211; sessions"
+      },
+      "source_url": "https://iea-wind.org/wp-content/uploads/2026/09/IEAWind-Task52_GM-2026_AGENDA-sessions.pdf",
+      "post": 12352
+    },
+    {
+      "id": 21272,
+      "date": "2026-05-20T11:45:42",
+      "modified": "2026-05-20T11:45:42",
+      "link": "https://iea-wind.org/task49/ieawind_task49_rfa1_shallow_reference_floating_array_report/",
+      "title": {
+        "rendered": "IEAWind_Task49_RFA1_Shallow_Reference_Floating_Array_Report"
+      },
+      "source_url": "https://iea-wind.org/wp-content/uploads/2026/05/IEAWind_Task49_RFA1_Shallow_Reference_Floating_Array_Report.pdf",
+      "post": 9972
+    },
+    {
+      "id": 20821,
+      "date": "2026-03-17T20:19:12",
+      "modified": "2026-03-17T20:19:12",
+      "link": "https://iea-wind.org/publications/task-61-wp-update-march-2026/t61_newletter_2026-2/",
+      "title": {
+        "rendered": "T61_Newletter_2026"
+      },
+      "source_url": "https://iea-wind.org/wp-content/uploads/2026/03/T61_Newletter_2026-1.pdf",
+      "post": 20819
+    },
+    {
+      "id": 20481,
+      "date": "2026-01-30T16:34:11",
+      "modified": "2026-01-30T16:34:11",
+      "link": "https://iea-wind.org/task49/iea_wind_task49_wp4_deliverable_4/",
+      "title": {
+        "rendered": "IEA_Wind_Task49_WP4_Deliverable_4"
+      },
+      "source_url": "https://iea-wind.org/wp-content/uploads/2026/01/IEA_Wind_Task49_WP4_Deliverable_4.pdf",
+      "post": 9972
+    },
+    {
+      "id": 19142,
+      "date": "2025-10-03T14:06:37",
+      "modified": "2025-10-03T14:06:37",
+      "link": "https://iea-wind.org/task49-annual-report-2024-publish/",
+      "title": {
+        "rendered": "Task49.Annual.Report.2024.Publish"
+      },
+      "source_url": "https://iea-wind.org/wp-content/uploads/2025/10/Task49.Annual.Report.2024.Publish.pdf",
+      "post": null
+    },
+    {
+      "id": 17681,
+      "date": "2025-06-04T21:16:30",
+      "modified": "2025-06-04T21:18:10",
+      "link": "https://iea-wind.org/task49/iea-wind-task-49-wp4-report-3-supply-chain-consultation/",
+      "title": {
+        "rendered": "IEA-Wind-Task-49-WP4-Report-3-Supply-Chain-Consultation"
+      },
+      "source_url": "https://iea-wind.org/wp-content/uploads/2025/06/IEA-Wind-Task-49-WP4-Report-3-Supply-Chain-Consultation.pdf",
+      "post": 9972
+    },
+    {
+      "id": 12626,
+      "date": "2022-12-05T12:13:17",
+      "modified": "2022-12-05T12:13:41",
+      "link": "https://iea-wind.org/recommended-pratices/rp-13-cold-climate/",
+      "title": {
+        "rendered": "RP 13 Cold Climate"
+      },
+      "source_url": "https://iea-wind.org/wp-content/uploads/2022/12/RP-13-Cold-Climate.pdf",
+      "post": 12622
+    },
+    {
+      "id": 4891,
+      "date": "2020-12-16T18:36:30",
+      "modified": "2020-12-16T18:36:30",
+      "link": "https://iea-wind.org/iea_wind_rp_19_micro_siting_small_wind_turbines_in_highly_turbulent_sites1/",
+      "title": {
+        "rendered": "IEA_Wind_RP_19_Micro_Siting_Small_Wind_Turbines_in_Highly_Turbulent_Sites(1)"
+      },
+      "source_url": "https://iea-wind.org/wp-content/uploads/2020/12/IEA_Wind_RP_19_Micro_Siting_Small_Wind_Turbines_in_Highly_Turbulent_Sites1.pdf",
+      "post": null
+    }
+  ]
+}

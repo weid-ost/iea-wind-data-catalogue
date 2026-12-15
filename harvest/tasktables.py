@@ -43,7 +43,7 @@ from typing import Any, Iterable, Iterator, Mapping
 from harvest.doi import extract_dois, normalise_doi
 from harvest.identity import normalise_title
 
-__all__ = ["read_tables", "reconcile", "load_records"]
+__all__ = ["read_tables", "reconcile", "load_records", "same_work"]
 
 #: ``[text](url)``, the form ``main_text`` keeps a link in. A cell reads as its text.
 _LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
@@ -81,6 +81,7 @@ def _cell(cells: list[str], index: int | None) -> str:
 def _citation_rows(block: list[str]) -> list[dict[str, str]]:
     headers = _cells(block[0])
     title_at, doi_at = _column(headers, "title"), _column(headers, "doi")
+    type_at = _column(headers, "type")
     if title_at is None and doi_at is None:
         return []  # a member list or a work plan, not citations
     rows: list[dict[str, str]] = []
@@ -93,7 +94,10 @@ def _citation_rows(block: list[str]) -> list[dict[str, str]]:
         dois = extract_dois(_cell(cells, doi_at)) or extract_dois(line)
         if not title and not dois:
             continue
-        rows.append({"title": title, **({"doi": dois[0]} if dois else {})})
+        kind = " ".join(_LINK_RE.sub(r"\1", _cell(cells, type_at)).split())
+        rows.append({
+            "title": title, **({"doi": dois[0]} if dois else {}), **({"type": kind} if kind else {}),
+        })
     return rows
 
 
@@ -103,7 +107,9 @@ def read_tables(text: str) -> list[dict[str, str]]:
     ``main_text`` keeps a table as markdown. A table is a citation table when its
     header names a title or a DOI column, as Task 43's ``Publication Title |
     Authors | Publication Type | URL | DOI | Date of publication`` does. Each row
-    is ``{"title", "doi"}``, the DOI normalised and absent when the row has none.
+    is ``{"title", "doi", "type"}``, the DOI normalised, and the type the Task's
+    own words for what the work is (its "Publication Type" cell, #56); each is
+    absent when the row has none.
     """
     rows: list[dict[str, str]] = []
     block: list[str] = []
@@ -134,7 +140,8 @@ def _words(title: str) -> set[str]:
     return {word for word in normalise_title(title).split() if len(word) > 1}
 
 
-def _same_work(a: str, b: str) -> bool:
+def same_work(a: str, b: str) -> bool:
+    """Whether two titles name the same work: half the shorter one's words shared."""
     words_a, words_b = _words(a), _words(b)
     if not words_a or not words_b:
         return True  # nothing to contradict the DOI
@@ -224,7 +231,7 @@ class _Catalogue:
         entry = {"title": title, **({"doi": doi} if doi else {})}
         elsewhere = None  # the title the catalogue lists the row's DOI under
         for key, how in self.answering(doi) if doi else ():
-            if _same_work(title, self.by_key[key][0]):
+            if same_work(title, self.by_key[key][0]):
                 if how == "doi":
                     return "held", entry
                 return "held_under_another_doi", {**entry, "held_as": key, "matched_by": how}

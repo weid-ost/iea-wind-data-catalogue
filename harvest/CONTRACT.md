@@ -384,7 +384,7 @@ current routes find them now.
 | `github` | `"<latest release tag>:<README blob SHA>:<hash(description, topics, licence, name, archived)>~m<MAPPING_VERSION>"` | What the record shows (ADR-0026 as amended, #30). Not the default-branch head, which moved on every push and wrote an event each time although the record shows nothing a push changes (fixture `gh-11`). See the `harvest/adapters/github.py` docstring |
 | `osti` | metadata-updated field if provided, else fallback | |
 | `wdh` | dataset-updated field if provided, else fallback | |
-| `ieawind` | normalised main-content hash | **the same value as the LLM cache key input** |
+| `ieawind` | normalised main-content hash | **the same value as the LLM cache key input**. A record the iea-wind.org/publications library also lists hashes the page hashes with the library's section, which no page holds (#56). A publication with no DOI (#38, §9c) is keyed on the hash of what the WordPress API says about it |
 
 Universal fallback:
 
@@ -438,7 +438,7 @@ default directory and reading the live repository from inside a test.
 Every observation an adapter yields carries `discovered_via`: why this record
 was fetched, as `"<kind>:<value>"` — `community:iea_wind_task_43`,
 `org:IEAWindSystems`, `topic:wind-energy`, `query:iea-wind-task-by-title`,
-`task-page:task-43`, `backfill:doi`.
+`task-page:task-43`, `publications:technical-reports`, `backfill:doi`.
 
 It is set on the **raw** observation, in `harvest()`, which is the only place
 that knows it; `run_adapter` carries it onto the event, so `map()` stays pure
@@ -886,6 +886,10 @@ agree. Add a key to one, add it to the other.
 * Absent keys are omitted, so an ordinary field is exactly
   `{"extraction_method": "api"}`.
 * `pinned: true` appears only on a pinned Tier-3 extraction.
+* `resource_type` is derived (ADR-0040), and its provenance says how the
+  *type* was known. When IEA Wind's own listing stated it (#56, §9c) it is
+  `{"extraction_method": "api", "source_system": "ieawind", "listing": <the
+  listing's URL>, "listed_as": <IEA Wind's words>}`: the listing is named.
 
 Every field whose `extraction_method` is `llm` **must render with a visible
 machine-inferred badge** (ADR-0028, fixture `x-05`). The design system reserves
@@ -1005,7 +1009,8 @@ week's report (fixture `iea-18`).
 
 **No second scraper.** `IeaWindAdapter._read()` takes the table from the main
 text its DOI sweep reads (`harvest.tasktables.read_tables`) and keeps it in
-`adapter.tables` as `{url, iea_task, rows}`, each row `{title, doi?}`. A table is a
+`adapter.tables` as `{url, iea_task, rows}`, each row `{title, doi?, type?}`
+(`type` is the row's "Publication Type" cell, §9c). A table is a
 citation table when its header names a title or a DOI column. Only
 record-bearing pages are read. Prose lists are not reconciled: their rows cannot
 be told apart without the model.
@@ -1037,6 +1042,59 @@ A table holding fewer than all of its DOI rows raises one
 `task_table_rows_not_held` notice, naming those DOIs. Rows without a DOI never
 raise it: they are mostly videos and talks the catalogue has no record of.
 
+## 9c. IEA Wind's own words: its listing type, and its publications with no DOI (#56, #38)
+
+**IEA Wind's listing type comes first** (ADR-0040 §3 as amended). Where
+iea-wind.org lists a work, what it calls the work there is the best evidence of
+its type, and the iea-wind.org adapter records it as
+`source.extra.iea_listing`, `[{"type": <IEA Wind's words>, "listing": <URL>}]`,
+library first, then Task tables:
+
+* **a Task table's "Publication Type" cell** (`tasktables.read_tables`), given
+  to the DOI's record only when the row's title is the work the DOI resolves to
+  (`tasktables.same_work`), because a table's DOI is not trusted against its
+  title (§9b, fixture `iea-20`);
+* **the iea-wind.org/publications section** that lists it: Annual Reports,
+  Recommended Practices, Technical Reports, Topical Expert Meeting (TEM),
+  Datasheets.
+
+`resource_types.listing_type` maps the words onto the vocabulary
+(`_IEA_LISTING`, every value the listings used on 2026-12-15). A word it does
+not know falls through to the next evidence; a library section it does not know
+raises `iea_listing_type_unmapped`. The evidence order is then: the listing (`api`,
+naming it); the registry's vocabulary (`api`); the title regex (`pattern`), which
+refines a generic registry type but never a specific one; for a publication with
+no DOI, its title and file name (`pattern`, `resource_types.document_name_type`),
+then the kind Tier 3 read for it (`llm`); and the generic type.
+
+**Publications with no DOI** (`harvest/wordpress.py`, fixture `iea-21`).
+`sources.yaml → ieawind.wordpress.api` names the site's WordPress API. Each run
+reads, a hundred at a time and all or nothing:
+
+| endpoint | what it gives |
+|---|---|
+| `/doc_categories`, `/doc_tags` | the library's sections, and its tags ("Task 49") |
+| `/dlp_document` | the library: one entry per publication, its sections, tags and file |
+| `/media?mime_type=application/pdf` | every PDF the site holds, for a PDF a Task page links that the library does not list |
+
+* **One record per publication**, `ieawind|wp-<id>`: the library entry's
+  WordPress id, or the PDF's (media) id when only a Task page links it. Both are
+  WordPress post ids and never collide. One file listed twice is one record. The
+  record links to its file (`resources`) and never mirrors it.
+* **A library entry whose file is a DOI** is not a record of its own. Its
+  section, Task tags and route go to the DOI's record. If a publication the
+  route already holds gains a DOI, it is observed once more carrying the DOI,
+  and `dedupe`'s shared-DOI join folds it into the DOI's record (ADR-0042).
+* **A PDF a Task page links** is a record when its title or file name states a
+  type, or when Tier 3 read a kind for it from that page (committed cache only).
+  One that states nothing — an agenda, a newsletter, a webinar's slides — is not,
+  and raises `pdf_not_a_publication`.
+* **Inclusion**: the route is `publications:<section slug>` for a library entry
+  and `task-page:<task>` for a PDF a Task page links; both are IEA Wind
+  attributions (ADR-0043). A library tag "Task N" attributes the Task.
+* **A listing that cannot be read in full** leaves the route out for the run: a
+  `source_read_in_part` notice, and the source counts as read in part (#40).
+
 ---
 
 ## 10. Tier 3 and the LLM boundary
@@ -1057,6 +1115,12 @@ Track H's. The boundary, restated because it is the easiest thing to erode:
 * **The run never fails on LLM unavailability** (ADR-0031). `extract()`
   returns `None`; the page goes on `data/state/pending-extraction.json`; the run
   succeeds (fixture `x-07`). Somebody runs `make extract` later, or never.
+* **The queue holds one entry per URL** (#37, fixture `iea-22`). A page queued
+  again keeps its place and its first `queued_at`, and takes the latest
+  `cache_key` and `reason`; a queue written before the rule collapses the same
+  way the next time anything is queued. A page the iea-wind.org/publications
+  route reads as JSON (§9c) is dropped from the queue
+  (`harvest.extract.drop_pending`), with an `extraction_dequeued` notice.
 * Cache key is `sha256(content + prompt_version + model_id)`, entries live in
   `data/cache/` and are **committed** — a rebuild replays the cache instead of
   re-inferring, which is the only reason a reproducible rebuild and an AI
