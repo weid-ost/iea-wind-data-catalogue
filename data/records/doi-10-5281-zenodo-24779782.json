@@ -1,6 +1,10 @@
 {
   "extras": [
     {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Gottschall\",\"given\":\"Julia\",\"name\":\"Gottschall, Julia\"},{\"family\":\"Sargin\",\"given\":\"Okan\",\"name\":\"Sargin, Okan\"}]"
     },
@@ -21,16 +25,20 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-52\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask52, which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-07T15:24:44Z"
+      "value": "2026-12-15T07:46:26Z"
     },
     {
       "key": "license_mapped",
@@ -46,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
     {
       "key": "published_date",
@@ -58,7 +66,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.24779783\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.24779782\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.24779783\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -70,40 +78,185 @@
     },
     {
       "key": "source_id",
-      "value": "10.5281/zenodo.24779782"
+      "value": "24779783"
     },
     {
       "key": "source_key",
-      "value": "2026-12-03T10:58:20Z~m2"
+      "value": "4@10.5281/zenodo.24779783~m3"
     },
     {
       "key": "source_system",
-      "value": "datacite"
+      "value": "zenodo"
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/doi/10.5281/zenodo.24779782"
+      "value": "https://zenodo.org/records/24779783"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.24779782\"]"
+      "value": "[\"https://zenodo.org/records/24779783\",\"https://zenodo.org/doi/10.5281/zenodo.24779782\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-52"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-24779782",
   "notes": "[to follow]",
   "owner_org": "zenodo-community",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_04_LidarDigitalisation_DATE20260929.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_04_LidarDigitalisation_DATE20260929.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_07_TI_Presentation_Greece_20260929.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_07_TI_Presentation_Greece_20260929.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day3_04p2_20260911-C²-Wakes-IWES.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day3_04p2_20260911-C%C2%B2-Wakes-IWES.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_11_Foussekis_Lidars in CT onshore and offshore.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_11_Foussekis_Lidars%20in%20CT%20onshore%20and%20offshore.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_12_OEM_Forum_05_Update_from_ZX-ZX300e_in_one_slide.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_12_OEM_Forum_05_Update_from_ZX-ZX300e_in_one_slide.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_12_OEM_Forum_02_Liu_Some updates from Movelaser.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_12_OEM_Forum_02_Liu_Some%20updates%20from%20Movelaser.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day1_00_20260929_IEAWind-Task52_GM-Wrap-up_GotJul.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day1_00_20260929_IEAWind-Task52_GM-Wrap-up_GotJul.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_01_2EN_Company_Presentation_task52.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_01_2EN_Company_Presentation_task52.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_05_20261016 RELING_Workshop_Summary.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_05_20261016%20RELING_Workshop_Summary.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_03p2_FLS_round_table_04_OEM Round table - Blue Aspirations - 20260928.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_03p2_FLS_round_table_04_OEM%20Round%20table%20-%20Blue%20Aspirations%20-%2020260928.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_03p2 FLS_round_table_01_eolos_presentation.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_03p2%20FLS_round_table_01_eolos_presentation.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day1_03p2_PTB-Lidar--IEA-Wind-Task52-2026.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day1_03p2_PTB-Lidar--IEA-Wind-Task52-2026.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day1_01_RELING_Task52_Hanie_local.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day1_01_RELING_Task52_Hanie_local.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_Trujillo_Anemometer_free_indoor_lidar_calibration.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_Trujillo_Anemometer_free_indoor_lidar_calibration.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day1_03p4_20260924_presentation_ieaWorkshop_FhGIWES_wolger_V01.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day1_03p4_20260924_presentation_ieaWorkshop_FhGIWES_wolger_V01.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day1_03p3_20260928_METEK_RELING_Workshop.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day1_03p3_20260928_METEK_RELING_Workshop.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_03p2_FLS_round_table_03_IEA_Greece_FLS_Leice.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_03p2_FLS_round_table_03_IEA_Greece_FLS_Leice.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_03p2_FLS_round_table_02_0929_Kyong_'APEC_OPDA_difference'.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_03p2_FLS_round_table_02_0929_Kyong_%27APEC_OPDA_difference%27.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_08_IEA_task52_cold_climate_sara_koller_2026.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_08_IEA_task52_cold_climate_sara_koller_2026.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_10_Vratsinis_Nacelle_Lidar_Alignment_Uncertainty.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_10_Vratsinis_Nacelle_Lidar_Alignment_Uncertainty.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_12_OEM_Forum_01_Leice_Lidar.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_12_OEM_Forum_01_Leice_Lidar.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_12_OEM_Forum_03_20260929_METEK_IEA-Task-52.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_12_OEM_Forum_03_20260929_METEK_IEA-Task-52.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_12_OEM_Forum_04_Mecal-Task52.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_12_OEM_Forum_04_Mecal-Task52.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day3_04p1_Anantharaman_C2wakes_measurements.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day3_04p1_Anantharaman_C2wakes_measurements.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day3_01_Kissas_2EN DSL Validation campaign.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day3_01_Kissas_2EN%20DSL%20Validation%20campaign.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day1_03p1_RELING_Task52_GEONET.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day1_03p1_RELING_Task52_GEONET.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day1_02_Clive_MT50_Update.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day1_02_Clive_MT50_Update.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "Task52_GM2026_Day2_03p1_20260928 Task52 WG9 Wrap-up.pdf",
+      "url": "https://zenodo.org/records/24779783/files/Task52_GM2026_Day2_03p1_20260928%20Task52%20WG9%20Wrap-up.pdf"
+    }
+  ],
   "state": "active",
   "tags": [],
   "title": "Minutes from IEA Wind Task 52 General Meeting 2026",

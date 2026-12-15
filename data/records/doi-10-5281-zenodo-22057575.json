@@ -38,7 +38,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-11-16T12:46:49Z"
+      "value": "2026-12-15T07:47:41Z"
     },
     {
       "key": "license_mapped",
@@ -54,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
     {
       "key": "published_date",
@@ -78,15 +78,15 @@
     },
     {
       "key": "source_id",
-      "value": "10.5281/zenodo.22057575"
+      "value": "23778805"
     },
     {
       "key": "source_key",
-      "value": "2026-11-13T14:24:09Z~m2"
+      "value": "6@10.5281/zenodo.23778805~m3"
     },
     {
       "key": "source_system",
-      "value": "datacite"
+      "value": "zenodo"
     },
     {
       "key": "source_systems",
@@ -94,11 +94,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/22057576"
+      "value": "https://zenodo.org/records/23778805"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/22057576\",\"https://zenodo.org/doi/10.5281/zenodo.22057575\"]"
+      "value": "[\"https://zenodo.org/records/23778805\",\"https://zenodo.org/doi/10.5281/zenodo.22057575\"]"
     },
     {
       "key": "withdrawn",

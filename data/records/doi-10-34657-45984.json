@@ -1,0 +1,129 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Pèrez Brovia, Santiago\"},{\"name\":\"Schlipf, David\"},{\"name\":\"Kühn, Lena\"},{\"name\":\"Monsalve Bianco, Ana Sofia\"},{\"name\":\"Raach, Steffen\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.34657/45984"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T07:45:51Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.34657/45984"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T07:45:51Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "CC BY-ND 3.0 DE"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-09-30"
+    },
+    {
+      "key": "publisher",
+      "value": "Hannover : Technische Informationsbibliothek"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "10.34657/45984"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-12-08T13:45:12Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://oa.tib.eu/renate/handle/123456789/46918"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://oa.tib.eu/renate/handle/123456789/46918\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-34657-45984",
+  "notes": "Das Verbundprojekt Adaptive Betriebsstrategien für bestehende Windenergieanlagen (ABBA) adressiert die zentrale Herausforderung der Energiewende, den sicheren und wirtschaftlichen Weiterbetrieb von Bestandsanlagen zu gewährleisten. Im Rahmen des Teilvorhabens L3B konzentrierte sich die sowento GmbH auf die Entwicklung, Erprobung und Validierung der Lidar-basierten Lebensdauerverlängerung, Lastverifikation und Betriebsführung. Ziel war es, durch vorausschauende Regelungskonzepte die Strukturlasten signifikant zu senken und die Energiegestehungskosten zu minimieren. In umfangreichen Simulationsstudien für die Anlagentypen Senvion MM92 und Senvion 6.2M wurde das große Potenzial der Lidar Assisted Control (-Lidar-basierte Regelung-) (LAC) nachgewiesen. Die Ergebnisse zeigten eine deutliche Reduzierung der Ermüdungslasten, insbesondere des Turmfuß-Biegemoments, um bis zu 9.42 % für die 6.2M Anlage, sowie eine signifikante Verringerung der Rotorüberdrehzahl um rund 48 % bei beiden Anlagentypen. Parallel dazu konnte eine leichte Steigerung des Energieertrags verzeichnet werden. Ein entscheidender Meilenstein des Projekts war die erfolgreiche Übertragung dieser theoretischen Erkenntnisse in die Praxis. Nach intensiven Hardware-in-the-Loop (HiL) Tests, die in enger und äußerst erfolgreicher Kooperation mit Siemens Gamesa Renewable Energy (SGRE) durchgeführt wurden, konnte die von sowento entwickelte Lidar-Regelungsplattform sicher auf einer MM92-Forschungsanlage implementiert werden. Die Ergebnisse der anschließenden Feldtests bestätigten die Simulationsdaten eindrucksvoll: Im LAC-Betrieb wurde die Standardabweichung der Rotordrehzahl um 41.9 % gesenkt und die Turmlasten um 6.2 % reduziert. Eine darauffolgende Anpassung (Retuning) des Feedback-Reglers ermöglichte sogar eine Lastreduktion am Turm von 12.1 % bei einer gleichzeitigen Beruhigung der Pitch-Aktivität um 11.5 %. Diese technologischen Durchbrüche unterstreichen die exzellente und synergetische Zusammenarbeit innerhalb des interdisziplinären Projektkonsortiums aus Industrie und Forschung. Zudem wurde durch den aktiven Wissens- und Technologietransfer, unter anderem durch die Mitarbeit an den \"Recommended Practices\" der IEA Wind, ein wertvoller Beitrag für die internationale Windenergiebranche geleistet. Die im Projekt geschaffene und erfolgreich erprobte Hardware- und Software-Infrastruktur bietet eine zukunftsweisende Grundlage, um die Technologie weiter voranzutreiben und der Industrie flexible Testmöglichkeiten für neuartige Betriebsstrategien bereitzustellen.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [
+    {
+      "name": "500-naturwissenschaften"
+    },
+    {
+      "name": "600-technik"
+    },
+    {
+      "name": "lastreduktion"
+    },
+    {
+      "name": "lebensdauerverlangerung"
+    },
+    {
+      "name": "lidar"
+    },
+    {
+      "name": "regelung"
+    },
+    {
+      "name": "windenergie"
+    }
+  ],
+  "title": "Verbundvorhabens: ABBA - Adaptive Betriebsstrategien für bestehende Windenergieanlagen; Teilvorhaben: Lidar-basierte Lebensdauerverlängerung, Lastverifikation und Betriebsführung",
+  "url": "https://oa.tib.eu/renate/handle/123456789/46918"
+}
