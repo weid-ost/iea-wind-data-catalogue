@@ -60,21 +60,11 @@ from typing import Any, Iterable, Mapping
 from urllib.parse import quote, urlsplit
 
 from harvest import config
+from harvest.access import source_name
 from harvest.doi import normalise_doi
 
-__all__ = ["named_tasks", "contributed_tasks", "task_number", "known_tasks", "collect", "tasks_of", "render_evidence", "SYSTEM_NAMES"]
+__all__ = ["named_tasks", "contributed_tasks", "task_number", "known_tasks", "collect", "tasks_of", "render_evidence"]
 
-#: How the reader knows each source system.
-SYSTEM_NAMES = {
-    "arxiv": "arXiv",
-    "crossref": "Crossref",
-    "datacite": "DataCite",
-    "github": "GitHub",
-    "ieawind": "IEA Wind",
-    "osti": "OSTI",
-    "wdh": "the Wind Data Hub",
-    "zenodo": "Zenodo",
-}
 
 #: Systems whose stated ``iea_task`` in the log is not read, because the Task
 #: is derived here from what the log holds. OSTI's is an old adapter's
@@ -367,7 +357,8 @@ def _route_claims(
 ) -> list[dict[str, Any]]:
     """The claims one route makes: one per Task it supports, or one with none."""
     kind, _, value = route.partition(":")
-    name = SYSTEM_NAMES.get(system, system)
+    name = source_name(system)
+    the_name = source_name(system, article=True)
     search = f"the {name} search" if name else "the search"
     basis = "direct" if counts else "none"
     here = registry_url(system, block, resolved)
@@ -429,11 +420,11 @@ def _route_claims(
         return [{"label": label, "url": here, "provenance": "api", "basis": basis}]
 
     if kind in ("backfill", "describe"):
-        return [{"label": f"Looked up at {name or 'its repository'} by its DOI", "url": here,
+        return [{"label": f"Looked up at {the_name or 'its repository'} by its DOI", "url": here,
                  "provenance": "api", "basis": basis}]
 
     if kind == "listing":
-        return [{"label": f"Listed by {name or value}", "url": here, "provenance": "api", "basis": basis}]
+        return [{"label": f"Listed by {the_name or value}", "url": here, "provenance": "api", "basis": basis}]
 
     if kind == "repo":
         tasks = known_tasks(register.repos.get(value.lower()) or [], register.root)
@@ -444,7 +435,7 @@ def _route_claims(
         return [{"label": "Named in the catalogue's register of repositories", "url": here,
                  "provenance": "curator", "basis": basis}]
 
-    return [{"label": f"Found through {route}" + (f" at {name}" if name else ""), "url": here,
+    return [{"label": f"Found through {route}" + (f" at {the_name}" if name else ""), "url": here,
              "provenance": "api", "basis": basis}]
 
 
@@ -495,7 +486,7 @@ def _stated_task_claim(
                 "provenance": "api", "basis": "direct"}
     if system == "ieawind":
         return _task_page_claim(task, block, register, "direct")
-    return {"label": f"Stated as {_task_label(task)} by {SYSTEM_NAMES.get(system, system)}",
+    return {"label": f"Stated as {_task_label(task)} by {source_name(system, article=True)}",
             "url": registry_url(system, block, resolved), "task": task,
             "provenance": "api", "basis": "direct"}
 

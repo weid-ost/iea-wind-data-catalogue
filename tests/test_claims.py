@@ -445,6 +445,11 @@ class TestEveryRouteSpeaksToTheReader:
             ("datacite", "describe:doi", "Looked up at DataCite by its DOI"),
             ("ieawind", "publications:technical-reports", "In IEA Wind's publications, under Technical reports"),
             ("ieawind", "task-page:iea-wind.org", "On a page at iea-wind.org"),
+            # HM-11: one register names each system, access.SOURCE_LABELS; a name
+            # of several words takes "the".
+            ("wdh", "listing:wdh", "Listed by the Wind Data Hub"),
+            ("ieawind", "backfill:doi", "Looked up at iea-wind.org by its DOI"),
+            ("wdh", "query:wind", "Found by the Wind Data Hub search wind"),
         ],
     )
     def test_the_label(self, tmp_path: Path, system: str, route: str, label: str) -> None:

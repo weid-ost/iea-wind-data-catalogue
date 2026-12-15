@@ -294,11 +294,12 @@ The suite names the sources, so add yours to its lists in the same change:
 And the registers that name a source, each in the same change:
 
 - `DEFAULT_SOURCE_PRECEDENCE` in `harvest/events.py` (§2);
-- `SYSTEM_NAMES` in `harvest/claims.py`, how a claim names the source;
 - the `source_system` choices in `schema/ckan-scheming.json`, or the CKAN
   promotion refuses the records;
 - `SOURCE_LABELS` in `harvest/access.py` and in `site/src/lib/record.ts`, the
-  name a reader sees, which `tests/test_site_registers_match.py` keeps equal;
+  name a reader sees in the access basis and in every claim (a name of several
+  words takes "the" there: "Listed by the Wind Data Hub"), which
+  `tests/test_site_registers_match.py` keeps equal;
 - `AUTHORITY_LABELS` and `SYSTEM_HOSTS` in `site/src/lib/record.ts`, which an
   origin note uses to name the source and link "See it at …" (#60);
 - `vocabulary.yaml` → `hosts`, if the source holds works, so that "Published
