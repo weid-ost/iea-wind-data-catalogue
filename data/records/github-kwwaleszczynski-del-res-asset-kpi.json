@@ -10,7 +10,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-11-16T12:48:03Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.23742958\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.23742958\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-11-16T12:48:03Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
     },
     {
       "key": "first_seen",
@@ -26,11 +26,11 @@
     },
     {
       "key": "inclusion_basis",
-      "value": "cites"
+      "value": "none"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Cites 10.5281/zenodo.23742958, which the catalogue holds."
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",
