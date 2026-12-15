@@ -16,6 +16,7 @@ import copy
 import hashlib
 import json
 import logging
+from datetime import date, timedelta
 from pathlib import Path
 
 import httpx
@@ -467,6 +468,17 @@ class TestRelatedIdentifiers:
 # ---------------------------------------------------------------------------
 
 
+#: Four consecutive weeks: every DOI is due a refresh in exactly one of them (#53).
+WEEKS = [date(2026, 12, 14) + timedelta(weeks=n) for n in range(4)]
+
+
+def not_due(doi: str) -> date:
+    """A day in a week ``doi`` is not due a refresh, so a test sees only the listing."""
+    from harvest.describe import due
+
+    return next(day for day in WEEKS if not due(doi, 4, day))
+
+
 class TestOneRecordPerArtifact:
     """A Zenodo concept and its versions are one record. The queries list them as
     separate DOIs; the adapter yields the record once, described by its own
@@ -505,8 +517,22 @@ class TestOneRecordPerArtifact:
                     events_dir=events)
         adapter = self.adapter([listing("dc-06-related-identifiers")])
         adapter.events_dir = events
+        adapter.today = not_due(CONCEPT)
         assert list(adapter.harvest()) == []
         assert not any("/dois/" in url for url in adapter.client.urls)
+
+    def test_it_is_described_again_in_the_week_it_is_due(self, tmp_path: Path) -> None:
+        """#53: a record only its versions list is refreshed on the rotation, not never."""
+        from harvest.describe import DESCRIBE_ROUTE, due
+
+        events = tmp_path / "events"
+        run_adapter(self.adapter([listing("dc-06-related-identifiers")]), max_changes=5,
+                    events_dir=events)
+        adapter = self.adapter([listing("dc-06-related-identifiers")])
+        adapter.events_dir = events
+        adapter.today = next(day for day in WEEKS if due(CONCEPT, 4, day))
+        (raw,) = list(adapter.harvest())
+        assert (raw.source_id, raw.discovered_via) == (CONCEPT, [DESCRIBE_ROUTE])
 
     def test_a_new_route_to_a_version_reaches_its_record(self, tmp_path: Path) -> None:
         """x-30, through a version: the route is evidence the scope rule reads."""

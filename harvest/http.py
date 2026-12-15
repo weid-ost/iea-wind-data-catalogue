@@ -188,6 +188,11 @@ class Pacer:
         """``data/state/last-run.json -> hosts``: every host the run asked or paces."""
         return {host: self.hosts[host].as_dict() for host in sorted(self.hosts)}
 
+    def spent(self, url: str) -> bool:
+        """Has the host of ``url`` had its time for this run? A caller with a queue stops there."""
+        pace = self.hosts.get((urlsplit(url).hostname or "").lower())
+        return pace is not None and pace.spent >= pace.budget
+
     def send(self, request: httpx.Request, transport: httpx.BaseTransport) -> httpx.Response:
         host = request.url.host.lower()
         pace = self.hosts.get(host)

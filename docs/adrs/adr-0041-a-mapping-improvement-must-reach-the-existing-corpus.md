@@ -15,6 +15,20 @@ tags: [harvest, adapters, change-detection, backfill]
 
 **Accepted.**
 
+> **Amended 2026-12-15 (#53): the Zenodo backfill (§3) is generalised into the
+> describe step, and `identity_override` (§4) is gone.** Every DOI the catalogue
+> holds is now described by its authority, the registry that minted it (DataCite
+> or Crossref) and Zenodo for a Zenodo DOI, each payload mapped by that adapter's
+> own `map()` under its own `source_system` (`harvest/describe.py`, CONTRACT §3).
+> The "never re-fetches" queue of §3 becomes: a DOI that lacks the authority's
+> description is asked every run, and one already described is refreshed once
+> every four weeks, within each host's time budget. Since #52 every adapter keys
+> a Zenodo version DOI on its concept, so the authority's own mapping lands on the
+> record the catalogue holds and §4's override has nothing left to do. The "costs"
+> line that the backfill is Zenodo-only no longer holds. The route the step
+> records is `describe:doi`; `backfill:doi` stays generic for the logs that hold
+> it (ADR-0043). §2 stands unchanged.
+
 ## Context
 
 ADR-0026 makes change detection a comparison of source keys: if the upstream
@@ -146,7 +160,7 @@ merges belong to the reconciler — [[adr-0042-the-concept-doi-is-the-record]].
 
 ## Source
 
-`harvest/adapters/zenodo.py` (`MAPPING_VERSION`, `zenodo_dois_to_backfill`);
-`harvest/adapters/base.py` (`Adapter.events_dir`); `harvest/models.py`
-(`RawObservation.identity_override`); fixture `zen-13`;
+`harvest/adapters/zenodo.py` (`MAPPING_VERSION`, `describes`);
+`harvest/describe.py` (the describe step, since #53);
+`harvest/adapters/base.py` (`Adapter.events_dir`); fixtures `zen-13`, `x-36`;
 [GitHub issue #3](https://github.com/weid-ost/iea-wind-data-catalogue/issues).

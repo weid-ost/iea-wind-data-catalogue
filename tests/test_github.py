@@ -198,26 +198,49 @@ class TestGh01Canonical:
 
 
 class TestGh02ZenodoBadge:
-    """The badge is a free join key between the code and the archived release."""
+    """#53: the repository and the deposit its badge names are two records,
+    and the repository's record cites the deposit."""
 
-    def test_identity_is_the_resolved_concept_doi(self) -> None:
+    def test_the_repository_keeps_its_own_identity(self) -> None:
         fixture = fixture_by_id("gh-02-zenodo-badge")
-        assert fixture["identity_key"] == "10.5281/zenodo.15191296"
-        assert fixture["expected_slug"] == "doi-10-5281-zenodo-15191296"
-        assert fixture["source"]["doi"] == "10.5281/zenodo.15191296"
+        assert fixture["identity_key"] == "github|IEAWindSystems/windIO"
+        assert fixture["expected_slug"] == "github-ieawindsystems-windio"
+        assert "doi" not in fixture["source"] and "alias_dois" not in fixture["source"]
 
-    def test_the_version_doi_is_one_of_the_records_alias_dois(self) -> None:
-        """#52: the badge's version DOI finds the record; it is not a link to another."""
+    def test_its_record_cites_the_badges_concept_doi(self) -> None:
         fixture = fixture_by_id("gh-02-zenodo-badge")
-        assert fixture["source"]["alias_dois"] == ["10.5281/zenodo.15191297"]
-        assert "related_identifiers" not in fixture["source"] or not any(
-            item["identifier"] == "10.5281/zenodo.15191297"
-            for item in fixture["source"]["related_identifiers"]
-        )
+        assert fixture["source"]["related_identifiers"] == [
+            {"relation": "Cites", "identifier": CONCEPT_DOI, "identifier_type": "DOI"}
+        ]
 
-    def test_the_doi_is_marked_as_pattern_extracted_not_api(self) -> None:
+    def test_the_citation_is_marked_as_pattern_extracted_not_api(self) -> None:
         fixture = fixture_by_id("gh-02-zenodo-badge")
-        assert fixture["provenance"]["doi"] == {"extraction_method": "pattern"}
+        assert fixture["provenance"]["related_identifiers"] == {"extraction_method": "pattern"}
+
+    def test_two_repositories_with_one_badge_are_two_records(self) -> None:
+        """IEA-Wind-Task-32's white-paper-openLidar and wind-lidar-ontology show one
+        badge; keyed on it, they were one record that took turns between them."""
+        payload = raw_payload(fixture_by_id("gh-02-zenodo-badge"))
+        keys = set()
+        for name in ("IEA-Wind-Task-32/white-paper-openLidar", "IEA-Wind-Task-32/wind-lidar-ontology"):
+            mapped = GitHubAdapter().map(RawObservation(
+                source_system="github", source_id=name, source_key="k",
+                payload={**payload, "_resolved": {"doi": CONCEPT_DOI}},
+            ))
+            keys.add(mapped.identity_key)
+        assert keys == {"github|IEA-Wind-Task-32/white-paper-openLidar",
+                        "github|IEA-Wind-Task-32/wind-lidar-ontology"}
+
+    def test_the_describe_step_holds_the_badge_doi(self, tmp_path: Path) -> None:
+        """The deposit is described by its registry because the repository cites it."""
+        from harvest.describe import held_dois
+        from harvest.events import record_scrape
+
+        fixture = fixture_by_id("gh-02-zenodo-badge")
+        record_scrape(identity_key=fixture["identity_key"], source_system="github",
+                      source_id=fixture["source_id"], source_key=fixture["source_key"],
+                      source=fixture["source"], events_dir=tmp_path)
+        assert held_dois(tmp_path) == {CONCEPT_DOI: frozenset()}
 
     def test_the_badge_line_is_the_only_doi_source(self) -> None:
         """windIO's README also cites 10.2172/1868328. It is not the identity."""
@@ -281,7 +304,6 @@ class TestGh03StaleBadge:
         outcome = adapter._resolve_badge(envelope, "IEAWindSystems/windIO")
         assert outcome == {
             "doi": CONCEPT_DOI,
-            "version_doi": VERSION_DOI,
             "dropped_dois": [],
             "badge_candidates": [VERSION_DOI],
         }
@@ -299,7 +321,7 @@ class TestGh03StaleBadge:
         outcome = adapter._resolve_badge(
             raw_payload(fixture_by_id("gh-02-zenodo-badge")), "IEAWindSystems/windIO"
         )
-        assert (outcome["doi"], outcome["version_doi"]) == (CONCEPT_DOI, VERSION_DOI)
+        assert outcome["doi"] == CONCEPT_DOI
         assert outcome["dropped_dois"] == []
         assert not any(url.endswith(CONCEPT_DOI) for url in registry.calls)
 
@@ -514,9 +536,10 @@ class TestTheSourceKey:
     def test_the_mapping_version_was_bumped_for_it(self) -> None:
         """ADR-0041: without the bump no held record would ever be re-keyed.
 
-        3 is #30's key on what the record shows; 4 is #52's ``alias_dois``.
+        3 is #30's key on what the record shows; 4 is #52's ``alias_dois``; 5
+        keys the repository on itself and cites its badge's DOI (#53).
         """
-        assert MAPPING_VERSION == 4
+        assert MAPPING_VERSION == 5
 
     def test_it_is_stable_across_runs(self) -> None:
         assert source_key_for(self.payload()) == source_key_for(self.payload())

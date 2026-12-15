@@ -151,14 +151,28 @@ collision behaviour are in [[record-format]].
 `harvest.identity.canonical_doi` keys a Zenodo version DOI on its concept DOI,
 from the payload the observation already carries (Zenodo's `conceptdoi`, or
 DataCite's `IsVersionOf`), with no network call. So a deposit found through
-Zenodo, a DataCite query, an iea-wind.org page and a README badge is one
-record whichever DOI each of them saw, and the version DOIs are its
+Zenodo, a DataCite query and an iea-wind.org page is one record whichever DOI
+each of them saw, and the version DOIs are its
 `alias_dois`: a citation of one counts for scope ([[adr-0043-what-belongs-in-the-catalogue]]),
 a search for one finds the record, and the record page lists them as its
 Version DOIs. Dedupe's `version-pair` merge is left for other repositories' version
 pairs ([[adr-0042-the-concept-doi-is-the-record]], as amended), whose two pages
 name each other by DOI: "Listed as" on the one merged away, "Also catalogued
 as" on the one listed.
+
+**Every DOI is described by its authority (#53).** Whichever source found a
+DOI, its description comes from the registry that minted it (DataCite or
+Crossref) and, for a Zenodo DOI, from Zenodo too: each payload mapped by that
+adapter's own `map()` and filed under its own `source_system`
+(`harvest/describe.py`). The describing adapters run last in a run, so a DOI an
+iea-wind.org page or a README badge named this run is described this run; one
+lacking its authority's description is asked every run, and the rest are
+refreshed once every four weeks within each host's time budget. An iea-wind.org
+page contributes only what it states (the Task, its link, the row's title and
+year), at the lowest precedence. A GitHub repository keeps its own identity
+whatever its README badge says: the repository and the deposit the badge names
+are two artifacts and two records, and the repository's record `Cites` the
+deposit (`harvest/CONTRACT.md` §4).
 
 ---
 

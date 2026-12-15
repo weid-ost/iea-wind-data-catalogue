@@ -424,21 +424,52 @@ Any code change, a bump included, also discards the conditional-GET state
 every page in full, rather than serving unchanged pages from what the old code
 kept.
 
-### The backfill phase (ADR-0041)
+### The describe step (#53, ADR-0041 as amended)
 
-An adapter may fetch records the catalogue already knows about from another
-source. `run_adapter` sets `adapter.events_dir` before calling `harvest()`, and
-it is **`None` for a directly-constructed adapter** — a `map()` unit test, a
-fixture replay. An adapter must treat `None` as "I have not been told what the
-catalogue holds" and skip its backfill entirely, rather than reaching for the
-default directory and reading the live repository from inside a test.
+Every DOI the catalogue holds is described by its authority: the registry that
+minted it, DataCite or Crossref, and a Zenodo DOI by Zenodo as well, which
+states what DataCite's copy of a deposit does not (access, resource subtype).
+Whichever source found the DOI, the description is that authority's own
+payload, mapped by that adapter's own `map()` and filed under its own
+`source_system`, through the same change detection as everything else. Nobody
+re-maps another source's payload. `harvest/describe.py`; fixture `x-36`.
+
+* **Which DOIs.** Every record keyed on a DOI, and every DOI a GitHub record's
+  latest scrape cites from its README badge (§4).
+* **Which authority.** Zenodo describes `10.5281/zenodo.<n>` DOIs
+  (`/api/records/<n>`, which answers for a concept with its latest version).
+  DataCite and Crossref each describe the DOIs the other has not described: a
+  DOI neither has is asked of DataCite first, which answers 404 for a Crossref
+  DOI and says nothing, then of Crossref. Each adapter's `describes(doi,
+  described_by)` states its rule.
+* **Where and when in a run.** At the end of each describing adapter's
+  `harvest()`, after its own routes, for the DOIs those routes did not read this
+  run. `harvest.cli.run_order` runs the describing sources (DataCite, Crossref,
+  Zenodo, in that order) after every other, so a DOI found this run is described
+  this run.
+* **How often.** A DOI that lacks this authority's description is asked every
+  run, first. One already described is **refreshed once every four weeks**
+  (`describe_refresh_weeks` in `sources.yaml`, default 4), in the week its hash
+  picks, so each source's refreshes spread evenly over the period with no state
+  to keep. Before each request the step checks the host's time budget (§2,
+  #46); when it is spent the step stops, notes in `unread` how many DOIs wait,
+  and the next run takes them first.
+* **The route** is `describe:doi`, declared generic (ADR-0043): asking a
+  registry about a DOI says nothing about why the work is IEA Wind's. Logs
+  written before #53 hold its old name, `backfill:doi`, generic too.
+
+`run_adapter` sets `adapter.events_dir` before calling `harvest()`, and it is
+**`None` for a directly-constructed adapter** — a `map()` unit test, a fixture
+replay. The step treats `None` as "I have not been told what the catalogue
+holds" and does nothing, rather than reaching for the default directory and
+reading the live repository from inside a test.
 
 ### The discovery route (ADR-0043)
 
 Every observation an adapter yields carries `discovered_via`: why this record
 was fetched, as `"<kind>:<value>"` — `community:iea_wind_task_43`,
 `org:IEAWindSystems`, `topic:wind-energy`, `query:iea-wind-task-by-title`,
-`task-page:task-43`, `backfill:doi`.
+`task-page:task-43`, `describe:doi`.
 
 It is set on the **raw** observation, in `harvest()`, which is the only place
 that knows it; `run_adapter` carries it onto the event, so `map()` stays pure
@@ -450,8 +481,8 @@ attribution — an IEA Wind community, organisation, Task page, or a query that
 names IEA Wind — and a record reached through one is in scope by that fact
 alone. `sources.yaml` lists the exceptions per source under `generic_routes`:
 today `topic:wind-energy` (GitHub), `query:no-match` (OSTI's answer when asked
-about one record) and `backfill:doi` (Zenodo asked about a DOI the catalogue
-already holds, fixture `x-33`). A record found only those ways has to earn its
+about one record) and `describe:doi` (an authority asked about a DOI the
+catalogue already holds; `backfill:doi`, its name before #53, fixture `x-33`). A record found only those ways has to earn its
 place by citing, or being cited by, something already in the catalogue.
 
 **A new discovery route needs a decision, not just code.** If it is not an IEA
@@ -476,14 +507,12 @@ is evidence rather than inference. A record matching none is recorded as
 `query:no-match`, declared generic. `unassessed` must be zero in a healthy
 catalogue, and a test asserts it.
 
-A backfilled observation sets `RawObservation.identity_override`, and `map()`
-must honour it: the artifact is enriched under the identity the catalogue
-already lists it by, never re-keyed to the one this payload would produce.
-Re-keying mints a second record for one artifact. Collapsing two identities is a
-**merge**, and merges belong to the reconciler (§9a, ADR-0042). `map()` stays
-pure either way. Fixture `zen-13`. Since #52 the identity the backfill is asked
-about is already canonical (§4): a Zenodo deposit is keyed on its concept DOI
-whichever source found it first, so the enrichment lands on the one record.
+A description needs no identity of its own to land on the right record: since
+#52 every adapter keys a DOI on its canonical form (§4), so the authority's own
+`map()` gives the identity the catalogue already holds. (Until #53 a Zenodo-only
+backfill carried that identity in `RawObservation.identity_override`; the field
+is gone.) Collapsing two identities is a **merge**, and merges belong to the
+reconciler (§9a, ADR-0042). Fixture `zen-13`.
 
 ---
 
@@ -519,8 +548,8 @@ canonical = canonical_doi(doi, payload)   # -> CanonicalDoi(doi, aliases)
 Zenodo mints a DOI per deposited version and a concept DOI that resolves to the
 latest. Every adapter that keys on a DOI runs it through `canonical_doi()`
 **before** `identity_key()`, so a version DOI is keyed on its concept whichever
-source found it — Zenodo, a DataCite query, an iea-wind.org page, a README
-badge. The concept comes from the payload the observation already carries, and
+source found it — Zenodo, a DataCite query, an iea-wind.org page. The concept
+comes from the payload the observation already carries, and
 nothing else: Zenodo's `conceptdoi`, or exactly one Zenodo `IsVersionOf` in a
 DataCite record. **No network call**, so `map()` stays pure. A DOI whose
 payload says nothing about versions is its own identity; so is another
@@ -533,9 +562,37 @@ when that was a version, and the concept's `HasVersion` targets — sorted by
 (§5). **One observation per canonical identity per run**: an adapter that meets
 a concept and its version, or two versions, folds them into one, or the two
 would take turns replacing that source's block. DataCite fetches the concept's
-own record when its queries list only versions (`dc-10`); iea-wind.org describes
-the record by the concept's resolution when a page cites it, else the newest
+own record when its queries list only versions (`dc-10`); iea-wind.org keys the
+record on the concept's resolution when a page cites it, else the newest
 version's (`iea-19`). Fixture `x-35`.
+
+### A repository and the DOI its README badge names (#53)
+
+A GitHub repository is always keyed `github|<owner>/<repo>`, whatever its README
+shows. A Zenodo badge names a deposited snapshot of the repository: another
+artifact, with its own DOI, its own landing page, its own licence and access,
+and its own registry record. They are **two records joined by a relation**: the
+repository's record states `Cites` the badge's concept DOI (a badge says "cite
+this as"), and the deposit's own registry record usually states
+`IsSupplementTo` the repository. "One artifact, one record" holds both ways:
+keyed on the badge, two repositories showing one badge were one record that took
+turns as its GitHub block, and a repository that gained a badge left its earlier
+log behind (#44). `Cites` is not a sameness relation, so dedupe never merges the
+two (§9a), and the deposit is in scope by being cited by the repository
+(ADR-0043). The describe step holds every badge DOI, so its registry and Zenodo
+describe the deposit. Fixtures `gh-02`, `gh-03`; the existing logs were moved by
+`scripts/migrate_badge_dois.py`.
+
+### What an iea-wind.org page contributes (#53)
+
+Only what the page states: the Task (`iea_task`), the page link
+(`source_urls`), and, from the Task table row beside the DOI, the row's title
+and year, when the row's title is the same work as the DOI's registered title
+(`harvest.tasktables.same_work`; a row can sit beside another work's DOI,
+`iea-18`). Its precedence is the lowest, so the registry's and the repository's
+values win wherever they also speak; its Task always counts, because `iea_task`
+is set-valued. Everything else on the record comes from the DOI's authority, in
+the describe step. Fixtures `iea-01`, `x-36`.
 
 ### Slugs
 

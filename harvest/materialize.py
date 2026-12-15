@@ -140,9 +140,11 @@ def build_extras(
     license_raw = effective.get("license_raw")
     _, mapped = map_license(license_raw) if license_raw else (None, True)
 
+    # The landing page the best-placed source states leads, so `source_url` is
+    # the work's own page, never a Task page that cites it (#53).
     source_urls = list(effective.get("source_urls") or [])
-    if effective.get("url") and effective["url"] not in source_urls:
-        source_urls = [effective["url"], *source_urls]
+    if effective.get("url"):
+        source_urls = [effective["url"], *(url for url in source_urls if url != effective["url"])]
 
     resource_kind, resource_type, resource_type_method = derive_resource_type(
         effective, resolved.source_systems or [], (inclusion or ("none", ""))[0]

@@ -1,19 +1,18 @@
 {
   "fixture_id": "gh-02-zenodo-badge",
   "fixture_kind": "source_namespace",
-  "case": "README Zenodo badge: the free join key between the code and the archived release",
-  "note": "Captured live 2026-08-31. The badge carries the VERSION doi 10.5281/zenodo.15191297; DataCite declares it IsVersionOf 10.5281/zenodo.15191296, so the CONCEPT doi becomes the identity and the version doi is kept as a HasVersion related identifier. That is what makes the record dedup against the Zenodo one.",
+  "case": "README Zenodo badge: the repository's record cites the deposit the badge names, and the deposit is a record of its own (#53)",
+  "note": "Captured live 2026-08-31. The badge carries the VERSION doi 10.5281/zenodo.15191297; DataCite declares it IsVersionOf 10.5281/zenodo.15191296, so the record cites the CONCEPT doi. The repository keeps its own identity (github|IEAWindSystems/windIO): a repository and a deposited snapshot are two artifacts. The describe step has DataCite and Zenodo describe the deposit under its own DOI.",
   "raw": "raw/gh-02-zenodo-badge.json",
-  "identity_key": "10.5281/zenodo.15191296",
-  "expected_slug": "doi-10-5281-zenodo-15191296",
+  "identity_key": "github|IEAWindSystems/windIO",
+  "expected_slug": "github-ieawindsystems-windio",
   "source_system": "github",
   "source_id": "IEAWindSystems/windIO",
-  "source_key": "2.1.1:0df51146cf8562b57388c9a38ebf86396600aee5:429ee593feb12ce9~m4",
+  "source_key": "2.1.1:0df51146cf8562b57388c9a38ebf86396600aee5:429ee593feb12ce9~m5",
   "expected_included": true,
   "source": {
     "title": "IEAWindSystems/windIO",
     "notes": "windIO is a data format for inputs and outputs to wind energy system computational models.",
-    "doi": "10.5281/zenodo.15191296",
     "url": "https://github.com/IEAWindSystems/windIO",
     "source_urls": [
       "https://github.com/IEAWindSystems/windIO"
@@ -39,9 +38,12 @@
         "format": "release"
       }
     ],
-    "related_identifiers": [],
-    "alias_dois": [
-      "10.5281/zenodo.15191297"
+    "related_identifiers": [
+      {
+        "relation": "Cites",
+        "identifier": "10.5281/zenodo.15191296",
+        "identifier_type": "DOI"
+      }
     ],
     "iea_task": [
       "task-37"
@@ -61,9 +63,6 @@
     }
   },
   "provenance": {
-    "doi": {
-      "extraction_method": "pattern"
-    },
     "iea_task": {
       "extraction_method": "pattern"
     },
@@ -75,6 +74,9 @@
     },
     "published_date": {
       "extraction_method": "api"
+    },
+    "related_identifiers": {
+      "extraction_method": "pattern"
     },
     "resource_kind": {
       "extraction_method": "pattern"
