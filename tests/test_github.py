@@ -1378,17 +1378,28 @@ class TestTheRecordItPromotes:
 
 class TestConfiguration:
     def test_the_configured_orgs_are_the_ones_that_exist(self) -> None:
-        """`IEAWindTask43` does not exist; Task 43's org is `IEA-Task-43`."""
-        logins = {
-            org["login"] for org in config.load_sources()["github"]["orgs"]
+        """Checked live on 2026-12-15 (#31). `IEAWindTask43` never existed, and
+        `IEA-Task-43` answers 404: it was renamed `iea-wind-digitalisation`."""
+        tasks = {
+            org["login"]: org["iea_task"] for org in config.load_sources()["github"]["orgs"]
         }
-        assert logins == {
-            "IEAWindSystems",
-            "IEA-Task-43",
-            "IEAWindTask37",
-            "IEAWindTask52",
-            "IEA-Wind-Task-32",
+        assert tasks == {
+            "IEAWindSystems": ["task-37"],
+            "iea-wind-digitalisation": ["task-66"],
+            "IEAWindTask37": ["task-37"],
+            "IEAWindTask52": ["task-52"],
+            "IEA-Wind-Task-32": ["task-32"],
+            "IEAWindTask49": ["task-49"],
+            "IEAWind-Task19": ["task-54"],
+            "IEAWindTask50": ["task-50"],
+            "IEAWindTask44": ["task-44"],
+            "IEAWindTask48": ["task-48"],
         }
+
+    def test_every_configured_task_is_in_the_register(self) -> None:
+        known = config.group_names()
+        for org in config.load_sources()["github"]["orgs"]:
+            assert set(org["iea_task"]) <= known, org
 
     def test_the_source_key_string_matches_the_adapter(self) -> None:
         declared = config.load_sources()["github"]["source_key"]
@@ -1424,3 +1435,48 @@ class TestReadmeDecoding:
 
     def test_undecodable_content_costs_the_badge_not_the_record(self) -> None:
         assert readme_text({"readme": {"content": "!!!not base64!!!"}}) == ""
+
+
+class TestTheRenamedOrg:
+    """#31: `IEA-Task-43` became `iea-wind-digitalisation`, Task 66's org."""
+
+    def test_a_repository_keeps_its_identity_and_both_tasks(self, events_dir: Path) -> None:
+        """The org is read under its new login, as Task 66's. A repository it
+        held as `IEA-Task-43` keeps its first-seen identity (gh-07) and, through
+        the org's `renamed_from`, its Task 43 attribution: a scrape replaces
+        the source block, so the org's Task alone would drop Task 43."""
+        from harvest.events import resolve
+
+        before = copy.deepcopy(raw_payload(fixture_by_id("gh-01-canonical")))
+        old_path = before["repository"]["full_name"]
+        assert old_path.startswith("IEA-Task-43/")
+        after = copy.deepcopy(before)
+        new_path = "iea-wind-digitalisation/" + old_path.split("/", 1)[1]
+        after["repository"]["full_name"] = new_path
+        after["repository"]["html_url"] = f"https://github.com/{new_path}"
+
+        run_adapter(_github_adapter(_fake_github({old_path: before}), events_dir),
+                    max_changes=5, events_dir=events_dir)
+        renamed = config.load_sources()["github"]["orgs"][1]
+        assert renamed["login"] == "iea-wind-digitalisation"
+        adapter = _github_adapter(_fake_github({new_path: after}, org="iea-wind-digitalisation"),
+                                  events_dir, orgs=[renamed])
+        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        assert result.unread == []
+        identity = f"github|{old_path}"
+        assert [event.source_id for event in read_events(identity, events_dir)] == [old_path] * 2
+        resolved = resolve(identity, events_dir=events_dir)
+        assert set(resolved.source["iea_task"]) == {"task-43", "task-66"}
+        assert set(resolved.discovered_via) == {"org:IEA-Task-43", "org:iea-wind-digitalisation"}
+
+    def test_a_repository_first_seen_under_the_new_login_is_task_66_only(
+        self, events_dir: Path
+    ) -> None:
+        payload = copy.deepcopy(raw_payload(fixture_by_id("gh-01-canonical")))
+        path = "iea-wind-digitalisation/wind-energy-system-ontology"
+        payload["repository"].update(full_name=path, id=1454576104,
+                                     html_url=f"https://github.com/{path}")
+        adapter = _github_adapter(_fake_github({path: payload}, org="iea-wind-digitalisation"),
+                                  events_dir, orgs=[config.load_sources()["github"]["orgs"][1]])
+        observations = list(adapter.harvest())
+        assert [raw.payload["_resolved"]["iea_task"] for raw in observations] == [["task-66"]]

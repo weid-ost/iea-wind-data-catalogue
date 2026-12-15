@@ -60,6 +60,7 @@ groups:
     url: "https://iea-wind.org/task43/"
     state: active
     zenodo_community: "iea_wind_task_43"
+    # Renamed iea-wind-digitalisation in December 2026, now Task 66's org.
     github_orgs: ["IEA-Task-43"]
     aliases: ["task 43", "digitalization", "digitalisation", "wind energy digitalization"]
 
@@ -202,6 +203,8 @@ groups:
     # output stays Task 43's.
     url: "https://iea-wind.org/task66/"
     state: active
+    zenodo_community: "ieawind-digitalisation"
+    github_orgs: ["iea-wind-digitalisation"]
     aliases: ["task 66"]
 
   # --- completed tasks, retained for attribution of historical output ------

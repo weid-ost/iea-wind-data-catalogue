@@ -296,20 +296,28 @@ sources:
     # follows it spends from the same allowance. At the reserve the read stops
     # cleanly and the next run picks up (fixture gh-13).
     rate_limit_reserve: 100
-    # Re-verified live on 2026-08-31 against GET /orgs/<login>: every login
-    # below returned 200. `IEAWindTask43` and `IEAWindTask32` do NOT exist —
-    # Task 43's org is `IEA-Task-43`. Never guess an org name from a task
+    # Re-verified live on 2026-12-15 against GET /orgs/<login>: every login
+    # below returned 200. `IEAWindTask43` and `IEAWindTask32` do NOT exist, and
+    # Task 19's org is `IEAWind-Task19`. Never guess an org name from a task
     # number, exactly as with the iea-wind.org task slugs.
     orgs:
       - login: "IEAWindSystems"                  # verified: 12 public repos
         title: "IEA Wind Systems"
         iea_task: ["task-37"]
-      # 404 since 2026-12: renamed iea-wind-digitalisation, "IEA Wind Task 66
-      # Digitalisation" (8 public repos). Every run reports it until the login
-      # and its iea_task are decided here.
-      - login: "IEA-Task-43"
-        title: "IEA Wind Digitalization (Task 43)"
-        iea_task: ["task-43"]
+      # Task 43's org was `IEA-Task-43`, which answers 404 since 2026-12: it was
+      # renamed, and its profile now reads "IEA Wind Task 66 Digitalisation"
+      # (10 public repos on 2026-12-15). Task 66 is Task 43's follow-up, so what
+      # the org publishes now is attributed to Task 66 (#31). A repository the
+      # catalogue first saw under IEA-Task-43 keeps its first-seen identity
+      # (fixture gh-07) and, through `renamed_from`, its Task 43 attribution:
+      # each scrape replaces the source block, so the org's Task alone would
+      # take Task 43 off it at the next read.
+      - login: "iea-wind-digitalisation"
+        title: "IEA Wind Task 66 Digitalisation"
+        iea_task: ["task-66"]
+        renamed_from:
+          login: "IEA-Task-43"
+          iea_task: ["task-43"]
       - login: "IEAWindTask37"                   # verified: 1 public repo
         title: "IEA Wind Task 37"
         iea_task: ["task-37"]
@@ -319,6 +327,25 @@ sources:
       - login: "IEA-Wind-Task-32"                # verified: 13 public repos
         title: "IEA Wind Task 32 - Wind Lidar"
         iea_task: ["task-32"]
+      # Added 2026-12-15 (#31), from the Task software inventory and GitHub's
+      # own search for IEA Wind organisations. Each one's profile, or a README
+      # in it, names the Task, checked live that day.
+      - login: "IEAWindTask49"                   # profile "IEA Wind Task 49": 6 public repos
+        title: "IEA Wind Task 49"
+        iea_task: ["task-49"]
+      - login: "IEAWind-Task19"                  # profile "IEA Wind Task 19": 1 public repo
+        title: "IEA Wind Task 19"
+        # Task 19, Wind Energy in Cold Climates, became Task 54 (groups.yaml).
+        iea_task: ["task-54"]
+      - login: "IEAWindTask50"                   # README "benchmarking efforts for IEA Wind Task 50": 2 public repos
+        title: "IEA Wind Task 50"
+        iea_task: ["task-50"]
+      - login: "IEAWindTask44"                   # README "Website for IEA Wind Task 44": 2 public repos, one a fork
+        title: "IEA Wind Task 44"
+        iea_task: ["task-44"]
+      - login: "IEAWindTask48"                   # profile "IEA Wind Task 48": 2 public repos, both forks today
+        title: "IEA Wind Task 48"
+        iea_task: ["task-48"]
     # Repositories named by path. Fetched through GET /repos/<owner>/<name>,
     # which follows GitHub's rename/transfer 301 (fixture gh-07), and the home
     # for task code living in an individual's account (fixture gh-08).
