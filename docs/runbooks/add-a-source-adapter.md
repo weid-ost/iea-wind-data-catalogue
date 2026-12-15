@@ -11,7 +11,7 @@ last_executed: 2026-12-15
 # Runbook — add a source adapter
 
 **Goal:** a new source harvested, mapped, fixtured and reported, without
-breaking the other six.
+breaking the other seven.
 **Prerequisites:** [[local-dev-setup]] done; read `harvest/CONTRACT.md` §§2–4
 first — it is the interface document and it wins over this page.
 **Governed by:** [[adr-0026-change-detection-by-source-key]],
@@ -36,8 +36,9 @@ first — it is the interface document and it wins over this page.
    something** — including `pushed_at`, a star count or a `retrieved_at`
    timestamp turns append-on-change into append-always and defeats the design.
 4. **The identity rule.** DOI if there is one, put through
-   `harvest.identity.canonical_doi(doi, payload)` first, so that a Zenodo
-   version DOI is keyed on its concept DOI (`harvest/CONTRACT.md` §4); else
+   `harvest.identity.canonical_doi(doi, payload)` first, so that a version DOI
+   is keyed on its concept DOI wherever its registry names the concept,
+   whichever repository minted it (`harvest/CONTRACT.md` §4, #52, #63); else
    `source_system|source_id`; else the fragile title-hash, used knowingly. See
    [[record-format]] §1.
 5. **The discovery routes, and whether each one is an IEA Wind attribution.**
@@ -49,6 +50,10 @@ first — it is the interface document and it wins over this page.
    citing or being cited by something already in the catalogue
    ([[adr-0043-what-belongs-in-the-catalogue]]). Getting this wrong is how a
    company API directory and a wind-farm video game ended up in the catalogue.
+   Every query route also needs a `route_labels` entry in `sources.yaml`, the
+   reader's words for it ("Its DataCite record names IEA Wind"), which the
+   record page and the Not included page show; `tests/test_claims.py` holds
+   every query and retired route to having one (#60).
 
 ## 2. Register the source
 
@@ -65,7 +70,10 @@ Add a block to `sources.yaml`:
 ```
 
 `precedence` places the source in the composition order: DataCite 10, Crossref
-20, Zenodo 30, OSTI 40, WDH 50, GitHub 60, `ieawind` 90. Lower wins for scalars;
+20, Zenodo 30, OSTI 40, arXiv 45, WDH 50, GitHub 60, `ieawind` 90.
+`DEFAULT_SOURCE_PRECEDENCE` in `harvest/events.py` is the fallback when a
+caller passes no `sources.yaml`, and must name every source
+(`tests/test_registers.py`). Lower wins for scalars;
 set-valued fields union across all of them regardless.
 
 ## 3. Write the adapter
@@ -182,6 +190,17 @@ class MySourceAdapter(Adapter):
 - **Metadata and links only. Never mirror a file.**
 - If you open your own client, implement `close()` — `run_adapter` always calls
   it, including on failure.
+- **If the source is an authority for some DOIs** (it minted them, or it holds
+  the work and states what the registry's copy does not), give the adapter a
+  static `describes(doi, described_by) -> bool` and end `harvest()` with
+  `harvest.describe.describe(...)`, or `describe_in_batches(...)` when the API
+  answers many DOIs in one request (arXiv's does). That is the describe step
+  (#53): every DOI the catalogue holds that the rule picks is described by its
+  authority, newest gaps first, the rest on a rotation. An adapter with a
+  `describes` rule runs after every other (`harvest.cli.run_order`), so a DOI
+  found this run is described this run. Read `harvest/describe.py` and
+  `harvest/CONTRACT.md` §3 first; an adapter with no route of its own, like
+  arXiv, only describes.
 
 ### `map(raw)` — interpret one payload
 
@@ -200,6 +219,11 @@ fixture tests call, and purity is the only reason they run offline. If you need
   register does not recognise is `notspecified` + `license_mapped: false`,
   listed in the run report's `unmapped_licenses`. Never a guess. Never infer
   an open licence.**
+- match Task names in free text. A Task a title, keyword, publisher or
+  description names is read at materialise time by `harvest.claims`, for every
+  source alike (#59, #66). `map()` states `iea_task` only where the source
+  states membership: a Zenodo community, a GitHub organisation, an
+  iea-wind.org Task page.
 
 ### Failing
 
@@ -217,7 +241,7 @@ kept.
 `run_adapter` catches `SourceUnreachable` (→ `reachable: false`),
 `NotImplementedError` (→ `implemented: false`) and **every other exception**
 (→ `reachable: false` with the exception text), records it in the
-`SourceResult`, and lets the other six sources finish. A `map()` that throws on
+`SourceResult`, and lets the other sources finish. A `map()` that throws on
 one record loses that record, not the source.
 
 ## 4. Ship the fixtures — this is not optional
@@ -260,14 +284,27 @@ The suite names the sources, so add yours to its lists in the same change:
   it names and validates every fixture in them generically, so a malformed one
   fails immediately. Until your source is there, its fixtures are not walked,
   and their catalogue rows fail as rows without a fixture;
-- `SEVEN` in `tests/test_registers.py` and `SEVEN_SOURCES` in
-  `tests/conftest.py`, which `sources.yaml` and the run report are checked
-  against;
+- `EVERY_SOURCE` in `tests/test_registers.py` and in `tests/conftest.py`,
+  which `sources.yaml`, `DEFAULT_SOURCE_PRECEDENCE` and the run report are
+  checked against.
+
+And the registers that name a source, each in the same change:
+
+- `DEFAULT_SOURCE_PRECEDENCE` in `harvest/events.py` (§2);
+- `SYSTEM_NAMES` in `harvest/claims.py`, how a claim names the source;
+- the `source_system` choices in `schema/ckan-scheming.json`, or the CKAN
+  promotion refuses the records;
 - `SOURCE_LABELS` in `harvest/access.py` and in `site/src/lib/record.ts`, the
   name a reader sees, which `tests/test_site_registers_match.py` keeps equal;
+- `AUTHORITY_LABELS` and `SYSTEM_HOSTS` in `site/src/lib/record.ts`, which an
+  origin note uses to name the source and link "See it at …" (#60);
+- `vocabulary.yaml` → `hosts`, if the source holds works, so that "Published
+  at" names it rather than showing its hostname (#61);
 - `REPOSITORIES` in `harvest/access.py`, only if the source holds works and
   states their access conditions: otherwise its statement is never read
-  ([[record-format]] §4.6).
+  ([[record-format]] §4.6); and `SERVES_FILES` there if its records list the
+  work's files with links, which then state the work open (#65), and
+  `HOLDS_NO_COPY` if it writes a status only because it holds no copy.
 
 Then add your own parametrised test:
 
@@ -340,8 +377,12 @@ your source key includes something that churns — go back to §1.3.
       `SourceUnreachable` only when nothing could be read, and lists any
       other failure in `self.unread`
 - [ ] DOIs through `canonical_doi()` before `identity_key()`
-- [ ] the source added to `SOURCE_DIRS`, `SEVEN`, `SEVEN_SOURCES` and both
-      `SOURCE_LABELS` (§4), and to `REPOSITORIES` if it states access
+- [ ] the source added to `SOURCE_DIRS`, both `EVERY_SOURCE`s and every
+      register §4 lists, and to `REPOSITORIES` (and `SERVES_FILES`) if it
+      states access
+- [ ] a `route_labels` entry in `sources.yaml` for every query route
+- [ ] a `describes` rule and the describe step, if it is an authority for some
+      DOIs
 - [ ] `map()` is pure — no network, no clock, no filesystem
 - [ ] identity rule documented in the class docstring
 - [ ] fixtures for the canonical case and every edge case listed for the source
@@ -354,7 +395,9 @@ your source key includes something that churns — go back to §1.3.
 
 **Last executed:** 2026-12-15 — checked against the code: `harvest()` takes no
 cap, the suite's source lists, `canonical_doi()`, the licence rule, the
-`unread` rule and the `--dry-run` caveat are as described. The sample adapter
+`unread` rule and the `--dry-run` caveat are as described. Checked again after
+wave C merged: the registers arXiv had to join (#65), the describe step (#53),
+route labels (#60), hosts (#61) and the Task rule (#59, #66) are listed. The sample adapter
 was run against a fake listing whose third page fails: 200 observations,
 `unread: ['query:iea-wind page 3: HTTP 503']`, source key `3~m1`, a DOI'd
 record keyed on its DOI and one without keyed `mysource|150`. No new adapter

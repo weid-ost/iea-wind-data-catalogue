@@ -16,14 +16,14 @@ from harvest import config
 from harvest.ckan_compat import NAME_RE
 from harvest.events import DEFAULT_SOURCE_PRECEDENCE
 
-SEVEN = {"zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh", "arxiv"}
+EVERY_SOURCE = {"zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh", "arxiv"}
 
 
 class TestSources:
     def test_all_seven_sources_are_present(self) -> None:
-        assert set(config.load_sources()) == SEVEN
+        assert set(config.load_sources()) == EVERY_SOURCE
 
-    @pytest.mark.parametrize("name", sorted(SEVEN))
+    @pytest.mark.parametrize("name", sorted(EVERY_SOURCE))
     def test_every_source_declares_the_required_fields(self, name: str) -> None:
         entry = config.load_sources()[name]
         assert isinstance(entry["enabled"], bool)
@@ -41,7 +41,7 @@ class TestSources:
         assert sources["zenodo"]["precedence"] < sources["ieawind"]["precedence"]
 
     def test_the_builtin_fallback_precedence_covers_every_source(self) -> None:
-        assert set(DEFAULT_SOURCE_PRECEDENCE) == SEVEN
+        assert set(DEFAULT_SOURCE_PRECEDENCE) == EVERY_SOURCE
 
     def test_zenodo_communities_are_real_slugs(self) -> None:
         """Verified live on 2026-08-31 — see the comment in sources.yaml."""

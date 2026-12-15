@@ -70,6 +70,7 @@ must be replaced in the list, not silently skipped.
 |---|---|
 | `/` | the catalogue: its status card in whatever state the committed report gives it, the search box, the filter sidebar and the whole server-rendered record set on one page. It is the page a screen-reader user lives on, and the no-JavaScript path |
 | `/about/` | how it works, the Definitions, and the status section the status card links to (`#status`) |
+| `/not-included/` | every record found but not listed: the yield table per route, and the search island over the page's own facets (reason, route), each card with its routes and reason (#39) |
 | `/record/doi-10-2172-2447928/` | the rich one (OSTI): seven tags, a task group, a resource, two related identifiers, a 3,200-character abstract, a very long author list — the widest set of surfaces any real record lights up |
 | `/record/doi-10-2314-kxp-1790028361/` | the sparse one (DataCite): no abstract, no resources, one tag and one author — and a stated licence (`Open Access`) that is not in the licence table, so it also renders the unrecognised-licence panel. Its title names Task 28, so it now carries that Task's chip and group |
 | `/record/doi-10-5281-zenodo-20847799/` | the task-attributed one (Zenodo): task chip, group, resource and related identifier together |

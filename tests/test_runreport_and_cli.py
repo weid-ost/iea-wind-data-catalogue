@@ -27,7 +27,7 @@ from harvest.runreport import (
     read_state,
 )
 
-from conftest import SEVEN_SOURCES, stub_sources
+from conftest import EVERY_SOURCE, stub_sources
 
 #: A source name deliberately absent from ``sources.yaml``. Used only if every
 #: adapter has been implemented, so that a CLI test narrowed to "the sources
@@ -340,7 +340,7 @@ class TestCli:
         stubs = set(stub_sources())
         assert main(["--root", str(repo), "run", "--max-changes", "5"]) == 0
         payload = read_run_report(root=repo)
-        assert set(payload["sources"]) == set(SEVEN_SOURCES)
+        assert set(payload["sources"]) == set(EVERY_SOURCE)
         for name, source in payload["sources"].items():
             assert source["implemented"] is (name not in stubs), name
             if name == "arxiv":

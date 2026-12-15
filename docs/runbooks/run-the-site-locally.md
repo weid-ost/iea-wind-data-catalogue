@@ -82,7 +82,8 @@ started it, which is the wrong lifecycle for the a11y gate to drive.
 |---|---|
 | `/` | the status card from `data/state/last-run.json`: `finished_at`, the pending backlog, each source a run had read and the latest could not, with the date it was last read, and each read in part. Past 45 days the card says how many, by your browser's clock. Below it, the catalogue itself: the search box, the filters and every listed record, newest first (filtering and pagination need JavaScript; without it the whole list shows) |
 | `/record/<slug>/` | a canonical record: what it is, why it's here, where it is, an origin note on every value, JSON-LD |
-| `/about/` | how it works, the Definitions from `vocabulary.yaml`, and the status table the card links to (`#status`) |
+| `/about/` | the five steps of how it works, the Definitions from `vocabulary.yaml`, and the status table the card links to (`#status`) |
+| `/not-included/` | every record the harvest found and does not list, how it was found and why it is not listed, with a yield table per route (#39) |
 | `/dev/components` | **the gallery** — every component in every fixture state |
 | `/catalog.jsonld`, `/sitemap.xml` | the machine-readable exports |
 
@@ -123,12 +124,14 @@ of the system.
   `role="status"`, at the top of `<main>`. **Keep the page and the URL.**
 - `extras.curator_notes` → rendered *beside* the value they annotate, with the
   upstream value still shown verbatim. Both truths on the page (`x-10`).
-- `extras.access_status` → availability badge, labelled from `vocabulary.yaml`
-  (`unknown` reads "Not stated"), with `extras.access_basis` under the value and
-  in the badge's tooltip (#55). Never imply a download that requires an account
-  or is embargoed.
-- `extras.source_urls` → "view at source" links, one per contributing system.
-- `extras.iea_task` → task chips, display names resolved from `groups.yaml`.
+- `extras.access_status` → the Availability row, labelled from
+  `vocabulary.yaml` (`unknown` reads "Not stated"), with `extras.access_basis`
+  as its origin note, and the availability badge on a card (#55). Never imply a
+  download that requires an account or is embargoed.
+- `extras.published_at` → the "Published at" row that opens "Where it is":
+  each host that holds the work, by name, linked to it there (#61).
+- `extras.iea_task` → "Why it's here": one chip per Task, display names
+  resolved from `groups.yaml`, each followed by its claims as links (#10).
 - Record URLs are `/record/<slug>/` where `<slug>` is `package.name` — stable
   across a retitle.
 - schema.org JSON-LD on every record page, present in the **built HTML**, not
@@ -138,12 +141,15 @@ of the system.
 **Search**
 
 - The filters on `/` are built by `src/lib/facets.ts`: **task, type (grouped
-  by kind), year, licence, source, institution, availability**
+  by kind), year, licence, Published at (`host=`), institution, availability**
   ([[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]] as amended by
   #57). `<search-island>` applies them in the browser to the record set
   embedded in the page, from `data-*` attributes on each listed record; there
   is no index. A facet with no values is not rendered. A record shows one Type
   chip and one Type row.
+- `/not-included/` uses the same island with facets of its own, "Why not
+  listed" (`reason=`) and "Route" (`route=`), which the page passes in
+  (`data-facets`, `data-multi`; #39).
 
 **The gallery**
 
