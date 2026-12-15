@@ -81,7 +81,7 @@ started it, which is the wrong lifecycle for the a11y gate to drive.
 | URL | Why |
 |---|---|
 | `/` | the status card from `data/state/last-run.json`: `finished_at`, the pending backlog, each source a run had read and the latest could not, with the date it was last read, and each read in part. Past 45 days the card says how many, by your browser's clock. Below it, the catalogue itself: the search box, the filters and every listed record, newest first (filtering and pagination need JavaScript; without it the whole list shows) |
-| `/record/<slug>/` | a canonical record: provenance badges, task chips, source links, JSON-LD |
+| `/record/<slug>/` | a canonical record: what it is, why it's here, where it is, an origin note on every value, JSON-LD |
 | `/about/` | how it works, the Definitions from `vocabulary.yaml`, and the status table the card links to (`#status`) |
 | `/dev/components` | **the gallery** — every component in every fixture state |
 | `/catalog.jsonld`, `/sitemap.xml` | the machine-readable exports |
@@ -115,8 +115,10 @@ of the system.
 
 **Per-record rendering**
 
-- `extras.provenance` → a **violet machine-inferred badge** on every `llm` field
-  ([[adr-0028-provenance-is-displayed]], fixture `x-05`).
+- `extras.provenance` → an **origin** for every value: once beside each
+  section's heading, and beside each value whose origin differs; violet
+  "AI-inferred" on every `llm` field ([[adr-0028-provenance-is-displayed]],
+  fixture `x-05`).
 - `extras.lifecycle_state == "withdrawn"` → the withdrawal banner,
   `role="status"`, at the top of `<main>`. **Keep the page and the URL.**
 - `extras.curator_notes` → rendered *beside* the value they annotate, with the

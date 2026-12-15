@@ -304,7 +304,10 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
         datacite = next(e for e in raw["events"] if e["source_system"] == "datacite")
         assert described["title"] == datacite["source"]["title"]
         assert provenance["title"] == {"extraction_method": "api", "source_system": "datacite"}
-        assert {p.get("source_system") for p in provenance.values()} <= {"datacite", None}
+        # Every value DataCite stated names DataCite, whoever else stated it too (#60).
+        for field, value in datacite["source"].items():
+            if value and field in provenance and "source_system" in provenance[field]:
+                assert provenance[field]["source_system"] == "datacite", field
         assert provenance["iea_task"]["source_systems"] == ["ieawind"]
         assert (extras["source_system"], extras["source_id"], extras["source_key"]) == (
             "datacite", datacite["source_id"], datacite["source_key"]
@@ -315,7 +318,10 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
         provenance = json.loads(extras["provenance"])
         assert provenance["title"]["source_system"] == "zenodo"
         assert extras["published_date"] == "2024-08-06", "Zenodo's date, not the page's year"
-        assert "published_date" not in provenance and "publisher" not in provenance
+        # Zenodo stated the date and publisher it shows, with no entry of its
+        # own: the origin is Zenodo's, never the page's (#60).
+        assert provenance["published_date"] == {"extraction_method": "api", "source_system": "zenodo"}
+        assert provenance["publisher"] == {"extraction_method": "api", "source_system": "zenodo"}
         assert provenance["iea_task"]["source_systems"] == ["zenodo", "ieawind"]
         assert json.loads(extras["iea_task"]) == ["task-43", "task-49"]
         assert extras["source_system"] == "zenodo"

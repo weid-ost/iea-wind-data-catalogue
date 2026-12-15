@@ -502,6 +502,45 @@ for (const pkg of allRecords) {
   }
 }
 
+// B.11 — each origin is said once (#60). A section names the origin most of
+// its values share beside its heading; a value whose origin is that one shows
+// no label of its own, and an AI-inferred value is always marked where it
+// stands (ADR-0028). "Why it's here" holds the reasons only: the routes that
+// do not count stand in Technical details, and a claim under a Task's chip
+// does not name that Task again (ADR-0043 §3 as amended).
+const SECTION_PREFIX = 'Origin of the values below, unless one names its own: ';
+const noteText = (note) =>
+  note
+    .replace(/<span class="visually-hidden">[^<]*<\/span>/g, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+let sectionsChecked = 0;
+for (const path of htmlFiles.filter((file) => /(^|\/)record\/[^/]+\/index\.html$/.test(rel(file)))) {
+  const page = read(path);
+  for (const [, section] of page.matchAll(/<section aria-labelledby="[^"]*-(?:what|why)-heading"[^>]*>([\s\S]*?)<\/section>/g)) {
+    const notes = [...section.matchAll(/<details class="origin__note"[^>]*>([\s\S]*?)<\/details>/g)].map((match) => match[1]);
+    const own = notes.find((note) => note.includes(SECTION_PREFIX));
+    if (!own) continue;
+    sectionsChecked += 1;
+    if (/>AI-inferred</.test(own.split('</summary>')[0])) {
+      fail(`${rel(path)}: a section's origin is AI-inferred — each inferred value must carry its own label (ADR-0028)`);
+    }
+    const repeated = notes.filter((note) => note !== own && noteText(note) === noteText(own));
+    if (repeated.length) {
+      fail(`${rel(path)}: ${repeated.length} value(s) repeat their section's origin, "${noteText(own).slice(0, 60)}…" (#60)`);
+    }
+  }
+  const why = page.match(/<section aria-labelledby="[^"]*-why-heading"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+  if (/<dt class="dl__label"[^>]*>Not counted<\/dt>/.test(why)) {
+    fail(`${rel(path)}: "Not counted" stands under "Why it's here" — a route that does not count is not a reason`);
+  }
+  if (/>(?:In|On) the Task [\d/]+ |>Its [^<]+ names? Task [\d/]+</.test(why)) {
+    fail(`${rel(path)}: a claim under a Task's chip names that Task again`);
+  }
+}
+if (!sectionsChecked) fail('no record page states a section origin — the origins are repeated on every value (#60)');
+
 // ============================================================ verdict
 
 if (failures.length) {
@@ -514,5 +553,6 @@ console.log(
     `${datasetsChecked} dataset(s) typed Dataset, ${EXPECTED_FACETS.length} facets rendered, ` +
     `${unreadNamed} source(s) not read in full named on /, ` +
     `${versionsChecked} version DOI(s) shown once on their record's page, ` +
-    `${mergesChecked} merge(s) named once from each side, no unlinkable href`
+    `${mergesChecked} merge(s) named once from each side, ` +
+    `${sectionsChecked} section origin(s) said once, no unlinkable href`
 );

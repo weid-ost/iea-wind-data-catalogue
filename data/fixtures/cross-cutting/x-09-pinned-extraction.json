@@ -170,7 +170,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"pin_source_key\":{\"extraction_method\":\"curator\"},\"pinned\":{\"extraction_method\":\"curator\"},\"resource_kind\":{\"confidence\":0.41,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"pinned\":true,\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"confidence\":0.88,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"}}"
+          "value": "{\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"pin_source_key\":{\"extraction_method\":\"curator\"},\"pinned\":{\"extraction_method\":\"curator\"},\"resource_kind\":{\"confidence\":0.41,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"pinned\":true,\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"confidence\":0.88,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
         },
         {
           "key": "resource_kind",

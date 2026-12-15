@@ -187,6 +187,16 @@ class _Register:
                     str(former["login"]),
                     {"login": former["login"], "iea_task": list(former.get("iea_task") or [])},
                 )
+        #: ``{system: {route: label}}``: each query's and route's words for a
+        #: reader, from ``sources.yaml`` ``route_labels`` (#60).
+        self.route_labels = {
+            str(system): {str(route): str(label) for route, label in (entry.get("route_labels") or {}).items()}
+            for system, entry in sources.items()
+            if isinstance(entry, dict)
+        }
+        self.publications_url = str(
+            ((sources.get("ieawind") or {}).get("wordpress") or {}).get("listing_url") or ""
+        ) or None
         self.task_pages = {
             config.canonical_group(str(entry.get("iea_task")), root): str(entry.get("url"))
             for entry in (sources.get("ieawind") or {}).get("task_pages") or []
@@ -225,6 +235,11 @@ def _route_claims(
     basis = "direct" if counts else "none"
     here = registry_url(system, block, resolved)
 
+    named = register.route_labels.get(system, {}).get(route)
+    if named:
+        return [{"label": named + (", which no longer counts" if retired else ""), "url": here,
+                 "provenance": "api", "basis": basis}]
+
     if kind == "community":
         url = f"https://zenodo.org/communities/{value}"
         tasks = register.community_tasks(value)
@@ -249,7 +264,18 @@ def _route_claims(
 
     if kind == "task-page":
         task = config.canonical_group(value, register.root)
+        if not known_tasks([task], register.root):
+            return [{"label": "On a page at iea-wind.org", "url": here, "provenance": "api", "basis": basis}]
         return [_task_page_claim(task, block, register, basis)]
+
+    if kind == "publications":
+        section = "" if value in ("", "iea-wind.org") else value.replace("-", " ").capitalize()
+        return [{"label": "In IEA Wind's publications" + (f", under {section}" if section else ""),
+                 "url": register.publications_url or here, "provenance": "api", "basis": basis}]
+
+    if kind == "subject":
+        return [{"label": f"Its {name} keywords name “{value}”", "url": here,
+                 "provenance": "api", "basis": basis}]
 
     if kind == "topic":
         return [{"label": f"Tagged {value} on GitHub", "url": f"https://github.com/topics/{value}",
@@ -265,7 +291,7 @@ def _route_claims(
             label += ", which no longer counts"
         return [{"label": label, "url": here, "provenance": "api", "basis": basis}]
 
-    if kind == "backfill":
+    if kind in ("backfill", "describe"):
         return [{"label": f"Looked up at {name or 'its repository'} by its DOI", "url": here,
                  "provenance": "api", "basis": basis}]
 
@@ -376,8 +402,16 @@ def _citation_claims(
             effective = record.effective if record is not None else {}
             doi = normalise_doi(effective.get("doi")) or normalise_doi(other)
             url = f"https://doi.org/{doi}" if doi else effective.get("url")
-            claims.append({"label": f"{verb} {doi or other}", "url": url, "provenance": "api", "basis": basis})
+            claims.append({"label": f"{verb} {doi or _named(other)}", "url": url, "provenance": "api", "basis": basis})
     return claims
+
+
+def _named(identity_key: str) -> str:
+    """A record with no DOI, as a reader knows it: ``github|o/r`` is "the GitHub repository o/r"."""
+    system, _, rest = identity_key.partition("|")
+    if system == "github" and rest:
+        return f"the GitHub repository {rest}"
+    return identity_key
 
 
 def collect(

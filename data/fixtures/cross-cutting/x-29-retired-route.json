@@ -143,7 +143,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/osti.9900002\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900002\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/osti.9900002\"},{\"basis\":\"none\",\"label\":\"Its OSTI full text mentions “IEA Wind Task”, which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900002\"}]"
         },
         {
           "key": "doi",
@@ -167,7 +167,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found by the DataCite search \"IEA Wind Task\"."
+          "value": "Its DataCite record mentions “IEA Wind Task”."
         },
         {
           "key": "last_seen",
@@ -179,7 +179,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"osti\"]},\"subjects\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
         },
         {
           "key": "published_date",
@@ -254,7 +254,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900001\"}]"
+          "value": "[{\"basis\":\"none\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900001\"}]"
         },
         {
           "key": "first_seen",
@@ -274,7 +274,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found by the OSTI search \"IEA Wind\", which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
+          "value": "Its OSTI full text mentions IEA Wind, which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
         },
         {
           "key": "last_seen",
@@ -286,7 +286,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
         },
         {
           "key": "published_date",
@@ -361,7 +361,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://www.osti.gov/biblio/9900003\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900003\"},{\"basis\":\"direct\",\"label\":\"Found by the OSTI search (title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900003\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://www.osti.gov/biblio/9900003\"},{\"basis\":\"none\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900003\"},{\"basis\":\"direct\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900003\"}]"
         },
         {
           "key": "first_seen",
@@ -385,7 +385,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Its title names Task 37; found by the OSTI search (title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\")."
+          "value": "Its title names Task 37; its OSTI record names IEA Wind."
         },
         {
           "key": "last_seen",
@@ -397,7 +397,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"iea_task\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
         },
         {
           "key": "published_date",

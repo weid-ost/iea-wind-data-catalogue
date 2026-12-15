@@ -741,18 +741,30 @@ from whichever system scraped last:
 
 * a **scalar** shows one system's value, so its provenance is the entry that
   system recorded for the field, with `source_system` naming it. If that system
-  recorded none, the field has none: another system's entry describes a value
-  that is not shown;
+  recorded none, it stated the value: the entry is `api`, naming it (#60).
+  Another system's entry is never borrowed: it describes a value that is not
+  shown;
 * a **set-valued field** (and the `extra` bag) shows every contributor's
   members, so its provenance names all of them, best ranked first, in
   `source_systems`, and has no `source_system`. Its method is the weakest any
   contributor recorded (`llm` below `curator` below `pattern` below `api`),
   carrying that entry's model, prompt and confidence: one Task a model
-  inferred keeps the field's machine-inferred badge (ADR-0028). A contributor
-  that recorded nothing is still named, and the field has an entry only if
-  some contributor recorded one;
+  inferred keeps the field's AI-inferred origin (ADR-0028). A contributor that
+  recorded nothing counts as `api`;
+* `extra`, `withdrawn` and `archived` get no `api` entry by default: `extra` is
+  each source's own keys, and the lifecycle flags are stated by the record. They
+  keep only the entries their systems recorded;
 * a field no system gives a value has no provenance, whatever an adapter
-  recorded for it.
+  recorded for it;
+* an **annotation** whose event carries no entry for a field it sets is the
+  catalogue's own rule at work (`pattern`: a migration's version DOIs, the
+  reconciler's merge), or a curator's (`curator`) when a curator wrote it. Like
+  any local provenance, it fills only the gaps the sources left.
+
+So every value a record shows has an origin, and the suite holds every
+committed record to that (`tests/test_origins.py`). It is derived at
+materialise time, so it reaches the corpus by replay, with no
+`MAPPING_VERSION` round (ADR-0041).
 
 The label is stamped by `resolve()`, which knows which system supplied the
 value: an adapter need not set `source_system` on its entries, and one it sets
@@ -1039,8 +1051,8 @@ states nothing and is never displaced. Fixture `x-42`.
 
 `extras.access_basis` is always written beside it: one sentence for a reader
 saying which rung answered, naming the source and, for rung 3, the licence; for
-rungs 4 and 5, what was looked at. The record page shows it under the value and
-in the availability badge's tooltip. Its terms ("repository", "DOI registry",
+rungs 4 and 5, what was looked at. The record page shows it as the
+availability's origin note. Its terms ("repository", "DOI registry",
 "curator", "open licence") are defined in `vocabulary.yaml`. Fixture `x-40`.
 
 ### Claims — what places the work (ADR-0043 §3 as amended, #59)
@@ -1051,7 +1063,7 @@ the log already holds:
 
 | key | value |
 |---|---|
-| `label` | in the reader's words: "In the Task 43 Zenodo community", "On the Task 43 publications page", "Its keywords name Task 43", "Found by the DataCite search \"IEA Wind Task\"", "A curator attributes it to Task 49", "Cites 10.5281/zenodo.1" |
+| `label` | in the reader's words: "In the Task 43 Zenodo community", "On the Task 43 publications page", "Its keywords name Task 43", "Its DataCite record mentions “IEA Wind Task”", "A curator attributes it to Task 49", "Cites 10.5281/zenodo.1", "Cited by the GitHub repository o/r". A query or route is named by its `sources.yaml` `route_labels` entry, never by its code or query string (#60); every query and retired route has one, and a test holds `sources.yaml` to it |
 | `url` | where to check it: the community, the organisation, the Task page that lists it, the record at its registry (DataCite Commons, `api.crossref.org/works/…`, `osti.gov/biblio/…`), the curator's annotation file, the cited record |
 | `task` | the Task it supports, when it supports one |
 | `provenance` | `api` (a source stated it: a community's membership, a search's match, a Task page's listing), `pattern` (the catalogue matched it in the work's own metadata), `curator` |
@@ -1124,8 +1136,15 @@ system's own id and change token (§5). `extras.source_systems` lists every
 system that describes it. The site's Source facet reads them until #61
 replaces the facet with "Published at".
 
+`owner_org`, which `harvest/institutions.py` matches against
+`organizations.yaml`, has `{"extraction_method": "pattern", "basis": <what it
+was matched from>}`: `publisher`, `container`, `first-author-affiliation`,
+`author-affiliation`, `github-owner`, `extra.<research-org key>`, or `fallback`
+when nothing matched (#60). One a source or a curator stated keeps the entry
+`resolve()` gave it.
+
 Every field whose `extraction_method` is `llm` **must render with a visible
-machine-inferred badge** (ADR-0028, fixture `x-05`). The design system reserves
+"AI-inferred" origin** (ADR-0028, fixture `x-05`). The design system reserves
 violet for exactly this. Being honest about which metadata is inferred is the
 difference between a credible catalogue and one that gets dismissed the first
 time someone spots a confidently wrong abstract.
@@ -1442,20 +1461,35 @@ other's landing page ("Catalogued as …", "Also catalogued as …" in
 
 Per-record rendering notes:
 
-* `extras.provenance` → **violet machine-inferred badge** on every `llm` field.
+* `extras.provenance` → an **origin** for every value the page shows
+  (`site/src/components/Origin.astro`, #60): the authority that stated it, or
+  "derived", "AI-inferred" (violet) or "curator". Each section names the
+  origin most of its values share beside its heading, and a value names its
+  own only where it differs (`sectionOrigin`). Opened, a note gives the read
+  date or what a derived value was worked out from, where to see it and where
+  to correct it. `site/src/lib/origin.ts` lists the fields (`ORIGIN_FIELDS`).
+* `extras.claims` → "Why it's here": one Task chip per Task, each followed by
+  its claims as links worded beside the chip ("In its Zenodo community"), then
+  the other grounds (#10). Claims with `basis: none` stand in Technical
+  details, as "Not counted".
+* Correction links go where a fix sticks (`reportIssueUrl`,
+  `site/src/lib/record.ts`): a value a system stated → the repository's
+  record of the work (the Zenodo deposit, the GitHub repository's issues, the
+  OSTI record, else the DOI's landing page); a listing → the community or Task
+  page; what the catalogue derived or a model inferred → the catalogue's
+  issue form (`.github/ISSUE_TEMPLATE/classification.yml`).
+* Internals (identity key, source id and key, the systems harvested from, the
+  event history) sit in one collapsed "Technical details" at the page's end.
 * `extras.lifecycle_state == "withdrawn"` → the withdrawal banner,
   `role="status"`, at the top of `<main>`. **Keep the page and the URL.**
 * `extras.curator_notes` → rendered *beside* the value it annotates, with the
   upstream value still shown verbatim. Both truths on the page (`x-10`).
-* `extras.access_status` → availability badge, labelled from `vocabulary.yaml`
-  (`unknown` reads "Not stated"), with `extras.access_basis` under the value
-  and in the badge's tooltip. Never imply a download that requires an account
-  or is embargoed.
-* `extras.source_urls` → "view at source" links, one per contributing system.
+* `extras.access_status` → the Availability row, labelled from
+  `vocabulary.yaml` (`unknown` reads "Not stated"), with `extras.access_basis`
+  as its origin note and in the availability badge's tooltip on a card. Never
+  imply a download that requires an account or is embargoed.
+* `extras.source_urls` → "Where it is", with the DOI and landing pages.
 * `extras.iea_task` → task chips; resolve display names from `groups.yaml`.
-* `extras.claims` → why the record is here, and why it is in each Task: each
-  claim's label, linked to its `url` (#60). Until then, "In the catalogue
-  because" shows `inclusion_evidence` and links the first claim behind it.
 * `extras.alias_dois` → the record's Version DOIs, under its DOI, once: in
   full up to ten, folded behind "Show all N" past that, searchable, and not
   repeated as `HasVersion` or `IsVersionOf` related identifiers (#52, fixture

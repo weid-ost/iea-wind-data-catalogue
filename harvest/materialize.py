@@ -173,8 +173,13 @@ def build_extras(
     resolved: ResolvedRecord,
     inclusion: tuple[str, str] | None = None,
     claims: list[dict[str, Any]] | None = None,
+    institution: tuple[str, str] | None = None,
 ) -> list[dict[str, str]]:
     """The custom-field block, as CKAN string extras, sorted by key.
+
+    ``institution`` is ``(owner_org, basis)`` from
+    :func:`harvest.institutions.infer_owner_org`: the basis is the provenance
+    of a value the catalogue derived (#60).
 
     Structured values (``iea_task``, ``source_urls``, ``provenance``,
     ``authors``, ``related_identifiers``) are JSON encoded **inside** the
@@ -224,6 +229,13 @@ def build_extras(
     provenance.pop("access_status", None)
     if access.provenance is not None:
         provenance["access_status"] = access.provenance.model_dump(mode="json", exclude_none=True)
+
+    # The institution is matched against organizations.yaml from the strongest
+    # signal the metadata carries; its provenance names that signal, so the
+    # record page can say what the match was made from (#60). One a source or a
+    # curator stated keeps the entry `resolve()` gave it.
+    if institution is not None and institution[1] != "stated":
+        provenance["owner_org"] = {"extraction_method": "pattern", "basis": institution[1]}
 
     # The Tasks shown are the ones the claims support (#59), which may include a
     # Task no source stated: one the work's own title names is a `pattern`
@@ -406,23 +418,24 @@ def to_ckan_package(
 
     title = (effective.get("title") or "").strip() or resolved.identity_key
 
+    # ADR-0021: a record CKAN would refuse is not CKAN-compatible, and CKAN
+    # refuses an unowned dataset. infer_owner_org always returns a register
+    # entry, so owner_org is present on every record (product-e2e-02).
+    institution = infer_owner_org(effective, resolved.source_systems, root)
+
     package: dict[str, Any] = {
         "name": resolved.slug,
         "title": title,
         "notes": effective.get("notes") or "",
         "license_id": license_id,
         "tags": [{"name": tag} for tag in sorted(tags)],
-        "extras": build_extras(resolved, inclusion, claims),
+        "extras": build_extras(resolved, inclusion, claims, institution),
         "resources": resources,
         "groups": [{"name": group} for group in groups],
         "state": "active",
         "private": False,
     }
-    # ADR-0021: a record CKAN would refuse is not CKAN-compatible, and CKAN
-    # refuses an unowned dataset. infer_owner_org always returns a register
-    # entry, so owner_org is present on every record (product-e2e-02).
-    owner_org, _basis = infer_owner_org(effective, resolved.source_systems, root)
-    package["owner_org"] = owner_org
+    package["owner_org"] = institution[0]
     if effective.get("url"):
         package["url"] = effective["url"]
     if effective.get("version"):

@@ -15,6 +15,35 @@ tags: [provenance, trust, site]
 
 **Accepted.** Enforced by the data model, not by convention.
 
+> **Amended 2026-12-15 (#60, #10): an origin names the authority as well as the
+> method, for every value.** Point 5's badge said *how* a value was known
+> ("from API", "pattern-matched") but not *who* said it, gave no link to check
+> it, and appeared only where a field had an entry: 24 records' Zenodo
+> publication date, publisher and version had none, because `resolve()` left a
+> value with no entry when the system that stated it recorded none. Now:
+>
+> - **Every value a record shows has an origin.** A value a system stated with
+>   no entry of its own is `api` from that system; an annotation with none is
+>   `pattern` (the catalogue's own rule, such as a migration's version DOIs) or
+>   `curator`; `owner_org` is `pattern` with the `basis` it was matched from.
+>   This is derived at materialise time, so it reached the corpus by replay.
+>   `tests/test_origins.py` holds every committed record to it.
+> - **Points 5 and 6, as amended:** every value on the record page has a
+>   quiet label naming its origin: the authority (DataCite, Crossref, Zenodo,
+>   GitHub, OSTI, Wind Data Hub, IEA Wind), "derived" for a catalogue rule,
+>   "AI-inferred" for a model, "curator" for a person. Each section states the
+>   origin most of its values share once, beside its heading, and a value
+>   names its own only where it differs, so a record whose metadata all came
+>   from Zenodo does not say "Zenodo" eleven times. The label is text, muted
+>   and small, so it is not an outline badge; violet stays reserved for
+>   "AI-inferred". It is the summary of a native `<details>` that opens, inline
+>   and covering nothing, on what the label does not say (the read date, "Read
+>   7 December 2026"; what a derived value was worked out from) and at most two
+>   links: where to see the value, and where to correct it. The note on each
+>   inferred or pinned value replaces the page's inferred and pinned panels.
+>   `Origin.astro` replaces `ProvenanceBadge.astro` and `SourceBadge.astro`.
+>   Fixture `x-60`.
+
 > **Amended 2026-12-15 (#54): provenance describes the value the record
 > shows.** Point 1 said each field carries a `source_system` without saying
 > whose. `resolve()` composed each value by `sources.yaml` precedence but kept

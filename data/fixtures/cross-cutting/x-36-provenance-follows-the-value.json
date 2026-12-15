@@ -2,7 +2,7 @@
   "fixture_id": "x-36-provenance-follows-the-value",
   "fixture_kind": "record",
   "case": "INVENTED — two records several systems describe, each read last by iea-wind.org: every field's provenance names the system whose value the record shows, and a union names every system that contributed to it",
-  "note": "The record behind 10.5281/zenodo.13225353 showed DataCite's title while its provenance said iea-wind.org (#2, #54): resolve() composed the values by sources.yaml precedence but kept each field's provenance from the last system to scrape, and the source_system, source_id and source_key extras from the same scrape. Here the first record shows DataCite's title, dates and description and says so, the Task its only contributor gave, and DataCite's id and change token. The second shows Zenodo's values: its published_date and publisher carry no provenance, because Zenodo recorded none and iea-wind.org's entry describes a value that is not shown, and its Tasks are the union of Zenodo's community and the Task 49 page, attributed to both. Its owner falls back to zenodo-community because Zenodo describes it, not because Zenodo happened to scrape last; before #54 the last scrape, iea-wind.org's, made it unattributed.",
+  "note": "The record behind 10.5281/zenodo.13225353 showed DataCite's title while its provenance said iea-wind.org (#2, #54): resolve() composed the values by sources.yaml precedence but kept each field's provenance from the last system to scrape, and the source_system, source_id and source_key extras from the same scrape. Here the first record shows DataCite's title, dates and description and says so, the Task its only contributor gave, and DataCite's id and change token. The second shows Zenodo's values: its published_date and publisher are Zenodo's, stated with no entry of its own and so `api` from Zenodo (#60), never iea-wind.org's entry, which describes a value that is not shown; and its Tasks are the union of Zenodo's community and the Task 49 page, attributed to both. Its owner falls back to zenodo-community because Zenodo describes it, not because Zenodo happened to scrape last; before #54 the last scrape, iea-wind.org's, made it unattributed.",
   "raw": "raw/x-36-provenance-follows-the-value.json",
   "identity_keys": [
     "10.5072/zenodo.3500353",
@@ -173,7 +173,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/zenodo.3500353\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/zenodo.3500353\"}]"
         },
         {
           "key": "doi",
@@ -201,7 +201,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "On the Task 43 page at iea-wind.org; its title names Task 43; found by the DataCite search \"IEA Wind Task\"."
+          "value": "On the Task 43 page at iea-wind.org; its title names Task 43; its DataCite record mentions “IEA Wind Task”."
         },
         {
           "key": "last_seen",
@@ -221,7 +221,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"ieawind\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"ieawind\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
         },
         {
           "key": "published_date",
@@ -365,7 +365,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
         },
         {
           "key": "published_date",

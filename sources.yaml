@@ -98,6 +98,14 @@ sources:
     # never answered 304 (#29; three requests, three ETags, 2026-12-15).
     sort: "name"
     page_size: 100
+    # What each route says to a reader, on the record it found (#60): a query
+    # string is not a reason anyone can read. Every query and retired route in
+    # this file has one (tests/test_claims.py).
+    route_labels:
+      'query:"IEA Wind Task"': "Its DataCite record mentions “IEA Wind Task”"
+      'query:"IEA Wind TCP"': "Its DataCite record mentions “IEA Wind TCP”"
+      'query:subjects.subject:"IEA Wind Task"': "Its DataCite subjects mention “IEA Wind Task”"
+      'query:creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"': "Its DataCite record names IEA Wind"
 
   # -------------------------------------------------------------------------
   crossref:
@@ -154,6 +162,9 @@ sources:
     # catalogue stay listed on that ground.
     retired_routes:
       - "query:wind-energy-science-iea-wind"
+    route_labels:
+      "query:iea-wind-task-by-title": "Its Crossref title names IEA Wind"
+      "query:wind-energy-science-iea-wind": "In Wind Energy Science, found by a Crossref search"
 
   # -------------------------------------------------------------------------
   zenodo:
@@ -276,6 +287,10 @@ sources:
     retired_routes:
       - 'query:"IEA Wind"'
       - 'query:"IEA Wind Task"'
+    route_labels:
+      'query:(title:"IEA Wind" OR description:"IEA Wind" OR subject:"IEA Wind")': "Its OSTI record names IEA Wind"
+      'query:"IEA Wind"': "Its OSTI full text mentions IEA Wind"
+      'query:"IEA Wind Task"': "Its OSTI full text mentions “IEA Wind Task”"
 
   # -------------------------------------------------------------------------
   wdh:

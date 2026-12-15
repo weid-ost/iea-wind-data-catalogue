@@ -13,6 +13,20 @@ tags: [vocabulary, classification, record-format, site, definitions]
 
 ## Status
 
+> **Amended 2026-12-15 (#60): §6's "Harvested from" moves into "Technical
+> details", and each value says who stated it.** §6 kept the source badges and
+> report-an-issue links under "Harvested from", with a sentence explaining
+> that it meant where the description came from. A reader's question is about
+> one value, not the record: who said this, and where is it fixed? So every
+> value now carries its own origin note naming the system that stated it and
+> linking to where a correction sticks (ADR-0028 as amended), the record page
+> answers what the work is, why it is here and where it is, and the systems
+> harvested from sit with the other internals in a collapsed "Technical
+> details". "Published at" stands as §6 describes it, in "Where it is". The
+> origin labels ("derived", "AI-inferred", "curator", "not recorded") and
+> "origin" itself are defined in `vocabulary.yaml`, which no longer defines
+> "provenance": the API/pattern/model words it explained are no longer shown.
+>
 > **Amended 2026-12-15 (#56): IEA Wind's own listing type comes first.** §3's
 > evidence order put an IEA Wind type in the title first, because the title was
 > the only place an IEA Wind type appeared. It is not: iea-wind.org lists its

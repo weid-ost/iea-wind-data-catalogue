@@ -71,7 +71,7 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
         <strong>It never edits a source.</strong> If a Zenodo record has a typo'd
         title, then a typo'd title is what Zenodo says, and the fix belongs at
         Zenodo — where the author can make it and every other consumer benefits.
-        Every record carries a link to report an issue at its source.
+        Every value on a record links to where it can be corrected.
       </li>
       <li>
         <strong>It never accepts an identifier from a model.</strong> Where a
@@ -80,8 +80,8 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
         exists. A DOI that does not resolve is dropped and logged.
       </li>
       <li>
-        <strong>It never mirrors a file.</strong> Metadata and links only. The
-        availability badge on each record says plainly whether the files are open,
+        <strong>It never mirrors a file.</strong> Metadata and links only. Each
+        record's availability says plainly whether the files are open,
         restricted, embargoed or behind a registration wall.
       </li>
       <li>
@@ -231,11 +231,10 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
       ))}
     </dl>
 
-    <h2>Provenance</h2>
+    <h2>Origin</h2>
     <p>
-      Every field records how it was known: read from an API, matched by pattern,
-      or inferred by a model. Machine-inferred fields carry a violet badge with
-      the model and its confidence, everywhere on the site. Being honest about
+      AI-inferred values are marked in violet, with the model and its
+      confidence, everywhere on the site. Being honest about
       which metadata is inferred is the difference between a catalogue people
       trust and one that gets dismissed the first time somebody spots a
       confidently wrong abstract.

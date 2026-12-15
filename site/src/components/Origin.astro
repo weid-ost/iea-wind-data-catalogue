@@ -1,0 +1,175 @@
+---
+/**
+ * A value, and who said it (#60, #10; ADR-0028 as amended).
+ *
+ * The value is the slot. After it comes a quiet label naming the authority
+ * ("DataCite", "IEA Wind") or the method ("derived", "AI-inferred",
+ * "curator"): in a right-hand gutter on a wide screen, under the value on a
+ * narrow one. The label is the `<summary>` of a native `<details>`, so it
+ * opens and closes from the keyboard, a screen reader announces it expanded or
+ * collapsed, and no script is needed. Opened, it shows inline under the value,
+ * covering nothing, what the label does not say (when it was read, what it was
+ * worked out from) and at most two links: where to see the value and where to
+ * correct it. A label with nothing more to say is plain text, not a control.
+ * Print shows every note open.
+ *
+ * A section states the origin most of its values share once, under its heading
+ * (`section`); a value with that origin is `inherited` and shows no label of
+ * its own, but keeps the gutter, so the values below a heading line up.
+ *
+ * Violet is reserved for machine inference (ADR-0039 §4): only an AI-inferred
+ * label wears it. Consumers position an Origin; they never restyle it.
+ */
+import type { Origin } from '../lib/origin';
+import { safeHref } from '../safety.mjs';
+
+interface Props {
+  /** Absent: the value alone, for a list that shows some values with none (the gallery's). */
+  origin?: Origin;
+  /** This is a section's origin, standing beside its heading. */
+  section?: boolean;
+  /** No origin of its own: the value has its section's. */
+  inherited?: boolean;
+}
+const { origin, section = false, inherited = false } = Astro.props;
+// Every href here is built from upstream strings; the allow-list applies (site-01).
+const see = origin?.see && safeHref(origin.see.href) ? { ...origin.see, href: safeHref(origin.see.href) } : undefined;
+const correct =
+  origin?.correct && safeHref(origin.correct.href) && origin.correct.href !== origin.see?.href
+    ? { ...origin.correct, href: safeHref(origin.correct.href) }
+    : undefined;
+const links = [see, correct].filter((link): link is { href: string; label: string } => Boolean(link));
+const prefix = section ? 'Origin of the values below, unless one names its own: ' : 'Origin: ';
+---
+
+{!origin && !inherited ? <slot /> : !origin ? (
+<div class="origin">
+  <div class="origin__value"><slot /></div>
+</div>
+) : (
+<div class="origin" data-origin={origin.kind}>
+  <div class="origin__value"><slot /></div>
+  {origin.sentence || links.length ? (
+    <details class="origin__note">
+      <summary class="origin__label">
+        <span class="visually-hidden">{prefix}</span>{origin.label}<span
+          class="icon origin__mark"
+          aria-hidden="true"
+          data-icon="▸"
+        ></span>
+      </summary>
+      <p class="origin__body">
+        {origin.sentence}
+        {links.map((link) => (
+          <>
+            {' '}<a class="origin__link" href={link.href} rel="noopener external">
+              {link.label}<span class="icon" aria-hidden="true" data-icon=" ↗"></span>
+            </a>
+          </>
+        ))}
+      </p>
+    </details>
+  ) : (
+    <span class="origin__label"><span class="visually-hidden">{prefix}</span>{origin.label}</span>
+  )}
+</div>
+)}
+
+<style>
+  .origin {
+    position: relative;
+    min-width: 0;
+  }
+
+  .origin__label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--space-6);
+    color: var(--text-secondary);
+    font-size: var(--font-size-caption);
+    list-style: none;
+  }
+
+  .origin__label::-webkit-details-marker {
+    display: none;
+  }
+
+  .origin__note > .origin__label:hover {
+    color: var(--text-primary);
+  }
+
+  .origin__note > .origin__label {
+    cursor: pointer;
+  }
+
+  [data-origin='inferred'] .origin__label {
+    color: var(--badge-provenance-llm);
+  }
+
+  .origin__mark {
+    display: inline-block;
+    transition: transform var(--duration-fast) var(--easing-standard);
+  }
+
+  .origin__note[open] .origin__mark {
+    transform: rotate(90deg);
+  }
+
+  .origin__body {
+    margin: var(--space-1) 0 0;
+    max-width: var(--font-measure-prose);
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
+  }
+
+  .origin__link {
+    margin-inline-start: var(--space-2);
+    white-space: nowrap;
+  }
+
+  /* Wide: the label stands in a right-hand gutter, level with the value's
+     first line, so a column of them reads down the page and the values keep
+     their measure. The body still opens in the flow, under the value. */
+  @media (min-width: 34rem) {
+    .origin {
+      padding-inline-end: calc(var(--space-16) + var(--space-12));
+    }
+
+    .origin__label {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      width: calc(var(--space-16) + var(--space-8));
+      justify-content: flex-end;
+      text-align: end;
+    }
+  }
+
+  /* Print shows every note open. A browser that styles the content of a
+     <details> opens it here; the script below opens it in the others. */
+  @media print {
+    .origin__note::details-content {
+      content-visibility: visible;
+      display: contents;
+    }
+
+    .origin__mark {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Print every note open, and put back the ones the reader had closed.
+  const closed = () => document.querySelectorAll<HTMLDetailsElement>('details.origin__note:not([open])');
+  let opened: HTMLDetailsElement[] = [];
+  window.addEventListener('beforeprint', () => {
+    opened = [...closed()];
+    opened.forEach((note) => (note.open = true));
+  });
+  window.addEventListener('afterprint', () => {
+    opened.forEach((note) => (note.open = false));
+    opened = [];
+  });
+</script>
