@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.21347446\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Kamidelivand\",\"given\":\"Mitra\",\"name\":\"Kamidelivand, Mitra\",\"orcid\":\"0000-0002-3888-1769\"},{\"family\":\"Yildirim\",\"given\":\"Bursa\",\"name\":\"Yildirim, Bursa\",\"orcid\":\"0000-0003-1204-9066\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.21347446\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.21347446\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/21347446\",\"https://zenodo.org/doi/10.5281/zenodo.21347445\",\"https://zenodo.org/doi/10.5281/zenodo.21347446\"]"
+      "value": "[\"https://zenodo.org/records/21347446\",\"https://zenodo.org/doi/10.5281/zenodo.21347445\"]"
     },
     {
       "key": "withdrawn",

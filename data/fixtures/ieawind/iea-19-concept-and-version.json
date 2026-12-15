@@ -1,0 +1,277 @@
+{
+  "case": "INVENTED pages, real DataCite resolutions: the Task 43 page cites OpenOA's concept DOI 10.5281/zenodo.4549875 and the Task 49 page cites its version 10.5281/zenodo.11289823. Two DOIs, one work (#52): ONE observation in one run, keyed on the concept and described by the concept's own record, with both tasks and both pages; every version the concept declares (HasVersion) and every version cited is one of its alias_dois.",
+  "expected_slug": "doi-10-5281-zenodo-4549875",
+  "fixture_id": "iea-19-concept-and-version",
+  "fixture_kind": "source_namespace",
+  "identity_key": "10.5281/zenodo.4549875",
+  "pages": [
+    "raw/iea-19-concept-and-version-task43.html",
+    "raw/iea-06-multi-task-task49.html"
+  ],
+  "provenance": {
+    "doi": {
+      "extraction_method": "pattern",
+      "source_system": "ieawind"
+    },
+    "title": {
+      "extraction_method": "api"
+    },
+    "authors": {
+      "extraction_method": "api"
+    },
+    "notes": {
+      "extraction_method": "api"
+    },
+    "published_date": {
+      "extraction_method": "api"
+    },
+    "publisher": {
+      "extraction_method": "api"
+    },
+    "resource_kind": {
+      "extraction_method": "api"
+    },
+    "license_id": {
+      "extraction_method": "pattern"
+    },
+    "iea_task": {
+      "extraction_method": "pattern",
+      "source_system": "ieawind"
+    }
+  },
+  "raw": "raw/iea-19-concept-and-version.json",
+  "source": {
+    "title": "OpenOA: An Open-Source Codebase For Operational Analysis of Wind Farms",
+    "notes": "What's Changed\n\n\n\nHourly reanalysis downloading by @ejsimley in https://github.com/NatLabRockies/OpenOA/pull/296\n\nEnhancement: Add flexibility to the Monte Carlo analysis PlantData initialization by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/307\n\nEnhancement: Update supported Python versions by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/309\n\nFreestream wind speed heterogeneity corrections for wake loss analysis by @ejsimley in https://github.com/NatLabRockies/OpenOA/pull/310\n\nCode cleanup for versioning updates by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/317\n\nRelease 3.2 by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/318\n\n\nFull Changelog: https://github.com/NatLabRockies/OpenOA/compare/v3.1.4...v3.2",
+    "doi": "10.5281/zenodo.4549875",
+    "url": "https://zenodo.org/doi/10.5281/zenodo.4549875",
+    "source_urls": [
+      "https://zenodo.org/doi/10.5281/zenodo.4549875",
+      "https://iea-wind.org/task43/t43-publications/",
+      "https://iea-wind.org/task49/publications/"
+    ],
+    "authors": [
+      {
+        "name": "Perr-Sauer, Jordan",
+        "given": "Jordan",
+        "family": "Perr-Sauer",
+        "orcid": "0000-0003-1571-1887"
+      },
+      {
+        "name": "Optis, Mike",
+        "given": "Mike",
+        "family": "Optis",
+        "orcid": "0000-0001-5617-6134"
+      },
+      {
+        "name": "Fields, Jason M.",
+        "given": "Jason M.",
+        "family": "Fields",
+        "orcid": "0000-0002-8781-6138"
+      },
+      {
+        "name": "Bodini, Nicola",
+        "given": "Nicola",
+        "family": "Bodini",
+        "orcid": "0000-0002-2550-9853"
+      },
+      {
+        "name": "Lee, Joseph C.Y.",
+        "given": "Joseph C.Y.",
+        "family": "Lee",
+        "orcid": "0000-0003-1897-6290"
+      },
+      {
+        "name": "Todd, Austin",
+        "given": "Austin",
+        "family": "Todd",
+        "orcid": "0000-0002-1123-0982"
+      },
+      {
+        "name": "Simley, Eric",
+        "given": "Eric",
+        "family": "Simley",
+        "orcid": "0000-0002-1027-9848"
+      },
+      {
+        "name": "Hammond, Robert",
+        "given": "Robert",
+        "family": "Hammond",
+        "orcid": "0000-0003-4476-6406"
+      },
+      {
+        "name": "Phillips, Caleb",
+        "given": "Caleb",
+        "family": "Phillips"
+      },
+      {
+        "name": "Lunacek, Monte",
+        "given": "Monte",
+        "family": "Lunacek",
+        "orcid": "0000-0003-3755-224X"
+      },
+      {
+        "name": "Kemper, Travis",
+        "given": "Travis",
+        "family": "Kemper"
+      },
+      {
+        "name": "Williams, Lindy",
+        "given": "Lindy",
+        "family": "Williams"
+      },
+      {
+        "name": "Craig, Anna",
+        "given": "Anna",
+        "family": "Craig"
+      },
+      {
+        "name": "Agarwal, Nathan",
+        "given": "Nathan",
+        "family": "Agarwal",
+        "orcid": "0000-0002-2734-5514"
+      },
+      {
+        "name": "Sheng, Shawn",
+        "given": "Shawn",
+        "family": "Sheng",
+        "orcid": "0000-0003-0134-0907"
+      },
+      {
+        "name": "Meissner, John",
+        "given": "John",
+        "family": "Meissner"
+      }
+    ],
+    "publisher": "Zenodo",
+    "published_date": "2026-01-30",
+    "version": "v3.2",
+    "license_raw": "bsd-3-clause",
+    "license_id": "bsd-3-clause",
+    "resource_kind": "software",
+    "keywords": [],
+    "resources": [
+      {
+        "name": "DOI",
+        "url": "https://zenodo.org/doi/10.5281/zenodo.4549875",
+        "description": "Resolved landing page"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "relation": "IsSupplementTo",
+        "identifier": "https://github.com/NatLabRockies/OpenOA/tree/v3.2",
+        "identifier_type": "URL"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.10823081",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.10934319",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.11289823",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.4851223",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.8393881",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.7199975",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.7552700",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.11286729",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.14782401",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.4549876",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.5874901",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.18424146",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "HasVersion",
+        "identifier": "10.5281/zenodo.18421933",
+        "identifier_type": "DOI"
+      }
+    ],
+    "alias_dois": [
+      "10.5281/zenodo.4549876",
+      "10.5281/zenodo.4851223",
+      "10.5281/zenodo.5874901",
+      "10.5281/zenodo.7199975",
+      "10.5281/zenodo.7552700",
+      "10.5281/zenodo.8393881",
+      "10.5281/zenodo.10823081",
+      "10.5281/zenodo.10934319",
+      "10.5281/zenodo.11286729",
+      "10.5281/zenodo.11289823",
+      "10.5281/zenodo.14782401",
+      "10.5281/zenodo.18421933",
+      "10.5281/zenodo.18424146"
+    ],
+    "iea_task": [
+      "task-43",
+      "task-49"
+    ],
+    "extra": {
+      "resolved_by": "datacite",
+      "cited_on": [
+        "https://iea-wind.org/task43/t43-publications/",
+        "https://iea-wind.org/task49/publications/"
+      ],
+      "identifier_source": "page-doi-sweep",
+      "page_classification": [
+        {
+          "url": "https://iea-wind.org/task43/t43-publications/",
+          "classified_as": "publication-list",
+          "method": "pattern",
+          "evidence": "citation-table headings present"
+        },
+        {
+          "url": "https://iea-wind.org/task49/publications/",
+          "classified_as": "publication-list",
+          "method": "pattern",
+          "evidence": "citation-table headings present"
+        }
+      ],
+      "llm_influenced": false
+    }
+  },
+  "source_id": "10.5281/zenodo.4549875",
+  "source_key": "44e76f69fe202abe~m3"
+}

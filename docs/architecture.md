@@ -147,6 +147,19 @@ The slug depends on the identity key **and nothing else** — never on the title
 — which is what makes record URLs citable across a retitle. Full rules and the
 collision behaviour are in [[record-format]].
 
+**One key per artifact (#52).** Before `identity_key` sees a DOI,
+`harvest.identity.canonical_doi` keys a Zenodo version DOI on its concept DOI,
+from the payload the observation already carries (Zenodo's `conceptdoi`, or
+DataCite's `IsVersionOf`), with no network call. So a deposit found through
+Zenodo, a DataCite query, an iea-wind.org page and a README badge is one
+record whichever DOI each of them saw, and the version DOIs are its
+`alias_dois`: a citation of one counts for scope ([[adr-0043-what-belongs-in-the-catalogue]]),
+a search for one finds the record, and the record page lists them as its
+Version DOIs. Dedupe's `version-pair` merge is left for other repositories' version
+pairs ([[adr-0042-the-concept-doi-is-the-record]], as amended), whose two pages
+name each other by DOI: "Listed as" on the one merged away, "Also catalogued
+as" on the one listed.
+
 ---
 
 ## 4. The Tier-3 side-channel

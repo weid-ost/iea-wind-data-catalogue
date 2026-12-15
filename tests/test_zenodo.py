@@ -85,8 +85,8 @@ def observation(fixture: dict[str, Any]) -> RawObservation:
         url=(payload.get("links") or {}).get("self_html"),
         payload=payload,
         # Only the backfill fixture sets one (zen-13): an enrichment is mapped
-        # onto the identity the catalogue already holds, not the one this
-        # payload's concept DOI would produce.
+        # onto the identity the catalogue already holds, which since #52 is the
+        # one this payload's concept DOI produces.
         identity_override=fixture.get("identity_override"),
     )
 
@@ -352,16 +352,16 @@ class TestConceptVersusVersion:
         assert mapped.identity_key != payload["doi"]
         assert mapped.source.doi == payload["conceptdoi"]
 
-    def test_the_version_doi_survives_where_it_belongs(self) -> None:
+    def test_the_version_doi_survives_as_an_alias(self) -> None:
+        """#52: one place for it, which a search and a citation both read."""
         fixture = fixture_by_id("zen-02-concept-vs-version")
         payload = raw_payload(fixture)
         source = configured_adapter().map(observation(fixture)).source
-        assert source.extra["zenodo_version_doi"] == payload["doi"]
-        assert {
-            "relation": "IsVersionOf",
-            "identifier": payload["conceptdoi"],
-            "identifier_type": "DOI",
-        } in source.related_identifiers
+        assert source.alias_dois == [payload["doi"]]
+        assert "zenodo_version_doi" not in source.extra
+        assert not any(
+            item.get("identifier") == payload["conceptdoi"] for item in source.related_identifiers
+        )
 
     def test_thirteen_versions_are_one_record_not_thirteen(self) -> None:
         """The two fixtures are different versions of one concept."""
@@ -803,18 +803,21 @@ class TestDoiBackfill:
 
     fixture_id = "zen-13-doi-backfill"
 
-    def test_the_concept_doi_would_have_minted_a_second_record(self) -> None:
-        """Which is the whole reason ``identity_override`` exists.
+    def test_the_identity_it_is_asked_about_is_the_concept(self) -> None:
+        """#52: the catalogue holds the concept, whichever DOI found the artifact.
 
-        Zenodo's identity is the concept DOI (zen-02), but DataCite indexes
-        version DOIs, so the catalogue is already listing this artifact under a
-        version DOI. Re-keying the enrichment to the concept would leave two
-        records for one artifact instead of enriching the one that exists.
+        DataCite listed this artifact under its version DOI, and keys it on the
+        concept its record names (x-35), so the identity the backfill asks
+        about is the concept, and the payload's own concept DOI is the same
+        one: the enrichment lands on the one record with or without the
+        override, and the version DOI is that record's alias.
         """
         fixture = fixture_by_id(self.fixture_id)
         payload = raw_payload(fixture)
-        assert payload["conceptdoi"] != fixture["identity_override"]
-        assert fixture["identity_key"] == fixture["identity_override"]
+        assert payload["conceptdoi"] == fixture["identity_override"] == fixture["identity_key"]
+        unforced = configured_adapter().map(observation({**fixture, "identity_override": None}))
+        assert unforced.identity_key == fixture["identity_key"]
+        assert unforced.source.alias_dois == [payload["doi"]]
 
     def test_it_supplies_the_access_status_datacite_lacks(self) -> None:
         fixture = fixture_by_id(self.fixture_id)

@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.4322446\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"UPC\",\"family\":\"Molins\",\"given\":\"Climent\",\"name\":\"Molins, Climent\",\"orcid\":\"0000-0001-8292-0473\"},{\"affiliation\":\"UPC\",\"family\":\"Trubat\",\"given\":\"Pau\",\"name\":\"Trubat, Pau\",\"orcid\":\"0000-0001-8292-8272\"},{\"affiliation\":\"USTUTT\",\"family\":\"Mahfouz\",\"given\":\"M. Youssef\",\"name\":\"Mahfouz, M. Youssef\",\"orcid\":\"0000-0002-3057-270X\"}]"
     },
@@ -47,10 +51,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.4322446\",\"url\":\"https://zenodo.org/record/4322446\"}]"
     },
     {
       "key": "provenance",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/4322446\",\"https://zenodo.org/record/4322445\",\"https://zenodo.org/record/4322446\"]"
+      "value": "[\"https://zenodo.org/records/4322446\",\"https://zenodo.org/record/4322445\"]"
     },
     {
       "key": "withdrawn",

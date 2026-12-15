@@ -481,7 +481,9 @@ must honour it: the artifact is enriched under the identity the catalogue
 already lists it by, never re-keyed to the one this payload would produce.
 Re-keying mints a second record for one artifact. Collapsing two identities is a
 **merge**, and merges belong to the reconciler (§9a, ADR-0042). `map()` stays
-pure either way. Fixture `zen-13`.
+pure either way. Fixture `zen-13`. Since #52 the identity the backfill is asked
+about is already canonical (§4): a Zenodo deposit is keyed on its concept DOI
+whichever source found it first, so the enrichment lands on the one record.
 
 ---
 
@@ -506,6 +508,34 @@ from harvest.identity import identity_key, slug_for_identity, slugify
    1 and 2 are genuinely unavailable, and expect the reconciler to merge.
 
 `identity_kind(key)` → `"doi"` | `"source"` | `"fragile"`.
+
+### One key per artifact: the canonical DOI (#52, ADR-0042 as amended)
+
+```python
+from harvest.identity import canonical_doi, alias_order
+canonical = canonical_doi(doi, payload)   # -> CanonicalDoi(doi, aliases)
+```
+
+Zenodo mints a DOI per deposited version and a concept DOI that resolves to the
+latest. Every adapter that keys on a DOI runs it through `canonical_doi()`
+**before** `identity_key()`, so a version DOI is keyed on its concept whichever
+source found it — Zenodo, a DataCite query, an iea-wind.org page, a README
+badge. The concept comes from the payload the observation already carries, and
+nothing else: Zenodo's `conceptdoi`, or exactly one Zenodo `IsVersionOf` in a
+DataCite record. **No network call**, so `map()` stays pure. A DOI whose
+payload says nothing about versions is its own identity; so is another
+repository's version pair (4TU's `.v1`, left to dedupe, `x-12`) and a version
+naming two concepts.
+
+`canonical.aliases` are the version DOIs the observation names — its own DOI
+when that was a version, and the concept's `HasVersion` targets — sorted by
+`alias_order` (Zenodo record id, oldest first). They go in `source.alias_dois`
+(§5). **One observation per canonical identity per run**: an adapter that meets
+a concept and its version, or two versions, folds them into one, or the two
+would take turns replacing that source's block. DataCite fetches the concept's
+own record when its queries list only versions (`dc-10`); iea-wind.org describes
+the record by the concept's resolution when a page cites it, else the newest
+version's (`iea-19`). Fixture `x-35`.
 
 ### Slugs
 
@@ -578,12 +608,16 @@ mapped only in field *names*.
 | `resources` | `list[dict]` | CKAN resource dicts. **Links, never mirrors** |
 | `related_identifiers` | `list[dict]` | **set-valued**; `{relation, identifier, identifier_type}` |
 | `iea_task` | `list[str]` | **set-valued**; group names, when the source states one |
+| `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs, from `canonical_doi()` (§4): every one observed for it or declared by it (`HasVersion`) |
 | `withdrawn` | `bool` | |
 | `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in |
 
 **Replaced wholesale** on a source-key change. There is no field-level merge of
 successive scrapes: a field the source stops sending disappears from the
-record, because that is what the source now says.
+record, because that is what the source now says. **Except `alias_dois`**, which
+accumulates from every scrape, like the discovery routes: Zenodo names only the
+latest version, and the one before it does not stop being a version of the
+record when a newer one is released.
 
 When several systems describe one identity (fixture `x-01`), each system's
 block is replaced independently and the blocks compose by the `precedence`
@@ -607,6 +641,7 @@ across all of them. DataCite (10) outranks Crossref (20) outranks Zenodo (30)
 | `suppressed_reason` | `str` | why, shown on the record page; a curator's `suppressed: true` is refused without one |
 | `pinned` | `bool` | a pinned Tier-3 extraction (ADR-0038) |
 | `pin_source_key` | `str` | the content hash the pin was made against |
+| `alias_dois` | `list[str]` | **set-valued**; written once by `scripts/migrate_concept_dois.py` (`actor: migration`): the version DOIs that were records before #52, and, in an annotation of their own, those the logs named without a record (Zenodo's `extra.zenodo_version_doi`, a `HasVersion`). The record page's history names the DOIs each annotation added, and its note says which of the two they were |
 
 **Latest local event wins, per field** — except set-valued fields, which union
 across every annotation.
@@ -689,11 +724,11 @@ Written as one line; shown pretty here. This is real output from
       { "affiliation": "National Renewable Energy Laboratory",
         "name": "Okafor, Chidi", "orcid": "0000-0001-5109-3700" }
     ],
+    "alias_dois": ["10.5072/zenodo.1234567"],
     "doi": "10.5072/zenodo.1234566",
     "extra": {
       "zenodo_concept_recid": "1234566",
-      "zenodo_record_id": 1234567,
-      "zenodo_version_doi": "10.5072/zenodo.1234567"
+      "zenodo_record_id": 1234567
     },
     "iea_task": ["task-43"],
     "keywords": ["lidar", "wind energy", "Østerild", "remote sensing"],
@@ -702,10 +737,6 @@ Written as one line; shown pretty here. This is real output from
     "notes": "<p>Ten-minute statistics from a scanning lidar deployed at the Østerild National Test Centre during 2021.</p>",
     "published_date": "2024-06-01",
     "publisher": "Zenodo",
-    "related_identifiers": [
-      { "identifier": "10.5072/zenodo.1234566",
-        "identifier_type": "DOI", "relation": "IsVersionOf" }
-    ],
     "resource_kind": "dataset",
     "resources": [
       { "format": "csv", "name": "osterild-lidar-2021.csv",
@@ -763,6 +794,7 @@ run in which nothing changed produces no diff in `data/records/`.
 {
   "extras": [
     { "key": "access_status", "value": "open" },
+    { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },       // its version DOIs (#52)
     { "key": "authors", "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Müller, Søren Ø.\",\"orcid\":\"0000-0002-1825-0097\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Okafor, Chidi\",\"orcid\":\"0000-0001-5109-3700\"}]" },
     { "key": "curator_notes", "value": "[{\"added_at\":\"2026-08-28T09:00:00Z\",\"field\":\"license_id\",\"note\":\"OST note: the licence stated at source appears incorrect; see the LICENCE file in the archive.\"}]" },
     { "key": "doi", "value": "10.5072/zenodo.1234566" },
@@ -777,7 +809,6 @@ run in which nothing changed produces no diff in `data/records/`.
     { "key": "provenance", "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}" },
     { "key": "published_date", "value": "2024-06-01" },
     { "key": "publisher", "value": "Zenodo" },
-    { "key": "related_identifiers", "value": "[{\"identifier\":\"10.5072/zenodo.1234566\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]" },
     { "key": "resource_kind", "value": "dataset" },              // the coarse facet
     { "key": "resource_type", "value": "dataset" },              // the specific type (ADR-0040)
     { "key": "inclusion_basis", "value": "direct" },             // why it is here (ADR-0043)
@@ -949,9 +980,14 @@ two `annotated` events with `actor: "reconcile"` — the primary gains the other
 `source_urls` and a `local.links` entry, the secondary gains
 `local.suppressed: true`. **Nothing is deleted and no identity key is
 rewritten.** Automatic kinds need an explicit join key (`shared-doi`,
-`related-identifier`, `preprint-pair`); the fuzzy kind (`fuzzy-title`, `dc-08`)
-is **proposed only**, into `data/state/merge-proposals.json` and the run report, and
-`--apply` will not touch it.
+`related-identifier`, `preprint-pair`, `version-pair`); the fuzzy kind
+(`fuzzy-title`, `dc-08`) is **proposed only**, into
+`data/state/merge-proposals.json` and the run report, and `--apply` will not
+touch it. A Zenodo version never reaches dedupe: it is keyed on its concept on
+entry (§4). `version-pair` is the safety net for the pairs `canonical_doi()`
+leaves alone — another repository's versions, a version that names no concept
+(`x-12`). (The version records written before #52 were removed once, by
+`scripts/migrate_concept_dois.py`; nothing else in the harvest deletes a log.)
 
 **`harvest/linkcheck.py`** checks every record's outbound URLs with the usual
 etiquette and writes `data/state/link-check.json`. It never edits, withdraws or
@@ -979,8 +1015,8 @@ against the records the site lists (not suppressed, `inclusion_basis` not
 `none`):
 
 1. **By DOI**: the record with that identity, the record it was merged into
-   (ADR-0042, `matched_by: merge`), or a record stating the DOI as a version
-   (`HasVersion`/`IsVersionOf`, `matched_by: version`). A DOI whose record shares
+   (ADR-0042, `matched_by: merge`), or the record holding the DOI among its
+   `alias_dois` (#52, `matched_by: version`). A DOI whose record shares
    under half the words of the row's title (words of two letters or more, counted
    against the shorter title) is another work's DOI, and is not trusted.
 2. **By normalised title**, when exactly one listed record carries it
@@ -1061,7 +1097,15 @@ const records = defineCollection({
 `extras.suppressed == "true"` means **retained but not listed** — the record
 page and its URL still exist, and the record is excluded from listings, facets
 and the homepage. It is what a merge does to the losing identity (§14, track I)
-and what a curator does to a noise record. It is never deletion.
+and what a curator does to a noise record. It is never deletion. A merged-away
+record's page names the record it is listed as, in a "Listed as" row
+(`extras.merged_into`), not a banner, and that record's page names it back in
+an "Also catalogued as" row (found by following `merged_into` the other way;
+`merged_from` is not exported). Each side shows the other by its DOI, linked to
+its page here, so neither repeats it as a same-work related identifier
+(`IsIdenticalTo`, a version relation), nor lists the link the merge wrote to the
+other's landing page ("Catalogued as …", "Also catalogued as …" in
+`extras.local_links`) beside the source badges (check-render B.10).
 
 Per-record rendering notes:
 
@@ -1074,6 +1118,13 @@ Per-record rendering notes:
   requires an account or is embargoed.
 * `extras.source_urls` → "view at source" links, one per contributing system.
 * `extras.iea_task` → task chips; resolve display names from `groups.yaml`.
+* `extras.alias_dois` → the record's Version DOIs, under its DOI, once: in
+  full up to ten, folded behind "Show all N" past that, searchable, and not
+  repeated as `HasVersion` or `IsVersionOf` related identifiers (#52, fixture
+  `r-14`).
+* An `annotated` event whose `local` holds only `alias_dois` → its history line
+  names the version DOIs it added ("Version DOIs added: …"); its note says
+  where they came from.
 * Pagefind filters come from `data-pagefind-filter` attributes on the record
   page: task, resource kind, year, licence, source system, institution.
 * `/dev/components` is `data-pagefind-ignore` and `noindex`.

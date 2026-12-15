@@ -3,7 +3,9 @@
 An **identity key** is the catalogue's notion of "the same artifact". It is
 derived by a strict three-step preference order:
 
-1. ``10.5281/zenodo.123``      — the lowercase-normalised DOI, when one exists.
+1. ``10.5281/zenodo.123``      — the lowercase-normalised DOI, when one exists,
+                                 after :func:`canonical_doi` has put a Zenodo
+                                 version DOI on its concept DOI.
 2. ``zenodo|1234567``          — ``source_system|source_id``, when the source
                                  has a stable identifier of its own.
 3. ``hash|<16 hex>``           — a deterministic hash of normalised
@@ -11,6 +13,15 @@ derived by a strict three-step preference order:
                                  changes if the upstream title is corrected, so
                                  a corrected title creates a second record.
                                  Fixture ``x-06`` exists to keep this honest.
+
+**One artifact, one key, whichever DOI it was found by** (ADR-0042 as amended
+by #52). Zenodo mints a DOI per deposited version and a *concept* DOI that
+resolves to the latest. Every adapter that holds a DOI passes it through
+:func:`canonical_doi` with the payload it came with, before it calls
+:func:`identity_key`: a version DOI is keyed on the concept DOI its own payload
+states, and becomes one of the record's ``alias_dois``. Nothing is fetched to
+decide this; a DOI whose payload says nothing about versions is its own
+identity (fixture ``x-35``).
 
 A **slug** is the filesystem- and CKAN-safe rendering of an identity key. It is
 the CKAN ``package.name``, the record filename stem (``data/records/<slug>.json``),
@@ -27,10 +38,16 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
+from dataclasses import dataclass
+from typing import Any, Iterable, Mapping
 
 __all__ = [
     "IdentityError",
     "MAX_SLUG_LENGTH",
+    "ZENODO_DOI",
+    "CanonicalDoi",
+    "canonical_doi",
+    "alias_order",
     "identity_key",
     "identity_kind",
     "slugify",
@@ -141,6 +158,99 @@ def fragile_identity_key(title: str, first_author: str = "", year: str | int = "
     )
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
     return f"hash|{digest}"
+
+
+#: A Zenodo DOI, ``10.5281/zenodo.<record id>``, or the same on ``10.5072``, the
+#: DataCite test prefix Zenodo's sandbox mints and the invented fixtures wear.
+ZENODO_DOI = re.compile(r"^10\.(?:5281|5072)/zenodo\.(\d+)$")
+
+
+@dataclass(frozen=True)
+class CanonicalDoi:
+    """The DOI a record is keyed on, and the version DOIs one observation names for it."""
+
+    #: The DOI to key the record on: the concept DOI, when the DOI given was a version.
+    doi: str | None
+    #: Version DOIs of that record the observation names: the DOI given, when it
+    #: was a version, or the versions a concept's registry record declares.
+    aliases: tuple[str, ...] = ()
+
+
+def _relations(payload: Mapping[str, Any]) -> list[Mapping[str, Any]]:
+    """DataCite's ``relatedIdentifiers``: a listing item's, or a ``/dois/<doi>`` response's."""
+    attributes = payload.get("attributes")
+    if not isinstance(attributes, Mapping):
+        data = payload.get("data")
+        attributes = data.get("attributes") if isinstance(data, Mapping) else None
+    related = attributes.get("relatedIdentifiers") if isinstance(attributes, Mapping) else None
+    return [item for item in related or [] if isinstance(item, Mapping)]
+
+
+def _zenodo_targets(relations: Iterable[Mapping[str, Any]], relation: str) -> list[str]:
+    """The Zenodo DOIs ``relations`` name under ``relation`` (lowercase), in order."""
+    from harvest.doi import normalise_doi  # local import: avoids a cycle
+
+    found: list[str] = []
+    for item in relations:
+        if str(item.get("relationType") or "").strip().lower() != relation:
+            continue
+        if str(item.get("relatedIdentifierType") or "").strip().upper() != "DOI":
+            continue
+        target = normalise_doi(item.get("relatedIdentifier"))
+        if target and ZENODO_DOI.match(target) and target not in found:
+            found.append(target)
+    return found
+
+
+def alias_order(doi: str) -> tuple[int, int, str]:
+    """Sort key for a record's other DOIs: Zenodo's by record number, oldest first."""
+    match = ZENODO_DOI.match(doi)
+    return (0, int(match.group(1)), doi) if match else (1, 0, doi)
+
+
+def canonical_doi(doi: str | None, payload: Mapping[str, Any] | None = None) -> CanonicalDoi:
+    """The DOI to key a record on, read from the payload the DOI came with.
+
+    A **Zenodo version DOI is keyed on its concept DOI**, taken from whichever
+    statement the payload carries:
+
+    * a Zenodo record's ``conceptdoi``;
+    * a DataCite record's ``IsVersionOf`` relation to another Zenodo DOI, in a
+      listing item (``attributes``) or a ``/dois/<doi>`` response
+      (``data.attributes``).
+
+    The version DOI comes back as the concept's alias. A concept's own DataCite
+    record declares its versions (``HasVersion``), and those come back as its
+    aliases. A DOI whose payload says nothing about versions — a Crossref
+    record, a DOI outside Zenodo, a payload naming two concepts — is its own
+    identity.
+
+    Pure: nothing is fetched. The payload's own statement is the evidence, which
+    is why the caller passes the payload it already holds (fixture ``x-35``).
+    """
+    from harvest.doi import normalise_doi  # local import: avoids a cycle
+
+    own = normalise_doi(doi)
+    if not own:
+        return CanonicalDoi(None)
+    payload = payload if isinstance(payload, Mapping) else {}
+
+    if "conceptdoi" in payload:  # a Zenodo record: every one of them is a version
+        concept = normalise_doi(payload.get("conceptdoi"))
+        if concept and concept != own:
+            return CanonicalDoi(concept, (own,))
+        return CanonicalDoi(own)
+
+    if not ZENODO_DOI.match(own):
+        return CanonicalDoi(own)
+    relations = _relations(payload)
+    concepts = [target for target in _zenodo_targets(relations, "isversionof") if target != own]
+    if len(concepts) == 1:
+        return CanonicalDoi(concepts[0], (own,))
+    if concepts:
+        return CanonicalDoi(own)  # two concepts stated: no statement to act on
+    versions = [target for target in _zenodo_targets(relations, "hasversion") if target != own]
+    return CanonicalDoi(own, tuple(sorted(versions, key=alias_order)))
 
 
 def identity_key(

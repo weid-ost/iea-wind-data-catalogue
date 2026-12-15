@@ -1,9 +1,9 @@
 {
-  "case": "INVENTED pages (marked in each HTML), real DataCite resolution: OpenOA (10.5281/zenodo.11289823) is cited on both the Task 43 and the Task 49 publication pages. ONE record, iea_task ['task-43', 'task-49'], both pages in source_urls, and a source key over both pages' content hashes so the record re-emits when either page moves.",
-  "expected_slug": "doi-10-5281-zenodo-11289823",
+  "case": "INVENTED pages (marked in each HTML), real DataCite resolution: OpenOA's version DOI 10.5281/zenodo.11289823 is cited on both the Task 43 and the Task 49 publication pages. ONE record, keyed on OpenOA's concept DOI 10.5281/zenodo.4549875, which the version's DataCite record names (IsVersionOf), with the cited version as its alias (#52), iea_task ['task-43', 'task-49'], both pages in source_urls, and a source key over both pages' content hashes so the record re-emits when either page moves.",
+  "expected_slug": "doi-10-5281-zenodo-4549875",
   "fixture_id": "iea-06-multi-task",
   "fixture_kind": "source_namespace",
-  "identity_key": "10.5281/zenodo.11289823",
+  "identity_key": "10.5281/zenodo.4549875",
   "pages": [
     "raw/iea-06-multi-task-task43.html",
     "raw/iea-06-multi-task-task49.html"
@@ -41,6 +41,9 @@
   },
   "raw": "raw/iea-06-multi-task.json",
   "source": {
+    "alias_dois": [
+      "10.5281/zenodo.11289823"
+    ],
     "authors": [
       {
         "family": "Perr-Sauer",
@@ -134,7 +137,7 @@
         "name": "Meissner, John"
       }
     ],
-    "doi": "10.5281/zenodo.11289823",
+    "doi": "10.5281/zenodo.4549875",
     "extra": {
       "resolved_by": "datacite",
       "cited_on": [
@@ -197,6 +200,6 @@
     "url": "https://zenodo.org/doi/10.5281/zenodo.11289823",
     "version": "v3.1.2"
   },
-  "source_id": "10.5281/zenodo.11289823",
-  "source_key": "71e247b746edd770~m2"
+  "source_id": "10.5281/zenodo.4549875",
+  "source_key": "71e247b746edd770~m3"
 }

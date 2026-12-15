@@ -8,6 +8,7 @@
  * a default that would make "we don't know" look like "no".
  */
 import { LICENSES } from '../licenses.mjs';
+import { recordPath } from './url';
 import {
   accessStatuses,
   asLabels,
@@ -104,12 +105,87 @@ export const relatedIdentifiersOf = (
 ): { relation?: string; identifier: string; identifier_type?: string }[] =>
   jsonExtra(pkg, 'related_identifiers', []);
 
+/**
+ * The record's other DOIs: every version DOI observed for it or declared by it
+ * (#52). A Zenodo deposit is keyed on its concept DOI, and these are the
+ * version DOIs a reader may have cited instead — so they are shown, and
+ * searchable, but never a record of their own.
+ */
+export const aliasDoisOf = (pkg: CkanPackage): string[] => jsonExtra<string[]>(pkg, 'alias_dois', []);
+
+/** A DOI as written anywhere — `https://doi.org/…`, `doi:…`, any case — bare and lower-cased. */
+export const bareDoi = (value: string): string =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)/, '');
+
+/** DataCite's relations between two DOIs for one work: its versions, or the same thing twice. */
+const SAME_WORK_RELATIONS = new Set([
+  'HasVersion',
+  'IsVersionOf',
+  'IsNewVersionOf',
+  'IsPreviousVersionOf',
+  'IsIdenticalTo',
+]);
+
+/**
+ * The related identifiers worth a line of their own. A same-work relation that
+ * names a DOI the page already shows — the record's own, one of its version
+ * DOIs, or `shown`, the other side of a merge — would show it twice.
+ */
+export const otherRelatedIdentifiersOf = (pkg: CkanPackage, shown: string[] = []) => {
+  const own = new Set(
+    [extra(pkg, 'doi') ?? '', ...aliasDoisOf(pkg), ...shown].filter(Boolean).map(bareDoi)
+  );
+  return relatedIdentifiersOf(pkg).filter(
+    (r) => !(SAME_WORK_RELATIONS.has(r.relation ?? '') && own.has(bareDoi(r.identifier)))
+  );
+};
+
+/** Another record, as a value that links to its page here: its DOI, or its title when it has none. */
+const pageOf = (other: CkanPackage) => ({
+  value: extra(other, 'doi') ?? other.title,
+  href: recordPath(other.name),
+});
+
+/**
+ * The rows that say which record this is: its DOI, its version DOIs (#52), and
+ * either side of a merge (ADR-0042) — the record a merged-away one is listed
+ * as, or the records merged into this one. Another record is named by its DOI,
+ * because two descriptions of one artifact share a title and differ in that.
+ */
+export function identifierRows(
+  pkg: CkanPackage,
+  merge: { listedAs?: CkanPackage; alsoCatalogued?: CkanPackage[] } = {}
+) {
+  const { listedAs, alsoCatalogued = [] } = merge;
+  return [
+    { field: 'doi', label: 'DOI', value: extra(pkg, 'doi'), mono: true },
+    { field: 'alias_dois', label: 'Version DOIs', items: aliasDoisOf(pkg), mono: true },
+    {
+      label: 'Also catalogued as',
+      items: alsoCatalogued.map(pageOf),
+      mono: alsoCatalogued.every((other) => extra(other, 'doi')),
+    },
+    {
+      label: 'Listed as',
+      ...(listedAs ? pageOf(listedAs) : {}),
+      mono: Boolean(listedAs && extra(listedAs, 'doi')),
+    },
+  ];
+}
+
 export const isWithdrawn = (pkg: CkanPackage): boolean =>
   extra(pkg, 'lifecycle_state') === 'withdrawn' || boolExtra(pkg, 'withdrawn');
 
 export const isSuppressed = (pkg: CkanPackage): boolean => boolExtra(pkg, 'suppressed');
 
-/** Suppressed by the reconciler: the losing half of a merge (ADR-0041). */
+/**
+ * Suppressed by the reconciler: the losing half of a merge (ADR-0042) — a
+ * dataset version at DTU Data or Mendeley Data folded into the dataset. A Zenodo
+ * version DOI is never one of these: it is one of its concept's `alias_dois`.
+ */
 export const isMergedAway = (pkg: CkanPackage): boolean =>
   isSuppressed(pkg) && Boolean(extra(pkg, 'merged_into'));
 

@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.4385727\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"USTUTT\",\"family\":\"Mahfouz\",\"given\":\"Youssef\",\"name\":\"Mahfouz, Youssef\"},{\"affiliation\":\"USTUTT\",\"family\":\"Salari\",\"given\":\"Mohammad\",\"name\":\"Salari, Mohammad\"},{\"affiliation\":\"ESTEYCO\",\"family\":\"Vigara\",\"given\":\"Fernando\",\"name\":\"Vigara, Fernando\"},{\"affiliation\":\"ESTEYCO\",\"family\":\"Hernandez\",\"given\":\"Sergio\",\"name\":\"Hernandez, Sergio\"},{\"affiliation\":\"UPC\",\"name\":\"Climent Molins\"},{\"affiliation\":\"UPC\",\"family\":\"Trubat\",\"given\":\"Pau\",\"name\":\"Trubat, Pau\"},{\"affiliation\":\"DTU\",\"family\":\"Bredmose\",\"given\":\"Henrik\",\"name\":\"Bredmose, Henrik\"},{\"affiliation\":\"DTU\",\"family\":\"Pegalajar-Jurado\",\"given\":\"Antonio\",\"name\":\"Pegalajar-Jurado, Antonio\"}]"
     },
@@ -47,10 +51,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.4385727\",\"url\":\"https://zenodo.org/record/4385727\"}]"
     },
     {
       "key": "provenance",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/4385727\",\"https://zenodo.org/record/4385726\",\"https://zenodo.org/record/4385727\"]"
+      "value": "[\"https://zenodo.org/records/4385727\",\"https://zenodo.org/record/4385726\"]"
     },
     {
       "key": "withdrawn",

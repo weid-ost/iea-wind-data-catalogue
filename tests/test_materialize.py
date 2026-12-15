@@ -142,6 +142,32 @@ class TestCkanShape:
         assert (repo / "data" / "records" / "doi-10-5281-zenodo-1234.json").exists()
 
 
+class TestAliasDois:
+    """#52: the record's other DOIs, for the record page and the search."""
+
+    def extras(self, repo: Path) -> dict:
+        result = materialize_all(root=repo)
+        assert result.ok, result.violations
+        package = json.loads(
+            (repo / "data" / "records" / "doi-10-5281-zenodo-1234.json").read_text()
+        )
+        return {extra["key"]: extra["value"] for extra in package["extras"]}
+
+    def test_they_are_listed_oldest_first_without_the_records_own(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        seed(events_dir, alias_dois=["10.5281/zenodo.12340", KEY, "10.5281/zenodo.1235"])
+        annotate(KEY, {"alias_dois": ["10.5281/zenodo.999"]}, actor="migration",
+                 events_dir=events_dir, observed_at="2026-01-02T00:00:00Z")
+        assert json.loads(self.extras(repo)["alias_dois"]) == [
+            "10.5281/zenodo.999", "10.5281/zenodo.1235", "10.5281/zenodo.12340",
+        ]
+
+    def test_a_record_with_none_carries_no_extra(self, repo: Path, events_dir: Path) -> None:
+        seed(events_dir)
+        assert "alias_dois" not in self.extras(repo)
+
+
 class TestByteStability:
     def test_materialising_twice_is_byte_identical(self, repo: Path, events_dir: Path) -> None:
         seed(events_dir)

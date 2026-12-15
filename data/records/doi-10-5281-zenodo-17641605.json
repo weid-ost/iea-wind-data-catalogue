@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.17641606\",\"10.5281/zenodo.19070012\",\"10.5281/zenodo.21964488\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Gräfe\",\"given\":\"Moritz\",\"name\":\"Gräfe, Moritz\",\"orcid\":\"0000-0002-8541-2324\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Pettas\",\"given\":\"Vasilis\",\"name\":\"Pettas, Vasilis\",\"orcid\":\"0000-0001-9985-9031\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Ioannou\",\"given\":\"Anastasia\",\"name\":\"Ioannou, Anastasia\",\"orcid\":\"0000-0002-0548-7220\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Shields\",\"given\":\"Matt\",\"name\":\"Shields, Matt\",\"orcid\":\"0000-0002-0698-3816\"},{\"affiliation\":\"University of Strathclyde\",\"family\":\"Kolios\",\"given\":\"Athanasios\",\"name\":\"Kolios, Athanasios\",\"orcid\":\"0000-0001-6711-641X\"},{\"family\":\"Dimitrov\",\"given\":\"Nikolay\",\"name\":\"Dimitrov, Nikolay\",\"orcid\":\"0000-0003-0980-1771\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.21964488\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.21964488\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/21964488\",\"https://zenodo.org/doi/10.5281/zenodo.17641605\",\"https://zenodo.org/doi/10.5281/zenodo.21964488\"]"
+      "value": "[\"https://zenodo.org/records/21964488\",\"https://zenodo.org/doi/10.5281/zenodo.17641605\"]"
     },
     {
       "key": "withdrawn",

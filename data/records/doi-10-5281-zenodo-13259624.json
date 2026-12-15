@@ -1,0 +1,129 @@
+{
+  "extras": [
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.13259625\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"DNV\",\"family\":\"Alex Byrne\",\"name\":\"Alex Byrne\"},{\"affiliation\":\"Aalborg University\",\"family\":\"Jannie Nielsen\",\"name\":\"Jannie Nielsen\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Josh Paquette\",\"name\":\"Josh Paquette\"},{\"affiliation\":\"ServusNet\",\"family\":\"Des Farren\",\"name\":\"Des Farren\"},{\"affiliation\":\"WPS\",\"family\":\"Nathan Hoerning\",\"name\":\"Nathan Hoerning\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Nikolay Dimitrov\",\"name\":\"Nikolay Dimitrov\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Ryan Clarke\",\"name\":\"Ryan Clarke\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Lili Haus\",\"name\":\"Lili Haus\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Noah Myrent\",\"name\":\"Noah Myrent\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Brandon Fitchett\",\"name\":\"Brandon Fitchett\"},{\"affiliation\":\"DNV\",\"family\":\"Murray Fisher\",\"name\":\"Murray Fisher\"},{\"affiliation\":\"SGRE\",\"family\":\"Rasmus Frederiksen\",\"name\":\"Rasmus Frederiksen\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.13259624"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.13259624"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-43\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-08-07"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.13259624\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.13259624"
+    },
+    {
+      "key": "source_key",
+      "value": "f232de6375d3e376~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.13259625"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.13259625\",\"https://iea-wind.org/task43/t43-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-43"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-13259624",
+  "notes": "",
+  "owner_org": "sandia",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.13259625"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Enabling Risk-Based Maintenance for Blades through Digitalisation",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.13259625"
+}

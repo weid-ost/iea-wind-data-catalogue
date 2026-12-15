@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.5718668\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"University of Stuttgart\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Wuerth\",\"given\":\"Ines\",\"name\":\"Wuerth, Ines\",\"orcid\":\"0000-0002-1365-0243\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"Fraunhofer IEE\",\"family\":\"Klaas-Witt\",\"given\":\"Tobias\",\"name\":\"Klaas-Witt, Tobias\"},{\"affiliation\":\"energiewerkstatt\",\"family\":\"Stoekl\",\"given\":\"Alexander\",\"name\":\"Stoekl, Alexander\"},{\"affiliation\":\"Nergica\",\"family\":\"Defossez\",\"given\":\"Marc\",\"name\":\"Defossez, Marc\"},{\"affiliation\":\"IAV GmbH Ingenieurgesellschaft Auto und Verkehr\",\"family\":\"Schild\",\"given\":\"Axel\",\"name\":\"Schild, Axel\"}]"
     },
@@ -57,10 +61,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.5718668\",\"url\":\"https://zenodo.org/record/5718668\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
     },
@@ -106,7 +106,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/IEA-Wind-Task-32/2021-General-Meeting-Minutes\",\"https://zenodo.org/records/5718668\",\"https://zenodo.org/record/5718667\",\"https://zenodo.org/record/5718668\"]"
+      "value": "[\"https://github.com/IEA-Wind-Task-32/2021-General-Meeting-Minutes\",\"https://zenodo.org/records/5718668\",\"https://zenodo.org/record/5718667\"]"
     },
     {
       "key": "withdrawn",

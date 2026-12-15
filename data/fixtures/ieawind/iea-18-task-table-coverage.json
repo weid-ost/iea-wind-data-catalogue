@@ -1,5 +1,5 @@
 {
-  "case": "INVENTED page (marked in the file), modelled on the live Task 43 publications table: ten rows, eight with a DOI, reconciled against an INVENTED catalogue of nine records (#41). Row 1 is held under its own DOI; row 2 under its concept DOI, because its version record was merged into it (ADR-0042); row 3 under the record that states it as a version (HasVersion); row 4 under the one listed record with its title, its own DOI being held nowhere; row 8 under the DOI its URL cell links, the DOI cell being empty. Row 5's DOI did not resolve this run and row 6's was suppressed by a curator, so both are missing, each with that cause. Row 7 carries row 1's DOI, so the catalogue lists its DOI under another title, and it is unmatched, not held. Row 9 gives no DOI and its title is only on a record the catalogue does not list, so it is unmatched; row 10 gives no DOI and its title is on one listed record, which holds it.",
+  "case": "INVENTED page (marked in the file), modelled on the live Task 43 publications table: ten rows, eight with a DOI, reconciled against an INVENTED catalogue of nine records (#41). Row 1 is held under its own DOI; row 2 under its concept DOI, because its version record was merged into it (ADR-0042); row 3 under the record that holds it as one of its other DOIs (alias_dois, #52); row 4 under the one listed record with its title, its own DOI being held nowhere; row 8 under the DOI its URL cell links, the DOI cell being empty. Row 5's DOI did not resolve this run and row 6's was suppressed by a curator, so both are missing, each with that cause. Row 7 carries row 1's DOI, so the catalogue lists its DOI under another title, and it is unmatched, not held. Row 9 gives no DOI and its title is only on a record the catalogue does not list, so it is unmatched; row 10 gives no DOI and its title is on one listed record, which holds it.",
   "catalogue": [
     {
       "extras": [
@@ -66,6 +66,10 @@
     {
       "extras": [
         {
+          "key": "alias_dois",
+          "value": "[\"10.5072/iea-18.301\"]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/iea-18.300"
         },
@@ -76,10 +80,6 @@
         {
           "key": "inclusion_basis",
           "value": "direct"
-        },
-        {
-          "key": "related_identifiers",
-          "value": "[{\"identifier\":\"10.5072/iea-18.301\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
         }
       ],
       "name": "doi-10-5072-iea-18-300",

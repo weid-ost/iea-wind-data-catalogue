@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.1284069\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"EnBW Energie Baden-Württemberg AG\",\"family\":\"Reith\",\"given\":\"Sören\",\"name\":\"Reith, Sören\"},{\"affiliation\":\"EnBW Energie Baden-Württemberg AG\",\"family\":\"Kölbel\",\"given\":\"Thomas\",\"name\":\"Kölbel, Thomas\"},{\"affiliation\":\"EnBW Energie Baden-Württemberg AG\",\"family\":\"Schlagermann\",\"given\":\"Pascal\",\"name\":\"Schlagermann, Pascal\"},{\"affiliation\":\"University of Milan\",\"family\":\"Pellizzone\",\"given\":\"Anna\",\"name\":\"Pellizzone, Anna\"},{\"affiliation\":\"University of Siena\",\"family\":\"Allansdottir\",\"given\":\"Agnes\",\"name\":\"Allansdottir, Agnes\"}]"
     },
@@ -47,10 +51,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.1284069\",\"url\":\"https://zenodo.org/record/1284069\"}]"
     },
     {
       "key": "provenance",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/1284069\",\"https://zenodo.org/record/1284068\",\"https://zenodo.org/record/1284069\"]"
+      "value": "[\"https://zenodo.org/records/1284069\",\"https://zenodo.org/record/1284068\"]"
     },
     {
       "key": "withdrawn",

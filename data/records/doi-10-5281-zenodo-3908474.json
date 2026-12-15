@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.3908475\",\"10.5281/zenodo.3909488\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Alcayaga\",\"given\":\"Leonardo\",\"name\":\"Alcayaga, Leonardo\",\"orcid\":\"0000-0003-4175-9024\"},{\"family\":\"Floors\",\"given\":\"Rogier\",\"name\":\"Floors, Rogier\",\"orcid\":\"0000-0002-9363-4699\"},{\"family\":\"Santos\",\"given\":\"Pedro\",\"name\":\"Santos, Pedro\",\"orcid\":\"0000-0003-2962-1364\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.3908475\",\"url\":\"https://zenodo.org/record/3908475\"},{\"label\":\"Also catalogued as 10.5281/zenodo.3909488\",\"url\":\"https://zenodo.org/record/3909488\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020\",\"https://zenodo.org/records/3909488\",\"https://zenodo.org/record/3908474\",\"https://zenodo.org/records/3908475\",\"https://zenodo.org/record/3908475\",\"https://zenodo.org/record/3909488\"]"
+      "value": "[\"https://github.com/IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020\",\"https://zenodo.org/records/3909488\",\"https://zenodo.org/record/3908474\"]"
     },
     {
       "key": "withdrawn",

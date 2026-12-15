@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.11225637\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"clockworkX (Germany)\",\"family\":\"Castellano\",\"given\":\"Nicolas Munoz\",\"name\":\"Castellano, Nicolas Munoz\"},{\"affiliation\":\"clockworkX (Germany)\",\"family\":\"Duschl\",\"given\":\"Marcus\",\"name\":\"Duschl, Marcus\"},{\"affiliation\":\"Siemens (Germany)\",\"family\":\"Emiroglu\",\"given\":\"Altug\",\"name\":\"Emiroglu, Altug\"},{\"affiliation\":\"ServusNet Analytics (Ireland)\",\"family\":\"Farren\",\"given\":\"Des\",\"name\":\"Farren, Des\"},{\"affiliation\":\"Fraunhofer IEE (Germany)\",\"family\":\"Hahn\",\"given\":\"Berthold\",\"name\":\"Hahn, Berthold\"},{\"affiliation\":\"UKA (Germany)\",\"family\":\"Lutz\",\"given\":\"Marc Alexander\",\"name\":\"Lutz, Marc Alexander\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Myrent\",\"given\":\"Noah\",\"name\":\"Myrent, Noah\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Quick\",\"given\":\"Julian\",\"name\":\"Quick, Julian\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Sempreviva\",\"given\":\"Anna Maria\",\"name\":\"Sempreviva, Anna Maria\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Haus\",\"given\":\"Lili\",\"name\":\"Haus, Lili\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.11225637\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.11225637\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/11225637\",\"https://zenodo.org/doi/10.5281/zenodo.11225636\",\"https://zenodo.org/doi/10.5281/zenodo.11225637\"]"
+      "value": "[\"https://zenodo.org/records/11225637\",\"https://zenodo.org/doi/10.5281/zenodo.11225636\"]"
     },
     {
       "key": "withdrawn",

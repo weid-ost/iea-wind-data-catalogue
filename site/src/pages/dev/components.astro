@@ -23,7 +23,6 @@ import LinkRotNote from '../../components/LinkRotNote.astro';
 import MetadataList from '../../components/MetadataList.astro';
 import Pagination from '../../components/Pagination.astro';
 import Panel from '../../components/Panel.astro';
-import MergedBanner from '../../components/MergedBanner.astro';
 import OutOfScopeBanner from '../../components/OutOfScopeBanner.astro';
 import SuppressedBanner from '../../components/SuppressedBanner.astro';
 import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
@@ -40,18 +39,26 @@ import ThemeToggle from '../../components/ThemeToggle.astro';
 import WithdrawnBanner from '../../components/WithdrawnBanner.astro';
 import Swatches from '../../components/Swatches.astro';
 
-import { catalogue, fixtures } from '../../lib/catalogue';
+import { allEntries, catalogue, fixtures, mergedSources, mergedTarget } from '../../lib/catalogue';
 import { facetsFor } from '../../lib/facets';
 import {
   freshness,
+  readEvents,
   uiFixture,
   type LastRun,
   type LinkCheck,
   type SourceStatus,
 } from '../../lib/state';
-import { provenanceOf, curatorNotesOf, retractionOf, extra } from '../../lib/record';
+import {
+  aliasDoisOf,
+  curatorNotesOf,
+  extra,
+  identifierRows,
+  isMergedAway,
+  provenanceOf,
+  retractionOf,
+} from '../../lib/record';
 import { resourceKinds, typesOfKind } from '../../lib/vocabulary';
-import { recordPath } from '../../lib/url';
 
 // The gallery renders real records from `data/records/` when they exist, plus the
 // pathological fixtures always. Storybook stories use synthetic args; this
@@ -60,9 +67,18 @@ const fixtureEntries = await fixtures();
 const real = (await catalogue()).filter((entry) => entry.origin === 'records');
 const byId = new Map(fixtureEntries.map((entry) => [entry.fixtureId!, entry]));
 const pick = (id: string) => byId.get(id)!;
-// Any listed record will do as the merge banner's "listed here as" target: it
-// has a page in whichever mode the site was built, so the link resolves.
-const listedExample = (await catalogue())[0];
+// A record's version DOIs under its DOI (#52): the real record with the most, in
+// full, and r-14's forty-eight, folded. The first one's history names them too.
+const mostVersions = real
+  .filter((entry) => aliasDoisOf(entry.pkg).length > 0)
+  .sort((a, b) => aliasDoisOf(b.pkg).length - aliasDoisOf(a.pkg).length)[0];
+const manyVersions = pick('r-14-many-versions');
+const versionHistory = mostVersions ? readEvents(mostVersions.pkg.name) : [];
+// The two sides of a merge: a real one when the build has one, else two listed
+// records stand in, each of which has a page in either mode.
+const mergedAway = (await allEntries()).find((entry) => isMergedAway(entry.pkg));
+const listedAs = (mergedAway && (await mergedTarget(mergedAway.pkg))) ?? (await catalogue())[0];
+const alsoCatalogued = mergedAway ? await mergedSources(listedAs.pkg) : [(await catalogue())[1]];
 
 const facets = facetsFor(fixtureEntries);
 
@@ -380,47 +396,12 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       </div>
 
       <div class="case">
-        <h3>Merged banner — a version DOI listed under its concept DOI</h3>
-        <p class="secondary">
-          What a visitor sees on a record the reconciler merged away. The page
-          and the URL survive so an existing citation still resolves; only the
-          listing loses it (ADR-0041). The first links to the surviving record's
-          page here, then to it at the source; the second is the fallback when the
-          catalogue holds no page for the surviving record.
-        </p>
-        <div class="stack">
-          <MergedBanner
-            links={[
-              {
-                url: 'https://zenodo.org/doi/10.5281/zenodo.22078127',
-                label: 'Catalogued as 10.5281/zenodo.22078127',
-              },
-            ]}
-            listedAs={
-              listedExample && {
-                href: recordPath(listedExample.pkg.name),
-                title: listedExample.pkg.title,
-              }
-            }
-          />
-          <MergedBanner
-            links={[
-              {
-                url: 'https://zenodo.org/doi/10.5281/zenodo.22078127',
-                label: 'Catalogued as 10.5281/zenodo.22078127',
-              },
-            ]}
-          />
-        </div>
-      </div>
-
-      <div class="case">
         <h3>Suppressed banner — removed from the listings by a curator</h3>
         <p class="secondary">
-          What a visitor sees on a record a curator suppressed, as against one
-          the reconciler merged away. The reason is the curator's, verbatim; the
-          annotation replay refuses a suppression without one. The second case
-          is the fallback for a record suppressed before that rule existed.
+          What a visitor sees on a record a curator suppressed. The reason is
+          the curator's, verbatim; the annotation replay refuses a suppression
+          without one. The second case is the fallback for a record suppressed
+          before that rule existed.
         </p>
         <div class="stack">
           <SuppressedBanner
@@ -464,6 +445,35 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       </div>
 
       <div class="case">
+        <h3>Metadata list — a record's version DOIs under its DOI</h3>
+        <p class="secondary">
+          Version DOIs under the concept DOI (#52):
+          {mostVersions && <>in full (<code>{mostVersions.pkg.name}</code>, the real record with the most), or</>}
+          folded behind their count (<code>r-14-many-versions</code>, 48).
+        </p>
+        <div class="stack">
+          {mostVersions && <MetadataList rows={identifierRows(mostVersions.pkg)} />}
+          <MetadataList rows={identifierRows(manyVersions.pkg)} />
+        </div>
+      </div>
+
+      <div class="case">
+        <h3>Metadata list — “Listed as”, on a merged-away record</h3>
+        {mergedAway && <p class="secondary">Rendered for <code>{mergedAway.pkg.name}</code>.</p>}
+        <MetadataList
+          rows={identifierRows(mergedAway?.pkg ?? alsoCatalogued[0].pkg, { listedAs: listedAs.pkg })}
+        />
+      </div>
+
+      <div class="case">
+        <h3>Metadata list — “Also catalogued as”, on the record listed</h3>
+        {mergedAway && <p class="secondary">Rendered for <code>{listedAs.pkg.name}</code>.</p>}
+        <MetadataList
+          rows={identifierRows(listedAs.pkg, { alsoCatalogued: alsoCatalogued.map((entry) => entry.pkg) })}
+        />
+      </div>
+
+      <div class="case">
         <h3>Event history — populated, and empty</h3>
         <div class="grid-2">
           <EventHistory id="gallery-history-full" events={pick('r-04-withdrawn').events} />
@@ -475,6 +485,14 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
           />
         </div>
       </div>
+
+      {versionHistory.length > 0 && (
+        <div class="case">
+          <h3>Event history — the version DOIs a record was given</h3>
+          <p class="secondary">Rendered for <code>{mostVersions!.pkg.name}</code>.</p>
+          <EventHistory id="gallery-history-versions" events={versionHistory} />
+        </div>
+      )}
 
       <div class="case">
         <h3>Citation block, with the copy button</h3>

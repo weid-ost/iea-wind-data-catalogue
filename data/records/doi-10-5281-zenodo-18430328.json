@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.18430329\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Delft University of Technology\",\"family\":\"Cibin\",\"given\":\"Nicola\",\"name\":\"Cibin, Nicola\",\"orcid\":\"0009-0008-4075-193X\"},{\"affiliation\":\"Utrecht University\",\"family\":\"Mwangi\",\"given\":\"Agrippina\",\"name\":\"Mwangi, Agrippina\",\"orcid\":\"0000-0002-3663-8335\"},{\"affiliation\":\"Norwegian University of Science and Technology\",\"family\":\"Shao\",\"given\":\"Han\",\"name\":\"Shao, Han\",\"orcid\":\"0000-0001-9664-8255\"},{\"affiliation\":\"Imperial College London\",\"family\":\"Arjomandi-Nezhad\",\"given\":\"Ali\",\"name\":\"Arjomandi-Nezhad, Ali\",\"orcid\":\"0000-0002-2568-0853\"},{\"affiliation\":\"Siemens Gamesa Renewable Energy AS\",\"family\":\"Gomes Guerreiro\",\"given\":\"Gabriel Miguel\",\"name\":\"Gomes Guerreiro, Gabriel Miguel\",\"orcid\":\"0000-0002-0803-0795\"},{\"affiliation\":\"Typhoon HiL\",\"family\":\"Vilerá\",\"given\":\"Kaio Vinícius\",\"name\":\"Vilerá, Kaio Vinícius\",\"orcid\":\"0000-0001-5944-056X\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Leiva Vilaplana\",\"given\":\"Jose Angel\",\"name\":\"Leiva Vilaplana, Jose Angel\",\"orcid\":\"0000-0003-2595-5682\"}]"
     },
@@ -47,10 +51,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.18430329\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.18430329\"}]"
     },
     {
       "key": "provenance",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/18430329\",\"https://zenodo.org/doi/10.5281/zenodo.18430328\",\"https://zenodo.org/doi/10.5281/zenodo.18430329\"]"
+      "value": "[\"https://zenodo.org/records/18430329\",\"https://zenodo.org/doi/10.5281/zenodo.18430328\"]"
     },
     {
       "key": "withdrawn",

@@ -11,10 +11,10 @@ each named. A publication that drops out of the catalogue shows up that week.
 **Matching, most certain first.** Tables are edited by hand, so nothing about a
 row's position or wording is relied on.
 
-1. **The row's DOI.** A listed record with that DOI holds the row. A record
-   merged into another holds it under the record it was merged into (a version
-   DOI folded into its concept, ADR-0042), and so does a listed record that
-   states the DOI as one of its versions.
+1. **The row's DOI.** A listed record with that DOI holds the row, and so does
+   a listed record that has it among its ``alias_dois``: a Zenodo version DOI is
+   held by the record keyed on its concept (ADR-0042 as amended by #52). A
+   record merged into another holds it under the record it was merged into.
 2. **The row's title**, normalised, when its DOI leads nowhere or it gives none.
    Exactly one listed record must carry that title: two is a guess.
 
@@ -40,7 +40,6 @@ import re
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping
 
-from harvest.dedupe import VERSION_RELATIONS
 from harvest.doi import extract_dois, normalise_doi
 from harvest.identity import normalise_title
 
@@ -153,8 +152,8 @@ class _Catalogue:
             self.by_key[key] = (str(record.get("title") or ""), extras)
 
         # A DOI finds the record it is the identity of, before any record that
-        # merely displays it: a record keyed on a version DOI displays its
-        # concept DOI, which is the identity of another record.
+        # merely displays it: a record enriched under an identity it was handed
+        # (identity_override) may display a DOI that is another record's key.
         self.by_doi: dict[str, str] = {
             normalise_doi(key): key for key in self.by_key if normalise_doi(key)
         }
@@ -164,17 +163,16 @@ class _Catalogue:
                 self.by_doi.setdefault(doi, key)
 
         self.by_title: dict[str, list[str]] = {}
-        #: A DOI a listed record states as its version, or as what it is a version of.
+        #: A version DOI of a listed record: one of its ``alias_dois``.
         self.versions: dict[str, str] = {}
         for key, (title, extras) in sorted(self.by_key.items()):
             if not _listed(extras):
                 continue
             if normalise_title(title):
                 self.by_title.setdefault(normalise_title(title), []).append(key)
-            for item in _decoded(extras.get("related_identifiers")):
-                relation = str(item.get("relation") or "").strip().lower()
-                doi = normalise_doi(item.get("identifier"))
-                if relation in VERSION_RELATIONS and doi and doi != key:
+            for alias in _decoded(extras.get("alias_dois")):
+                doi = normalise_doi(alias)
+                if doi and doi != key:
                     self.versions.setdefault(doi, key)
 
     def listed_under(self, key: str) -> str | None:
@@ -246,12 +244,13 @@ class _Catalogue:
         return "unmatched", {**entry, "reason": "no DOI, and no listed record has this title"}
 
 
-def _decoded(value: Any) -> list[dict]:
+def _decoded(value: Any) -> list[str]:
+    """A JSON-encoded list extra, as its string members."""
     try:
         decoded = json.loads(value) if isinstance(value, str) else value
     except ValueError:
         return []
-    return [item for item in decoded or [] if isinstance(item, dict)]
+    return [item for item in decoded or [] if isinstance(item, str)]
 
 
 def reconcile(

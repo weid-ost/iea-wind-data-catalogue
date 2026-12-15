@@ -50,6 +50,18 @@ Identity
     (fixture ``dc-05``). ``source_id`` is normalised the same way, so a case
     variant does not even churn the source key.
 
+    A Zenodo **version** DOI is keyed on its concept DOI, which the version's
+    own record states as ``IsVersionOf`` (:func:`harvest.identity.canonical_doi`,
+    #52). The queries list concepts and versions alike, so one record can be
+    listed under several DOIs in one run. :meth:`DataCiteAdapter.harvest`
+    therefore yields **one observation per record**: the record's own DataCite
+    record, carrying the routes of every DOI listed for it. A record only its
+    versions were listed by is described by its own DataCite record all the
+    same, fetched by DOI, because a version's record describes that version and
+    the concept keeps its own description (fixture ``dc-10``). It is fetched
+    only when the record has no DataCite description of its own yet, or the
+    versions reached it by a route not yet recorded for it.
+
 Fixtures owned
     ``dc-01`` .. ``dc-09`` (``dc-08`` is a reconciliation case, not a mapping
     one, and belongs to the reconciler track).
@@ -98,8 +110,9 @@ from urllib.parse import urlencode
 
 from harvest.adapters.base import Adapter, SourceUnreachable, register, stamp
 from harvest.doi import normalise_doi
+from harvest.events import last_event, recorded_routes
 from harvest.http import FetchResult, HarvestClient
-from harvest.identity import identity_key
+from harvest.identity import canonical_doi, identity_key
 from harvest.licenses import map_license
 from harvest.models import (
     Author,
@@ -252,7 +265,9 @@ def _is_page_memo(memo: Any) -> bool:
 #: ever applies to records harvested after it ships.
 #:
 #: 2 — record the discovery route as ``discovered_via`` (ADR-0043).
-MAPPING_VERSION = 2
+#: 3 — key a Zenodo version DOI on its concept, and record the record's version
+#:     DOIs as ``alias_dois``; one observation per record (#52).
+MAPPING_VERSION = 3
 
 @register
 class DataCiteAdapter(Adapter):
@@ -343,6 +358,11 @@ class DataCiteAdapter(Adapter):
 
         seen: set[str] = set()
         reached = 0
+        # What the pages list, by the record each DOI is keyed on (#52), with the
+        # page that listed it; and the pages read in full, kept once their
+        # records have been dealt with.
+        by_record: dict[str, list[tuple[RawObservation, str]]] = {}
+        read: list[tuple[FetchResult, dict[str, Any]]] = []
 
         for route, first_page in urls:
             listed: set[str] = set()
@@ -359,14 +379,15 @@ class DataCiteAdapter(Adapter):
                         break
                     items = _as_list(document.get("data"))
                     memo = {"yielded": [], "deduped": [], "withheld": []}
-                    yield from self._observations(items, seen, required_state, route, memo)
+                    for raw in self._observations(items, seen, required_state, route, memo):
+                        record = canonical_doi(raw.source_id, raw.payload).doi or raw.source_id
+                        by_record.setdefault(record, []).append((raw, result.url))
                     meta = document.get("meta")
                     pages = meta.get("totalPages") if isinstance(meta, dict) else None
                     memo["last"] = len(items) < page_size or (
                         isinstance(pages, int) and page >= pages
                     )
-                    # Only now: everything the page yielded has been dealt with.
-                    self.fetch_state.keep(result, memo)
+                    read.append((result, memo))
                 reached += 1
                 dois = {*memo["yielded"], *memo["deduped"], *memo["withheld"]}
                 if memo["last"] or dois <= listed:  # the last page, or one already read
@@ -377,9 +398,75 @@ class DataCiteAdapter(Adapter):
             raise SourceUnreachable(
                 "; ".join(self.unread) or "no DataCite query could be reached"
             )
+
+        unwritten: set[str] = set()
+        yield from self._one_per_record(by_record, unwritten)
+        for result, memo in read:
+            # Only now: everything the page yielded has been dealt with. A page
+            # whose record could not be read is not kept, so it is read in full
+            # next run and the record is tried again.
+            if result.url not in unwritten:
+                self.fetch_state.keep(result, memo)
+
         if self.unread:
-            log.warning("datacite: %s page(s) across %s queries could not be read",
+            log.warning("datacite: %s page(s) or record(s) across %s queries could not be read",
                         len(self.unread), len(urls))
+
+    def _one_per_record(
+        self, by_record: dict[str, list[tuple[RawObservation, str]]], unwritten: set[str]
+    ) -> Iterator[RawObservation]:
+        """One observation per record, in the order the records were first listed.
+
+        The observation is the record's own DataCite record, carrying every
+        route any DOI folded into it was listed by. When only its versions were
+        listed, its own record is fetched, unless the catalogue already holds it
+        with every one of those routes (fixture ``dc-10``). The page URLs of a
+        record that could not be fetched go into ``unwritten``.
+        """
+        for record, listed in by_record.items():
+            routes: list[str] = []
+            for raw, _ in listed:
+                routes.extend(route for route in raw.discovered_via if route not in routes)
+            own = next((raw for raw, _ in listed if raw.source_id == record), None)
+            if own is None:
+                if self._holds(record, routes):
+                    continue
+                own = self._own_record(record)
+                if own is None:
+                    unwritten.update(url for _, url in listed)
+                    continue
+            yield own.model_copy(update={"discovered_via": routes})
+
+    def _holds(self, record: str, routes: list[str]) -> bool:
+        """Is ``record`` described by its own DataCite record, reached by all of ``routes``?"""
+        if self.events_dir is None:
+            return False
+        last = last_event(record, self.events_dir, event_type="scraped",
+                          source_system=self.source_name)
+        if last is None or normalise_doi(last.source_id) != record:
+            return False
+        return set(routes) <= recorded_routes(record, self.source_name, self.events_dir)
+
+    def _own_record(self, doi: str) -> RawObservation | None:
+        """The DataCite record of ``doi`` itself, or ``None``, saying why in :attr:`unread`."""
+        api = str(self.config.get("api") or DEFAULT_API)
+        where = f"the DataCite record of {doi}, whose versions were listed"
+        document = self._document(self._client().get(f"{api}/{doi}"), where)
+        if document is None:
+            return None
+        item = document.get("data")
+        if not isinstance(item, dict) or not self.is_findable(item):
+            self.unread.append(f"{where}: not a findable DOI")
+            log.warning("datacite: %s is not a findable DOI", doi)
+            return None
+        attributes = item.get("attributes") or {}
+        return RawObservation(
+            source_system=self.source_name,
+            source_id=normalise_doi(attributes.get("doi") or item.get("id")) or doi,
+            source_key=self.source_key_for(item),
+            url=attributes.get("url") or None,
+            payload=item,              # VERBATIM
+        )
 
     def _unchanged_page(self, result: FetchResult, seen: set[str]) -> dict[str, Any] | None:
         """A page that answered 304, served from its memo; ``None`` if it has to be read.
@@ -472,7 +559,9 @@ class DataCiteAdapter(Adapter):
         payload = raw.payload or {}
         attributes = payload.get("attributes") or payload
 
-        doi = normalise_doi(attributes.get("doi") or payload.get("id")) or None
+        # A Zenodo version is keyed on its concept, and is its alias (#52).
+        canonical = canonical_doi(attributes.get("doi") or payload.get("id"), payload)
+        doi = canonical.doi
 
         title, alternate_titles = self._titles(attributes)
         notes, other_descriptions = self._descriptions(attributes)
@@ -535,6 +624,7 @@ class DataCiteAdapter(Adapter):
             keywords=keywords,
             resources=self._resources(attributes),
             related_identifiers=related,
+            alias_dois=list(canonical.aliases) or None,
             withdrawn=attributes.get("isActive") is False,
             extra=extra,
         )

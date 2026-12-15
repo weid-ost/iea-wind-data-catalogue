@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.8116594\",\"10.5281/zenodo.8335186\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Wind Energy Technology Institute, Flensburg University of Applied Sciences\",\"family\":\"Afanasieva\",\"given\":\"Nadiia\",\"name\":\"Afanasieva, Nadiia\",\"orcid\":\"0000-0003-1399-4318\"},{\"affiliation\":\"Wind Energy Technology Institute, Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.8116594\",\"url\":\"https://zenodo.org/record/8116594\"},{\"label\":\"Also catalogued as 10.5281/zenodo.8335186\",\"url\":\"https://zenodo.org/record/8335186\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/8335186\",\"https://zenodo.org/record/8116593\",\"https://zenodo.org/records/8116594\",\"https://zenodo.org/record/8116594\",\"https://zenodo.org/record/8335186\"]"
+      "value": "[\"https://zenodo.org/records/8335186\",\"https://zenodo.org/record/8116593\"]"
     },
     {
       "key": "withdrawn",

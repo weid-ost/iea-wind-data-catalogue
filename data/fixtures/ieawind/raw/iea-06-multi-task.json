@@ -1,6 +1,9 @@
 {
   "_invented": "PARTLY INVENTED FIXTURE. `resolution` is the real DataCite response for 10.5281/zenodo.11289823, captured 2026-08-31. `pages` describes two INVENTED iea-wind.org publication pages (raw/iea-06-multi-task-task43.html and raw/iea-06-multi-task-task49.html, both marked invented) that cite it, because the same-DOI-on-two-task-pages shape could not be found live on the day.",
   "agency": "datacite",
+  "cited_dois": [
+    "10.5281/zenodo.11289823"
+  ],
   "doi": "10.5281/zenodo.11289823",
   "identifier_source": "page-doi-sweep",
   "iea_task": [

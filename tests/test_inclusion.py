@@ -309,6 +309,32 @@ class TestTheAliasIndex:
         assert basis_of(records, "github|x/y", {"topic:wind-energy"})[0] == "cites"
 
 
+class TestAVersionDoiFindsItsRecord:
+    """#52: a Zenodo version is an alias of the record keyed on its concept, so
+    a work citing the version has cited something in the catalogue, with no
+    version record to hold it."""
+
+    def concept(self, *aliases: str) -> ResolvedRecord:
+        concept = record("10.5281/zenodo.1", routes=["community:jam"], doi="10.5281/zenodo.1")
+        concept.effective["alias_dois"] = list(aliases)
+        return concept
+
+    def test_a_citation_of_a_version_counts(self) -> None:
+        citing = record("github|x/y", routes=["topic:wind-energy"],
+                        references=["10.5281/ZENODO.2"])
+        records = resolve_all(self.concept("10.5281/zenodo.2"), citing)
+        assert alias_index(records)["10.5281/zenodo.2"] == "10.5281/zenodo.1"
+        assert basis_of(records, "github|x/y", {"topic:wind-energy"})[0] == "cites"
+
+    def test_an_alias_never_displaces_a_key_or_a_shown_doi(self) -> None:
+        held = record("10.5281/zenodo.2", doi="10.5281/zenodo.2")
+        shown = record("github|x/y", doi="10.5281/zenodo.3")
+        alias = alias_index(resolve_all(self.concept("10.5281/zenodo.2", "10.5281/zenodo.3"),
+                                        held, shown))
+        assert alias["10.5281/zenodo.2"] == "10.5281/zenodo.2"
+        assert alias["10.5281/zenodo.3"] == "github|x/y"
+
+
 class TestItIsReversible:
     def test_a_later_citation_brings_an_excluded_record_back(self) -> None:
         """The decision is re-made from scratch on every materialise, which is

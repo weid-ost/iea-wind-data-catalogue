@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.17605819\",\"10.5281/zenodo.17627028\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"GeoSphere Austria\",\"family\":\"Schicker\",\"given\":\"Irene\",\"name\":\"Schicker, Irene\",\"orcid\":\"0000-0001-6401-2412\"},{\"affiliation\":\"AustroControl Digital Services GmbH\",\"family\":\"Strauss\",\"given\":\"Lukas\",\"name\":\"Strauss, Lukas\",\"orcid\":\"0000-0001-8275-0806\"},{\"affiliation\":\"WEB Wind Energy GmbH\",\"family\":\"Mader\",\"given\":\"Florian\",\"name\":\"Mader, Florian\"}]"
     },
@@ -57,10 +61,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.17605819\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.17605819\"},{\"label\":\"Also catalogued as 10.5281/zenodo.17627028\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.17627028\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
@@ -106,7 +106,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/17627028\",\"https://zenodo.org/doi/10.5281/zenodo.17605818\",\"https://zenodo.org/records/17605819\",\"https://zenodo.org/doi/10.5281/zenodo.17605819\",\"https://zenodo.org/doi/10.5281/zenodo.17627028\"]"
+      "value": "[\"https://zenodo.org/records/17627028\",\"https://zenodo.org/doi/10.5281/zenodo.17605818\"]"
     },
     {
       "key": "withdrawn",

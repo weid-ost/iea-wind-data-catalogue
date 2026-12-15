@@ -28,6 +28,16 @@ Identity
     resolver's metadata, not from the page** (``iea-01``). The page's lasting
     contribution is the ``iea_task`` attribution.
 
+    A cited Zenodo version DOI is keyed on its concept DOI, which the record
+    the resolver returned names (``IsVersionOf``), by the one rule every
+    adapter follows (:func:`harvest.identity.canonical_doi`, #52). Every DOI
+    cited for one record folds into one observation per run, as ``iea-06``'s
+    two pages do (``iea-19``): its tasks and pages union, and each cited
+    version DOI is one of the record's ``alias_dois``. The record is described
+    by the record's own DOI when a page cites it, and otherwise by the newest
+    version cited; describing it by its own registry record whatever was
+    cited is the describe step (#53).
+
 Order of operations — this is the boundary ADR-0024 draws
     1. Classify the page deterministically. A news post or event announcement
        never contributes records, however many DOIs it quotes (``iea-09``).
@@ -101,7 +111,7 @@ from harvest.extract import (
     resolve_model,
 )
 from harvest.http import HarvestClient, build_client
-from harvest.identity import identity_key, normalise_title
+from harvest.identity import alias_order, canonical_doi, identity_key, normalise_title
 from harvest.licenses import map_license
 from harvest.models import (
     Author,
@@ -109,6 +119,7 @@ from harvest.models import (
     MappedObservation,
     RawObservation,
     SourceNamespace,
+    normalise_dois,
 )
 from harvest.sanitize import sanitize_html
 from harvest.tasktables import read_tables
@@ -456,7 +467,9 @@ _MAPPERS = {"datacite": map_datacite, "crossref": map_crossref}
 #: ever applies to records harvested after it ships.
 #:
 #: 2 — record the discovery route as ``discovered_via`` (ADR-0043).
-MAPPING_VERSION = 2
+#: 3 — key a cited Zenodo version DOI on its concept, one observation per
+#:     record, the cited version DOIs as ``alias_dois`` (#52, ``iea-19``).
+MAPPING_VERSION = 3
 
 @register
 class IeaWindAdapter(Adapter):
@@ -561,18 +574,19 @@ class IeaWindAdapter(Adapter):
                 f"none of the {len(pages)} configured iea-wind.org task pages could be read"
             )
 
-        for doi, gathered in found.items():
+        for record, gathered in self._one_per_record(found).items():
             hashes = sorted({page["content_hash"] for page in gathered["pages"]})
             yield RawObservation(
                 source_system=self.source_name,
-                source_id=doi,
+                source_id=record,
                 source_key=stamp(
                     hashes[0] if len(hashes) == 1 else payload_hash(hashes),
                     MAPPING_VERSION,
                 ),
                 url=gathered["pages"][0]["url"],
                 payload={
-                    "doi": doi,
+                    "doi": gathered["doi"],
+                    "cited_dois": gathered["cited_dois"],
                     "agency": gathered["agency"],
                     "resolution": gathered["resolution"],
                     "iea_task": sorted(gathered["tasks"]),
@@ -818,6 +832,41 @@ class IeaWindAdapter(Adapter):
             self._title_search(page, found)
 
     @staticmethod
+    def _one_per_record(found: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
+        """Fold the DOIs cited for one record into one entry (#52, ``iea-19``).
+
+        A page may cite a Zenodo concept DOI, another one of its versions, and
+        another page a third: each resolves to the same record, and two
+        observations from one source in one run would take turns as its block.
+        The entry is described by the record's own DOI when it was cited, and
+        otherwise by the newest version cited.
+        """
+        groups: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+        for cited, gathered in found.items():
+            record = canonical_doi(cited, gathered["resolution"]).doi or cited
+            groups.setdefault(record, []).append((cited, gathered))
+
+        records: dict[str, dict[str, Any]] = {}
+        for record, group in groups.items():
+            described, first = max(group, key=lambda pair: (pair[0] == record,
+                                                           alias_order(pair[0])))
+            pages: list[dict[str, Any]] = []
+            for _cited, gathered in group:
+                known = {ref["url"] for ref in pages}
+                pages.extend(ref for ref in gathered["pages"] if ref["url"] not in known)
+            how = {gathered.get("identifier_source", "page-doi-sweep") for _, gathered in group}
+            records[record] = {
+                "doi": described,
+                "cited_dois": sorted((cited for cited, _ in group), key=alias_order),
+                "agency": first["agency"],
+                "resolution": first["resolution"],
+                "tasks": set().union(*(gathered["tasks"] for _, gathered in group)),
+                "pages": pages,
+                "identifier_source": "page-doi-sweep" if "page-doi-sweep" in how else min(how),
+            }
+        return records
+
+    @staticmethod
     def _page_ref(page: dict[str, Any]) -> dict[str, Any]:
         """What the record remembers about the page it was found on.
 
@@ -918,12 +967,20 @@ class IeaWindAdapter(Adapter):
         on ``raw.payload`` by :meth:`harvest`.
         """
         payload = raw.payload
-        doi = normalise_doi(payload.get("doi")) or str(payload.get("doi") or "")
+        described = normalise_doi(payload.get("doi")) or str(payload.get("doi") or "")
         agency = str(payload.get("agency") or "")
         mapper = _MAPPERS.get(agency)
         if mapper is None:
-            raise ValueError(f"ieawind: unknown resolver agency {agency!r} for {doi}")
+            raise ValueError(f"ieawind: unknown resolver agency {agency!r} for {described}")
         fields = mapper(payload.get("resolution") or {})
+        # #52: the record is the concept the resolved record names, and every
+        # other DOI cited for it, or declared by it, is one of its aliases.
+        canonical = canonical_doi(described, payload.get("resolution"))
+        doi = canonical.doi or described
+        aliases = sorted(
+            {*canonical.aliases, *normalise_dois(payload.get("cited_dois") or [])} - {doi},
+            key=alias_order,
+        )
 
         pages = list(payload.get("pages") or [])
         page_urls = [str(page.get("url")) for page in pages if page.get("url")]
@@ -969,6 +1026,7 @@ class IeaWindAdapter(Adapter):
                 container=fields.get("container"),
                 keywords=fields.get("keywords") or [],
                 related_identifiers=fields.get("related_identifiers") or [],
+                alias_dois=aliases or None,
                 iea_task=tasks,
                 resources=[{"name": "DOI", "url": landing, "description": "Resolved landing page"}]
                 if landing

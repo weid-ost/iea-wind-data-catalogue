@@ -14,6 +14,8 @@ finding the site shipped with:
 * **product-e2e-05** — link rot is the failure mode the catalogue exists to
   fight, and ``data/state/link-check.json`` was rendered nowhere.
 * **product-e2e-06** — "5 softwares · 2 others": slugs are not English.
+* **#52** — a Zenodo deposit is one record. Its version DOIs stand once, under
+  its DOI, rather than on pages of their own behind a merge banner.
 * **product-e2e-07 / site-08** — the sitemap declares the catalogue's real
   locations. Search and browse were merged into the index (``/``), whose
   pagination is a ``?page=N`` query the island applies over the embedded set, so
@@ -281,3 +283,115 @@ class TestTheSitemap:
 
     def test_the_gallery_stays_out_of_it(self) -> None:
         assert "/dev/" not in read("src", "pages", "sitemap.xml.ts").split("APIRoute")[1]
+
+
+class TestAZenodoDepositIsOneRecord:
+    """#52: a version DOI is one of its concept's ``alias_dois``, not a record.
+
+    The page shows the versions once, quietly, under the DOI: no banner on a
+    page of their own, and not again as ``HasVersion`` related identifiers. A
+    merge another repository's version pair still makes is shown the same way:
+    each side names the other once, by its DOI, as a link to its page here. The
+    heavy end is check-render's B.9 and B.10, which read every built record page.
+    """
+
+    FIXTURE = config.fixtures_dir() / "rendering" / "r-14-many-versions.json"
+
+    @staticmethod
+    def identifier_rows() -> str:
+        record = read("src", "lib", "record.ts")
+        return record[record.index("export function identifierRows") :]
+
+    @staticmethod
+    def fold_after() -> int:
+        found = re.search(r"const FOLD_AFTER = (\d+);", read("src", "components", "MetadataList.astro"))
+        assert found, "MetadataList.astro no longer says where a list folds"
+        return int(found.group(1))
+
+    def test_the_merge_banner_is_gone(self) -> None:
+        assert not SITE.joinpath("src", "components", "MergedBanner.astro").exists()
+        assert "MergedBanner" not in read("src", "components", "RecordDetail.astro")
+        assert "MergedBanner" not in read("src", "pages", "dev", "components.astro")
+
+    def test_the_version_dois_stand_under_the_doi(self) -> None:
+        """Labelled apart from the record's Version, which is a version number."""
+        rows = self.identifier_rows()
+        assert rows.index("label: 'DOI'") < rows.index("label: 'Version DOIs'")
+        assert "items: aliasDoisOf(pkg)" in rows
+        detail = read("src", "components", "RecordDetail.astro")
+        assert detail.index("...identifierRows(pkg") < detail.index("label: 'Kind'"), (
+            "the versions are the record's other DOIs, so they sit with its DOI"
+        )
+
+    def test_a_real_list_stands_in_full_and_only_a_long_one_folds(self) -> None:
+        """No record the catalogue holds has more than four version DOIs."""
+        metadata = read("src", "components", "MetadataList.astro")
+        assert "<details" in metadata and "<summary" in metadata
+        assert self.fold_after() >= 10
+        assert "Show all {items.length}" in metadata and ">Hide<" in metadata
+        assert "summary?:" not in metadata, "every folded list reads the same, whoever renders it"
+
+    def test_a_version_relation_is_not_shown_twice(self) -> None:
+        record = read("src", "lib", "record.ts")
+        assert "'HasVersion'" in record and "'IsVersionOf'" in record
+        assert "otherRelatedIdentifiersOf(pkg, otherSide)" in read(
+            "src", "components", "RecordDetail.astro"
+        )
+
+    def test_each_side_of_a_merge_names_the_other_by_its_doi(self) -> None:
+        """The two share a title; the DOI is what tells them apart (ADR-0042)."""
+        rows = self.identifier_rows()
+        assert "label: 'Also catalogued as'" in rows and "label: 'Listed as'" in rows
+        record = read("src", "lib", "record.ts")
+        assert "value: extra(other, 'doi') ?? other.title" in record
+        assert "href: recordPath(other.name)" in record
+        assert "export async function mergedSources" in read("src", "lib", "catalogue.ts")
+        detail = read("src", "components", "RecordDetail.astro")
+        assert "await mergedSources(pkg)" in detail
+        assert "listedAs: target?.pkg, alsoCatalogued:" in detail
+
+    def test_neither_side_of_a_merge_is_named_again(self) -> None:
+        """Not as a related identifier, and not as the link the merge wrote."""
+        assert "'IsIdenticalTo'" in read("src", "lib", "record.ts")
+        detail = read("src", "components", "RecordDetail.astro")
+        assert "`Catalogued as ${extra(pkg, 'merged_into')}`" in detail
+        assert "`Also catalogued as ${extra(entry.pkg, 'identity_key')}`" in detail
+        # The labels the page drops are the ones the merge writes.
+        dedupe = (config.repo_root() / "harvest" / "dedupe.py").read_text(encoding="utf-8")
+        assert 'f"Catalogued as {candidate.primary}"' in dedupe
+        assert 'f"Also catalogued as {candidate.secondary}"' in dedupe
+
+    def test_the_history_names_the_version_dois_an_annotation_added(self) -> None:
+        history = read("src", "components", "EventHistory.astro")
+        assert "local.alias_dois" in history
+        assert "added: ${dois.join(', ')}" in history
+
+    def test_the_vocabulary_defines_the_row_a_reader_sees(self) -> None:
+        import yaml
+
+        register = yaml.safe_load((config.repo_root() / "vocabulary.yaml").read_text(encoding="utf-8"))
+        definition = {term["name"]: term["definition"] for term in register["terms"]}["concept-doi"]
+        assert "Version DOIs" in definition, "the definition names the row the record page shows"
+
+    def test_the_search_finds_a_record_by_a_version_doi(self) -> None:
+        island = read("src", "components", "SearchIsland.astro")
+        search_text = island[island.index("const searchText") : island.index("const rows")]
+        assert "aliasDoisOf(pkg)" in search_text
+
+    def test_the_gallery_folds_forty_eight_versions(self) -> None:
+        fixture = json.loads(self.FIXTURE.read_text(encoding="utf-8"))
+        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        versions = json.loads(extras["alias_dois"])
+        related = json.loads(extras["related_identifiers"])
+        assert len(versions) > self.fold_after(), "a list no longer than FOLD_AFTER never folds"
+        assert {r["identifier"] for r in related if r["relation"] == "HasVersion"} == set(versions), (
+            "the fixture must hold its versions twice over, or it cannot show them shown once"
+        )
+        assert "r-14-many-versions" in read("src", "pages", "dev", "components.astro")
+
+    def test_the_gate_checks_every_built_record_page(self) -> None:
+        gate = read("scripts", "check-render.mjs")
+        assert "B.9" in gate
+        assert "'alias_dois'" in gate
+        assert "r-14-many-versions.json" in gate
+        assert "B.10" in gate and "'merged_into'" in gate

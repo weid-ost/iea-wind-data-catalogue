@@ -375,18 +375,20 @@ terms:
   - name: concept-doi
     label: Concept DOI
     definition: >-
-      Zenodo mints one DOI per deposited version and one "concept" DOI that
-      always resolves to the latest version. The catalogue lists the concept
-      DOI, because that is the one worth citing. Version DOIs found separately
-      are merged into it and kept — see "Merged record".
+      Zenodo mints one DOI per deposited version, and one "concept" DOI that
+      always resolves to the latest. The catalogue lists a Zenodo deposit once,
+      under its concept DOI (the one worth citing), with every version DOI it
+      has seen as the record's Version DOIs. Searching for a version DOI finds
+      the record.
 
   - name: merged-record
     label: Merged record
     definition: >-
-      Two records the catalogue determined are the same artifact. The evidence
-      is always recorded: what was merged, into what, and on what grounds. The
-      merged-away record is retained and stays citable at its own URL — it is
-      hidden from the listings, never deleted.
+      Two records the catalogue found to be the same artifact, usually one
+      version of a dataset catalogued apart from the dataset itself. The
+      evidence is recorded: what was merged, into what, and why. The
+      merged-away record keeps its page, which names the record listed in its
+      place; it is hidden from the listings, never deleted.
 
   - name: suppressed-record
     label: Removed from the listings

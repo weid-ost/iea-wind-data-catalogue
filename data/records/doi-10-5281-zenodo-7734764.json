@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.7734765\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Cornell University\",\"family\":\"Pryor\",\"given\":\"S.C.\",\"name\":\"Pryor, S.C.\",\"orcid\":\"0000-0003-4847-3440\"},{\"affiliation\":\"Cornell University\",\"family\":\"Barthelmie\",\"given\":\"R.J.\",\"name\":\"Barthelmie, R.J.\"},{\"affiliation\":\"Lancaster University\",\"family\":\"Campobasso\",\"given\":\"Sergio\",\"name\":\"Campobasso, Sergio\"},{\"affiliation\":\"DTU\",\"family\":\"Delwik\",\"given\":\"E.\",\"name\":\"Delwik, E.\"},{\"affiliation\":\"DTU\",\"family\":\"Hannisdottir\",\"given\":\"A.\",\"name\":\"Hannisdottir, A.\"},{\"affiliation\":\"DTU\",\"family\":\"Hasager\",\"given\":\"C.\",\"name\":\"Hasager, C.\"},{\"affiliation\":\"University of Bergen\",\"family\":\"Kral\",\"given\":\"S.T.\",\"name\":\"Kral, S.T.\"},{\"affiliation\":\"University of Bergen\",\"family\":\"Reuder\",\"given\":\"J.\",\"name\":\"Reuder, J.\"},{\"affiliation\":\"WEICan\",\"family\":\"Rodgers\",\"given\":\"M.\",\"name\":\"Rodgers, M.\"},{\"affiliation\":\"Orsted\",\"family\":\"Veraart\",\"given\":\"M.\",\"name\":\"Veraart, M.\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.7734765\",\"url\":\"https://zenodo.org/record/7734765\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/7734765\",\"https://zenodo.org/record/7734764\",\"https://zenodo.org/record/7734765\"]"
+      "value": "[\"https://zenodo.org/records/7734765\",\"https://zenodo.org/record/7734764\"]"
     },
     {
       "key": "withdrawn",

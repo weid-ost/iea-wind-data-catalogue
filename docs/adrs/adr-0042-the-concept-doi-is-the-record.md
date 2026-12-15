@@ -1,12 +1,12 @@
 ---
 type: adr
 id: ADR-0042
-title: The concept DOI is the record; version DOIs merge into it and are retained
+title: The concept DOI is the record; version DOIs merge into it and are retained (a Zenodo version DOI is its alias, #52)
 status: accepted
 date: 2026-09-08
 deciders: [project author (OST)]
 related: [adr-0026-change-detection-by-source-key, adr-0027-withdrawn-records-are-retained, adr-0037-events-are-the-source-of-truth, adr-0038-source-metadata-is-never-updated-only-annotated, adr-0041-a-mapping-improvement-must-reach-the-existing-corpus, correct-a-record, handle-a-withdrawn-record, adr-0043-what-belongs-in-the-catalogue]
-tags: [identity, dedupe, doi, site]
+tags: [identity, dedupe, doi, site, migration]
 ---
 
 # ADR-0042 — The concept DOI is the record; version DOIs merge into it
@@ -14,6 +14,46 @@ tags: [identity, dedupe, doi, site]
 ## Status
 
 **Accepted.**
+
+> **Amended 2026-12-15 (#52): a Zenodo version DOI is keyed on its concept on
+> entry, and the version records are gone.** Merging after the fact left the
+> catalogue holding a record per version anyway. By December, of 803 records,
+> 196 were Zenodo versions merged away into a concept or a sibling version, two
+> merges ran the wrong way, suppressing the concept under its own version
+> (OpenOA's among them), and 57 listed records were keyed on a version DOI, 15 of
+> them showing the concept's. DataCite, iea-wind.org pages and README badges each
+> keyed a version on its own DOI, and dedupe could only tidy up behind them.
+>
+> - **One canonicaliser runs before every identity key**,
+>   `harvest.identity.canonical_doi`: a Zenodo version DOI is keyed on its
+>   concept DOI, from Zenodo's `conceptdoi` or DataCite's `IsVersionOf`,
+>   whichever the observation's payload carries, with no network call. A DOI
+>   whose payload says nothing about versions is its own identity. Each adapter
+>   yields one observation per canonical identity.
+> - **The version DOIs become the record's `alias_dois`**, set-valued: every
+>   version DOI observed for the record or declared by it (`HasVersion`). They
+>   feed `inclusion.alias_index()`, so a citation of a version still counts; the
+>   site's search finds the record by one; a Task table row citing one is held
+>   under another DOI; and the record page shows them once, quietly, as the
+>   record's Version DOIs under its DOI.
+> - **The version records were removed, not suppressed** — record files, pages,
+>   event logs and the merge banner (`scripts/migrate_concept_dois.py`, run once:
+>   254 version identities folded into 211 concepts, and 53 version DOIs the
+>   logs named without a record given to their 50 records). This is a prototype, so
+>   there are no redirect stubs. What places the work — routes, Task evidence,
+>   curator annotations — was carried into the concept's log, re-keyed; the
+>   version's description was not, so the concept keeps its own.
+>
+> §1's `version-pair` join stays as a safety net, for another repository's
+> version pairs (DTU Data's and 4TU's `.v1`, Mendeley Data's `.1`), for a version that names no
+> concept, and for any log written before #52. Those merged-away records keep
+> their pages, as §2 says, and each names the record it is listed as in a
+> "Listed as" row rather than a banner; that record names it back in an "Also
+> catalogued as" row. These are §2's link and link back, by DOI, because the
+> two share a title, and to the page here rather than the landing page. §2's
+> citation argument does not reach a Zenodo version: its DOI resolves at
+> doi.org, not here, and a search for it lands on the record. Fixtures `x-35`,
+> `dc-10`, `iea-19`, `r-14`, `x-12`.
 
 ## Context
 
@@ -83,7 +123,10 @@ Somebody may already have cited the version DOI, and a catalogue that breaks
 citations has failed at its one job (ADR-0027). Only the listing loses it. A
 `MergedBanner` on the page explains what happened and where the artifact is
 listed, so a visitor who arrives at the old URL is never confused about why the
-page looks orphaned.
+page looks orphaned. *(Since #52 the banner is gone: a merged-away record names
+the record it is listed as in a "Listed as" row, that record names it in an
+"Also catalogued as" row, and a Zenodo version is never merged away at all —
+see Status.)*
 
 The sitemap and the DCAT catalogue use `catalogue()` — a duplicate should not be
 advertised to search engines — while the page generator uses `allEntries()`.
@@ -120,6 +163,9 @@ advertised to search engines — while the page generator uses `allEntries()`.
 ## Source
 
 `harvest/dedupe.py` (`VERSION_OF_RELATIONS`); `site/src/lib/catalogue.ts`
-(`allEntries` vs `catalogue`); `site/src/components/MergedBanner.astro`;
-fixture `x-12`; reported alongside
+(`allEntries` vs `catalogue`); fixture `x-12`. Since #52:
+`harvest/identity.py` (`canonical_doi`), `scripts/migrate_concept_dois.py`,
+the Version DOIs, "Also catalogued as" and "Listed as" rows
+(`identifierRows` in `site/src/lib/record.ts`), check-render B.9 and B.10,
+fixtures `x-35`, `dc-10`, `iea-19` and `r-14`; reported alongside
 [GitHub issues #1–#3](https://github.com/weid-ost/iea-wind-data-catalogue/issues).

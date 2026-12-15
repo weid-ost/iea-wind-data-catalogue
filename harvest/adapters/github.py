@@ -68,10 +68,12 @@ Identity
        resolves (``gh-02``). Badges usually carry a *version* DOI —
        ``IEAWindSystems/windIO``'s badge points at ``10.5281/zenodo.15191297``,
        which DataCite declares ``IsVersionOf 10.5281/zenodo.15191296`` — so the
-       badge DOI is resolved, its ``IsVersionOf`` relation followed once, and
-       the **concept** DOI becomes the identity. That is the same rule Zenodo
-       follows (``zen-02``), which is exactly what makes the DOI a free join
-       key between the code and the archived release.
+       badge DOI is resolved, and the record DataCite returns for it is put
+       through :func:`harvest.identity.canonical_doi`, the rule every adapter
+       follows (``zen-02``, #52): the **concept** DOI becomes the identity and
+       the badge's version DOI one of the record's ``alias_dois``. That is
+       exactly what makes the DOI a free join key between the code and the
+       archived release.
     2. Otherwise ``github|<owner>/<repo>``.
 
     **Resolve-or-drop applies to badges too** (``gh-03``): a badge pointing at
@@ -140,7 +142,7 @@ from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
 from harvest.doi import DoiDropLog, extract_dois, normalise_doi, resolve_or_drop
 from harvest.http import HarvestClient, build_client
-from harvest.identity import identity_key
+from harvest.identity import canonical_doi, identity_key
 from harvest.licenses import map_license
 from harvest.models import (
     FieldProvenance,
@@ -165,7 +167,6 @@ __all__ = [
     "content_bytes",
     "listing_exclusion",
     "exclusion_reason",
-    "concept_doi_of",
     "known_repository_paths",
 ]
 
@@ -277,28 +278,6 @@ def badge_doi_candidates(text: str) -> list[str]:
     return candidates
 
 
-def concept_doi_of(datacite_payload: dict[str, Any] | None) -> str | None:
-    """The concept DOI a version DOI's DataCite record declares, if any.
-
-    Zenodo expresses it as ``relatedIdentifiers[].relationType == "IsVersionOf"``
-    with ``relatedIdentifierType == "DOI"``.
-    """
-    if not isinstance(datacite_payload, dict):
-        return None
-    attributes = (datacite_payload.get("data") or {}).get("attributes") or {}
-    for related in attributes.get("relatedIdentifiers") or []:
-        if not isinstance(related, dict):
-            continue
-        if str(related.get("relationType", "")).lower() != "isversionof":
-            continue
-        if str(related.get("relatedIdentifierType", "")).upper() != "DOI":
-            continue
-        concept = normalise_doi(related.get("relatedIdentifier"))
-        if concept:
-            return concept
-    return None
-
-
 #: Bumped when ``map()`` or ``harvest()`` starts recording something they did
 #: not record before, and folded into the change token so the improvement
 #: reaches records already harvested (ADR-0041). Without it a change here only
@@ -308,7 +287,9 @@ def concept_doi_of(datacite_payload: dict[str, Any] | None) -> str | None:
 #: 3 — key on what the record shows (ADR-0026 as amended, #30): no head SHA,
 #:     so a push that changes nothing shown writes no event; record the README
 #:     blob SHA as ``github_readme_sha``, and no longer ``github_head_sha``.
-MAPPING_VERSION = 3
+#: 4 — the badge's version DOI is one of the record's ``alias_dois`` (#52),
+#:     not a ``HasVersion`` related identifier.
+MAPPING_VERSION = 4
 
 
 def source_key_for(payload: dict[str, Any]) -> str:
@@ -891,15 +872,12 @@ class GitHubAdapter(Adapter):
             if resolution is None:
                 outcome["dropped_dois"].append(candidate)
                 continue
-            concept = concept_doi_of(resolution.payload)
-            if concept and concept != resolution.doi:
-                concept_resolution = resolve_or_drop(concept, resolver, self.drop_log, context)
-                if concept_resolution is not None:
-                    outcome["doi"] = concept_resolution.doi
-                    outcome["version_doi"] = resolution.doi
-                    return outcome
-                outcome["dropped_dois"].append(concept)
-            outcome["doi"] = resolution.doi
+            # The record the registry returned says whether the badge DOI is a
+            # version, and of which concept (#52): no second request needed.
+            canonical = canonical_doi(resolution.doi, resolution.payload)
+            outcome["doi"] = canonical.doi
+            if canonical.doi != resolution.doi:
+                outcome["version_doi"] = resolution.doi
             return outcome
         return outcome
 
@@ -930,15 +908,7 @@ class GitHubAdapter(Adapter):
                 }
             )
 
-        related: list[dict[str, str]] = []
-        if doi and resolved.get("version_doi"):
-            related.append(
-                {
-                    "relation": "HasVersion",
-                    "identifier": str(resolved["version_doi"]),
-                    "identifier_type": "DOI",
-                }
-            )
+        version_doi = normalise_doi(resolved.get("version_doi")) if doi else None
 
         archived = bool(repository.get("archived"))
         description = (repository.get("description") or "").strip()
@@ -982,7 +952,7 @@ class GitHubAdapter(Adapter):
             access_status="open" if repository.get("private") is False else "unknown",
             keywords=list(repository.get("topics") or []),
             resources=resources,
-            related_identifiers=related,
+            alias_dois=[version_doi] if version_doi else None,
             iea_task=list(resolved.get("iea_task") or []),
             withdrawn=False,
             extra=extra,

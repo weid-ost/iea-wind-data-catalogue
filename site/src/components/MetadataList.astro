@@ -6,11 +6,23 @@
  * Each row optionally carries its provenance badge and any curator note
  * attached to that field. The upstream value is always rendered verbatim, with
  * the note *beside* it: both truths on the page (ADR-0038, fixture x-10).
+ *
+ * A row may hold several values — a record's version DOIs (#52), or the records
+ * merged into it. They stand one per line, so tabular figures line them up
+ * under the value above; past `FOLD_AFTER` they fold behind "Show all N", in a
+ * native disclosure that needs no script, keeps them in the search index, and
+ * opens for find-in-page.
  */
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import Panel from './Panel.astro';
 import type { CuratorNote, Provenance } from '../lib/record';
 import { safeHref, safeHtml } from '../safety.mjs';
+
+/** One of several values; with an `href`, a link to that record's page here. */
+export interface Item {
+  value: string;
+  href?: string;
+}
 
 export interface Row {
   /** The field name, used to look up provenance and curator notes. */
@@ -19,6 +31,10 @@ export interface Row {
   value?: string;
   /** Rendered in the mono face — DOIs, identifiers, versions, source keys. */
   mono?: boolean;
+  /** Several values under one label, one per line. */
+  items?: (string | Item)[];
+  /** The value itself as a link — to another record's page in this catalogue. */
+  href?: string;
   html?: string;
   /** An outbound link shown beside the value — a ROR record, say. The href is
    *  scheme-checked here, so a caller cannot make an unlinkable one. */
@@ -38,7 +54,16 @@ interface Props {
   notes?: CuratorNote[];
 }
 const { rows, provenance = {}, notes = [] } = Astro.props;
-const visible = rows.filter((row) => row.value || row.html);
+const visible = rows.filter((row) => row.value || row.html || row.items?.length);
+// Ten lines is as long as a list gets before it pushes the rows below it out of
+// view. No record the catalogue holds has more than four version DOIs, so every
+// real list stands in full; r-14's forty-eight fold.
+const FOLD_AFTER = 10;
+// The href is scheme-checked here, as a row's own is below.
+const itemOf = (item: string | Item): Item =>
+  typeof item === 'string'
+    ? { value: item }
+    : { value: item.value, href: item.href && safeHref(item.href, { allowRelative: true }) };
 ---
 
 {visible.length > 0 && (
@@ -46,16 +71,42 @@ const visible = rows.filter((row) => row.value || row.html);
     {visible.map((row) => {
       const fieldProvenance = row.field ? provenance[row.field] : undefined;
       const fieldNotes = notes.filter((note) => note.field === row.field);
+      const items = (row.items ?? []).map(itemOf);
       return (
         <div class="dl__row">
           <dt class="dl__label">{row.label}</dt>
           <dd class="dl__value" data-pagefind-filter={row.filter}>
             <div class="dl__value-line">
-              {row.html ? (
+              {items.length ? (
+                items.length > FOLD_AFTER ? (
+                  <details class="dl__fold">
+                    <summary class="dl__summary">
+                      <span class="dl__show">Show all {items.length}</span>
+                      <span class="dl__hide">Hide</span>
+                      <span class="icon dl__icon" aria-hidden="true" data-icon="▾"></span>
+                    </summary>
+                    <ul class="dl__items">
+                      {items.map((item) => (
+                        <li class:list={[row.mono && 'meta']}>{item.href ? <a href={item.href}>{item.value}</a> : item.value}</li>
+                      ))}
+                    </ul>
+                  </details>
+                ) : (
+                  <ul class="dl__items">
+                    {items.map((item) => (
+                      <li class:list={[row.mono && 'meta']}>{item.href ? <a href={item.href}>{item.value}</a> : item.value}</li>
+                    ))}
+                  </ul>
+                )
+              ) : row.html ? (
                 /* Through the allow-list even though callers build this
                    themselves: a `set:html` nobody checks is how the next one
                    gets missed (site-02). */
                 <span set:html={safeHtml(row.html)} />
+              ) : row.href && safeHref(row.href, { allowRelative: true }) ? (
+                <a class:list={[row.mono && 'meta']} href={safeHref(row.href, { allowRelative: true })}>
+                  {row.value}
+                </a>
               ) : (
                 <span class:list={[row.mono && 'meta']}>{row.value}</span>
               )}
@@ -119,5 +170,48 @@ const visible = rows.filter((row) => row.value || row.html);
 
   .dl__note {
     margin-block-start: var(--space-2);
+  }
+
+  .dl__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The fold's control reads like every in-place action on the site — a
+     facet's "Show all": text in the link colour, the glyph after it, and the
+     --space-6 target height (WCAG 2.2). The browser's own marker is replaced by that
+     glyph, which turns over when the list is open. */
+  .dl__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--space-6);
+    color: var(--text-link);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .dl__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dl__summary:hover {
+    color: var(--action-hover);
+    text-decoration: underline;
+  }
+
+  .dl__icon {
+    display: inline-block;
+  }
+
+  .dl__fold[open] .dl__icon {
+    transform: rotate(180deg);
+  }
+
+  /* The label says what a click does next, with no script. */
+  .dl__fold[open] .dl__show,
+  .dl__fold:not([open]) .dl__hide {
+    display: none;
   }
 </style>

@@ -30,6 +30,19 @@ const DESCRIPTION: Record<string, string> = {
   merge_proposal: 'The reconciler found a probable duplicate — awaiting review, not merged',
 };
 
+// An annotation that only gives the record version DOIs names them, from the
+// data (#52); its note says where they came from.
+const versionsAdded = (event: Record<string, any>): string[] => {
+  const local = event.event_type === 'annotated' ? event.local : undefined;
+  const only = local && typeof local === 'object' && Object.keys(local).length === 1;
+  return only && Array.isArray(local.alias_dois) ? local.alias_dois.map(String) : [];
+};
+const describe = (event: Record<string, any>): string => {
+  const dois = versionsAdded(event);
+  if (dois.length) return `Version DOI${dois.length === 1 ? '' : 's'} added: ${dois.join(', ')}`;
+  return DESCRIPTION[String(event.event_type)] ?? String(event.event_type);
+};
+
 const ordered = [...events].sort((a, b) =>
   String(a.observed_at ?? '').localeCompare(String(b.observed_at ?? ''))
 );
@@ -51,7 +64,7 @@ const ordered = [...events].sort((a, b) =>
         <li class="history__item">
           <p class="history__when meta secondary">{formatDate(String(event.observed_at))}</p>
           <p class="history__what">
-            {DESCRIPTION[String(event.event_type)] ?? String(event.event_type)}
+            {describe(event)}
             {event.source_system && <span class="secondary"> · {event.source_system}</span>}
             {event.actor && <span class="secondary"> · by {event.actor}</span>}
           </p>

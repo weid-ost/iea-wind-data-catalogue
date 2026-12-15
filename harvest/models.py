@@ -48,6 +48,7 @@ from harvest.urls import (
 
 __all__ = [
     "normalise_task",
+    "normalise_dois",
     "sanitise_payload",
     "truncate_text",
     "MAX_TEXT_LENGTH",
@@ -96,8 +97,18 @@ ExtractionMethod = Literal["api", "pattern", "llm", "curator"]
 #: Fields whose values are sets. Collisions on these UNION rather than displace.
 #: ``iea_task`` is the one ADR-0038 names explicitly; the rest follow the same
 #: logic (an artifact reached from four sources has four source URLs, x-01).
+#: ``alias_dois`` is the record's other DOIs, a Zenodo concept's versions (ADR-0042
+#: as amended by #52): every source that observed one adds it.
 SET_VALUED_FIELDS: frozenset[str] = frozenset(
-    {"iea_task", "source_urls", "keywords", "related_identifiers", "curator_notes", "links"}
+    {
+        "iea_task",
+        "source_urls",
+        "keywords",
+        "related_identifiers",
+        "curator_notes",
+        "links",
+        "alias_dois",
+    }
 )
 
 RESOURCE_KINDS = ("dataset", "publication", "software", "report", "model", "other")
@@ -158,6 +169,18 @@ MAX_COLLECTION_ITEMS = 500
 TRUNCATION_MARKER = " […truncated]"
 
 
+def normalise_dois(values: Any) -> list[str]:
+    """A list of DOIs, each normalised, unparseable ones dropped, order kept, no repeats."""
+    from harvest.doi import normalise_doi
+
+    out: list[str] = []
+    for value in values if isinstance(values, (list, tuple)) else []:
+        doi = normalise_doi(value)
+        if doi and doi not in out:
+            out.append(doi)
+    return out
+
+
 def truncate_text(value: Any, limit: int = MAX_TEXT_LENGTH) -> Any:
     """Cap one text field, marking the cut. Non-strings pass through."""
     if not isinstance(value, str) or len(value) <= limit:
@@ -172,7 +195,10 @@ _URL_FIELDS = ("url",)
 _URL_LIST_FIELDS = ("source_urls",)
 _LINK_LIST_FIELDS = ("resources", "links")
 _TASK_FIELDS = ("iea_task",)
-_CAPPED_LIST_FIELDS = ("keywords", "resources", "source_urls", "related_identifiers", "links")
+_DOI_LIST_FIELDS = ("alias_dois",)
+_CAPPED_LIST_FIELDS = (
+    "keywords", "resources", "source_urls", "related_identifiers", "links", "alias_dois",
+)
 
 
 def sanitise_payload(payload: Any) -> dict[str, Any]:
@@ -215,6 +241,9 @@ def sanitise_payload(payload: Any) -> dict[str, Any]:
                 if normalised and normalised not in seen:
                     seen.append(normalised)
             out[key] = seen
+    for key in _DOI_LIST_FIELDS:
+        if key in out:
+            out[key] = normalise_dois(out[key])
     for key in _CAPPED_LIST_FIELDS:
         value = out.get(key)
         if isinstance(value, list) and len(value) > MAX_COLLECTION_ITEMS:
@@ -334,6 +363,13 @@ class SourceNamespace(BaseModel):
     keywords: list[str] = Field(default_factory=list)
     resources: list[dict] = Field(default_factory=list)  # links only, never mirrors
     related_identifiers: list[dict] = Field(default_factory=list)
+    #: The record's other DOIs: the Zenodo version DOIs this observation names
+    #: for a record keyed on their concept DOI (harvest.identity.canonical_doi).
+    #: Set-valued, and accumulated from every scrape, because a version DOI does
+    #: not stop being one when a newer version is released. Absent, not empty,
+    #: when the observation names none, so a scrape that says nothing about
+    #: versions stores nothing about them.
+    alias_dois: list[str] | None = None
     iea_task: list[str] = Field(default_factory=list)    # when the source states it
     #: Tri-state, and the third state matters. ``None`` — the normal case — is
     #: "this scrape says nothing about withdrawal", and serialises away
@@ -376,6 +412,11 @@ class SourceNamespace(BaseModel):
     def _related_schemes(cls, value: list[dict]) -> list[dict]:
         return safe_related_identifiers(value)
 
+    @field_validator("alias_dois")
+    @classmethod
+    def _alias_dois(cls, value: list[str] | None) -> list[str] | None:
+        return normalise_dois(value)[:MAX_COLLECTION_ITEMS] or None
+
     @field_validator("iea_task")
     @classmethod
     def _tasks(cls, value: list[str]) -> list[str]:
@@ -407,6 +448,10 @@ class LocalNamespace(BaseModel):
     pinned: bool = False                # Tier-3 pinned extraction (§4.3)
     pin_source_key: str | None = None   # the content hash the pin was made against
     owner_org: str | None = None        # institution slug, when the harvest cannot infer it
+    #: Version DOIs a one-off migration (#52) gave this record: those that were
+    #: records of their own, and those its logs named without being one, so a
+    #: search or a citation by one finds it. SET-VALUED.
+    alias_dois: list[str] = Field(default_factory=list)
 
     @field_validator("links")
     @classmethod
@@ -428,6 +473,11 @@ class LocalNamespace(BaseModel):
     @classmethod
     def _local_url_schemes(cls, value: list[str]) -> list[str]:
         return safe_urls(value)
+
+    @field_validator("alias_dois")
+    @classmethod
+    def _local_alias_dois(cls, value: list[str]) -> list[str]:
+        return normalise_dois(value)[:MAX_COLLECTION_ITEMS]
 
     @field_validator("iea_task")
     @classmethod
@@ -464,9 +514,11 @@ LOCAL_CURATOR_FIELDS: frozenset[str] = frozenset(
     }
 )
 
-#: Fields the reconciler writes into ``local.*`` on a merge. Not curator-settable
-#: by hand: a merge is a decision the reconciler records, with its evidence.
-LOCAL_RECONCILER_FIELDS: frozenset[str] = frozenset({"merged_into", "merged_from"})
+#: Fields the reconciler writes into ``local.*`` on a merge, and ``alias_dois``,
+#: which the one-off migration of #52 wrote: the version DOIs it folded into
+#: their concepts, and those the logs already named. Not curator-settable by
+#: hand: a merge is a decision the reconciler records, with its evidence.
+LOCAL_RECONCILER_FIELDS: frozenset[str] = frozenset({"merged_into", "merged_from", "alias_dois"})
 
 
 # ---------------------------------------------------------------------------

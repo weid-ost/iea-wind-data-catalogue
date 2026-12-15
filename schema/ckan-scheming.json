@@ -91,6 +91,13 @@
       "extras": true
     },
     {
+      "field_name": "alias_dois",
+      "label": "Versions",
+      "help_text": "JSON string: list of the record's other DOIs, oldest first. For a record keyed on a Zenodo concept DOI, these are its version DOIs: no version is a record of its own, and a search or a citation by one finds this record (ADR-0042 as amended by #52).",
+      "json_type": "list[string]",
+      "extras": true
+    },
+    {
       "field_name": "source_system",
       "label": "Source system",
       "help_text": "The adapter that most recently scraped this record.",

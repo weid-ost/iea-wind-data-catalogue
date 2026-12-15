@@ -1,0 +1,299 @@
+{
+  "_comment": "INVENTED. Not a capture — shaped like the API response it imitates so the expectation beside it is consistent, but no upstream artifact carries this payload. Identifiers use the reserved 10.5072 DataCite test prefix and the Zenodo sandbox host, so no real work is implicated. See data/fixtures/rendering/README.md.",
+  "data": {
+    "id": "10.5072/zenodo.90000100",
+    "type": "dois",
+    "attributes": {
+      "doi": "10.5072/zenodo.90000100",
+      "titles": [
+        {
+          "title": "moorfat: mooring-line fatigue screening for floating wind arrays"
+        }
+      ],
+      "creators": [
+        {
+          "name": "Okonkwo, Adaeze",
+          "nameType": "Personal"
+        },
+        {
+          "name": "Lindqvist, Henrik",
+          "nameType": "Personal"
+        }
+      ],
+      "publisher": "Zenodo",
+      "publicationYear": 2021,
+      "dates": [
+        {
+          "date": "2021-03-02",
+          "dateType": "Issued"
+        }
+      ],
+      "types": {
+        "resourceTypeGeneral": "Software"
+      },
+      "version": "4.8.0",
+      "rightsList": [
+        {
+          "rights": "MIT License",
+          "rightsIdentifier": "mit"
+        }
+      ],
+      "descriptions": [
+        {
+          "description": "<p>Screens mooring-line designs for a floating array against fatigue damage, from metocean scatter tables to per-line damage equivalent loads.</p>",
+          "descriptionType": "Abstract"
+        }
+      ],
+      "relatedIdentifiers": [
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000101",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000102",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000103",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000104",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000105",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000106",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000107",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000108",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000109",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000110",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000111",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000112",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000113",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000114",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000115",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000116",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000117",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000118",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000119",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000120",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000121",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000122",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000123",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000124",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000125",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000126",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000127",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000128",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000129",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000130",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000131",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000132",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000133",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000134",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000135",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000136",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000137",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000138",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000139",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000140",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000141",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000142",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000143",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000144",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000145",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000146",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000147",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/zenodo.90000148",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5072/example-wes-90000100",
+          "relatedIdentifierType": "DOI",
+          "relationType": "IsSupplementTo"
+        }
+      ],
+      "url": "https://sandbox.zenodo.org/records/90000148",
+      "state": "findable",
+      "updated": "2026-08-20T10:12:44Z"
+    }
+  }
+}

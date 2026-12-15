@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.15191297\",\"10.5281/zenodo.15778456\",\"10.5281/zenodo.15784506\",\"10.5281/zenodo.18774325\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"NWTC\",\"name\":\"Pietro Bortolotti\"},{\"affiliation\":\"@NREL\",\"name\":\"Rafael M Mudafort\"},{\"name\":\"Julian Quick\"},{\"name\":\"Frederik Zahle\"},{\"name\":\"kenloen\"},{\"affiliation\":\"National Renewable Energy Lab\",\"name\":\"Chris Bay\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Garrett Barter\"},{\"name\":\"dzalkind\"},{\"name\":\"Maxime Lejeune\"},{\"name\":\"rsmouradi\"},{\"name\":\"amirarasteh1990\"},{\"affiliation\":\"EDF R&D\",\"name\":\"Antoine Mathieu\"},{\"affiliation\":\"Fraunhofer IWES\",\"name\":\"Jonas Schulte\"},{\"name\":\"madsmpedersen\"},{\"name\":\"koendev\"},{\"name\":\"Yingqian Liao\"}]"
     },
@@ -26,7 +30,7 @@
     },
     {
       "key": "iea_task",
-      "value": "[\"task-37\"]"
+      "value": "[\"task-37\",\"task-55\"]"
     },
     {
       "key": "inclusion_basis",
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through org:IEAWindSystems, which is an IEA Wind attribution."
+      "value": "Found through query:\"IEA Wind Task\" and org:IEAWindSystems, which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
@@ -51,10 +55,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.15778456\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.15778456\"},{\"label\":\"Also catalogued as 10.5281/zenodo.15784506\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.15784506\"}]"
     },
     {
       "key": "provenance",
@@ -94,7 +94,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"github\",\"zenodo\"]"
+      "value": "[\"datacite\",\"github\",\"zenodo\"]"
     },
     {
       "key": "source_url",
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/IEAWindSystems/windIO\",\"https://zenodo.org/records/18774325\",\"https://zenodo.org/records/15778456\",\"https://zenodo.org/doi/10.5281/zenodo.15778456\",\"https://zenodo.org/records/15784506\",\"https://zenodo.org/doi/10.5281/zenodo.15784506\"]"
+      "value": "[\"https://github.com/IEAWindSystems/windIO\",\"https://zenodo.org/records/18774325\"]"
     },
     {
       "key": "withdrawn",
@@ -112,6 +112,9 @@
   "groups": [
     {
       "name": "task-37"
+    },
+    {
+      "name": "task-55"
     }
   ],
   "license_id": "notspecified",

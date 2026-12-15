@@ -49,6 +49,7 @@ log = logging.getLogger(__name__)
 #: ``schema/ckan-scheming.json`` and in ``harvest/CONTRACT.md``.
 EXTRA_KEYS = (
     "access_status",
+    "alias_dois",
     "authors",
     "container",
     "curator_notes",
@@ -133,7 +134,7 @@ def build_extras(
     rather than written as ``""`` — an absent extra and an empty one mean
     different things on a record page.
     """
-    from harvest.identity import identity_kind
+    from harvest.identity import alias_order, identity_kind
 
     effective = resolved.effective
     license_raw = effective.get("license_raw")
@@ -171,6 +172,14 @@ def build_extras(
         "source_url": source_urls[0] if source_urls else None,
         "source_urls": source_urls or None,
         "doi": effective.get("doi"),
+        # The record's other DOIs: its versions, when it is keyed on a Zenodo
+        # concept DOI (ADR-0042 as amended by #52). Oldest first, and never the
+        # record's own DOI, so a search by any of them lands here.
+        "alias_dois": sorted(
+            {doi for doi in effective.get("alias_dois") or []}
+            - {resolved.identity_key, effective.get("doi")},
+            key=alias_order,
+        ) or None,
         # Canonicalised and de-duplicated: one task is one chip and one facet
         # bucket, whatever spelling (or renumbered alias) each source used.
         "iea_task": sorted(

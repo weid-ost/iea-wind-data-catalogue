@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.7869755\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"DTU\",\"name\":\"Néstor Ramos-García\"},{\"affiliation\":\"DTU\",\"family\":\"González-Horcas\",\"given\":\"Sergio\",\"name\":\"González-Horcas, Sergio\"},{\"affiliation\":\"DTU\",\"family\":\"Pegalajar-Jurado\",\"given\":\"Antonio\",\"name\":\"Pegalajar-Jurado, Antonio\"},{\"affiliation\":\"DTU\",\"family\":\"Kontos\",\"given\":\"Stavros\",\"name\":\"Kontos, Stavros\"},{\"affiliation\":\"DTU\",\"family\":\"Gözcü\",\"given\":\"Ozan\",\"name\":\"Gözcü, Ozan\"},{\"affiliation\":\"DTU\",\"family\":\"Bredmose\",\"given\":\"Henrik\",\"name\":\"Bredmose, Henrik\"},{\"affiliation\":\"USTUTT\",\"family\":\"Özinan\",\"given\":\"Umut\",\"name\":\"Özinan, Umut\"},{\"affiliation\":\"USTUTT\",\"family\":\"Mahfouz\",\"given\":\"Mohammad Youssed\",\"name\":\"Mahfouz, Mohammad Youssed\"},{\"affiliation\":\"POLIMI\",\"family\":\"Fontanella\",\"given\":\"Alessandro\",\"name\":\"Fontanella, Alessandro\"},{\"affiliation\":\"POLIMI\",\"family\":\"Facchinetti\",\"given\":\"Alan\",\"name\":\"Facchinetti, Alan\"},{\"affiliation\":\"POLIMI\",\"family\":\"Belloli\",\"given\":\"Marco\",\"name\":\"Belloli, Marco\"}]"
     },
@@ -47,10 +51,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.7869755\",\"url\":\"https://zenodo.org/record/7869755\"}]"
     },
     {
       "key": "provenance",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/7869755\",\"https://zenodo.org/record/7869754\",\"https://zenodo.org/record/7869755\"]"
+      "value": "[\"https://zenodo.org/records/7869755\",\"https://zenodo.org/record/7869754\"]"
     },
     {
       "key": "withdrawn",

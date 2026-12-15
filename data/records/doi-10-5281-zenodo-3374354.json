@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.3374355\",\"10.5281/zenodo.3515444\",\"10.5281/zenodo.3604290\",\"10.5281/zenodo.4030701\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"University of Stuttgart\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"Danish Technical University\",\"family\":\"Vasiljevic\",\"given\":\"Nikola\",\"name\":\"Vasiljevic, Nikola\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Sciences\",\"family\":\"Gottschall\",\"given\":\"Julia\",\"name\":\"Gottschall, Julia\"},{\"affiliation\":\"Black & Veatch\",\"family\":\"Clive\",\"given\":\"Peter\",\"name\":\"Clive, Peter\",\"orcid\":\"0000-0002-1365-0243\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Wüerth\",\"given\":\"Ines\",\"name\":\"Wüerth, Ines\"},{\"affiliation\":\"Danish Technical University\",\"family\":\"Wagner\",\"given\":\"Rozenn\",\"name\":\"Wagner, Rozenn\"},{\"affiliation\":\"Orsted\",\"family\":\"Nygaard\",\"given\":\"Nicolai\",\"name\":\"Nygaard, Nicolai\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.3374355\",\"url\":\"https://zenodo.org/record/3374355\"},{\"label\":\"Also catalogued as 10.5281/zenodo.3515444\",\"url\":\"https://zenodo.org/record/3515444\"},{\"label\":\"Also catalogued as 10.5281/zenodo.3604290\",\"url\":\"https://zenodo.org/record/3604290\"},{\"label\":\"Also catalogued as 10.5281/zenodo.4030701\",\"url\":\"https://zenodo.org/record/4030701\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/4030701\",\"https://zenodo.org/record/3374354\",\"https://zenodo.org/records/3374355\",\"https://zenodo.org/record/3374355\",\"https://zenodo.org/records/3515444\",\"https://zenodo.org/record/3515444\",\"https://zenodo.org/records/3604290\",\"https://zenodo.org/record/3604290\",\"https://zenodo.org/record/4030701\"]"
+      "value": "[\"https://zenodo.org/records/4030701\",\"https://zenodo.org/record/3374354\"]"
     },
     {
       "key": "withdrawn",
