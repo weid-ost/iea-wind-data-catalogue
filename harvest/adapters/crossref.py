@@ -40,9 +40,10 @@ Source key (ADR-0026)
     See :func:`source_key_for`, and ``test_crossref.py::TestSourceKey``.
 
 Identity
-    The DOI, normalised by :func:`harvest.identity.identity_key`. For a
-    preprint that Crossref says ``is-preprint-of`` a published article, the
-    identity is the **published** article's DOI — see below.
+    The work's own DOI, normalised by :func:`harvest.identity.identity_key`,
+    whatever route reached it. ``map()`` keys a preprint on its own DOI too:
+    which record a preprint a query listed stands for is decided once, in
+    :meth:`CrossrefAdapter.harvest` — see cr-04 below.
 
 Fixtures owned
     ``cr-01`` .. ``cr-07`` in ``data/fixtures/crossref/``, plus the ``b`` variants
@@ -62,14 +63,21 @@ The seven behaviours, and how they are implemented
       ``volume``/``issue``/``page``/``article-number`` are retained in
       ``source.extra`` — the record format has no first-class field for them.
     * **cr-04** — a ``posted-content`` preprint carrying
-      ``relation.is-preprint-of`` takes the **published** DOI as its identity,
-      so it merges into the published record instead of being listed
-      separately; its own DOI is kept in ``source.extra.crossref_preprint_doi``
-      and linked from ``source_urls`` and ``related_identifiers``. When the
-      published version is in the same batch the preprint is dropped outright.
-      The asserted published DOI is a third-party identifier, so it is
-      **resolved or the observation is dropped and logged** — that check lives
-      in :meth:`harvest`, never in the pure :meth:`map`.
+      ``relation.is-preprint-of`` that a query lists is evidence for its
+      **published** version, and is not listed separately. :meth:`harvest`
+      gives its routes to the published version and files the published
+      version's **own** Crossref record: the one a query listed too, or else
+      the one Crossref serves for that DOI, fetched once (the request the
+      describe step would make, which then has nothing left to ask). The
+      preprint's own payload is never filed under the published DOI: filed
+      there, it took turns with the article's own payload, and every run wrote
+      events with nothing changed upstream. The published DOI is a third-party
+      assertion, and it becomes an identity only through Crossref's own record
+      of it; when Crossref has none, the preprint is filed under its own DOI,
+      its published version an ``IsPreprintOf`` relation (``related_identifiers``)
+      that dedupe's preprint pair reads, as for a preprint the describe step
+      asks about. The published record links its preprints by its own
+      ``has-preprint`` relation.
     * **cr-05** — titles carry JATS markup (``<i>``, ``<b>``), entities
       (``&amp;``) and deposit whitespace. ``source.title`` is plain text with
       entities decoded once and whitespace collapsed, so it is correct in
@@ -119,8 +127,8 @@ from typing import Any, Iterable, Iterator
 from urllib.parse import urlencode
 
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
-from harvest.describe import DESCRIBE_ROUTE, ZENODO_DOI, describe
-from harvest.doi import DoiDropLog, normalise_doi, resolve_or_drop
+from harvest.describe import ZENODO_DOI, describe
+from harvest.doi import DoiDropLog, normalise_doi
 from harvest.http import HarvestClient
 from harvest.identity import identity_key
 from harvest.licenses import map_license
@@ -597,7 +605,7 @@ def _reference_dois(item: dict[str, Any]) -> list[str]:
     return out
 
 
-def _extra(item: dict[str, Any], own_doi: str | None, preprint_of: str | None) -> dict[str, Any]:
+def _extra(item: dict[str, Any]) -> dict[str, Any]:
     """Everything Crossref said that the record format has no field for.
 
     Kept verbatim so the event log stays a complete account of the deposit.
@@ -656,9 +664,6 @@ def _extra(item: dict[str, Any], own_doi: str | None, preprint_of: str | None) -
         if value not in (None, "", [], {}):
             extra[key] = value
 
-    if preprint_of and own_doi:
-        extra["crossref_preprint_doi"] = own_doi
-
     return extra
 
 
@@ -681,10 +686,10 @@ class CrossrefAdapter(Adapter):
         self._owns_client = False
         #: Every DOI this adapter refused to accept, for the run report.
         self.drop_log = DoiDropLog()
-        #: ``{doi: [discovery route]}``. Crossref collects across every query
-        #: and dedupes by DOI before yielding, so the route that found a work
-        #: has to be remembered here or it is gone by the time it is needed
-        #: (ADR-0043).
+        #: ``{doi: [discovery route]}``, for each DOI a query listed. Crossref
+        #: collects across every query and dedupes by DOI before yielding, so
+        #: the route that found a work has to be remembered here or it is gone
+        #: by the time it is needed (ADR-0043).
         self._routes: dict[str, list[str]] = {}
 
     # -- configuration -----------------------------------------------------
@@ -729,21 +734,24 @@ class CrossrefAdapter(Adapter):
 
     # -- harvest -----------------------------------------------------------
     def harvest(self) -> Iterable[RawObservation]:
-        """Run every configured query and yield its verbatim work items.
+        """Run every configured query and yield its verbatim work items, one per
+        record: a preprint's published version in its place (cr-04,
+        :meth:`_one_per_work`). Then describe what the catalogue holds (#53).
 
         Degradation (fixture ``wdh-07``): a query that fails is logged and
         skipped. Only when **every** query fails does the source declare itself
         unreachable, so a single 500 costs one query, not the run.
         """
         client = self._open_client()
-        items = self._collect(client)
-        for item in self._prefer_published(items, client):
+        filed: set[str] = set()
+        for item, routes in self._one_per_work(self._collect(client), client):
             raw = self._observation(item)
-            routes = self._routes.get(normalise_doi(raw.source_id) or raw.source_id, [])
+            filed.add(normalise_doi(raw.source_id) or raw.source_id)
             yield raw.model_copy(update={"discovered_via": routes})
         # #53: every DOI the catalogue holds that Crossref may have minted, and
-        # these queries did not list this run.
-        yield from describe(self, self.describes, self._routes, self._work_url,
+        # the queries did not file this run. A preprint a query listed is not
+        # one of them when its published version was filed in its place (cr-04).
+        yield from describe(self, self.describes, filed, self._work_url,
                             lambda doi, url: self._work(client, doi, url))
 
     def _observation(self, item: dict[str, Any]) -> RawObservation:
@@ -770,24 +778,39 @@ class CrossrefAdapter(Adapter):
         return f"{self._api()}/{doi}" + (f"?{urlencode({'mailto': mailto})}" if mailto else "")
 
     def _work(self, client: HarvestClient, doi: str, url: str) -> RawObservation | None:
-        """Crossref's record of one DOI, or ``None`` if Crossref did not mint it.
+        """The describe step's answer: Crossref's record of one DOI, or ``None``
+        if Crossref did not mint it.
 
         Any other failure is noted in :attr:`unread`, and the DOI is asked again
         next run.
         """
+        work, failure = self._fetch_work(client, url)
+        if failure is not None:
+            self.unread.append(f"describe: the Crossref record of {doi}: {failure}")
+        return None if work is None else self._observation(work)
+
+    @staticmethod
+    def _fetch_work(
+        client: HarvestClient, url: str
+    ) -> tuple[dict[str, Any] | None, str | None]:
+        """Crossref's record of one DOI (``/works/<doi>``), verbatim.
+
+        ``(work, None)``; ``(None, None)`` when Crossref did not mint the DOI,
+        because a 404 or 410 is an answer, not a failure (H3); ``(None, why)``
+        when it could not be read.
+        """
         result = client.get(url)
         if result.status_code in (404, 410):
-            return None
-        where = f"describe: the Crossref record of {doi}"
+            return None, None
         if not result.ok:
-            self.unread.append(f"{where}: {result.error or f'HTTP {result.status_code}'}")
-            return None
+            return None, result.error or f"HTTP {result.status_code}"
         try:
-            item = result.json()["message"]
+            work = result.json()["message"]
         except Exception as exc:  # upstream changed its shape
-            self.unread.append(f"{where}: unexpected response shape: {exc}")
-            return None
-        return self._observation(item) if isinstance(item, dict) else None
+            return None, f"unexpected response shape: {exc}"
+        if not isinstance(work, dict) or not normalise_doi(work.get("DOI")):
+            return None, "unexpected response shape: no work with a DOI"
+        return work, None
 
     def _open_client(self) -> HarvestClient:
         if self.client is not None:
@@ -856,39 +879,58 @@ class CrossrefAdapter(Adapter):
             return None
         return [item for item in found if isinstance(item, dict)]
 
-    def _prefer_published(
+    def _one_per_work(
         self, items: list[dict[str, Any]], client: HarvestClient
-    ) -> Iterator[dict[str, Any]]:
-        """cr-04: one record per work, and it is the published one.
+    ) -> Iterator[tuple[dict[str, Any], list[str]]]:
+        """cr-04: each work the queries listed, with its routes, one payload per record.
 
-        A preprint whose published version is in the same batch is dropped —
-        the published item already carries the identity. A preprint whose
-        published version is *not* in the batch is kept, because it will merge
-        into the published record the moment that record appears; its asserted
-        published DOI is resolved first (``resolve_or_drop``), and an
-        observation whose target DOI does not resolve is dropped and logged
-        rather than allowed to invent an identity.
+        A preprint a query listed is evidence for its published version, so its
+        routes go to the published version, and what is filed is the published
+        version's own Crossref record: the one a query listed too, wherever it
+        came in the batch, or else the one Crossref serves for that DOI, asked
+        once. The preprint's payload is never filed under the published DOI.
+
+        When Crossref has no record of the published DOI, the preprint is filed
+        under its own DOI, with its own routes. When the request fails, neither
+        is filed this run, and :attr:`unread` says why.
         """
-        present = {normalise_doi(item.get("DOI")) for item in items}
-        for item in items:
-            target = published_version_doi(item)
-            if target is not None:
-                if target in present:
-                    log.info(
-                        "crossref: dropping preprint %s; its published version %s is in this batch",
-                        item.get("DOI"), target,
+        listed = {normalise_doi(item.get("DOI")): item for item in items}
+
+        def published_version(doi: str) -> str | None:
+            target = published_version_doi(listed[doi])
+            return target if target != doi else None
+
+        preprints: dict[str, list[str]] = {}
+        for doi in listed:
+            if (target := published_version(doi)) is not None:
+                preprints.setdefault(target, []).append(doi)
+
+        def routes(*dois: str) -> list[str]:
+            out: list[str] = []
+            for doi in dois:
+                out.extend(route for route in self._routes.get(doi, []) if route not in out)
+            return out
+
+        for doi, item in listed.items():
+            target = published_version(doi)
+            if target is None:
+                yield item, routes(doi, *preprints.get(doi, []))
+            elif target in listed:
+                log.info("crossref: %s is a preprint of %s, which a query listed too", doi, target)
+            elif doi == preprints[target][0]:  # its published version is asked about once
+                work, failure = self._fetch_work(client, self._work_url(target))
+                if work is not None:
+                    yield work, routes(target, *preprints[target])
+                elif failure is not None:
+                    self.unread.append(
+                        f"the Crossref record of {target}, the published version of "
+                        f"{', '.join(preprints[target])}: {failure}"
                     )
-                    continue
-                if resolve_or_drop(
-                    target, client, self.drop_log,
-                    f"is-preprint-of asserted by {item.get('DOI')}",
-                ) is None:
-                    log.warning(
-                        "crossref: dropping %s — asserted published DOI %s did not resolve",
-                        item.get("DOI"), target,
-                    )
-                    continue
-            yield item
+                else:
+                    log.info("crossref: no record of %s, which %s names as its published "
+                             "version; filed under its own DOI", target, doi)
+                    for preprint in preprints[target]:
+                        yield listed[preprint], routes(preprint)
 
     def close(self) -> None:
         if self._client is not None and self._owns_client:
@@ -898,19 +940,18 @@ class CrossrefAdapter(Adapter):
 
     # -- map ---------------------------------------------------------------
     def map(self, raw: RawObservation) -> MappedObservation:
-        """One Crossref work → ``source.*`` plus provenance. Pure and total."""
+        """One Crossref work → ``source.*`` plus provenance. Pure and total.
+
+        Every work is keyed on its own DOI, whatever route reached it. A
+        preprint's published version is an ``IsPreprintOf`` relation here; which
+        record a preprint a query listed stands for is :meth:`harvest`'s to
+        decide, once (cr-04).
+        """
         item = raw.payload
-        own_doi = normalise_doi(item.get("DOI")) or normalise_doi(raw.source_id)
-        # A preprint a query listed takes its published version's identity
-        # (cr-04). One the describe step asked about by its own DOI is the
-        # record the catalogue holds, and is described there (H2): its
-        # published version stays a relation, never an identity this path
-        # has not checked against the registries.
-        preprint_of = None if DESCRIBE_ROUTE in raw.discovered_via else published_version_doi(item)
-        doi = preprint_of or own_doi
+        doi = normalise_doi(item.get("DOI")) or normalise_doi(raw.source_id)
 
         license_raw, license_id, license_mapped = _license(item)
-        retraction = _retraction(item, own_doi)
+        retraction = _retraction(item, doi)
         title = _plain(_first(item.get("title")))
 
         landing = str(item.get("URL") or "").strip()
@@ -918,22 +959,14 @@ class CrossrefAdapter(Adapter):
         resource = item.get("resource")
         if isinstance(resource, dict) and isinstance(resource.get("primary"), dict):
             primary = str(resource["primary"].get("URL") or "").strip()
-
-        if preprint_of:
-            # Prefer the published version: it is the canonical landing page,
-            # and the preprint is linked rather than listed (fixture cr-04).
-            url = f"https://doi.org/{preprint_of}"
-            source_urls = [url, landing, primary]
-        else:
-            url = landing or primary or (f"https://doi.org/{doi}" if doi else "")
-            source_urls = [url, primary]
+        url = landing or primary or (f"https://doi.org/{doi}" if doi else "")
 
         source = SourceNamespace(
             title=title or None,
             notes=_rich(item.get("abstract")) or None,
             doi=doi,
             url=url or None,
-            source_urls=_unique(source_urls),
+            source_urls=_unique([url, primary]),
             authors=_authors(item),
             publisher=_collapse(item.get("publisher", "")) or None,
             published_date=_published_date(item),
@@ -945,9 +978,9 @@ class CrossrefAdapter(Adapter):
             or None,
             keywords=_unique(_plain(subject) for subject in item.get("subject") or []),
             resources=[],  # links only, and Crossref's links are machine links
-            related_identifiers=_related_identifiers(item, own_doi),
+            related_identifiers=_related_identifiers(item, doi),
             withdrawn=retraction is not None,
-            extra=_extra(item, own_doi, preprint_of),
+            extra=_extra(item),
         )
         if retraction is not None:
             source.extra["crossref_retraction"] = retraction

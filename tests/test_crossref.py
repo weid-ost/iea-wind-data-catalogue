@@ -377,26 +377,36 @@ class TestCr03Container:
 
 
 class TestCr04PreprintPair:
+    """``map()``'s half of cr-04: every work is keyed on its own DOI. Which record
+    a preprint a query listed stands for is ``harvest()``'s half, decided once
+    (:class:`TestCr04ThroughTheRun`)."""
+
     published = "10.5194/wes-11-2345-2026"
     preprint = "10.22541/au.173542765.58148137/v1"
 
-    def test_the_preprint_takes_the_published_identity(self) -> None:
+    def test_map_keys_a_preprint_on_its_own_doi(self) -> None:
         result = mapped("cr-04-preprint-pair")
-        assert result.identity_key == self.published
-        assert result.source.doi == self.published
+        assert result.identity_key == result.source.doi == self.preprint
+        assert result.source.url == f"https://doi.org/{self.preprint}"
 
-    def test_and_so_it_is_the_same_record_as_the_published_version(self) -> None:
+    def test_and_the_published_version_on_its_own(self) -> None:
         assert mapped("cr-04b-published-version").identity_key == self.published
 
-    def test_the_preprint_is_linked_not_lost(self) -> None:
+    def test_the_preprint_names_its_published_version_as_a_relation(self) -> None:
+        """The relation dedupe's preprint pair reads, once both are held (``x-22``)."""
         source = mapped("cr-04-preprint-pair").source
-        assert source.extra["crossref_preprint_doi"] == self.preprint
-        assert f"https://doi.org/{self.preprint}" in source.source_urls
         assert {"relation": "IsPreprintOf", "identifier": self.published,
                 "identifier_type": "DOI"} in source.related_identifiers
+        assert "crossref_preprint_doi" not in source.extra
 
-    def test_the_published_version_is_the_preferred_landing_page(self) -> None:
-        assert mapped("cr-04-preprint-pair").source.url == f"https://doi.org/{self.published}"
+    def test_the_published_version_links_the_preprints_its_own_record_names(self) -> None:
+        """Its registry's ``has-preprint``: here the Wind Energy Science
+        Discussions preprint, not the Authorea one ``cr-04`` holds, which only
+        the Authorea record relates to it."""
+        relations = mapped("cr-04b-published-version").source.related_identifiers
+        assert {"relation": "HasPreprint", "identifier": "10.5194/wes-2025-120",
+                "identifier_type": "DOI"} in relations
+        assert all(r["identifier"] != self.preprint for r in relations)
 
     def test_the_source_id_is_still_the_preprints_own_doi(self) -> None:
         assert mapped("cr-04-preprint-pair").source_id == self.preprint
@@ -424,11 +434,6 @@ class TestCr04PreprintPair:
         yielded = [raw.source_id for raw in adapter.harvest()]
         assert yielded == ["10.5194/wes-11-2345-2026"]
 
-    def test_harvest_keeps_the_preprint_when_the_published_version_is_not(self) -> None:
-        adapter, _ = _mock_adapter(["cr-04-preprint-pair"])
-        yielded = [raw.source_id for raw in adapter.harvest()]
-        assert yielded == [self.preprint]
-
     def test_a_preprint_the_describe_step_asked_about_is_filed_under_its_own_doi(self) -> None:
         """H2: the describe step asked about the preprint the catalogue holds.
 
@@ -449,19 +454,180 @@ class TestCr04PreprintPair:
                 "identifier_type": "DOI"} in result.source.related_identifiers
         assert "crossref_preprint_doi" not in result.source.extra
 
-    def test_an_asserted_doi_that_does_not_resolve_is_dropped_and_logged(self) -> None:
-        """No identifier asserted by a third party is accepted on trust.
 
-        The ``is-preprint-of`` target is Crossref repeating what the preprint
-        server said. It is resolved against DataCite and Crossref in
-        ``harvest()`` — never in the pure ``map()`` — and an observation whose
-        target does not resolve is dropped rather than allowed to invent an
-        identity.
-        """
-        adapter, _ = _mock_adapter(["cr-04-preprint-pair"], resolvable=False)
+def _crossref_answers(
+    listing: list[dict] | dict[str, list[dict]], works: dict[str, Any]
+) -> HarvestClient:
+    """A client over recorded Crossref answers, and nothing else.
+
+    ``listing`` is every work a query ranks, served a page at a time, or one
+    such list per ``query.title``; ``works`` maps a DOI to Crossref's record of
+    it (``/works/<doi>``), or to an HTTP status. Every other request,
+    DataCite's included, answers 404, as each registry does for a DOI it did
+    not mint.
+    """
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = request.url
+        if url.host == "api.crossref.org" and url.path == "/works":
+            ranked = listing if isinstance(listing, list) else listing[url.params["query.title"]]
+            offset, rows = int(url.params.get("offset", 0)), int(url.params.get("rows", 20))
+            return httpx.Response(200, json={
+                "status": "ok", "message-type": "work-list",
+                "message": {"total-results": len(ranked), "items": ranked[offset:offset + rows]},
+            })
+        if url.host == "api.crossref.org" and url.path.startswith("/works/"):
+            answer = works.get(url.path.removeprefix("/works/").lower())
+            if isinstance(answer, dict):
+                return httpx.Response(200, json={"status": "ok", "message-type": "work",
+                                                 "message": answer})
+            if isinstance(answer, int):
+                return httpx.Response(answer, json={"status": "error"})
+        return httpx.Response(404, json={"status": "error", "message": "Resource not found."})
+
+    return HarvestClient(client=httpx.Client(transport=httpx.MockTransport(handler)),
+                         respect_robots=False, min_interval=0.0)
+
+
+class TestCr04ThroughTheRun:
+    """cr-04 through ``harvest()`` and change detection: one Crossref payload per record per run.
+
+    Measured on 15 December 2026: the title query listed the preprint
+    10.5194/wes-2021-11, and filed its payload (``posted-content``, no
+    container) under its published DOI, 10.5194/wes-6-867-2021. The describe
+    step then filed the article's own payload under the same record. Two
+    payloads with two source keys took turns on one record, so each run wrote
+    events with nothing changed upstream, and between runs the article read
+    as a preprint. Here the query lists ``cr-04``'s preprint and not its
+    published version, ``cr-04b``; both answers are Crossref's, recorded.
+    """
+
+    published = "10.5194/wes-11-2345-2026"
+    preprint = "10.22541/au.173542765.58148137/v1"
+    route = "query:iea-wind-task-by-title"
+
+    def adapter(self, works: dict[str, Any] | None = None, **options: Any) -> CrossrefAdapter:
+        if works is None:
+            works = {self.published: payload_of("cr-04b-published-version"),
+                     self.preprint: payload_of("cr-04-preprint-pair")}
+        client = _crossref_answers([payload_of("cr-04-preprint-pair")], works)
+        config = {"queries": [{"name": "iea-wind-task-by-title",
+                               "params": {"query.title": "IEA Wind Task"},
+                               "title_names": "wind"}],
+                  **options}
+        return CrossrefAdapter(config=SourceConfig(name="crossref", options=config), client=client)
+
+    def test_the_published_versions_own_record_is_filed_with_the_preprints_route(self) -> None:
+        """Verbatim, as Crossref answered for the published DOI. The preprint's
+        payload is filed nowhere: a preprint a route finds is evidence for its
+        published version, and the route lands there."""
+        (raw,) = list(self.adapter().harvest())
+        assert (raw.source_id, raw.discovered_via) == (self.published, [self.route])
+        assert raw.payload == payload_of("cr-04b-published-version")
+
+    def test_a_published_version_a_query_lists_too_carries_the_preprints_routes(self) -> None:
+        """Wherever each comes in the batch: here one query lists the published
+        version before the other lists its preprint."""
+        listings = {"published": [payload_of("cr-04b-published-version")],
+                    "preprint": [payload_of("cr-04-preprint-pair")]}
+        queries = [{"name": name, "params": {"query.title": name}, "title_names": "wind"}
+                   for name in listings]
+        adapter = CrossrefAdapter(config=SourceConfig(name="crossref", options={"queries": queries}),
+                                  client=_crossref_answers(listings, {}))
+        (raw,) = list(adapter.harvest())
+        assert (raw.source_id, raw.discovered_via) == (
+            self.published, ["query:published", "query:preprint"]
+        )
+
+    def test_a_preprint_whose_published_version_crossref_has_no_record_of_stands_for_itself(
+        self,
+    ) -> None:
+        """No identifier a third party asserts becomes an identity on trust: the
+        published DOI is one only through Crossref's own record of it. Without
+        one, the preprint is filed under its own DOI, with its route, and its
+        published version stays a relation. Nothing was dropped."""
+        adapter = self.adapter(works={})
+        (raw,) = list(adapter.harvest())
+        assert (raw.source_id, raw.discovered_via) == (self.preprint, [self.route])
+        assert adapter.map(raw).identity_key == self.preprint
+        assert (adapter.unread, len(adapter.drop_log)) == ([], 0)
+
+    @pytest.mark.parametrize("answer,why", [
+        (500, "HTTP 500"),
+        ({}, "unexpected response shape: no work with a DOI"),
+    ])
+    def test_a_published_version_that_could_not_be_read_waits_for_the_next_run_and_says_so(
+        self, answer: Any, why: str
+    ) -> None:
+        """Neither record is filed this run, and the source was read in part (#40)."""
+        adapter = self.adapter(works={self.published: answer})
         assert list(adapter.harvest()) == []
-        assert [drop["doi"] for drop in adapter.drop_log.as_notices()] == [self.published]
-        assert adapter.drop_log.as_notices()[0]["reason"] == "did-not-resolve"
+        assert adapter.unread == [
+            f"the Crossref record of {self.published}, the published version of "
+            f"{self.preprint}: {why}"
+        ]
+
+    def test_two_runs_over_the_same_answers_write_events_only_on_the_first(
+        self, events_dir: Path
+    ) -> None:
+        """Every DOI the catalogue holds is due its refresh in every run here
+        (``describe_refresh_weeks: 1``), the worst case for the flip-flop."""
+        runs = [run_adapter(self.adapter(describe_refresh_weeks=1), max_changes=50,
+                            events_dir=events_dir) for _ in range(2)]
+
+        assert [run.changed for run in runs] == [1, 0]
+        assert [event.source_id for event in read_events(self.published, events_dir)] == [
+            self.published
+        ]
+
+    def test_the_published_record_takes_its_title_and_type_from_its_own_payload(
+        self, repo: Path
+    ) -> None:
+        """Whether or not the describe step runs: here it does not, so the route
+        alone decides what the published record says."""
+        events_dir = repo / "data" / "events"
+        run_adapter(self.adapter(describe=False), max_changes=50, events_dir=events_dir)
+
+        (event,) = read_events(self.published, events_dir)
+        assert (event.source_id, event.discovered_via) == (self.published, [self.route])
+        materialize_all(root=repo)
+        record = json.loads(
+            (repo / "data" / "records" / "doi-10-5194-wes-11-2345-2026.json").read_text("utf-8")
+        )
+        extras = {extra["key"]: extra["value"] for extra in record["extras"]}
+        assert record["title"] == mapped("cr-04b-published-version").source.title
+        assert (extras["resource_type"], extras["container"]) == (
+            "journal-article", "Wind Energy Science"
+        )
+
+    def test_a_preprint_the_catalogue_holds_is_described_under_its_own_doi(
+        self, events_dir: Path
+    ) -> None:
+        """iea-wind.org cites a preprint, as Task 47's page cites
+        10.5194/wes-2020-1, and the query lists it too. The route places the
+        published version, and the preprint the catalogue holds is still
+        described by Crossref, under its own DOI (H2). Counted as read because
+        the query listed it, it was skipped by the describe step for good."""
+        from harvest.describe import DESCRIBE_ROUTE
+        from harvest.events import record_scrape
+
+        record_scrape(identity_key=self.preprint, source_system="ieawind",
+                      source_id=self.preprint, source_key="k0",
+                      source={"doi": self.preprint, "title": "x"},
+                      discovered_via=["task-page:task-47"], events_dir=events_dir,
+                      observed_at="2026-12-01T00:00:00Z")
+        run_adapter(self.adapter(), max_changes=50, events_dir=events_dir)
+
+        described = [event for event in read_events(self.preprint, events_dir)
+                     if event.source_system == "crossref"]
+        assert [(event.source_id, event.discovered_via) for event in described] == [
+            (self.preprint, [DESCRIBE_ROUTE])
+        ]
+        assert described[0].source["extra"]["crossref_type"] == "posted-content"
+        assert {"relation": "IsPreprintOf", "identifier": self.published,
+                "identifier_type": "DOI"} in described[0].source["related_identifiers"]
+        (published,) = read_events(self.published, events_dir)
+        assert (published.source_id, published.discovered_via) == (self.published, [self.route])
 
 
 # ---------------------------------------------------------------------------
@@ -625,12 +791,11 @@ class TestCr07Retraction:
 # ---------------------------------------------------------------------------
 
 
-def _response_for(url: str, fixture_ids: list[str], resolvable: bool) -> httpx.Response:
-    """A Crossref-shaped listing response, plus the two DOI resolvers."""
-    if url.startswith("https://api.datacite.org/dois/"):
-        return httpx.Response(404, json={})
+def _response_for(url: str, fixture_ids: list[str]) -> httpx.Response:
+    """A Crossref-shaped listing response. Crossref's record of one DOI is not
+    served here: :func:`_crossref_answers` serves the recorded ones."""
     if url.startswith("https://api.crossref.org/works/"):
-        return httpx.Response(200 if resolvable else 404, json={"message": {}})
+        return httpx.Response(404, json={"status": "error"})
     items = [payload_of(fixture_id) for fixture_id in fixture_ids]
     query = httpx.URL(url).params
     offset, rows = int(query.get("offset", 0)), int(query.get("rows", 20))
@@ -643,7 +808,6 @@ def _response_for(url: str, fixture_ids: list[str], resolvable: bool) -> httpx.R
 
 def _mock_adapter(
     fixture_ids: list[str],
-    resolvable: bool = True,
     statuses: list[int] | None = None,
     queries: list[dict] | None = None,
 ) -> tuple[CrossrefAdapter, list[str]]:
@@ -658,7 +822,7 @@ def _mock_adapter(
             status = listing_statuses.pop(0) if listing_statuses else 200
             if status != 200:
                 return httpx.Response(status, json={"status": "error"})
-        return _response_for(url, fixture_ids, resolvable)
+        return _response_for(url, fixture_ids)
 
     client = HarvestClient(
         client=httpx.Client(transport=httpx.MockTransport(handler)),

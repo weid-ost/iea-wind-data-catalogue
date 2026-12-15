@@ -517,10 +517,18 @@ re-maps another source's payload. `harvest/describe.py`; fixture `x-37`.
   an unreadable body) is a line in `unread` too, so the source is read in
   part; a registry's 404 or 410 is an answer, not a failure (H3).
 * **Under the DOI asked about.** The description is filed on the record that
-  holds the DOI. Crossref's `map()` keys a preprint a query listed on its
-  published version (`cr-04`), but one the describe step asked about by its
-  own DOI keeps that DOI: the published version stays an `IsPreprintOf`
-  relation, which dedupe's preprint pair reads once both are held (H2).
+  holds the DOI. Crossref's `map()` keys every work on its own DOI, a preprint
+  too: its published version is an `IsPreprintOf` relation, which dedupe's
+  preprint pair reads once both are held (H2).
+* **One Crossref payload a record, a run.** A preprint a Crossref query lists
+  stands for its published version (`cr-04`): the query's route goes to the
+  published version, and what is filed is the published version's own Crossref
+  record, the one a query listed too or else the one fetched by its DOI. That
+  DOI counts as read and is not asked again; the preprint's does not, so a
+  preprint the catalogue holds is still described, under its own DOI. Until
+  December 2026 the query filed the preprint's payload under the published
+  DOI, and this step the article's own: the two took turns on one record, and
+  each run wrote events with nothing changed upstream.
 * **The route** is `describe:doi`, declared generic (ADR-0043): asking a
   registry about a DOI says nothing about why the work is IEA Wind's. Logs
   written before #53 hold its old name, `backfill:doi`, generic too.
