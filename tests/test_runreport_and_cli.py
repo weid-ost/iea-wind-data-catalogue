@@ -41,7 +41,7 @@ class TestRunReport:
         assert payload["started_at"] and payload["finished_at"]
 
     def test_shape(self, repo: Path) -> None:
-        report = RunReport(max_records=5)
+        report = RunReport(max_changes=5)
         report.add_source("zenodo", SourceResult("zenodo", seen=5, changed=2,
                                                  skipped_unchanged=3))
         report.add_source("wdh", SourceResult("wdh", reachable=False,
@@ -68,6 +68,20 @@ class TestRunReport:
         report = RunReport()
         report.add_source("wdh", SourceResult("wdh", enabled=False, reachable=True))
         assert json.loads(report.write(root=repo).read_text())["unreachable_sources"] == []
+
+    def test_deferred_changes_are_counted_and_noticed(self) -> None:
+        """x-26: a source over the cap says so where the curator reads."""
+        report = RunReport(max_changes=50)
+        report.add_source("zenodo", SourceResult("zenodo", seen=300, changed=50, deferred=128))
+        report.add_source("crossref", SourceResult("crossref", seen=40, changed=3))
+        payload = report.as_dict()
+        assert payload["max_changes"] == 50
+        assert payload["sources"]["zenodo"]["deferred"] == 128
+        assert payload["events_appended"] == 53
+        assert [(n["type"], n["source"], n["deferred"]) for n in payload["notices"]] == [
+            ("changes_deferred", "zenodo", 128)
+        ]
+        assert "cap of 50" in payload["notices"][0]["detail"]
 
     def test_cache_hit_rate_with_no_calls(self) -> None:
         assert RunReport().cache_hit_rate == 0.0
@@ -101,7 +115,7 @@ class TestCli:
         column to the second and this test keeps meaning what it means.
         """
         stubs = set(stub_sources())
-        assert main(["--root", str(repo), "run", "--max-records", "5"]) == 0
+        assert main(["--root", str(repo), "run", "--max-changes", "5"]) == 0
         payload = read_run_report(root=repo)
         assert set(payload["sources"]) == set(SEVEN_SOURCES)
         for name, source in payload["sources"].items():
@@ -109,18 +123,18 @@ class TestCli:
             if name not in stubs:
                 assert source["reachable"] is False, name
             assert source["changed"] == 0, name
-        assert payload["max_records"] == 5
+        assert payload["max_changes"] == 5
         assert payload["ok"] is True
 
     def test_run_writes_the_heartbeat_even_when_nothing_happens(self, repo: Path) -> None:
         main(["--root", str(repo), "run", *only_stubs()])
         assert (repo / "data" / "state" / "last-run.json").exists()
 
-    def test_run_defaults_to_the_default_max_records(self, repo: Path) -> None:
-        from harvest import DEFAULT_MAX_RECORDS
+    def test_run_defaults_to_the_default_max_changes(self, repo: Path) -> None:
+        from harvest import DEFAULT_MAX_CHANGES
 
         main(["--root", str(repo), "run", *only_stubs()])
-        assert read_run_report(root=repo)["max_records"] == DEFAULT_MAX_RECORDS
+        assert read_run_report(root=repo)["max_changes"] == DEFAULT_MAX_CHANGES
 
     def test_run_can_target_one_source(self, repo: Path) -> None:
         main(["--root", str(repo), "run", "--source", "zenodo"])

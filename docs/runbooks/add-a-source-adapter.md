@@ -72,7 +72,6 @@ set-valued fields union across all of them regardless.
 ```python
 from typing import Iterable
 
-from harvest import DEFAULT_MAX_RECORDS
 from harvest.adapters.base import Adapter, SourceUnreachable, register
 from harvest.http import HarvestClient
 from harvest.identity import identity_key
@@ -88,12 +87,15 @@ class MySourceAdapter(Adapter):
     tier = 1
     source_key_semantics = "revision_id, bumped on metadata edit"
 
-    def harvest(self, max_records: int = DEFAULT_MAX_RECORDS) -> Iterable[RawObservation]:
+    def harvest(self) -> Iterable[RawObservation]:
+        # Yield EVERYTHING the route lists, unchanged records included. Never
+        # stop early to save a budget: run_adapter caps what a run writes, and
+        # an unchanged record costs nothing (fixture x-26).
         with HarvestClient() as client:
             result = client.get(self.config.get("api"))
             if not result.ok:
                 raise SourceUnreachable(result.error or f"HTTP {result.status_code}")
-            for item in result.json()["records"][:limit]:
+            for item in result.json()["records"]:
                 yield RawObservation(
                     source_system=self.source_name,
                     source_id=str(item["id"]),
@@ -277,7 +279,7 @@ churns — go back to §1.3.
 - [ ] a parametrised test over your fixture directory
 - [ ] two consecutive runs ⇒ `changed: 0` on the second
 - [ ] `make validate` green
-- [ ] no per-source `max_records` in `sources.yaml` — the cap is `--max-records`
+- [ ] `harvest()` reads every configured route in full and never stops early; no per-source cap in `sources.yaml` — the only cap is on writes, `--max-changes`
 
 ---
 

@@ -14,13 +14,17 @@ document the parallel tracks build against.
 from __future__ import annotations
 
 # ===========================================================================
-# RECORD CAP
+# CHANGE CAP
 # ===========================================================================
-# Every adapter's ``harvest(max_records)`` MUST honour it. This is the default;
-# ``harvest run --max-records N`` (what CI passes from the workflow's
-# ``max_records`` input) overrides it for one run.
+# The most new or changed records one source may write in one run. Every
+# source is read in full every run; this caps writes, never reads, and an
+# unchanged record never counts against it. Changed records over the cap are
+# reported as deferred and written by the next run. It keeps the unattended
+# weekly commit reviewable; to write a large backlog or a MAPPING_VERSION bump
+# in one go, ``harvest run --max-changes N`` (what CI passes from the
+# workflow's ``max_changes`` input) overrides it for one run.
 # ===========================================================================
-DEFAULT_MAX_RECORDS = 50
+DEFAULT_MAX_CHANGES = 50
 
 #: HTTP User-Agent for every outbound request. Descriptive, with a contact
 #: address, per the harvesting etiquette in CLAUDE.md.
@@ -31,4 +35,4 @@ USER_AGENT = (
 
 __version__ = "0.1.0"
 
-__all__ = ["DEFAULT_MAX_RECORDS", "USER_AGENT", "__version__"]
+__all__ = ["DEFAULT_MAX_CHANGES", "USER_AGENT", "__version__"]

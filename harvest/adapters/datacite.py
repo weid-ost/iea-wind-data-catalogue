@@ -74,7 +74,6 @@ import re
 from typing import Any, Iterable
 from urllib.parse import urlencode
 
-from harvest import DEFAULT_MAX_RECORDS
 from harvest.adapters.base import Adapter, SourceUnreachable, register, stamp
 from harvest.doi import normalise_doi
 from harvest.http import HarvestClient
@@ -284,24 +283,19 @@ class DataCiteAdapter(Adapter):
         state = str((payload.get("attributes") or {}).get("state") or "").strip().lower()
         return state == REQUIRED_STATE
 
-    def harvest(self, max_records: int = DEFAULT_MAX_RECORDS) -> Iterable[RawObservation]:
-        # Ask for a page rather than exactly ``max_records``, because non-findable
-        # DOIs and cross-query duplicates are dropped after the response
-        # arrives; but never more than one page, and never more than the
-        # configured ceiling. In practice the first query fills the cap and no
-        # second request is made at all.
+    def harvest(self) -> Iterable[RawObservation]:
+        # Every configured query is run, one page of ``page_size`` each.
+        # Non-findable DOIs and cross-query duplicates are dropped after the
+        # response arrives.
         required_state = str(self.config.get("state") or REQUIRED_STATE).strip().lower()
-        page_size = max(max_records, min(int(self.config.get("page_size", 25) or 25), max_records * 5))
+        page_size = max(1, int(self.config.get("page_size", 25) or 25))
         urls = self._search_urls(page_size)
 
         seen: set[str] = set()
-        yielded = 0
         reached = 0
         errors: list[str] = []
 
         for route, url in urls:
-            if yielded >= max_records:
-                break
             result = self._client().get(url)
             if result.status_code == 304:
                 reached += 1
@@ -320,8 +314,6 @@ class DataCiteAdapter(Adapter):
                 continue
 
             for item in _as_list(document.get("data")):
-                if yielded >= max_records:
-                    break
                 if not isinstance(item, dict):
                     continue
                 attributes = item.get("attributes") or {}
@@ -350,7 +342,6 @@ class DataCiteAdapter(Adapter):
                     payload=item,          # VERBATIM
                     discovered_via=[route],
                 )
-                yielded += 1
 
         if reached == 0 and urls:
             raise SourceUnreachable(

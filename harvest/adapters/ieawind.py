@@ -80,7 +80,6 @@ import re
 from typing import Any, Iterable
 from urllib.parse import urljoin, urlsplit
 
-from harvest import DEFAULT_MAX_RECORDS
 from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
 from harvest.doi import DoiDropLog, extract_dois, normalise_doi, resolve_or_drop
@@ -500,12 +499,14 @@ class IeaWindAdapter(Adapter):
         log.warning("%s: %s (%s)", kind, url, detail)
 
     # -- harvest -----------------------------------------------------------
-    def harvest(self, max_records: int = DEFAULT_MAX_RECORDS) -> Iterable[RawObservation]:
-        """Crawl the configured task pages and yield at most ``max_records`` records.
+    def harvest(self) -> Iterable[RawObservation]:
+        """Crawl every configured task page and yield one record per DOI found.
 
         Nothing is yielded until every page has been read, because a DOI cited
         on two task pages must arrive as **one** observation carrying both
-        (``iea-06``).
+        (``iea-06``). The crawl never stops early, however many DOIs the first
+        pages carry (``iea-16``): what a run may write is capped by
+        ``run_adapter``, not what it may read.
         """
         pages = list(self.config.get("task_pages") or [])
         if not pages:
@@ -543,12 +544,7 @@ class IeaWindAdapter(Adapter):
                     reachable_pages += 1
                     if sub.get("record_bearing"):
                         batch.append(sub)
-            self._collect(batch, found, max_records)
-            # The cap is on records, not on pages: keep crawling only while
-            # there is room, but never truncate mid-page — iea-06's union needs
-            # every page that cites a DOI already held.
-            if len(found) >= max_records:
-                break
+            self._collect(batch, found)
 
         if reachable_pages == 0:
             # iea-12: every configured page failed. The source is unreachable;
@@ -557,7 +553,7 @@ class IeaWindAdapter(Adapter):
                 f"none of the {len(pages)} configured iea-wind.org task pages could be read"
             )
 
-        for doi, gathered in list(found.items())[:max_records]:
+        for doi, gathered in found.items():
             hashes = sorted({page["content_hash"] for page in gathered["pages"]})
             yield RawObservation(
                 source_system=self.source_name,
@@ -775,9 +771,8 @@ class IeaWindAdapter(Adapter):
         self,
         pages: list[dict[str, Any]],
         found: dict[str, dict[str, Any]],
-        max_records: int,
-    ) -> bool:
-        """Resolve each page's DOIs and fold them into ``found``. Returns "full"."""
+    ) -> None:
+        """Resolve each page's DOIs and fold them into ``found``."""
         client = self._resolver_client()
         for page in pages:
             for doi in page["dois"]:
@@ -792,8 +787,6 @@ class IeaWindAdapter(Adapter):
                     if page["url"] not in known:
                         found[normalised]["pages"].append(self._page_ref(page))
                     continue
-                if len(found) >= max_records:
-                    continue
                 # iea-05: resolve or drop. Never a record from an unresolved DOI.
                 resolution = resolve_or_drop(
                     normalised, client, self.drop_log, context=page["url"]
@@ -806,8 +799,7 @@ class IeaWindAdapter(Adapter):
                     "tasks": set(page["iea_task"]),
                     "pages": [self._page_ref(page)],
                 }
-            self._title_search(page, found, max_records)
-        return len(found) >= max_records
+            self._title_search(page, found)
 
     @staticmethod
     def _page_ref(page: dict[str, Any]) -> dict[str, Any]:
@@ -837,7 +829,6 @@ class IeaWindAdapter(Adapter):
         self,
         page: dict[str, Any],
         found: dict[str, dict[str, Any]],
-        max_records: int,
     ) -> None:
         """iea-07: a citation with a title but no DOI, looked up in Crossref.
 
@@ -849,8 +840,6 @@ class IeaWindAdapter(Adapter):
         candidates = page.get("titles_without_doi") or []
         client = self._resolver_client()
         for title in candidates:
-            if len(found) >= max_records:
-                return
             try:
                 response = client.get(
                     TITLE_SEARCH_ENDPOINT,

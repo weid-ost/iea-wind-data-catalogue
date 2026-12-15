@@ -2,7 +2,7 @@
 
 An adapter does exactly two things, and deliberately not a third:
 
-``harvest(max_records) -> Iterable[RawObservation]``
+``harvest() -> Iterable[RawObservation]``
     Talk to the source. Yield what it said, **verbatim**, wrapped with the
     identifiers and the change token. No interpretation, no cleaning.
 
@@ -18,8 +18,11 @@ inconsistently seven times.
 
 **Three rules an adapter must not break.**
 
-1. **``max_records`` is honoured.** ``harvest(max_records)`` yields at most that many
-   observations. The default is :data:`harvest.DEFAULT_MAX_RECORDS`.
+1. **Read every route, every run.** ``harvest()`` yields everything its
+   configured routes list, unchanged records included. It never stops early to
+   save a budget: the only cap is on what :func:`run_adapter` *writes*
+   (:data:`harvest.DEFAULT_MAX_CHANGES`), and unchanged records never count
+   against it, so a cap on reads would re-read the same first rows every week.
 2. **Change detection is the source key** (ADR-0026). The adapter chooses the
    token and owns its semantics; ``run_adapter`` compares it and skips
    unchanged records **writing no event at all**. Where no trustworthy token
@@ -39,9 +42,9 @@ import logging
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, ClassVar, Iterable, Iterator
+from typing import Any, ClassVar, Iterable
 
-from harvest import DEFAULT_MAX_RECORDS
+from harvest import DEFAULT_MAX_CHANGES
 from harvest import config as _config
 from harvest.events import has_changed, record_scrape
 from harvest.models import MappedObservation, RawObservation
@@ -139,6 +142,9 @@ class SourceResult:
     seen: int = 0
     changed: int = 0
     skipped_unchanged: int = 0
+    #: Changed records found over the run's ``max_changes`` and not written.
+    #: They are still changed next run, so the next run writes them.
+    deferred: int = 0
     errors: list[str] = field(default_factory=list)
     identity_keys: list[str] = field(default_factory=list)
 
@@ -150,6 +156,7 @@ class SourceResult:
             "seen": self.seen,
             "changed": self.changed,
             "skipped_unchanged": self.skipped_unchanged,
+            "deferred": self.deferred,
             "errors": self.errors,
         }
 
@@ -179,8 +186,8 @@ class Adapter(ABC):
 
     # -- the two methods every adapter implements --------------------------
     @abstractmethod
-    def harvest(self, max_records: int = DEFAULT_MAX_RECORDS) -> Iterable[RawObservation]:
-        """Yield at most ``max_records`` raw observations from the source."""
+    def harvest(self) -> Iterable[RawObservation]:
+        """Yield every raw observation the configured routes list."""
 
     @abstractmethod
     def map(self, raw: RawObservation) -> MappedObservation:
@@ -240,18 +247,9 @@ def available_adapters() -> dict[str, type[Adapter]]:
     return dict(ADAPTERS)
 
 
-def _iter_capped(iterable: Iterable[RawObservation], max_records: int) -> Iterator[RawObservation]:
-    """Enforce the cap even if an adapter forgets to."""
-    for index, item in enumerate(iterable):
-        if index >= max_records:
-            log.warning("adapter yielded more than max_records=%s; truncating", max_records)
-            return
-        yield item
-
-
 def run_adapter(
     adapter: Adapter,
-    max_records: int = DEFAULT_MAX_RECORDS,
+    max_changes: int = DEFAULT_MAX_CHANGES,
     events_dir: Path | None = None,
     dry_run: bool = False,
 ) -> SourceResult:
@@ -260,6 +258,13 @@ def run_adapter(
     Every failure mode becomes a line in the returned :class:`SourceResult`,
     which becomes a line in ``data/state/last-run.json``. That is the whole
     degradation story (fixture ``wdh-07``).
+
+    **The cap is on writes, not reads** (fixture ``x-26``). Everything the
+    adapter yields is read and compared; at most ``max_changes`` changed
+    records are written, and the changed records over that are counted as
+    ``deferred``. An unchanged record costs nothing, so nothing has to remember
+    where a run stopped: the records written this run are unchanged next run,
+    and the deferred ones are next in line.
     """
     result = SourceResult(source=adapter.source_name, enabled=adapter.config.enabled)
 
@@ -272,8 +277,7 @@ def run_adapter(
     adapter.events_dir = events_dir if events_dir is not None else _config.events_dir()
 
     try:
-        observations = _iter_capped(adapter.harvest(max_records=max_records), max_records)
-        for raw in observations:
+        for raw in adapter.harvest():
             result.seen += 1
             try:
                 mapped = adapter.map(raw)
@@ -289,6 +293,10 @@ def run_adapter(
             ):
                 result.skipped_unchanged += 1
                 continue  # ADR-0026: unchanged writes NO event
+
+            if result.changed >= max_changes:
+                result.deferred += 1
+                continue
 
             if not dry_run:
                 try:
@@ -332,4 +340,9 @@ def run_adapter(
         except Exception:  # pragma: no cover - defensive
             log.debug("adapter %s close() failed", adapter.source_name, exc_info=True)
 
+    if result.deferred:
+        log.warning(
+            "source %s: %s changed record(s) over max_changes=%s wait for the next run",
+            adapter.source_name, result.deferred, max_changes,
+        )
     return result

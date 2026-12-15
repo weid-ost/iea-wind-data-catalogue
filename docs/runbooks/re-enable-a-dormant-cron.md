@@ -84,7 +84,7 @@ to verify after any change to it:
 - **`schedule:` weekly** *and* **`workflow_dispatch:`**.
 - **`runs-on: ubuntu-24.04`** — never `ubuntu-latest`
   ([[adr-0034-toolchain-pinning-and-no-auto-updates]]).
-- `uv sync --frozen --dev`, then `uv run python -m harvest run`, with `--max-records N` when the dispatch input is set.
+- `uv sync --frozen --dev`, then `uv run python -m harvest run`, with `--max-changes N` when the dispatch input is set.
 - **Commit `data/state/last-run.json` on every run, unconditionally**, including when
   a source failed and including when nothing changed. Inline `git` commands —
   **never a Marketplace keepalive action**, which would put a third party inside

@@ -78,8 +78,9 @@ wdh        tier 2  enabled  harvest.adapters.wdh.WindDataHubAdapter
 zenodo     tier 1  enabled  harvest.adapters.zenodo.ZenodoAdapter
 ```
 
-Seven sources. The per-run record cap is `--max-records`, not a per-source
-setting ([[run-a-harvest-locally]] §2).
+Seven sources. Every one is read in full; the only cap is on what a run
+writes, `--max-changes`, and it is not a per-source setting
+([[run-a-harvest-locally]] §2).
 
 Finally, confirm the gate runs:
 
@@ -104,7 +105,7 @@ make            # the help target — lists every command with its description
 | Command | Does |
 |---|---|
 | `make sync` | install the pinned environment (`uv sync --frozen --dev`) |
-| `make harvest` | harvest every enabled source (`MAX_RECORDS=N` overrides the default cap) and materialise |
+| `make harvest` | harvest every enabled source (`MAX_CHANGES=N` overrides the cap on writes) and materialise |
 | `make materialize` | replay `data/events/` into `data/records/` |
 | `make validate` | the CKAN-compat gate alone |
 | `make test` | `uv run pytest` |
@@ -117,7 +118,7 @@ make            # the help target — lists every command with its description
 The underlying CLI, if you prefer it:
 
 ```sh
-uv run python -m harvest run [--source X] [--max-records N] [--dry-run] [--no-materialize]
+uv run python -m harvest run [--source X] [--max-changes N] [--dry-run] [--no-materialize]
 uv run python -m harvest materialize [--no-prune]
 uv run python -m harvest validate
 uv run python -m harvest extract [--limit N]

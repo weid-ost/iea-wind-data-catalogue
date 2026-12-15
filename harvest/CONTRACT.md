@@ -40,25 +40,37 @@ Six rules that override anything you might otherwise reason your way into:
 4. **No identifier a model produced is ever accepted unresolved.**
 5. **Nothing fails the run.** Not an unreachable source, not a missing LLM,
    not a schema change upstream. It degrades and reports.
-6. **The limit is five.**
+6. **Read everything; cap only what is written.** Every source is read in
+   full every run, and the cap counts records written, never records read.
 
 ---
 
-## 1. The record cap
+## 1. The cap on writes
 
-`harvest.DEFAULT_MAX_RECORDS == 50`, one value for every source. It is the
-default of `harvest run --max-records N`; CI passes the workflow's
-`max_records` input straight through.
+`harvest.DEFAULT_MAX_CHANGES == 50`, one value for every source: the most new
+or changed records one source may **write** in one run. It is the default of
+`harvest run --max-changes N`; CI passes the workflow's `max_changes` input
+straight through.
 
-Every `Adapter.harvest(max_records)` yields **at most `max_records`**
-observations. `_iter_capped` truncates and logs a warning if an adapter yields
-more anyway, so forgetting is a warning rather than three thousand records.
+`Adapter.harvest()` takes no cap. It yields **everything** its configured
+routes list, unchanged records included, and never stops early to save a
+budget. `run_adapter` reads all of it, skips the unchanged (ADR-0026), writes
+the first `max_changes` changed records, and counts the rest as `deferred`: in
+the source's entry in `last-run.json`, and in a `changes_deferred` notice.
+An unchanged record never counts against the cap, so the records one run writes
+are unchanged for the next, which therefore starts on what was deferred.
+Nothing has to remember where a run stopped (fixture `x-26`).
 
-Override it per run:
+A cap on reads does not work, and this one was one until December 2026: it was
+spent before change detection, so the same first rows of every listing used it
+up every week and nothing past them was read again (iea-wind.org stopped at
+Task 49; Zenodo at its second community).
+
+Override it per run, to write a backlog or a `MAPPING_VERSION` bump in one go:
 
 ```sh
-uv run python -m harvest run --max-records 200     # one run
-make harvest MAX_RECORDS=200                       # same thing
+uv run python -m harvest run --max-changes 500     # one run
+make harvest MAX_CHANGES=500                       # same thing
 ```
 
 There is no per-source cap in `sources.yaml`; do not add one.
@@ -69,7 +81,6 @@ There is no per-source cap in `sources.yaml`; do not add one.
 
 ```python
 from typing import Iterable
-from harvest import DEFAULT_MAX_RECORDS
 from harvest.adapters.base import Adapter, register, payload_hash
 from harvest.models import MappedObservation, RawObservation, SourceNamespace, FieldProvenance
 
@@ -79,7 +90,7 @@ class ZenodoAdapter(Adapter):
     tier = 1                                # 1 API · 2 structured-ish · 3 HTML+LLM
     source_key_semantics = "InvenioRDM record revision id + version DOI"
 
-    def harvest(self, max_records: int = DEFAULT_MAX_RECORDS) -> Iterable[RawObservation]: ...
+    def harvest(self) -> Iterable[RawObservation]: ...
     def map(self, raw: RawObservation) -> MappedObservation: ...
 ```
 
@@ -88,10 +99,11 @@ You get `self.config` (a `SourceConfig` built from that source's
 `None`). You may open your own client in `harvest()`; implement `close()` if
 you do — `run_adapter` always calls it, including on failure.
 
-### `harvest(limit)` — talk to the source
+### `harvest()` — talk to the source
 
 Yields `RawObservation`s. **Verbatim.** No cleaning, no interpretation, no
 mapping. What you yield here is what `data/fixtures/<source>/raw/<id>.json` holds.
+Yield everything the configured routes list, every run (§1).
 
 ```python
 class RawObservation(BaseModel):
@@ -843,7 +855,7 @@ Per-record rendering notes:
 ```sh
 uv sync --frozen --dev                       # the pinned environment (ADR-0034)
 uv run pytest                                # tests
-uv run python -m harvest run --max-records 5 # harvest → events → records → validate → report
+uv run python -m harvest run                 # harvest → events → records → validate → report
 uv run python -m harvest run --source zenodo # one source
 uv run python -m harvest materialize         # replay data/annotations/ + data/events/ into data/records/
 uv run python -m harvest validate            # the CKAN gate alone

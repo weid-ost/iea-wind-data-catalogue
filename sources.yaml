@@ -56,8 +56,8 @@ sources:
       - '"IEA Wind TCP"'                                                           # 65
       - 'subjects.subject:"IEA Wind Task"'                                         # 10
       - 'creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"'  # 334
-    # Newest metadata push first, so the five-record window tracks the source
-    # key rather than an arbitrary corner of the corpus.
+    # Newest metadata push first, so the one page each query reads tracks the
+    # source key rather than an arbitrary corner of the corpus.
     sort: "-updated"
     page_size: 25
 
@@ -86,8 +86,8 @@ sources:
     # `select` and `mailto`.
     #
     # NOTE on sorting: `sort=deposited` is deliberately absent. It ranks the
-    # whole 160-million-work corpus by deposit time and, at a five-record cap,
-    # returns unrelated chemistry. Crossref's relevance ranking, checked live,
+    # whole 160-million-work corpus by deposit time and, in the one page each
+    # query reads, returns unrelated chemistry. Crossref's relevance ranking, checked live,
     # returns the IEA Wind task literature at the top. The source key is still
     # `deposited` — sorting and change detection are different questions.
     queries:
@@ -100,7 +100,7 @@ sources:
         params:
           filter: "issn:2366-7451"
           query.bibliographic: "IEA Wind"
-    # Upper bound on rows per query; the adapter asks for min(rows, limit + 5).
+    # Rows per query: the adapter reads one page of this many.
     rows: 20
 
   # -------------------------------------------------------------------------
@@ -234,8 +234,8 @@ sources:
     # for task code living in an individual's account (fixture gh-08).
     repos: []
     # Code also lives in individuals' accounts (fixture gh-08); topic search
-    # is the other way to reach it. Reached only once org enumeration has not
-    # already filled the run's max_records.
+    # is the other way to reach it. Read after the orgs and named repos, every
+    # run.
     topics:
       - "iea-wind"
       - "iea-task-43"

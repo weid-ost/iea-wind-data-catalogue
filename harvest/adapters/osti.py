@@ -68,7 +68,6 @@ from pathlib import Path
 from typing import Any, Iterable, Iterator
 from urllib.parse import urlencode
 
-from harvest import DEFAULT_MAX_RECORDS
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
 from harvest.doi import DoiDropLog, normalise_doi, resolve_or_drop
 from harvest.http import HarvestClient
@@ -377,14 +376,11 @@ class OstiAdapter(Adapter):
             MAPPING_VERSION,
         )
 
-    def harvest(self, max_records: int = DEFAULT_MAX_RECORDS) -> Iterable[RawObservation]:
+    def harvest(self) -> Iterable[RawObservation]:
         client = self._http()
         seen: set[str] = set()
-        yielded = 0
 
         for route, url in self._query_urls():
-            if yielded >= max_records:
-                return
             result = client.get(url)
             if not result.ok:
                 raise SourceUnreachable(
@@ -396,8 +392,6 @@ class OstiAdapter(Adapter):
                 raise SourceUnreachable(f"OSTI returned a body that is not JSON: {exc}") from exc
 
             for payload in self._records(body):
-                if yielded >= max_records:
-                    return
                 osti_id = _osti_id(payload)
                 if not osti_id or osti_id in seen:
                     continue
@@ -425,14 +419,9 @@ class OstiAdapter(Adapter):
                     payload=payload,  # VERBATIM
                     discovered_via=[route],
                 )
-                yielded += 1
 
         if self.events_dir is not None:
-            for observation in self._backfill_routes(seen, max_records - yielded, self.events_dir):
-                yield observation
-                yielded += 1
-                if yielded >= max_records:
-                    return
+            yield from self._backfill_routes(seen, self.events_dir)
 
     # -- backfilling a lost discovery route --------------------------------
     def routeless_identities(self, events_dir: Path | None = None) -> list[tuple[str, str]]:
@@ -491,7 +480,7 @@ class OstiAdapter(Adapter):
         return routes, payload
 
     def _backfill_routes(
-        self, seen: set[str], budget: int, events_dir: Path | None = None
+        self, seen: set[str], events_dir: Path | None = None
     ) -> Iterator[RawObservation]:
         """Re-emit routeless records with the route OSTI confirms.
 
@@ -501,9 +490,7 @@ class OstiAdapter(Adapter):
         for. That is an assessment — the record is out of scope on evidence —
         and not the same as never having looked.
         """
-        if budget <= 0:
-            return
-        for identity, osti_id in self.routeless_identities(events_dir)[:budget]:
+        for identity, osti_id in self.routeless_identities(events_dir):
             if osti_id in seen:
                 continue
             routes, payload = self.confirm_routes(osti_id)
