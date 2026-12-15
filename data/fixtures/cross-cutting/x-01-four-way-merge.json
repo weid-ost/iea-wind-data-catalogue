@@ -77,6 +77,10 @@
         "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
       },
       {
+        "key": "published_at",
+        "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://sandbox.zenodo.org/records/1234567\"},{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/IEA-Task-43/osterild-lidar\"}]"
+      },
+      {
         "key": "published_date",
         "value": "2024-06-01"
       },
@@ -227,6 +231,10 @@
         {
           "key": "provenance",
           "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://sandbox.zenodo.org/records/1234567\"},{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/IEA-Task-43/osterild-lidar\"}]"
         },
         {
           "key": "published_date",

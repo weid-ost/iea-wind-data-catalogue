@@ -70,6 +70,10 @@
         "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"wdh\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"wdh\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"wdh\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"wdh\"}}"
       },
       {
+        "key": "published_at",
+        "value": "[{\"host\":\"wdh\",\"label\":\"Wind Data Hub\",\"url\":\"https://wdh.energy.gov/projects/buoy\"},{\"host\":\"repository.an-exceptionally-long-institutional-hostname-without-a-register-entry.example.edu\",\"label\":\"repository.an-exceptionally-long-institutional-hostname-without-a-register-entry.example.edu\",\"url\":\"https://repository.an-exceptionally-long-institutional-hostname-without-a-register-entry.example.edu/handle/90000010/buoy-lidar-z04-b0\"}]"
+      },
+      {
         "key": "published_date",
         "value": "2021-12-01"
       },
@@ -107,7 +111,7 @@
       },
       {
         "key": "source_urls",
-        "value": "[\"https://wdh.energy.gov/projects/buoy\"]"
+        "value": "[\"https://wdh.energy.gov/projects/buoy\",\"https://repository.an-exceptionally-long-institutional-hostname-without-a-register-entry.example.edu/handle/90000010/buoy-lidar-z04-b0\"]"
       },
       {
         "key": "withdrawn",

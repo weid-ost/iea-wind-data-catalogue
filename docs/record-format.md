@@ -339,12 +339,13 @@ is [[correct-a-record]].
     { "key": "publisher", "value": "Zenodo" },
     { "key": "resource_kind", "value": "dataset" },              // the coarse facet
     { "key": "resource_type", "value": "dataset" },              // the specific type (ADR-0040)
+    { "key": "published_at", "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://sandbox.zenodo.org/records/1234567\"}]" },  // Published at (#61)
     { "key": "inclusion_basis", "value": "direct" },             // why it is here (ADR-0043)
     { "key": "inclusion_evidence", "value": "In the Task 43 Zenodo community; a curator attributes it to Task 49." },  // the claims, as a sentence
     { "key": "source_id", "value": "1234567" },                 // the describing system's own id
     { "key": "source_key", "value": "3" },                      // … and its change token (ADR-0026)
-    { "key": "source_system", "value": "zenodo" },              // the system that describes it: the title's source (#54)
-    { "key": "source_systems", "value": "[\"zenodo\"]" },        // every system that has (x-01)
+    { "key": "source_system", "value": "zenodo" },              // Described by: the title's system (#54)
+    { "key": "source_systems", "value": "[\"zenodo\"]" },        // Read from: every system that has (x-01)
     { "key": "source_url", "value": "https://sandbox.zenodo.org/records/1234567" },
     { "key": "source_urls", "value": "[\"https://sandbox.zenodo.org/records/1234567\"]" },
     { "key": "withdrawn", "value": "false" }
@@ -440,16 +441,25 @@ Every field whose `extraction_method` is `llm` **must render with a visible
 machine-inferred badge** ([[adr-0028-provenance-is-displayed]], fixture
 `x-05`). The design system reserves violet for exactly this.
 
-**`extras.source_system`** names the system that describes the record: the
-one whose title it shows, or, if no system states a title, the best-ranked
-system that scraped it. `extras.source_id` and `extras.source_key` are that
-system's own id and change token. Until #54 all three named the last system to
-scrape, which a reader had no use for: on the record behind
-10.5281/zenodo.13225353 they said iea-wind.org while the page showed
-DataCite's description. The site's Source facet reads `source_systems`, and
-`source_system` where that is absent, until #61 replaces the facet with
-"Published at". `extras.source_systems` lists every system that describes the
-record, in name order.
+**`extras.source_system`** is "Described by": the system whose description
+the record shows, the one whose title it shows, or, if no system states a
+title, the best-ranked system that scraped it. `extras.source_id` and
+`extras.source_key` are that system's own id and change token, so the three
+name one system's account, which a CKAN harvester can fetch again. Until #54
+all three named the last system to scrape, which a reader had no use for: on
+the record behind 10.5281/zenodo.13225353 they said iea-wind.org while the page
+showed DataCite's description. `extras.source_systems` is "Read from": every
+system that has read the record, in name order. Neither says where the work
+is; that is `extras.published_at`.
+
+**`extras.published_at`** is "Published at" (#61): a JSON list of `{host,
+label, url}`, one per place that holds the work or a copy of it, the landing
+page's first. `host` is a `vocabulary.yaml` → `hosts` name (or the bare
+hostname of a host the register does not name), `label` the name a reader sees,
+and `url` the work's page there. Derived at materialise time by
+`harvest/published.py` from what each system states; a page that lists the work
+(a Task page) and doi.org are never hosts. The site's Published at facet counts
+a record under each of its hosts (`harvest/CONTRACT.md` §7, fixture `x-61`).
 
 ### 4.5 The CKAN-compat gate
 
@@ -515,3 +525,4 @@ field ever enters the record format
 | notices | `data/state/last-run.json` → `notices` | the curator's short monthly read |
 | tasks | `groups.yaml` | task chips, task pages, facet labels |
 | institutions | `organizations.yaml` | institution facet |
+| hosts | `extras.published_at` (named in the harvest by `vocabulary.yaml` → `hosts`) | the Published at facet and row |

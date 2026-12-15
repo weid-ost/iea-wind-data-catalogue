@@ -322,6 +322,10 @@
           "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
         },
         {
+          "key": "published_at",
+          "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1854723\"}]"
+        },
+        {
           "key": "published_date",
           "value": "2022-05-30"
         },
@@ -600,6 +604,10 @@
         {
           "key": "provenance",
           "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1854723\"}]"
         },
         {
           "key": "published_date",

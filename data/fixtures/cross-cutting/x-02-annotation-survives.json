@@ -81,6 +81,10 @@
         "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"curator_notes\":{\"extraction_method\":\"curator\"},\"iea_task\":{\"extraction_method\":\"curator\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
       },
       {
+        "key": "published_at",
+        "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/2000002\"}]"
+      },
+      {
         "key": "published_date",
         "value": "2023-03-01"
       },
@@ -221,6 +225,10 @@
         {
           "key": "provenance",
           "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"curator_notes\":{\"extraction_method\":\"curator\"},\"iea_task\":{\"extraction_method\":\"curator\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/2000002\"}]"
         },
         {
           "key": "published_date",

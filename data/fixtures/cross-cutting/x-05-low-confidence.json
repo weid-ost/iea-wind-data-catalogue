@@ -68,6 +68,10 @@
         "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"resource_kind\":{\"confidence\":0.38,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"resource_type\":{\"confidence\":0.38,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"title\":{\"confidence\":0.42,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"}}"
       },
       {
+        "key": "published_at",
+        "value": "[{\"host\":\"iea-wind\",\"label\":\"IEA Wind\",\"url\":\"https://iea-wind.org/task54/example-low-confidence-page/\"}]"
+      },
+      {
         "key": "resource_kind",
         "value": "report"
       },
@@ -173,6 +177,10 @@
         {
           "key": "provenance",
           "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"resource_kind\":{\"confidence\":0.38,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"resource_type\":{\"confidence\":0.38,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"title\":{\"confidence\":0.42,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"iea-wind\",\"label\":\"IEA Wind\",\"url\":\"https://iea-wind.org/task54/example-low-confidence-page/\"}]"
         },
         {
           "key": "resource_kind",

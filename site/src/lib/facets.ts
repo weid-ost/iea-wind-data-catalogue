@@ -6,8 +6,7 @@
  */
 import type { CatalogueEntry } from './catalogue';
 import {
-  extra,
-  sourceLabel,
+  publishedAtOf,
   tasksOf,
   licenseTitleOf,
   yearOf,
@@ -40,10 +39,14 @@ export interface Facet {
 }
 
 /**
- * The catalogue's facets: Task, Type (grouped by kind), year, licence, source,
- * institution and availability (ADR-0040 §2, as amended by #57).
+ * The catalogue's facets: Task, Type (grouped by kind), year, licence,
+ * Published at, institution and availability (ADR-0040 §2, as amended by #57
+ * and #61).
  */
 export function facetsFor(entries: CatalogueEntry[]): Facet[] {
+  // A host's name is the harvest's (`extras.published_at`), the same on every record.
+  const hostLabels = new Map(entries.flatMap((e) => publishedAtOf(e.pkg).map((h) => [h.host, h.label])));
+
   const tally = (
     pick: (entry: CatalogueEntry) => string[],
     label: (value: string) => string,
@@ -76,10 +79,11 @@ export function facetsFor(entries: CatalogueEntry[]): Facet[] {
       legend: 'Licence',
       values: tally((e) => [e.pkg.license_id], (v) => licenseTitleOf({ license_id: v } as never)),
     },
+    // Where each work is (#61): a work at two hosts counts under each.
     {
-      name: 'source',
-      legend: 'Source',
-      values: tally((e) => sourceSystems(e), sourceLabel),
+      name: 'host',
+      legend: 'Published at',
+      values: tally((e) => publishedAtOf(e.pkg).map((h) => h.host), (v) => hostLabels.get(v) ?? v),
     },
     {
       name: 'institution',
@@ -148,16 +152,3 @@ export const byTaskNumber = (a: FacetValue, b: FacetValue): number => {
   if (aTask !== bTask) return aTask ? -1 : 1;
   return natural.compare(a.label, b.label);
 };
-
-function sourceSystems(entry: CatalogueEntry): string[] {
-  const raw = (entry.pkg.extras ?? []).find((e) => e.key === 'source_systems')?.value;
-  if (raw) {
-    try {
-      return JSON.parse(raw) as string[];
-    } catch {
-      /* fall through to the single-system extra */
-    }
-  }
-  const single = extra(entry.pkg, 'source_system');
-  return single ? [single] : [];
-}

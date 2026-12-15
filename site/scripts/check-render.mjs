@@ -191,7 +191,7 @@ if (!existsSync(catalogPath)) {
 // B.4 — the facets (ADR-0040 §2 as amended by #57), in the built HTML of the
 // index (`/`), where the filter sidebar lives. One classification: Type, with
 // the kinds as its group headings, and no Kind facet or Kind row beside it.
-const EXPECTED_FACETS = ['task', 'type', 'year', 'licence', 'source', 'institution'];
+const EXPECTED_FACETS = ['task', 'type', 'year', 'licence', 'host', 'institution'];
 const cataloguePage = join(dist, 'index.html');
 if (!existsSync(cataloguePage)) {
   fail('dist/index.html is missing');
@@ -203,8 +203,8 @@ if (!existsSync(cataloguePage)) {
   if (missing.length) {
     fail(
       `/ renders ${rendered.size} facets, missing ${missing.join(', ')}. ` +
-        'ADR-0040 §2, as amended by #57, names task, type, year, licence, source ' +
-        'system and institution.'
+        'ADR-0040 §2, as amended by #57 and #61, names task, type, year, licence, ' +
+        'Published at (host) and institution.'
     );
   }
   const html = read(cataloguePage);
@@ -216,6 +216,17 @@ if (!existsSync(cataloguePage)) {
   if (/class="facet__text"[^>]*>[^<]*\(unspecified\)</.test(typeFacet))
     fail('the Type facet repeats its kind in a generic type ("Report (unspecified)" under Report)');
   if (html.includes('Kinds only')) fail('the Type facet toggle reads "Kinds only", a term the facet uses nowhere else');
+  // Published at (#61): every listed record counts once under each of its
+  // hosts, so the facet's counts are the records' hosts, tallied.
+  const hostsListed = [...html.matchAll(/<li[^>]*\sdata-host="([^"]*)"/g)].map((match) => match[1].split(/\s+/).filter(Boolean));
+  const expected = new Map();
+  for (const hosts of hostsListed) for (const host of hosts) expected.set(host, (expected.get(host) ?? 0) + 1);
+  const shown = new Map(
+    [...html.matchAll(/data-facet-count="host:([^"]+)"[^>]*>\s*(\d+)/g)].map((match) => [match[1], Number(match[2])])
+  );
+  const wrong = [...new Set([...expected.keys(), ...shown.keys()])].filter((host) => expected.get(host) !== shown.get(host));
+  if (wrong.length) fail(`the Published at facet's counts differ from the listed records' hosts for ${wrong.join(', ')} (#61)`);
+  if (!hostsListed.length) fail('no listed record carries data-host: the Published at facet filters nothing (#61)');
 }
 const twoRows = htmlFiles.filter((path) => /<dt class="dl__label"[^>]*>Kind<\/dt>/.test(read(path)));
 if (twoRows.length) fail(`${twoRows.length} page(s) show a Kind row beside Type, e.g. ${rel(twoRows[0])} (#57)`);
@@ -283,7 +294,7 @@ for (const fixture of withdrawnFixtures) {
   }
   if (allHtml.includes(`${pkg.name}-files-heading`)) {
     fail(
-      `${fixture.fixture_id}: a withdrawn record still renders "Files at the source" — the runbook says ` +
+      `${fixture.fixture_id}: a withdrawn record still renders its "Files" — the runbook says ` +
         'never imply the artifact is downloadable (product-e2e-04)'
     );
   }

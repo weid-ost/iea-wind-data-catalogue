@@ -9,15 +9,12 @@
  * register, so an unknown task still gets a sensible, non-empty tooltip.
  */
 import { taskShort, taskTitle } from './registers';
-import { sourceLabel } from './record';
 import {
   classificationLabel,
   kindDefinition,
   kindLabel,
   statusDefinition,
   statusLabel,
-  termDefinition,
-  termLabel,
   typeDefinition,
 } from './vocabulary';
 
@@ -55,19 +52,6 @@ export const availabilityTip = (status: string, basis?: string): Tip => {
     body: basis ? `${definition} ${basis}` : definition,
   };
 };
-
-export const sourceTip = (system: string): Tip => ({
-  title: `${termLabel('source')}: ${sourceLabel(system)}`,
-  body: `${termDefinition('source')} This record's metadata was harvested from ${sourceLabel(
-    system
-  )}; the chip filters the catalogue to everything that came from there.`,
-});
-
-/** Where the artifact itself lives, as against where we read about it. */
-export const hostTip = (host: string): Tip => ({
-  title: `${termLabel('host')}: ${host}`,
-  body: termDefinition('host'),
-});
 
 /**
  * A concise scope line per Task. Covers every Task present in the 30 records

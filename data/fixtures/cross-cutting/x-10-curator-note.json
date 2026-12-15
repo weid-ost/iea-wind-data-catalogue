@@ -81,6 +81,10 @@
         "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"curator_notes\":{\"extraction_method\":\"curator\"},\"iea_task\":{\"extraction_method\":\"api\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
       },
       {
+        "key": "published_at",
+        "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/5000006\"}]"
+      },
+      {
         "key": "published_date",
         "value": "2022-11-30"
       },
@@ -215,6 +219,10 @@
         {
           "key": "provenance",
           "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"curator_notes\":{\"extraction_method\":\"curator\"},\"iea_task\":{\"extraction_method\":\"api\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/5000006\"}]"
         },
         {
           "key": "published_date",

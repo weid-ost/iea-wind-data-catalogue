@@ -34,6 +34,7 @@ from harvest.inclusion import (
     generic_routes,
     retired_routes,
 )
+from harvest.published import published_at
 from harvest.resource_types import derive_with_evidence as derive_resource_type
 
 __all__ = [
@@ -71,6 +72,7 @@ EXTRA_KEYS = (
     "merged_into",
     "pinned",
     "provenance",
+    "published_at",
     "published_date",
     "publisher",
     "related_identifiers",
@@ -243,6 +245,9 @@ def build_extras(
         "source_key": resolved.source_key,
         "source_url": source_urls[0] if source_urls else None,
         "source_urls": source_urls or None,
+        # Where the work is: each host that holds it or a copy, named and
+        # linked, the landing page's first (#61). Not the systems that read it.
+        "published_at": published_at(resolved, source_urls[0] if source_urls else None) or None,
         "doi": effective.get("doi"),
         # The record's other DOIs: its versions, when it is keyed on a Zenodo
         # concept DOI (ADR-0042 as amended by #52). Oldest first, and never the

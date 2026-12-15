@@ -32,7 +32,8 @@ import ReadState from '../../components/ReadState.astro';
 import RecordDetail from '../../components/RecordDetail.astro';
 import RetractionFlag from '../../components/RetractionFlag.astro';
 import SearchIsland from '../../components/SearchIsland.astro';
-import SourceBadge from '../../components/SourceBadge.astro';
+import PublishedAt from '../../components/PublishedAt.astro';
+import StepDiagram from '../../components/StepDiagram.astro';
 import TaskChip from '../../components/TaskChip.astro';
 import TextInput from '../../components/TextInput.astro';
 import ThemeToggle from '../../components/ThemeToggle.astro';
@@ -41,6 +42,7 @@ import Swatches from '../../components/Swatches.astro';
 
 import { allEntries, catalogue, fixtures, mergedSources, mergedTarget } from '../../lib/catalogue';
 import { facetsFor } from '../../lib/facets';
+import { HOW_IT_WORKS } from '../../lib/how-it-works';
 import {
   freshness,
   readEvents,
@@ -59,6 +61,7 @@ import {
   identifierRows,
   isMergedAway,
   provenanceOf,
+  publishedAtOf,
   resourceTypeOf,
   retractionOf,
   type CkanPackage,
@@ -90,6 +93,17 @@ const facets = facetsFor(fixtureEntries);
 // The Type facet over the real records too, at the catalogue's own limit: the
 // fixtures alone carry five types, too few to show it collapse to its kinds.
 const realTypes = real.length ? facetsFor(real).find((facet) => facet.name === 'type') : undefined;
+// Published at (#61): the real record at the most hosts, then the fixtures at
+// two hosts, at a host the register does not name, and at none.
+const mostHosts = real
+  .filter((entry) => publishedAtOf(entry.pkg).length > 0)
+  .sort((a, b) => publishedAtOf(b.pkg).length - publishedAtOf(a.pkg).length)[0];
+const publishedCases = [
+  ...(mostHosts ? [mostHosts] : []),
+  pick('rep-03-github-software'),
+  pick('rep-04-restricted-access'),
+  pick('r-02-no-description'),
+];
 
 // The status card in every state: the live report, whose age the reader's clock
 // counts, then each fixture at the moment it names, so its age does not drift
@@ -340,12 +354,20 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       </div>
 
       <div class="case">
-        <h3>Source badge</h3>
-        <div class="row">
-          <SourceBadge system="zenodo" url="https://zenodo.org/records/1234567" reportUrl="https://zenodo.org/records/1234567" />
-          <SourceBadge system="github" url="https://github.com/IEA-Task-43/digital-wra-data-standard" reportUrl="https://github.com/IEA-Task-43/digital-wra-data-standard/issues" />
-          <SourceBadge system="ieawind" url="https://iea-wind.org/task43/" />
+        <h3>Published at</h3>
+        <div class="stack">
+          {publishedCases.map((entry) => (
+            <div>
+              <p class="secondary"><code>{entry.fixtureId ?? entry.pkg.name}</code></p>
+              <PublishedAt pkg={entry.pkg} />
+            </div>
+          ))}
         </div>
+      </div>
+
+      <div class="case">
+        <h3>Step diagram — About, “How this works”</h3>
+        <StepDiagram steps={HOW_IT_WORKS} label="How the catalogue works, in five steps" />
       </div>
 
       <div class="case">

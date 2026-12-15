@@ -56,6 +56,37 @@ tags: [vocabulary, classification, record-format, site, definitions]
 >
 > The About page's Definitions explain kind and type in one place, rendered
 > from this file.
+>
+> **Amended 2026-12-15 (#61): §6 named — "Published at", "Described by",
+> "Listed by"; "Source" leaves the UI.** §6 kept "Source" (the adapter that
+> read a record) beside "Published at", with a sentence saying the two
+> differ. Readers still read "Source" as where the work is (#2), and the
+> hosts were guessed from URLs in a component. Now:
+>
+> - **Published at is data.** `extras.published_at` lists each host that
+>   holds the work or a copy, `{host, label, url}`, derived at materialise
+>   time (§3) by `harvest/published.py` from what each system states: the
+>   landing page's first, a Task page that lists the work and doi.org never.
+>   Hosts are named by one register, `vocabulary.yaml` → `hosts`; a host it
+>   does not name is named by the publisher its DOI registry states, else by
+>   its hostname. No component guesses a host.
+> - **The words.** "Published at" (where the work is), "Described by" (the
+>   system whose description the record shows: `extras.source_system`) and
+>   "Listed by" (a page, community, organisation or search that names it as
+>   IEA Wind's, the claims of ADR-0043 §3) are defined in `vocabulary.yaml`.
+>   The `source` term is gone.
+> - **§2, as amended again:** the Source facet is now **Published at**
+>   (`host=`), counting a record under each of its hosts. The facets are
+>   task, type, year, licence, Published at, institution and availability.
+> - The record page's "Harvested from" section and source badges are gone;
+>   its `PublishedAt` row says where the work is. The About page's run table
+>   names each adapter under "Read from", and About opens with the five steps
+>   (find, describe, decide, classify, show) that `docs/architecture.md` §2.1
+>   draws against the code.
+>
+> `extras.source_system`, `source_id` and `source_key` stay: one system's
+> account of the record, which a CKAN harvester can fetch again. Fixture
+> `x-61`.
 
 **Accepted 2026-09-08.**
 

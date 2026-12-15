@@ -130,7 +130,7 @@ is wrong, the gate is under-specified, not the page correct.
 - an `<h1>` title; metadata as `<dl>` definition lists; badges carry **text**,
   with `aria-hidden` icons; the withdrawn banner is `role="status"` at the top
   of `<main>`; the event-history list is a real list with meaningful text, not
-  icon soup; "report an issue at source" is a link that says where it goes.
+  icon soup; each "Published at" link is named for where it goes.
 
 **Cards and lists**
 

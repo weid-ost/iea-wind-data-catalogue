@@ -41,8 +41,8 @@ SITE = config.repo_root() / "site"
 
 pytestmark = pytest.mark.skipif(not SITE.exists(), reason="site/ is not in this checkout")
 
-#: ADR-0040 §2, as amended by #57 (the set was ADR-0023 §3's, now superseded).
-FACETS = ("task", "type", "year", "licence", "source", "institution", "availability")
+#: ADR-0040 §2, as amended by #57 and #61 (the set was ADR-0023 §3's, now superseded).
+FACETS = ("task", "type", "year", "licence", "host", "institution", "availability")
 
 
 def read(*parts: str) -> str:
@@ -555,3 +555,42 @@ class TestAZenodoDepositIsOneRecord:
         assert "'alias_dois'" in gate
         assert "r-14-many-versions.json" in gate
         assert "B.10" in gate and "'merged_into'" in gate
+
+
+class TestPublishedAt:
+    """"Source" named the adapter that read a record; the reader asked where the
+    work is (#61, #2). The site reads `extras.published_at` and guesses nothing."""
+
+    def test_the_facet_is_published_at_by_host(self) -> None:
+        facets = read("src", "lib", "facets.ts")
+        assert "legend: 'Published at'" in facets
+        assert "publishedAtOf(e.pkg).map((h) => h.host)" in facets
+        assert "legend: 'Source'" not in facets
+        island = read("src", "components", "SearchIsland.astro")
+        assert "data-host={row.host}" in island and "data-source" not in island
+
+    def test_the_record_page_shows_published_at_and_no_source_badge(self) -> None:
+        assert not (SITE / "src" / "components" / "SourceBadge.astro").exists()
+        detail = read("src", "components", "RecordDetail.astro")
+        assert "<PublishedAt pkg={pkg} />" in detail
+        assert "Harvested from" not in detail
+        assert "label: 'Source id'" not in detail and "label: 'Source key'" not in detail
+
+    def test_no_host_is_guessed_from_a_url_in_the_site(self) -> None:
+        record = read("src", "lib", "record.ts")
+        assert "HOST_LABELS" not in record and "hostsOf" not in record
+        assert "SOURCE_LABEL" not in read("src", "components", "SourceLink.astro")
+
+    def test_about_shows_the_five_steps_each_linking_a_definition(self) -> None:
+        about = read("src", "pages", "about.astro")
+        assert "<StepDiagram steps={HOW_IT_WORKS}" in about
+        assert 'id={`def-${term.name}`}' in about
+        steps = read("src", "lib", "how-it-works.ts")
+        names = re.findall(r"name: '(\w+)'", steps)
+        assert names == ["Find", "Describe", "Decide", "Classify", "Show"]
+        assert steps.count("href: about(") >= 5
+
+    def test_the_run_table_says_read_from(self) -> None:
+        about = read("src", "pages", "about.astro")
+        assert '<th scope="col">Read from</th>' in about
+        assert '<th scope="col">Source</th>' not in about

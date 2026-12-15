@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Panel from '../components/Panel.astro';
 import ReadState from '../components/ReadState.astro';
+import StepDiagram from '../components/StepDiagram.astro';
+import { HOW_IT_WORKS } from '../lib/how-it-works';
 import { withBase } from '../lib/url';
 import { READ_STATES, readLastRun, freshness, sourceStatuses } from '../lib/state';
 import { formatDate, sourceLabel } from '../lib/record';
@@ -56,6 +58,8 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
       it finds.
     </p>
 
+    <StepDiagram steps={HOW_IT_WORKS} label="How the catalogue works, in five steps" />
+
     <h2>What it does</h2>
     <p>
       A scheduled job reads Zenodo, DataCite, Crossref, GitHub, OSTI and
@@ -68,10 +72,10 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
     <h2>What it will not do</h2>
     <ul>
       <li>
-        <strong>It never edits a source.</strong> If a Zenodo record has a typo'd
-        title, then a typo'd title is what Zenodo says, and the fix belongs at
-        Zenodo — where the author can make it and every other consumer benefits.
-        Every record carries a link to report an issue at its source.
+        <strong>It never edits a description.</strong> If a Zenodo record has a
+        typo'd title, then a typo'd title is what Zenodo says, and the fix belongs
+        at Zenodo — where the author can make it and every other consumer
+        benefits.
       </li>
       <li>
         <strong>It never accepts an identifier from a model.</strong> Where a
@@ -155,7 +159,7 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
     <h3 id="definitions-type">Type</h3>
     <p>
       Each <strong>type</strong> belongs to one <strong>kind</strong>, the
-      headings below. Both come from what the source already published:
+      headings below. Both come from what was already published:
       Zenodo's resource type and subtype, OSTI's product type, Crossref's type,
       DataCite's resource type, and the IEA Wind publication types, which
       appear only in a document's title.
@@ -199,7 +203,7 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
       work states, then what its DOI registry states, then a curator, then an
       open licence stated for the work. Every record says which, in a sentence
       beside its availability. The catalogue never implies a download that needs
-      an account, never assumes access no source has stated, and never infers
+      an account, never assumes access nothing has stated, and never infers
       that a work is restricted.
     </p>
     <dl class="defs__list">
@@ -215,7 +219,7 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
     <dl class="defs__list">
       {recordTerms.map((term) => (
         <>
-          <dt>{term.label}</dt>
+          <dt id={`def-${term.name}`}>{term.label}</dt>
           <dd>{term.definition}</dd>
         </>
       ))}
@@ -225,7 +229,7 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
     <dl class="defs__list">
       {statusTerms.map((term) => (
         <>
-          <dt>{term.label}</dt>
+          <dt id={`def-${term.name}`}>{term.label}</dt>
           <dd>{term.definition}</dd>
         </>
       ))}
@@ -270,9 +274,9 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
         </p>
         {sources.length > 0 && (
           <table class="sources scroll-x">
-            <caption class="visually-hidden">Per-source result of the last harvest</caption>
+            <caption class="visually-hidden">What the last harvest read from each system</caption>
             <thead>
-              <tr><th scope="col">Source</th><th scope="col">Seen</th><th scope="col">Changed</th><th scope="col">Read</th></tr>
+              <tr><th scope="col">Read from</th><th scope="col">Seen</th><th scope="col">Changed</th><th scope="col">Read</th></tr>
             </thead>
             <tbody>
               {sources.map(([name, result]) => (

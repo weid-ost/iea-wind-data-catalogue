@@ -9,7 +9,7 @@
  * was one. Append-only and append-on-change — a run in which nothing changed
  * writes no line here at all, which is why the list is short.
  */
-import { formatDate } from '../lib/record';
+import { formatDate, sourceLabel } from '../lib/record';
 
 interface Props {
   events: Record<string, any>[];
@@ -65,12 +65,12 @@ const ordered = [...events].sort((a, b) =>
           <p class="history__when meta secondary">{formatDate(String(event.observed_at))}</p>
           <p class="history__what">
             {describe(event)}
-            {event.source_system && <span class="secondary"> · {event.source_system}</span>}
+            {event.source_system && <span class="secondary"> · {sourceLabel(event.source_system)}</span>}
             {event.actor && <span class="secondary"> · by {event.actor}</span>}
           </p>
           {event.note && <p class="history__note secondary">{event.note}</p>}
           {event.source_key && (
-            <p class="history__key meta secondary">source key {event.source_key}</p>
+            <p class="history__key meta secondary">change token {event.source_key}</p>
           )}
         </li>
       ))}

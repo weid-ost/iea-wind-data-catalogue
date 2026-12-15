@@ -25,9 +25,9 @@ into a second system to describe it again. So the catalogue asks nothing of
 anyone ([[adr-0020-aggregation-only]]): a scheduled job watches the places
 where IEA Wind people already publish, records what it finds as an append-only
 event log, materialises that log into CKAN-shaped JSON records, validates them
-against what CKAN's API would accept, and renders them as a static site with a
-build-time search index. There is no database, no server, no login and no
-billing account. The repository *is* the system.
+against what CKAN's API would accept, and renders them as a static site whose
+listing filters in the reader's browser. There is no database, no server, no
+login and no billing account. The repository *is* the system.
 
 ---
 
@@ -98,7 +98,28 @@ an unchanged source key writes nothing to `data/events/` but is still counted in
 skipped; and the run report feeds the site so that staleness is visible to a
 visitor rather than only to a CI dashboard.
 
-### 2.1 The stages, named
+### 2.1 What a reader is told: five steps
+
+The About page draws the same pipeline as five steps in the reader's words
+(`site/src/lib/how-it-works.ts`, rendered by `StepDiagram.astro`, #61). This is
+that flow against the code; change the two together.
+
+```mermaid
+flowchart LR
+    F["<b>Find</b><br/>each adapter reads its routes:<br/>Task pages and IEA Wind's publications,<br/>Zenodo communities and subjects,<br/>Task GitHub orgs and topics,<br/>DataCite, Crossref and OSTI searches<br/><i>discovered_via → the Listed by claims</i>"]
+    D["<b>Describe</b><br/>harvest/describe.py: every DOI by its<br/>registry, a Zenodo DOI by Zenodo too;<br/>resolve() composes by sources.yaml<br/>precedence, iea-wind.org last<br/><i>source_system = Described by</i>"]
+    C1["<b>Decide</b><br/>harvest/claims.py + inclusion.py:<br/>direct, cites or cited by;<br/>none = kept, not listed<br/><i>inclusion_basis, claims</i>"]
+    K["<b>Classify</b><br/>harvest/resource_types.py:<br/>IEA Wind's listing type first,<br/>then the registry's vocabulary<br/><i>resource_type under resource_kind</i>"]
+    S["<b>Show</b><br/>materialize → data/records → Astro:<br/>access (harvest/access.py) and<br/>Published at (harvest/published.py)<br/><i>the facets and the record page</i>"]
+    F --> D --> C1 --> K --> S
+```
+
+Find and describe happen in `harvest run`, and write events; decide, classify
+and the derived half of show happen at materialise time, from the log alone
+(ADR-0040 §3), so a change to any of them reaches every record on the next
+rebuild with nothing re-harvested.
+
+### 2.2 The stages, named
 
 | Stage | Entry point | Writes | Notes |
 |---|---|---|---|
@@ -110,7 +131,7 @@ visitor rather than only to a CI dashboard.
 | replay annotations | `harvest.annotations.apply_annotations` | `data/events/<slug>.jsonl` | `data/annotations/*.yaml` → `annotated` events, idempotently; part of `run` and `materialize` |
 | check pins | `harvest.annotations.check_pins` | `data/events/<slug>.jsonl` | one `pin_notice` per observed source key when a pinned page moves (§4.3) |
 | resolve | `harvest.events.resolve` | nothing | folds a log into a `ResolvedRecord`; each field's provenance comes from the system whose value it shows, by the same precedence (#54) |
-| materialise | `harvest.materialize.materialize_all` | `data/records/<slug>.json` | byte-stable; prunes orphans. Derives what no source states alone: the specific type, IEA Wind's own listing type first ([[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]] as amended by #56); each record's claims (`harvest.claims`: every route, every Task its own title, keywords or publisher names, every annotation and citation, each with a link), and from them its Tasks and its inclusion basis and evidence ([[adr-0043-what-belongs-in-the-catalogue]] §3 as amended, #59); and the access status with its basis, strongest evidence first (`harvest.access`, #55) |
+| materialise | `harvest.materialize.materialize_all` | `data/records/<slug>.json` | byte-stable; prunes orphans. Derives what no source states alone: the specific type, IEA Wind's own listing type first ([[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]] as amended by #56); each record's claims (`harvest.claims`: every route, every Task its own title, keywords or publisher names, every annotation and citation, each with a link), and from them its Tasks and its inclusion basis and evidence ([[adr-0043-what-belongs-in-the-catalogue]] §3 as amended, #59); the access status with its basis, strongest evidence first (`harvest.access`, #55); and where the work is published, one entry per host, named by `vocabulary.yaml` → `hosts` (`harvest.published`, #61) |
 | validate | `harvest.ckan_compat.validate_records` | nothing | prints **every** violation, not the first |
 | reconcile Task tables | `harvest.tasktables.reconcile` | nothing | each iea-wind.org Task publication table the run read, against the listed records: held, held under another DOI, missing (with cause), unmatched (#41, `iea-18`) |
 | keep validators | `harvest.http.save_fetch_states` | `data/state/fetch-state.json` | only after a run that passed the gate, and per source only if it wrote every change it found; ignored beside any other `data/events/` (#29) |

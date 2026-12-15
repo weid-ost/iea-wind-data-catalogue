@@ -1,0 +1,29 @@
+---
+/**
+ * Where the work is published (#61): each host that holds it or a copy, by
+ * name, linked to the work's page there — one metadata row, so it reads and
+ * behaves like every other value on the record page.
+ *
+ * The hosts and their names are the harvest's (`extras.published_at`, from
+ * the `hosts` register in vocabulary.yaml); nothing here guesses a host from
+ * a URL. A Task page that lists the work is not a host: it is why the work is
+ * here, not where it is.
+ */
+import MetadataList from './MetadataList.astro';
+import { publishedAtOf, type CkanPackage } from '../lib/record';
+import { termLabel } from '../lib/vocabulary';
+
+interface Props {
+  pkg: CkanPackage;
+}
+const hosts = publishedAtOf(Astro.props.pkg);
+const label = termLabel('published-at');
+---
+
+<MetadataList
+  rows={[
+    hosts.length
+      ? { field: 'published_at', label, items: hosts.map((host) => ({ value: host.label, href: host.url })) }
+      : { field: 'published_at', label, value: 'Not stated' },
+  ]}
+/>

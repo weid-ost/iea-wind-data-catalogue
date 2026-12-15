@@ -12,9 +12,9 @@ import OutOfScopeBanner from './OutOfScopeBanner.astro';
 import MetadataList from './MetadataList.astro';
 import Panel from './Panel.astro';
 import ProvenanceBadge from './ProvenanceBadge.astro';
+import PublishedAt from './PublishedAt.astro';
 import RetractionFlag from './RetractionFlag.astro';
 import ResourceTypeBadge from './ResourceTypeBadge.astro';
-import SourceBadge from './SourceBadge.astro';
 import TaskChip from './TaskChip.astro';
 import WithdrawnBanner from './WithdrawnBanner.astro';
 import SuppressedBanner from './SuppressedBanner.astro';
@@ -37,14 +37,11 @@ import {
   localLinksOf,
   otherRelatedIdentifiersOf,
   provenanceOf,
-  reportIssueUrl,
   retractionOf,
-  hostsOf,
   resourceKindOf,
   resourceTypeOf,
   sourceLabel,
   sourceSystemsOf,
-  sourceUrlsOf,
   tasksOf,
   type CkanPackage,
 } from '../lib/record';
@@ -83,11 +80,8 @@ const notes = curatorNotesOf(pkg);
 const authors = authorsOf(pkg);
 const tasks = tasksOf(pkg);
 const systems = sourceSystemsOf(pkg);
-const urls = sourceUrlsOf(pkg);
 const kind = resourceKindOf(pkg);
 const resourceType = resourceTypeOf(pkg);
-// Where the artifact lives, as against which adapter read about it (issue #2).
-const hosts = hostsOf(pkg);
 const access = extra(pkg, 'access_status');
 // One sentence: who stated the access, or what the catalogue derived it from
 // (harvest/access.py, #55). Shown under the value and in the badge's tooltip.
@@ -143,7 +137,7 @@ const uid = pkg.name;
 // all three kinds as equally solid.
 const IDENTITY_KIND: Record<string, string> = {
   doi: 'derived from the DOI, and stable across a retitle',
-  source: "derived from the source system's own id",
+  source: 'derived from its id at the system that describes it',
   fragile: 'hashed from title, first author and year — fragile, and liable to split if the source is corrected',
 };
 const identityKind = extra(pkg, 'identity_kind');
@@ -206,8 +200,10 @@ const rows = [
   },
   { field: 'identity_key', label: 'Identity key', value: extra(pkg, 'identity_key'), mono: true },
   { label: 'Identity', value: identityKind && IDENTITY_KIND[identityKind] },
-  { field: 'source_id', label: 'Source id', value: extra(pkg, 'source_id'), mono: true },
-  { field: 'source_key', label: 'Source key', value: extra(pkg, 'source_key'), mono: true },
+  { field: 'source_system', label: 'Described by', value: extra(pkg, 'source_system') && sourceLabel(extra(pkg, 'source_system') as string) },
+  { field: 'source_id', label: 'Its id there', value: extra(pkg, 'source_id'), mono: true },
+  { field: 'source_key', label: 'Change token', value: extra(pkg, 'source_key'), mono: true },
+  { field: 'source_systems', label: 'Read from', items: systems.map(sourceLabel) },
   { label: 'First seen', value: formatDate(extra(pkg, 'first_seen')) },
   { label: 'Last confirmed', value: formatDate(extra(pkg, 'last_seen')) },
 ];
@@ -324,10 +320,10 @@ const rows = [
       records what was seen and when. */}
   {resources.length > 0 && !withdrawn && (
     <section aria-labelledby={`${uid}-files-heading`}>
-      <h2 id={`${uid}-files-heading`}>Files at the source</h2>
+      <h2 id={`${uid}-files-heading`}>Files</h2>
       <p class="secondary">
-        The catalogue links; it never mirrors. These files live at the source and
-        are subject to its access conditions.
+        The catalogue links; it never mirrors. These files live where the work
+        is published and are subject to its access conditions.
       </p>
       <ul class="record__files">
         {resources.map((resource) => (
@@ -374,46 +370,9 @@ const rows = [
     </section>
   )}
 
-  <section aria-labelledby={`${uid}-source-heading`}>
-    <h2 id={`${uid}-source-heading`}>Where this lives, and where we read it</h2>
-
-    {hosts.length > 0 && (
-      <>
-        <p class="secondary">
-          <strong>Published at.</strong> Where the artifact itself is — this is
-          the link to follow for the files.
-        </p>
-        <ul class="record__hosts">
-          {hosts.map((host) => (
-            <li>
-              <a href={host.url} rel="noopener external">{host.label}</a>
-              <span class="record__host-url secondary">{host.url}</span>
-            </li>
-          ))}
-        </ul>
-      </>
-    )}
-
-    <p class="secondary">
-      <strong>Harvested from.</strong> The system whose description of this
-      artifact the catalogue read — not necessarily where it is published. A
-      deposit found by reading a Task publication list on iea-wind.org, but
-      hosted on Zenodo, shows both.
-    </p>
-    <p class="secondary">
-      This catalogue reflects what its sources say, verbatim as of the last
-      scrape. If something here is wrong, it is wrong at the source — and fixing
-      it there fixes it for everyone.
-    </p>
-    <div class="row record__sources">
-      {systems.map((system) => (
-        <SourceBadge
-          system={system}
-          url={urls.find((url) => url.includes(system === 'ieawind' ? 'iea-wind' : system)) ?? urls[0]}
-          reportUrl={reportIssueUrl(system, pkg)}
-        />
-      ))}
-    </div>
+  <section aria-labelledby={`${uid}-where-heading`}>
+    <h2 id={`${uid}-where-heading`}>Where it is</h2>
+    <PublishedAt pkg={pkg} />
     {links.length > 0 && (
       <ul class="record__links">
         {links.map((link) => (
@@ -457,7 +416,6 @@ const rows = [
   }
 
   .record__badges,
-  .record__sources,
   .record__inferred {
     gap: var(--space-2);
   }
@@ -476,27 +434,5 @@ const rows = [
   .record__related {
     list-style: none;
     padding-inline-start: 0;
-  }
-
-  /* "Published at": the destination named, then the URL itself, quietly. A
-     reader deciding whether to follow a link wants to see where it goes. */
-  .record__hosts {
-    margin: var(--space-2) 0 var(--space-4);
-    padding: 0;
-    list-style: none;
-  }
-
-  .record__hosts li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2);
-    padding-block: var(--space-1);
-  }
-
-  .record__host-url {
-    font-family: var(--font-family-mono);
-    font-size: var(--font-size-caption);
-    overflow-wrap: anywhere;
   }
 </style>

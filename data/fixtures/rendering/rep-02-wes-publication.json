@@ -79,6 +79,10 @@
         "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
       },
       {
+        "key": "published_at",
+        "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/9/1/2024/\"}]"
+      },
+      {
         "key": "published_date",
         "value": "2024"
       },
@@ -116,7 +120,7 @@
       },
       {
         "key": "source_urls",
-        "value": "[\"https://doi.org/10.5072/example-wes-90000008\",\"https://iea-wind.org/task31/\"]"
+        "value": "[\"https://doi.org/10.5072/example-wes-90000008\",\"https://iea-wind.org/task31/\",\"https://wes.copernicus.org/articles/9/1/2024/\"]"
       },
       {
         "key": "withdrawn",

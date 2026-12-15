@@ -34,7 +34,7 @@ authorities:
     url: "https://iea-wind.org/publications/"
   iea-wind-rp:
     title: "IEA Wind TCP — Recommended Practices"
-    url: "https://iea-wind.org/publications/rp/"
+    url: "https://iea-wind.org/publications/"
   fair4rs:
     title: "FAIR Principles for Research Software (FAIR4RS Principles), v1.0"
     url: "https://doi.org/10.15497/RDA00068"
@@ -353,21 +353,31 @@ access_statuses:
 # under "The catalogue's status", by site/src/lib/state.ts READ_STATES).
 # ---------------------------------------------------------------------------
 terms:
-  - name: source
-    label: Source
-    definition: >-
-      The system the catalogue harvested this record's metadata FROM — Zenodo,
-      DataCite, Crossref, OSTI, GitHub, iea-wind.org. It is a statement about
-      where the description came from, not about where the artifact is
-      published. A record found by reading a Task publication list on
-      iea-wind.org, but deposited on Zenodo, has iea-wind.org as its source and
-      Zenodo as its host. The record page names both.
-
-  - name: host
+  - name: published-at
     label: Published at
     definition: >-
-      Where the artifact itself lives, taken from its own landing page URL.
-      This is the link to follow to get the files.
+      Where the work is: each repository or journal site that holds it or a
+      copy of it, such as Zenodo, GitHub, OSTI or a journal's own site, with a
+      link to the work there. It is taken from the work's own pages, as its DOI
+      registry and its repositories state them. A Task page that lists the work
+      is not where it is published.
+
+  - name: described-by
+    label: Described by
+    definition: >-
+      The system whose description of the work the record shows: its DOI
+      registry (DataCite or Crossref), the repository that holds it, or, for
+      IEA Wind's own documents, iea-wind.org. Where several describe a work,
+      the DOI registry and the repository come before a web page.
+
+  - name: listed-by
+    label: Listed by
+    definition: >-
+      A page, community, organisation or search that names the work as IEA
+      Wind's: a Task's publications page, a Task's Zenodo community or GitHub
+      organisation, or a search for IEA Wind at DataCite, Crossref or OSTI. A
+      listing is why a work is in the catalogue and which Task it belongs to;
+      it says nothing about where the work is published.
 
   - name: iea-task
     label: IEA Wind Task
@@ -469,7 +479,7 @@ terms:
     definition: >-
       The grounds on which a record qualifies for the catalogue, recorded per
       record. "Direct" means it was found through an IEA Wind community,
-      organisation, Task page or a source query naming IEA Wind, or it carries a
+      organisation, Task page or a search naming IEA Wind, or it carries a
       Task attribution, which may be a Task its own title, keywords or publisher
       names. "Cites" means it cites something the catalogue already
       holds. "Cited by" means something the catalogue holds cites it. A record
@@ -498,18 +508,99 @@ terms:
   - name: read-in-full
     label: Read in full
     definition: >-
-      The latest harvest read everything the catalogue asks this source for:
+      The latest harvest read everything the catalogue asks this system for:
       every page of every listing it follows there.
 
   - name: read-in-part
     label: Read in part
     definition: >-
-      The latest harvest reached this source but could not read all of it. What
+      The latest harvest reached this system but could not read all of it. What
       it read is in the catalogue; the rest stays as it was.
 
   - name: not-read
     label: Not read
     definition: >-
-      The latest harvest could not read this source: it could not reach it, or
+      The latest harvest could not read this system: it could not reach it, or
       was refused. The catalogue's records from it stay as they were when a
-      harvest last read it. A source no harvest has read is "never read".
+      harvest last read it. A system no harvest has read is "never read".
+
+# ---------------------------------------------------------------------------
+# Where works are published: the hosts a record's "Published at" names (#61).
+# A hostname matches an entry when it is one of its `hostnames` or a subdomain
+# of one; the longest match wins. A host not named here is named by the
+# publisher its DOI registry states (a journal's site), else by its hostname
+# (harvest/published.py). Name a host here when a record shows its hostname.
+# ---------------------------------------------------------------------------
+hosts:
+  - name: zenodo
+    label: Zenodo
+    hostnames: [zenodo.org]
+  - name: github
+    label: GitHub
+    hostnames: [github.com]
+  - name: osti
+    label: OSTI
+    hostnames: [osti.gov]
+  - name: wdh
+    label: Wind Data Hub
+    hostnames: [wdh.energy.gov, a2e.energy.gov]
+  - name: iea-wind
+    label: IEA Wind
+    hostnames: [iea-wind.org]
+  - name: dtu-data
+    label: DTU Data
+    hostnames: [data.dtu.dk]
+  - name: dtu-orbit
+    label: DTU Orbit
+    hostnames: [orbit.dtu.dk]
+  - name: 4tu
+    label: 4TU.ResearchData
+    hostnames: [data.4tu.nl]
+  - name: mendeley-data
+    label: Mendeley Data
+    hostnames: [data.mendeley.com]
+  - name: arxiv
+    label: arXiv
+    hostnames: [arxiv.org]
+  - name: researchgate
+    label: ResearchGate
+    hostnames: [researchgate.net]
+  - name: tib
+    label: TIB
+    hostnames: [tib.eu]
+  - name: fraunhofer
+    label: Fraunhofer-Publica
+    hostnames: [publica.fraunhofer.de]
+  - name: stuttgart-opus
+    label: OPUS, University of Stuttgart
+    hostnames: [elib.uni-stuttgart.de]
+  - name: zhaw
+    label: ZHAW digitalcollection
+    hostnames: [digitalcollection.zhaw.ch]
+  - name: edinburgh-era
+    label: Edinburgh Research Archive
+    hostnames: [era.ed.ac.uk]
+  - name: most-wiedzy
+    label: MOST Wiedzy
+    hostnames: [mostwiedzy.pl]
+  - name: copernicus
+    label: Copernicus Publications
+    hostnames: [copernicus.org]
+  - name: iop
+    label: IOP Publishing
+    hostnames: [iop.org]
+  - name: wiley
+    label: Wiley
+    hostnames: [wiley.com]
+  - name: elsevier
+    label: Elsevier
+    hostnames: [elsevier.com, sciencedirect.com]
+  - name: aiaa
+    label: AIAA
+    hostnames: [aiaa.org]
+  - name: iet
+    label: IET
+    hostnames: [theiet.org]
+  - name: sage
+    label: SAGE
+    hostnames: [sagepub.com]

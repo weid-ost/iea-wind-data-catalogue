@@ -1,10 +1,9 @@
 ---
 /**
- * A compact, GitHub-shield-style link to a record's origin: one rounded,
- * two-segment control that replaces the separate DOI text + "view at source"
- * button. The left segment names where you land (the source, e.g. Zenodo, or
- * "DOI"); the right segment carries the identifier in the mono face (design §1
- * — DOIs are metadata and set in mono). The whole pill is one link.
+ * A compact, GitHub-shield-style link to the work: one rounded, two-segment
+ * control. The left segment names where you land ("DOI", or the host the work
+ * is published at, e.g. Zenodo); the right segment carries the identifier or
+ * address in the mono face (design §1). The whole pill is one link.
  *
  * Neutral fills only: the key segment inverts against the page via the
  * `--text-primary` / `--surface-raised` pair so it reads as a solid dark chip
@@ -15,32 +14,20 @@
 import { safeHref } from '../safety.mjs';
 
 interface Props {
-  /** The record's source system slug, e.g. 'zenodo'. */
-  source?: string;
+  /** Where the work is published, as `extras.published_at` names it ("Zenodo"). */
+  host?: string;
   doi?: string;
   url?: string;
   title: string;
 }
-const { source, doi, url, title } = Astro.props;
-
-const SOURCE_LABEL: Record<string, string> = {
-  zenodo: 'Zenodo',
-  github: 'GitHub',
-  osti: 'OSTI',
-  crossref: 'Crossref',
-  datacite: 'DataCite',
-  wdh: 'Wind Data Hub',
-  ieawind: 'IEA Wind',
-};
+const { host, doi, url, title } = Astro.props;
 
 const href = doi ? `https://doi.org/${doi}` : safeHref(url ?? undefined);
-// The key names the destination. A DOI resolves through doi.org to whichever
-// publisher registered it (the identifier itself carries the registrar, e.g.
-// zenodo), so it is labelled "DOI"; a record without one links straight to its
-// source system, which is then named (Zenodo, GitHub, …).
-const key = doi ? 'DOI' : (source && SOURCE_LABEL[source]) || 'Source';
+// A DOI resolves through doi.org to whichever host registered it, so it is
+// labelled "DOI"; a record without one links straight to its host, by name.
 const value = doi ?? (href ? href.replace(/^https?:\/\//, '').replace(/\/$/, '') : '');
-const dest = key === 'DOI' ? 'its DOI' : key === 'Source' ? 'its source' : key;
+const key = doi ? 'DOI' : host ?? value.split('/')[0];
+const dest = doi ? 'its DOI' : key;
 ---
 
 {href && (
