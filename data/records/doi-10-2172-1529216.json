@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-9-141-2024\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-9-141-2024\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"direct\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-9-141-2024\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-9-141-2024\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its title names Task 37; found by the Crossref search iea-wind-task-by-title."
+      "value": "Its title names Task 37; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -54,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_date",
