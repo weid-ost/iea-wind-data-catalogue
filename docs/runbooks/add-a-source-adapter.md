@@ -142,9 +142,12 @@ class MySourceAdapter(Adapter):
   interpretation, no mapping — what you yield here is what
   `data/fixtures/<source>/raw/<id>.json` holds.
 - Use `harvest.http.HarvestClient`. It sends the project User-Agent, honours
-  `robots.txt` per host, throttles to 5 req/s, sends conditional-GET headers,
-  and **never raises** on a transport error. Network etiquette is not yours to
-  reinvent.
+  `robots.txt` per host, throttles to 5 req/s, and **never raises** on a
+  transport error. Network etiquette is not yours to reinvent.
+- A page is asked conditionally only if you kept it with
+  `self.fetch_state.keep(result, memo)`, and a 304 for it hands `memo` back
+  instead of a body. Read harvest/CONTRACT.md §2, "A page that answers 304",
+  before you keep one: a 304 you cannot serve loses records without a trace.
 - **Metadata and links only. Never mirror a file.**
 - If you open your own client, implement `close()` — `run_adapter` always calls
   it, including on failure.

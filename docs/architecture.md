@@ -112,12 +112,13 @@ visitor rather than only to a CI dashboard.
 | resolve | `harvest.events.resolve` | nothing | folds a log into a `ResolvedRecord` |
 | materialise | `harvest.materialize.materialize_all` | `data/records/<slug>.json` | byte-stable; prunes orphans |
 | validate | `harvest.ckan_compat.validate_records` | nothing | prints **every** violation, not the first |
+| keep validators | `harvest.http.save_fetch_states` | `data/state/fetch-state.json` | only after a run that passed the gate, and per source only if it wrote every change it found; ignored beside any other `data/events/` (#29) |
 | report | `harvest.runreport.RunReport.write` | `data/state/last-run.json` | **written every run, always** |
 | render | `astro build` + `pagefind` | `site/dist/` | records load via glob |
 
 `uv run python -m harvest run` performs harvest → change detection → append →
-replay `data/annotations/` → check pins → materialise → validate → report in one
-pass. See [[run-a-harvest-locally]].
+replay `data/annotations/` → check pins → materialise → validate → keep
+validators → report in one pass. See [[run-a-harvest-locally]].
 
 Two stages are deliberately **not** in that pass, and are separate verbs:
 `harvest dedupe` writes merge decisions into the log, and `harvest linkcheck`
@@ -211,7 +212,12 @@ Three consequences that bite people:
   `main` without the records built from them (#48). On 15 December 2026 a run
   cancelled at the job's time limit committed 33 event files and no records,
   and the replay gate failed on every branch until the records were rebuilt.
-  Upstream still holds what was put back, so the next run writes it.
+  Upstream still holds what was put back, so the next run writes it. The
+  conditional-GET state, `data/state/fetch-state.json`, goes back with them
+  (#29): beside events that were put back, its validators would answer 304
+  for changes the log no longer holds, and the next run would never write
+  them. It names the event log it was saved beside and is ignored beside any
+  other, so a slip costs a full read, never a record.
 - **Pushes made with `GITHUB_TOKEN` deliberately do not trigger further
   workflows**, so build and deploy must live in the *same* workflow run as the
   harvest, not in a separate workflow listening for the commit.
@@ -226,7 +232,7 @@ Three consequences that bite people:
 
 | Boundary | What crosses it | Control |
 |---|---|---|
-| upstream API → adapter | JSON | `HarvestClient`: robots-aware, throttled, conditional GET, never raises |
+| upstream API → adapter | JSON | `HarvestClient`: robots-aware, throttled, conditional GET where the call site can serve a 304, never raises |
 | upstream HTML → model | cleaned text | `trafilatura` then `sanitize.html_to_text`; the page is untrusted input |
 | model → record | structured JSON | JSON-schema-constrained, pydantic-validated on receipt |
 | model → identifiers | **nothing** | identifiers are regexed, then resolved against a registry |

@@ -14,6 +14,19 @@ tags: [harvest, reconciliation, events]
 
 ## Status
 
+> **Amended 2026-12-15 (#29): a page that has not changed is not read again.**
+> A listing page the last committed run read is asked conditionally, and a 304
+> is served from what that run kept with the page's validator: its records
+> count as seen and unchanged without their keys being compared, because the
+> page is the one whose changes were all written. Validators are kept only by
+> a run that wrote every change it found, and only beside the event log they
+> stand for; any change to the harvester's code (a `MAPPING_VERSION` bump,
+> [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]], included)
+> or to the source's `sources.yaml` entry discards them. So no change can hide
+> behind a 304. The run report counts these records as `not_modified`, and a
+> no-op run now also changes `data/state/fetch-state.json` wherever a page
+> moved. Fixture `x-34`.
+>
 > **Amended 2026-12-15 (#28): a new discovery route is also a change.** The
 > source key says whether the source's metadata changed. It cannot say that a
 > record was found a new way, and why a record was found is part of what the

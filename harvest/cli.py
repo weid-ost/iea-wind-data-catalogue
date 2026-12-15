@@ -166,6 +166,13 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
     # x-27: an API's limit is per harvester, not per source, so the pace is
     # set once for the whole run, before any source asks.
     http.PACER.configure(config.load_hosts(root))
+    # #29: what the last committed run kept, so an unchanged page answers 304,
+    # if the event log is still the one it was saved beside.
+    from harvest import events as event_log
+
+    fetch_states = http.load_fetch_states(
+        config.fetch_state_path(root), beside=event_log.fingerprint(config.events_dir(root))
+    )
 
     for name in wanted:
         source_config = SourceConfig.from_mapping(name, sources.get(name))
@@ -183,6 +190,7 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
             max_changes=args.max_changes,
             events_dir=config.events_dir(root),
             dry_run=args.dry_run,
+            fetch_states=fetch_states,
         )
         report.add_source(name, result)
         # Optional adapter reporting surfaces (Tier 3 uses both): a DOI drop log
@@ -232,9 +240,16 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
         report.add_notices(link_report.as_notices())
         log.info("%s", link_report.summary())
 
-    from harvest import events as event_log
-
     report.add_notices(event_log.log_problems())
+
+    if not args.dry_run and not report.validation_violations:
+        # #29: saved beside the event log it describes, and only by a run that
+        # passed the gate. The workflow puts it back with the events when the
+        # harvest fails (catalogue.yml, "Commit the heartbeat").
+        log.info("wrote %s", http.save_fetch_states(
+            fetch_states, config.fetch_state_path(root),
+            beside=event_log.fingerprint(config.events_dir(root)),
+        ))
 
     report.finished_at = None  # stamped at write time
     path = report.write(root=root)
