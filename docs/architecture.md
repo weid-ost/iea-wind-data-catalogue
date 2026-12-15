@@ -205,6 +205,13 @@ Three consequences that bite people:
   inline rather than by adding a Marketplace keepalive action, because an
   action running in a workflow with repo write permissions is a supply-chain
   risk not worth taking for three lines of code.
+- **A failed or cancelled harvest commits its state, never its events.** If the
+  Harvest step did not succeed, the heartbeat step puts `data/events/` and
+  `data/records/` back as they were before committing, so events never reach
+  `main` without the records built from them (#48). On 15 December 2026 a run
+  cancelled at the job's time limit committed 33 event files and no records,
+  and the replay gate failed on every branch until the records were rebuilt.
+  Upstream still holds what was put back, so the next run writes it.
 - **Pushes made with `GITHUB_TOKEN` deliberately do not trigger further
   workflows**, so build and deploy must live in the *same* workflow run as the
   harvest, not in a separate workflow listening for the commit.
