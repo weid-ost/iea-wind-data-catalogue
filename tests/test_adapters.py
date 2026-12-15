@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from pathlib import Path
 from typing import Iterable
 
@@ -13,12 +14,15 @@ from harvest.adapters.base import (
     Adapter,
     SourceConfig,
     SourceUnreachable,
+    code_fingerprint,
+    fetch_state_scope,
     get_adapter,
     load_adapters,
     payload_hash,
     run_adapter,
 )
 from harvest.events import read_events
+from harvest.http import FetchResult
 from harvest.models import (
     FieldProvenance,
     MappedObservation,
@@ -269,6 +273,150 @@ class TestANewRouteIsAChange:
         run_adapter(Routed(routed("query:shared")), max_changes=5, events_dir=events_dir)
         result = run_adapter(Other(routed("query:shared")), max_changes=5, events_dir=events_dir)
         assert result.changed == 1
+
+
+class Paged(FakeAdapter):
+    """Reads each record from a page of its own, which sends an ETag, and keeps it."""
+
+    def __init__(self, records=None, not_modified: int = 0, **kwargs):  # noqa: ANN001, ANN003
+        super().__init__(records, **kwargs)
+        self.asked_with: dict | None = None
+        self.served = not_modified
+
+    def harvest(self) -> Iterable[RawObservation]:
+        self.asked_with = dict(self.fetch_state.previous)
+        self.fetch_state.not_modified += self.served  # records served from 304s
+        for raw in super().harvest():
+            yield raw
+            page = FetchResult(url=raw.url or "", status_code=200, changed=True,
+                               headers={"ETag": f'"{raw.source_key}"'})
+            self.fetch_state.keep(page, {"id": raw.source_id})
+
+
+class TestTheFetchStateIsKeptWithItsEvents:
+    """x-34 (#29): a source's validators are kept only if the run wrote every change it found.
+
+    A validator the next run sends gets a 304 for a page that has not changed
+    since this run read it. That is only safe if everything the page yielded
+    this run is in the log, so a run that deferred a change (x-26), lost one to
+    an error, or wrote nothing at all leaves the last committed state, and the
+    next run reads those pages in full.
+    """
+
+    def _committed(self, adapter: Adapter, urls: dict | None = None) -> dict:
+        return {adapter.source_name: {**fetch_state_scope(adapter),
+                                      "urls": urls or {"https://example.org/old": {"etag": '"old"'}}}}
+
+    def test_a_run_that_wrote_everything_keeps_what_it_read(self, events_dir: Path) -> None:
+        states: dict = {}
+        run_adapter(Paged(records(2)), max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert states["fake"]["urls"] == {
+            "https://example.org/0": {"etag": '"rev-0"', "memo": {"id": "0"}},
+            "https://example.org/1": {"etag": '"rev-1"', "memo": {"id": "1"}},
+        }
+
+    def test_a_run_that_deferred_a_change_leaves_the_last_committed_state(
+        self, events_dir: Path
+    ) -> None:
+        adapter = Paged(records(3))
+        states = self._committed(adapter)
+        before = copy.deepcopy(states)
+        result = run_adapter(adapter, max_changes=1, events_dir=events_dir, fetch_states=states)
+        assert result.deferred == 2
+        assert states == before
+
+    def test_a_run_that_lost_a_record_to_an_error_leaves_it(self, events_dir: Path) -> None:
+        class HalfBroken(Paged):
+            def map(self, raw: RawObservation) -> MappedObservation:
+                if raw.source_id == "1":
+                    raise ValueError("unexpected payload shape")
+                return super().map(raw)
+
+        adapter = HalfBroken(records(3))
+        states = self._committed(adapter)
+        before = copy.deepcopy(states)
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert states == before
+
+    def test_an_unreachable_source_leaves_it(self, events_dir: Path) -> None:
+        adapter = Paged([], fail=SourceUnreachable("down"))
+        states = self._committed(adapter)
+        before = copy.deepcopy(states)
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert states == before
+
+    def test_a_dry_run_leaves_it(self, events_dir: Path) -> None:
+        adapter = Paged(records(2))
+        states = self._committed(adapter)
+        before = copy.deepcopy(states)
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, dry_run=True, fetch_states=states)
+        assert states == before
+
+    def test_a_run_asks_with_what_the_last_committed_run_kept(self, events_dir: Path) -> None:
+        adapter = Paged(records(1))
+        states = self._committed(adapter)
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert adapter.asked_with == {"https://example.org/old": {"etag": '"old"'}}
+
+    def test_a_change_to_the_harvester_s_code_reads_every_page_in_full(
+        self, events_dir: Path
+    ) -> None:
+        """A page that answers 304 yields nothing, so a new MAPPING_VERSION
+        (ADR-0041), a renamed route or a respelled DOI would reach only the
+        pages that moved."""
+        adapter = Paged(records(1))
+        states = self._committed(adapter)
+        states["fake"]["code"] = "the code before"
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert adapter.asked_with == {}
+        assert states["fake"]["code"] == code_fingerprint()
+
+    def test_an_edited_sources_yaml_entry_reads_every_page_in_full(
+        self, events_dir: Path
+    ) -> None:
+        states = self._committed(Paged())
+        adapter = Paged(records(1), config=SourceConfig(name="fake", options={"queries": ["new"]}))
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert adapter.asked_with == {}
+
+    def test_records_served_from_304s_count_as_seen_and_unchanged(
+        self, events_dir: Path
+    ) -> None:
+        result = run_adapter(Paged(records(1), not_modified=4), max_changes=5,
+                             events_dir=events_dir, fetch_states={})
+        assert (result.seen, result.changed, result.skipped_unchanged, result.not_modified) == (
+            5, 1, 4, 4
+        )
+        assert result.as_dict()["not_modified"] == 4
+
+    def test_another_source_s_state_is_left_alone(self, events_dir: Path) -> None:
+        states = {"other": {"urls": {"https://example.org/x": {"etag": '"x"'}}}}
+        run_adapter(Paged(records(1)), max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert states["other"] == {"urls": {"https://example.org/x": {"etag": '"x"'}}}
+
+
+class TestTheCodeFingerprint:
+    def _package(self, directory: Path, **files: str) -> Path:
+        for name, text in files.items():
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        return directory
+
+    def test_the_same_code_has_the_same_fingerprint(self, tmp_path: Path) -> None:
+        one = self._package(tmp_path / "one", **{"a.py": "x = 1\n", "adapters/b.py": "y = 2\n"})
+        two = self._package(tmp_path / "two", **{"adapters/b.py": "y = 2\n", "a.py": "x = 1\n"})
+        assert code_fingerprint(one) == code_fingerprint(two)
+
+    def test_a_change_to_any_module_changes_it(self, tmp_path: Path) -> None:
+        one = self._package(tmp_path / "one", **{"a.py": "x = 1\n", "adapters/b.py": "y = 2\n"})
+        two = self._package(tmp_path / "two", **{"a.py": "x = 1\n", "adapters/b.py": "y = 3\n"})
+        assert code_fingerprint(one) != code_fingerprint(two)
+
+    def test_only_code_counts(self, tmp_path: Path) -> None:
+        one = self._package(tmp_path / "one", **{"a.py": "x = 1\n"})
+        two = self._package(tmp_path / "two", **{"a.py": "x = 1\n", "CONTRACT.md": "words\n"})
+        assert code_fingerprint(one) == code_fingerprint(two)
 
 
 class TestDegradation:

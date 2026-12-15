@@ -597,8 +597,6 @@ class IeaWindAdapter(Adapter):
                 iea_task=task,
             )
             return None
-        if result.status_code == 304:
-            return None  # conditional GET: unchanged, and we have no body to hash
 
         document = document_type(result.text, result.headers)
         if document is not None:

@@ -41,6 +41,7 @@ The underlying CLI is `uv run python -m harvest
 | `data/annotations/` | the human-readable record of curatorial intent. Deliberately empty of samples — the worked templates are in `docs/examples/annotations/`, so a pending annotation here always means a curator is waiting on a harvest |
 | `data/cache/` | committed LLM extraction cache, content-hash keyed |
 | `data/state/last-run.json` | the run report, and the cron heartbeat — written on every run |
+| `data/state/fetch-state.json` | conditional-GET validators, committed with the events they stand for, so an unchanged page answers 304 |
 | `site/` | the Astro renderer and Pagefind index build |
 | `design/` | DTCG design tokens, the palette derivation script, the design system |
 | `data/fixtures/` | test and gallery fixtures; `fixtures-catalogue.md` is the specification |

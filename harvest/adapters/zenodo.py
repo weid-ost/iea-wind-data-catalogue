@@ -519,7 +519,7 @@ class ZenodoAdapter(Adapter):
                     failures.append(f"{slug}: {result.error or f'HTTP {result.status_code}'}")
                     log.warning("zenodo community %s unreachable: %s", slug, failures[-1])
                     break
-                if result.status_code == 304 or not result.text:
+                if not result.text:
                     reached = True
                     break
                 try:

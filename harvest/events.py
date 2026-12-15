@@ -30,6 +30,7 @@ URL — and every line carries the unabbreviated ``identity_key`` inside it.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 from pathlib import Path
@@ -52,6 +53,7 @@ __all__ = [
     "append_event",
     "read_events",
     "read_all_events",
+    "fingerprint",
     "iter_identity_keys",
     "last_event",
     "last_source_key",
@@ -285,6 +287,21 @@ def iter_identity_keys(events_dir: Path | None = None) -> Iterator[str]:
 def read_all_events(events_dir: Path | None = None) -> dict[str, list[Event]]:
     """``{identity_key: [Event, ...]}`` for the whole log."""
     return {key: read_events(key, events_dir) for key in iter_identity_keys(events_dir)}
+
+
+def fingerprint(events_dir: Path | None = None) -> str:
+    """A hash of every event file, names and bytes: which log this is.
+
+    The fetch state is saved with it and used only beside the same log (#29),
+    so putting events back, deleting them or editing one by hand makes the
+    next run read every page in full rather than answer 304 for changes the
+    log no longer holds.
+    """
+    directory = events_dir or config.events_dir()
+    digest = hashlib.sha256()
+    for path in sorted(directory.glob("*.jsonl")) if directory.exists() else []:
+        digest.update(path.name.encode("utf-8") + b"\0" + path.read_bytes() + b"\0")
+    return digest.hexdigest()[:16]
 
 
 def last_event(

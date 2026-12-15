@@ -14,7 +14,7 @@ tree hardcodes a data path.
 | [`records/`](records/) | Derived CKAN `package` dicts, one JSON per record (ADR-0021). Regenerable — `make materialize` rebuilds them byte-for-byte from `events/`. Committed anyway: it is what the site globs and what CKAN receives on promotion day. |
 | [`annotations/`](annotations/) | Curatorial intent as YAML, replayed into `annotated` events. Additive only; source metadata is never edited (ADR-0038). |
 | [`cache/`](cache/) | The committed LLM extraction cache, keyed by `sha256(content + prompt_version + model_id)` (ADR-0025). What makes an AI-assisted harvest reproducible. |
-| [`state/`](state/) | `last-run.json` (the run report, and the cron heartbeat written on every run — ADR-0029), `link-check.json`, `merge-proposals.json`, `pending-extraction.json` (ADR-0031). |
+| [`state/`](state/) | `last-run.json` (the run report, and the cron heartbeat written on every run — ADR-0029), `fetch-state.json` (conditional-GET validators, valid only beside the `events/` it was saved with — #29), `link-check.json`, `merge-proposals.json`, `pending-extraction.json` (ADR-0031). |
 | [`fixtures/`](fixtures/) | The test and gallery fixture set; `fixtures-catalogue.md` is the specification. |
 
 Two rules govern this whole subtree:

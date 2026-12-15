@@ -79,8 +79,12 @@ sources:
       - '"IEA Wind TCP"'                                                           # 85 (65)
       - 'subjects.subject:"IEA Wind Task"'                                         # 31 (10)
       - 'creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"'  # 391 (334)
-    # Newest metadata push first, so pages read in a stable order.
-    sort: "-updated"
+    # DOI order, because it is total: the same request returns the same page.
+    # Sorted "-updated", DataCite returns records updated in the same second (a
+    # Zenodo concept DOI and its version DOI) in a different order on each
+    # request, so a record could fall between two pages, and an unchanged page
+    # never answered 304 (#29; three requests, three ETags, 2026-12-15).
+    sort: "name"
     page_size: 100
 
   # -------------------------------------------------------------------------

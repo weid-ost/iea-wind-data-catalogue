@@ -950,8 +950,9 @@ class TestHarvest:
         result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
         assert result.reachable is False and result.seen == 0
 
-    def test_a_304_is_not_an_error(self, events_dir: Path) -> None:
-        client = FakeClient(statuses={"communities=": 304})
+    def test_an_empty_answer_is_not_an_error(self, events_dir: Path) -> None:
+        """Zenodo is never asked conditionally (#29): its listings send no validator."""
+        client = FakeClient(statuses={"communities=": 200})
         result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
         assert result.reachable is True and result.seen == 0
 

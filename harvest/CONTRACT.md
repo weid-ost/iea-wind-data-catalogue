@@ -26,6 +26,8 @@ sources.yaml ──► Adapter.harvest()  ──►  RawObservation
                         │                (CKAN package dicts, byte-stable)
                  validate_records() ──►  the CKAN-compat gate
                         │
+                 save_fetch_states() ─►  data/state/fetch-state.json     ← only beside its events
+                        │
                  RunReport.write()  ──►  data/state/last-run.json        ← WRITTEN EVERY RUN
                         │
                      Astro          ──►  the site
@@ -41,7 +43,8 @@ Six rules that override anything you might otherwise reason your way into:
 5. **Nothing fails the run.** Not an unreachable source, not a missing LLM,
    not a schema change upstream. It degrades and reports.
 6. **Read everything; cap only what is written.** Every source is read in
-   full every run, and the cap counts records written, never records read.
+   full every run, and the cap counts records written, never records read. A
+   page that answers 304 is read from what was kept with it (§2).
 
 ---
 
@@ -66,7 +69,10 @@ the first `max_changes` changed records, and counts the rest as `deferred`: in
 the source's entry in `last-run.json`, and in a `changes_deferred` notice.
 An unchanged record never counts against the cap, so the records one run writes
 are unchanged for the next, which therefore starts on what was deferred.
-Nothing has to remember where a run stopped (fixture `x-26`).
+Nothing has to remember where a run stopped (fixture `x-26`). A source that
+deferred anything keeps its last committed conditional-GET state, so the pages
+it deferred from are read in full next run, never answered 304 (§2, "A page
+that answers 304").
 
 A cap on reads does not work, and this one was one until December 2026: it was
 spent before change detection, so the same first rows of every listing used it
@@ -134,9 +140,9 @@ with HarvestClient() as client:
 
 `HarvestClient` sends the project User-Agent
 (`iea-wind-data-catalogue/0.1 (+https://github.com/weid-ost/iea-wind-data-catalogue; tom@octue.com)`),
-honours `robots.txt` per host, throttles to 5 req/s, sends `If-None-Match` /
-`If-Modified-Since` from `client.fetch_state`, and **never raises** on a
-transport error — it returns a `FetchResult` with `error` set.
+honours `robots.txt` per host, throttles to 5 req/s, asks conditionally only
+for a URL its source kept in the last committed run (below), and **never
+raises** on a transport error — it returns a `FetchResult` with `error` set.
 
 An API whose rate limit is per harvester rather than per source is named in
 `sources.yaml -> hosts` (fixture `x-27`). Every client `harvest.http.build_client()`
@@ -157,6 +163,65 @@ run. The request raises `harvest.http.HostBudgetSpent`, a transport error, so
 timeout, and your adapter must already degrade on that. It is what stops one
 slow or silent host from holding the job past its time limit, which costs the
 whole run.
+
+#### A page that answers 304 (#29)
+
+`data/state/fetch-state.json` carries conditional-GET validators from one run
+to the next, per source, so an unchanged page costs a 304 and no body. A 304
+has no body, so a call site may only be sent one if it kept what it needs to act
+on it; each rule below closes a way to lose records without a trace (fixture
+`x-34`).
+
+1. **Only a URL a call site kept is asked conditionally.** Pass
+   `fetch_state=self.fetch_state` to your `HarvestClient`. Once everything a
+   response yielded has been dealt with (after the last `yield` from its page),
+   call `self.fetch_state.keep(result, memo)`: the response's `ETag`, else its
+   `Last-Modified`, is kept with `memo`, whatever you need to act on a 304 for
+   that URL. Next run, a 304 comes back as `FetchResult(status_code=304,
+   memo=…)`. A URL nobody kept is asked in full, and a 304 to a request that
+   was not conditional is a failed fetch.
+2. **A 304 is served, not skipped.** The page still lists what it listed. Count
+   each record the memo says it yielded, and this run has not yet met, in
+   `self.fetch_state.not_modified` (`run_adapter` adds them to `seen` and
+   `skipped_unchanged`), and do whatever else the body would have made you do:
+   add its records to your dedupe set, decide whether another page follows. If
+   the memo cannot stand in for the body, call `get(url, conditional=False)`
+   and read the page in full: when it is missing or malformed, and when it
+   records leaving a record to an earlier query that this run has not seen,
+   because the page would now yield that record under a route not yet recorded
+   for it (`x-30`).
+3. **Validators are kept only beside the events they stand for.** `run_adapter`
+   replaces a source's entry with what the run kept only if the run wrote every
+   change it found (`SourceResult.wrote_everything`: enabled, implemented,
+   reachable, no error, nothing deferred) and was not a dry run. Otherwise the
+   last committed entry stays: its older validators answer 304 only for pages
+   unchanged since a run that wrote everything on them, so each page whose
+   change is still unwritten (deferred by the cap, §1, or lost to an error) is
+   read in full. The CLI writes the file only after a run that passed the CKAN
+   gate, with `harvest.events.fingerprint(data/events)`, and ignores it beside
+   any other event log: events put back, deleted or edited since cost a full
+   read, never a record. The workflow puts the file back with the events when
+   the Harvest step fails (#48).
+4. **A change to how pages are read discards it.** A page that answers 304
+   yields nothing, so a change to what `harvest()` yields for a page (a route,
+   a DOI's spelling) or to what `map()` makes of it (a `MAPPING_VERSION` bump,
+   §3) would reach only the pages that moved. Each entry records a hash of
+   every `.py` file in `harvest/` and of the source's `sources.yaml` entry; if
+   either differs, the source reads every page in full. Nobody has to
+   remember to.
+5. **A 304 is still a request.** It is paced and charged to its host's time
+   budget like any other (`x-28`); `last-run.json -> hosts.<host>.not_modified`
+   counts them, and `sources.<name>.not_modified` the records they served.
+
+Keep a memo to what a 304 needs, because the file is committed every week.
+
+| Call site | Validators upstream sends (checked 15 December 2026) | Conditional? |
+|---|---|---|
+| DataCite listing pages | a weak `ETag`, honoured, but only on an uncompressed page: a gzipped one has none | **yes**, asked with `Accept-Encoding: identity` (a changed page of 100 is 383 KB rather than 56 KB; an unchanged one is a 304 with no body). The memo lists the DOIs the page yielded, those it left to an earlier query or row, and those it withheld as not findable, and whether it was the last page. Sorted `name` (DOI order) so the same request returns the same page: sorted `-updated`, tied records swapped places and three identical requests had three ETags |
+| Zenodo listings and records | none on listings, compressed or not; a record's `ETag` is never answered with 304 | no |
+| Crossref, OSTI, iea-wind.org pages | none, compressed or not | no |
+| DOI resolution (`harvest.doi`) | DataCite's `ETag` | **never**: the resolver reads a 304 as "did not resolve", so it keeps nothing |
+| GitHub API | `ETag` and `Last-Modified`; a 304 costs no rate limit | not yet: after #30 and #44, a repository may be served only if every request about it answers 304 and its routes are already recorded |
 
 **Metadata and links only. The catalogue never mirrors a file.** If you are
 writing bytes from a resource URL to disk, stop.
@@ -281,6 +346,11 @@ resumes ordinary change detection. Keep a one-line changelog beside the constant
 saying what each version added.
 
 Forgetting to bump is silent: the improvement ships and reaches nothing.
+
+Any code change, a bump included, also discards the conditional-GET state
+(§2, "A page that answers 304"), so the run that re-scrapes every record reads
+every page in full, rather than serving unchanged pages from what the old code
+kept.
 
 ### The backfill phase (ADR-0041)
 

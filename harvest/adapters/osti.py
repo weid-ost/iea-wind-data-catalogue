@@ -399,8 +399,6 @@ class OstiAdapter(Adapter):
             for page in range(1, MAX_PAGES + 1):
                 url = first_page if page == 1 else f"{first_page}&{urlencode({'page': page})}"
                 result = client.get(url)
-                if result.status_code == 304:
-                    break  # unchanged since it was last read, and nothing to page on from
                 failure, body = None, None
                 if not result.ok:
                     failure = result.error or f"HTTP {result.status_code} from {url}"

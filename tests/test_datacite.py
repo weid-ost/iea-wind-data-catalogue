@@ -13,13 +13,16 @@ the reconciler track.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import logging
 from pathlib import Path
 
+import httpx
 import pytest
 
 from harvest import config
+from harvest import http as harvest_http
 from harvest.adapters.base import (
     SourceConfig,
     SourceUnreachable,
@@ -28,11 +31,13 @@ from harvest.adapters.base import (
 )
 from harvest.adapters.base import stamp
 from harvest.adapters.datacite import MAPPING_VERSION, REQUIRED_STATE, DataCiteAdapter
+from harvest.cli import main
 from harvest.events import read_events
 from harvest.http import FetchResult
 from harvest.identity import slug_for_identity
 from harvest.materialize import materialize_all
 from harvest.models import RawObservation
+from harvest.runreport import read_run_report
 
 FIXTURES = config.fixtures_dir() / "datacite"
 
@@ -79,9 +84,15 @@ class FakeClient:
     def __init__(self, responses: list[FetchResult]) -> None:
         self.responses = list(responses)
         self.urls: list[str] = []
+        #: Whether each request was allowed to be conditional (#29).
+        self.conditional: list[bool] = []
+        self.headers: list[dict] = []
 
-    def get(self, url: str, **_: object) -> FetchResult:
+    def get(self, url: str, conditional: bool = True, headers: dict | None = None,
+            **_: object) -> FetchResult:
         self.urls.append(url)
+        self.conditional.append(conditional)
+        self.headers.append(dict(headers or {}))
         if not self.responses:
             return FetchResult(url=url, status_code=200, changed=True, text='{"data": []}')
         result = self.responses.pop(0)
@@ -92,6 +103,7 @@ class FakeClient:
             text=result.text,
             headers=result.headers,
             error=result.error,
+            memo=result.memo,
         )
 
 
@@ -530,7 +542,7 @@ class TestHarvest:
         list(adapter.harvest())
         assert len(adapter.client.urls) == 2
         assert all(url.startswith("https://api.datacite.org/dois?") for url in adapter.client.urls)
-        assert "sort=-updated" in adapter.client.urls[0]
+        assert "sort=name" in adapter.client.urls[0]
 
     def test_a_transport_failure_disables_the_source_without_crashing(self) -> None:
         broken = FetchResult(url="fake", status_code=None, changed=False,
@@ -551,10 +563,13 @@ class TestHarvest:
         )
         assert len(list(adapter.harvest())) == 1
 
-    def test_a_304_listing_yields_nothing_and_is_not_an_error(self) -> None:
+    def test_a_304_with_nothing_kept_for_the_page_is_read_again_in_full(self) -> None:
+        """A 304 has no body: before #29 it read as an empty page, and a listing
+        that stopped there lost every record after it."""
         not_modified = FetchResult(url="fake", status_code=304, changed=False)
-        adapter = adapter_with([not_modified])
-        assert list(adapter.harvest()) == []
+        adapter = adapter_with([not_modified, listing("dc-01-canonical")])
+        assert [raw.source_id for raw in adapter.harvest()] == ["10.5281/zenodo.20218022"]
+        assert adapter.client.conditional == [True, False]
 
     def test_a_malformed_body_is_survived(self) -> None:
         garbage = FetchResult(url="fake", status_code=200, changed=True, text="<html>nope")
@@ -739,3 +754,295 @@ class TestEveryPage:
         broken = FetchResult(url="fake", status_code=503, changed=False, error="HTTP 503")
         adapter = adapter_with([page_of(ids, total_pages=3), broken], page_size=2)
         assert len(list(adapter.harvest())) == 2
+
+
+# ---------------------------------------------------------------------------
+# x-34 (#29) — a page that has not changed answers 304
+# ---------------------------------------------------------------------------
+
+DC01, DC02, DC03 = "10.5281/zenodo.20218022", "10.5281/zenodo.10069850", "10.5281/zenodo.4322584"
+DC04 = "10.5072/example-iea-wind-registered-1"
+
+
+def unchanged(yielded=(), deduped=(), withheld=(), last: bool = True) -> FetchResult:
+    """A 304, with what the last committed run kept for the page."""
+    return FetchResult(url="fake", status_code=304, changed=False, memo={
+        "yielded": list(yielded), "deduped": list(deduped), "withheld": list(withheld),
+        "last": last,
+    })
+
+
+def tagged(result: FetchResult, etag: str = 'W/"page"') -> FetchResult:
+    result.headers = {"ETag": etag}
+    return result
+
+
+class TestUnchangedPages:
+    """x-34: an unchanged page answers 304, and is served from what was kept with it.
+
+    The records it listed were written when it was last read, by a run whose
+    changes were all committed, so they are counted as seen and unchanged
+    without a body. What the page left to an earlier query has to be one this
+    run has seen, or the page is read again (``x-30``).
+    """
+
+    def test_an_unchanged_page_is_served_from_what_was_kept(self) -> None:
+        adapter = adapter_with([unchanged(yielded=[DC01, DC02], withheld=[DC04])])
+        assert list(adapter.harvest()) == []
+        assert adapter.fetch_state.not_modified == 2
+        assert len(adapter.client.urls) == 1
+
+    def test_a_served_page_that_was_not_the_last_goes_on_to_the_next(self) -> None:
+        adapter = adapter_with(
+            [unchanged(yielded=[DC01, DC02], last=False), page_of(["dc-03-type-mismatch"], 2)],
+            page_size=2,
+        )
+        assert [raw.source_id for raw in adapter.harvest()] == [DC03]
+        assert adapter.fetch_state.not_modified == 2
+        assert "page%5Bnumber%5D=2" in adapter.client.urls[1]
+
+    def test_a_doi_left_to_an_earlier_query_this_run_has_seen_is_served(self) -> None:
+        adapter = adapter_with(
+            [listing("dc-01-canonical"), unchanged(yielded=[DC02], deduped=[DC01])],
+            queries=["first", "second"],
+        )
+        assert [raw.source_id for raw in adapter.harvest()] == [DC01]
+        assert adapter.fetch_state.not_modified == 1
+        assert len(adapter.client.urls) == 2
+
+    def test_a_doi_left_to_an_earlier_query_this_run_has_not_seen_is_read_again(self) -> None:
+        """The first query no longer lists it: only reading the second page writes its route."""
+        adapter = adapter_with(
+            [listing("dc-02-multi-title"),
+             unchanged(yielded=[DC03], deduped=[DC01]),
+             listing("dc-01-canonical", "dc-03-type-mismatch")],
+            queries=["first", "second"],
+        )
+        found = {raw.source_id: raw.discovered_via for raw in adapter.harvest()}
+        assert found == {DC02: ["query:first"], DC01: ["query:second"], DC03: ["query:second"]}
+        assert adapter.client.conditional == [True, True, False]
+        assert adapter.fetch_state.not_modified == 0
+
+    def test_a_doi_listed_twice_on_one_page_is_served(self) -> None:
+        """dc-05: the second row of a DOI is left to the first, on the same page."""
+        adapter = adapter_with([unchanged(yielded=[DC01], deduped=[DC01])])
+        assert list(adapter.harvest()) == []
+        assert adapter.fetch_state.not_modified == 1
+
+    def test_a_doi_an_earlier_query_yielded_this_run_is_not_counted_twice(self) -> None:
+        adapter = adapter_with(
+            [listing("dc-01-canonical"), unchanged(yielded=[DC01, DC02])],
+            queries=["first", "second"],
+        )
+        assert [raw.source_id for raw in adapter.harvest()] == [DC01]
+        assert adapter.fetch_state.not_modified == 1
+
+    @pytest.mark.parametrize("memo", [None, {}, {"yielded": DC01, "deduped": [], "withheld": [],
+                                                 "last": True}, {"yielded": [], "last": "yes"}])
+    def test_a_page_kept_in_any_other_shape_is_read_again(self, memo: object) -> None:
+        not_modified = FetchResult(url="fake", status_code=304, changed=False, memo=memo)
+        adapter = adapter_with([not_modified, listing("dc-01-canonical")])
+        assert [raw.source_id for raw in adapter.harvest()] == [DC01]
+        assert adapter.client.conditional == [True, False]
+
+    def test_a_page_read_in_full_is_kept_with_what_became_of_each_doi(self) -> None:
+        adapter = adapter_with([tagged(listing(
+            "dc-01-canonical", "dc-04-non-findable", "dc-05-case-variant", "dc-02-multi-title",
+        ))])
+        list(adapter.harvest())
+        (url, kept), = adapter.fetch_state.kept.items()
+        assert url == adapter.client.urls[0]
+        assert kept == {"etag": 'W/"page"', "memo": {
+            "yielded": [DC01, DC02], "deduped": [DC01], "withheld": [DC04], "last": True,
+        }}
+
+    def test_a_page_is_kept_only_once_everything_it_yielded_was_dealt_with(self) -> None:
+        """run_adapter writes each record before it asks for the next."""
+        adapter = adapter_with([tagged(listing("dc-01-canonical", "dc-02-multi-title"))])
+        records = iter(adapter.harvest())
+        next(records)
+        next(records)
+        assert adapter.fetch_state.kept == {}
+        assert list(records) == []
+        assert len(adapter.fetch_state.kept) == 1
+
+    def test_a_served_page_is_kept_again_for_the_next_run(self) -> None:
+        adapter = adapter_with([unchanged(yielded=[DC01])])
+        adapter.fetch_state.previous = {adapter._search_urls(25)[0][1]: {"etag": 'W/"page"'}}
+        list(adapter.harvest())
+        assert list(adapter.fetch_state.kept.values()) == [{"etag": 'W/"page"', "memo": {
+            "yielded": [DC01], "deduped": [], "withheld": [], "last": True,
+        }}]
+
+    def test_a_page_that_could_not_be_read_is_not_kept(self) -> None:
+        broken = FetchResult(url="fake", status_code=503, changed=False, error="HTTP 503",
+                             headers={"ETag": 'W/"page"'})
+        adapter = adapter_with([broken, tagged(listing("dc-01-canonical"))], queries=["a", "b"])
+        list(adapter.harvest())
+        assert list(adapter.fetch_state.kept) == [adapter.client.urls[1]]
+
+    def test_every_listing_page_is_asked_uncompressed(self) -> None:
+        """DataCite sends no ETag on a gzipped page, so it could never answer 304."""
+        adapter = adapter_with([unchanged(yielded=[DC01]), listing("dc-01-canonical")],
+                               queries=["a", "b"])
+        adapter.client.responses.insert(1, unchanged(deduped=["10.5072/not-seen"]))
+        list(adapter.harvest())
+        assert adapter.client.conditional == [True, True, False]
+        assert all(sent == {"Accept-Encoding": "identity"} for sent in adapter.client.headers)
+
+    def test_pages_are_sorted_by_doi_unless_sources_yaml_says_otherwise(self) -> None:
+        """-updated is not a total order: tied records swap places between requests."""
+        adapter = adapter_with([], sort=None)
+        assert adapter._search_urls(25)[0][1].endswith("&sort=name")
+        assert config.load_sources()["datacite"]["sort"] == "name"
+
+
+class FakeDataCite:
+    """api.datacite.org behind ``httpx.HTTPTransport``: one page per query, with a weak ETag.
+
+    The ETag is a hash of the body, as DataCite's is, and ``If-None-Match``
+    with it gets a 304. As on the live API (2026-12-15), a page sent
+    compressed has no ETag. ``answered`` is the status of every listing request.
+    """
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch, pages: dict[str, list[str]]) -> None:
+        self.pages = pages
+        self.answered: list[int] = []
+        server = self
+
+        def handle_request(transport: httpx.HTTPTransport, request: httpx.Request) -> httpx.Response:
+            return server.answer(request)
+
+        monkeypatch.setattr(httpx.HTTPTransport, "handle_request", handle_request)
+
+    def answer(self, request: httpx.Request) -> httpx.Response:
+        if request.url.path != "/dois":
+            return httpx.Response(404, request=request)  # robots.txt: none, so allowed
+        fixture_ids = self.pages.get(request.url.params.get("query", ""), self.pages.get("*", []))
+        data = [raw_payload(fixture_by_id(fid)) for fid in fixture_ids]
+        body = json.dumps({"data": data, "meta": {"total": len(data), "totalPages": 1}}).encode()
+        if "gzip" in request.headers.get("accept-encoding", ""):
+            self.answered.append(200)
+            return httpx.Response(200, headers={"Cache-Control": "no-cache"}, content=body,
+                                  request=request)
+        etag = f'W/"{hashlib.md5(body).hexdigest()}"'
+        if request.headers.get("if-none-match") == etag:
+            self.answered.append(304)
+            return httpx.Response(304, headers={"ETag": etag}, request=request)
+        self.answered.append(200)
+        return httpx.Response(200, headers={"ETag": etag, "Content-Type": "application/json"},
+                              content=body, request=request)
+
+
+class TestASecondRunAnswers304:
+    """x-34, end to end: the adapter's own HarvestClient, run_adapter and the committed file."""
+
+    CONFIG = {"queries": ["a", "b"], "page_size": 25, "state": REQUIRED_STATE}
+
+    def _run(self, events: Path, states: dict, max_changes: int = 50):
+        adapter = DataCiteAdapter(config=SourceConfig.from_mapping("datacite", self.CONFIG))
+        return run_adapter(adapter, max_changes=max_changes, events_dir=events, fetch_states=states)
+
+    def test_unchanged_pages_answer_304_and_write_nothing(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        server = FakeDataCite(monkeypatch, {"a": ["dc-01-canonical", "dc-02-multi-title"],
+                                            "b": ["dc-03-type-mismatch", "dc-01-canonical"]})
+        events, states = tmp_path / "events", {}
+        first = self._run(events, states)
+        second = self._run(events, states)
+
+        assert server.answered == [200, 200, 304, 304]
+        assert (first.seen, first.changed, first.not_modified) == (3, 3, 0)
+        assert (second.seen, second.changed, second.skipped_unchanged, second.not_modified) == (
+            3, 0, 3, 3
+        )
+        assert len(read_events(DC01, events)) == 1
+
+    def test_a_page_that_changed_is_read_and_its_new_record_written(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        server = FakeDataCite(monkeypatch, {"a": ["dc-01-canonical"], "b": ["dc-02-multi-title"]})
+        events, states = tmp_path / "events", {}
+        self._run(events, states)
+        server.pages["b"] = ["dc-02-multi-title", "dc-03-type-mismatch"]
+        second = self._run(events, states)
+
+        assert server.answered == [200, 200, 304, 200]
+        assert (second.changed, second.not_modified) == (1, 1)
+        assert len(read_events(DC03, events)) == 1
+
+    def test_what_a_run_deferred_is_read_in_full_next_run_and_written(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        """x-26: had the first run kept its validators, the second would get 304s
+        for pages whose records it never wrote, and never write them."""
+        server = FakeDataCite(monkeypatch, {"a": ["dc-01-canonical", "dc-02-multi-title"],
+                                            "b": ["dc-03-type-mismatch"]})
+        events, states = tmp_path / "events", {}
+        first = self._run(events, states, max_changes=1)
+        assert (first.changed, first.deferred, states) == (1, 2, {})
+
+        second = self._run(events, states)
+        third = self._run(events, states)
+        assert server.answered == [200, 200, 200, 200, 304, 304]
+        assert (second.changed, second.not_modified) == (2, 0)
+        assert (third.changed, third.not_modified) == (0, 3)
+        assert all(len(read_events(doi, events)) == 1 for doi in (DC01, DC02, DC03))
+
+    def test_a_304_is_charged_to_the_host_and_counted(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        FakeDataCite(monkeypatch, {"a": ["dc-01-canonical"], "b": []})
+        harvest_http.PACER.configure({})
+        events, states = tmp_path / "events", {}
+        self._run(events, states)
+        self._run(events, states)
+        host = harvest_http.PACER.report()["api.datacite.org"]
+        assert host["not_modified"] == 2
+        assert host["requests"] >= 4
+
+
+class TestTheCommittedFetchState:
+    """x-34 through ``python -m harvest run``: the file is written only beside its events."""
+
+    def _repo_run(self, repo: Path, *extra: str) -> dict:
+        assert main(["--root", str(repo), "run", "--source", "datacite", *extra]) == 0
+        return read_run_report(root=repo)
+
+    def test_the_second_run_answers_from_the_committed_file(
+        self, monkeypatch: pytest.MonkeyPatch, repo: Path
+    ) -> None:
+        server = FakeDataCite(monkeypatch, {"*": ["dc-01-canonical", "dc-02-multi-title"]})
+        queries = len(config.load_sources(repo)["datacite"]["queries"])
+
+        self._repo_run(repo)
+        state = json.loads((repo / "data" / "state" / "fetch-state.json").read_text("utf-8"))
+        assert len(state["sources"]["datacite"]["urls"]) == queries
+        report = self._repo_run(repo)
+
+        assert server.answered == [200] * queries + [304] * queries
+        assert report["sources"]["datacite"]["not_modified"] == 2
+        assert report["sources"]["datacite"]["changed"] == 0
+        assert report["hosts"]["api.datacite.org"]["not_modified"] == queries
+
+    def test_a_dry_run_writes_no_fetch_state(
+        self, monkeypatch: pytest.MonkeyPatch, repo: Path
+    ) -> None:
+        FakeDataCite(monkeypatch, {"*": ["dc-01-canonical"]})
+        self._repo_run(repo, "--dry-run")
+        assert not (repo / "data" / "state" / "fetch-state.json").exists()
+
+    def test_events_put_back_after_the_run_mean_a_full_read(
+        self, monkeypatch: pytest.MonkeyPatch, repo: Path
+    ) -> None:
+        """What the workflow does when the harvest fails, or a person discarding a run."""
+        server = FakeDataCite(monkeypatch, {"*": ["dc-01-canonical"]})
+        queries = len(config.load_sources(repo)["datacite"]["queries"])
+        self._repo_run(repo)
+        for path in (repo / "data" / "events").glob("*.jsonl"):
+            path.unlink()
+
+        report = self._repo_run(repo)
+        assert server.answered == [200] * queries * 2
+        assert report["sources"]["datacite"]["changed"] == 1

@@ -31,10 +31,15 @@ inconsistently seven times.
    change, 500 from upstream: log it, let :func:`run_adapter` mark the source
    unreachable in the run report, and let the other six sources finish
    (fixtures ``wdh-07``, ``iea-12``). Raising out of ``run_adapter`` is a bug.
+
+A page that answers 304 is still read, from what the last committed run kept
+about it (#29, ``harvest/CONTRACT.md`` §2): see :class:`harvest.http.FetchState`.
 """
 
 from __future__ import annotations
 
+import dataclasses
+import functools
 import hashlib
 import importlib
 import json
@@ -47,6 +52,7 @@ from typing import Any, ClassVar, Iterable
 from harvest import DEFAULT_MAX_CHANGES
 from harvest import config as _config
 from harvest.events import has_changed, record_scrape, recorded_routes
+from harvest.http import FetchState
 from harvest.models import MappedObservation, RawObservation
 
 __all__ = [
@@ -145,6 +151,10 @@ class SourceResult:
     #: Changed records found over the run's ``max_changes`` and not written.
     #: They are still changed next run, so the next run writes them.
     deferred: int = 0
+    #: Records on pages that answered 304 (#29): unchanged since the last
+    #: committed run read them, so not read again. Counted in ``seen`` and
+    #: ``skipped_unchanged`` too.
+    not_modified: int = 0
     errors: list[str] = field(default_factory=list)
     identity_keys: list[str] = field(default_factory=list)
 
@@ -156,9 +166,18 @@ class SourceResult:
             "seen": self.seen,
             "changed": self.changed,
             "skipped_unchanged": self.skipped_unchanged,
+            "not_modified": self.not_modified,
             "deferred": self.deferred,
             "errors": self.errors,
         }
+
+    @property
+    def wrote_everything(self) -> bool:
+        """Did the run write every change it found? Only then is its fetch state kept (#29)."""
+        return (
+            self.enabled and self.implemented and self.reachable
+            and not self.errors and not self.deferred
+        )
 
 
 class Adapter(ABC):
@@ -179,10 +198,19 @@ class Adapter(ABC):
     #: directory and reading the live repository from inside a test.
     events_dir: Path | None = None
 
+    #: The source's conditional-GET state (#29), set by :func:`run_adapter` from
+    #: ``data/state/fetch-state.json`` before ``harvest()`` is called. A call
+    #: site that can serve a 304 passes it to its ``HarvestClient`` and keeps
+    #: each URL once it has dealt with the response (``CONTRACT.md`` §2). An
+    #: adapter constructed directly gets an empty one, so nothing it asks is
+    #: conditional.
+    fetch_state: FetchState
+
     def __init__(self, config: SourceConfig | None = None, client: Any = None) -> None:
         self.config = config or SourceConfig(name=self.source_name)
         self.client = client
         self.events_dir = None
+        self.fetch_state = FetchState()
 
     # -- the two methods every adapter implements --------------------------
     @abstractmethod
@@ -256,11 +284,43 @@ def _new_routes(
     return not set(map(str, routes)) <= recorded_routes(identity_key, source_system, events_dir)
 
 
+#: The harvester's own package, ``harvest/``: the code that reads the pages.
+HARVEST_PACKAGE = Path(__file__).resolve().parent.parent
+
+
+@functools.lru_cache(maxsize=None)
+def code_fingerprint(package: Path = HARVEST_PACKAGE) -> str:
+    """A hash of every ``.py`` file in the harvester, names and bytes."""
+    digest = hashlib.sha256()
+    for path in sorted(package.rglob("*.py")):
+        digest.update(path.relative_to(package).as_posix().encode("utf-8") + b"\0")
+        digest.update(path.read_bytes() + b"\0")
+    return digest.hexdigest()[:16]
+
+
+def fetch_state_scope(adapter: Adapter) -> dict[str, Any]:
+    """What a source's fetch state was kept by: the harvester's code and the source's configuration.
+
+    A 304 says the page is what it was, not that the code reading it is. A page
+    that answers 304 yields nothing, so a change to what ``harvest()`` yields
+    for a page (a route, a DOI's spelling) or to what ``map()`` makes of it (a
+    ``MAPPING_VERSION`` bump, ADR-0041) would reach only the pages that
+    happened to move. So any change to ``harvest/``, or to the source's
+    ``sources.yaml`` entry, discards the source's fetch state, and the next run
+    reads every page in full. Nobody has to remember to.
+    """
+    return {
+        "code": code_fingerprint(),
+        "config": payload_hash(dataclasses.asdict(adapter.config)),
+    }
+
+
 def run_adapter(
     adapter: Adapter,
     max_changes: int = DEFAULT_MAX_CHANGES,
     events_dir: Path | None = None,
     dry_run: bool = False,
+    fetch_states: dict[str, Any] | None = None,
 ) -> SourceResult:
     """Harvest one source: map, detect change, append events. Never raises.
 
@@ -280,6 +340,14 @@ def run_adapter(
     when its source key has not moved, because the route is the evidence the
     scope rule decides on (ADR-0043). Without this, a record already held
     when a route is added (a new query, a new Task org) would never carry it.
+
+    **A page that answers 304 is not read again** (#29). ``fetch_states`` holds
+    ``data/state/fetch-state.json``. This source's entry in it is replaced by
+    what the run kept only if the run wrote every change it found. After a
+    deferral, an error or a dry run the entry stays as it was: the next run
+    sends the older validators, so every page whose changes are still unwritten
+    has changed since them, and is read in full. The records a call site
+    served from 304s count as seen and unchanged.
     """
     result = SourceResult(source=adapter.source_name, enabled=adapter.config.enabled)
 
@@ -290,6 +358,12 @@ def run_adapter(
     # An adapter that backfills needs to know what the catalogue already holds;
     # nothing else may assume a default (see Adapter.events_dir).
     adapter.events_dir = events_dir if events_dir is not None else _config.events_dir()
+
+    scope = fetch_state_scope(adapter)
+    if fetch_states is not None:
+        saved = fetch_states.get(adapter.source_name)
+        current = isinstance(saved, dict) and all(saved.get(k) == v for k, v in scope.items())
+        adapter.fetch_state = FetchState(previous=dict(saved.get("urls") or {}) if current else {})
 
     try:
         for raw in adapter.harvest():
@@ -355,6 +429,17 @@ def run_adapter(
             adapter.close()
         except Exception:  # pragma: no cover - defensive
             log.debug("adapter %s close() failed", adapter.source_name, exc_info=True)
+
+    result.not_modified = adapter.fetch_state.not_modified
+    result.seen += result.not_modified
+    result.skipped_unchanged += result.not_modified
+    if result.not_modified:
+        log.info(
+            "source %s: %s unchanged record(s) on pages that answered 304 were not read again",
+            adapter.source_name, result.not_modified,
+        )
+    if fetch_states is not None and not dry_run and result.wrote_everything:
+        fetch_states[adapter.source_name] = {**scope, "urls": adapter.fetch_state.kept}
 
     if result.deferred:
         log.warning(

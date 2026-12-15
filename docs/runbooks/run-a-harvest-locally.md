@@ -101,12 +101,13 @@ Prints `data/state/last-run.json`. What to look at, in order:
 | `sources.<name>.reachable` | `false` = network, auth wall, robots, or an exception; see `errors` |
 | `sources.<name>.seen` / `changed` / `skipped_unchanged` | change detection working as designed: `seen` is everything the source lists |
 | `sources.<name>.deferred` | changed records over `max_changes`, read but not written; the next run writes them (§2) |
+| `sources.<name>.not_modified` | records on pages that answered 304, served from what the last committed run kept (fixture `x-34`); counted in `seen` and `skipped_unchanged` too |
 | `unreachable_sources` | rendered on the site as an honest degradation notice |
 | `notices` | displacement and pin notices — **this is the monthly curator read** |
 | `dropped_dois` | DOIs that failed resolve-or-drop. Never silent |
 | `unmapped_licenses` | the source said something the licence table did not recognise |
 | `cache.hits` / `misses` / `hit_rate` | pages that needed the model: a hit is one the committed cache answered, a miss one it could not, which then cost a model call or a queue entry. A page the patterns classify is neither (fixture `iea-17`) |
-| `hosts.<host>` | pacing for an API that limits the harvester as a whole, from `sources.yaml -> hosts` (fixture `x-27`): `requests`, `refused` (HTTP 429), `retried`, `gave_up`, and `advertised_limits`, the limit the host's own headers stated. Any refusal also raises a `rate_limited` notice. `refused` above 0 means lengthen `min_request_interval_seconds`; `gave_up` above 0 means answers are missing from the run. Every host the run asked also appears, with its time against its budget (fixture `x-28`): `request_seconds`, `max_seconds_per_run`, `failed` (timeouts and refused connections) and `skipped` (requests not sent because the budget was spent). Any skip raises a `host_time_budget_spent` notice, and what that host wasn't asked waits for the next run |
+| `hosts.<host>` | pacing for an API that limits the harvester as a whole, from `sources.yaml -> hosts` (fixture `x-27`): `requests`, `refused` (HTTP 429), `retried`, `gave_up`, and `advertised_limits`, the limit the host's own headers stated. Any refusal also raises a `rate_limited` notice. `refused` above 0 means lengthen `min_request_interval_seconds`; `gave_up` above 0 means answers are missing from the run. Every host the run asked also appears, with its time against its budget (fixture `x-28`): `request_seconds`, `max_seconds_per_run`, `failed` (timeouts and refused connections) and `skipped` (requests not sent because the budget was spent), and `not_modified`, the requests answered 304 (`x-34`), which still count. Any skip raises a `host_time_budget_spent` notice, and what that host wasn't asked waits for the next run |
 | `pending_extraction` | the Tier-3 backlog — see [[drain-the-pending-extraction-queue]] |
 | `validation_violations` | why `ok` is false |
 
@@ -141,13 +142,20 @@ make harvest
 git status --short data/events/     # expect: nothing
 make harvest
 git status --short data/events/     # expect: still nothing new
-git status --short             # expect: only data/state/last-run.json
+git status --short             # expect: data/state/ only
 ```
 
-**Only `data/state/last-run.json` changes on a no-op run.** That single-file diff is
-the cron heartbeat ([[adr-0029-scheduling-and-the-heartbeat-commit]]). If
+**Only `data/state/` changes on a no-op run**: `last-run.json`, the cron
+heartbeat ([[adr-0029-scheduling-and-the-heartbeat-commit]]), and
+`fetch-state.json`, the conditional-GET validators, wherever a page moved. If
 `data/records/` also churns on a no-op run, materialisation has stopped being
 byte-stable and that is a bug.
+
+The second run should also be cheaper. Each page the first run read and kept
+answers `304 Not Modified` (a log line each), and the run report counts them:
+`hosts.<host>.not_modified` for the requests, `sources.<name>.not_modified` for
+the records they served without a body (fixture `x-34`). Only DataCite's
+listings are asked conditionally so far (harvest/CONTRACT.md §2).
 
 ## 6. Etiquette — non-negotiable while harvesting
 
@@ -158,8 +166,9 @@ raw `httpx`:
   `iea-wind-data-catalogue/0.1 (+https://github.com/weid-ost/iea-wind-data-catalogue; tom@octue.com)`
 - **`robots.txt` honoured per host**
 - **throttled** to 5 requests/second
-- **conditional GETs** — `If-None-Match` / `If-Modified-Since` from
-  `client.fetch_state`
+- **conditional GETs**, where the call site can serve a 304: `If-None-Match` /
+  `If-Modified-Since` from `data/state/fetch-state.json`, which only a run that
+  passed the gate writes, beside the events it stands for
 - **never raises** on a transport error; returns a `FetchResult` with `error` set
 
 And the rule that overrides convenience: **metadata and links only. The
@@ -190,6 +199,13 @@ git commit -m "harvest: <what changed>"
 `data/events/` and `data/state/last-run.json` are always part of the commit. `data/records/` is
 derived but **is** committed, because it is what the site globs and what CKAN
 would receive on promotion day.
+
+`data/state/fetch-state.json` goes with the events or not at all: its
+validators stand for pages whose changes are in them. Discarding a run means
+`git checkout -- data/events data/records data/state/fetch-state.json` (and
+`git clean` for new files). If you forget it, the next run notices that the
+event log is not the one the file was saved beside, ignores it and reads every
+page in full.
 
 ---
 

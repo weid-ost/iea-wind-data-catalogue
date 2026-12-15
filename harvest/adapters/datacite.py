@@ -15,7 +15,29 @@ Why query strings and not client ids or prefixes
     therefore have to enumerate other people's repositories, and a *prefix*
     strategy is worse still — the dominant prefix is ``10.5281``, which is the
     whole of Zenodo. So: query strings, one net cast per configured query,
-    sorted ``-updated`` so the window tracks the source key.
+    each read to its last page.
+
+Why the pages are sorted by DOI (``sort=name``)
+    A page is only a page if the same request returns the same records. Sorted
+    ``-updated``, it does not: a Zenodo concept DOI and its version DOI are
+    updated in the same second, DataCite returns tied records in a different
+    order on each request, and three identical requests on 2026-12-15 returned
+    three different ``ETag``\\ s. A record tied across a page boundary could be
+    read twice or not at all, and a conditional GET (#29) never matched. The
+    DOI is unique, so ``name`` order is total, and an unchanged page is the
+    same page and answers 304.
+
+Pages that answer 304 (#29)
+    DataCite sends a weak ``ETag`` on a listing page, and honours
+    ``If-None-Match``, only when the page is not compressed, so listing pages
+    are asked with ``Accept-Encoding: identity``. A page the last committed run
+    kept is asked conditionally, and a 304 is served from what that run kept
+    with the validator: the DOIs the page yielded, the ones it left to an
+    earlier query or row, and the ones it withheld as not findable. The
+    yielded ones count as seen and unchanged. If a DOI the page left to an
+    earlier query has not been seen this run, the page would now yield it,
+    under a route not yet recorded for it (``x-30``), so the page is read again
+    in full.
 
 Source key (ADR-0026)
     ``attributes.updated`` — DataCite bumps it when a client pushes metadata,
@@ -76,7 +98,7 @@ from urllib.parse import urlencode
 
 from harvest.adapters.base import Adapter, SourceUnreachable, register, stamp
 from harvest.doi import normalise_doi
-from harvest.http import HarvestClient
+from harvest.http import FetchResult, HarvestClient
 from harvest.identity import identity_key
 from harvest.licenses import map_license
 from harvest.models import (
@@ -101,6 +123,17 @@ REQUIRED_STATE = "findable"
 #: most 10,000 records by page number (deeper needs a cursor); the broadest
 #: query here matched 391 in December 2026.
 MAX_LISTING_RECORDS = 10_000
+
+#: DOI order: total, so a page is the same page on every request (module
+#: docstring, "Why the pages are sorted by DOI").
+DEFAULT_SORT = "name"
+
+#: DataCite sends an ``ETag`` only on an uncompressed response: asked with
+#: ``Accept-Encoding: gzip`` a page has none, so it can never answer 304
+#: (checked 2026-12-15). Listing pages are therefore asked uncompressed (#29):
+#: a changed page of 100 records is 383 KB instead of 56 KB, and an unchanged
+#: one is a 304 with no body.
+LISTING_HEADERS = {"Accept-Encoding": "identity"}
 
 #: ``types.resourceTypeGeneral`` (lowercased) -> ``source.resource_kind``.
 #: ``None`` means "the general type says nothing useful; try the free text".
@@ -201,6 +234,18 @@ def _as_list(value: Any) -> list[Any]:
     return [value]
 
 
+def _is_page_memo(memo: Any) -> bool:
+    """Is this what :meth:`DataCiteAdapter.harvest` keeps for a page? Anything else is read again."""
+    return (
+        isinstance(memo, dict)
+        and isinstance(memo.get("last"), bool)
+        and all(
+            isinstance(memo.get(key), list) and all(isinstance(doi, str) for doi in memo[key])
+            for key in ("yielded", "deduped", "withheld")
+        )
+    )
+
+
 #: Bumped when ``map()`` or ``harvest()`` starts recording something they did
 #: not record before, and folded into the change token so the improvement
 #: reaches records already harvested (ADR-0041). Without it a change here only
@@ -227,7 +272,8 @@ class DataCiteAdapter(Adapter):
             return self.client
         if self._own_client is None:
             self._own_client = HarvestClient(
-                min_interval=float(self.config.get("min_request_interval_seconds", 0.2))
+                min_interval=float(self.config.get("min_request_interval_seconds", 0.2)),
+                fetch_state=self.fetch_state,
             )
         return self._own_client
 
@@ -250,7 +296,7 @@ class DataCiteAdapter(Adapter):
         queries = [str(q) for q in (self.config.get("queries") or []) if str(q).strip()]
         if not queries:
             log.warning("datacite: sources.yaml declares no queries; nothing to harvest")
-        sort = str(self.config.get("sort") or "-updated")
+        sort = str(self.config.get("sort") or DEFAULT_SORT)
         urls = []
         for query in queries:
             params = [("query", query), ("page[size]", str(page_size)), ("sort", sort)]
@@ -303,19 +349,28 @@ class DataCiteAdapter(Adapter):
             listed: set[str] = set()
             for page in range(1, MAX_LISTING_RECORDS // page_size + 2):
                 url = first_page if page == 1 else f"{first_page}&{urlencode([('page[number]', page)])}"
-                document = self._listing_page(url, errors)
-                if document is None:
-                    break
+                result = self._client().get(url, headers=LISTING_HEADERS)
+                unchanged = result.ok and result.status_code == 304
+                memo = self._unchanged_page(result, seen) if unchanged else None
+                if memo is None:
+                    if unchanged:  # but not servable: read it after all
+                        result = self._client().get(url, conditional=False, headers=LISTING_HEADERS)
+                    document = self._document(result, errors)
+                    if document is None:
+                        break
+                    items = _as_list(document.get("data"))
+                    memo = {"yielded": [], "deduped": [], "withheld": []}
+                    yield from self._observations(items, seen, required_state, route, memo)
+                    meta = document.get("meta")
+                    pages = meta.get("totalPages") if isinstance(meta, dict) else None
+                    memo["last"] = len(items) < page_size or (
+                        isinstance(pages, int) and page >= pages
+                    )
+                    # Only now: everything the page yielded has been dealt with.
+                    self.fetch_state.keep(result, memo)
                 reached += 1
-                items = _as_list(document.get("data"))
-                yield from self._observations(items, seen, required_state, route)
-                dois = {str((item or {}).get("id") or "") for item in items if isinstance(item, dict)}
-                pages = ((document.get("meta") or {}) if isinstance(document, dict) else {}).get("totalPages")
-                if (
-                    len(items) < page_size
-                    or dois <= listed  # a page this query already listed: stop, never loop
-                    or (isinstance(pages, int) and page >= pages)
-                ):
+                dois = {*memo["yielded"], *memo["deduped"], *memo["withheld"]}
+                if memo["last"] or dois <= listed:  # the last page, or one already read
                     break
                 listed |= dois
 
@@ -326,31 +381,57 @@ class DataCiteAdapter(Adapter):
         if errors:
             log.warning("datacite: %s page(s) across %s queries could not be read", len(errors), len(urls))
 
-    def _listing_page(self, url: str, errors: list[str]) -> dict[str, Any] | None:
-        """One page of a query, or ``None`` if it could not be read.
+    def _unchanged_page(self, result: FetchResult, seen: set[str]) -> dict[str, Any] | None:
+        """A page that answered 304, served from its memo; ``None`` if it has to be read.
 
-        A 304 is a page that was read and holds nothing new: an empty one.
+        The page lists what it listed when the last committed run read it. The
+        DOIs it yielded then had their changes written then, so each one this
+        run has not met yet counts as seen and unchanged. A DOI it left to an
+        earlier query, or to an earlier row of itself, must be one this run has
+        seen too; if it is not, the page would now yield it under a route that
+        may never have been recorded for it (``x-30``), and only reading the
+        page can write that event.
         """
-        result = self._client().get(url)
-        if result.status_code == 304:
-            log.info("datacite: 304 for %s; listing unchanged", url)
-            return {}
+        memo = result.memo
+        if not _is_page_memo(memo):
+            return None
+        on_page = {*memo["yielded"], *memo["withheld"]}
+        if any(doi not in seen and doi not in on_page for doi in memo["deduped"]):
+            log.info("datacite: %s answered 304, but a DOI it left to an earlier query has "
+                     "not been seen this run; reading the page again", result.url)
+            return None
+        unchanged = [doi for doi in memo["yielded"] if doi not in seen]
+        seen.update(memo["yielded"], memo["deduped"], memo["withheld"])
+        self.fetch_state.not_modified += len(unchanged)
+        self.fetch_state.keep(result, memo)
+        log.info("datacite: %s answered 304; its %d DOI(s) are unchanged since the last "
+                 "committed run", result.url, len(unchanged))
+        return memo
+
+    def _document(self, result: FetchResult, errors: list[str]) -> dict[str, Any] | None:
+        """One page of a query, or ``None`` if it could not be read."""
         if not result.ok:
             errors.append(result.error or f"HTTP {result.status_code}")
-            log.warning("datacite: query failed (%s): %s", errors[-1], url)
+            log.warning("datacite: query failed (%s): %s", errors[-1], result.url)
             return None
         try:
             document = result.json()
         except Exception as exc:
             errors.append(f"unparseable response: {exc}")
-            log.warning("datacite: unparseable response from %s: %s", url, exc)
+            log.warning("datacite: unparseable response from %s: %s", result.url, exc)
             return None
         return document if isinstance(document, dict) else {}
 
     def _observations(
-        self, items: list[Any], seen: set[str], required_state: str, route: str
+        self, items: list[Any], seen: set[str], required_state: str, route: str,
+        memo: dict[str, Any],
     ) -> Iterator[RawObservation]:
-        """The findable DOIs on one page that no earlier page or query yielded."""
+        """The findable DOIs on one page that no earlier page or query yielded.
+
+        ``memo`` records what became of every DOI the page listed (yielded, left
+        to an earlier query or row, or withheld as not findable): what a 304 for
+        this page is served from next run.
+        """
         for item in items:
             if not isinstance(item, dict):
                 continue
@@ -360,6 +441,7 @@ class DataCiteAdapter(Adapter):
                 log.warning("datacite: item with no usable DOI: %r", item.get("id"))
                 continue
             if doi in seen:
+                memo["deduped"].append(doi)
                 continue
             seen.add(doi)
 
@@ -370,8 +452,10 @@ class DataCiteAdapter(Adapter):
                     "datacite: skipping %s — state is %r, not %r",
                     doi, state or "(absent)", required_state,
                 )
+                memo["withheld"].append(doi)
                 continue
 
+            memo["yielded"].append(doi)
             yield RawObservation(
                 source_system=self.source_name,
                 source_id=doi,

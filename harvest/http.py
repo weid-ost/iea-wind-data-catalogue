@@ -7,8 +7,10 @@ must be a good citizen about it:
 * a **descriptive User-Agent with a contact address**, so an operator who
   dislikes what we are doing can reach a human rather than a firewall rule;
 * **robots.txt is respected**, cached per host for the run;
-* **conditional GETs** — ETag and Last-Modified are stored per URL in the
-  fetch state, so an unchanged page costs a 304 and no body;
+* **conditional GETs, where a call site can use the answer** (#29) — a URL is
+  asked with ``If-None-Match`` / ``If-Modified-Since`` only if its source's
+  last committed run kept it (:class:`FetchState`), so an unchanged page costs
+  a 304 and no body, and a call site that cannot serve a 304 is never sent one;
 * **an API's own rate limit is kept** — a host named in ``sources.yaml ->
   hosts`` is paced across the whole run, whichever source is asking, and a
   429 from it is waited out rather than read as an answer (:class:`Pacer`);
@@ -22,11 +24,13 @@ must be a good citizen about it:
 
 from __future__ import annotations
 
+import json
 import logging
 import time
 import urllib.robotparser
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
@@ -43,6 +47,7 @@ __all__ = [
     "MAX_WAIT_PER_HOST",
     "PACER",
     "FetchResult",
+    "FetchState",
     "HostBudgetSpent",
     "HostPace",
     "PacedTransport",
@@ -50,6 +55,8 @@ __all__ = [
     "RobotsCache",
     "HarvestClient",
     "build_client",
+    "load_fetch_states",
+    "save_fetch_states",
 ]
 
 log = logging.getLogger(__name__)
@@ -124,11 +131,15 @@ class HostPace:
     #: requests never sent because the budget was already spent.
     failed: int = 0
     skipped: int = 0
+    #: Requests answered 304 Not Modified (#29). Each is still a request, and
+    #: its time is charged to the budget like any other.
+    not_modified: int = 0
 
     def as_dict(self) -> dict[str, Any]:
         return {
             "min_request_interval_seconds": self.min_interval,
             "requests": self.requests,
+            "not_modified": self.not_modified,
             "refused": self.refused,
             "retried": self.retried,
             "gave_up": self.gave_up,
@@ -196,6 +207,8 @@ class Pacer:
             pace.requests += 1  # attempts: a request that fails in transit still took a turn
             response = self._timed(pace, request, transport)
             self._note_limits(pace, response)
+            if response.status_code == 304:
+                pace.not_modified += 1
             if response.status_code != 429 or not pace.paced:
                 return response
             pace.refused += 1
@@ -292,7 +305,7 @@ def build_client(timeout: float = DEFAULT_TIMEOUT, **kwargs: Any) -> httpx.Clien
 
 @dataclass
 class FetchResult:
-    """The outcome of one conditional GET."""
+    """The outcome of one GET."""
 
     url: str
     status_code: int | None
@@ -300,15 +313,116 @@ class FetchResult:
     text: str = ""
     headers: dict[str, str] = field(default_factory=dict)
     error: str | None = None
+    #: On a 304: what the call site kept with the validator when it last read
+    #: this URL in full (:meth:`FetchState.keep`). A 304 has no body, so this
+    #: is all the call site has to act on.
+    memo: Any = None
 
     @property
     def ok(self) -> bool:
         return self.error is None and self.status_code is not None and self.status_code < 400
 
     def json(self) -> Any:
-        import json as _json
+        return json.loads(self.text)
 
-        return _json.loads(self.text)
+
+def _validators(headers: Mapping[str, str] | None) -> dict[str, str]:
+    """What makes the next GET of a URL conditional: its ETag, else its Last-Modified.
+
+    One is enough. A server that receives both evaluates ``If-None-Match`` and
+    ignores ``If-Modified-Since`` (RFC 9110 §13.2.2), and the fetch state is
+    committed every week, so the second would be bytes for nothing.
+    """
+    lowered = {str(key).lower(): value for key, value in (headers or {}).items()}
+    if lowered.get("etag"):
+        return {"etag": lowered["etag"]}
+    if lowered.get("last-modified"):
+        return {"last_modified": lowered["last-modified"]}
+    return {}
+
+
+@dataclass
+class FetchState:
+    """One source's conditional-GET state, carried from one run to the next (#29).
+
+    ``previous`` is what the source's last committed run kept: ``{url: {"etag"
+    or "last_modified": ..., "memo": ...}}``. Only a URL in it is asked
+    conditionally, so a call site that never keeps a URL is never sent a 304.
+
+    A 304 has no body. What the call site needs in order to act on one (which
+    records the page listed, whether another page follows) is the ``memo`` it
+    kept with the validator, and :meth:`HarvestClient.get` hands it back.
+
+    ``kept`` is what this run keeps for the next. A call site adds a URL with
+    :meth:`keep` once it has dealt with everything the response yielded. A URL
+    that nobody keeps is asked in full next time, which is always safe: it
+    costs a body, never a record. Whether ``kept`` is written at all is
+    :func:`harvest.adapters.base.run_adapter`'s decision, because only it
+    knows whether everything the source yielded was written.
+
+    ``not_modified`` counts the records a call site served from a 304 instead
+    of reading them again, for ``data/state/last-run.json``.
+    """
+
+    previous: dict[str, dict[str, Any]] = field(default_factory=dict)
+    kept: dict[str, dict[str, Any]] = field(default_factory=dict)
+    not_modified: int = 0
+
+    def keep(self, result: FetchResult, memo: Any) -> None:
+        """Ask for ``result.url`` conditionally next run, and hand ``memo`` back on a 304.
+
+        Call it only after everything the response yielded has been dealt with.
+        A response with no validator is not kept: there is nothing to send.
+        """
+        if not result.ok:
+            return
+        validators = _validators(result.headers)
+        if not validators and result.status_code == 304:
+            previous = self.previous.get(result.url) or {}
+            validators = {k: previous[k] for k in ("etag", "last_modified") if previous.get(k)}
+        if validators:
+            self.kept[result.url] = {**validators, "memo": memo}
+
+
+def load_fetch_states(path: Path, beside: str) -> dict[str, Any]:
+    """Each source's entry in ``data/state/fetch-state.json``, if it still holds.
+
+    ``beside`` is the fingerprint of the event log as it stands now
+    (:func:`harvest.events.fingerprint`). The file holds only beside the event
+    log it was saved with: if anything has put back, removed or edited an event
+    since, its validators would answer 304 for pages whose changes are no
+    longer in the log, so none is used. A missing or unreadable file is the
+    same. Losing the state is always safe: every request goes out in full,
+    which costs bodies, never records.
+    """
+    try:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as exc:
+        log.warning("%s is unreadable (%s); every request goes out in full this run", path, exc)
+        return {}
+    if not isinstance(saved, dict) or not isinstance(saved.get("sources"), dict):
+        return {}
+    if saved.get("events") != beside:
+        log.warning("data/events has changed since %s was saved; every request goes out in "
+                    "full this run", path.name)
+        return {}
+    return saved["sources"]
+
+
+def save_fetch_states(states: Mapping[str, Any], path: Path, beside: str) -> Path:
+    """Write ``data/state/fetch-state.json`` beside the event log ``beside`` fingerprints.
+
+    Sorted, so the weekly diff is only the pages that moved.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps({"events": beside, "sources": states}, indent=2, sort_keys=True,
+                   ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return path
 
 
 class RobotsCache:
@@ -350,11 +464,12 @@ class RobotsCache:
 
 
 class HarvestClient:
-    """A polite HTTP client: robots-aware, rate-limited, conditional.
+    """A polite HTTP client: robots-aware, rate-limited, conditional where asked.
 
-    ``fetch_state`` is a mutable ``{url: {"etag": ..., "last_modified": ...}}``
-    map that an adapter may persist between runs to make its GETs conditional.
-    Nothing here writes to disk.
+    ``fetch_state`` is the source's :class:`FetchState`. A GET is conditional
+    only for a URL the source's last committed run kept in it, and a 304 comes
+    back with the memo kept beside the validator. With no fetch state, nothing
+    is ever conditional. Nothing here writes to disk.
     """
 
     def __init__(
@@ -363,14 +478,14 @@ class HarvestClient:
         robots: RobotsCache | None = None,
         min_interval: float = 0.2,
         respect_robots: bool = True,
-        fetch_state: dict[str, dict[str, str]] | None = None,
+        fetch_state: FetchState | None = None,
     ) -> None:
         self._client = client or build_client()
         self._robots = robots if robots is not None else RobotsCache(self._client)
         self._min_interval = min_interval
         self._respect_robots = respect_robots
         self._last_request = 0.0
-        self.fetch_state: dict[str, dict[str, str]] = fetch_state if fetch_state is not None else {}
+        self.fetch_state = fetch_state if fetch_state is not None else FetchState()
 
     def _throttle(self) -> None:
         elapsed = time.monotonic() - self._last_request
@@ -378,19 +493,25 @@ class HarvestClient:
             time.sleep(self._min_interval - elapsed)
         self._last_request = time.monotonic()
 
-    def get(self, url: str, **kwargs: Any) -> FetchResult:
-        """Conditional, robots-respecting GET. Never raises on transport error."""
+    def get(self, url: str, conditional: bool = True, **kwargs: Any) -> FetchResult:
+        """Robots-respecting GET. Never raises on transport error.
+
+        Conditional when the fetch state holds a validator for ``url``, unless
+        ``conditional=False``: that is for a call site that got a 304 it cannot
+        serve, and has to read the page after all.
+        """
         if self._respect_robots and not self._robots.allowed(url):
             log.warning("robots.txt disallows %s; skipping", url)
             return FetchResult(url=url, status_code=None, changed=False,
                                error="disallowed-by-robots")
 
         headers = dict(kwargs.pop("headers", {}))
-        cached = self.fetch_state.get(url, {})
-        if cached.get("etag"):
-            headers["If-None-Match"] = cached["etag"]
-        if cached.get("last_modified"):
-            headers["If-Modified-Since"] = cached["last_modified"]
+        kept = (self.fetch_state.previous.get(url) or {}) if conditional else {}
+        if kept.get("etag"):
+            headers["If-None-Match"] = kept["etag"]
+        elif kept.get("last_modified"):
+            headers["If-Modified-Since"] = kept["last_modified"]
+        asked = "If-None-Match" in headers or "If-Modified-Since" in headers
 
         self._throttle()
         try:
@@ -398,18 +519,6 @@ class HarvestClient:
         except Exception as exc:
             log.warning("fetch failed for %s: %s", url, exc)
             return FetchResult(url=url, status_code=None, changed=False, error=str(exc))
-
-        state: dict[str, str] = {}
-        if response.headers.get("ETag"):
-            state["etag"] = response.headers["ETag"]
-        if response.headers.get("Last-Modified"):
-            state["last_modified"] = response.headers["Last-Modified"]
-        if state:
-            self.fetch_state[url] = state
-
-        if response.status_code == 304:
-            return FetchResult(url=url, status_code=304, changed=False,
-                               headers=dict(response.headers))
 
         # Redirects are followed, so the URL that robots.txt was consulted for
         # is not necessarily the URL that answered. Re-check the final one: a
@@ -420,6 +529,18 @@ class HarvestClient:
             log.warning("robots.txt disallows %s (redirected from %s); discarding", final, url)
             return FetchResult(url=url, status_code=response.status_code, changed=False,
                                error="disallowed-by-robots-after-redirect")
+
+        if response.status_code == 304:
+            if not asked:
+                # A 304 answers a conditional request, and this was not one:
+                # there is no body, and no memo to stand in for it.
+                log.warning("%s answered 304 to a request that was not conditional", url)
+                return FetchResult(url=url, status_code=304, changed=False,
+                                   headers=dict(response.headers),
+                                   error="HTTP 304 to a request that was not conditional")
+            log.info("304 Not Modified: %s", url)
+            return FetchResult(url=url, status_code=304, changed=False,
+                               headers=dict(response.headers), memo=kept.get("memo"))
 
         body = response.content
         if len(body) > MAX_RESPONSE_BYTES:
