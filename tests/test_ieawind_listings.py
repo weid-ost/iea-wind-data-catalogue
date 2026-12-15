@@ -316,6 +316,23 @@ class TestIea21ThePublicationsLibrary:
         assert not [key for key in held if key.startswith("ieawind|")]
         assert harvester.unread and "media" in harvester.unread[0]
 
+    def test_a_publication_iea_wind_s_library_serves_reads_open(
+        self, repo: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Measured 2026-12-15: 453 listed library entries read "Not stated",
+        though iea-wind.org serves each file to anyone (rung 4, ADR-0041)."""
+        monkeypatch.setenv("HARVEST_ROOT", str(repo))
+        _, held = self.run(repo)
+        library = {key: r for key, r in held.items() if key.startswith("ieawind|")}
+        assert {r["access_status"] for r in library.values()} == {"open"}
+        assert library["ieawind|wp-21272"]["access_basis"] == (
+            "Stated by iea-wind.org, where IEA Wind publishes the work: its library serves "
+            "the PDF to anyone."
+        )
+        assert "serves the ZIP" in library["ieawind|wp-19455"]["access_basis"]
+        # The DOI'd entry is its DOI's record, whose ieawind block is no library entry.
+        assert held[ONTOLOGY]["access_status"] == "unknown"
+
     @pytest.mark.parametrize("pages", ["3", None], ids=["page-count-stated", "no-page-count"])
     def test_a_short_middle_page_does_not_end_the_listing(self, pages: str | None) -> None:
         """Measured 2026-12-15: WordPress paginates, then drops what it won't

@@ -528,9 +528,13 @@ Licences map through `harvest.licenses.map_license(raw) -> (license_id, mapped)`
 3. `open`, from an open licence: DataCite's, Crossref's for the version of
    record from publication (`delay-in-days` 0), or a GitHub repository's
    (`pattern`), as `harvest/licenses.py` marks it;
-4. set by a curator, `local.access_status` (`curator`), shown only where none
+4. `open`, served by IEA Wind's own library: a publication in iea-wind.org's
+   publications or media library whose file the site's public WordPress API
+   lists at iea-wind.org (`api`, `ieawind`). Last of the sources, because
+   iea-wind.org is a web page, and a link a Task page makes is not one;
+5. set by a curator, `local.access_status` (`curator`), shown only where none
    of the above answers;
-5. otherwise `unknown`, which reads "Not stated", with no provenance.
+6. otherwise `unknown`, which reads "Not stated", with no provenance.
 
 Restricted is never inferred, and a GitHub repository is never open for being
 public. `extras.access_basis` is always written beside the status: one sentence

@@ -26,14 +26,19 @@ Strongest evidence first (ADR-0041 §3, as amended):
    of record from publication (``delay-in-days`` 0), or as a GitHub
    repository's licence. ``open``, provenance ``pattern``. A GitHub repository
    takes its access from its licence, never from being public.
-4. **Set by a curator** (``local.access_status``), shown only when no source
+4. **Served by IEA Wind's own library**: a publication in iea-wind.org's
+   publications or media library, whose file the site's public WordPress API
+   lists at iea-wind.org (#38, #65). ``open``, provenance ``api``, naming
+   iea-wind.org (:func:`iea_wind_statement`). Last of the sources' evidence,
+   because iea-wind.org is a web page: a link a Task page makes is not one.
+5. **Set by a curator** (``local.access_status``), shown only when no source
    gives any of the evidence above. Provenance ``curator``.
-5. **Otherwise ``unknown``**, which a reader sees as "Not stated".
+6. **Otherwise ``unknown``**, which a reader sees as "Not stated".
 
 Restricted access is never inferred: only a repository, a registry or a curator
 saying so makes a record anything but open or not stated.
 
-Rungs 1 to 3 are the sources' evidence (:func:`source_evidence`), and each
+Rungs 1 to 4 are the sources' evidence (:func:`source_evidence`), and each
 displaces a curator's value, as ADR-0038 has a source displace any local
 scalar: :func:`harvest.events.resolve` raises the ``displacement`` notice from
 :func:`displacing_evidence`, which reads the same rungs that pick the value
@@ -42,7 +47,8 @@ a source wrong adds a curator note beside the value, which stays as the source
 gave it. No other source's ``access_status`` is evidence, so none displaces a
 curator: not GitHub's (it said "open" for every public repository before #55),
 not the ``access_status`` DataCite's ``map()`` wrote before #55, not
-iea-wind.org's, and not a repository's ``unknown``.
+iea-wind.org's (only its library serving the file is evidence), and not a
+repository's ``unknown``.
 
 A licence that only iea-wind.org's adapter read is not evidence. It is the
 registry's statement, re-read by a private mapper and attributed to the page
@@ -128,6 +134,12 @@ SERVES_FILES: dict[str, str] = {"zenodo": "files", "osti": "full text", "arxiv":
 #: paper it serves no file of, such as a withdrawn one, states nothing either.
 #: Zenodo's ``metadata-only`` is not here: it is Zenodo's own ``closed``.
 HOLDS_NO_COPY: dict[str, str] = {"osti": "metadata-only"}
+
+#: A file IEA Wind publishes itself: iea-wind.org's WordPress uploads, which
+#: its public API lists, entry by entry, in the publications library and the
+#: media library (#38). Only a library entry's own file counts, never a link a
+#: Task page makes, so the catalogue knows the site serves that file (#65).
+IEA_WIND_FILE = re.compile(r"^https?://(?:www\.)?iea-wind\.org/wp-content/uploads/", re.IGNORECASE)
 
 #: The access terms a registry's rights list uses, with the status each states.
 #: ``info:eu-repo/semantics`` is OpenAIRE's vocabulary; COAR's access-rights
@@ -320,8 +332,32 @@ def repository_statement(system: str, block: Mapping[str, Any]) -> tuple[str, st
     return None
 
 
+def iea_wind_statement(block: Mapping[str, Any]) -> tuple[str, str] | None:
+    """``("open", basis)`` when IEA Wind's own library serves the work's file (rung 4).
+
+    The library entry's block (``extra.wordpress_type``) names the file the
+    site's WordPress API lists, at iea-wind.org. Serving it to anyone is the
+    statement, as it is for arXiv's full text, but it comes last: iea-wind.org
+    is a web page, so any repository's, registry's or licence's word comes
+    first, a restriction among them.
+    """
+    if not (block.get("extra") or {}).get("wordpress_type"):
+        return None
+    files = [
+        f for f in block.get("resources") or []
+        if isinstance(f, Mapping) and IEA_WIND_FILE.match(str(f.get("url") or ""))
+    ]
+    if not files:
+        return None
+    formats = {str(f.get("format") or "").upper() for f in files} - {""}
+    what = f"the {formats.pop()}" if len(formats) == 1 else "the file"
+    return "open", (
+        f"Stated by iea-wind.org, where IEA Wind publishes the work: its library serves {what} to anyone."
+    )
+
+
 def source_evidence(by_system: Mapping[str, Mapping[str, Any]]) -> Access | None:
-    """What the sources give: rung 1, 2 or 3, the first that answers, or ``None``.
+    """What the sources give: rung 1, 2, 3 or 4, the first that answers, or ``None``.
 
     ``by_system`` is each system's own block, as
     :attr:`~harvest.models.ResolvedRecord.by_system` holds them.
@@ -351,6 +387,10 @@ def source_evidence(by_system: Mapping[str, Mapping[str, Any]]) -> Access | None
             "licence, so anyone may read the work.",
             FieldProvenance(extraction_method="pattern", source_system=system),
         )
+
+    stated = iea_wind_statement(by_system.get("ieawind") or {})
+    if stated:
+        return Access(*stated, FieldProvenance(extraction_method="api", source_system="ieawind"))
     return None
 
 
@@ -359,7 +399,7 @@ def displacing_evidence(
 ) -> Access | None:
     """The source evidence shown in place of a curator's access status, or ``None`` (#64).
 
-    Any of rungs 1 to 3 displaces a curator's value that it differs from
+    Any of rungs 1 to 4 displaces a curator's value that it differs from
     (ADR-0038). A curator's ``unknown`` states nothing, so nothing displaces
     it. :func:`harvest.events.resolve` raises the ``displacement`` notice from
     this function.

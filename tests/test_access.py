@@ -506,6 +506,50 @@ class TestARepositoryThatServesTheFilesStatesThemOpen:
         assert result.status == "embargoed"
         assert result.basis == "Stated by Zenodo, the repository that holds the work."
 
+    LIBRARY_PDF = {
+        "url": "https://iea-wind.org/wp-content/uploads/2025/06/IEA-Wind-Task-49-Reference-Floating-Array.pdf",
+        "name": "PDF", "format": "PDF", "description": "Published by IEA Wind on iea-wind.org",
+    }
+
+    def library_entry(self, resources: list[dict], **more: Any) -> Event:
+        return scraped("ieawind", {
+            "publisher": "IEA Wind TCP", "resources": resources,
+            "extra": {"wordpress_id": "21272", "wordpress_type": "dlp_document"}, **more,
+        })
+
+    def test_iea_wind_s_library_serving_the_pdf_reads_open(self) -> None:
+        """Measured 2026-12-15: 453 of the 551 listed records reading "Not stated"
+        were IEA Wind's own PDFs, which its library serves to anyone."""
+        result = access(self.library_entry([self.LIBRARY_PDF]))
+        assert result.status == "open"
+        assert result.basis == (
+            "Stated by iea-wind.org, where IEA Wind publishes the work: its library serves "
+            "the PDF to anyone."
+        )
+        assert result.provenance.model_dump(exclude_none=True) == {
+            "extraction_method": "api", "source_system": "ieawind",
+        }
+
+    def test_a_link_on_a_task_page_is_not_iea_wind_serving_the_work(self) -> None:
+        """A Task page's block is no library entry, whatever it links."""
+        page = scraped("ieawind", {"resources": [self.LIBRARY_PDF], "access_status": "open"})
+        assert access(page).status == NOT_STATED
+
+    def test_a_library_entry_whose_file_is_elsewhere_states_nothing(self) -> None:
+        elsewhere = {**self.LIBRARY_PDF, "url": "https://example.org/report.pdf"}
+        assert access(self.library_entry([elsewhere])).status == NOT_STATED
+
+    def test_every_other_source_comes_before_iea_wind_s_library(self) -> None:
+        """A restriction the registry states stands over the file the site serves."""
+        restricted = datacite([{"rights": "Restricted Access",
+                                "rightsUri": "info:eu-repo/semantics/restrictedAccess"}])
+        result = access(self.library_entry([self.LIBRARY_PDF]), restricted)
+        assert (result.status, result.provenance.source_system) == ("restricted", "datacite")
+
+    def test_iea_wind_s_library_displaces_a_curator_with_a_notice(self) -> None:
+        notices = displacements(self.library_entry([self.LIBRARY_PDF]), curator({"access_status": "restricted"}))
+        assert len(notices) == 1
+
     def test_the_wind_data_hubs_dataset_page_is_not_a_file(self) -> None:
         page = [{"url": "https://wdh.energy.gov/ds/a/b", "name": "Dataset page"}]
         result = access(scraped("wdh", {"access_status": "registration-required", "resources": page}))

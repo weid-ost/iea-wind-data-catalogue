@@ -13,6 +13,22 @@ tags: [harvest, adapters, change-detection, backfill]
 
 ## Status
 
+> **Amended 2026-12-15 (#18, #65): IEA Wind's own library serving a
+> publication's file states it open, after every other source.** The live
+> harvest of 15 December listed 1,047 records, and 551 read "Not stated": 453
+> of them were IEA Wind's own publications, PDFs in iea-wind.org's
+> publications and media libraries, which the site serves to anyone and
+> whose files its public WordPress API lists, entry by entry. Like arXiv's
+> full text, serving the file is the statement, found case by case by the
+> harvester, never assumed for the site. It is a new rung 4, below the
+> repository, the registry and an open licence, because iea-wind.org is a web
+> page: any of their words, a restriction among them, comes first. Only a
+> library entry's own file at `iea-wind.org/wp-content/uploads/` counts, never
+> a link a Task page makes (`harvest.access.iea_wind_statement`). The
+> curator's rung and "Not stated" move to 5 and 6, and the new rung displaces
+> a curator's value as the others do. No committed record holds a library
+> entry yet, so none changed; the next run's do.
+
 > **Amended 2026-12-15 (#64): every piece of source evidence displaces a
 > curator's access status, an open licence included, and says so.** As #55
 > left it (below), a curator's `local.access_status` stood above an open

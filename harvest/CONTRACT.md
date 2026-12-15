@@ -1100,8 +1100,9 @@ rung that answers decides (ADR-0041 §3, as amended):
 | 1 | stated by the repository that holds the work: Zenodo, then OSTI, then arXiv, then the Wind Data Hub. `open` where it serves the work's files: Zenodo's files, OSTI's full text or arXiv's PDF, in the repository's own `resources` (`harvest.access.SERVES_FILES`). Otherwise its `source.access_status`, anything but `unknown`, except OSTI's `metadata-only` (`HOLDS_NO_COPY`) | `api`, that system |
 | 2 | stated by the DOI registry: an `info:eu-repo/semantics` or COAR access term, or the words ("Open Access"), in DataCite's `extra.rights_list` | `api`, `datacite` |
 | 3 | `open`, from an open licence (`harvest.licenses`, `is_open`) that DataCite gives (`license_id`), that Crossref gives for the version of record or an unspecified version with `delay-in-days` 0 (`extra.crossref_license`), or that GitHub gives for a repository (`license_id`) | `pattern`, that system |
-| 4 | set by a curator (`local.access_status`), where no rung above answers | `curator` |
-| 5 | `unknown`, which a reader sees as "Not stated" | none |
+| 4 | `open`, served by IEA Wind's own library: an iea-wind.org library entry's block (`extra.wordpress_type`) whose `resources` hold its file at `iea-wind.org/wp-content/uploads/`, as the site's public WordPress API lists it (`harvest.access.iea_wind_statement`). A link a Task page makes is not one | `api`, `ieawind` |
+| 5 | set by a curator (`local.access_status`), where no rung above answers | `curator` |
+| 6 | `unknown`, which a reader sees as "Not stated" | none |
 
 Restricted is never inferred. A GitHub repository takes its access from its
 licence only, never from being public, and the GitHub and DataCite adapters'
