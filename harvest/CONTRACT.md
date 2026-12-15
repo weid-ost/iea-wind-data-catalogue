@@ -92,14 +92,14 @@ make harvest MAX_CHANGES=500                       # same thing
 
 There is no per-source cap in `sources.yaml`; do not add one.
 
-### Reading GitHub within its limits (fixtures `gh-12`, `gh-13`)
+### Reading GitHub within its limits (fixtures `gh-12`, `gh-13`, `gh-15`)
 
 GitHub is the one source whose limits a full read comes near. Measured live and
 read-only on 15 December 2026, its routes listed 403 repositories: 375 for
 `topic:wind-energy` (four pages), 29 in the four orgs that answer and 2 for
 `topic:iea-wind`, less 3 listed twice. (`org:IEA-Task-43` answered 404: the
 org was renamed `iea-wind-digitalisation`, which #31 reads instead.) A listing
-returns whole repository objects, so a repository costs two
+returns whole repository objects, so a repository cost two
 requests of its own, its README and its latest release (four before #30), and
 one the listing excludes (fork, template, under `min_content_bytes`) costs
 none. A full read was **802 requests**: 11 listing pages, 395 READMEs (7 none),
@@ -110,15 +110,34 @@ not the API.
 #31 added five Task orgs and the renamed Task 66 org. On 15 December 2026 the
 routes then listed **425** repositories, and a read from a laptop spent its
 300 s on 742 requests (0.40 s each) and stopped after 374 of them, the
-attributed ones all read. A full read is now about **850** requests.
+attributed ones all read. A full read was then about **850** requests.
+
+**Since #67 a repository asks conditionally** (fixture `gh-15`; §2, "A page
+that answers 304"): its README, and its one-item release list rather than
+`/releases/latest`, each with the `ETag` the last committed run kept. GitHub
+does not charge a `304` to an authenticated request, so an unchanged
+repository costs nothing against the hour. Measured live on 15 December 2026,
+two full reads in a row from a laptop, 412 repositories read each time:
+
+| Read | Counted requests (`X-RateLimit-Remaining`) | Requests in all | Time | Events written |
+|---|---|---|---|---|
+| First, with no fetch state (after any change to `harvest/`, §2) | **934** (4,989 → 4,055): 10 listing pages, 412 READMEs (11 none), 412 release lists, 100 latest releases (3 none: pre-releases only) | 941, none a 304 | 344 s | 412 (the trunk's GitHub events were all keyed before #30) |
+| Second, straight after | **22**: 10 listing pages, 11 READMEs that are not there (a `404` has no validator) and one README whose badge did not resolve | 841, 812 of them `304`s | 267 s | 1: `rvanguita/wind-farm` had been given an MIT licence in between, a change the listing showed while its README and releases answered 304 |
+
+Counted requests are the first read's `X-RateLimit-Remaining` before and
+after, and for the second the requests that did not answer 304 (the hour
+reset during it). A 304 still takes its turn, so a read saves requests, not
+time.
 
 | Limit | Allows | A full read |
 |---|---|---|
-| The Actions `GITHUB_TOKEN`'s hour, shared with the deploy job | 1,000 requests; the harvest stops with `rate_limit_reserve` (100) left | about 850 requests (795 before #31): room for about 25 more repositories |
-| The host's time per run (`x-28`) | 480 s of request time, `sources.yaml -> hosts -> api.github.com` (300 s before #31) | about 250 s in Actions (0.29 s a request, run 49530871125, 230 s before #31); about 340 s from a laptop |
+| The Actions `GITHUB_TOKEN`'s hour, shared with the deploy job | 1,000 requests; the harvest stops with `rate_limit_reserve` (100) left | a few dozen counted requests when the fetch state holds; about **935** when it does not, which passes the 900 the reserve leaves: that run stops cleanly about 35 short, keeps the validators of what it read, and the next run, those answering 304, finishes the rest |
+| The host's time per run (`x-28`) | 480 s of request time, `sources.yaml -> hosts -> api.github.com` (300 s before #31) | 336 s of request time from a laptop with no fetch state, 264 s with it; about 250 s in Actions before #67 (0.29 s a request, run 49530871125) |
 
-So one scheduled run reads every repository the routes list. When a limit runs
-out all the same (the topic outgrows the hour, another run spent it, GitHub
+So one scheduled run reads every repository the routes list, unless the
+fetch state was just discarded. When a limit runs
+out all the same (the topic outgrows the hour, the fetch state was
+discarded, another run spent it, GitHub
 refuses with a secondary rate limit, a slow connection spends the time), the
 read **stops cleanly**: it keeps what it read, stays reachable, and lists in
 `unread` why it stopped, so the source is read in part (§2, Failing), as it is
@@ -129,15 +148,6 @@ attributed repositories first, every run, then `topic:wind-energy`'s in
 repository-id order from alternating ends, week by week. A repository updated
 while the search is being paged can move onto a page already read; the next
 run reads it.
-
-Nothing GitHub is asked is conditional yet. GitHub does not count a `304`, and
-an unchanged README or release answers one to a conditional request. With
-validators kept for every README and release, a third consecutive full read
-cost 313 counted requests rather than 795, in much the same time (241 s against
-248): a `304` still takes its turn. A `404` carries no validator, so the 307
-answers that said "no release" or "no README" count every run. Validators kept
-between runs are #29's, and the adapter does not ask for them yet. They are
-the next step when the hour runs short: they would save requests, not time.
 
 ---
 
@@ -167,7 +177,10 @@ you do — `run_adapter` always calls it, including on failure.
 
 Yields `RawObservation`s. **Verbatim.** No cleaning, no interpretation, no
 mapping. What you yield here is what `data/fixtures/<source>/raw/<id>.json` holds.
-Yield everything the configured routes list, every run (§1).
+Yield everything the configured routes list, every run (§1). The one
+exception is a body a 304 stood in for: what the memo kept of it takes its
+place, and `map()` must make the same record of either (GitHub's README and
+release, fixture `gh-15`).
 
 ```python
 class RawObservation(BaseModel):
@@ -272,7 +285,8 @@ Keep a memo to what a 304 needs, because the file is committed every week.
 | Zenodo listings and records | none on listings, compressed or not; a record's `ETag` is never answered with 304 | no |
 | Crossref, OSTI, iea-wind.org pages | none, compressed or not | no |
 | DOI resolution (`harvest.doi`) | DataCite's `ETag` | **never**: the resolver reads a 304 as "did not resolve", so it keeps nothing |
-| GitHub API | `ETag` and `Last-Modified`; a 304 costs no rate limit | not yet: after #30 and #44, a repository may be served only if every request about it answers 304 and its routes are already recorded |
+| GitHub READMEs and release lists | a strong `ETag` on every 200, and a 304 costs an authenticated request no rate limit; a 404 has no validator | **yes** (#67). The README's memo is its blob SHA, whether it has text and what its badge resolved to (none is kept for a badge that did not resolve, so it is tried again); the release list's (`/releases?per_page=1`, asked instead of `/releases/latest`, which answers a repository with no release with a 404) is the newest release on it and the latest release's tag, date and page. A repository whose README and release list both answer 304 is built from the memos, and served (`not_modified`) only if its key has not moved and its routes are recorded; otherwise it is yielded. Fixture `gh-15` |
+| GitHub listings, `/releases/latest`, a repository named by path | as above | no: a listing's repository objects move with every push, and `/releases/latest` is asked only when the release list moved |
 
 **Metadata and links only. The catalogue never mirrors a file.** If you are
 writing bytes from a resource URL to disk, stop.
