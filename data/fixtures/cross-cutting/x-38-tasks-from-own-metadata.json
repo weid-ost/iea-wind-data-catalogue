@@ -33,7 +33,7 @@
       },
       {
         "key": "claims",
-        "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273318\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17273318\"}]"
+        "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273318\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-10-26T10:09:06Z\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17273318\"}]"
       },
       {
         "key": "doi",
@@ -170,7 +170,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273318\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17273318\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273318\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-10-26T10:09:06Z\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17273318\"}]"
         },
         {
           "key": "doi",
@@ -306,7 +306,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/2.1.3576.5768\"}]"
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/2.1.3576.5768\"}]"
         },
         {
           "key": "doi",
@@ -413,7 +413,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 46\",\"provenance\":\"pattern\",\"task\":\"task-46\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-4521-2026\"},{\"basis\":\"none\",\"label\":\"Found by the Crossref search wind-energy-science-iea-wind, which no longer counts\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-4521-2026\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 46\",\"provenance\":\"pattern\",\"task\":\"task-46\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-4521-2026\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-12-14T22:43:21Z\",\"label\":\"Found by the Crossref search wind-energy-science-iea-wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:wind-energy-science-iea-wind\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-4521-2026\"}]"
         },
         {
           "key": "doi",
@@ -528,7 +528,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Its publisher names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20211172\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20211172\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its publisher names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20211172\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-14T09:53:19Z\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20211172\"}]"
         },
         {
           "key": "doi",
@@ -643,7 +643,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://github.com/example-lab/wind-metadata-tools\"},{\"basis\":\"direct\",\"label\":\"Tagged iea-task-43 on GitHub\",\"provenance\":\"api\",\"url\":\"https://github.com/topics/iea-task-43\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://github.com/example-lab/wind-metadata-tools\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T06:00:00Z\",\"label\":\"Tagged iea-task-43 on GitHub\",\"provenance\":\"api\",\"route\":\"topic:iea-task-43\",\"system\":\"github\",\"url\":\"https://github.com/topics/iea-task-43\"}]"
         },
         {
           "key": "first_seen",
@@ -760,7 +760,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 25\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://www.osti.gov/biblio/1891471\"},{\"basis\":\"direct\",\"label\":\"Found by the OSTI search (title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/1891471\"}]"
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 25\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://www.osti.gov/biblio/1891471\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T06:00:00Z\",\"label\":\"Found by the OSTI search (title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1891471\"}]"
         },
         {
           "key": "first_seen",

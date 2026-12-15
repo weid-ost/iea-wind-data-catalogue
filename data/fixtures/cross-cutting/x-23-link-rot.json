@@ -26,7 +26,7 @@
       },
       {
         "key": "claims",
-        "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 11 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-11\"}]"
+        "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:14:00Z\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 11 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-11\"}]"
       },
       {
         "key": "doi",
@@ -159,7 +159,7 @@
         },
         {
           "key": "claims",
-          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 11 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-11\"}]"
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:14:00Z\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 11 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-11\"}]"
         },
         {
           "key": "doi",

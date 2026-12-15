@@ -323,7 +323,7 @@ is [[correct-a-record]].
     { "key": "access_status", "value": "open" },                // derived, strongest evidence first (§4.6)
     { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },   // the version DOIs; the page's Version DOIs
     { "key": "authors", "value": "[{\"affiliation\":\"Technical University of Denmark\",…}]" },
-    { "key": "claims", "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 49\",…}]" },   // what places it, each with a link (#59)
+    { "key": "claims", "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-01T23:28:59Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 49\",…}]" },   // what places it, each with a link (#59)
     { "key": "curator_notes", "value": "[{\"added_at\":\"2026-08-28T09:00:00Z\",\"field\":\"license_id\",…}]" },
     { "key": "doi", "value": "10.5072/zenodo.1234566" },
     { "key": "first_seen", "value": "2026-08-24T03:11:07Z" },   // our clock, first event

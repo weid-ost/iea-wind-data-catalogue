@@ -907,7 +907,7 @@ run in which nothing changed produces no diff in `data/records/`.
     { "key": "access_basis", "value": "Stated by Zenodo, the repository that holds the work." },
     { "key": "access_status", "value": "open" },                   // derived (§7, "Access")
     { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },       // its version DOIs (#52)
-    { "key": "claims", "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 49\",\"provenance\":\"curator\",\"task\":\"task-49\",\"url\":\"https://github.com/weid-ost/iea-wind-data-catalogue/blob/main/data/annotations/doi-10-5072-zenodo-1234566.yaml\"}]" },   // what places it (#59)
+    { "key": "claims", "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-01T23:28:59Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 49\",\"provenance\":\"curator\",\"task\":\"task-49\",\"url\":\"https://github.com/weid-ost/iea-wind-data-catalogue/blob/main/data/annotations/doi-10-5072-zenodo-1234566.yaml\"}]" },   // what places it (#59)
     { "key": "authors", "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Müller, Søren Ø.\",\"orcid\":\"0000-0002-1825-0097\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Okafor, Chidi\",\"orcid\":\"0000-0001-5109-3700\"}]" },
     { "key": "curator_notes", "value": "[{\"added_at\":\"2026-08-28T09:00:00Z\",\"field\":\"license_id\",\"note\":\"OST note: the licence stated at source appears incorrect; see the LICENCE file in the archive.\"}]" },
     { "key": "doi", "value": "10.5072/zenodo.1234566" },
@@ -1018,6 +1018,9 @@ the log already holds:
 | `task` | the Task it supports, when it supports one |
 | `provenance` | `api` (a source stated it: a community's membership, a search's match, a Task page's listing), `pattern` (the catalogue matched it in the work's own metadata), `curator` |
 | `basis` | the inclusion limb it counts towards: `direct`, `cites`, `cited-by`; or `none` for a generic or retired route |
+| `route`, `system` | on a claim a discovery route made: the route as the log records it (`topic:wind-energy`) and the source that reported it, since two sources can run the same query and only one may have retired it (#39) |
+| `first_seen` | on a route's claim: when that source first reported the route for this work (`resolve()`'s `route_first_seen`) |
+| `discounted` | on a route that does not count: `generic` (`sources.yaml -> generic_routes`) or `retired` (`retired_routes`) |
 
 They come from: **each route** each source recorded (judged per source, so a
 retired route is a claim with basis `none`; a renamed org's former login, its
@@ -1401,6 +1404,16 @@ Per-record rendering notes:
   parameters are `task`, `kind`, `type`, `year`, `licence`, `source`,
   `institution`, `availability`, `q` and `page`, and `kind` and `type` filter
   as one (a record matches when either is checked). There is no search index.
+* `/not-included/` (#39, linked from About) lists every record `allEntries()`
+  holds and `catalogue()` does not: each with its routes (a route claim's
+  label, linked to its `url`, with its `first_seen`) and its reason, by rule
+  (`generic-route` or `retired-route`, from the claims' `discounted`), by a
+  curator (`suppressed_reason`, verbatim) or by a merge (the record listed
+  instead). The same search island filters it on its own facets, `reason` and
+  `route`. Its yield table counts, per route, the records found, listed and not
+  listed; a record several routes found counts under each, and the last row
+  counts every record once, which is the catalogue's own total. Each unlisted
+  record's page links to it. Fixture `r-16`.
 * `/dev/components` is `noindex`.
 
 ---

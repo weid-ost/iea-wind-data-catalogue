@@ -269,12 +269,56 @@ class TestARenamedOrgKeepsItsTasks:
             "label": "In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation)",
             "url": "https://github.com/iea-wind-digitalisation",
             "task": "task-43", "provenance": "api", "basis": "direct",
+            "route": "org:IEA-Task-43", "system": "github", "first_seen": "2026-01-01T00:00:00Z",
         }
 
     def test_the_org_under_its_new_login_claims_its_own_task(self, tmp_path: Path) -> None:
         [claim] = self.claims(tmp_path, "iea-wind-digitalisation", "org:iea-wind-digitalisation")
         assert claim["task"] == "task-66"
         assert claim["url"] == "https://github.com/iea-wind-digitalisation"
+
+
+class TestARouteClaimSaysWhichRouteAndSinceWhen:
+    """#39: the Not included page lists each record's routes, with the date each
+    first found it, and says why a route does not count (fixtures x-13, x-29)."""
+
+    def test_a_generic_route_is_discounted_as_generic(self, tmp_path: Path) -> None:
+        key = "github|someone/wind-game"
+        for day, sha in (("01", "k1"), ("08", "k2")):
+            record_scrape(key, "github", "someone/wind-game", sha, {"title": "A wind farm game"},
+                          discovered_via=["topic:wind-energy"], events_dir=tmp_path,
+                          observed_at=f"2026-01-{day}T00:00:00Z")
+        [claim] = collect(key, resolve(key, events_dir=tmp_path), generic={"topic:wind-energy"})
+        assert claim["basis"] == "none"
+        assert (claim["route"], claim["system"]) == ("topic:wind-energy", "github")
+        assert claim["first_seen"] == "2026-01-01T00:00:00Z"
+        assert claim["discounted"] == "generic"
+
+    def test_each_source_dates_its_own_route_and_only_the_retired_one_is_discounted(
+        self, tmp_path: Path
+    ) -> None:
+        key = "10.5072/osti.1"
+        record_scrape(key, "osti", "1", "k1", {"title": "A report", "doi": key},
+                      discovered_via=['query:"IEA Wind Task"'], events_dir=tmp_path,
+                      observed_at="2026-01-01T00:00:00Z")
+        record_scrape(key, "datacite", key, "k2", {"title": "A report", "doi": key},
+                      discovered_via=['query:"IEA Wind Task"'], events_dir=tmp_path,
+                      observed_at="2026-02-01T00:00:00Z")
+        claims = collect(key, resolve(key, events_dir=tmp_path),
+                         retired={"osti": {'query:"IEA Wind Task"'}})
+        by_system = {claim["system"]: claim for claim in claims}
+        assert by_system["osti"]["first_seen"] == "2026-01-01T00:00:00Z"
+        assert by_system["osti"]["discounted"] == "retired"
+        assert by_system["datacite"]["first_seen"] == "2026-02-01T00:00:00Z"
+        assert "discounted" not in by_system["datacite"]
+
+    def test_a_claim_no_route_made_names_no_route(self, tmp_path: Path) -> None:
+        key = "10.5072/zenodo.2"
+        record_scrape(key, "datacite", key, "k1", {"title": "IEA Wind Task 43 data", "doi": key},
+                      discovered_via=["query:x"], events_dir=tmp_path,
+                      observed_at="2026-01-01T00:00:00Z")
+        [title] = [c for c in collect(key, resolve(key, events_dir=tmp_path)) if c.get("task")]
+        assert not {"route", "system", "first_seen", "discounted"} & set(title)
 
 
 class TestTheEvidenceIsRenderedFromTheClaims:
