@@ -86,10 +86,13 @@ class FakeClient:
         self.urls: list[str] = []
         #: Whether each request was allowed to be conditional (#29).
         self.conditional: list[bool] = []
+        self.headers: list[dict] = []
 
-    def get(self, url: str, conditional: bool = True, **_: object) -> FetchResult:
+    def get(self, url: str, conditional: bool = True, headers: dict | None = None,
+            **_: object) -> FetchResult:
         self.urls.append(url)
         self.conditional.append(conditional)
+        self.headers.append(dict(headers or {}))
         if not self.responses:
             return FetchResult(url=url, status_code=200, changed=True, text='{"data": []}')
         result = self.responses.pop(0)
@@ -878,6 +881,15 @@ class TestUnchangedPages:
         list(adapter.harvest())
         assert list(adapter.fetch_state.kept) == [adapter.client.urls[1]]
 
+    def test_every_listing_page_is_asked_uncompressed(self) -> None:
+        """DataCite sends no ETag on a gzipped page, so it could never answer 304."""
+        adapter = adapter_with([unchanged(yielded=[DC01]), listing("dc-01-canonical")],
+                               queries=["a", "b"])
+        adapter.client.responses.insert(1, unchanged(deduped=["10.5072/not-seen"]))
+        list(adapter.harvest())
+        assert adapter.client.conditional == [True, True, False]
+        assert all(sent == {"Accept-Encoding": "identity"} for sent in adapter.client.headers)
+
     def test_pages_are_sorted_by_doi_unless_sources_yaml_says_otherwise(self) -> None:
         """-updated is not a total order: tied records swap places between requests."""
         adapter = adapter_with([], sort=None)
@@ -889,7 +901,8 @@ class FakeDataCite:
     """api.datacite.org behind ``httpx.HTTPTransport``: one page per query, with a weak ETag.
 
     The ETag is a hash of the body, as DataCite's is, and ``If-None-Match``
-    with it gets a 304. ``answered`` is the status of every listing request.
+    with it gets a 304. As on the live API (2026-12-15), a page sent
+    compressed has no ETag. ``answered`` is the status of every listing request.
     """
 
     def __init__(self, monkeypatch: pytest.MonkeyPatch, pages: dict[str, list[str]]) -> None:
@@ -908,6 +921,10 @@ class FakeDataCite:
         fixture_ids = self.pages.get(request.url.params.get("query", ""), self.pages.get("*", []))
         data = [raw_payload(fixture_by_id(fid)) for fid in fixture_ids]
         body = json.dumps({"data": data, "meta": {"total": len(data), "totalPages": 1}}).encode()
+        if "gzip" in request.headers.get("accept-encoding", ""):
+            self.answered.append(200)
+            return httpx.Response(200, headers={"Cache-Control": "no-cache"}, content=body,
+                                  request=request)
         etag = f'W/"{hashlib.md5(body).hexdigest()}"'
         if request.headers.get("if-none-match") == etag:
             self.answered.append(304)

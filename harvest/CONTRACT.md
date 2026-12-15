@@ -217,9 +217,9 @@ Keep a memo to what a 304 needs, because the file is committed every week.
 
 | Call site | Validators upstream sends (checked 15 December 2026) | Conditional? |
 |---|---|---|
-| DataCite listing pages | a weak `ETag`, honoured | **yes**. The memo lists the DOIs the page yielded, those it left to an earlier query or row, and those it withheld as not findable, and whether it was the last page. Sorted `name` (DOI order) so the same request returns the same page: sorted `-updated`, tied records swapped places and three identical requests had three ETags |
-| Zenodo listings and records | none on listings; a record's `ETag` is never answered with 304 | no |
-| Crossref, OSTI, iea-wind.org pages | none | no |
+| DataCite listing pages | a weak `ETag`, honoured, but only on an uncompressed page: a gzipped one has none | **yes**, asked with `Accept-Encoding: identity` (a changed page of 100 is 383 KB rather than 56 KB; an unchanged one is a 304 with no body). The memo lists the DOIs the page yielded, those it left to an earlier query or row, and those it withheld as not findable, and whether it was the last page. Sorted `name` (DOI order) so the same request returns the same page: sorted `-updated`, tied records swapped places and three identical requests had three ETags |
+| Zenodo listings and records | none on listings, compressed or not; a record's `ETag` is never answered with 304 | no |
+| Crossref, OSTI, iea-wind.org pages | none, compressed or not | no |
 | DOI resolution (`harvest.doi`) | DataCite's `ETag` | **never**: the resolver reads a 304 as "did not resolve", so it keeps nothing |
 | GitHub API | `ETag` and `Last-Modified`; a 304 costs no rate limit | not yet: after #30 and #44, a repository may be served only if every request about it answers 304 and its routes are already recorded |
 

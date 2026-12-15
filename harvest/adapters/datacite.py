@@ -28,14 +28,16 @@ Why the pages are sorted by DOI (``sort=name``)
     same page and answers 304.
 
 Pages that answer 304 (#29)
-    DataCite sends a weak ``ETag`` on every listing page and honours
-    ``If-None-Match``. A page the last committed run kept is asked
-    conditionally, and a 304 is served from what that run kept with the
-    validator: the DOIs the page yielded, the ones it left to an earlier query
-    or row, and the ones it withheld as not findable. The yielded ones count as
-    seen and unchanged. If a DOI the page left to an earlier query has not been
-    seen this run, the page would now yield it, under a route not yet recorded
-    for it (``x-30``), so the page is read again in full.
+    DataCite sends a weak ``ETag`` on a listing page, and honours
+    ``If-None-Match``, only when the page is not compressed, so listing pages
+    are asked with ``Accept-Encoding: identity``. A page the last committed run
+    kept is asked conditionally, and a 304 is served from what that run kept
+    with the validator: the DOIs the page yielded, the ones it left to an
+    earlier query or row, and the ones it withheld as not findable. The
+    yielded ones count as seen and unchanged. If a DOI the page left to an
+    earlier query has not been seen this run, the page would now yield it,
+    under a route not yet recorded for it (``x-30``), so the page is read again
+    in full.
 
 Source key (ADR-0026)
     ``attributes.updated`` — DataCite bumps it when a client pushes metadata,
@@ -125,6 +127,13 @@ MAX_LISTING_RECORDS = 10_000
 #: DOI order: total, so a page is the same page on every request (module
 #: docstring, "Why the pages are sorted by DOI").
 DEFAULT_SORT = "name"
+
+#: DataCite sends an ``ETag`` only on an uncompressed response: asked with
+#: ``Accept-Encoding: gzip`` a page has none, so it can never answer 304
+#: (checked 2026-12-15). Listing pages are therefore asked uncompressed (#29):
+#: a changed page of 100 records is 383 KB instead of 56 KB, and an unchanged
+#: one is a 304 with no body.
+LISTING_HEADERS = {"Accept-Encoding": "identity"}
 
 #: ``types.resourceTypeGeneral`` (lowercased) -> ``source.resource_kind``.
 #: ``None`` means "the general type says nothing useful; try the free text".
@@ -340,12 +349,12 @@ class DataCiteAdapter(Adapter):
             listed: set[str] = set()
             for page in range(1, MAX_LISTING_RECORDS // page_size + 2):
                 url = first_page if page == 1 else f"{first_page}&{urlencode([('page[number]', page)])}"
-                result = self._client().get(url)
+                result = self._client().get(url, headers=LISTING_HEADERS)
                 unchanged = result.ok and result.status_code == 304
                 memo = self._unchanged_page(result, seen) if unchanged else None
                 if memo is None:
                     if unchanged:  # but not servable: read it after all
-                        result = self._client().get(url, conditional=False)
+                        result = self._client().get(url, conditional=False, headers=LISTING_HEADERS)
                     document = self._document(result, errors)
                     if document is None:
                         break
