@@ -29,11 +29,59 @@
   "proposals": [
     {
       "automatic": false,
+      "confidence": 1.0,
+      "evidence": "title similarity 1.00 with the same first author (schlipf) and year (2018); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.1088/1742-6596/1102/1/012010",
+      "secondary": "10.18419/opus-19150"
+    },
+    {
+      "automatic": false,
+      "confidence": 0.9027,
+      "evidence": "title similarity 0.90 with the same first author (barber) and year (2020); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.1088/1742-6596/1618/6/062013",
+      "secondary": "10.5281/zenodo.4094623"
+    },
+    {
+      "automatic": false,
+      "confidence": 1.0,
+      "evidence": "title similarity 1.00 with the same first author (barber) and year (2020); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.1088/1742-6596/1618/6/062013",
+      "secondary": "10.5281/zenodo.4094631"
+    },
+    {
+      "automatic": false,
+      "confidence": 1.0,
+      "evidence": "title similarity 1.00 with the same first author (mahfouz) and year (2021); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.1088/1742-6596/2018/1/012024",
+      "secondary": "10.18419/opus-19167"
+    },
+    {
+      "automatic": false,
+      "confidence": 1.0,
+      "evidence": "title similarity 1.00 with the same first author (robertson) and year (2014); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.1115/omae2014-24040",
+      "secondary": "10.13140/2.1.2822.9121"
+    },
+    {
+      "automatic": false,
       "confidence": 0.9935,
       "evidence": "title similarity 0.99 with the same first author (honing) and year (2026); no shared DOI — REVIEW REQUIRED",
       "kind": "fuzzy-title",
       "primary": "10.24406/publica-8751",
       "secondary": "10.5194/wes-11-1531-2026"
+    },
+    {
+      "automatic": false,
+      "confidence": 0.9455,
+      "evidence": "title similarity 0.95 with the same first author (mcwilliam) and year (2021); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.2514/6.2021-1412",
+      "secondary": "osti|1769876"
     },
     {
       "automatic": false,
@@ -50,6 +98,30 @@
       "kind": "fuzzy-title",
       "primary": "10.5194/wes-11-4521-2026",
       "secondary": "10.5281/zenodo.22810000"
+    },
+    {
+      "automatic": false,
+      "confidence": 0.9085,
+      "evidence": "title similarity 0.91 with the same first author (rybchuk) and year (2026); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.5194/wes-2026-77",
+      "secondary": "10.5194/wes-2026-77-supplement"
+    },
+    {
+      "automatic": false,
+      "confidence": 0.9149,
+      "evidence": "title similarity 0.91 with the same first author (rybchuk) and year (2026); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.5194/wes-2026-77",
+      "secondary": "10.5281/zenodo.19686020"
+    },
+    {
+      "automatic": false,
+      "confidence": 0.9481,
+      "evidence": "title similarity 0.95 with the same first author (rybchuk) and year (2026); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.5194/wes-2026-77-supplement",
+      "secondary": "10.5281/zenodo.19686020"
     },
     {
       "automatic": false,
