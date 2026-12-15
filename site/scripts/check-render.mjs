@@ -410,8 +410,10 @@ for (const pkg of recordFiles.map((path) => JSON.parse(read(path)))) {
     if (shown !== 1) {
       fail(`record/${pkg.name}/: the version DOI ${version} appears ${shown} times on the page, not once (#52)`);
     }
-    // Another repository's version pair (DTU Data's `.v1`) may still be a merged-away
-    // record of its own (ADR-0042); a Zenodo version never is.
+    // Another repository's version whose concept only dedupe could tell (its own
+    // record names none, and its concept's was not read beside it, x-41) may be a
+    // merged-away record of its own until the migration folds it (ADR-0042, #63);
+    // a Zenodo version never is.
     if (ZENODO_DOI.test(version) && existsSync(join(dist, 'record', slugOf(version)))) {
       fail(`record/${slugOf(version)}/ exists: the version DOI ${version} is ${pkg.name}'s, not a record (#52)`);
     }

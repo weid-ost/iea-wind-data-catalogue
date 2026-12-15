@@ -562,6 +562,49 @@ class TestIea19ConceptAndVersion:
         assert raw.payload["iea_task"] == ["task-49"]
 
 
+class TestAnotherRepositorysVersionPair:
+    """#63, iea-19's pages citing 4TU.ResearchData's dataset and its .v1 (dc-11).
+
+    The dataset's record states ``IsVersionOf`` its own .v1, and the .v1's
+    record states nothing: the .v1 is folded into the dataset because the
+    dataset's record, cited beside it, names it.
+    """
+
+    T43, T49 = TestIea19ConceptAndVersion.T43, TestIea19ConceptAndVersion.T49
+    DATASET = "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1"
+    VERSION = f"{DATASET}.v1"
+
+    def harvest(self) -> list[RawObservation]:
+        datacite_raw = config.fixtures_dir() / "datacite" / "raw"
+        records = {
+            self.DATASET: {"data": json.loads(
+                (datacite_raw / "dc-11-version-named-by-its-concept.json").read_text("utf-8"))},
+            self.VERSION: {"data": json.loads(
+                (datacite_raw / "dc-11-version-named-by-its-concept-v1.json").read_text("utf-8"))},
+        }
+        fixture = TestIea19ConceptAndVersion.fixture
+        pages = {
+            self.T43: (FIXTURES / fixture["pages"][0]).read_text("utf-8").replace(
+                TestIea19ConceptAndVersion.CONCEPT, self.DATASET),
+            self.T49: (FIXTURES / fixture["pages"][1]).read_text("utf-8").replace(
+                TestIea19ConceptAndVersion.VERSION, self.VERSION),
+        }
+        adapter = adapter_for(
+            PageServer(pages), Resolver(datacite=records),
+            task_pages=[{"iea_task": "task-43", "url": self.T43},
+                        {"iea_task": "task-49", "url": self.T49}],
+        )
+        return list(adapter.harvest())
+
+    def test_the_dataset_and_its_version_are_one_record_on_the_dataset(self) -> None:
+        (raw,) = self.harvest()
+        assert (raw.source_id, raw.payload["doi"]) == (self.DATASET, self.DATASET)
+        assert raw.payload["cited_dois"] == [self.DATASET, self.VERSION]
+        mapped = IeaWindAdapter().map(raw)
+        assert (mapped.identity_key, mapped.source.alias_dois) == (self.DATASET, [self.VERSION])
+        assert sorted(raw.payload["iea_task"]) == ["task-43", "task-49"]
+
+
 # ---------------------------------------------------------------------------
 # iea-07 — a citation with no DOI
 # ---------------------------------------------------------------------------

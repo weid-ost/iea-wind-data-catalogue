@@ -110,9 +110,9 @@ export const relatedIdentifiersOf = (
 
 /**
  * The record's other DOIs: every version DOI observed for it or declared by it
- * (#52). A Zenodo deposit is keyed on its concept DOI, and these are the
- * version DOIs a reader may have cited instead — so they are shown, and
- * searchable, but never a record of their own.
+ * (#52, #63). A deposit is keyed on its concept DOI, and these are the version
+ * DOIs a reader may have cited instead — so they are shown, and searchable, but
+ * never a record of their own.
  */
 export const aliasDoisOf = (pkg: CkanPackage): string[] => jsonExtra<string[]>(pkg, 'alias_dois', []);
 
@@ -186,8 +186,9 @@ export const isSuppressed = (pkg: CkanPackage): boolean => boolExtra(pkg, 'suppr
 
 /**
  * Suppressed by the reconciler: the losing half of a merge (ADR-0042) — a
- * dataset version at DTU Data or Mendeley Data folded into the dataset. A Zenodo
- * version DOI is never one of these: it is one of its concept's `alias_dois`.
+ * preprint under its published version, say. A version DOI whose registry names
+ * its concept is never one of these: it is one of its concept's `alias_dois`
+ * (#52, #63).
  */
 export const isMergedAway = (pkg: CkanPackage): boolean =>
   isSuppressed(pkg) && Boolean(extra(pkg, 'merged_into'));

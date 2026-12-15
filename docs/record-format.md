@@ -230,7 +230,7 @@ Verbatim in content; mapped only in field *names*.
 | `resources` | `list[dict]` | CKAN resource dicts. **Links, never mirrors** |
 | `related_identifiers` | `list[dict]` | **set-valued**; `{relation, identifier, identifier_type}` |
 | `iea_task` | `list[str]` | **set-valued**; group names, when the source states one |
-| `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs (#52): every one observed for it or declared by it (`HasVersion`) |
+| `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs (#52, #63): every one observed for it or declared by it (`HasVersion`, or any version relation to its DOI with a suffix, `.v1` or `.1`), whichever repository minted it |
 | `withdrawn` | `bool` | |
 | `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in |
 
@@ -238,9 +238,9 @@ Verbatim in content; mapped only in field *names*.
 successive scrapes: a field the source stops sending disappears from the
 record, because that is what the source now says. **Except `alias_dois`**, which
 accumulates from every scrape: an older version stays a version of the record
-after Zenodo names a newer one. Each system's accumulated version DOIs then
-compose like any other set-valued field, so their provenance names every system
-that named one, even one whose latest scrape did not.
+after its repository names a newer one. Each system's accumulated version DOIs
+then compose like any other set-valued field, so their provenance names every
+system that named one, even one whose latest scrape did not.
 
 When several systems describe one identity (fixture `x-01`), each system's
 block is replaced independently and the blocks compose by the `precedence`
@@ -271,7 +271,7 @@ changes nothing.
 | `suppressed_reason` | `str` | why, shown on the record page; a curator's `suppressed: true` is refused without one |
 | `pinned` | `bool` | a pinned Tier-3 extraction |
 | `pin_source_key` | `str` | the content hash the pin was made against |
-| `alias_dois` | `list[str]` | **set-valued**; version DOIs that were records before #52, written once by the migration |
+| `alias_dois` | `list[str]` | **set-valued**; version DOIs that were records until the migration folded them, written by it: Zenodo's for #52, every other repository's for #63 |
 
 **Latest local event wins, per field** — except set-valued fields, which union
 across every annotation.

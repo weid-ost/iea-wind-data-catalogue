@@ -124,8 +124,8 @@ def alias_index(records: Mapping[str, Any]) -> dict[str, str]:
     """``{identifier: identity key}`` for every identifier the catalogue answers to.
 
     That is each record's key, the DOI it shows, and its ``alias_dois``: a work
-    citing a Zenodo version DOI has cited the record keyed on its concept just
-    as surely as one citing the concept DOI (ADR-0042 as amended by #52).
+    citing a version DOI has cited the record keyed on its concept just as
+    surely as one citing the concept DOI (ADR-0042 as amended by #52 and #63).
     Suppressed records are included on purpose, for the same reason: a record
     merged into another is the same artifact. A record's own key wins over
     another record's alias, and an alias never displaces a shown DOI.

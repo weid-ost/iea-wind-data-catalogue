@@ -357,12 +357,14 @@ PY
 
 Most of this solves itself: four sources describing one DOI derive one identity
 key and compose into one record with four `source_url`s (fixture `x-01`). So do
-a Zenodo deposit's DOIs: a version DOI is keyed on its concept on the way in, and
-is one of the record's `alias_dois` (#52, fixture `x-35`), so there is no version
-record to merge. What needs a decision is a pair whose identity **keys differ** —
-a Zenodo software record and its GitHub repository, an OSTI deposit of an
-already-published article, a preprint and its published version, a 4TU dataset
-and its `.v1`.
+a deposit's DOIs, whichever repository minted them: a version DOI is keyed on
+its concept on the way in wherever the registry names the concept, and is one of
+the record's `alias_dois` (#52 and #63, fixtures `x-35` and `dc-11`), so there
+is no version record to merge. What needs a decision is a pair whose identity
+**keys differ** — a Zenodo software record and its GitHub repository, an OSTI
+deposit of an already-published article, a preprint and its published version,
+a version whose own record names no concept and whose concept's record the
+harvest did not read beside it (fixture `x-41`).
 
 ```sh
 uv run python -m harvest dedupe            # propose; writes data/state/merge-proposals.json
@@ -371,8 +373,9 @@ make materialize
 ```
 
 **Automatic** merges need an explicit join key — a shared DOI, a DOI badge
-carried as a related identifier, or an `IsPreprintOf` relation. `--apply`
-records each as two `annotated` events with `actor: reconcile`:
+carried as a related identifier, an `IsPreprintOf` relation, or an
+`IsVersionOf` / `HasVersion` one. `--apply` records each as two `annotated`
+events with `actor: reconcile`:
 
 - the **primary** gains the other's `source_urls` and a `local.links` entry, so
   one record carries every way in;
@@ -382,8 +385,24 @@ records each as two `annotated` events with `actor: reconcile`:
   primary's page names it in an "Also catalogued as" row; those rows replace
   the two `local.links` entries on the page.
 
+**Which record is the primary** is one rule's, the same for every merge and
+proposal, whichever side declared the relation (`harvest.dedupe.direction`,
+#63). The first test that tells the two apart decides: the concept beats a
+version (its DOI with a `.v1` or `.1` suffix, then the concept's `alias_dois`,
+then a `HasVersion` / `IsVersionOf` nothing contradicts); the published version
+beats its preprint; a record with a DOI of its own beats a listing of it (a
+source's id, a title hash); the original beats a copy (the record declaring
+itself `IsIdenticalTo`, `IsVariantFormOf` or `IsDerivedFrom` the other).
+Otherwise the keys in order, which is no judgement: a pair whose direction
+only the keys decided is yours to turn round when you confirm it. Which source
+describes a record best (`sources.yaml` precedence) never decides it.
+
 Re-running `--apply` changes nothing; the merge is already in the log. To
 reverse one, append the opposite annotation — never delete the events.
+`dedupe` reports a merge recorded the other way round from the rule's as a
+`dedupe_error` ("already merged the other way round") and leaves it as it is:
+applying the rule's merge on top of it would suppress both records. Whether
+to reverse it is a person's decision; none is in the log today.
 
 **Fuzzy** matches (title + first-author surname + year, no shared DOI, fixture
 `dc-08`) are **proposals only**. They appear in `data/state/merge-proposals.json` and

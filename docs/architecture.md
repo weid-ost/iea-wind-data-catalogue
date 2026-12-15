@@ -147,18 +147,26 @@ The slug depends on the identity key **and nothing else** — never on the title
 — which is what makes record URLs citable across a retitle. Full rules and the
 collision behaviour are in [[record-format]].
 
-**One key per artifact (#52).** Before `identity_key` sees a DOI,
-`harvest.identity.canonical_doi` keys a Zenodo version DOI on its concept DOI,
-from the payload the observation already carries (Zenodo's `conceptdoi`, or
-DataCite's `IsVersionOf`), with no network call. So a deposit found through
+**One key per artifact (#52, #63).** Before `identity_key` sees a DOI,
+`harvest.identity.canonical_doi` keys a version DOI on its concept DOI wherever
+the registry names the concept, whichever repository minted it: Zenodo's
+`conceptdoi`; a DataCite `IsVersionOf` to the version's own DOI less its suffix
+(Mendeley Data's `.1`), or one the concept's record answers with `HasVersion`;
+DTU Data's `IsIdenticalTo`; or, for a version whose own record is silent
+(4TU.ResearchData's `.v1`), the concept's record relating the two. It reads the
+payload the observation already carries and the other registry records the
+adapter already holds, with no network call. So a deposit found through
 Zenodo, a DataCite query, an iea-wind.org page and a README badge is one
 record whichever DOI each of them saw, and the version DOIs are its
 `alias_dois`: a citation of one counts for scope ([[adr-0043-what-belongs-in-the-catalogue]]),
 a search for one finds the record, and the record page lists them as its
-Version DOIs. Dedupe's `version-pair` merge is left for other repositories' version
-pairs ([[adr-0042-the-concept-doi-is-the-record]], as amended), whose two pages
-name each other by DOI: "Listed as" on the one merged away, "Also catalogued
-as" on the one listed.
+Version DOIs. Dedupe's `version-pair` merge is left for a version whose concept
+only dedupe can tell ([[adr-0042-the-concept-doi-is-the-record]], as amended).
+Which record a merge lists is one rule's, `harvest.dedupe.direction`: the
+concept beats a version, the published version its preprint, the publishing
+site a listing of it, the original a copy, and only then the key. The two
+pages of a merge name each other by DOI: "Listed as" on the one merged away,
+"Also catalogued as" on the one listed.
 
 ---
 

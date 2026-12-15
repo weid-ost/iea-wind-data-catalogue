@@ -97,8 +97,8 @@ ExtractionMethod = Literal["api", "pattern", "llm", "curator"]
 #: Fields whose values are sets. Collisions on these UNION rather than displace.
 #: ``iea_task`` is the one ADR-0038 names explicitly; the rest follow the same
 #: logic (an artifact reached from four sources has four source URLs, x-01).
-#: ``alias_dois`` is the record's other DOIs, a Zenodo concept's versions (ADR-0042
-#: as amended by #52): every source that observed one adds it.
+#: ``alias_dois`` is the record's other DOIs, a concept's versions (ADR-0042 as
+#: amended by #52 and #63): every source that observed one adds it.
 SET_VALUED_FIELDS: frozenset[str] = frozenset(
     {
         "iea_task",
@@ -370,8 +370,8 @@ class SourceNamespace(BaseModel):
     keywords: list[str] = Field(default_factory=list)
     resources: list[dict] = Field(default_factory=list)  # links only, never mirrors
     related_identifiers: list[dict] = Field(default_factory=list)
-    #: The record's other DOIs: the Zenodo version DOIs this observation names
-    #: for a record keyed on their concept DOI (harvest.identity.canonical_doi).
+    #: The record's other DOIs: the version DOIs this observation names for a
+    #: record keyed on their concept DOI (harvest.identity.canonical_doi).
     #: Set-valued, and accumulated from every scrape, because a version DOI does
     #: not stop being one when a newer version is released. Absent, not empty,
     #: when the observation names none, so a scrape that says nothing about
@@ -522,9 +522,9 @@ LOCAL_CURATOR_FIELDS: frozenset[str] = frozenset(
 )
 
 #: Fields the reconciler writes into ``local.*`` on a merge, and ``alias_dois``,
-#: which the one-off migration of #52 wrote: the version DOIs it folded into
-#: their concepts, and those the logs already named. Not curator-settable by
-#: hand: a merge is a decision the reconciler records, with its evidence.
+#: which the migration wrote (#52, #63): the version DOIs it folded into their
+#: concepts, and those the logs already named. Not curator-settable by hand: a
+#: merge is a decision the reconciler records, with its evidence.
 LOCAL_RECONCILER_FIELDS: frozenset[str] = frozenset({"merged_into", "merged_from", "alias_dois"})
 
 
@@ -574,6 +574,13 @@ class RawObservation(BaseModel):
     #: Throwing this away is what left 56 records with no recoverable reason for
     #: being in an IEA Wind catalogue, including several that plainly belonged.
     discovered_via: list[str] = Field(default_factory=list)
+    #: The registry records of the other DOIs ``harvest()`` folded into this
+    #: observation, by DOI, each verbatim: the versions a listing named beside
+    #: the record (#63). ``map()`` reads them with ``payload``, through
+    #: :func:`harvest.identity.canonical_doi`, so a version only its own record
+    #: ties to the record is still one of the record's ``alias_dois``: Mendeley
+    #: Data's and DTU Data's concepts name no version. Only DataCite folds.
+    folded: dict[str, dict[str, Any]] = Field(default_factory=dict)
 
 
 class MappedObservation(BaseModel):
