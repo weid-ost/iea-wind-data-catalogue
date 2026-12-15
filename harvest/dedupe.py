@@ -324,17 +324,6 @@ def _identifier_targets(item: Mapping[str, Any]) -> set[str]:
     return targets
 
 
-def _index_by_alias(records: Mapping[str, ResolvedRecord]) -> dict[str, str]:
-    """``{alias -> identity key}`` for every DOI and lowercased key in the log."""
-    index: dict[str, str] = {}
-    for key, record in records.items():
-        index.setdefault(key, key)
-        index.setdefault(key.lower(), key)
-        for doi in _dois(record):
-            index.setdefault(doi, key)
-    return index
-
-
 # ---------------------------------------------------------------------------
 # Which one is the primary
 # ---------------------------------------------------------------------------
@@ -357,8 +346,13 @@ class Direction:
 
 
 def _names(record: ResolvedRecord) -> set[str]:
-    """Every identifier another record's statement could point at this one by."""
-    return {record.identity_key, record.identity_key.lower(), *_dois(record)}
+    """Every identifier another record's statement could point at this one by.
+
+    Its key, its DOI and its ``alias_dois``, as :func:`harvest.inclusion.alias_index`
+    reads them: a statement about a version DOI is about the record that holds it (HM-10).
+    """
+    aliases = {normalise_doi(doi) for doi in record.effective.get("alias_dois") or []} - {None}
+    return {record.identity_key, record.identity_key.lower(), *_dois(record), *aliases}
 
 
 def _declares(record: ResolvedRecord, relations: frozenset[str], other: ResolvedRecord) -> bool:
@@ -499,7 +493,11 @@ def _relation_candidates(records: Mapping[str, ResolvedRecord]) -> list[MergeCan
     is sameness, so the two stay two records. The relation only joins the
     two: which is the primary is :func:`direction`'s to say.
     """
-    alias = _index_by_alias(records)
+    # One rule maps an identifier to its record, the inclusion rule's: each
+    # record's key, its DOI and its alias_dois (HM-10).
+    from harvest.inclusion import alias_index
+
+    alias = alias_index(records)
     candidates: list[MergeCandidate] = []
 
     for key, record in sorted(records.items()):
@@ -514,7 +512,7 @@ def _relation_candidates(records: Mapping[str, ResolvedRecord]) -> list[MergeCan
             else:
                 continue
             for target in sorted(_identifier_targets(item)):
-                other = alias.get(target)
+                other = alias.get(target.lower())
                 if not other or other == key:
                     continue
                 way = direction(record, records[other])

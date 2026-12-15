@@ -1350,7 +1350,10 @@ two `annotated` events with `actor: "reconcile"` — the primary gains the other
 `source_urls` and a `local.links` entry, the secondary gains
 `local.suppressed: true`. **Nothing is deleted and no identity key is
 rewritten.** Automatic kinds need an explicit join key (`shared-doi`,
-`related-identifier`, `preprint-pair`, `version-pair`); the fuzzy kind
+`related-identifier`, `preprint-pair`, `version-pair`), and a relation's
+target is found by the inclusion rule's index (`inclusion.alias_index`: each
+record's key, its DOI and its `alias_dois`), so a statement about a version
+DOI is about the record that holds it (HM-10); the fuzzy kind
 (`fuzzy-title`, `dc-08`) is **proposed only**, into
 `data/state/merge-proposals.json` and the run report, and `--apply` will not
 touch it. A version whose registry names its concept never reaches dedupe: it

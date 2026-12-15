@@ -186,6 +186,22 @@ class TestDetection:
         assert find_candidates(load_resolved(events_dir)) == []
 
 
+    def test_a_preprint_of_a_version_doi_joins_the_record_that_holds_it(self, events_dir: Path) -> None:
+        """HM-10: one rule says which record an identifier points at.
+
+        The version DOI is in the concept record's alias_dois; inclusion counted
+        a citation of it towards the concept, but dedupe's own index did not
+        hold aliases, so the preprint was never joined to the published work.
+        """
+        doi_record(events_dir, "10.5281/zenodo.15623844", system="zenodo",
+                   title="AWAKEN benchmark inputs",
+                   alias_dois=["10.5281/zenodo.15623845"])
+        doi_record(events_dir, "10.5072/preprint.1",
+                   title="AWAKEN benchmark inputs (preprint)",
+                   related_identifiers=related("IsPreprintOf", "10.5281/zenodo.15623845"))
+        [pair] = [c for c in find_candidates(load_resolved(events_dir)) if c.kind == "preprint-pair"]
+        assert (pair.primary, pair.secondary) == ("10.5281/zenodo.15623844", "10.5072/preprint.1")
+
     @pytest.mark.parametrize("relation", ["IsDerivedFrom", "IsCompiledBy", "Compiles"])
     def test_a_derived_work_is_its_own_record(self, repo: Path, events_dir: Path, relation: str) -> None:
         """HM-3: res-asset-kpi IsDerivedFrom three GitHub repositories.
