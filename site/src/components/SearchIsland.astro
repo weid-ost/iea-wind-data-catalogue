@@ -101,7 +101,7 @@ const shown = rows.length;
       <div class="search__facets">
         <div class="search__facets-head">
           <h2 class="section-label">Filter</h2>
-          <button class="search__clear" type="reset" data-search-clear>Clear all</button>
+          <Button variant="link" type="reset" data-search-clear>Clear all</Button>
         </div>
         {facets.map((facet) => (
           <FacetGroup name={facet.name} legend={facet.legend} values={facet.values} />
@@ -465,21 +465,6 @@ const shown = rows.length;
     margin-bottom: var(--space-2);
   }
 
-  .search__clear {
-    min-height: var(--space-6);
-    padding: 0 var(--space-2);
-    border: 0;
-    background: transparent;
-    color: var(--text-link);
-    font: inherit;
-    font-size: var(--font-size-small);
-    cursor: pointer;
-  }
-
-  .search__clear:hover {
-    color: var(--action-hover);
-    text-decoration: underline;
-  }
 
   .search__count {
     margin-bottom: var(--space-4);

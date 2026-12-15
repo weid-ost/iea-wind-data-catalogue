@@ -12,6 +12,7 @@
  * counts; before that it shows the build-time count, which is honest.
  */
 import type { FacetValue } from '../lib/facets';
+import Button from './Button.astro';
 
 interface Props {
   name: string;
@@ -48,9 +49,9 @@ const listId = `facet-list-${name}`;
       // the script below runs: with no JS every value is listed and there is
       // nothing to toggle. The legend is in the accessible name ("Show all IEA
       // Wind Task") because several facets have the same button.
-      <button
+      <Button
+        variant="link"
         class="facet__toggle"
-        type="button"
         aria-controls={listId}
         aria-expanded="true"
         data-facet-toggle
@@ -59,7 +60,7 @@ const listId = `facet-list-${name}`;
         <span data-facet-toggle-label>Most popular</span>
         <span class="visually-hidden"> {legend}</span>
         <span class="icon facet__icon" aria-hidden="true" data-icon="▴"></span>
-      </button>
+      </Button>
     )}
     <fieldset class="facet" data-facet={name}>
       <legend class="facet__legend">{legend}</legend>
@@ -198,34 +199,12 @@ const listId = `facet-list-${name}`;
     font-variant-numeric: tabular-nums;
   }
 
-  /* The toggle reads as a link, like "Clear all" above it, but it is a real
-     <button>. */
-  .facet__toggle {
+  /* The toggle is the shared Button (variant="link"); only its place in the
+     grid is set here: the second column of the legend's row. */
+  facet-group > :global(.facet__toggle) {
     grid-row: 1;
     grid-column: 2;
     align-self: start;
     z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    min-height: var(--space-6);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--text-link);
-    font: inherit;
-    font-size: var(--font-size-small);
-    line-height: var(--font-line-height-tight);
-    cursor: pointer;
-  }
-
-  /* display above would otherwise defeat the [hidden] the no-JS markup relies on. */
-  .facet__toggle[hidden] {
-    display: none;
-  }
-
-  .facet__toggle:hover {
-    color: var(--action-hover);
-    text-decoration: underline;
   }
 </style>

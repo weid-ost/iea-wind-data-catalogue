@@ -138,6 +138,21 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       </div>
 
       <div class="case">
+        <h3>Button — link</h3>
+        <p class="secondary prose">
+          A button that reads as a link: "Clear all", a facet's "Show all".
+          No box and no padding, so it aligns flush with the text around it.
+        </p>
+        <div class="row">
+          <Button variant="link">Default</Button>
+          <Button variant="link" class="is-hover">Hover</Button>
+          <Button variant="link" class="is-active">Active</Button>
+          <Button variant="link" class="is-focus">Focus</Button>
+          <Button variant="link" disabled>Disabled</Button>
+        </div>
+      </div>
+
+      <div class="case">
         <h3>Link</h3>
         <p>
           A <a href="#g-primitives">default link</a>, a
@@ -577,5 +592,14 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
 
   :global(.button--secondary.is-active) {
     background: var(--surface-sunken);
+  }
+
+  :global(.button.button--link.is-hover) {
+    color: var(--action-hover);
+    text-decoration: underline;
+  }
+
+  :global(.button--link.is-active) {
+    color: var(--action-active);
   }
 </style>
