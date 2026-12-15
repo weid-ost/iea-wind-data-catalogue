@@ -827,7 +827,7 @@ across every annotation.
 | `local.access_status` | weighed, not composed (§7, "Access"): rungs 1 to 3 displace it, and the `displacement` notice adds `source_system` (who gave the value shown) and `basis` (the record's `access_basis`) to the usual fields. An `access_status` no rung reads (GitHub's or DataCite's in older events, iea-wind.org's, a repository's `unknown`) displaces nothing and raises nothing (`x-42`) |
 | two source systems both fill `extra` | **merged key by key.** `extra` is a bag of fields, not one value, and each source fills it with keys only that source has. Precedence decides only where two systems use the *same* key. Under the old wholesale replacement, DataCite's bag deleted Zenodo's and the catalogue lost `zenodo_resource_type`, the most specific classification signal it has (`x-11`, ADR-0040) |
 | provenance, value from a source | the entry the system(s) that supplied the value recorded, as above (`x-36`) |
-| provenance, value from `local` | the annotation's entry (`curator`, or `pattern` for a Task the reconciler promoted). It fills only a field no source's entry attributes: a local scalar a source displaced is not shown, so its entry is dropped, and a union whose source contributors recorded an entry keeps theirs (`x-04`) |
+| provenance, value from `local` | the annotation's entry (`curator`, or `pattern` for a Task the reconciler promoted before #59, which no longer reaches `iea_task`: only a claim does). It fills only a field no source's entry attributes: a local scalar a source displaced is not shown, so its entry is dropped, and a union whose source contributors recorded an entry keeps theirs (`x-04`) |
 | a `withdrawn` event exists | `withdrawn: true`, metadata retained, record still materialised (`zen-12`, ADR-0027) |
 
 `resolve()` raises implicit displacement notices itself, so the behaviour is
@@ -1117,7 +1117,9 @@ logins and linked to the org's current page, `gh-14`); **the work's own metadata
 source's title, keywords and publisher read by `harvest.claims.named_tasks`,
 the one Task-name matcher (a bare "Task 25" in a title counts when the work's
 own metadata names IEA Wind; a Roman numeral in capitals is a Task number,
-"Task XXIII" being Task 23; a subtask's "Task 2.1" is not, #66); **the work's
+"Task XXIII" being Task 23, up to LXXXIX; a subtask's "Task 2.1" is not, #66;
+a second Task joined by "/", "&", ", Task" or "and" is read too, "IEA Wind
+Tasks 51 and 63", unless a unit follows it, "Task 37 and 15 MW"); **the work's
 description**, every source's, only where it says the work was done in or for
 the Task (`harvest.claims.contributed_tasks`, #66): the words right before the
 Task's name are "a contribution to", "as part of", "within", "under" after
@@ -1128,8 +1130,12 @@ context … IEA TCP Wind Task 53”"). A bare mention ("uses the IEA Wind Task 3
 reference turbine") is no claim: a description names the Tasks whose results a
 work uses as often as the Task it came from (fixture `x-46`); **a Task a source stated** with no route to
 explain it (a Zenodo record in a Task community found by a search gets that
-community); **annotations** (a curator's, and the reconciler's promotions
-written before #59); and **citations** to and from records the catalogue holds.
+community), except OSTI's: its adapter wrote description matches as `iea_task`
+until #59, and today's rule re-reads the same block; **a curator's
+annotation**; and **citations** to and from records the catalogue holds. The
+reconciler's Task promotions written before #59 are no claims: they were
+description matches, and a Task they name that today's rule finds in the
+work's own metadata has that claim instead (HM-1, #66).
 A Task `groups.yaml` does not know is never a claim (scrape-02); it knows every
 completed Task iea-wind.org's Task directory lists, `state: completed`, so a
 work from Task 14, 18, 23 or 24 keeps its Task (#66). Claims that support a

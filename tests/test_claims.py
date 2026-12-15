@@ -234,23 +234,69 @@ class TestAnnotationsAreClaims:
         assert claim["provenance"] == "curator"
         assert claim["url"].endswith("/data/annotations/doi-10-5281-zenodo-2000001.yaml")
 
-    def test_a_reconciler_promotion_names_whose_metadata_it_was(self, tmp_path: Path) -> None:
-        """Promotions written before #59 stay in the log, and keep a claim."""
+    def promoted(self, tmp_path: Path, system: str, source: dict) -> list[dict]:
+        """A Task an old adapter matched in a description, promoted by the reconciler."""
         from harvest.events import annotate
         from harvest.models import FieldProvenance
 
         key = "10.5281/zenodo.4242"
-        record_scrape(key, "datacite", key, "k1", {
-            "title": "A dataset", "doi": key, "extra": {"iea_task_candidates": ["task-43"]},
-        }, events_dir=tmp_path, observed_at="2026-01-01T00:00:00Z")
+        record_scrape(key, system, key, "k1", {"doi": key, **source},
+                      events_dir=tmp_path, observed_at="2026-01-01T00:00:00Z")
         annotate(key, {"iea_task": ["task-43"]},
                  provenance={"iea_task": FieldProvenance(extraction_method="pattern")},
                  actor="reconcile", events_dir=tmp_path, observed_at="2026-01-02T00:00:00Z")
-        [claim] = collect(key, resolve(key, events_dir=tmp_path))
-        assert claim == {
-            "label": "Its DataCite record names Task 43",
-            "url": f"https://commons.datacite.org/doi.org/{key}",
-            "task": "task-43", "provenance": "pattern", "basis": "direct",
+        return collect(key, resolve(key, events_dir=tmp_path))
+
+    def test_a_reconciler_promotion_of_a_bare_mention_is_no_claim(self, tmp_path: Path) -> None:
+        """#66 (HM-1): promotions written before #59 are re-read by today's rule."""
+        claims = self.promoted(tmp_path, "datacite", {
+            "title": "WINPACT", "notes": "A reference case based on the IEA Wind Task 43 array is included.",
+            "extra": {"iea_task_candidates": ["task-43"]},
+        })
+        assert [claim for claim in claims if claim.get("task")] == []
+
+    def test_a_reconciler_promotion_today_s_rule_finds_keeps_today_s_claim(self, tmp_path: Path) -> None:
+        claims = self.promoted(tmp_path, "datacite", {
+            "title": "A dataset", "notes": "Produced within IEA Wind Task 43.",
+            "extra": {"iea_task_candidates": ["task-43"]},
+        })
+        assert [claim["label"] for claim in claims if claim.get("task")] == [
+            "Its description says “within IEA Wind Task 43”"
+        ]
+
+    def test_osti_s_old_description_match_is_no_claim(self, tmp_path: Path) -> None:
+        """OSTI's adapter wrote its description matches as ``iea_task`` until #59."""
+        key = "osti|2323276"
+        record_scrape(key, "osti", "2323276", "k1", {
+            "title": "FAD Toolset", "iea_task": ["task-49"],
+            "notes": "The toolset works with the IEA Wind Task 49 Ontology.",
+        }, events_dir=tmp_path, observed_at="2026-01-01T00:00:00Z")
+        assert [claim for claim in collect(key, resolve(key, events_dir=tmp_path)) if claim.get("task")] == []
+
+    def test_osti_s_title_still_names_its_task(self, tmp_path: Path) -> None:
+        key = "osti|1369132"
+        record_scrape(key, "osti", "1369132", "k1", {
+            "title": "IEA Wind Task 32 workshop report", "iea_task": ["task-32"],
+        }, events_dir=tmp_path, observed_at="2026-01-01T00:00:00Z")
+        [claim] = [c for c in collect(key, resolve(key, events_dir=tmp_path)) if c.get("task")]
+        assert claim["label"] == "Its title names Task 32"
+
+
+class TestOldTaskMatchesAreReReadByTodaysRule:
+    """x-47: what the adapters matched before #59 counts only where today's rule finds it."""
+
+    def test_the_fixture(self, tmp_path: Path) -> None:
+        _, raw = cross.load("x-47-old-task-matches-re-read")
+        root = cross.build_root(tmp_path)
+        cross.replay(raw, root)
+        tasks = {
+            name: json.loads({e["key"]: e["value"] for e in package["extras"]}.get("iea_task", "[]"))
+            for name, package in cross.materialised(root).items()
+        }
+        assert tasks == {
+            "doi-10-1016-b978-0-44-318681-3-00047-7": ["task-36", "task-51"],
+            "doi-10-5281-zenodo-17641605": [],
+            "osti-2323276": [],
         }
 
 
@@ -424,7 +470,7 @@ class TestRomanNumerals:
             ("IEA Wind Task XI: Base Technology Information Exchange", ["task-11"]),
             ("IEA Wind Task XIX Wind Energy in Cold Climates", ["task-54"]),
             ("IEA Wind Task XXIV", ["task-24"]),
-            ("IEA Wind Task XIV and XVIII", ["task-14"]),
+            ("IEA Wind Task XIV and XVIII", ["task-14", "task-18"]),
             ("IEA Wind Task XIV/XVIII", ["task-14", "task-18"]),
             ("IEA Wind Task XXXVII", ["task-37"]),
             ("IEA Wind Task 44/Task 52", ["task-44", "task-52"]),
@@ -452,6 +498,25 @@ class TestRomanNumerals:
         """"IEA Wind Task 37, 15 MW" is not Task 15, now that Task 15 is known."""
         assert known_tasks(named_tasks("the IEA Wind Task 37, 15 MW turbine")) == ["task-37"]
         assert known_tasks(named_tasks("IEA Wind Task 37, Task 55")) == ["task-37", "task-55"]
+
+    @pytest.mark.parametrize(
+        "text, expected",
+        [
+            ("About the IEA Wind TCP and Task 36 and 51", ["task-36", "task-51"]),
+            ("a joint Workshop by IEA Wind Tasks 51 and 63", ["task-51", "task-25"]),
+            ("IEA Wind Task 11 and 32", ["task-11", "task-32"]),
+            ("the IEA Wind Task 37 and 15 MW reference turbines", ["task-37"]),
+        ],
+    )
+    def test_a_second_task_joined_by_and_is_read(self, text: str, expected: list[str]) -> None:
+        """HM-4: #59's "every Task its own metadata names" includes the second of two."""
+        assert known_tasks(named_tasks(text)) == expected
+
+    @pytest.mark.parametrize("text, task", [("IEA Wind Task XL", "task-40"), ("IEA Wind Task XLIV", "task-44"),
+                                            ("IEA Wind Task XIX", "task-19"), ("IEA Wind Task L", "task-50")])
+    def test_every_numeral_up_to_lxxxix_is_read(self, text: str, task: str) -> None:
+        """HM-12: XL to XLIX are Tasks 40 to 49."""
+        assert named_tasks(text) == [task]
 
     @pytest.mark.parametrize("numeral, number", [("I", 1), ("IV", 4), ("IX", 9), ("XIV", 14),
                                                   ("XIX", 19), ("XXIII", 23), ("XL", 40), ("LXVI", 66)])

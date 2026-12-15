@@ -76,6 +76,10 @@ SYSTEM_NAMES = {
     "zenodo": "Zenodo",
 }
 
+#: Systems whose stated ``iea_task`` is an old adapter's description match, not
+#: a statement: what it found is re-read from the same block by today's rule.
+_MATCHED_NOT_STATED = frozenset({"osti"})
+
 #: Where the catalogue's own files are, for a curator's annotation.
 _REPOSITORY = "https://github.com/weid-ost/iea-wind-data-catalogue/blob/main"
 
@@ -84,13 +88,18 @@ _SEP = r"[\s_\-‐-―]"
 # A Task number: "43", never a subtask's "2.1"; or, as IEA Wind wrote them until
 # the 2000s, a Roman numeral in capitals, "XXIII" (Task 23), up to LXXXIX. The
 # numeral is case-sensitive, so "Task iv" in running text is not read as one.
-_ROMAN = r"(?-i:(?=[IVXL])L?X{0,3}(?:IX|IV|V?I{0,3}))(?![A-Za-z0-9])"
+_ROMAN = r"(?-i:(?=[IVXL])(?:XL|L?X{0,3})(?:IX|IV|V?I{0,3}))(?![A-Za-z0-9])"
 _NUMBER = r"(\d{1,3}(?!\d|\.\d)|" + _ROMAN + r")"
+# What may not follow a second Task number: a unit, so "Task 37 and 15 MW" is
+# one Task and a number of megawatts.
+_NO_UNIT = r"(?!\s*(?:[kMG]Wh?|m|km|%|years?|turbines?)(?![A-Za-z]))"
 
 # "IEA Wind Task 43", "IEA Wind TCP Task 43", "IEA-Wind Task 43", "(IEA) Wind
 # Task 30", "IEA Wind TCT Task 25/63", "IEA Task 32", "iea-task-43",
 # "IEAWindTask52", "IEA TCP Wind Task 53", "(IEA Wind) Task 49", "IEA Wind Task
-# XXIII", "IEA Wind Task 44/Task 52". Up to three whole words may stand between
+# XXIII", "IEA Wind Task 44/Task 52", "IEA Wind Tasks 51 and 63". A second
+# number joined by "and" is never one followed by a unit: "IEA Wind Task 37 and
+# 15 MW turbines" names one Task. Up to three whole words may stand between
 # "Wind" and "Task", never a number, so "IEA Wind 15 MW Reference Wind Turbine"
 # is not read as a Task. "IEA" must be followed by "Wind" or directly by
 # "Task": "IEA PVPS Task 13" is another Technology Collaboration Programme's.
@@ -98,7 +107,8 @@ _TASK_NAME_RE = re.compile(
     r"\(?\bIEA\)?" + _SEP + r"*"
     r"(?:(?:TCP" + _SEP + r"+)?Wind(?:" + _SEP + r"+[A-Za-z]+){0,3}?\)?" + _SEP + r"*)?"
     r"Tasks?" + _SEP + r"*" + _NUMBER +
-    r"(?:\s*(?:[/&]\s*(?:Tasks?" + _SEP + r"*)?|,\s*Tasks?" + _SEP + r"*)" + _NUMBER + r")?",
+    r"(?:\s*(?:[/&]\s*(?:Tasks?" + _SEP + r"*)?|,\s*Tasks?" + _SEP + r"*|\s+and\s+(?:Tasks?" + _SEP + r"*)?)"
+    + _NUMBER + _NO_UNIT + r")?",
     re.IGNORECASE,
 )
 
@@ -463,37 +473,16 @@ def _stated_task_claim(
                     "provenance": "api", "basis": "direct"}
     if system == "ieawind":
         return _task_page_claim(task, block, register, "direct")
-    if system == "osti":
-        # OSTI's adapter matched Task names in the title and description until
-        # #59; what it wrote is still in the log.
-        return {"label": f"Its OSTI record names {_task_label(task)}",
-                "url": registry_url(system, block, resolved), "task": task,
-                "provenance": "pattern", "basis": "direct"}
     return {"label": f"Stated as {_task_label(task)} by {SYSTEM_NAMES.get(system, system)}",
             "url": registry_url(system, block, resolved), "task": task,
             "provenance": "api", "basis": "direct"}
 
 
-def _annotation_claim(
-    annotation: Mapping[str, Any], task: str, resolved: Any, register: _Register
-) -> dict[str, Any]:
-    actor = str(annotation.get("actor") or "")
-    if actor.startswith("curator"):
-        return {"label": f"A curator attributes it to {_task_label(task)}",
-                "url": f"{_REPOSITORY}/data/annotations/{resolved.slug}.yaml", "task": task,
-                "provenance": "curator", "basis": "direct"}
-    # The reconciler's promotion of a Task an adapter matched in a description
-    # or an abstract, before #59 moved the matching here. The adapter's
-    # candidates are still in its block, which says whose metadata it was.
-    for system, block in _ranked(resolved, register.root):
-        extra = (block.get("source") or {}).get("extra") or {}
-        if task in known_tasks(extra.get("iea_task_candidates") or [], register.root):
-            return {"label": f"Its {SYSTEM_NAMES.get(system, system)} record names {_task_label(task)}",
-                    "url": registry_url(system, block, resolved), "task": task,
-                    "provenance": "pattern", "basis": "direct"}
-    return {"label": f"Its metadata names {_task_label(task)}",
-            "url": f"{_REPOSITORY}/data/events/{resolved.slug}.jsonl", "task": task,
-            "provenance": annotation.get("method") or "pattern", "basis": "direct"}
+def _annotation_claim(annotation: Mapping[str, Any], task: str, resolved: Any) -> dict[str, Any]:
+    """A curator's Task: the annotation file is the evidence."""
+    return {"label": f"A curator attributes it to {_task_label(task)}",
+            "url": f"{_REPOSITORY}/data/annotations/{resolved.slug}.yaml", "task": task,
+            "provenance": "curator", "basis": "direct"}
 
 
 def _ranked(resolved: Any, root: Path | None) -> list[tuple[str, Mapping[str, Any]]]:
@@ -607,18 +596,30 @@ def collect(
                                    "url": registry_url(system, block, resolved), "task": task,
                                    "provenance": "pattern", "basis": "direct"})
 
+    # A Task a source stated with no route of its to explain it. OSTI's
+    # stated Tasks are not among them: its adapter matched Task names anywhere
+    # in a title or a description until #59, and what it wrote is still in the
+    # log. Today's matcher has read that same metadata above, so a Task OSTI's
+    # record really names already has its claim, and a bare mention has none.
     supported = {claim.get("task") for claim in claims}
     for system, block in ranked:
+        if system in _MATCHED_NOT_STATED:
+            continue
         for task in known_tasks((block.get("source") or {}).get("iea_task") or [], root):
             if task not in supported:
                 claims.append(_stated_task_claim(system, task, block, resolved, register))
                 supported.add(task)
 
+    # A curator's Task always counts. The reconciler's promotions do not: it
+    # promoted Tasks the DataCite and Crossref adapters matched anywhere in a
+    # description before #59, and those matches are re-read above by today's
+    # rule (#66: no bare mention counts).
     for annotation in getattr(resolved, "task_annotations", None) or []:
+        if not str(annotation.get("actor") or "").startswith("curator"):
+            continue
         for task in known_tasks(annotation.get("iea_task") or [], root):
-            if task not in supported or str(annotation.get("actor") or "").startswith("curator"):
-                claims.append(_annotation_claim(annotation, task, resolved, register))
-                supported.add(task)
+            claims.append(_annotation_claim(annotation, task, resolved))
+            supported.add(task)
 
     claims.extend(_citation_claims(identity_key, cites or {}, cited_by or {}, records or {}))
 
