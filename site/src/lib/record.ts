@@ -8,6 +8,7 @@
  * a default that would make "we don't know" look like "no".
  */
 import { LICENSES } from '../licenses.mjs';
+import { recordPath } from './url';
 import {
   accessStatuses,
   asLabels,
@@ -119,21 +120,61 @@ export const bareDoi = (value: string): string =>
     .toLowerCase()
     .replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)/, '');
 
-/** DataCite's relations between versions of one work. */
-const VERSION_RELATIONS = new Set(['HasVersion', 'IsVersionOf', 'IsNewVersionOf', 'IsPreviousVersionOf']);
+/** DataCite's relations between two DOIs for one work: its versions, or the same thing twice. */
+const SAME_WORK_RELATIONS = new Set([
+  'HasVersion',
+  'IsVersionOf',
+  'IsNewVersionOf',
+  'IsPreviousVersionOf',
+  'IsIdenticalTo',
+]);
 
 /**
- * The related identifiers worth a line of their own. A version relation that
- * names the record's own DOI, or one of its versions, is already on the page
- * as the DOI or under Versions: listing it again as "HasVersion" would show the
- * same identifier twice.
+ * The related identifiers worth a line of their own. A same-work relation that
+ * names a DOI the page already shows — the record's own, one of its version
+ * DOIs, or `shown`, the other side of a merge — would show it twice.
  */
-export const otherRelatedIdentifiersOf = (pkg: CkanPackage) => {
-  const own = new Set([extra(pkg, 'doi') ?? '', ...aliasDoisOf(pkg)].filter(Boolean).map(bareDoi));
+export const otherRelatedIdentifiersOf = (pkg: CkanPackage, shown: string[] = []) => {
+  const own = new Set(
+    [extra(pkg, 'doi') ?? '', ...aliasDoisOf(pkg), ...shown].filter(Boolean).map(bareDoi)
+  );
   return relatedIdentifiersOf(pkg).filter(
-    (r) => !(VERSION_RELATIONS.has(r.relation ?? '') && own.has(bareDoi(r.identifier)))
+    (r) => !(SAME_WORK_RELATIONS.has(r.relation ?? '') && own.has(bareDoi(r.identifier)))
   );
 };
+
+/** Another record, as a value that links to its page here: its DOI, or its title when it has none. */
+const pageOf = (other: CkanPackage) => ({
+  value: extra(other, 'doi') ?? other.title,
+  href: recordPath(other.name),
+});
+
+/**
+ * The rows that say which record this is: its DOI, its version DOIs (#52), and
+ * either side of a merge (ADR-0042) — the record a merged-away one is listed
+ * as, or the records merged into this one. Another record is named by its DOI,
+ * because two descriptions of one artifact share a title and differ in that.
+ */
+export function identifierRows(
+  pkg: CkanPackage,
+  merge: { listedAs?: CkanPackage; alsoCatalogued?: CkanPackage[] } = {}
+) {
+  const { listedAs, alsoCatalogued = [] } = merge;
+  return [
+    { field: 'doi', label: 'DOI', value: extra(pkg, 'doi'), mono: true },
+    { field: 'alias_dois', label: 'Version DOIs', items: aliasDoisOf(pkg), mono: true },
+    {
+      label: 'Also catalogued as',
+      items: alsoCatalogued.map(pageOf),
+      mono: alsoCatalogued.every((other) => extra(other, 'doi')),
+    },
+    {
+      label: 'Listed as',
+      ...(listedAs ? pageOf(listedAs) : {}),
+      mono: Boolean(listedAs && extra(listedAs, 'doi')),
+    },
+  ];
+}
 
 export const isWithdrawn = (pkg: CkanPackage): boolean =>
   extra(pkg, 'lifecycle_state') === 'withdrawn' || boolExtra(pkg, 'withdrawn');

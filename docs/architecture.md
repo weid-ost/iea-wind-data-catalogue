@@ -155,8 +155,10 @@ Zenodo, a DataCite query, an iea-wind.org page and a README badge is one
 record whichever DOI each of them saw, and the version DOIs are its
 `alias_dois`: a citation of one counts for scope ([[adr-0043-what-belongs-in-the-catalogue]]),
 a search for one finds the record, and the record page lists them as its
-Versions. Dedupe's `version-pair` merge is left for other repositories' version
-pairs ([[adr-0042-the-concept-doi-is-the-record]], as amended).
+Version DOIs. Dedupe's `version-pair` merge is left for other repositories' version
+pairs ([[adr-0042-the-concept-doi-is-the-record]], as amended), whose two pages
+name each other by DOI: "Listed as" on the one merged away, "Also catalogued
+as" on the one listed.
 
 ---
 

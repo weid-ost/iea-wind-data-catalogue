@@ -309,7 +309,7 @@ is [[correct-a-record]].
 {
   "extras": [                                   // ALL VALUES ARE STRINGS. Sorted by key.
     { "key": "access_status", "value": "open" },
-    { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },   // the version DOIs; the page's Versions
+    { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },   // the version DOIs; the page's Version DOIs
     { "key": "authors", "value": "[{\"affiliation\":\"Technical University of Denmark\",…}]" },
     { "key": "curator_notes", "value": "[{\"added_at\":\"2026-08-28T09:00:00Z\",\"field\":\"license_id\",…}]" },
     { "key": "doi", "value": "10.5072/zenodo.1234566" },

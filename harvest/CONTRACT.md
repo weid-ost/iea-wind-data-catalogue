@@ -1099,7 +1099,13 @@ page and its URL still exist, and the record is excluded from listings, facets
 and the homepage. It is what a merge does to the losing identity (§14, track I)
 and what a curator does to a noise record. It is never deletion. A merged-away
 record's page names the record it is listed as, in a "Listed as" row
-(`extras.merged_into`), not a banner.
+(`extras.merged_into`), not a banner, and that record's page names it back in
+an "Also catalogued as" row (found by following `merged_into` the other way;
+`merged_from` is not exported). Each side shows the other by its DOI, linked to
+its page here, so neither repeats it as a same-work related identifier
+(`IsIdenticalTo`, a version relation), nor lists the link the merge wrote to the
+other's landing page ("Catalogued as …", "Also catalogued as …" in
+`extras.local_links`) beside the source badges (check-render B.10).
 
 Per-record rendering notes:
 
@@ -1112,9 +1118,13 @@ Per-record rendering notes:
   requires an account or is embargoed.
 * `extras.source_urls` → "view at source" links, one per contributing system.
 * `extras.iea_task` → task chips; resolve display names from `groups.yaml`.
-* `extras.alias_dois` → the record's Versions, under its DOI, once: folded
-  behind their count past three, searchable, and not repeated as `HasVersion`
-  or `IsVersionOf` related identifiers (#52, fixture `r-14`).
+* `extras.alias_dois` → the record's Version DOIs, under its DOI, once: in
+  full up to ten, folded behind "Show all N" past that, searchable, and not
+  repeated as `HasVersion` or `IsVersionOf` related identifiers (#52, fixture
+  `r-14`).
+* An `annotated` event whose `local` holds only `alias_dois` → its history line
+  names the version DOIs it added ("Version DOIs added: …"); its note says
+  where they came from.
 * Pagefind filters come from `data-pagefind-filter` attributes on the record
   page: task, resource kind, year, licence, source system, institution.
 * `/dev/components` is `data-pagefind-ignore` and `noindex`.

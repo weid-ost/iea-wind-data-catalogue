@@ -11,7 +11,7 @@
  * The fallback is all-or-nothing: one real record and the fixtures disappear.
  */
 import { getCollection } from 'astro:content';
-import { isOutOfScope, isSuppressed, type CkanPackage } from './record';
+import { isMergedAway, isOutOfScope, isSuppressed, type CkanPackage } from './record';
 
 export interface CatalogueEntry {
   pkg: CkanPackage;
@@ -136,6 +136,25 @@ export async function mergedTarget(pkg: CkanPackage): Promise<CatalogueEntry | u
     key = extraValue(next, 'merged_into') || undefined;
   }
   return current;
+}
+
+let listedAsIndex: Map<string, CatalogueEntry[]> | undefined;
+
+/**
+ * The other side of `mergedTarget`: every merged-away record this one is
+ * listed as, so its page can name them, as theirs names it.
+ */
+export async function mergedSources(pkg: CkanPackage): Promise<CatalogueEntry[]> {
+  if (!listedAsIndex) {
+    const index = new Map<string, CatalogueEntry[]>();
+    for (const entry of await allEntries()) {
+      if (!isMergedAway(entry.pkg)) continue;
+      const target = await mergedTarget(entry.pkg);
+      if (target) index.set(target.pkg.name, [...(index.get(target.pkg.name) ?? []), entry]);
+    }
+    listedAsIndex = index;
+  }
+  return listedAsIndex.get(pkg.name) ?? [];
 }
 
 function extraValue(entry: CatalogueEntry, key: string): string {

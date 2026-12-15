@@ -38,7 +38,7 @@ import {
   isMergedAway,
   isWithdrawn,
   licenseTitleOf,
-  aliasDoisOf,
+  identifierRows,
   localLinksOf,
   otherRelatedIdentifiersOf,
   provenanceOf,
@@ -55,10 +55,10 @@ import {
   RESOURCE_KIND_LABELS,
   type CkanPackage,
 } from '../lib/record';
-import { mergedTarget, type EventLine } from '../lib/catalogue';
+import { mergedSources, mergedTarget, type EventLine } from '../lib/catalogue';
 import { deadLinksFor, readLinkCheck, type DeadLink } from '../lib/state';
 import { organization, organizationTitle, taskShort } from '../lib/registers';
-import { filterHref, recordPath } from '../lib/url';
+import { filterHref } from '../lib/url';
 import { hostTip, kindTip, withdrawnTip, pinnedTip } from '../lib/tooltips';
 import { typeLabel } from '../lib/vocabulary';
 import { safeHtml, safeLinks } from '../safety.mjs';
@@ -110,28 +110,34 @@ const retraction = retractionOf(pkg);
 const withdrawn = isWithdrawn(pkg);
 // Merged away into another record — a dataset version at DTU Data or Mendeley Data
 // folded into the dataset (ADR-0042). Kept and citable, but not listed; the
-// "Listed as" row names the record that is, as a page in this catalogue.
+// "Listed as" row names the record that is, as a page in this catalogue, and
+// that record's "Also catalogued as" row names this one.
 const merged = isMergedAway(pkg);
 // Removed from the listings by a curator, who had to say why: the page quotes it.
 const curatorSuppressed = isCuratorSuppressed(pkg);
 const target = merged ? await mergedTarget(pkg) : undefined;
-// The record's version DOIs (#52): a Zenodo deposit is one record, keyed on its
-// concept DOI, and the versions are its other DOIs rather than records.
-const versions = aliasDoisOf(pkg);
+const mergedIn = await mergedSources(pkg);
 // Out of scope: meets none of the three inclusion tests (ADR-0043). Kept and
 // citable, not listed — and the page has to say which, and why.
 const outOfScope = isOutOfScope(pkg);
 const inferred = inferredFields(pkg);
+// The other side of a merge stands in a row of its own, by its DOI.
+const otherSide = [target, ...mergedIn].map((entry) => (entry && extra(entry.pkg, 'doi')) || '');
 // The retraction has its own flag. Compared by value: each accessor parses the
 // extra afresh, so the same relation is never the same object twice.
-const related = otherRelatedIdentifiersOf(pkg).filter(
+const related = otherRelatedIdentifiersOf(pkg, otherSide).filter(
   (r) => !(retraction && r.relation === retraction.relation && r.identifier === retraction.identifier)
 );
 // Curator links and source resources are both strings somebody else chose, and
 // escaping an `href` does not disarm `javascript:`. The harvest filters them on
 // the way in; the renderer filters them again, because the renderer is what
-// makes them clickable (site-01).
-const links = safeLinks(localLinksOf(pkg));
+// makes them clickable (site-01). The cross-links a merge wrote
+// (harvest/dedupe.py) name the records the two rows above already link to here.
+const mergeLinks = new Set([
+  ...(target ? [`Catalogued as ${extra(pkg, 'merged_into')}`] : []),
+  ...mergedIn.map((entry) => `Also catalogued as ${extra(entry.pkg, 'identity_key')}`),
+]);
+const links = safeLinks(localLinksOf(pkg)).filter((link) => !mergeLinks.has(link.label ?? ''));
 const resources = safeLinks(pkg.resources ?? []);
 const doi = extra(pkg, 'doi');
 const institution = organizationTitle(pkg.owner_org);
@@ -165,13 +171,7 @@ const pinned = boolExtra(pkg, 'pinned');
 // its badge, task and source on their chips, and year, licence and institution
 // on their metadata rows.
 const rows = [
-  { field: 'doi', label: 'DOI', value: doi, mono: true },
-  { field: 'alias_dois', label: 'Versions', items: versions, mono: true, summary: `${versions.length} DOIs` },
-  {
-    label: 'Listed as',
-    value: target?.pkg.title,
-    href: target ? recordPath(target.pkg.name) : undefined,
-  },
+  ...identifierRows(pkg, { listedAs: target?.pkg, alsoCatalogued: mergedIn.map((entry) => entry.pkg) }),
   { field: 'resource_kind', label: 'Kind', value: kind && (RESOURCE_KIND_LABELS[kind] ?? kind) },
   { field: 'resource_type', label: 'Type', value: resourceType && typeLabel(resourceType) },
   // Why this record is here at all (ADR-0043). Shown on every record, not just

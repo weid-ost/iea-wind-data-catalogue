@@ -2,7 +2,7 @@
 
 The gallery's data, and the site's fallback content before the first harvest.
 The inventory these implement is `data/fixtures/fixtures-catalogue.md` §"Rendering-only
-fixtures" — `r-01 … r-13` and the whole `rep-NN` family, each with its own row.
+fixtures" — `r-01 … r-14` and the whole `rep-NN` family, each with its own row.
 That file is the specification and is not edited here.
 
 ```

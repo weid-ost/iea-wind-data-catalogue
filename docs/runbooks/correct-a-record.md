@@ -378,7 +378,9 @@ records each as two `annotated` events with `actor: reconcile`:
   one record carries every way in;
 - the **secondary** gains `local.suppressed: true` — **retained, citable, out of
   the listings.** A merge is a suppression, never a deletion (ADR-0027). Its
-  page names the record it is listed as, in a "Listed as" row.
+  page names the record it is listed as, by DOI, in a "Listed as" row, and the
+  primary's page names it in an "Also catalogued as" row; those rows replace
+  the two `local.links` entries on the page.
 
 Re-running `--apply` changes nothing; the merge is already in the log. To
 reverse one, append the opposite annotation — never delete the events.

@@ -384,8 +384,8 @@ for (const id of [
 }
 
 // B.9 — a Zenodo deposit is one record (#52). Each version DOI a record holds
-//        stands on its page as a value exactly once — under Versions, not again
-//        as a related identifier — and none of them has a page of its own. A
+//        stands on its page as a value exactly once — under Version DOIs, not
+//        again as a related identifier — and none of them has a page of its own. A
 //        value is an element whose whole text is the DOI: a source key or a
 //        history note that mentions one is not showing it. The gallery renders
 //        r-14's forty-eight, which must all be there.
@@ -419,7 +419,7 @@ for (const pkg of recordFiles.map((path) => JSON.parse(read(path)))) {
 }
 const manyVersions = join(fixturesDir, 'r-14-many-versions.json');
 if (!existsSync(manyVersions)) {
-  fail('data/fixtures/rendering/r-14-many-versions.json is missing — a folded Versions row is then rendered nowhere');
+  fail('data/fixtures/rendering/r-14-many-versions.json is missing — a folded Version DOIs row is then rendered nowhere');
 } else {
   const pkg = JSON.parse(read(manyVersions)).record;
   const gallery = join(dist, 'dev', 'components', 'index.html');
@@ -427,6 +427,58 @@ if (!existsSync(manyVersions)) {
   for (const version of JSON.parse(extraOf(pkg, 'alias_dois') ?? '[]')) {
     if (!rendered.includes(version)) {
       fail(`/dev/components/ does not render r-14's version DOI ${version}`);
+    }
+  }
+}
+
+// B.10 — the two sides of a merge name each other once (ADR-0042). A merged-away
+//         record's "Listed as" row names the record listed, by its DOI, as a
+//         link to its page here, and that record's "Also catalogued as" row
+//         names it back. Neither DOI is shown again, as a related identifier,
+//         and the link the merge wrote to the other's landing page is not
+//         listed beside the source badges.
+const allRecords = recordFiles.map((path) => JSON.parse(read(path)));
+const byKey = new Map(allRecords.map((pkg) => [extraOf(pkg, 'identity_key'), pkg]));
+const literally = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+let mergesChecked = 0;
+for (const pkg of allRecords) {
+  if (extraOf(pkg, 'suppressed') !== 'true' || !extraOf(pkg, 'merged_into')) continue;
+  // The record listed, following a chain as the page does (mergedTarget).
+  let target;
+  const seen = new Set();
+  for (let key = extraOf(pkg, 'merged_into'); key && !seen.has(key) && byKey.has(key); ) {
+    seen.add(key);
+    target = byKey.get(key);
+    key = extraOf(target, 'merged_into');
+  }
+  if (!target) continue;
+  mergesChecked += 1;
+  for (const [here, other, row, mergeLink] of [
+    [pkg, target, 'Listed as', `Catalogued as ${extraOf(pkg, 'merged_into')}`],
+    [target, pkg, 'Also catalogued as', `Also catalogued as ${extraOf(pkg, 'identity_key')}`],
+  ]) {
+    const path = join(dist, 'record', here.name, 'index.html');
+    if (!existsSync(path)) {
+      fail(`record/${here.name}/ was not built, so its "${row}" row is nowhere`);
+      continue;
+    }
+    const page = read(path);
+    const doi = extraOf(other, 'doi');
+    if (doi) {
+      const shown = page.match(new RegExp(`>\\s*${literally(doi)}\\s*<`, 'gi'))?.length ?? 0;
+      const linked = new RegExp(
+        `<a[^>]*href="[^"]*/record/${literally(other.name)}/"[^>]*>\\s*${literally(doi)}\\s*</a>`,
+        'i'
+      );
+      if (shown !== 1 || !linked.test(page)) {
+        fail(
+          `record/${here.name}/: ${doi} appears ${shown} times; it should stand once, in the "${row}" row, ` +
+            `linked to record/${other.name}/ (ADR-0042)`
+        );
+      }
+    }
+    if (new RegExp(`>\\s*${literally(mergeLink)}\\s*<`).test(page)) {
+      fail(`record/${here.name}/: "${mergeLink}" is listed again beside the source badges`);
     }
   }
 }
@@ -442,5 +494,6 @@ console.log(
   `check-render: OK — ${jsonLdBlocks} JSON-LD block(s) parse and cannot break out, ` +
     `${datasetsChecked} dataset(s) typed Dataset, ${EXPECTED_FACETS.length} facets rendered, ` +
     `${unreadNamed} source(s) not read in full named on /, ` +
-    `${versionsChecked} version DOI(s) shown once on their record's page, no unlinkable href`
+    `${versionsChecked} version DOI(s) shown once on their record's page, ` +
+    `${mergesChecked} merge(s) named once from each side, no unlinkable href`
 );

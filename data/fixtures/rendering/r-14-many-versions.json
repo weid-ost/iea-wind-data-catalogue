@@ -3,7 +3,7 @@
   "fixture_kind": "record",
   "case": "A Zenodo deposit released 48 times: one record, keyed on its concept DOI, whose 48 version DOIs fold behind their count under the DOI and are not repeated under Related identifiers (#52)",
   "invented": "INVENTED. Every rendering fixture is hand-built — there is no upstream artifact with a fabricated 300-character title, and binding one to a live DOI would make a false claim about somebody's work. Identifiers use the reserved 10.5072 DataCite test prefix and the Zenodo sandbox host, and no author named here is a real person. See data/fixtures/rendering/README.md.",
-  "note": "The record holds its versions twice over: 48 HasVersion relations from the registry, and an IsVersionOf naming its own DOI, carried by the description of one of its versions. Both are already on the page as the DOI and its Versions, so Related identifiers lists only the paper it supplements. A version DOI typed into the search finds this record.",
+  "note": "Its registry record names the versions twice (48 HasVersion, and an IsVersionOf naming its own DOI), and neither reaches Related identifiers.",
   "raw": "raw/r-14-many-versions.json",
   "record": {
     "name": "doi-10-5072-zenodo-90000100",
