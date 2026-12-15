@@ -1,0 +1,65 @@
+{
+  "fixture_id": "r-11-source-not-read",
+  "fixture_kind": "ui_state",
+  "case": "A data/state/last-run.json in which the latest harvest could not read a source it had read before: the status card names it, with the date a harvest last read it, links that to the run, and turns its bar to the warning colour",
+  "invented": "INVENTED, after a real outage (F7). iea-wind.org was last read by the scheduled run of 19 October 2026, which finished at 09:58:08Z, and was not read by any run until 14 December; the run linked is the real scheduled run of 7 December 2026, which could not read it. Everything else, the counts and the other sources, is illustrative, and the report is cut to three sources. See data/fixtures/rendering/README.md.",
+  "note": "previous_last_read is the last_read map the run before it carried (#40). tests/test_runreport_and_cli.py builds last_run from it through harvest.runreport.RunReport, so this fixture is what the harvest writes, not a guess at it. now is the moment the gallery renders it at.",
+  "now": "2026-12-10T09:00:00Z",
+  "previous_last_read": {
+    "datacite": "2026-11-30T15:31:02Z",
+    "ieawind": "2026-10-19T09:58:08Z",
+    "zenodo": "2026-11-30T15:31:02Z"
+  },
+  "last_run": {
+    "ok": true,
+    "harvest_version": "0.1.0",
+    "started_at": "2026-12-07T15:24:43Z",
+    "finished_at": "2026-12-07T15:26:47Z",
+    "run_url": "https://github.com/weid-ost/iea-wind-data-catalogue/actions/runs/47853684773",
+    "pending_extraction": 0,
+    "unreachable_sources": ["ieawind"],
+    "sources": {
+      "datacite": {
+        "enabled": true,
+        "reachable": true,
+        "implemented": true,
+        "seen": 50,
+        "changed": 15,
+        "skipped_unchanged": 35,
+        "deferred": 0,
+        "errors": [],
+        "unread": [],
+        "read": "read-in-full"
+      },
+      "ieawind": {
+        "enabled": true,
+        "reachable": false,
+        "implemented": true,
+        "seen": 0,
+        "changed": 0,
+        "skipped_unchanged": 0,
+        "deferred": 0,
+        "errors": ["AssertionError: expected name token at '<![…'"],
+        "unread": [],
+        "read": "not-read"
+      },
+      "zenodo": {
+        "enabled": true,
+        "reachable": true,
+        "implemented": true,
+        "seen": 50,
+        "changed": 2,
+        "skipped_unchanged": 48,
+        "deferred": 0,
+        "errors": [],
+        "unread": [],
+        "read": "read-in-full"
+      }
+    },
+    "last_read": {
+      "datacite": "2026-12-07T15:26:47Z",
+      "ieawind": "2026-10-19T09:58:08Z",
+      "zenodo": "2026-12-07T15:26:47Z"
+    }
+  }
+}

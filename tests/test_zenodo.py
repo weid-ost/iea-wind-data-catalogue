@@ -1143,3 +1143,21 @@ class TestEveryPage:
         )
         result = run_adapter(configured_adapter(client), max_changes=100, events_dir=events_dir)
         assert result.reachable is True and result.changed == 25
+
+    def test_a_failed_later_page_makes_the_source_read_in_part(self, events_dir: Path) -> None:
+        """#40: the run report names each page it could not read, so the site
+        says Zenodo was read in part instead of saying nothing."""
+        client = FakeClient(
+            pages={"communities=": page_of(distinct_records(25), total=30)},
+            failures={"page=2": "HTTP 503"},
+        )
+        adapter = configured_adapter(client)
+        result = run_adapter(adapter, max_changes=100, events_dir=events_dir)
+        assert result.unread == [
+            f"community:{community['slug']} page 2: HTTP 503" for community in adapter.communities()
+        ]
+
+    def test_every_page_read_leaves_nothing_unread(self, events_dir: Path) -> None:
+        client = FakeClient(pages={"communities=": page_of(distinct_records(25), total=25)})
+        result = run_adapter(configured_adapter(client), max_changes=100, events_dir=events_dir)
+        assert result.reachable is True and result.unread == []

@@ -1,0 +1,54 @@
+{
+  "fixture_id": "r-13-source-read-in-part",
+  "fixture_kind": "ui_state",
+  "case": "A data/state/last-run.json in which the latest harvest reached a source but could not read all of it, a later page failing and its host's time budget running out: the status card says the source was read in part, not that it went unread, and its bar stays the ordinary colour",
+  "invented": "INVENTED. A hand-built run report, cut to two sources; its dates, counts and failures are illustrative. See data/fixtures/rendering/README.md.",
+  "note": "previous_last_read is the last_read map the run before it carried (#40). A source read in part was read, so its date moves to this run. tests/test_runreport_and_cli.py builds last_run from it through harvest.runreport.RunReport, so this fixture is what the harvest writes, not a guess at it. now is the moment the gallery renders it at.",
+  "now": "2026-12-22T09:00:00Z",
+  "previous_last_read": {
+    "datacite": "2026-12-14T23:27:43Z",
+    "zenodo": "2026-12-14T23:27:43Z"
+  },
+  "last_run": {
+    "ok": true,
+    "harvest_version": "0.1.0",
+    "started_at": "2026-12-21T23:24:10Z",
+    "finished_at": "2026-12-21T23:41:55Z",
+    "run_url": null,
+    "pending_extraction": 0,
+    "unreachable_sources": [],
+    "sources": {
+      "datacite": {
+        "enabled": true,
+        "reachable": true,
+        "implemented": true,
+        "seen": 412,
+        "changed": 3,
+        "skipped_unchanged": 409,
+        "deferred": 0,
+        "errors": [],
+        "unread": [],
+        "read": "read-in-full"
+      },
+      "zenodo": {
+        "enabled": true,
+        "reachable": true,
+        "implemented": true,
+        "seen": 75,
+        "changed": 4,
+        "skipped_unchanged": 71,
+        "deferred": 0,
+        "errors": [],
+        "unread": [
+          "community:iea_wind_task_43 page 3: HTTP 503",
+          "zenodo.org: 6 request(s) not sent, because the host's time budget for the run was spent"
+        ],
+        "read": "read-in-part"
+      }
+    },
+    "last_read": {
+      "datacite": "2026-12-21T23:41:55Z",
+      "zenodo": "2026-12-21T23:41:55Z"
+    }
+  }
+}

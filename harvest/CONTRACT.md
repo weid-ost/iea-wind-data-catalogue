@@ -57,7 +57,8 @@ routes list, unchanged records included, and never stops early to save a
 budget. A listing is read to its **last page** (#28): a short page, the total
 the source states (`hits.total`, `meta.totalPages`) or a page whose records the
 listing already returned ends it, the last so that a server ignoring the page
-number cannot loop the run. A failed later page keeps the pages already read.
+number cannot loop the run. A failed later page keeps the pages already read,
+and the source is reported as read in part (§2, Failing).
 Crossref is the exception that proves the rule: `query.title` ranks every work
 Crossref holds rather than filtering them, so a query is read down its ranking
 until a page holds no title naming its phrase (`title_names`), and keeps only
@@ -214,6 +215,33 @@ raise SourceUnreachable("listing endpoint requires a token (Spike 4)")
 `SourceResult`, and lets the other six sources finish. An exception escaping
 `run_adapter` is a bug in `run_adapter`, not in your adapter — but a `map()`
 that throws on one record only loses that record, not the source.
+
+Raise `SourceUnreachable` only when nothing could be read. A page, query or
+community that fails while the source otherwise answers is not a reason to
+stop: append a line saying which and why to `self.unread` (`"query:x page 3:
+HTTP 503"`) and go on to the next. `run_adapter` empties `unread` before the
+run and reports it after as `SourceResult.unread`, adding a line for every
+request a host's spent time budget stopped while the source was read (x-28).
+A source that lists anything there was **read in part** (#40):
+
+| `sources.<name>.read` in `last-run.json` | when |
+|---|---|
+| `read-in-full` | reachable, and nothing in `unread` |
+| `read-in-part` | reachable, with something in `unread` |
+| `not-read` | `SourceUnreachable`, any other exception, or not implemented |
+| `null` | disabled in `sources.yaml`, so not asked |
+
+Each value is a term in `vocabulary.yaml`, because the site names it.
+`last_read` (`{source: ISO time}`) is when a run last read each source, in full
+or in part. It carries forward from the report it replaces, so a source that
+cannot be read keeps its date and the site says how long it has gone unread. A
+run that does not end `ok` moves no date, because the workflow keeps none of its
+events, and nor does `--dry-run`, which appends none. A source no run has read
+is absent from it. `run_url` is the GitHub Actions run that wrote the report,
+from the environment GitHub sets (`null` locally).
+
+A link followed from a page is content, not a route: one that fails is a
+`page_unreachable` notice (iea-wind.org's link rot), not an `unread` line.
 
 ### Registering
 
@@ -864,9 +892,9 @@ const records = defineCollection({
 | what | where | for |
 |---|---|---|
 | records | `data/records/*.json` via glob | list, record pages, JSON-LD, Pagefind index |
-| freshness | `data/state/last-run.json` → `finished_at` | "last updated" banner; **warning state past 45 days** (fixture `r-08`) |
-| backlog | `data/state/last-run.json` → `pending_extraction` | shown next to the freshness banner |
-| unreachable sources | `data/state/last-run.json` → `unreachable_sources` | honest degradation notice |
+| freshness | `data/state/last-run.json` → `finished_at` | the home page's status card ("last updated"); **warning state past 45 days** (fixture `r-08`) |
+| backlog | `data/state/last-run.json` → `pending_extraction` | the same card |
+| sources not read in full | `data/state/last-run.json` → `sources.*.read`, `last_read`, `run_url` | the same card names each, with the date it was last read, linked to the Actions run; warning state when a source read before was not read this time (fixtures `r-10` … `r-13`, #40). The About page's status table says how each was read |
 | notices | `data/state/last-run.json` → `notices` | the curator's short monthly read |
 | tasks | `groups.yaml` | task chips, task pages, facet labels |
 | institutions | `organizations.yaml` | institution facet |

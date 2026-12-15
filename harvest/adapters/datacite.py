@@ -297,13 +297,12 @@ class DataCiteAdapter(Adapter):
 
         seen: set[str] = set()
         reached = 0
-        errors: list[str] = []
 
         for route, first_page in urls:
             listed: set[str] = set()
             for page in range(1, MAX_LISTING_RECORDS // page_size + 2):
                 url = first_page if page == 1 else f"{first_page}&{urlencode([('page[number]', page)])}"
-                document = self._listing_page(url, errors)
+                document = self._listing_page(url, f"{route} page {page}")
                 if document is None:
                     break
                 reached += 1
@@ -321,13 +320,15 @@ class DataCiteAdapter(Adapter):
 
         if reached == 0 and urls:
             raise SourceUnreachable(
-                "; ".join(errors) or "no DataCite query could be reached"
+                "; ".join(self.unread) or "no DataCite query could be reached"
             )
-        if errors:
-            log.warning("datacite: %s page(s) across %s queries could not be read", len(errors), len(urls))
+        if self.unread:
+            log.warning("datacite: %s page(s) across %s queries could not be read",
+                        len(self.unread), len(urls))
 
-    def _listing_page(self, url: str, errors: list[str]) -> dict[str, Any] | None:
-        """One page of a query, or ``None`` if it could not be read.
+    def _listing_page(self, url: str, where: str) -> dict[str, Any] | None:
+        """One page of a query, or ``None`` if it could not be read, saying which
+        (``where``) and why in :attr:`unread`.
 
         A 304 is a page that was read and holds nothing new: an empty one.
         """
@@ -336,13 +337,13 @@ class DataCiteAdapter(Adapter):
             log.info("datacite: 304 for %s; listing unchanged", url)
             return {}
         if not result.ok:
-            errors.append(result.error or f"HTTP {result.status_code}")
-            log.warning("datacite: query failed (%s): %s", errors[-1], url)
+            self.unread.append(f"{where}: {result.error or f'HTTP {result.status_code}'}")
+            log.warning("datacite: query failed (%s): %s", self.unread[-1], url)
             return None
         try:
             document = result.json()
         except Exception as exc:
-            errors.append(f"unparseable response: {exc}")
+            self.unread.append(f"{where}: unparseable response: {exc}")
             log.warning("datacite: unparseable response from %s: %s", url, exc)
             return None
         return document if isinstance(document, dict) else {}

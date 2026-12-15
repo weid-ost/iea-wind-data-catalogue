@@ -985,6 +985,31 @@ class TestIea12DeadPage:
         assert [o.source_id for o in observations] == [good]
         assert [n["type"] for n in adapter.notices][0] == "page_unreachable"
 
+    def test_a_dead_task_page_is_named_as_unread(self) -> None:
+        """#40: a configured Task page is one of the source's routes, so the
+        source was read in part, and the run report says which page."""
+        live = load("iea-05-invalid-doi")
+        dead_url, live_url = self.fixture["page_url"], live["page_url"]
+        good = live["expected_resolved"][0]
+        adapter = adapter_for(
+            PageServer({dead_url: 404, live_url: html(live)}),
+            Resolver(crossref={good: {"message": {"DOI": good}}}),
+            task_pages=[
+                {"iea_task": self.fixture["iea_task"], "url": dead_url},
+                {"iea_task": live["iea_task"], "url": live_url},
+            ],
+        )
+        list(adapter.harvest())
+        assert adapter.unread == [f"{dead_url}: HTTP 404"]
+
+    def test_a_dead_followed_link_is_link_rot_not_a_page_unread(self) -> None:
+        """A link a Task page points at is content, not one of the source's
+        routes: it stays a ``page_unreachable`` notice."""
+        adapter = adapter_for(PageServer({}))
+        assert adapter._read("https://iea-wind.org/task43/gone/", "task-43", trusted=False) is None
+        assert adapter.unread == []
+        assert [n["type"] for n in adapter.notices] == ["page_unreachable"]
+
     def test_only_a_total_failure_declares_the_source_unreachable(self) -> None:
         adapter = adapter_for(
             PageServer({}),

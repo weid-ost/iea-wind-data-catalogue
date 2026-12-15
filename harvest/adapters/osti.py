@@ -412,7 +412,9 @@ class OstiAdapter(Adapter):
                 if failure is not None and page == 1:
                     raise SourceUnreachable(failure)
                 if failure is not None:
-                    # The pages already read were yielded and stand.
+                    # The pages already read were yielded and stand; the run
+                    # report says the source was read in part (#40).
+                    self.unread.append(f"{route} page {page}: {failure}")
                     log.warning("osti: page %d of %s failed (%s); keeping the pages read",
                                 page, route, failure)
                     break
