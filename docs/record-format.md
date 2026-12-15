@@ -475,6 +475,11 @@ and `url` the work's page there. Derived at materialise time by
 `harvest/published.py` from what each system states; a page that lists the work
 (a Task page) and doi.org are never hosts. The site's Published at facet counts
 a record under each of its hosts (`harvest/CONTRACT.md` §7, fixture `x-61`).
+So a DOI that only an iea-wind.org page has named has no Published at, and is
+described by iea-wind.org, until its registry's description arrives: the
+describe step asks DataCite and Crossref about every held DOI neither has
+described, newest gaps first, but each run writes at most its `max_changes`
+per source, so a backlog takes a few weekly runs to clear (`harvest/CONTRACT.md` §1).
 
 ### 4.5 The CKAN-compat gate
 
