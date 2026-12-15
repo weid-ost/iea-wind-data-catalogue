@@ -186,6 +186,24 @@ class TestDetection:
         assert find_candidates(load_resolved(events_dir)) == []
 
 
+    @pytest.mark.parametrize("relation", ["IsDerivedFrom", "IsCompiledBy", "Compiles"])
+    def test_a_derived_work_is_its_own_record(self, repo: Path, events_dir: Path, relation: str) -> None:
+        """HM-3: res-asset-kpi IsDerivedFrom three GitHub repositories.
+
+        A work derived from, compiled by or compiling another is a different
+        artifact. Read as sameness, one Zenodo deposit absorbed the three
+        repositories it was built from, which dedupe's own table says is
+        never merged (Zenodo software and a GitHub repository).
+        """
+        scrape(events_dir, "github|someone/wind-power-curve", "github", "someone/wind-power-curve",
+               title="wind-power-curve", url="https://github.com/someone/wind-power-curve")
+        scrape(events_dir, "10.5281/zenodo.23742958", "zenodo", "23742958",
+               title="res-asset-kpi", doi="10.5281/zenodo.23742958",
+               url="https://zenodo.org/records/23742958",
+               related_identifiers=related(relation, "https://github.com/someone/wind-power-curve"))
+        assert find_candidates(load_resolved(events_dir)) == []
+
+
 # ---------------------------------------------------------------------------
 # x-41 (#63) — one rule says which of two records is listed
 # ---------------------------------------------------------------------------

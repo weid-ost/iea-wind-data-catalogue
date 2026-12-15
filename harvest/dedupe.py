@@ -37,7 +37,7 @@ first test that tells the two apart wins (ADR-0042 as amended by #63, fixture
 3. **the publishing site beats a listing of it**: a record with a DOI of its own
    beats one keyed on a source's id, which beats one keyed on a title hash;
 4. **the original beats a copy of it**: the record that declares itself
-   ``IsIdenticalTo``, ``IsVariantFormOf`` or ``IsDerivedFrom`` the other is the
+   ``IsIdenticalTo`` or ``IsVariantFormOf`` the other is the
    copy;
 5. otherwise the identity keys in order, only so that the same pair always
    comes out the same way. That is no judgement, and a person confirming a
@@ -134,16 +134,16 @@ log = logging.getLogger(__name__)
 
 #: Relations that assert *this is the same artifact by another route*. Kept
 #: deliberately short: ``IsSupplementTo`` and ``References`` do not mean
-#: sameness, and a loose list here silently hides records.
+#: sameness, and a loose list here silently hides records. Nor do
+#: ``IsDerivedFrom``, ``IsCompiledBy`` and ``Compiles``: a derived or compiled
+#: work is another artifact, and one Zenodo deposit absorbed the three GitHub
+#: repositories it was built from while they were read as sameness (HM-3).
 SAMENESS_RELATIONS = frozenset(
     {
         "isidenticalto",
         "isvariantformof",
         "isoriginalformof",
         "issourceof",
-        "isderivedfrom",
-        "iscompiledby",
-        "compiles",
     }
 )
 
@@ -151,7 +151,7 @@ SAMENESS_RELATIONS = frozenset(
 #: direction rule lists (:func:`direction`): DTU Data's ``.v1`` is
 #: ``IsIdenticalTo`` its concept, a repository's copy of an article
 #: ``IsVariantFormOf`` the article.
-COPY_OF_RELATIONS = frozenset({"isidenticalto", "isvariantformof", "isderivedfrom"})
+COPY_OF_RELATIONS = frozenset({"isidenticalto", "isvariantformof"})
 
 #: The inverse, declared from the original's side.
 ORIGINAL_OF_RELATIONS = frozenset({"isoriginalformof", "issourceof"})

@@ -87,8 +87,8 @@ tags: [identity, dedupe, doi, site, migration]
 >   relation nothing contradicts); the published version beats its preprint;
 >   the publishing site, the repository holding the work, beats a listing of it
 >   (a DOI of its own, over a source's id, over a title hash); the original
->   beats a copy (the record declaring itself `IsIdenticalTo`,
->   `IsVariantFormOf` or `IsDerivedFrom` the other). Only then the keys, in
+>   beats a copy (the record declaring itself `IsIdenticalTo` or
+>   `IsVariantFormOf` the other; `IsDerivedFrom` until HM-3, below). Only then the keys, in
 >   order: no judgement, and a person confirming a pair they decided may turn
 >   it round; two DOI records that no statement relates meet only as a fuzzy
 >   proposal. Source precedence and the number of describing sources no longer
@@ -103,6 +103,17 @@ tags: [identity, dedupe, doi, site, migration]
 > only dedupe can tell: one whose own record names no concept, read where its
 > concept's record was not, and any log written before #63. Fixtures `dc-11`,
 > `x-41`.
+>
+> **Amended 2026-12-15 (HM-3, final review of #62): a derived work is not a
+> copy.** `IsDerivedFrom`, `IsCompiledBy` and `Compiles` were sameness
+> relations, and #63's direction rule read `IsDerivedFrom` as "I am a copy".
+> A derived or compiled work is another artifact: `res-asset-kpi`
+> (`10.5281/zenodo.23742958`) declares `IsDerivedFrom` three GitHub
+> repositories, and dedupe queued three automatic merges that would have
+> suppressed them into the deposit, against §1's own rule that a Zenodo
+> deposit and a GitHub repository are never merged. The three relations are
+> no longer sameness, and the copy test reads `IsIdenticalTo` and
+> `IsVariantFormOf` only (`tests/test_dedupe.py`).
 
 ## Context
 

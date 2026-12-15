@@ -1372,9 +1372,11 @@ decides:
 3. **the publishing site beats a listing of it**: a record with a DOI of its own
    (the repository holding the work) beats one keyed on a source's id, which
    beats one keyed on a title hash;
-4. **the original beats a copy**: the record declaring itself `IsIdenticalTo`,
-   `IsVariantFormOf` or `IsDerivedFrom` the other is the copy, and so is the
-   other of one declaring `IsOriginalFormOf` or `IsSourceOf`;
+4. **the original beats a copy**: the record declaring itself `IsIdenticalTo`
+   or `IsVariantFormOf` the other is the copy, and so is the other of one
+   declaring `IsOriginalFormOf` or `IsSourceOf`. `IsDerivedFrom`,
+   `IsCompiledBy` and `Compiles` are no sameness at all: a derived work is
+   another artifact, and stays its own record (HM-3);
 5. otherwise the identity keys in order, so the same pair always comes out the
    same way. That is no judgement, and a person confirming a pair it decided
    may turn it round. Two DOI records no statement relates meet only as a fuzzy
