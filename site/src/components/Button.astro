@@ -9,7 +9,12 @@
  * `--text-on-action`, and it is why the token exists.
  */
 interface Props {
-  variant?: 'primary' | 'secondary';
+  /**
+   * `link` is a button that reads as a link: text only, no box. It's for the
+   * small in-place actions such as "Clear all" and a facet's "Show all", so
+   * they are one component, aligned and styled alike, and never one-off CSS.
+   */
+  variant?: 'primary' | 'secondary' | 'link';
   href?: string;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
@@ -86,11 +91,43 @@ const Tag = href ? 'a' : 'button';
     background: var(--surface-sunken);
   }
 
+  /* The link variant: no box, no padding, so its text aligns flush with the
+     text around it. It keeps the --space-6 target height (WCAG 2.2). */
+  .button--link {
+    gap: var(--space-1);
+    min-height: var(--space-6);
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-link);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .button--link:hover:not(:disabled):not([aria-disabled='true']) {
+    color: var(--action-hover);
+    text-decoration: underline;
+  }
+
+  .button--link:active:not(:disabled) {
+    color: var(--action-active);
+  }
+
   .button:disabled,
   .button[aria-disabled='true'] {
     background: var(--action-disabled-bg);
     border-color: var(--action-disabled-bg);
     color: var(--action-disabled-text);
     cursor: not-allowed;
+  }
+
+  .button--link:disabled,
+  .button--link[aria-disabled='true'] {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  /* display: inline-flex above would otherwise defeat the hidden attribute. */
+  .button[hidden] {
+    display: none;
   }
 </style>
