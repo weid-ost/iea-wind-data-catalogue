@@ -131,7 +131,12 @@ def _read_all(
             pages = int(headers.get("x-wp-totalpages") or 0)
         except ValueError:
             pages = 0
-        if len(batch) < _PER_PAGE or (pages and page >= pages) or not batch:
+        # WordPress paginates first and then drops what it won't show, so a
+        # middle page can come back short (iea-wind.org's media page 3 held 98
+        # of 100, and the reader stopped at 298 of 1,345 PDFs). The page count
+        # it states is the end; a short page ends the listing only when the
+        # site states no count.
+        if not batch or (page >= pages if pages else len(batch) < _PER_PAGE):
             return items, None
         page += 1
 

@@ -316,6 +316,32 @@ class TestIea21ThePublicationsLibrary:
         assert not [key for key in held if key.startswith("ieawind|")]
         assert harvester.unread and "media" in harvester.unread[0]
 
+    @pytest.mark.parametrize("pages", ["3", None], ids=["page-count-stated", "no-page-count"])
+    def test_a_short_middle_page_does_not_end_the_listing(self, pages: str | None) -> None:
+        """Measured 2026-12-15: WordPress paginates, then drops what it won't
+        show, so iea-wind.org's media page 3 of 14 held 98 items. The reader
+        stopped there, holding 298 of 1,345 PDFs, and still said read in full.
+        """
+        from harvest import wordpress
+
+        sizes = {1: 100, 2: 98, 3: 40}
+        asked: list[int] = []
+
+        def get(url: str) -> FetchResult:
+            page = int(parse_qs(urlsplit(url).query)["page"][0])
+            asked.append(page)
+            start = sum(sizes[p] for p in range(1, page))
+            items = [{"id": start + n} for n in range(sizes.get(page, 0))]
+            headers = {"X-WP-TotalPages": pages} if pages else {}
+            return FetchResult(url=url, status_code=200, changed=True, text=json.dumps(items), headers=headers)
+
+        items, why = wordpress._read_all(get, IEA21["api"] + "/media", {})
+        if pages:
+            assert (why, asked, len(items)) == (None, [1, 2, 3], 238)
+        else:
+            # With no count stated, a short page is all there is to go on.
+            assert (why, asked, len(items)) == (None, [1, 2], 198)
+
     def test_a_publication_that_gains_a_doi_carries_it_into_the_dedupe(
         self, repo: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
