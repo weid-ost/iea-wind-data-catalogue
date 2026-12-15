@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Beiter\",\"given\":\"Philipp\",\"name\":\"Beiter, Philipp\",\"orcid\":\"0000-0002-9339-7398\"},{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Cooperman\",\"given\":\"Aubryn\",\"name\":\"Cooperman, Aubryn\",\"orcid\":\"0000-0002-2225-957X\"},{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\",\"orcid\":\"0000-0001-8901-6620\"},{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Stehly\",\"given\":\"Tyler\",\"name\":\"Stehly, Tyler\",\"orcid\":\"0000-0001-6352-6657\"},{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Shields\",\"given\":\"Matt\",\"name\":\"Shields, Matt\",\"orcid\":\"0000-0002-0698-3816\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory  Berkeley California USA\",\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\",\"orcid\":\"0000-0002-2540-1092\"},{\"affiliation\":\"European Commission Joint Research Centre  Petten The Netherlands\",\"family\":\"Telsnig\",\"given\":\"Thomas\",\"name\":\"Telsnig, Thomas\"},{\"affiliation\":\"Technical University of Denmark  Lyngby Denmark\",\"family\":\"Kitzing\",\"given\":\"Lena\",\"name\":\"Kitzing, Lena\",\"orcid\":\"0000-0002-8627-7558\"},{\"affiliation\":\"Fraunhofer IEE  Kassel Germany\",\"family\":\"Berkhout\",\"given\":\"Volker\",\"name\":\"Berkhout, Volker\",\"orcid\":\"0000-0002-9975-9708\"},{\"affiliation\":\"The University of Tokyo  Bunkyo City Tokyo Japan\",\"family\":\"Kikuchi\",\"given\":\"Yuka\",\"name\":\"Kikuchi, Yuka\",\"orcid\":\"0000-0003-3382-6557\"}]"
+    },
+    {
+      "key": "container",
+      "value": "WIREs Energy and Environment"
+    },
+    {
+      "key": "doi",
+      "value": "10.1002/wene.398"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1002/wene.398"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-53\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-53, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2021-03-31"
+    },
+    {
+      "key": "publisher",
+      "value": "Wiley"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1002/wene.398"
+    },
+    {
+      "key": "source_key",
+      "value": "8384c8d3523c2aaa~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1002/wene.398"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1002/wene.398\",\"https://iea-wind.org/task53/task-53-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-53"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1002-wene-398",
+  "notes": "AbstractThe costs of wind power have declined to levels on par with or below those of conventional sources in many parts of the world. Wind power has become one of the fastest‐growing sources of new electricity generation. We take stock of wind power cost evolution over the past 20 years, review methodologies commonly used for cost assessment, discuss the potential for continued cost reduction, and identify anticipated cost and value drivers. Our scope includes both onshore and offshore wind technologies. We draw from a vast body of literature on these topics to highlight key trends, approaches, and limitations. Furthermore, we discuss strategies for wind power assets to enhance their marginal economic value to the broader power system and consumers. We identify a myriad of factors that are expected to influence the future cost and value of wind power, including siting, project scale, turbine size, operational synergies, commodity prices, advancements in turbine technologies, enhanced management of the wind resource, and novel control technologies that provide value for the electricity grid. Because the common methods for forecasting future costs each have their own strengths and weaknesses, we find the best insights are elicited from a combination of methods. Overall, researchers and analysts anticipate further sizable cost reductions for onshore and offshore wind. Midrange forecasts for levelized cost of energy in 2050 are generally between $20 and $30/MWh for onshore wind and $40 and $60/MWh for offshore wind, a reduction to approximately half of today's levels. Optimistic forecasts anticipate these levels as early as 2030.This article is categorized under:\nWind Power &gt; Economics and Policy\n",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.1002/wene.398"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Wind power costs driven by innovation and experience with further reductions on the horizon",
+  "url": "https://doi.org/10.1002/wene.398"
+}

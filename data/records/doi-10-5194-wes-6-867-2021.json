@@ -5,10 +5,6 @@
       "value": "[{\"family\":\"Mahfouz\",\"given\":\"Mohammad Youssef\",\"name\":\"Mahfouz, Mohammad Youssef\",\"orcid\":\"0000-0002-3057-270X\"},{\"family\":\"Molins\",\"given\":\"Climent\",\"name\":\"Molins, Climent\"},{\"family\":\"Trubat\",\"given\":\"Pau\",\"name\":\"Trubat, Pau\",\"orcid\":\"0000-0001-8292-8272\"},{\"family\":\"Hernández\",\"given\":\"Sergio\",\"name\":\"Hernández, Sergio\"},{\"family\":\"Vigara\",\"given\":\"Fernando\",\"name\":\"Vigara, Fernando\"},{\"family\":\"Pegalajar-Jurado\",\"given\":\"Antonio\",\"name\":\"Pegalajar-Jurado, Antonio\",\"orcid\":\"0000-0002-1374-5912\"},{\"family\":\"Bredmose\",\"given\":\"Henrik\",\"name\":\"Bredmose, Henrik\",\"orcid\":\"0000-0001-6961-0753\"},{\"family\":\"Salari\",\"given\":\"Mohammad\",\"name\":\"Salari, Mohammad\"}]"
     },
     {
-      "key": "container",
-      "value": "Wind Energy Science"
-    },
-    {
       "key": "doi",
       "value": "10.5194/wes-6-867-2021"
     },
@@ -26,15 +22,15 @@
     },
     {
       "key": "inclusion_basis",
-      "value": "cites"
+      "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Cites 10.5281/zenodo.4322446, 10.5281/zenodo.4322585 and 10.5281/zenodo.4385727, which the catalogue holds."
+      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-21T09:57:35Z"
+      "value": "2026-12-15T11:36:33Z"
     },
     {
       "key": "license_mapped",
@@ -50,11 +46,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_date",
-      "value": "2021-06-08"
+      "value": "2021-02-18"
     },
     {
       "key": "publisher",
@@ -62,7 +58,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5194/wes-2021-11\",\"identifier_type\":\"DOI\",\"relation\":\"HasPreprint\"},{\"identifier\":\"10.5194/wes-2021-11-rc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-11-ac1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-11-rc2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-11-ac2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-11-rc3\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-11-ac3\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5281/zenodo.4322446\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"},{\"identifier\":\"10.5281/zenodo.4322585\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"}]"
+      "value": "[{\"identifier\":\"10.5194/wes-2021-11-ac1\",\"identifier_type\":\"DOI\",\"relation\":\"HasComment\"},{\"identifier\":\"10.5194/wes-2021-11-ac2\",\"identifier_type\":\"DOI\",\"relation\":\"HasComment\"},{\"identifier\":\"10.5194/wes-2021-11-ac3\",\"identifier_type\":\"DOI\",\"relation\":\"HasComment\"},{\"identifier\":\"10.5194/wes-2021-11-rc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-11-rc2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-11-rc3\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5281/zenodo.4322446\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"},{\"identifier\":\"10.5281/zenodo.4322585\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"},{\"identifier\":\"10.5194/wes-6-867-2021\",\"identifier_type\":\"DOI\",\"relation\":\"IsPreprintOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -70,15 +66,15 @@
     },
     {
       "key": "resource_type",
-      "value": "journal-article"
+      "value": "preprint"
     },
     {
       "key": "source_id",
-      "value": "10.5194/wes-6-867-2021"
+      "value": "10.5194/wes-2021-11"
     },
     {
       "key": "source_key",
-      "value": "2026-09-14T21:39:54Z~m2"
+      "value": "2025-01-23T22:12:39Z~m2"
     },
     {
       "key": "source_system",
@@ -94,7 +90,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.5194/wes-6-867-2021\",\"https://wes.copernicus.org/articles/6/867/2021/\"]"
+      "value": "[\"https://doi.org/10.5194/wes-6-867-2021\",\"https://doi.org/10.5194/wes-2021-11\",\"https://wes.copernicus.org/articles/6/867/2021/wes-6-867-2021-discussion.html\"]"
     },
     {
       "key": "withdrawn",
@@ -104,12 +100,12 @@
   "groups": [],
   "license_id": "cc-by",
   "name": "doi-10-5194-wes-6-867-2021",
-  "notes": "<p>The EU Horizon 2020 project COREWIND (COst REduction and increase performance of floating WIND technology) has developed two floating platforms for the new International Energy Agency (IEA) Wind 15 MW reference wind turbine. One design – “WindCrete” – is a spar floater, and the other – “Activefloat” – is a semi-submersible floater; both designs are made of concrete. In this work the design of the floaters is introduced with their aero–hydro–servo-elastic numerical models, and the responses of both floaters in both static and dynamic simulations are investigated. The static displacements and natural frequencies are simulated and discussed. Additionally, the effects of the mean wave drift forces and second-order difference-frequency wave forces on the systems' responses are presented. The increase in the turbine's power capacity to 15 MW in IEA Wind model leads to an increase in inertial forces and aerodynamic thrust force when compared to similar floating platforms coupled to the Technical University of Denmark (DTU) 10 MW reference model. The goal of this work is to investigate the floaters' responses for different load cases. The results in this paper suggest that at mild wave loads the motion responses of the 15 MW floating offshore wind turbines (FOWTs) are dominated by low-frequency forces. Therefore, motions are dominated by the wind forces and second-order wave forces rather than the first-order wave forces. After assessing and understanding the models' responses, the two 15 MW FOWT numerical reference models are publicly available to be used in the research and development of floating wind energy.</p>",
+  "notes": "<p>Abstract. The EU Horizon 2020 project COREWIND has developed two floating platforms for the new International Energy Agency (IEA) Wind 15 MW reference model. One design – WindCrete – is a spar floater, and the other – Activefloat – is a semi-submersible floater. In this work the design of the floaters is introduced with their aero-hydro-servo-elastic numerical models, and the responses of both floaters in both static and dynamic simulations are verified against the operational and survival design limits. The static displacements and natural frequencies are simulated and discussed. Additionally, the effects of the mean wave drift forces, and difference second order wave forces on the systems' responses are presented. The increase in the turbine's power capacity to 15MW in IEA Wind model, leads to an increase in inertial forces and aerodynamic thrust force when compared to similar floating platforms coupled to the Danish Technical University (DTU) 10MW reference model. The goal of this work is to investigate the floaters responses at different load cases. The results in this paper suggest that at mild wave loads the motion responses of the 15MW Floating Offshore Wind Turbines (FOWT) are dominated by low frequency forces. Therefore, motions are dominated by the wind forces, and second order wave forces rather than the first order wave forces. After verifying and understanding the models' responses, the two 15MW FOWT reference numerical models are publicly available to be used in the research and development of floating wind energy.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "Response of the International Energy Agency (IEA) Wind 15 MW WindCrete and Activefloat floating wind turbines to wind and second-order waves",
+  "title": "Response of the IEA Wind 15 MW – WindCrete and Activefloat floating wind turbines to wind and second-order waves",
   "url": "https://doi.org/10.5194/wes-6-867-2021"
 }

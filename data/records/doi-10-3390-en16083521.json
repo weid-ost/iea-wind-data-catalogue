@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Kitemill AS, Evangervegen 3, 5704 Voss, Norway\",\"family\":\"Porta Ko\",\"given\":\"Agustí\",\"name\":\"Porta Ko, Agustí\",\"orcid\":\"0000-0001-9648-9821\"},{\"affiliation\":\"Kitemill AS, Evangervegen 3, 5704 Voss, Norway\",\"family\":\"Smidt\",\"given\":\"Sture\",\"name\":\"Smidt, Sture\"},{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2629 HS Delft, The Netherlands\",\"family\":\"Schmehl\",\"given\":\"Roland\",\"name\":\"Schmehl, Roland\",\"orcid\":\"0000-0002-4112-841X\"},{\"affiliation\":\"Kitemill AS, Evangervegen 3, 5704 Voss, Norway\",\"family\":\"Mandru\",\"given\":\"Manoj\",\"name\":\"Mandru, Manoj\",\"orcid\":\"0000-0001-5687-9665\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energies"
+    },
+    {
+      "key": "doi",
+      "value": "10.3390/en16083521"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.3390/en16083521"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-48\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-48, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2023-04-18"
+    },
+    {
+      "key": "publisher",
+      "value": "MDPI AG"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.3390/en16083521"
+    },
+    {
+      "key": "source_key",
+      "value": "ed00081fd3bc2c6d~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.3390/en16083521"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.3390/en16083521\",\"https://iea-wind.org/task48/t48-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-48"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-3390-en16083521",
+  "notes": "Airborne wind energy systems benefit from high-lift airfoils to increase power output. This paper proposes an optimisation approach for a multi-element airfoil of a fixed-wing system operated in pumping cycles to drive a drum-generator module on the ground. The approach accounts for the different design objectives of the tethered kite’s alternating production and return phases. The airfoil shape is first optimised for the production phase and then adapted for the requirements of the return phase by modifying the flap setting. The optimisation uses the multi-objective genetic algorithm NSGA-II in combination with the fast aerodynamic solver MSES. Once the optimal shape is determined, the aerodynamic performance is verified through CFD RANS simulations with OpenFOAM. The resulting airfoil achieves satisfactory performance for the production and return phases of the pumping cycles, and the CFD verification shows a fairly good agreement in terms of the lift coefficient. However, MSES significantly underpredicts the airfoil drag.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.3390/en16083521"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Optimisation of a Multi-Element Airfoil for a Fixed-Wing Airborne Wind Energy System",
+  "url": "https://doi.org/10.3390/en16083521"
+}

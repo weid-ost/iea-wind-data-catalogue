@@ -1,0 +1,128 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Ea Energy Analyses, Copenhagen (Denmark)\",\"family\":\"Vitina\",\"given\":\"Aisma\",\"name\":\"Vitina, Aisma\"},{\"affiliation\":\"Deutsche WindGuard, Varel (Germany)\",\"family\":\"Lüers\",\"given\":\"Silke\",\"name\":\"Lüers, Silke\"},{\"affiliation\":\"Deutsche WindGuard, Varel (Germany)\",\"family\":\"Wallasch\",\"given\":\"Anna-Kathrin\",\"name\":\"Wallasch, Anna-Kathrin\"},{\"affiliation\":\"Fraunhofer IWES, Kassel (Germany)\",\"family\":\"Berkhout\",\"given\":\"Volker\",\"name\":\"Berkhout, Volker\"},{\"affiliation\":\"Dublin Inst. of Technology and Dublin Energy Lab. (Ireland)\",\"family\":\"Duffy\",\"given\":\"Aidan\",\"name\":\"Duffy, Aidan\"},{\"affiliation\":\"Dublin Inst. of Technology and Dublin Energy Lab. (Ireland)\",\"family\":\"Cleary\",\"given\":\"Brendan\",\"name\":\"Cleary, Brendan\"},{\"affiliation\":\"Norwegian Water Resources and Energy Directorate (NVE), Oslo (Norway)\",\"family\":\"Husabø\",\"given\":\"Lief\",\"name\":\"Husabø, Lief\"},{\"affiliation\":\"Norwegian Water Resources and Energy Directorate (NVE), Oslo (Norway)\",\"family\":\"Weir\",\"given\":\"David\",\"name\":\"Weir, David\"},{\"affiliation\":\"European Commission, Ispra (Italy). Joint Research Centre\",\"family\":\"Lacal-Arántegui\",\"given\":\"Roberto\",\"name\":\"Lacal-Arántegui, Roberto\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Hand\",\"given\":\"Maureen\",\"name\":\"Hand, Maureen\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\"},{\"affiliation\":\"Belyeu Consulting, Takoma Park, MD (United States)\",\"family\":\"Belyeu\",\"given\":\"Kathy\",\"name\":\"Belyeu, Kathy\"},{\"affiliation\":\"Lawrence Berkeley National Lab. (LBNL), Berkeley, CA (United States)\",\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\"},{\"affiliation\":\"Lawrence Berkeley National Lab. (LBNL), Berkeley, CA (United States)\",\"family\":\"Bolinger\",\"given\":\"Mark\",\"name\":\"Bolinger, Mark\"},{\"affiliation\":\"Lawrence Berkeley National Lab. (LBNL), Berkeley, CA (United States)\",\"family\":\"Hoen\",\"given\":\"Ben\",\"name\":\"Hoen, Ben\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.2172/1236692"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.2172/1236692"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-26\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:39:44Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2015-06-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Office of Scientific and Technical Information (OSTI)"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1236692\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"LBNL-183492\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "LBNL-183492"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "technical-report"
+    },
+    {
+      "key": "source_id",
+      "value": "1236692"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-08-21T09:57:04Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1236692"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1236692\",\"https://doi.org/10.2172/1236692\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-26"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-2172-1236692",
+  "notes": "<p>The International Energy Agency Implementing Agreement for cooperation in Research, Development, and Deployment of Wind Energy Systems (IEA Wind) Task 26—The Cost of Wind Energy represents an international collaboration dedicated to exploring past, present and future cost of wind energy. This report provides an overview of recent trends in wind plant technology, cost, and performance in those countries that are currently represented by participating organizations in IEA Wind Task 26: Denmark, Germany, Ireland, Norway, and the United States as well as the European Union.</p>",
+  "owner_org": "fraunhofer-iwes",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1236692"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "32-energy-conservation-consumption-and-utilization"
+    }
+  ],
+  "title": "IEA Wind Task 26. Wind Technology, Cost, and Performance Trends in Denmark, Germany, Ireland, Norway, the European Union, and the United States: 2007–2012",
+  "url": "https://doi.org/10.2172/1236692"
+}

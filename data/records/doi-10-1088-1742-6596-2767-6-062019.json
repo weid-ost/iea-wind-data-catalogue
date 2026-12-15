@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Riva\",\"given\":\"Riccardo\",\"name\":\"Riva, Riccardo\"},{\"family\":\"Pedersen\",\"given\":\"Mads M.\",\"name\":\"Pedersen, Mads M.\"},{\"family\":\"Pirrung\",\"given\":\"Georg\",\"name\":\"Pirrung, Georg\"},{\"family\":\"Bredmose\",\"given\":\"Henrik\",\"name\":\"Bredmose, Henrik\"},{\"family\":\"Feng\",\"given\":\"Ju\",\"name\":\"Feng, Ju\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics: Conference Series"
+    },
+    {
+      "key": "doi",
+      "value": "10.1088/1742-6596/2767/6/062019"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1088/1742-6596/2767/6/062019"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-49\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-49, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-06-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1088/1742-6596/2767/6/062019"
+    },
+    {
+      "key": "source_key",
+      "value": "b8a40cf359a2b215~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1088/1742-6596/2767/6/062019"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1088/1742-6596/2767/6/062019\",\"https://iea-wind.org/task49/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-49"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-1088-1742-6596-2767-6-062019",
+  "notes": "Abstract\n               Thanks to the development of several wake models, recent years have seen a huge development of static wind farm simulators. As new wind farms are planned for deep waters, there is a need to extend these tools to account for the floater rotation and displacement. In this work, we have addressed this task by selecting a reduced set of environmental conditions and generating a database from medium-fidelity simulations, whose computational cost has been reduced by developing a new static solver. Then, we trained neural networks and embedded them in PyWake via a model-agnostic interface. Finally, the wake deflection due to rotor tilt has been modeled by extending a state-of-the-art model. The results indicate that the rotor can move downwind by up to 10% of the diameter and rotate in tilt by 3° at rated wind speed.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.1088/1742-6596/2767/6/062019"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Incorporation of floater rotation and displacement in a static wind farm simulator",
+  "url": "https://doi.org/10.1088/1742-6596/2767/6/062019"
+}

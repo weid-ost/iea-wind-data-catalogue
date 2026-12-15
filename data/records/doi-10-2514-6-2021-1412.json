@@ -1,6 +1,10 @@
 {
   "extras": [
     {
+      "key": "access_status",
+      "value": "metadata-only"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Technical University of Denmark\",\"family\":\"McWilliam\",\"given\":\"Michael K.\",\"name\":\"McWilliam, Michael K.\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Zahle\",\"given\":\"Frederik\",\"name\":\"Zahle, Frederik\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Dykes\",\"given\":\"Katherine\",\"name\":\"Dykes, Katherine\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Bortolotti\",\"given\":\"Pietro\",\"name\":\"Bortolotti, Pietro\"},{\"affiliation\":\"Brigham Young University\",\"family\":\"Ning\",\"given\":\"Andrew\",\"name\":\"Ning, Andrew\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Gaertner\",\"given\":\"Evan\",\"name\":\"Gaertner, Evan\"},{\"affiliation\":\"University of Bristol\",\"family\":\"Macquart\",\"given\":\"Terence\",\"name\":\"Macquart, Terence\"},{\"affiliation\":\"SINTEF\",\"family\":\"Merz\",\"given\":\"Karl\",\"name\":\"Merz, Karl\"},{\"affiliation\":\"National Renewable Energy Centre\",\"family\":\"Ruiz\",\"given\":\"Ainara I.\",\"name\":\"Ruiz, Ainara I.\"}]"
     },
@@ -25,16 +29,20 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-37\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Found through query:iea-wind-task-by-title and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-21T09:57:35Z"
+      "value": "2026-12-15T11:39:37Z"
     },
     {
       "key": "lifecycle_state",
@@ -42,7 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
     },
     {
       "key": "published_date",
@@ -51,6 +59,14 @@
     {
       "key": "publisher",
       "value": "American Institute of Aeronautics and Astronautics"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1770916\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/CP-5000-79423\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1770916\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/CP-5000-79423"
     },
     {
       "key": "resource_kind",
@@ -62,42 +78,62 @@
     },
     {
       "key": "source_id",
-      "value": "10.2514/6.2021-1412"
+      "value": "1770916"
     },
     {
       "key": "source_key",
-      "value": "2025-05-06T01:17:34Z~m2"
+      "value": "2021-03-16T22:46:57Z~m2"
     },
     {
       "key": "source_system",
-      "value": "crossref"
+      "value": "osti"
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://doi.org/10.2514/6.2021-1412"
+      "value": "https://www.osti.gov/biblio/1770916"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.2514/6.2021-1412\",\"https://arc.aiaa.org/doi/10.2514/6.2021-1412\"]"
+      "value": "[\"https://www.osti.gov/biblio/1770916\",\"https://doi.org/10.2514/6.2021-1412\",\"https://arc.aiaa.org/doi/10.2514/6.2021-1412\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-37"
+    }
+  ],
   "license_id": "notspecified",
   "name": "doi-10-2514-6-2021-1412",
-  "notes": "",
-  "owner_org": "dtu",
+  "notes": "This paper presents the results from the first IEA Wind Task 37 aerodynamic optimization case study. 8 participants applied their optimization tools to a purely aerodynamic problem and the results were compared. Overall, the different tools produced widely different designs, while there was better agreement in the improvement achieved. This highlights the fact that further investigation is needed to try to understand these differences and develop best practices. There were too many differences between the different analysis and optimization codes to determine the sources of these differences. However, several potential sources of discrepancy were identified for further investigation. One hypothesis is that one potential source of discrepancy is that the design problem itself is relatively flat in design directions of constant loading. This flatness would impact the convergence in the optimization, while at the same time mean that discrepancies in the design itself would be less severe.",
+  "owner_org": "nrel",
   "private": false,
   "resources": [],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "49-ee-wind-and-water-power-program-wind-ee-4w"
+    },
+    {
+      "name": "aerodynamic-optimization"
+    },
+    {
+      "name": "iea"
+    },
+    {
+      "name": "system-engineering"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
   "title": "IEA Wind Energy Task 37 - System Engineering - Aerodynamic Optimization Case Study",
   "url": "https://doi.org/10.2514/6.2021-1412"
 }

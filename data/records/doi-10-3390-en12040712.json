@@ -1,0 +1,111 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Stuttgart Wind Energy, University of Stuttgart, Allmandring 5b, 70569 Stuttgart, Germany\",\"family\":\"Würth\",\"given\":\"Ines\",\"name\":\"Würth, Ines\"},{\"affiliation\":\"ForWind-University of Oldenburg, Institute of Physics, Küpkersweg 70, 26129 Oldenburg, Germany\",\"family\":\"Valldecabres\",\"given\":\"Laura\",\"name\":\"Valldecabres, Laura\"},{\"affiliation\":\"DTU Wind Energy (Risø Campus), Technical University of Denmark, Frederiksborgvej 399, 4000 Roskilde, Denmark\",\"family\":\"Simon\",\"given\":\"Elliot\",\"name\":\"Simon, Elliot\",\"orcid\":\"0000-0003-0237-9109\"},{\"affiliation\":\"WEPROG, Willemoesgade 15B, 5610 Assens, Denmark\",\"family\":\"Möhrlen\",\"given\":\"Corinna\",\"name\":\"Möhrlen, Corinna\",\"orcid\":\"0000-0002-8842-1533\"},{\"affiliation\":\"Department of Engineering Sciences, Division of Electricity, Uppsala University, The Ångström Laboratory, Box 534, 751 21 Uppsala, Sweden; Department of Mathematics, Florida State University, Tallahassee, FL 32310, USA\",\"family\":\"Uzunoğlu\",\"given\":\"Bahri\",\"name\":\"Uzunoğlu, Bahri\"},{\"affiliation\":\"Department of Electronic and Electrical Engineering, University of Strathclyde, 204 George St, Glasgow G11XW, UK\",\"family\":\"Gilbert\",\"given\":\"Ciaran\",\"name\":\"Gilbert, Ciaran\",\"orcid\":\"0000-0001-6114-7880\"},{\"affiliation\":\"DTU Wind Energy (Risø Campus), Technical University of Denmark, Frederiksborgvej 399, 4000 Roskilde, Denmark\",\"family\":\"Giebel\",\"given\":\"Gregor\",\"name\":\"Giebel, Gregor\",\"orcid\":\"0000-0002-4453-8756\"},{\"affiliation\":\"Wind Energy Technology Institute, Flensburg University of Applied Sciences, Kanzleistraße 91–93, 24943 Flensburg, Germany\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"Zentrum für Sonnenenergie- und Wasserstoff-Forschung Baden-Württemberg, Meitnerstraße 1, 70563 Stuttgart, Germany\",\"family\":\"Kaifel\",\"given\":\"Anton\",\"name\":\"Kaifel, Anton\",\"orcid\":\"0000-0002-5818-0193\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energies"
+    },
+    {
+      "key": "doi",
+      "value": "10.3390/en12040712"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.3390/en12040712"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2019-02-21"
+    },
+    {
+      "key": "publisher",
+      "value": "MDPI AG"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.3390/en12040712"
+    },
+    {
+      "key": "source_key",
+      "value": "2025-10-11T12:33:58Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.3390/en12040712"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.3390/en12040712\",\"https://www.mdpi.com/1996-1073/12/4/712\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "cc-by",
+  "name": "doi-10-3390-en12040712",
+  "notes": "<p>The demand for minute-scale forecasts of wind power is continuously increasing with the growing penetration of renewable energy into the power grid, as grid operators need to ensure grid stability in the presence of variable power generation. For this reason, IEA Wind Tasks 32 and 36 together organized a workshop on “Very Short-Term Forecasting of Wind Power” in 2018 to discuss different approaches for the implementation of minute-scale forecasts into the power industry. IEA Wind is an international platform for the research community and industry. Task 32 tries to identify and mitigate barriers to the use of lidars in wind energy applications, while IEA Wind Task 36 focuses on improving the value of wind energy forecasts to the wind energy industry. The workshop identified three applications that need minute-scale forecasts: (1) wind turbine and wind farm control, (2) power grid balancing, (3) energy trading and ancillary services. The forecasting horizons for these applications range from around 1 s for turbine control to 60 min for energy market and grid control applications. The methods that can be applied to generate minute-scale forecasts rely on upstream data from remote sensing devices such as scanning lidars or radars, or are based on point measurements from met masts, turbines or profiling remote sensing devices. Upstream data needs to be propagated with advection models and point measurements can either be used in statistical time series models or assimilated into physical models. All methods have advantages but also shortcomings. The workshop’s main conclusions were that there is a need for further investigations into the minute-scale forecasting methods for different use cases, and a cross-disciplinary exchange of different method experts should be established. Additionally, more efforts should be directed towards enhancing quality and reliability of the input measurement data.</p>",
+  "owner_org": "dtu",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Minute-Scale Forecasting of Wind Power—Results from the Collaborative Workshop of IEA Wind Task 32 and 36",
+  "url": "https://doi.org/10.3390/en12040712"
+}

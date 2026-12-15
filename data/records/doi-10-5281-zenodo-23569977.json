@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Wind Energy Institute, Technical University of Munich, Garching bei München, Germany\",\"family\":\"Kainz\",\"given\":\"Samuel\",\"name\":\"Kainz, Samuel\",\"orcid\":\"0009-0003-4163-494X\"},{\"affiliation\":\"Department of Wind and Energy Systems, Technical University of Denmark, Roskilde, Denmark\",\"family\":\"Quick\",\"given\":\"Julian\",\"name\":\"Quick, Julian\",\"orcid\":\"0000-0002-1460-9808\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO, USA\",\"family\":\"Bay\",\"given\":\"Christopher J.\",\"name\":\"Bay, Christopher J.\",\"orcid\":\"0000-0002-2658-5559\"},{\"affiliation\":\"Electrical and Computer Engineering Department, University of Massachusetts Boston, Boston, MA, USA\",\"family\":\"Valotta Rodrigues\",\"given\":\"Rafael\",\"name\":\"Valotta Rodrigues, Rafael\",\"orcid\":\"0000-0002-2395-9957\"},{\"affiliation\":\"Department of Wind and Energy Systems, Technical University of Denmark, Roskilde, Denmark\",\"family\":\"Arasteh\",\"given\":\"Amir\",\"name\":\"Arasteh, Amir\"},{\"affiliation\":\"Department of Wind and Energy Systems, Technical University of Denmark, Roskilde, Denmark\",\"family\":\"Souza de Alencar\",\"given\":\"Mauricio\",\"name\":\"Souza de Alencar, Mauricio\",\"orcid\":\"0000-0002-5923-5619\"},{\"affiliation\":\"RWE Offshore Wind, Hamburg, Germany\",\"family\":\"Kapila\",\"given\":\"Abhinav\",\"name\":\"Kapila, Abhinav\"},{\"affiliation\":\"Department of Wind and Energy Systems, Technical University of Denmark, Roskilde, Denmark\",\"family\":\"Réthoré\",\"given\":\"Pierre-Elouan\",\"name\":\"Réthoré, Pierre-Elouan\",\"orcid\":\"0000-0002-2300-5440\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO, USA\",\"family\":\"Bortolotti\",\"given\":\"Pietro\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"Wind Energy Institute, Technical University of Munich, Garching bei München, Germany\",\"family\":\"Bottasso\",\"given\":\"Carlo L.\",\"name\":\"Bottasso, Carlo L.\",\"orcid\":\"0000-0002-9931-4389\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.23569977"
     },
@@ -30,11 +34,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through org:IEAWindSystems, which is an IEA Wind attribution."
+      "value": "Found through org:IEAWindSystems and query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-11-23T14:41:25Z"
+      "value": "2026-12-15T11:36:19Z"
     },
     {
       "key": "license_mapped",
@@ -42,7 +46,7 @@
     },
     {
       "key": "license_raw",
-      "value": "Apache-2.0"
+      "value": "apache-2.0"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_date",
@@ -58,31 +62,35 @@
     },
     {
       "key": "publisher",
-      "value": "GitHub"
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"https://github.com/IEAWindSystems/IEA-Wind-2200-22-ROWP\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.23569978\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.24374428\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
-      "value": "software"
+      "value": "dataset"
     },
     {
       "key": "resource_type",
-      "value": "research-software"
+      "value": "dataset"
     },
     {
       "key": "source_id",
-      "value": "IEAWindSystems/IEA-Wind-2200-22-ROWP"
+      "value": "10.5281/zenodo.23569977"
     },
     {
       "key": "source_key",
-      "value": "1aa8678fdd909bf385046ecc93f075093ca958a9:v1.1:4b2446f55aa313c3~m2"
+      "value": "2026-11-19T16:18:59Z~m2"
     },
     {
       "key": "source_system",
-      "value": "github"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"github\"]"
+      "value": "[\"datacite\",\"github\"]"
     },
     {
       "key": "source_url",
@@ -90,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/IEAWindSystems/IEA-Wind-2200-22-ROWP\"]"
+      "value": "[\"https://github.com/IEAWindSystems/IEA-Wind-2200-22-ROWP\",\"https://zenodo.org/doi/10.5281/zenodo.23569977\"]"
     },
     {
       "key": "withdrawn",
@@ -104,7 +112,7 @@
   ],
   "license_id": "apache",
   "name": "doi-10-5281-zenodo-23569977",
-  "notes": "",
+  "notes": "This repository contains the data and computational tools defining the IEA Wind 2200-22-MW Reference Offshore Wind Plants, encoded following the windIO ontology. The reference plants comprise three closely spaced wind plants with a total of 100 IEA Wind 22-MW turbines, exhibiting strong internal and external wake interactions.",
   "owner_org": "iea-wind",
   "private": false,
   "resources": [
@@ -120,8 +128,24 @@
     }
   ],
   "state": "active",
-  "tags": [],
-  "title": "IEAWindSystems/IEA-Wind-2200-22-ROWP",
-  "url": "https://github.com/IEAWindSystems/IEA-Wind-2200-22-ROWP",
+  "tags": [
+    {
+      "name": "offshore-wind"
+    },
+    {
+      "name": "reference-wind-plant"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-plant-layout-optimization"
+    },
+    {
+      "name": "windio"
+    }
+  ],
+  "title": "The IEA Wind 2200-22-MW Reference Offshore Wind Plants",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.23569977",
   "version": "v1.1"
 }

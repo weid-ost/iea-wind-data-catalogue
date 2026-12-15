@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2628 CD Delft, The Netherlands\",\"family\":\"Joshi\",\"given\":\"Rishikesh\",\"name\":\"Joshi, Rishikesh\",\"orcid\":\"0000-0003-1401-9127\"},{\"affiliation\":\"Ampyx Power B.V., 2521 AL The Hague, The Netherlands\",\"family\":\"Kruijff\",\"given\":\"Michiel\",\"name\":\"Kruijff, Michiel\",\"orcid\":\"0000-0003-0482-3568\"},{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2628 CD Delft, The Netherlands\",\"family\":\"Schmehl\",\"given\":\"Roland\",\"name\":\"Schmehl, Roland\",\"orcid\":\"0000-0002-4112-841X\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energies"
+    },
+    {
+      "key": "doi",
+      "value": "10.3390/en16042075"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.3390/en16042075"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-48\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-48, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2023-02-20"
+    },
+    {
+      "key": "publisher",
+      "value": "MDPI AG"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.3390/en16042075"
+    },
+    {
+      "key": "source_key",
+      "value": "ed00081fd3bc2c6d~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.3390/en16042075"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.3390/en16042075\",\"https://iea-wind.org/task48/t48-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-48"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-3390-en16042075",
+  "notes": "In the current auction-based electricity market, the design of utility-scale renewable energy systems has traditionally been driven by the levelised cost of energy (LCoE). However, the market is gradually moving towards a subsidy-free era, which will expose the power plant owners to the fluctuating prices of electricity. This paper presents a computational approach to account for the influence of time-varying electricity prices on the design of airborne wind energy (AWE) systems. The framework combines an analytical performance model, providing the power curve of the system, with a wind resource characterisation based on ERA5 reanalysis data. The resulting annual energy production (AEP) model is coupled with a parametric cost model based on reference prototype data from Ampyx Power B.V. extended by scaling laws. Ultimately, an energy price model using real-life data from the ENTSO-E platform maintained by the association of EU transmission system operators was used to estimate the revenue profile. This framework was then used to compare the performance of systems based on multiple economic metrics within a chosen design space. The simulation results confirmed the expected behaviour that the electricity produced at lower wind speeds has a higher value than that produced at higher wind speeds. To account for this electricity price dependency on wind speeds in the design process, we propose an economic metric defined as the levelised profit of energy (LPoE). This approach determines the trade-offs between designing a system that minimises cost and designing a system that maximises value.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.3390/en16042075"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Value-Driven System Design of Utility-Scale Airborne Wind Energy",
+  "url": "https://doi.org/10.3390/en16042075"
+}

@@ -1,6 +1,10 @@
 {
   "extras": [
     {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
       "key": "authors",
       "value": "[{\"name\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Bortolotti\",\"given\":\"Pietro\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"name\":\"USDOE Office of Energy Efficiency and Renewable Energy (EERE), Wind and Water Technologies Office\"},{\"affiliation\":\"Technical Univ. of Munich (Germany)\",\"family\":\"Tarres\",\"given\":\"Helena\",\"name\":\"Tarres, Helena\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Dykes\",\"given\":\"Katherine\",\"name\":\"Dykes, Katherine\"},{\"affiliation\":\"SINTEF Energy Research, Trondheim (Norway)\",\"family\":\"Merz\",\"given\":\"Karl\",\"name\":\"Merz, Karl\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Sethuraman\",\"given\":\"Latha\",\"name\":\"Sethuraman, Latha\",\"orcid\":\"0000-0001-6270-0430\"},{\"affiliation\":\"Technical Univ. of Denmark, Roskilde (Denmark)\",\"family\":\"Verelst\",\"given\":\"David\",\"name\":\"Verelst, David\"},{\"affiliation\":\"Technical Univ. of Denmark, Roskilde (Denmark)\",\"family\":\"Zahle\",\"given\":\"Frederik\",\"name\":\"Zahle, Frederik\"}]"
     },
@@ -30,11 +34,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Found through query:iea-wind-task-by-title and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:01Z"
+      "value": "2026-12-15T11:39:41Z"
     },
     {
       "key": "lifecycle_state",
@@ -42,7 +46,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
     },
     {
       "key": "published_date",
@@ -54,7 +58,11 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5194/wes-10-2515-2025\",\"identifier_type\":\"DOI\",\"relation\":\"HasPart\"},{\"identifier\":\"10.5194/wes-10-2299-2025\",\"identifier_type\":\"DOI\",\"relation\":\"HasPart\"}]"
+      "value": "[{\"identifier\":\"1529216\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/TP-5000-73492\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"10.5194/wes-10-2515-2025\",\"identifier_type\":\"DOI\",\"relation\":\"HasPart\"},{\"identifier\":\"10.5194/wes-10-2299-2025\",\"identifier_type\":\"DOI\",\"relation\":\"HasPart\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/TP-5000-73492"
     },
     {
       "key": "resource_kind",
@@ -62,31 +70,31 @@
     },
     {
       "key": "resource_type",
-      "value": "report"
+      "value": "technical-report"
     },
     {
       "key": "source_id",
-      "value": "10.2172/1529216"
+      "value": "1529216"
     },
     {
       "key": "source_key",
-      "value": "2026-08-21T16:54:42Z~m2"
+      "value": "2026-08-21T11:53:53Z~m2"
     },
     {
       "key": "source_system",
-      "value": "crossref"
+      "value": "osti"
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://doi.org/10.2172/1529216"
+      "value": "https://www.osti.gov/biblio/1529216"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.2172/1529216\",\"https://www.osti.gov/biblio/1529216\"]"
+      "value": "[\"https://www.osti.gov/biblio/1529216\",\"https://doi.org/10.2172/1529216\"]"
     },
     {
       "key": "withdrawn",
@@ -100,12 +108,36 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-2172-1529216",
-  "notes": "",
+  "notes": "This report describes two wind turbine models developed within the second work package (WP2) of IEA Wind Task 37 on Wind Energy Systems Engineering: Integrated RD&amp;D. The wind turbine models aim at acting as references for future research projects on wind energy, representing a modern land-based wind turbine and a next generation offshore wind turbine. The land-based design is a class IIIA geared configuration with a rated electrical power of 3.4-megawatts, a rotor diameter of 130 meters (m), and a hub height of 110 m. The offshore design is a class IA configuration with a rated electrical power of 10.0 megawatts, a rotor diameter of 198 m, and a hub height of 119 m. The offshore turbine adopts a direct-drive generator.",
   "owner_org": "nrel",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1529216"
+    }
+  ],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "iea-wind-task-37"
+    },
+    {
+      "name": "international-energy-agency"
+    },
+    {
+      "name": "reference-wind-turbine"
+    },
+    {
+      "name": "systems-engineering"
+    },
+    {
+      "name": "wind-turbine-design"
+    }
+  ],
   "title": "IEA Wind TCP Task 37: Systems Engineering in Wind Energy - WP2.1 Reference Wind Turbines",
   "url": "https://doi.org/10.2172/1529216"
 }

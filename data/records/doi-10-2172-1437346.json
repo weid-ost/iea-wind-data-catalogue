@@ -1,0 +1,149 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\"},{\"name\":\"USDOE Office of Energy Efficiency and Renewable Energy (EERE), Wind and Water Technologies Office (EE-4W)\"},{\"affiliation\":\"Ea Energy Analyses, Copenhagen (Denmark)\",\"family\":\"Riva\",\"given\":\"Alberto\",\"name\":\"Riva, Alberto\"},{\"affiliation\":\"Ea Energy Analyses, Copenhagen (Denmark)\",\"family\":\"Hethey\",\"given\":\"Janos\",\"name\":\"Hethey, Janos\"},{\"affiliation\":\"Danish Energy Agency, Copenhagen (Denmark)\",\"family\":\"Vitina\",\"given\":\"Aisma\",\"name\":\"Vitina, Aisma\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.2172/1437346"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.2172/1437346"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-26\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:39:42Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2017-11-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Office of Scientific and Technical Information (OSTI)"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1437346\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/TP-6A20-70337\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/TP-6A20-70337"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "technical-report"
+    },
+    {
+      "key": "source_id",
+      "value": "1437346"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-08-21T11:12:17Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1437346"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1437346\",\"https://doi.org/10.2172/1437346\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-26"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-2172-1437346",
+  "notes": "This report analyzes the impact of different land-based wind turbine designs on grid integration and related system value and cost. This topic has been studied in a number of previous publications, showing the potential benefits of wind turbine technologies that feature higher capacity factors. Building on the existing literature, this study aims to quantify the effects of different land-based wind turbine designs in the context of a projection of the European power system to 2030. This study contributes with insights on the quantitative effects in a likely European market setup, taking into account the effect of existing infrastructure on both existing conventional and renewable generation capacities. Furthermore, the market effects are put into perspective by comparing cost estimates for deploying different types of turbine design. Although the study focuses on Europe, similar considerations and results can be applied to other power systems with high wind penetration.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1437346"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "design"
+    },
+    {
+      "name": "iea-wind"
+    },
+    {
+      "name": "international-energy-agency"
+    },
+    {
+      "name": "scenarios"
+    },
+    {
+      "name": "task-26"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-turbine"
+    }
+  ],
+  "title": "IEA Wind TCP Task 26: Impacts of Wind Turbine Technology on the System Value of Wind in Europe",
+  "url": "https://doi.org/10.2172/1437346"
+}

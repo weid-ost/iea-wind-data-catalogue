@@ -1,19 +1,123 @@
 {
   "cache": {
-    "hit_rate": 0.0,
-    "hits": 0,
-    "misses": 0
+    "hit_rate": 0.75,
+    "hits": 12,
+    "misses": 4
   },
-  "dropped_dois": [],
-  "events_appended": 51,
-  "finished_at": "2026-12-14T23:27:43Z",
+  "dropped_dois": [
+    {
+      "context": "osti:1843208",
+      "doi": "10.32040/2242-122x.2021.t396",
+      "reason": "did-not-resolve"
+    }
+  ],
+  "events_appended": 217,
+  "finished_at": "2026-12-15T11:48:03Z",
   "harvest_version": "0.1.0",
-  "inclusion": {
-    "direct": 652,
-    "none": 149
+  "hosts": {
+    "api.crossref.org": {
+      "advertised_limits": {
+        "polite-array": "3 per 1s",
+        "public-array": "1 per 1s",
+        "public-single": "5 per 1s"
+      },
+      "failed": 0,
+      "gave_up": 0,
+      "max_seconds_per_run": 300.0,
+      "min_request_interval_seconds": 0.5,
+      "refused": 0,
+      "request_seconds": 260.1,
+      "requests": 245,
+      "retried": 0,
+      "skipped": 0
+    },
+    "api.datacite.org": {
+      "advertised_limits": {},
+      "failed": 0,
+      "gave_up": 0,
+      "max_seconds_per_run": 300.0,
+      "min_request_interval_seconds": 0.0,
+      "refused": 0,
+      "request_seconds": 68.3,
+      "requests": 223,
+      "retried": 0,
+      "skipped": 0
+    },
+    "api.github.com": {
+      "advertised_limits": {},
+      "failed": 0,
+      "gave_up": 0,
+      "max_seconds_per_run": 300.0,
+      "min_request_interval_seconds": 0.0,
+      "refused": 0,
+      "request_seconds": 62.1,
+      "requests": 229,
+      "retried": 0,
+      "skipped": 0
+    },
+    "iea-wind.org": {
+      "advertised_limits": {},
+      "failed": 0,
+      "gave_up": 0,
+      "max_seconds_per_run": 300.0,
+      "min_request_interval_seconds": 0.0,
+      "refused": 0,
+      "request_seconds": 53.3,
+      "requests": 44,
+      "retried": 0,
+      "skipped": 0
+    },
+    "www.osti.gov": {
+      "advertised_limits": {},
+      "failed": 0,
+      "gave_up": 0,
+      "max_seconds_per_run": 300.0,
+      "min_request_interval_seconds": 0.0,
+      "refused": 0,
+      "request_seconds": 0.5,
+      "requests": 3,
+      "retried": 0,
+      "skipped": 0
+    },
+    "zenodo.org": {
+      "advertised_limits": {},
+      "failed": 1,
+      "gave_up": 0,
+      "max_seconds_per_run": 300.0,
+      "min_request_interval_seconds": 0.0,
+      "refused": 0,
+      "request_seconds": 162.7,
+      "requests": 60,
+      "retried": 0,
+      "skipped": 0
+    }
   },
-  "max_records": 50,
+  "inclusion": {
+    "cited-by": 3,
+    "cites": 6,
+    "direct": 739,
+    "none": 193
+  },
+  "max_changes": 50,
   "notices": [
+    {
+      "deferred": 41,
+      "detail": "41 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "source": "zenodo",
+      "type": "changes_deferred"
+    },
+    {
+      "deferred": 57,
+      "detail": "57 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "source": "osti",
+      "type": "changes_deferred"
+    },
+    {
+      "deferred": 6,
+      "detail": "6 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "source": "ieawind",
+      "type": "changes_deferred"
+    },
     {
       "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
@@ -36,105 +140,31 @@
       "url": "https://iea-wind.org/task41/t41-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Distributed Wind Data Catalog Development Guide and Instruction Manual",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task41/t41-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Investigation of time-dependent turbulence on small wind turbines: a comparison with the turbulence model of IEC 61400",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task41/t41-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Research on optimal configuration of wind-solar storage off-grid system based on load demand",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task41/t41-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Analysis of the Effect of Building Disturbance on the Performance of Distributed Vertical Axis Wind Turbines",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task41/t41-publications/"
     },
     {
@@ -166,15 +196,17 @@
       "url": "https://iea-wind.org/task45/t45-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Task 45 Blade End-of-Life Treatments: State of the Art, Challenges, Barriers & Environmental Impacts",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task45/t45-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Task 45 A review of the current state of blade design and novel materials research for improved recyclability of wind turbine blades",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task45/t45-publications/"
     },
     {
@@ -220,15 +252,10 @@
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Airborne Wind Energy Certification Roadmap",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
@@ -239,310 +266,316 @@
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Power Smoothing by Tether Force Control for Airborne Wind Energy Systems",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Kitepower Wind Energy: Insights from RWE’s Test Site Operations",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Atmospheric Event-Driven Loads for Rigid Airborne Wind Energy Systems",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Standardisation and Certification Pathways for Airborne Wind Energy",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Site Identification for Airborne Wind Energy: Ireland Case Study",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Site Identification for Airborne Wind Energy: Netherlands Case Study",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Reference Economic Model for Airborne Wind Energy Systems",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Power Curve Modelling of Fixed-Wing Airborne Wind Energy Systems",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Swinging Motion of a Kite: Implications for Aerodynamic Modelling",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Community Acceptance of Airborne Wind Energy Versus Conventional Wind Farms",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Preparing Airborne Wind Energy Systems for Deployment: Policy and Regulatory Insights",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Fault-Tolerant Flight Control for Flexible Wing Airborne Wind Energy Systems",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Safety-Aware Hybrid Control for Airborne Wind Energy Systems",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Lifting-Line Aerodynamics for Airborne Wind Energy Wings",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Improved Lifting-Line Aerodynamics for Airborne Wind Energy Applications",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Frequency Response Modelling for Tethered Airborne Wind Energy Systems",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "High-Resolution Time Series for Energy System Modelling with Airborne Wind Energy",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Life-Cycle Assessment of a Soft-Wing Airborne Wind Energy System in a Hybrid Power Plant",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Potential Role of Airborne and Floating Wind in the North Sea Energy Transition",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Policy and Regulatory Outlook for Airborne Wind Energy Deployment",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Aeroacoustics of Airborne Wind Energy Systems",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "A whole-energy system perspective to floating wind turbines and airborne wind energy in The North Sea region",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Site Identification Analysis for AWE Devices. A case study in Germany.",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Eco-conscious design evaluation of Airborne Wind Energy Systems using Life Cycle Assessment",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Europe-wide energy system scenarios for wind deployment areas",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Modelling Aeroelastic Deformation of Flexible Membrane Kites",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Hybrid Power Systems for Oﬀ-grid Applications Using Airborne Wind Energy",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Fast Aeroelastic Model of a Leading-Edge Inﬂatable Kite",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Safe Operation and Airspace Integration of Airborne Wind Energy Systems – White Paper of the AWE industry",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Aero-structural Design and Optimisation of Tethered Composite Wings: Computational Methods for Initial Design of Airborne Wind Energy Systems",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Eco-Conscious Design Evaluation of Airborne Wind Energy Systems using Life Cycle Assessment",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Aeroacoustics of Airborne Wind Energy Systems",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Getting airborne – the need to realise the benefits of airborne wind energy for net zero",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "The Airborne Wind Energy Resource Analysis Tool AWERA",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Life-Cycle Assessment of an Airborne Wind Energy System, Interreg NWE – MegaAWE project",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task48/t48-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
+      "title": "General Meeting 2025",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task52/t52-workplan-deliverables/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
+      "title": "General Meeting 2024",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task52/t52-workplan-deliverables/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
+      "title": "General Meeting 2023",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task52/t52-workplan-deliverables/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
+      "title": "General Meeting 2022",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task52/t52-workplan-deliverables/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
+      "title": "Annual Report 2024, Task52, Large-Scale Deployment of Wind Lidar (Wind Lidar) – IEA Wind TCP",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task52/t52-workplan-deliverables/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
+      "title": "Market value of wind-battery hybrids in the future European power system",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task53/task-53-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
+      "title": "Wind Technology, Cost, and Performance Trends for Denmark, Germany, Ireland, Japan, Norway, Sweden, the European Union, and the United States 2016-2019",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task53/task-53-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
+      "title": "Tracking Market Value of Wind: Analysis of the Historical Market Value of Wind in Europe",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task53/task-53-publications/"
     },
     {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "detail": "publication list appears to live in linked PDFs; PDF parsing is out of scope for v1 (fixture iea-11)",
+      "iea_task": "task-55",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2024/04/The-IEA-Wind-Task-55-Report.pdf",
+        "https://iea-wind.org/wp-content/uploads/2024/04/iea-22-280-rwt-report.pdf"
+      ],
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task48/t48-publications/"
+      "type": "coverage_gap_pdf_only",
+      "url": "https://iea-wind.org/task55/task-55-publications/"
     },
     {
       "action": "review required — no merge was applied",
@@ -969,58 +1002,64 @@
   "pending_extraction": 0,
   "records": {
     "pruned": 0,
-    "total": 801,
-    "unchanged": 751,
-    "written": 50
+    "total": 941,
+    "unchanged": 734,
+    "written": 207
   },
   "sources": {
     "crossref": {
-      "changed": 0,
+      "changed": 47,
+      "deferred": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
-      "seen": 40,
-      "skipped_unchanged": 40
+      "seen": 65,
+      "skipped_unchanged": 18
     },
     "datacite": {
-      "changed": 0,
+      "changed": 16,
+      "deferred": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
-      "seen": 50,
-      "skipped_unchanged": 50
+      "seen": 472,
+      "skipped_unchanged": 456
     },
     "github": {
-      "changed": 2,
+      "changed": 4,
+      "deferred": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
-      "seen": 49,
-      "skipped_unchanged": 47
+      "seen": 48,
+      "skipped_unchanged": 44
     },
     "ieawind": {
-      "changed": 49,
+      "changed": 50,
+      "deferred": 6,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
-      "seen": 50,
-      "skipped_unchanged": 1
+      "seen": 106,
+      "skipped_unchanged": 50
     },
     "osti": {
-      "changed": 0,
+      "changed": 50,
+      "deferred": 57,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
-      "seen": 36,
-      "skipped_unchanged": 36
+      "seen": 107,
+      "skipped_unchanged": 0
     },
     "wdh": {
       "changed": 0,
+      "deferred": 0,
       "enabled": true,
       "errors": [
         "Wind Data Hub listing is not machine-readable without credentials (Spike 4, verified 2026-08-31, re-verified 2026-09-01): /api/info advertises an AWS API Gateway that answers 403 'Missing Authentication Token', and the site's /api/datasets/_search proxy rejects GET with 404 and unauthenticated POST with 419 (CSRF). Set $WDH_API_TOKEN if a credential is ever issued; the adapter is disabling itself for this run and existing records are untouched."
@@ -1031,16 +1070,17 @@
       "skipped_unchanged": 0
     },
     "zenodo": {
-      "changed": 0,
+      "changed": 50,
+      "deferred": 41,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "reachable": true,
-      "seen": 50,
-      "skipped_unchanged": 50
+      "seen": 214,
+      "skipped_unchanged": 123
     }
   },
-  "started_at": "2026-12-14T23:25:49Z",
+  "started_at": "2026-12-15T11:36:05Z",
   "unmapped_licenses": [
     {
       "identity_key": "10.1002/we.1588",
@@ -1048,9 +1088,24 @@
       "name": "doi-10-1002-we-1588"
     },
     {
+      "identity_key": "10.1002/wene.398",
+      "license_raw": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+      "name": "doi-10-1002-wene-398"
+    },
+    {
       "identity_key": "10.1007/978-3-030-05455-7",
       "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
       "name": "doi-10-1007-978-3-030-05455-7"
+    },
+    {
+      "identity_key": "10.1007/978-3-658-44976-6_2",
+      "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+      "name": "doi-10-1007-978-3-658-44976-6_2"
+    },
+    {
+      "identity_key": "10.1016/j.ejcon.2023.100867",
+      "license_raw": "https://www.elsevier.com/legal/tdmrep-license",
+      "name": "doi-10-1016-j-ejcon-2023-100867"
     },
     {
       "identity_key": "10.1016/j.energy.2021.120076",
@@ -1058,9 +1113,39 @@
       "name": "doi-10-1016-j-energy-2021-120076"
     },
     {
+      "identity_key": "10.1038/s41560-020-00717-1",
+      "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+      "name": "doi-10-1038-s41560-020-00717-1"
+    },
+    {
+      "identity_key": "10.1038/s41560-021-00810-z",
+      "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+      "name": "doi-10-1038-s41560-021-00810-z"
+    },
+    {
+      "identity_key": "10.1109/access.2021.3064888",
+      "license_raw": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "name": "doi-10-1109-access-2021-3064888"
+    },
+    {
       "identity_key": "10.1109/mim.2023.10146566",
       "license_raw": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
       "name": "doi-10-1109-mim-2023-10146566"
+    },
+    {
+      "identity_key": "10.1115/iowtc2025-165418",
+      "license_raw": "https://www.asme.org/publications-submissions/publishing-information/legal-policies",
+      "name": "doi-10-1115-iowtc2025-165418"
+    },
+    {
+      "identity_key": "10.1115/omae2025-156553",
+      "license_raw": "https://www.asme.org/publications-submissions/publishing-information/legal-policies",
+      "name": "doi-10-1115-omae2025-156553"
+    },
+    {
+      "identity_key": "10.1115/omae2025-157008",
+      "license_raw": "https://www.asme.org/publications-submissions/publishing-information/legal-policies",
+      "name": "doi-10-1115-omae2025-157008"
     },
     {
       "identity_key": "10.1260/0309-524x.36.1.1",
@@ -1093,6 +1178,11 @@
       "name": "doi-10-2314-kxp-1790034779"
     },
     {
+      "identity_key": "10.32604/ee.2021.017464",
+      "license_raw": "https://doi.org/10.32604/TSP-CROSSMARKPOLICY",
+      "name": "doi-10-32604-ee-2021-017464"
+    },
+    {
       "identity_key": "10.34657/21046",
       "license_raw": "Creative Commons Attribution-NonDerivs 3.0 Germany",
       "name": "doi-10-34657-21046"
@@ -1108,9 +1198,34 @@
       "name": "doi-10-34657-42560"
     },
     {
+      "identity_key": "10.34657/45984",
+      "license_raw": "CC BY-ND 3.0 DE",
+      "name": "doi-10-34657-45984"
+    },
+    {
       "identity_key": "10.48550/arxiv.2006.07598",
       "license_raw": "arXiv.org perpetual, non-exclusive license",
       "name": "doi-10-48550-arxiv-2006-07598"
+    },
+    {
+      "identity_key": "10.48550/arxiv.2609.16254",
+      "license_raw": "arXiv.org perpetual, non-exclusive license",
+      "name": "doi-10-48550-arxiv-2609-16254"
+    },
+    {
+      "identity_key": "10.48550/arxiv.2611.21185",
+      "license_raw": "arXiv.org perpetual, non-exclusive license",
+      "name": "doi-10-48550-arxiv-2611-21185"
+    },
+    {
+      "identity_key": "10.48550/arxiv.2612.18456",
+      "license_raw": "arXiv.org perpetual, non-exclusive license",
+      "name": "doi-10-48550-arxiv-2612-18456"
+    },
+    {
+      "identity_key": "10.48550/arxiv.2612.22140",
+      "license_raw": "arXiv.org perpetual, non-exclusive license",
+      "name": "doi-10-48550-arxiv-2612-22140"
     },
     {
       "identity_key": "10.5281/zenodo.10961974",

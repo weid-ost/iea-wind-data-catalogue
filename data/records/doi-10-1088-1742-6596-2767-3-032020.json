@@ -1,0 +1,142 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Thedin, R.\",\"orcid\":\"0000-0001-5336-7875\"},{\"affiliation\":\"Shell Global Solutions International B.V., The Hague (Netherlands)\",\"name\":\"Kreeft, J.\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Barter, G.\",\"orcid\":\"0000-0001-7757-8853\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Jonkman, J.\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"Shell International Exploration and Production, Houston, TX (United States)\",\"name\":\"Shaler, K.\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics. Conference Series"
+    },
+    {
+      "key": "doi",
+      "value": "10.1088/1742-6596/2767/3/032020"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:39:44Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1088/1742-6596/2767/3/032020"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:39:44Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-06-10"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"2396314\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/JA-5000-88694\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/2396314\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/JA-5000-88694"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "2396314"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-08-21T14:59:08Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/2396314"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/2396314\",\"https://www.osti.gov/pages/biblio/2396314\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-1088-1742-6596-2767-3-032020",
+  "notes": "Wake steering strategies often seek to gain power at the expense of increased fatigue loads. Here, we investigate the feasibility of applying wake steering at an above-rated condition. In such a condition, the farm is operating at rated power, and thus, increased power output is not the goal. Instead, wake steering is considered in the context of load reduction. We perform a sweep of wind directions and yaw misalignment angles, ranging from negative to positive values. This approach allows us to obtain trends and identify asymmetries in turbine response for symmetric scenarios. We use a wind farm consisting of five aligned IEA Wind 15-MW reference wind turbines, and analyze trends related to the blade-root, low-speed shaft, and tower-base moments, both in terms of standard deviation and damage equivalent loads. We show that for any given fixed wind direction, the turbines can be yawed such that the fatigue loads are reduced. Reductions of up to 5% (depending on the component) in terms of standard deviation and damage equivalent loads can be achieved by negatively yawing the turbine. A negative yaw misalignment has shown to be the direction of larger improvements. Such results contrast those found for below-rated conditions, where a positive yaw misalignment is typically preferred. However, since load reduction is not uniform across all component loads, more study and consideration is required before operational recommendations can be made.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/2396314"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "fast.farm"
+    },
+    {
+      "name": "fatigue-loading"
+    },
+    {
+      "name": "negative-yaw-angle"
+    },
+    {
+      "name": "structural-response"
+    },
+    {
+      "name": "wake-steering"
+    },
+    {
+      "name": "wind-turbine-controls"
+    }
+  ],
+  "title": "Impact of wake steering on loads of downstream wind turbines at an above-rated condition",
+  "url": "https://www.osti.gov/biblio/2396314"
+}

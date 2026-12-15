@@ -6,7 +6,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"name\":\"Giebel, Gregor\"},{\"name\":\"Draxl, Caroline\",\"orcid\":\"0000-0001-5532-6268\"},{\"name\":\"Frank, Helmut\"},{\"name\":\"Zack, John\"},{\"name\":\"Mohrlen, Corinna\"},{\"name\":\"Kariniotakis, George\"},{\"name\":\"Browell, Jethro\"},{\"name\":\"Bessa, Ricardo\"},{\"name\":\"Lenaghan, David\"}]"
+      "value": "[{\"affiliation\":\"DTU Wind &amp; Energy Systems, Risö,4000 Roskilde,Denmark\",\"family\":\"Giebel\",\"given\":\"G.\",\"name\":\"Giebel, G.\"},{\"affiliation\":\"NREL,Golden (CO),U.S.A.\",\"family\":\"Draxl\",\"given\":\"C.\",\"name\":\"Draxl, C.\"},{\"affiliation\":\"Deutscher Wetterdienst,Offenbach,Germany\",\"family\":\"Frank\",\"given\":\"H.\",\"name\":\"Frank, H.\"},{\"affiliation\":\"MESO, Inc., Troy,New York,United States\",\"family\":\"Zack\",\"given\":\"J.\",\"name\":\"Zack, J.\"},{\"affiliation\":\"WEPROG,Assens,Denmark\",\"family\":\"Möhrlen\",\"given\":\"C.\",\"name\":\"Möhrlen, C.\"},{\"affiliation\":\"Mines Paris, PSL University, Centre PERSEE,Sophia Antipolis,France\",\"family\":\"Kariniotakis\",\"given\":\"G.\",\"name\":\"Kariniotakis, G.\"},{\"affiliation\":\"University of Glasgow,Glasgow,UK\",\"family\":\"Browell\",\"given\":\"J.\",\"name\":\"Browell, J.\"},{\"affiliation\":\"INESC TEC,Porto,Portugal\",\"family\":\"Bessa\",\"given\":\"R.\",\"name\":\"Bessa, R.\"},{\"affiliation\":\"National Grid ESO,Wokingham,UK\",\"family\":\"Lenaghan\",\"given\":\"D.\",\"name\":\"Lenaghan, D.\"}]"
+    },
+    {
+      "key": "container",
+      "value": "IET Conference Proceedings"
     },
     {
       "key": "doi",
@@ -34,11 +38,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Attributed to task-36 and task-51."
+      "value": "Found through query:iea-wind-task-by-title and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:31:12Z"
+      "value": "2026-12-15T11:39:28Z"
     },
     {
       "key": "lifecycle_state",
@@ -46,15 +50,15 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
     },
     {
       "key": "published_date",
-      "value": "2023-05-05"
+      "value": "2023-01-25"
     },
     {
       "key": "publisher",
-      "value": "Piscataway, NJ: Institute of Electrical and Electronics Engineers (IEEE)"
+      "value": "Institution of Engineering and Technology (IET)"
     },
     {
       "key": "related_identifiers",
@@ -86,7 +90,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
@@ -94,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1995466\"]"
+      "value": "[\"https://www.osti.gov/biblio/1995466\",\"https://doi.org/10.1049/icp.2022.2830\",\"http://digital-library.theiet.org/doi/10.1049/icp.2022.2830\"]"
     },
     {
       "key": "withdrawn",
@@ -142,6 +146,6 @@
       "name": "wind-power-plants"
     }
   ],
-  "title": "Forecasting for the Weather Driven Energy System - A New Task under IEA Wind",
-  "url": "https://www.osti.gov/biblio/1995466"
+  "title": "Forecasting for the weather driven energy system - a new task under IEA wind",
+  "url": "https://doi.org/10.1049/icp.2022.2830"
 }

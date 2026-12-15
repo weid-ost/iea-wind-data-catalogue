@@ -1,0 +1,99 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States)\",\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Hand\",\"given\":\"Maureen\",\"name\":\"Hand, Maureen\"},{\"affiliation\":\"European Wind Energy Association, Brussels (Belgium)\",\"family\":\"Arapogianni\",\"given\":\"Athanasia\",\"name\":\"Arapogianni, Athanasia\"},{\"affiliation\":\"Spanish Wind Energy Association, Madrid (Spain)\",\"family\":\"Ceña\",\"given\":\"Alberto\",\"name\":\"Ceña, Alberto\"},{\"affiliation\":\"Spanish Wind Energy Association, Madrid (Spain)\",\"family\":\"Simonot\",\"given\":\"Emilien\",\"name\":\"Simonot, Emilien\"},{\"affiliation\":\"Ea Energy Analyses, København (Denmark)\",\"family\":\"James-Smith\",\"given\":\"Edward\",\"name\":\"James-Smith, Edward\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.2172/1043777"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.2172/1043777"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:32Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2012-05-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Office of Scientific and Technical Information (OSTI)"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "10.2172/1043777"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-12-03T15:54:36Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.2172/1043777"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.2172/1043777\",\"https://www.osti.gov/biblio/1043777\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-2172-1043777",
+  "notes": "<p>Over the past 30 years, wind power has become a mainstream source of electricity generation around the world. However, the future of wind power will depend a great deal on the ability of the industry to continue to achieve cost of energy reductions. In this summary report, developed as part of the International Energy Agency Wind Implementing Agreement Task 26, titled 'The Cost of Wind Energy,' we provide a review of historical costs, evaluate near-term market trends, review the methods used to estimate long-term cost trajectories, and summarize the range of costs projected for onshore wind energy across an array of forward-looking studies and scenarios. We also highlight the influence of high-level market variables on both past and future wind energy costs.</p>",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "IEA Wind Task 26: The Past and Future Cost of Wind Energy, Work Package 2",
+  "url": "https://doi.org/10.2172/1043777"
+}

@@ -26,15 +26,15 @@
     },
     {
       "key": "inclusion_basis",
-      "value": "none"
+      "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:\"IEA Wind\", which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Found through query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:31:07Z"
+      "value": "2026-12-15T11:39:33Z"
     },
     {
       "key": "lifecycle_state",

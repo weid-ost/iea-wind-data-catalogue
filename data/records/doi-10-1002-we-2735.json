@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Beiter\",\"given\":\"Philipp\",\"name\":\"Beiter, Philipp\",\"orcid\":\"0000-0002-9339-7398\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory  Berkeley California USA\",\"family\":\"Rand\",\"given\":\"Joseph T.\",\"name\":\"Rand, Joseph T.\",\"orcid\":\"0000-0002-6398-2473\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory  Berkeley California USA\",\"family\":\"Seel\",\"given\":\"Joachim\",\"name\":\"Seel, Joachim\",\"orcid\":\"0000-0002-2188-4218\"},{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\",\"orcid\":\"0000-0001-8901-6620\"},{\"affiliation\":\"U.S. Department of Energy  Washington D.C. USA\",\"family\":\"Gilman\",\"given\":\"Patrick\",\"name\":\"Gilman, Patrick\",\"orcid\":\"0000-0001-7653-4701\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory  Berkeley California USA\",\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\",\"orcid\":\"0000-0002-2540-1092\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy"
+    },
+    {
+      "key": "doi",
+      "value": "10.1002/we.2735"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1002/we.2735"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-53\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-53, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-05-06"
+    },
+    {
+      "key": "publisher",
+      "value": "Wiley"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1002/we.2735"
+    },
+    {
+      "key": "source_key",
+      "value": "8384c8d3523c2aaa~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1002/we.2735"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1002/we.2735\",\"https://iea-wind.org/task53/task-53-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-53"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-1002-we-2735",
+  "notes": "Abstract\n                  Wind power technology has changed rapidly in recent years. Technology innovation, evolving power markets, and competing land and ocean uses continue to influence the design and operation of wind turbines and plants. Anticipating these trends and their impact on future facilities can inform commercial strategies and research priorities. Drawing from a recent survey of 140 of the world's foremost wind experts, we identify expectations of future wind plant design in 2035, both for onshore and offshore wind. Experts anticipate continued growth in turbine size, to 5.5 (onshore) and 17 MW (offshore), with plants located in increasingly less favorable wind and siting regimes. They expect plant sizes of 1,100 MW for fixed‐bottom and 600 MW for floating offshore wind. Experts forecast enhanced grid‐system value from wind through significant to widespread use of larger rotors, hybrid projects with batteries and hydrogen production, and more. To explain experts' perspectives on future plant design and operation, we identify five mechanisms: economies of unit, plant, and resource scale; grid‐system value economies; and production efficiencies. We characterize learning effects as a moderating influence on the strength of these mechanisms. In combination, experts predict that these design choices support levelized cost of energy reductions of 27% (onshore) and 17%–35% (floating and fixed‐bottom offshore) by 2035 compared to today, while enhancing wind energy's grid service offerings. Our findings provide a much‐needed benchmark for representing future wind technologies in power sector models and address a critical research gap by explaining the economics behind wind energy design choices.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.1002/we.2735"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Expert perspectives on the wind plant of the future",
+  "url": "https://doi.org/10.1002/we.2735"
+}

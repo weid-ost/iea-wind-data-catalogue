@@ -1,0 +1,146 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Millnex Oy\",\"family\":\"Alpila\",\"given\":\"Pia\",\"name\":\"Alpila, Pia\",\"orcid\":\"0009-0000-1457-7714\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.23562860"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.23562860"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:19Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-10-22"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.23563842\",\"identifier_type\":\"DOI\",\"relation\":\"IsDerivedFrom\"},{\"identifier\":\"10.5281/zenodo.23563219\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.23558825\",\"identifier_type\":\"DOI\",\"relation\":\"IsDocumentedBy\"},{\"identifier\":\"10.1002/we.70010\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"https://github.com/Exawind/amr-wind/tree/48346657f9f3d1e48af3627e30cc74f5fe8ad019\",\"identifier_type\":\"URL\",\"relation\":\"IsCompiledBy\"},{\"identifier\":\"10.11581/dtu.00000317\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"https://alpila.eu\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementedBy\"},{\"identifier\":\"10.5281/zenodo.23562859\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "dataset"
+    },
+    {
+      "key": "resource_type",
+      "value": "dataset"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.23562860"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-11-27T12:28:57Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.23562860"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23562860\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-23562860",
+  "notes": "This dataset contains seven large-eddy simulations (LES) of a single wind turbine rotor in a neutral atmospheric boundary layer with Coriolis-driven wind veer. The rotor is a uniform-thrust actuator disc of the IEA Wind 22 MW reference turbine size (D = 284 m, hub height 170 m, C_T = 0.8, no rotation). In five cases the rotor has -20, -10, 0, +10 and +20 degrees of yaw misalignment relative to the measured hub-height flow direction. Two aligned cases have a shaft tilt of +6 and -6 degrees in the solver's convention. All seven cases restart from the same precursor checkpoint and use the same saved inflow planes. The differences between cases come from the rotor setting only. The simulations were made in September 2026 with AMR-Wind (now Kynema-SGF) on two GPUs.\n\nHub-height inflow: 9.36 m/s, turbulence intensity 0.056, friction velocity 0.381 m/s, flow direction 8.78 degrees from the x axis, veer about 4.4 degrees across the rotor. The domain is 7168 x 3072 x 1536 m with 16 m base cells and 8 m cells from the ground to 400 m (35.5 cells per rotor diameter). Each case covers 3449 s. The output is five cross-stream planes at 3, 6.5, 10, 13.5 and 20.5 D across the full domain width every 20 steps, and a hub-height plane over the whole domain every 100 steps. The planes are given in the solver's native format and as ASCII, with the input decks, solver logs and boundary-layer statistics.\n\nKnown flaws. The solver did not output rotor force or power. The rotor is a constant-C_T disc without rotation or controller. In this code a positive tilt is nose-down (the +6 case), and the -6 case is the conventional nose-up tilt. The precursor failed one of five acceptance items (boundary-layer depth drift 9.4 percent against a 5 percent limit) and has no capping inversion. The planes are normal to x, and the flow is 8.78 degrees off x. There is one inflow condition and one realisation. The summary averages cover about 1100 s and have no uncertainty estimate. Details are in README.md in the record.\n\nAlpila|WIND official website alpila.eu",
+  "owner_org": "zenodo-community",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [
+    {
+      "name": "actuator-disc"
+    },
+    {
+      "name": "amr-wind"
+    },
+    {
+      "name": "atmospheric-boundary-layer"
+    },
+    {
+      "name": "iea-22-mw"
+    },
+    {
+      "name": "kynema-sgf"
+    },
+    {
+      "name": "large-eddy-simulation"
+    },
+    {
+      "name": "offshore-wind"
+    },
+    {
+      "name": "shaft-tilt"
+    },
+    {
+      "name": "wake-deflection"
+    },
+    {
+      "name": "wind-veer"
+    },
+    {
+      "name": "yaw-misalignment"
+    }
+  ],
+  "title": "Large-eddy simulations of a yawed and tilted actuator disc in a veering neutral atmospheric boundary layer: five yaw misalignments and two tilts (AMR-Wind, IEA 22 MW scale)",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.23562860",
+  "version": "1.0"
+}

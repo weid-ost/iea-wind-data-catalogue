@@ -1,0 +1,95 @@
+{
+  "extras": [
+    {
+      "key": "doi",
+      "value": "10.1016/c2021-0-03549-5"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:33Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1016/c2021-0-03549-5"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:33Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2023"
+    },
+    {
+      "key": "publisher",
+      "value": "Elsevier"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1016/c2021-0-03549-5"
+    },
+    {
+      "key": "source_key",
+      "value": "2022-11-16T14:26:04Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1016/c2021-0-03549-5"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1016/c2021-0-03549-5\",\"https://linkinghub.elsevier.com/retrieve/pii/C20210035495\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-1016-c2021-0-03549-5",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "IEA Wind Recommended Practice for the Implementation of Renewable Energy Forecasting Solutions",
+  "url": "https://doi.org/10.1016/c2021-0-03549-5"
+}

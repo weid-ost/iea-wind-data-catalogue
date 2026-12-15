@@ -25,16 +25,20 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-48\"]"
+    },
+    {
       "key": "inclusion_basis",
-      "value": "cites"
+      "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Cites 10.5194/wes-5-1097-2020, which the catalogue holds."
+      "value": "Found through task-page:task-48, which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-21T09:57:35Z"
+      "value": "2026-12-15T11:48:01Z"
     },
     {
       "key": "license_mapped",
@@ -50,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
     },
     {
       "key": "published_date",
@@ -78,15 +82,15 @@
     },
     {
       "key": "source_key",
-      "value": "2026-09-15T08:53:35Z~m2"
+      "value": "ed00081fd3bc2c6d~m2"
     },
     {
       "key": "source_system",
-      "value": "crossref"
+      "value": "ieawind"
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -94,20 +98,30 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.5194/wes-8-1153-2023\",\"https://wes.copernicus.org/articles/8/1153/2023/\"]"
+      "value": "[\"https://doi.org/10.5194/wes-8-1153-2023\",\"https://iea-wind.org/task48/t48-publications/\",\"https://wes.copernicus.org/articles/8/1153/2023/\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-48"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5194-wes-8-1153-2023",
   "notes": "<p> This study investigates the performance of pumping-mode ground-generation airborne wind energy systems (AWESs) by determining cyclical, feasible, power-optimal flight trajectories based on realistic vertical wind velocity profiles. These 10 min profiles, derived from mesoscale weather simulations at an offshore and an onshore site in Europe, are incorporated into an optimal control model that maximizes average cycle power by optimizing the trajectory. To reduce the computational cost, representative wind conditions are determined based on k -means clustering. The results describe the influence of wind speed magnitude and profile shape on the power, tether tension, tether reeling speed, and kite trajectory during a pumping cycle. The effect of mesoscale-simulated wind profiles on power curves is illustrated by comparing them to logarithmic wind profiles. Offshore, the results are in good agreement, while onshore power curves differ due to more frequent non-monotonic wind conditions. Results are references against a simplified quasi-steady-state model and wind turbine model. This study investigates how power curves based on mesoscale-simulated wind profiles are affected by the choice of reference height. Our data show that optimal operating heights are generally below 400 m with most AWESs operating at around 200 m. </p>",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.5194/wes-8-1153-2023"
+    }
+  ],
   "state": "active",
   "tags": [],
   "title": "Impact of wind profiles on ground-generation airborne wind energy system performance",

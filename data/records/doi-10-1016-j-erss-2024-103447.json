@@ -1,0 +1,125 @@
+{
+  "extras": [
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Schmidt\",\"given\":\"Helena\",\"name\":\"Schmidt, Helena\"},{\"family\":\"Leschinger\",\"given\":\"Valentin\",\"name\":\"Leschinger, Valentin\"},{\"family\":\"Müller\",\"given\":\"Florian J.Y.\",\"name\":\"Müller, Florian J.Y.\"},{\"family\":\"de Vries\",\"given\":\"Gerdien\",\"name\":\"de Vries, Gerdien\"},{\"family\":\"Renes\",\"given\":\"Reint Jan\",\"name\":\"Renes, Reint Jan\"},{\"family\":\"Schmehl\",\"given\":\"Roland\",\"name\":\"Schmehl, Roland\"},{\"family\":\"Hübner\",\"given\":\"Gundula\",\"name\":\"Hübner, Gundula\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energy Research &amp; Social Science"
+    },
+    {
+      "key": "doi",
+      "value": "10.1016/j.erss.2024.103447"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1016/j.erss.2024.103447"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-48\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through task-page:task-48, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-04"
+    },
+    {
+      "key": "publisher",
+      "value": "Elsevier BV"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1016/j.erss.2024.103447"
+    },
+    {
+      "key": "source_key",
+      "value": "ed00081fd3bc2c6d~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1016/j.erss.2024.103447"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1016/j.erss.2024.103447\",\"https://iea-wind.org/task48/t48-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-48"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-1016-j-erss-2024-103447",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.1016/j.erss.2024.103447"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "How do residents perceive energy-producing kites? Comparing the community acceptance of an airborne wind energy system and a wind farm in Germany",
+  "url": "https://doi.org/10.1016/j.erss.2024.103447"
+}

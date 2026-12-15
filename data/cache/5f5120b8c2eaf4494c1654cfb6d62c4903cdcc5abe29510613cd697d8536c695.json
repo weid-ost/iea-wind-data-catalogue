@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.7,
+    "page_kind": 0.7,
+    "records": 0.7
+  },
+  "content_sha256": "c530036b27e38207c0fdde7041b13c82461c5fc96537173bf0e7ae656415b6b7",
+  "extracted_at": "2026-12-15T11:48:00Z",
+  "fields": {
+    "confidence": 0.7,
+    "is_record_bearing": false,
+    "notes": "Page describes IEA Wind Task 11 objectives and activities and links a single PDF chapter of the 2022 Annual Report. No list of outputs is presented, and the KNOWN_DOIS list is empty, so no records are emitted.",
+    "page_kind": "task-overview",
+    "records": []
+  },
+  "key": "5f5120b8c2eaf4494c1654cfb6d62c4903cdcc5abe29510613cd697d8536c695",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

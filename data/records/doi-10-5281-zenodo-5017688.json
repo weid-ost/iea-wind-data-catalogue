@@ -1,0 +1,146 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"University of Stuttgart\",\"name\":\"Vasilis Pettas\",\"orcid\":\"0000-0001-9985-9031\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Ines Würth\",\"orcid\":\"0000-0002-1365-0243\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Oliver Bischoff\",\"orcid\":\"0000-0003-2557-9226\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Yiyin Chen\",\"orcid\":\"0000-0002-1343-0654\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Francisco Costa Garcia\",\"orcid\":\"0000-0001-7822-3317\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Holger Fürst\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Martin Hofsäß\",\"orcid\":\"0000-0002-0607-6589\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Po Wen Cheng\",\"orcid\":\"0000-0002-3764-3363\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy Science 2021"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.5017688"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:54Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.5017688"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-32\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through community:ieawindtask32, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:54Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2021-06-23"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.5017688\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "other"
+    },
+    {
+      "key": "resource_type",
+      "value": "presentation"
+    },
+    {
+      "key": "source_id",
+      "value": "5017689"
+    },
+    {
+      "key": "source_key",
+      "value": "7@10.5281/zenodo.5017689~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/5017689"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/5017689\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-32"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-5017688",
+  "notes": "<p>Stuttgart Wind Energy (SWE) is a research institute at the University of Stuttgart dedicated to wind energy research. The research carried out covers a wide spectrum of topics including simulations, controls, floating and wind sensing in the turbine and farm level. One of the core topics is research on wind lidar, ranging from lidar hardware/software developments to diverse measurement campaigns and the development of application methods. This contribution aims to present to the community the lidar applications and methods we are working on in order to enhance knowledge exchange and enable future collaborations. For each application or method, we demonstrate what they do and how they can be included in other researchers’ workflows and invite constructive feedback. </p>",
+  "owner_org": "zenodo-community",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "Lidar applications and methods - where next_Final.pdf",
+      "url": "https://zenodo.org/records/5017689/files/Lidar%20applications%20and%20methods%20-%20where%20next_Final.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "lidar-applications"
+    },
+    {
+      "name": "lidar-research"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-lidar"
+    }
+  ],
+  "title": "Lidar applications and methods - where next?",
+  "url": "https://zenodo.org/records/5017689"
+}

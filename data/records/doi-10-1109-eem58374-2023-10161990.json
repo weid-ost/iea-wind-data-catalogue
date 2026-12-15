@@ -1,0 +1,133 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Vrana, Til Kristian\"},{\"name\":\"Svendsen, Harald G.\"},{\"name\":\"Korpas, Magnus\"},{\"name\":\"Couto, Antonio\"},{\"name\":\"Estanqueiro, Ana\"},{\"name\":\"Flynn, Damian\"},{\"name\":\"Holttinen, Hannele\"},{\"name\":\"Hartel, Philipp\"},{\"name\":\"Koivisto, Matti\"},{\"name\":\"Lantz, Eric\",\"orcid\":\"0000-0001-8901-6620\"},{\"name\":\"Frew, Bethany\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.1109/eem58374.2023.10161990"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:39:42Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1109/eem58374.2023.10161990"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-25\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:39:42Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2023-07-13"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1991208\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/CP-5000-86389\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1991208\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/CP-5000-86389"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "1991208"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-03-03T08:34:50Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1991208"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1991208\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-25"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1109-eem58374-2023-10161990",
+  "notes": "The wind generation share in many European bidding zones is already large enough to impact the market value of wind power and wind energy is getting less-than-average market price in day-ahead markets. As alternatives to investing in dedicated energy storage, there are two main ways to mitigate the decreasing market value trend, the first being different diversification measures (geographical spread, alternative wind turbine technologies, integration with solar), and the second being demand flexibility measures. Examples of these measures from some European and USA studies are given in this article, which stems from the international collaboration under IEA Wind TCP Tasks 25 and 53.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1991208"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "diversification"
+    },
+    {
+      "name": "market-value"
+    },
+    {
+      "name": "power-markets"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "Improving Wind Power Market Value with Various Aspects of Diversification: Preprint",
+  "url": "https://www.osti.gov/biblio/1991208"
+}

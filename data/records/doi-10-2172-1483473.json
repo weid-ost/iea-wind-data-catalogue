@@ -1,6 +1,10 @@
 {
   "extras": [
     {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Stehly\",\"given\":\"Tyler J.\",\"name\":\"Stehly, Tyler J.\"},{\"affiliation\":\"Offshore Renewable Energy Catapult (United Kingdom)\",\"family\":\"Noonan\",\"given\":\"Miriam\",\"name\":\"Noonan, Miriam\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"family\":\"Mora\",\"given\":\"David\",\"name\":\"Mora, David\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"family\":\"Kitzing\",\"given\":\"Lena\",\"name\":\"Kitzing, Lena\"},{\"affiliation\":\"Offshore Renewable Energy Catapult (United Kingdom)\",\"family\":\"Smart\",\"given\":\"Gavin\",\"name\":\"Smart, Gavin\"},{\"affiliation\":\"Fraunhofer Institute (Germany)\",\"family\":\"Berkhout\",\"given\":\"Volker\",\"name\":\"Berkhout, Volker\"},{\"affiliation\":\"Univ. of Tokyo (Japan)\",\"family\":\"Kikuchi\",\"given\":\"Yuka\",\"name\":\"Kikuchi, Yuka\"}]"
     },
@@ -30,11 +34,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Found through query:iea-wind-task-by-title and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:01Z"
+      "value": "2026-12-15T11:39:38Z"
     },
     {
       "key": "lifecycle_state",
@@ -42,7 +46,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
     },
     {
       "key": "published_date",
@@ -53,36 +57,44 @@
       "value": "Office of Scientific and Technical Information (OSTI)"
     },
     {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1483473\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/TP-6A20-71558\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/TP-6A20-71558"
+    },
+    {
       "key": "resource_kind",
       "value": "report"
     },
     {
       "key": "resource_type",
-      "value": "report"
+      "value": "technical-report"
     },
     {
       "key": "source_id",
-      "value": "10.2172/1483473"
+      "value": "1483473"
     },
     {
       "key": "source_key",
-      "value": "2020-01-23T12:40:09Z~m2"
+      "value": "2026-03-03T08:34:39Z~m2"
     },
     {
       "key": "source_system",
-      "value": "crossref"
+      "value": "osti"
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://doi.org/10.2172/1483473"
+      "value": "https://www.osti.gov/biblio/1483473"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.2172/1483473\",\"http://www.osti.gov/servlets/purl/1483473/\"]"
+      "value": "[\"https://www.osti.gov/biblio/1483473\",\"https://doi.org/10.2172/1483473\",\"http://www.osti.gov/servlets/purl/1483473/\"]"
     },
     {
       "key": "withdrawn",
@@ -96,12 +108,33 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-2172-1483473",
-  "notes": "",
+  "notes": "Task 26 'Cost of Energy' has been running within the International Energy Agency (IEA) Wind Technology Collaboration Programme since 2009. In 2015, task participants produced IEA Wind Task 26: Offshore Wind Farm Baseline Documentation (Smart et al. 2016), published in 2016 to document the technical and cost assumptions and levelized cost of energy (LCOE) results for a generic, geographically nonspecific, baseline offshore wind farm being commissioned in 2012-2014. This report has been prepared to document changes to offshore wind costs and technology since the baseline and as an analysis of the drivers of LCOE between countries. This report examines the physical site characteristics, technology choices, and regulatory context driving LCOE in key countries for offshore wind farms being commissioned in 2017-2018.",
   "owner_org": "nrel",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1483473"
+    }
+  ],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "29-energy-planning-policy-and-economy"
+    },
+    {
+      "name": "lcoe"
+    },
+    {
+      "name": "levelized-cost-of-energy"
+    },
+    {
+      "name": "offshore-wind"
+    }
+  ],
   "title": "IEA Wind TCP Task 26: Offshore Wind Energy International Comparative Analysis",
   "url": "https://doi.org/10.2172/1483473"
 }

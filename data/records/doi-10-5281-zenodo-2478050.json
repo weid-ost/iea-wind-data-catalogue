@@ -1,0 +1,139 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"DTU Wind Energy\",\"name\":\"Nikola Vasiljevic\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"Fraunhofer IEE\",\"name\":\"Tobias Klaas\",\"orcid\":\"0000-0002-5437-621X\"},{\"affiliation\":\"Fraunhofer IEE\",\"name\":\"Lukas Pauscher\",\"orcid\":\"0000-0003-3096-5674\"},{\"affiliation\":\"University of Porto\",\"name\":\"João Correia Lopes\",\"orcid\":\"0000-0002-9040-0889\"},{\"affiliation\":\"University of Porto\",\"name\":\"Daniel Fernandes Gomes\"},{\"affiliation\":\"University of Porto\",\"name\":\"Renato Abreuand\"},{\"affiliation\":\"NTNU\",\"name\":\"Lars Morten Bardal\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.2478050"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:54Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.2478050"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-32\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through community:ieawindtask32, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:54Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2018-01-22"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.2478050\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "2478051"
+    },
+    {
+      "key": "source_key",
+      "value": "11@10.5281/zenodo.2478051~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/2478051"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/2478051\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-32"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-2478050",
+  "notes": "<p>In this report we present results of the e-WindLidar project, which aimed to provide basis for adopting the FAIR data principles in the wind lidar community. We documented the process of applying each guiding principle to wind lidar data. </p>",
+  "owner_org": "dtu",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "e_WindLidar.pdf",
+      "url": "https://zenodo.org/records/2478051/files/e_WindLidar.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "data-standardization"
+    },
+    {
+      "name": "fair-principles"
+    },
+    {
+      "name": "wind-lidar"
+    }
+  ],
+  "title": "e-WindLidar:  making wind lidar data FAIR",
+  "url": "https://zenodo.org/records/2478051"
+}

@@ -1,0 +1,481 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.9,
+    "page_kind": 0.9,
+    "records": 0.6
+  },
+  "content_sha256": "f0ecb97cf55a5fd767b032a90f4608488314d458835a955e6bb6fce271269736",
+  "extracted_at": "2026-12-15T11:47:51Z",
+  "fields": {
+    "confidence": 0.9,
+    "is_record_bearing": true,
+    "notes": "Task 62 publications page listing research outputs by year. Records cover the research publications and reports with author lines. Task annual reports, Task 28 presentations and information resources were omitted. Access status is unknown and dates are copied as the page gives them. Only DOIs present in KNOWN_DOIS and on the page are emitted.",
+    "page_kind": "publication-list",
+    "records": [
+      {
+        "access_status": "unknown",
+        "authors": [
+          "P. Devine-Wright",
+          "A. Peacock"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "June 2024",
+        "resource_kind": "publication",
+        "title": "Putting Energy Infrastructure into Place: A Systematic Review"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "R. Nilson",
+          "B. Hoen",
+          "J. Rand"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "January 2024",
+        "resource_kind": "report",
+        "title": "Survey of Utility-Scale Wind and Solar Developers Report"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "J. Le Maitre",
+          "G. Ryan",
+          "B. Power"
+        ],
+        "confidence": 0.9,
+        "container": "Renewable and Sustainable Energy Reviews, Volume 189, Part A, 113839",
+        "doi": "10.1016/j.rser.2023.113839",
+        "published_date": "2024",
+        "resource_kind": "publication",
+        "title": "Do concerns about wind farms blow over with time? Residents’ acceptance over phases of project development and proximity"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "G. Hübner",
+          "V. Leschinger",
+          "F.J.Y. Müller",
+          "J. Pohl"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "February 2023",
+        "resource_kind": "publication",
+        "title": "Broadening the Social Acceptance of Wind Energy – An Integrated Acceptance Model"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "B. Power",
+          "G. Ryan",
+          "J. Eakins",
+          "E. O’Connor",
+          "G. Sirr",
+          "J. Le Maitre"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "November 2023",
+        "resource_kind": "report",
+        "title": "Community Engagement in Wind Energy – Innovative Approaches to Achieving a Social License"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "The Sustainable Energy Authority of Ireland"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "May 2023",
+        "resource_kind": "report",
+        "title": "Irish National Survey of Households Near New Commercial Wind and Solar Farms: Survey Method and Selected Results"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "M. de Sain",
+          "J. Smit"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "report",
+        "title": "Co-use in Offshore Windfarms"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "J. Le Maitre",
+          "G. Ryan",
+          "B. Power",
+          "E. O’Connor"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": "10.1016/j.enpol.2022.113362",
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Empowering Onshore Wind Energy: A National Choice Experiment on Financial Benefits and Citizen Participation"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "J.K. Kirkegaard",
+          "D.P. Rudolph",
+          "S. Nyborg"
+        ],
+        "confidence": 0.8,
+        "container": "Nat Energy, 8, 655–664",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Tackling grand challenges in wind energy through a socio-technical perspective"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "D. Hickey"
+        ],
+        "confidence": 0.6,
+        "container": "Irish Examiner",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "other",
+        "title": "Consultation with locals is key for successful windfarm development"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "F.J.Y. Müller",
+          "V. Leschinger",
+          "G. Hübner",
+          "J. Pohl"
+        ],
+        "confidence": 0.9,
+        "container": "Energy Policy, 173, 113361",
+        "doi": "10.1016/j.enpol.2022.113361",
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Understanding subjective and situational factors of wind turbine noise annoyance"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "E. Blumendeller",
+          "L. Gaßner",
+          "F.J.Y. Mueller",
+          "J. Pohl",
+          "G. Hübner",
+          "J. Ritter",
+          "P.W. Cheng"
+        ],
+        "confidence": 0.8,
+        "container": "Acta Acoustica, 7, 55",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Quantification of amplitude modulation of wind turbine emissions from acoustic and ground motion recordings"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "F. Arler",
+          "K. Sperling",
+          "K. Borch"
+        ],
+        "confidence": 0.9,
+        "container": "Energies (Basel), 16(13), 4997",
+        "doi": "10.3390/en16134997",
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Landscape Democracy and the Implementation of Renewable Energy Facilities"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "J. Bjornstadt"
+        ],
+        "confidence": 0.85,
+        "container": "Swedish Agency for Marine and Water Management",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "report",
+        "title": "Coexistence between offshore wind power and nature conservation: a synthesis of knowledge about preconditions and measures"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "L.G. Elkjaer",
+          "D. Rudolph",
+          "M. Horst"
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "publication",
+        "title": "Different pasts, contested, presents and desired futures: local narratives and identities in the co-production of a shared wind energy ownership model"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "M. Kreider"
+        ],
+        "confidence": 0.85,
+        "container": "U.S. Department of Energy’s WINDExchange",
+        "doi": null,
+        "published_date": "2023",
+        "resource_kind": "report",
+        "title": "Wind Energy End-of-Service Guide: An informational resource for communities to better understand repowering or decommissioning processes for wind turbines and related infrastructure"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "S. Elmalla",
+          "J. Rand"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "July 2022",
+        "resource_kind": "publication",
+        "title": "“After the leases are signed, it’s a done deal”: Exploring Procedural Injustices for Utility-Scale Wind Energy Planning in the United States"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Miyauch",
+          "Fukunaga"
+        ],
+        "confidence": 0.7,
+        "container": null,
+        "doi": "10.1007/978-981-16-2509-1_10",
+        "published_date": "2022",
+        "resource_kind": "publication",
+        "title": "The Governance of Renewable Energy Projects and Expanded Distributive Justice"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "R. Haac",
+          "R. Darlow",
+          "K. Kaliski",
+          "J. Rand",
+          "B. Hoen"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "May 2022",
+        "resource_kind": "publication",
+        "title": "In the Shadow of Wind Energy: Predicting Community Exposure and Annoyance to Wind Turbine Shadow Flicker in the United States"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "E. Brunner",
+          "B. Hoen",
+          "J. Hyman"
+        ],
+        "confidence": 0.8,
+        "container": null,
+        "doi": null,
+        "published_date": "February 2022",
+        "resource_kind": "publication",
+        "title": "School District Revenue Shocks, Resource Allocations, and Student Achievement: Evidence from the Universe of US Wind Energy Installations"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "E. Gill",
+          "J. Rand"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "March 2022",
+        "resource_kind": "report",
+        "title": "Understanding Costs Associated With Wind Energy Opposition and Stakeholder Engagement Briefing Document"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "J. Pohl",
+          "D. Rudolph",
+          "I. Lyhne",
+          "N. Clausen",
+          "S. B. Aaen",
+          "G. Hübner",
+          "L. Kørnøv",
+          "J. K. Kirkegaard"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "September 2021",
+        "resource_kind": "publication",
+        "title": "Annoyance of Residents Induced by Wind Turbine Obstruction Lights: A Cross-Country Comparison of Impact Factors"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "Y. Maruyama"
+        ],
+        "confidence": 0.85,
+        "container": null,
+        "doi": null,
+        "published_date": "May 2021",
+        "resource_kind": "report",
+        "title": "Coevolution of Technology and Society: Case Study of Offshore Windfarm in Japan"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "G. Hübner"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "2020",
+        "resource_kind": "publication",
+        "title": "Citizen Participation for Wind Energy: Experiences from Germany and Beyond"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "L. Ingeborgrud",
+          "S. Heidenreich",
+          "M. Ryghauga",
+          "T. M. Skjølsvold",
+          "C. Fould",
+          "R. Robinson",
+          "K. Buchmann",
+          "R. Mourik"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "May 2020",
+        "resource_kind": "publication",
+        "title": "Expanding the Scope and Implications of Energy Research: A Guide to Key Themes and Concepts from the Social Sciences and Humanities"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "J. Cousse",
+          "R. Wüstenhagen",
+          "N. Schneider"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "2020",
+        "resource_kind": "publication",
+        "title": "Mixed Feelings on Wind Energy: Affective Imagery and Local Concern Driving Social Acceptance in Switzerland"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "J. Baxter",
+          "C. Walker",
+          "G. Ellis",
+          "P. Devine-Wright",
+          "M. Adams",
+          "R. S. Fullerton"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "2020",
+        "resource_kind": "publication",
+        "title": "Scale, History and Justice in Community Wind Energy: An Empirical Review"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "P. Devine-Wright",
+          "B. Wiersma"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "February 2020",
+        "resource_kind": "publication",
+        "title": "Understanding community acceptance of a potential offshore wind energy project in different locations: an island-based analysis of place-technology fit"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "S. Batel",
+          "P. Devine-Wright"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": "10.1080/13549839.2020.1747413",
+        "published_date": "2020",
+        "resource_kind": "publication",
+        "title": "Using NIMBY Rhetoric as a Political Resource to Negotiate Responses to Local Energy Infrastructure: A Power Line Case Study"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "P. Koch",
+          "H. Jacobson"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "2019",
+        "resource_kind": "publication",
+        "title": "Comparing offshore and onshore wind development considering acceptance costs"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "P. Vuichard",
+          "A. Stauch",
+          "N. Dällenbach"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "December 2019",
+        "resource_kind": "publication",
+        "title": "Individual or Collective? Community Involvement, Local Taxes, and the Social Acceptance of Wind Energy in Switzerland"
+      },
+      {
+        "access_status": "unknown",
+        "authors": [
+          "G. Hübner",
+          "J. Pohl",
+          "J. Rand",
+          "B. Hoen",
+          "J. Firestone",
+          "T. R. Haac",
+          "M. Landis",
+          "D. Elliott"
+        ],
+        "confidence": 0.9,
+        "container": null,
+        "doi": null,
+        "published_date": "August 2019",
+        "resource_kind": "publication",
+        "title": "Wind Turbine Audibility and Noise Annoyance in a National U.S. Survey: Individual Perception and Influencing Factors"
+      }
+    ]
+  },
+  "key": "6c91b8ce71360a94276b31ee37752de59d1fe4c854a4e94822c8047bd63d9927",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

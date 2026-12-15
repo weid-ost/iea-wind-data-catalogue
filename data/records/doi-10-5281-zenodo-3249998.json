@@ -1,0 +1,148 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Vasiljević, Nikola\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"ZX Lidars\",\"name\":\"Harris, Michael\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Pedersen, Anders Tegtmeier\",\"orcid\":\"0000-0002-9132-1357\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Thorsen, Gunhild Rolighed\",\"orcid\":\"0000-0003-1708-4215\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Rassmusen , Michael\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Pedersen, Claus Brian Munk\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Hansen, Per\"},{\"affiliation\":\"ZX Lidars\",\"name\":\"Pitter, Mark\"},{\"affiliation\":\"University of Exeter, Department of Physics\",\"name\":\"Harris, Jane\"},{\"affiliation\":\"University of Exeter, Department of Physics\",\"name\":\"Bajpai, Kieran\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Courtney, Michael\",\"orcid\":\"0000-0001-6286-5235\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy Science Conference"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.3249998"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:36:54Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.3249998"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-32\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through community:ieawindtask32, which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:36:54Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-sa-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2019-06-19"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.3249998\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "other"
+    },
+    {
+      "key": "resource_type",
+      "value": "presentation"
+    },
+    {
+      "key": "source_id",
+      "value": "3249999"
+    },
+    {
+      "key": "source_key",
+      "value": "19@10.5281/zenodo.3249999~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/3249999"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/3249999\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-32"
+    }
+  ],
+  "license_id": "cc-by-sa",
+  "name": "doi-10-5281-zenodo-3249998",
+  "notes": "<p>In this talk we present the preliminary results of the proof of concept (POC) stage of a drone-based wind lidar system development. For many years, the wind energy community has been in the quest for cost-effective alternatives to wind measurements from tall masts.  A potential solution lays in the application of drones as platforms for wind lidars in which the drone would be used to position the lidar in vicinity of the measurement points and steer the outgoing laser beam. By doing this, the wind lidar can be significantly simplified leading to the overall cost reductions. </p>\n\n<p>To put on trial the proposed solution we have built a proof of concept (POC) drone-lidar system. The system consisted of a dual-telescope CW lidar system built by ZX Lidars, and off-the-shelf drone and gimbal system. The selected drone and gimbal system are typically used in the motion picture industry, while the lidar was optimized for wind tunnel measurements or for turbine blade mounting, thus the telescopes are separated from the rest of the lidar. For the POC we mounted only the telescopes to the gimbal which were placed orthogonal to each other (i.e., 90 degrees opening angle). The telescopes were connected to the lidar located on the ground using 100-m long optical fibers. </p>\n\n<p>To test the POC drone-lidar system we hovered the drone next to mast-mounted sonic anemometers at the Risø test center.  The preliminary results of the intercomparison between the measurements derived from the POC system and one of the sonic anemometers show good agreement. The POC stage results confirmed that the drone-lidar systems could be a potential measurement solution that the community has been looking for. </p>",
+  "owner_org": "dtu",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "WESC_drone.pdf",
+      "url": "https://zenodo.org/records/3249999/files/WESC_drone.pdf"
+    },
+    {
+      "format": "pptx",
+      "name": "WESC_drone.pptx",
+      "url": "https://zenodo.org/records/3249999/files/WESC_drone.pptx"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "drone"
+    },
+    {
+      "name": "drone-based-wind-lidar"
+    },
+    {
+      "name": "wind-lidar"
+    }
+  ],
+  "title": "Wind measurements with drone-based wind lidars",
+  "url": "https://zenodo.org/records/3249999"
+}

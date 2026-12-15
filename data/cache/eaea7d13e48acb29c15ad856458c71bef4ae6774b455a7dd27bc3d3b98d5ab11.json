@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.7,
+    "page_kind": 0.7,
+    "records": 0.7
+  },
+  "content_sha256": "b3f60dec9ce4f7535723bfc3fc8cfddc33f61c397b454edeb6a51049c8dbfeda",
+  "extracted_at": "2026-12-15T11:47:05Z",
+  "fields": {
+    "confidence": 0.7,
+    "is_record_bearing": false,
+    "notes": "The page is titled as a list of publications for IEA Wind Task 55 REFWIND, but the extracted text contains no individual citations, and KNOWN_DOIS is empty. Only operating agent and contact details are present, so no records were emitted.",
+    "page_kind": "publication-list",
+    "records": []
+  },
+  "key": "eaea7d13e48acb29c15ad856458c71bef4ae6774b455a7dd27bc3d3b98d5ab11",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

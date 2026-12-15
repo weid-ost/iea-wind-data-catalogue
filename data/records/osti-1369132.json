@@ -1,0 +1,144 @@
+{
+  "extras": [
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Clifton, Andrew\"},{\"name\":\"Newman, Jennifer\"},{\"name\":\"Pe, Alexandra\"},{\"name\":\"Iungo, G. Valerio\"},{\"name\":\"Wharton, Sonia\"},{\"name\":\"Herges, Tommy\"},{\"name\":\"Filippelli, Matthew\"},{\"name\":\"Pontbriand, Philippe\"},{\"name\":\"Osler, Evan\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-15T11:39:41Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "osti|1369132"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-32\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Found through query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:39:41Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2017-06-28"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1369132\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/PR-5000-67644\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/PR-5000-67644"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "1369132"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-03-03T08:34:36Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1369132"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1369132\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-32"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "osti-1369132",
+  "notes": "IEA Wind Task 32 seeks to identify and mitigate the barriers to the adoption of lidar for wind energy applications. This work is partly achieved by sharing experience across researchers and practitioners in the United States and worldwide. This presentation is a short summary of some wind lidar-related activities taking place in the country, and was presented by Andrew Clifton at the Task 32 meeting in December 2016 in his role as the U.S. Department of Energy-nominated country representative to the task.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1369132"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "29-energy-planning-policy-and-economy"
+    },
+    {
+      "name": "iea-wind"
+    },
+    {
+      "name": "international-energy-agency"
+    },
+    {
+      "name": "lidar"
+    },
+    {
+      "name": "lidar-trends"
+    },
+    {
+      "name": "sodar"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-turbine"
+    }
+  ],
+  "title": "Wind Lidar Activities in the United States",
+  "url": "https://www.osti.gov/biblio/1369132"
+}
