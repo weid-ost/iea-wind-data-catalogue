@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Dong\",\"given\":\"Guodan\",\"name\":\"Dong, Guodan\"},{\"family\":\"Qin\",\"given\":\"Jianhua\",\"name\":\"Qin, Jianhua\"},{\"family\":\"Xu\",\"given\":\"Chang\",\"name\":\"Xu, Chang\"},{\"family\":\"Shen\",\"given\":\"Wenzhong\",\"name\":\"Shen, Wenzhong\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:09Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2612.22140\"}]"
     },
     {
       "key": "doi",
@@ -26,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -46,7 +58,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"arxiv\",\"label\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.22140\"}]"
     },
     {
       "key": "published_date",

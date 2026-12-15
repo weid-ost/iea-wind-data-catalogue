@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-9-141-2024\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-9-141-2024\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://www.osti.gov/biblio/1529216\"},{\"basis\":\"direct\",\"label\":\"Its description says “within the second … of IEA Wind Task 37”\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://www.osti.gov/biblio/1529216\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1529216\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:41Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1529216\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-9-141-2024\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-9-141-2024\"}]"
     },
     {
       "key": "doi",
@@ -42,11 +42,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its title names Task 37; its Crossref title names IEA Wind."
+      "value": "Its title names Task 37; its keywords name Task 37; its description says “within the second … of IEA Wind Task 37”; its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:01Z"
+      "value": "2026-12-15T11:39:41Z"
     },
     {
       "key": "lifecycle_state",
@@ -54,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"osti\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
@@ -70,7 +70,11 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5194/wes-10-2515-2025\",\"identifier_type\":\"DOI\",\"relation\":\"HasPart\"},{\"identifier\":\"10.5194/wes-10-2299-2025\",\"identifier_type\":\"DOI\",\"relation\":\"HasPart\"}]"
+      "value": "[{\"identifier\":\"1529216\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/TP-5000-73492\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"10.5194/wes-10-2515-2025\",\"identifier_type\":\"DOI\",\"relation\":\"HasPart\"},{\"identifier\":\"10.5194/wes-10-2299-2025\",\"identifier_type\":\"DOI\",\"relation\":\"HasPart\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/TP-5000-73492"
     },
     {
       "key": "resource_kind",
@@ -78,7 +82,7 @@
     },
     {
       "key": "resource_type",
-      "value": "report"
+      "value": "technical-report"
     },
     {
       "key": "source_id",
@@ -94,7 +98,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
@@ -116,12 +120,36 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-2172-1529216",
-  "notes": "",
+  "notes": "This report describes two wind turbine models developed within the second work package (WP2) of IEA Wind Task 37 on Wind Energy Systems Engineering: Integrated RD&amp;D. The wind turbine models aim at acting as references for future research projects on wind energy, representing a modern land-based wind turbine and a next generation offshore wind turbine. The land-based design is a class IIIA geared configuration with a rated electrical power of 3.4-megawatts, a rotor diameter of 130 meters (m), and a hub height of 110 m. The offshore design is a class IA configuration with a rated electrical power of 10.0 megawatts, a rotor diameter of 198 m, and a hub height of 119 m. The offshore turbine adopts a direct-drive generator.",
   "owner_org": "nrel",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1529216"
+    }
+  ],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "iea-wind-task-37"
+    },
+    {
+      "name": "international-energy-agency"
+    },
+    {
+      "name": "reference-wind-turbine"
+    },
+    {
+      "name": "systems-engineering"
+    },
+    {
+      "name": "wind-turbine-design"
+    }
+  ],
   "title": "IEA Wind TCP Task 37: Systems Engineering in Wind Energy - WP2.1 Reference Wind Turbines",
   "url": "https://doi.org/10.2172/1529216"
 }

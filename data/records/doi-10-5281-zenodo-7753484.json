@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:38Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"}]"
     },
     {
       "key": "doi",
@@ -46,11 +46,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "On the Task 43 publications page."
+      "value": "In the Task 43 Zenodo community; on the Task 43 publications page."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-14T23:27:40Z"
+      "value": "2026-12-15T11:36:38Z"
     },
     {
       "key": "license_mapped",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_key",
-      "value": "8@10.5281/zenodo.7753485~m2"
+      "value": "8@10.5281/zenodo.7753485~m3"
     },
     {
       "key": "source_system",

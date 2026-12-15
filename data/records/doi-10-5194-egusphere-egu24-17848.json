@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Giebel\",\"given\":\"Gregor\",\"name\":\"Giebel, Gregor\",\"orcid\":\"0000-0002-4453-8756\"},{\"family\":\"Draxl\",\"given\":\"Caroline\",\"name\":\"Draxl, Caroline\",\"orcid\":\"0000-0001-5532-6268\"},{\"family\":\"Frank\",\"given\":\"Helmut\",\"name\":\"Frank, Helmut\"},{\"family\":\"Zack\",\"given\":\"John\",\"name\":\"Zack, John\"},{\"family\":\"Möhrlen\",\"given\":\"Corinna\",\"name\":\"Möhrlen, Corinna\",\"orcid\":\"0000-0002-8842-1533\"},{\"family\":\"Kariniotakis\",\"given\":\"George\",\"name\":\"Kariniotakis, George\"},{\"family\":\"Browell\",\"given\":\"Jethro\",\"name\":\"Browell, Jethro\"},{\"family\":\"Bessa\",\"given\":\"Ricardo\",\"name\":\"Bessa, Ricardo\"},{\"family\":\"Lenaghan\",\"given\":\"David\",\"name\":\"Lenaghan, David\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu24-17848\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu24-17848\"}]"
     },
     {
       "key": "doi",
@@ -21,12 +33,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-51\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 51; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -38,7 +54,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://meetingorganizer.copernicus.org/EGU24/EGU24-17848.html\"}]"
     },
     {
       "key": "published_date",
@@ -85,7 +105,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-51"
+    }
+  ],
   "license_id": "notspecified",
   "name": "doi-10-5194-egusphere-egu24-17848",
   "notes": "<p>The energy system needs a range of forecast types for its operation in addition to the narrow wind power forecast. Therefore, the notionally largest group world-wide discussing renewable forecasts, IEA Wind Task 51 &amp;#8220;Forecasting for the Weather Driven Energy System&amp;#8221; is reaching out to other IEA Technology Collaboration Programmes such as the ones for PV, hydropower, system integration, hydrogen etc. The three existing Work Packages (WPs) on NWP Improvements (WP1), Power and Uncertainty Forecasting (WP2) and optimal use of Forecasting Solutions (WP3), are complemented by thirteen work streams in a matrix structure.&amp;#160;The three work packages span three distinct areas of challenge in forecasting for the weather driven energy system. The first area is the continuing effort to improve the representation of physical processes in weather forecast models through both new high performance initializations and tailored parameterizations. The second area is the heterogeneity of the forecasters and end users, the full understanding of the uncertainties throughout the modelling chain and the incorporation of novel data into power forecasting algorithms. A third area is representation, communication, and use of these uncertainties to industry in forms that readily support decision-making in plant operations and electricity markets. Task 51 focuses on facilitating communication and collaborations among international research groups engaged in the improvement of the accuracy and applicability of forecast models and their utility for the stakeholders in the wind industry, in the power sector and in the energy system. The collaboration is also structured in work streams, more targeted around a particular topic and potentially spanning several work packages [1]. Two of those work streams are aligned around forecasting horizons, the one on Sub-seasonal to Seasonal (S2S) forecasting and the one on minute-scale forecasting. Both work streams had public workshops. The Seasonal Forecasting workshop was in Reading (UK) in May 2023, while the Minute Scale Forecasting workshop&amp;#160; was on 10/11 April 2024 in Ris&amp;#248; (DK). While the S2S workshop was done in conjunction with WMO, the Minute Scale workshop had people from several other IEA Wind Tasks (Lidars, Wind Farm Flow Control and Hybrid Power Plants) as well as representatives of IEA PVPS Task 16 for the solar side in the committee. The poster will discuss the results of both workshops. &amp;#160;Reference: [1] https://www.iea-wind.org/task51/ &amp;#160;&amp;#160;The Task website, last accessed 10 January 2024</p>",

@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies (Golden, United States of America)\",\"family\":\"Rybchuk\",\"given\":\"Alex\",\"name\":\"Rybchuk, Alex\",\"orcid\":\"0000-0003-4433-3993\"},{\"family\":\"Asmuth\",\"given\":\"Henrik\",\"name\":\"Asmuth, Henrik\"},{\"family\":\"Haghshenas\",\"given\":\"Armin\",\"name\":\"Haghshenas, Armin\",\"orcid\":\"0000-0001-5104-5274\"},{\"family\":\"Hannesdóttir\",\"given\":\"Ásta\",\"name\":\"Hannesdóttir, Ásta\",\"orcid\":\"0000-0003-3399-4526\"},{\"family\":\"Friedrich\",\"given\":\"Jan\",\"name\":\"Friedrich, Jan\",\"orcid\":\"0000-0002-9862-6268\"},{\"family\":\"Liew\",\"given\":\"Jaime\",\"name\":\"Liew, Jaime\"},{\"family\":\"Rinker\",\"given\":\"Jennifer M.\",\"name\":\"Rinker, Jennifer M.\"},{\"family\":\"Houck\",\"given\":\"Daniel R.\",\"name\":\"Houck, Daniel R.\"},{\"family\":\"Thedin\",\"given\":\"Regis\",\"name\":\"Thedin, Regis\",\"orcid\":\"0000-0001-5336-7875\"},{\"family\":\"Moriarty\",\"given\":\"Patrick\",\"name\":\"Moriarty, Patrick\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://api.crossref.org/works/10.5194/wes-2026-77\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-2026-77\"}]"
     },
     {
       "key": "doi",
@@ -21,12 +33,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-57\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 57; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -46,7 +62,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/preprints/wes-2026-77/\"}]"
     },
     {
       "key": "published_date",
@@ -97,7 +117,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-57"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5194-wes-2026-77",
   "notes": "<p>Abstract. In experiments to validate wind turbine design codes, the full inflow field moving into the rotor is never measured. Instead, it is reconstructed from spatially limited measurements by using an atmospheric model. As such, the inflow represents a source of uncertainty when validating turbine models. Here, we characterize the behavior and accuracy of modern inflow reconstruction techniques. We compare eight inflow models for nine ~10 minute reference inflows, three from a real-world experiment with a 2.8 MW turbine and six from a synthetic field campaign. We document the models' differences in time series behavior and statistical characteristics like mean profiles, turbulence intensity, and power spectra. Across all case studies, the Superstatistical Mann model had the smallest root mean square error (average of 0.93 m s-1), and TurbSim had the largest (average of 1.19 m s-1). PyConTurb performed similarly to the inflows based on the Mann model. Notably, error time series showed synchronized spikes across models, often corresponding to physically coherent features that were not observed in the hub-height measurements. This study points toward areas for future inflow reconstruction model development, and it provides the foundation for future work that will examine turbine load validation errors in conjunction with inflow errors.</p>",

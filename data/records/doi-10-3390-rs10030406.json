@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"WindForS, University of Stuttgart, Allmandring 5b, 70569 Stuttgart, Germany\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"affiliation\":\"Wood-Clean Energy, 2nd Floor, St. Vincent Plaza, 319 St. Vincent Street, Glasgow G2 5LP, UK\",\"family\":\"Clive\",\"given\":\"Peter\",\"name\":\"Clive, Peter\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Systems IWES, Am Seedeich 45, 27572 Bremerhaven, Germany\",\"family\":\"Gottschall\",\"given\":\"Julia\",\"name\":\"Gottschall, Julia\"},{\"affiliation\":\"Stuttgart Wind Energy, University of Stuttgart, Allmandring 5b, 70569 Stuttgart, Germany\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\"},{\"affiliation\":\"Envision Energy USA Ltd., 1201 Louisiana St. Suite 500, Houston, TX 77002, USA\",\"family\":\"Simley\",\"given\":\"Eric\",\"name\":\"Simley, Eric\"},{\"affiliation\":\"DNV GL—Measurements, 1501 9th Avenue, Suite 900, Seattle, WA 98001, USA\",\"family\":\"Simmons\",\"given\":\"Luke\",\"name\":\"Simmons, Luke\"},{\"affiliation\":\"Multiversum GmbH, Shanghaiallee 9, 20457 Hamburg, Germany\",\"family\":\"Stein\",\"given\":\"Detlef\",\"name\":\"Stein, Detlef\"},{\"affiliation\":\"ForWind, University of Oldenburg, Küpkersweg 70, 26129 Oldenburg, Germany\",\"family\":\"Trabucchi\",\"given\":\"Davide\",\"name\":\"Trabucchi, Davide\"},{\"affiliation\":\"Department for Wind Energy, Technical University of Denmark, Frederiksborgvej 399, 4000 Roskilde, Denmark\",\"family\":\"Vasiljevic\",\"given\":\"Nikola\",\"name\":\"Vasiljevic, Nikola\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"Stuttgart Wind Energy, University of Stuttgart, Allmandring 5b, 70569 Stuttgart, Germany\",\"family\":\"Würth\",\"given\":\"Ines\",\"name\":\"Würth, Ines\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://api.crossref.org/works/10.3390/rs10030406\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/rs10030406\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/524/1/012108\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/524/1/012108\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.3390/en12040712\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/en12040712\"}]"
     },
     {
       "key": "container",
@@ -25,12 +37,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-32\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 32; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -50,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"mdpi\",\"label\":\"MDPI\",\"url\":\"https://www.mdpi.com/2072-4292/10/3/406\"}]"
     },
     {
       "key": "published_date",
@@ -97,7 +117,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-32"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-3390-rs10030406",
   "notes": "<p>IEA Wind Task 32 exists to identify and mitigate barriers to the adoption of lidar for wind energy applications. It leverages ongoing international research and development activities in academia and industry to investigate site assessment, power performance testing, controls and loads, and complex flows. Since its initiation in 2011, Task 32 has been responsible for several recommended practices and expert reports that have contributed to the adoption of ground-based, nacelle-based, and floating lidar by the wind industry. Future challenges include the development of lidar uncertainty models, best practices for data management, and developing community-based tools for data analysis, planning of lidar measurements and lidar configuration. This paper describes the barriers that Task 32 identified to the deployment of wind lidar in each of these application areas, and the steps that have been taken to confirm or mitigate the barriers. Task 32 will continue to be a meeting point for the international wind lidar community until at least 2020 and welcomes old and new participants.</p>",

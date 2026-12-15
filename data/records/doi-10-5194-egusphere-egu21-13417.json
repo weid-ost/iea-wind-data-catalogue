@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Giebel\",\"given\":\"Gregor\",\"name\":\"Giebel, Gregor\",\"orcid\":\"0000-0002-4453-8756\"},{\"family\":\"Shaw\",\"given\":\"Will\",\"name\":\"Shaw, Will\",\"orcid\":\"0000-0002-9979-1089\"},{\"family\":\"Frank\",\"given\":\"Helmut\",\"name\":\"Frank, Helmut\"},{\"family\":\"Draxl\",\"given\":\"Caroline\",\"name\":\"Draxl, Caroline\",\"orcid\":\"0000-0001-5532-6268\"},{\"family\":\"Zack\",\"given\":\"John\",\"name\":\"Zack, John\"},{\"family\":\"Pinson\",\"given\":\"Pierre\",\"name\":\"Pinson, Pierre\"},{\"family\":\"Möhrlen\",\"given\":\"Corinna\",\"name\":\"Möhrlen, Corinna\"},{\"family\":\"Kariniotakis\",\"given\":\"George\",\"name\":\"Kariniotakis, George\",\"orcid\":\"0000-0002-5261-0172\"},{\"family\":\"Bessa\",\"given\":\"Ricardo\",\"name\":\"Bessa, Ricardo\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu21-13417\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu21-13417\"}]"
     },
     {
       "key": "doi",
@@ -21,12 +33,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-36\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 36; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -38,7 +54,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://meetingorganizer.copernicus.org/EGU21/EGU21-13417.html\"}]"
     },
     {
       "key": "published_date",
@@ -85,7 +105,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-36"
+    }
+  ],
   "license_id": "notspecified",
   "name": "doi-10-5194-egusphere-egu21-13417",
   "notes": "<p>&amp;lt;p&amp;gt;The International Energy Agency (IEA) Wind Task 36 on Wind Power Forecasting organises international collaboration, among national weather centres with an interest and/or large projects on wind forecast improvements (NOAA, DWD, ...), forecast vendors and forecast users to facilitate scientific exchange to be prepared for future challenges.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;The talk discusses the general setup of the Task, and the latest developments. Among those are decision making under uncertainty. To this aim, a series of forecasting experiments are being developed and one initial experiment was tested by a wide audience. The forecasting experiments took the form of a game, during which the participants could experience the benefit of probabilistic information on their decisions to trade. &amp;lt;br&amp;gt;Other results include an information portal for meteorological data, and the IEA Recommended Practice for Forecast Solution Selection which is divided into 3 parts:&amp;amp;#160; (1) &amp;quot;Forecast Solution Selection Process&amp;quot;, (2) &amp;quot;Designing and Executing Forecasting Benchmarks and Trials&amp;quot;, and&amp;amp;#160; (3) &amp;quot;Evaluation of Forecasts and Forecast Solutions&amp;quot;. The Recommended Practice guideline encourages forecast users to establish a framework of metrics that help identify, whether the user's forecast performance criteria effectively incentivize the forecast provider to optimize towards the forecast target variable that has the most value for the user's application(s).&amp;amp;#160;For this year, we intend to update the guideline in the light of the experiences throughout the industry in its initial application, and after collecting this experience at 3 Open Space workshops.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Collaboration is open to IEA Wind member states; 12 countries are already actively collaborating.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;The Task is divided in three work packages: Work Package (WP) 1 is a collaboration on the improvement of the scientific basis for the wind predictions themselves. This includes numerical weather prediction (NWP) model physics, but also widely distributed information on accessible datasets. This WP also currently organises a benchmark for NWP models, based on the Wind Forecast Improvement Project 2 (WFIP2) datasets. WP2 deals with the power conversion from the wind speed forecasts and the associated vendor issues. Amongst other things, WP2 published the IEA Recommended Practice on how to select an optimal wind power forecast solution for a specific application. The focus of WP3 is on the engagement of end users to disseminate the best practice in the use of wind power predictions, especially probabilistic forecasts and also what kind of measurements are required in real-time environments&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;A major activity of the Task is the organisation of workshops and special sessions at conferences, like this one. Previous workshops on e.g. forecasting on the minute scale including lidars, a workshop on the value of forecasts, or special sessions on the Wind Energy Science Conference, the Wind Integration Workshop, the ESIG Meteorology and Market Design for Grid Services workshops are still visible online from the IEAWindForecasting YouTube channel.&amp;lt;/p&amp;gt;</p>",

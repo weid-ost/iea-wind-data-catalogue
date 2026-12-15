@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:07Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2530796\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:07Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2530796\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:33Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2530796\"}]"
     },
     {
       "key": "doi",
@@ -34,15 +34,15 @@
     },
     {
       "key": "inclusion_basis",
-      "value": "none"
+      "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its OSTI full text mentions IEA Wind, which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:31:07Z"
+      "value": "2026-12-15T11:39:33Z"
     },
     {
       "key": "lifecycle_state",

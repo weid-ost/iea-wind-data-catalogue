@@ -1,12 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
       "key": "authors",
       "value": "[{\"affiliation\":\"TNO, Petten (Netherlands). Energy Transition\",\"name\":\"Boorsma, Koen\"},{\"affiliation\":\"TNO, Petten (Netherlands). Energy Transition\",\"name\":\"Schepers, Gerard\"},{\"affiliation\":\"Technical Univ. of Denmark, Roskilde (Denmark). DTU Wind\",\"name\":\"Aagard Madsen, Helge\",\"orcid\":\"0000-0002-4647-3706\"},{\"affiliation\":\"Technical Univ. of Denmark, Roskilde (Denmark). DTU Wind\",\"name\":\"Pirrung, Georg\",\"orcid\":\"0000-0001-9260-1791\"},{\"affiliation\":\"Technical Univ. of Denmark, Roskilde (Denmark). DTU Wind\",\"name\":\"Sørensen, Niels\"},{\"affiliation\":\"Univ. of Stuttgart (Germany)\",\"name\":\"Bangga, Galih\",\"orcid\":\"0000-0001-8052-0441\"},{\"affiliation\":\"German Aerospace Center (DLR), Braunschweig (Germany). Institute of Aerodynamics and Flow Technology\",\"name\":\"Imiela, Manfred\"},{\"affiliation\":\"Technical Univ. of Denmark, Roskilde (Denmark). DTU Wind\",\"name\":\"Grinderslev, Christian\",\"orcid\":\"0000-0003-3095-9733\"},{\"affiliation\":\"Technical Univ. of Denmark, Roskilde (Denmark). DTU Wind\",\"name\":\"Meyer Forsting, Alexander\",\"orcid\":\"0000-0002-3133-1860\"},{\"affiliation\":\"Technical Univ. of Denmark, Roskilde (Denmark). DTU Wind\",\"name\":\"Shen, Wen Zhong\"},{\"affiliation\":\"Politecnico di Milano (Italy)\",\"name\":\"Croce, Alessandro\",\"orcid\":\"0000-0002-7640-5253\"},{\"affiliation\":\"Politecnico di Milano (Italy)\",\"name\":\"Cacciola, Stefano\",\"orcid\":\"0000-0002-5370-1105\"},{\"affiliation\":\"Kiel University of Applied Sciences (Germany)\",\"name\":\"Schaffarczyk, Alois Peter\",\"orcid\":\"0000-0002-9357-3232\"},{\"affiliation\":\"Kiel University of Applied Sciences (Germany)\",\"name\":\"Lobo, Brandon\",\"orcid\":\"0000-0002-7568-8757\"},{\"affiliation\":\"IFP Energies Nouvelles, Rueil-Malmaison (France)\",\"name\":\"Blondel, Frederic\",\"orcid\":\"0000-0002-3252-2781\"},{\"affiliation\":\"IFP Energies Nouvelles, Rueil-Malmaison (France)\",\"name\":\"Gilbert, Philippe\"},{\"affiliation\":\"ONERA, Paris (France)\",\"name\":\"Boisard, Ronan\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Systems, Bremerhaven (Germany)\",\"name\":\"Höning, Leo\"},{\"affiliation\":\"National Research Council (CNR), Rome (Italy). Institute of Marine Engineering (INM)\",\"name\":\"Greco, Luca\"},{\"affiliation\":\"National Research Council (CNR), Rome (Italy). Institute of Marine Engineering (INM)\",\"name\":\"Testa, Claudio\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Branlard, Emmanuel\",\"orcid\":\"0000-0002-7750-6128\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Jonkman, Jason\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Vijayakumar, Ganesh\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “Within the framework … Agency (IEA) Wind Task 29”\",\"provenance\":\"pattern\",\"task\":\"task-29\",\"url\":\"https://www.osti.gov/biblio/2565648\"},{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/2565648\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:41Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2565648\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/3224/4/042046\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/3224/4/042046\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-11-2345-2026\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-11-2345-2026\"}]"
     },
     {
       "key": "container",
@@ -38,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+      "value": "Its description says “Within the framework … Agency (IEA) Wind Task 29”; its OSTI record names Task 47; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -50,7 +58,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"osti\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/2565648\"}]"
     },
     {
       "key": "published_date",

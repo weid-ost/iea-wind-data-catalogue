@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Beiter\",\"given\":\"Philipp\",\"name\":\"Beiter, Philipp\",\"orcid\":\"0000-0002-9339-7398\"},{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Cooperman\",\"given\":\"Aubryn\",\"name\":\"Cooperman, Aubryn\",\"orcid\":\"0000-0002-2225-957X\"},{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\",\"orcid\":\"0000-0001-8901-6620\"},{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Stehly\",\"given\":\"Tyler\",\"name\":\"Stehly, Tyler\",\"orcid\":\"0000-0001-6352-6657\"},{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Shields\",\"given\":\"Matt\",\"name\":\"Shields, Matt\",\"orcid\":\"0000-0002-0698-3816\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory  Berkeley California USA\",\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\",\"orcid\":\"0000-0002-2540-1092\"},{\"affiliation\":\"European Commission Joint Research Centre  Petten The Netherlands\",\"family\":\"Telsnig\",\"given\":\"Thomas\",\"name\":\"Telsnig, Thomas\"},{\"affiliation\":\"Technical University of Denmark  Lyngby Denmark\",\"family\":\"Kitzing\",\"given\":\"Lena\",\"name\":\"Kitzing, Lena\",\"orcid\":\"0000-0002-8627-7558\"},{\"affiliation\":\"Fraunhofer IEE  Kassel Germany\",\"family\":\"Berkhout\",\"given\":\"Volker\",\"name\":\"Berkhout, Volker\",\"orcid\":\"0000-0002-9975-9708\"},{\"affiliation\":\"The University of Tokyo  Bunkyo City Tokyo Japan\",\"family\":\"Kikuchi\",\"given\":\"Yuka\",\"name\":\"Kikuchi, Yuka\",\"orcid\":\"0000-0003-3382-6557\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 53 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-53\",\"system\":\"ieawind\",\"task\":\"task-53\",\"url\":\"https://iea-wind.org/task53/task-53-publications/\"}]"
     },
     {
       "key": "container",
@@ -34,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-53, which is an IEA Wind attribution."
+      "value": "On the Task 53 publications page."
     },
     {
       "key": "last_seen",
@@ -54,7 +66,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
     },
     {
       "key": "published_date",

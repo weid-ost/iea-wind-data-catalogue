@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and the licence shown, Creative Commons Attribution, was read by way of iea-wind.org, not from the DOI registry."
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “5_2a Structural integrity assessment - Jannie S Nielsen - Utilizing digitalization through heuristic risk-based blade maintenance for leading edge erosion.pdf”."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "alias_dois",
@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Aalborg University\",\"family\":\"Jannie Sønderkær Nielsen\",\"name\":\"Jannie Sønderkær Nielsen\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Nikolay Dimitrov\",\"name\":\"Nikolay Dimitrov\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Ryan Clark\",\"name\":\"Ryan Clark\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Joshua Paquette\",\"name\":\"Joshua Paquette\"},{\"affiliation\":\"DNV GL\",\"family\":\"Alex Byrne\",\"name\":\"Alex Byrne\"}]"
+      "value": "[{\"affiliation\":\"Aalborg University\",\"name\":\"Jannie Sønderkær Nielsen\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Nikolay Dimitrov\"},{\"affiliation\":\"Sandia National Laboratories\",\"name\":\"Ryan Clark\"},{\"affiliation\":\"Sandia National Laboratories\",\"name\":\"Joshua Paquette\"},{\"affiliation\":\"DNV GL\",\"name\":\"Alex Byrne\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:38Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"}]"
     },
     {
       "key": "doi",
@@ -46,11 +46,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "On the Task 43 publications page."
+      "value": "In the Task 43 Zenodo community; on the Task 43 publications page."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-14T23:27:40Z"
+      "value": "2026-12-15T11:36:38Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.13222882\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/13222882\"}]"
     },
     {
       "key": "published_date",
@@ -86,35 +86,35 @@
     },
     {
       "key": "resource_kind",
-      "value": "publication"
+      "value": "other"
     },
     {
       "key": "resource_type",
-      "value": "publication"
+      "value": "presentation"
     },
     {
       "key": "source_id",
-      "value": "10.5281/zenodo.13222881"
+      "value": "13222882"
     },
     {
       "key": "source_key",
-      "value": "f232de6375d3e376~m2"
+      "value": "4@10.5281/zenodo.13222882~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "zenodo"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"ieawind\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/doi/10.5281/zenodo.13222882"
+      "value": "https://zenodo.org/records/13222882"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.13222882\",\"https://iea-wind.org/task43/t43-publications/\"]"
+      "value": "[\"https://zenodo.org/records/13222882\",\"https://zenodo.org/doi/10.5281/zenodo.13222882\",\"https://iea-wind.org/task43/t43-publications/\"]"
     },
     {
       "key": "withdrawn",
@@ -133,13 +133,13 @@
   "private": false,
   "resources": [
     {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://zenodo.org/doi/10.5281/zenodo.13222882"
+      "format": "pdf",
+      "name": "5_2a Structural integrity assessment - Jannie S Nielsen - Utilizing digitalization through heuristic risk-based blade maintenance for leading edge erosion.pdf",
+      "url": "https://zenodo.org/records/13222882/files/5_2a%20Structural%20integrity%20assessment%20-%20Jannie%20S%20Nielsen%20-%20Utilizing%20digitalization%20through%20heuristic%20risk-based%20blade%20maintenance%20for%20leading%20edge%20erosion.pdf"
     }
   ],
   "state": "active",
   "tags": [],
   "title": "Utilizing digitalization through heuristic risk-based blade maintenance for leading edge erosion",
-  "url": "https://zenodo.org/doi/10.5281/zenodo.13222882"
+  "url": "https://zenodo.org/records/13222882"
 }

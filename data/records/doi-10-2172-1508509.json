@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"name\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Dykes\",\"given\":\"Katherine\",\"name\":\"Dykes, Katherine\"},{\"name\":\"USDOE Laboratory Directed Research and Development (LDRD) Program\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Veers\",\"given\":\"Paul\",\"name\":\"Veers, Paul\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\",\"orcid\":\"0000-0001-8901-6620\"},{\"affiliation\":\"VTT Technical Research Centre of Finland, Espoo (Finland)\",\"family\":\"Holttinen\",\"given\":\"Hannele\",\"name\":\"Holttinen, Hannele\"},{\"affiliation\":\"Chalmers Univ. of Technology, Göteborg (Sweden)\",\"family\":\"Carlson\",\"given\":\"Ola\",\"name\":\"Carlson, Ola\"},{\"affiliation\":\"Electric Power Research Inst. (EPRI), Palo Alto, CA (United States)\",\"family\":\"Tuohy\",\"given\":\"Aidan\",\"name\":\"Tuohy, Aidan\"},{\"affiliation\":\"Technical Univ. of Denmark (DTU), Lyngby (Denmark)\",\"family\":\"Sempreviva\",\"given\":\"Anna\",\"name\":\"Sempreviva, Anna\"},{\"affiliation\":\"WindForS Wind Energy Research Cluster, Stuttgart (Germany)\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\"},{\"affiliation\":\"National Renewable Energy Center (CENER), Sarriguren (Spain)\",\"family\":\"Rodrigo\",\"given\":\"Javier\",\"name\":\"Rodrigo, Javier\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Berry\",\"given\":\"Derek\",\"name\":\"Berry, Derek\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Laird\",\"given\":\"Daniel\",\"name\":\"Laird, Daniel\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Carron\",\"given\":\"William\",\"name\":\"Carron, William\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Moriarty\",\"given\":\"Patrick\",\"name\":\"Moriarty, Patrick\",\"orcid\":\"0000-0001-7122-5993\"},{\"affiliation\":\"National Oceanic and Atmospheric Administration, Silver Spring, MD (United States)\",\"family\":\"Marquis\",\"given\":\"Melinda\",\"name\":\"Marquis, Melinda\"},{\"affiliation\":\"Johns Hopkins Univ., Baltimore, MD (United States)\",\"family\":\"Meneveau\",\"given\":\"Charles\",\"name\":\"Meneveau, Charles\"},{\"affiliation\":\"Univ. of Oldenburg, Oldenburg (Germany)\",\"family\":\"Peinke\",\"given\":\"Joachim\",\"name\":\"Peinke, Joachim\"},{\"affiliation\":\"Sandia National Lab. (SNL-CA), Livermore, CA (United States)\",\"family\":\"Paquette\",\"given\":\"Joshua\",\"name\":\"Paquette, Joshua\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Johnson\",\"given\":\"Nicholas\",\"name\":\"Johnson, Nicholas\",\"orcid\":\"0000-0002-9111-1384\"},{\"affiliation\":\"Univ. of Colorado, Boulder, CO (United States)\",\"family\":\"Pao\",\"given\":\"Lucy\",\"name\":\"Pao, Lucy\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Fleming\",\"given\":\"Paul\",\"name\":\"Fleming, Paul\",\"orcid\":\"0000-0001-8249-2544\"},{\"affiliation\":\"Technical Univ. of Munich, München (Germany\",\"family\":\"Bottasso\",\"given\":\"Carlo\",\"name\":\"Bottasso, Carlo\"},{\"affiliation\":\"VTT Technical Research Centre of Finland, Espoo (Finland)\",\"family\":\"Lehtomaki\",\"given\":\"Ville\",\"name\":\"Lehtomaki, Ville\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Robertson\",\"given\":\"Amy\",\"name\":\"Robertson, Amy\",\"orcid\":\"0000-0001-7448-4632\"},{\"affiliation\":\"National Technical Univ. of Norway (NTNU), Trondheim (Norway)\",\"family\":\"Muskulus\",\"given\":\"Michael\",\"name\":\"Muskulus, Michael\"},{\"affiliation\":\"Univ. of Massachusetts, Amherst, MA (United States)\",\"family\":\"Manwell\",\"given\":\"Jim\",\"name\":\"Manwell, Jim\"},{\"affiliation\":\"SINTEF Energy Research, Trondheim (Norway)\",\"family\":\"Tande\",\"given\":\"John\",\"name\":\"Tande, John\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Sethuraman\",\"given\":\"Latha\",\"name\":\"Sethuraman, Latha\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Roberts\",\"given\":\"Joseph\",\"name\":\"Roberts, Joseph\",\"orcid\":\"0000-0002-8945-3967\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Fields\",\"given\":\"Michael\",\"name\":\"Fields, Michael\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1508509\"}]"
     },
     {
       "key": "doi",
@@ -26,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -38,7 +50,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1508509\"}]"
     },
     {
       "key": "published_date",

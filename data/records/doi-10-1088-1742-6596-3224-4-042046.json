@@ -10,11 +10,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"TNO\",\"name\":\"Boorsma, K.\"},{\"affiliation\":\"TNO\",\"name\":\"Schepers, J.\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Pirrung, G.\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Madsen, H.\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Sorensen, N.\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Grinderslev, C.\"},{\"affiliation\":\"German Aerospace Center\",\"name\":\"Imiela, M.\"},{\"affiliation\":\"German Aerospace Center\",\"name\":\"Krimm, F.\"},{\"affiliation\":\"DNV\",\"name\":\"Bangga, G.\"},{\"affiliation\":\"French Institute of Petroleum\",\"name\":\"Goncalves Pinto, W.\"},{\"affiliation\":\"Institute of Marine Engineering\",\"name\":\"Greco, L.\"},{\"affiliation\":\"Institute of Marine Engineering\",\"name\":\"Testa, C.\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Systems\",\"name\":\"Theron, J.\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Systems\",\"name\":\"Honing, L.\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Jonkman, J.\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"University of Massachusetts Amherst\",\"name\":\"Branlard, E.\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Chetan, M.\"},{\"affiliation\":\"Office National d'Etudes et de Recherches Aerospatiales\",\"name\":\"Boisard, R.\"},{\"affiliation\":\"Polytechnic University of Milan\",\"name\":\"Croce, A.\"},{\"affiliation\":\"Polytechnic University of Milan\",\"name\":\"Cacciola, S.\"},{\"affiliation\":\"Polytechnic University of Bari\",\"name\":\"Cherubini, S.\"},{\"affiliation\":\"Sapienza University of Rome\",\"name\":\"Aryan, N.\"},{\"affiliation\":\"Uppsala University\",\"name\":\"Asmuth, H.\"},{\"affiliation\":\"University of Florence\",\"name\":\"Pagamonci, L.\"},{\"affiliation\":\"University of Florence\",\"name\":\"Papi, F.\"},{\"affiliation\":\"University of Florence\",\"name\":\"Bianchini, A.\"}]"
+      "value": "[{\"affiliation\":\"TNO, Petten, The\",\"family\":\"Boorsma\",\"given\":\"K\",\"name\":\"Boorsma, K\"},{\"affiliation\":\"TNO, Petten, The\",\"family\":\"Schepers\",\"given\":\"J G\",\"name\":\"Schepers, J G\"},{\"affiliation\":\"DTU, Roskilde,\",\"family\":\"Pirrung\",\"given\":\"G R\",\"name\":\"Pirrung, G R\"},{\"affiliation\":\"DTU, Roskilde,\",\"family\":\"Madsen\",\"given\":\"H A\",\"name\":\"Madsen, H A\"},{\"affiliation\":\"DTU, Roskilde,\",\"family\":\"Sørensen\",\"given\":\"N N\",\"name\":\"Sørensen, N N\"},{\"affiliation\":\"DTU, Roskilde,\",\"family\":\"Grinderslev\",\"given\":\"C\",\"name\":\"Grinderslev, C\"},{\"affiliation\":\"DLR, Braunschweig,\",\"family\":\"Imiela\",\"given\":\"M\",\"name\":\"Imiela, M\"},{\"affiliation\":\"DLR, Braunschweig,\",\"family\":\"Krimm\",\"given\":\"F\",\"name\":\"Krimm, F\"},{\"affiliation\":\"DNV, Bristol,\",\"family\":\"Bangga\",\"given\":\"G\",\"name\":\"Bangga, G\"},{\"affiliation\":\"IFPEN, Rueil-Malmaison,\",\"family\":\"Pinto\",\"given\":\"W Gonçalves\",\"name\":\"Pinto, W Gonçalves\"},{\"affiliation\":\"CNR-INM, Rome,\",\"family\":\"Greco\",\"given\":\"L\",\"name\":\"Greco, L\"},{\"affiliation\":\"CNR-INM, Rome,\",\"family\":\"Testa\",\"given\":\"C\",\"name\":\"Testa, C\"},{\"affiliation\":\"IWES Fraunhofer, Bremerhaven,\",\"family\":\"Theron\",\"given\":\"J\",\"name\":\"Theron, J\"},{\"affiliation\":\"IWES Fraunhofer, Bremerhaven,\",\"family\":\"Höning\",\"given\":\"L\",\"name\":\"Höning, L\"},{\"affiliation\":\"NLR, Colorado,\",\"family\":\"Jonkman\",\"given\":\"J\",\"name\":\"Jonkman, J\"},{\"affiliation\":\"UMass-Amherst, Massachusetts,\",\"family\":\"Branlard\",\"given\":\"E\",\"name\":\"Branlard, E\"},{\"affiliation\":\"NLR, Colorado,\",\"family\":\"Chetan\",\"given\":\"M\",\"name\":\"Chetan, M\"},{\"affiliation\":\"ONERA, Paris,\",\"family\":\"Boisard\",\"given\":\"R\",\"name\":\"Boisard, R\"},{\"affiliation\":\"POLIMI, Milano,\",\"family\":\"Croce\",\"given\":\"A\",\"name\":\"Croce, A\"},{\"affiliation\":\"POLIMI, Milano,\",\"family\":\"Cacciola\",\"given\":\"S\",\"name\":\"Cacciola, S\"},{\"affiliation\":\"POLIBA, Bari,\",\"family\":\"Cherubini\",\"given\":\"S\",\"name\":\"Cherubini, S\"},{\"affiliation\":\"Sapienza, Rome,\",\"family\":\"Aryan\",\"given\":\"N\",\"name\":\"Aryan, N\"},{\"affiliation\":\"Uppsala, Uppsala,\",\"family\":\"Asmuth\",\"given\":\"H\",\"name\":\"Asmuth, H\"},{\"affiliation\":\"Unifi, Firenze,\",\"family\":\"Pagamonci\",\"given\":\"L\",\"name\":\"Pagamonci, L\"},{\"affiliation\":\"Unifi, Firenze,\",\"family\":\"Papi\",\"given\":\"F\",\"name\":\"Papi, F\"},{\"affiliation\":\"Unifi, Firenze,\",\"family\":\"Bianchini\",\"given\":\"A\",\"name\":\"Bianchini, A\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273318\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-10-26T10:09:06Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17273318\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273318\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:33Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/3224/4/042046\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-10-26T10:09:06Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17273318\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:29Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17273318\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5194/wes-8-211-2023\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-8-211-2023\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.4813067\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4813067\"}]"
     },
     {
       "key": "container",
@@ -46,11 +46,19 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its keywords name Task 47."
+      "value": "Its keywords name Task 47; its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
-      "value": "2026-10-26T10:09:06Z"
+      "value": "2026-12-15T11:39:29Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -58,15 +66,19 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/17273318\"}]"
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/3224/4/042046\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/17273318\"}]"
     },
     {
       "key": "published_date",
-      "value": "2026-05-28"
+      "value": "2026-05-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
     },
     {
       "key": "related_identifiers",
@@ -86,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "17273318"
+      "value": "10.1088/1742-6596/3224/4/042046"
     },
     {
       "key": "source_key",
-      "value": "2026-10-18T05:00:10Z~m2"
+      "value": "2026-05-28T14:09:34Z~m2"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/17273318"
+      "value": "https://doi.org/10.1088/1742-6596/3224/4/042046"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/17273318\",\"https://www.osti.gov/pages/biblio/17273318\"]"
+      "value": "[\"https://doi.org/10.1088/1742-6596/3224/4/042046\",\"https://www.osti.gov/biblio/17273318\",\"https://www.osti.gov/pages/biblio/17273318\",\"https://iopscience.iop.org/article/10.1088/1742-6596/3224/4/042046\"]"
     },
     {
       "key": "withdrawn",
@@ -118,9 +130,9 @@
       "name": "task-47"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-1088-1742-6596-3224-4-042046",
-  "notes": "A large comparison exercise has been performed featuring aerodynamic and aero-elastic simulation cases on the IEA 15MW reference wind turbine in various conditions, containing results of 30 codes ranging from BEM to CFD. More than 10 different variable types ranging from lifting line variables to pressures, loads and velocities have been compared for the different conditions, resulting in many comparison plots. The result is a unique insight in the current status and accuracy of rotor aerodynamic modeling. Although there are no measurements on this turbine, mutual comparison of model results provided useful insights into the performance of rotor aerodynamic models. Preparatory simulations on the 15MW RWT at constant uniform conditions generally showed reasonable agreement in the aerodynamic response between engineering and higher-fidelity models, provided the turbine was considered rigid. However, including flexibility effects led to more discrepancies, largely due to differences in blade torsion, which in turn impacts the aerodynamics. Even at very moderate wind speeds the blade tip torsion angle could be in the order of 2 degrees where large differences were found between the partners results. Following the preparatory cases, simulations under turbulent conditions were performed. Several turbulent boxes were generated using high-fidelity CFD models and the results were compared mutually. Some differences appeared in the turbulent boxes, which could be expected from convection differences. At first sight the differences seemed small. However, when the boxes were fed into an aero-elastic code, the differences became significant enough to affect load response. When supplying the sampled wind speeds from the turbulent box as input to engineering-fidelity models, it was interesting to find that these models showed a much higher standard deviation in loads compared to higher-fidelity models. This confirms the finding from previous numerical studies that engineering models tend to overpredict fatigue loads, also for a large sized rotor.",
+  "notes": "Abstract <p>A large comparison exercise has been performed featuring aerodynamic and aero-elastic simulation cases on the IEA 15MW reference wind turbine in various conditions, containing results of 30 codes ranging from BEM to CFD. More than 10 different variable types ranging from lifting line variables to pressures, loads and velocities have been compared for the different conditions, resulting in many comparison plots. The result is a unique insight in the current status and accuracy of rotor aerodynamic modeling. Although there are no measurements on this turbine, mutual comparison of model results provided useful insights into the performance of rotor aerodynamic models.</p> <p>Preparatory simulations on the 15MW RWT at constant uniform conditions generally showed reasonable agreement in the aerodynamic response between engineering and higher-fidelity models, provided the turbine was considered rigid. However, including flexibility effects led to more discrepancies, largely due to differences in blade torsion, which in turn impacts the aerodynamics. Even at very moderate wind speeds the blade tip torsion angle could be in the order of 2 degrees where large differences were found between the partners results.</p> <p>Following the preparatory cases, simulations under turbulent conditions were performed. Several turbulent boxes were generated using high-fidelity CFD models and the results were compared mutually. Some differences appeared in the turbulent boxes, which could be expected from convection differences. At first sight the differences seemed small. However, when the boxes were fed into an aero-elastic code, the differences became significant enough to affect load response. When supplying the sampled wind speeds from the turbulent box as input to engineering-fidelity models, it was interesting to find that these models showed a much higher standard deviation in loads compared to higher-fidelity models. This confirms the finding from previous numerical studies that engineering models tend to overpredict fatigue loads, also for a large sized rotor.</p>",
   "owner_org": "tno",
   "private": false,
   "resources": [
@@ -157,5 +169,5 @@
     }
   ],
   "title": "Benchmark Simulations of Rotor Aerodynamics on the IEA Wind 15MW RWT and Associated Modeling Challenges",
-  "url": "https://www.osti.gov/biblio/17273318"
+  "url": "https://doi.org/10.1088/1742-6596/3224/4/042046"
 }

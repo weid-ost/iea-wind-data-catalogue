@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"National Wind Technology Center, National Renewable Energy Laboratory, Golden, CO 80401, USA\",\"family\":\"Mendoza\",\"given\":\"Nicole\",\"name\":\"Mendoza, Nicole\",\"orcid\":\"0000-0002-0536-7042\"},{\"affiliation\":\"National Wind Technology Center, National Renewable Energy Laboratory, Golden, CO 80401, USA\",\"family\":\"Robertson\",\"given\":\"Amy\",\"name\":\"Robertson, Amy\",\"orcid\":\"0000-0001-7448-4632\"},{\"affiliation\":\"National Wind Technology Center, National Renewable Energy Laboratory, Golden, CO 80401, USA\",\"family\":\"Wright\",\"given\":\"Alan\",\"name\":\"Wright, Alan\"},{\"affiliation\":\"National Wind Technology Center, National Renewable Energy Laboratory, Golden, CO 80401, USA\",\"family\":\"Jonkman\",\"given\":\"Jason\",\"name\":\"Jonkman, Jason\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"National Wind Technology Center, National Renewable Energy Laboratory, Golden, CO 80401, USA\",\"family\":\"Wang\",\"given\":\"Lu\",\"name\":\"Wang, Lu\",\"orcid\":\"0000-0001-6739-8998\"},{\"affiliation\":\"National Wind Technology Center, National Renewable Energy Laboratory, Golden, CO 80401, USA\",\"family\":\"Bergua\",\"given\":\"Roger\",\"name\":\"Bergua, Roger\",\"orcid\":\"0000-0003-4703-4729\"},{\"affiliation\":\"Mechanical & Aerospace Engineering Department, University of Central Florida, Orlando, FL 32816, USA\",\"family\":\"Ngo\",\"given\":\"Tri\",\"name\":\"Ngo, Tri\"},{\"affiliation\":\"Mechanical & Aerospace Engineering Department, University of Central Florida, Orlando, FL 32816, USA\",\"family\":\"Das\",\"given\":\"Tuhin\",\"name\":\"Das, Tuhin\"},{\"affiliation\":\"Mechanical & Aerospace Engineering Department, University of Central Florida, Orlando, FL 32816, USA\",\"family\":\"Odeh\",\"given\":\"Mohammad\",\"name\":\"Odeh, Mohammad\"},{\"affiliation\":\"Mechanical & Aerospace Engineering Department, University of Central Florida, Orlando, FL 32816, USA\",\"family\":\"Mohsin\",\"given\":\"Kazi\",\"name\":\"Mohsin, Kazi\"},{\"affiliation\":\"Energy Systems, DNV Services UK Limited, Bristol BS2 0PS, UK\",\"family\":\"Flavia\",\"given\":\"Francesc Fabregas\",\"name\":\"Flavia, Francesc Fabregas\",\"orcid\":\"0000-0003-0745-7284\"},{\"affiliation\":\"Energy Systems, DNV Services UK Limited, Bristol BS2 0PS, UK\",\"family\":\"Child\",\"given\":\"Benjamin\",\"name\":\"Child, Benjamin\"},{\"affiliation\":\"Energy Systems, DNV Services UK Limited, Bristol BS2 0PS, UK\",\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\",\"orcid\":\"0000-0001-8052-0441\"},{\"affiliation\":\"Advanced Structures and Composites Center, University of Maine, Orono, ME 04469, USA\",\"family\":\"Fowler\",\"given\":\"Matthew\",\"name\":\"Fowler, Matthew\",\"orcid\":\"0000-0002-2238-1823\"},{\"affiliation\":\"Advanced Structures and Composites Center, University of Maine, Orono, ME 04469, USA\",\"family\":\"Goupee\",\"given\":\"Andrew\",\"name\":\"Goupee, Andrew\",\"orcid\":\"0000-0002-1774-3121\"},{\"affiliation\":\"Advanced Structures and Composites Center, University of Maine, Orono, ME 04469, USA\",\"family\":\"Kimball\",\"given\":\"Richard\",\"name\":\"Kimball, Richard\"},{\"affiliation\":\"Advanced Structures and Composites Center, University of Maine, Orono, ME 04469, USA\",\"family\":\"Lenfest\",\"given\":\"Eben\",\"name\":\"Lenfest, Eben\",\"orcid\":\"0000-0002-9539-3040\"},{\"affiliation\":\"Advanced Structures and Composites Center, University of Maine, Orono, ME 04469, USA\",\"family\":\"Viselli\",\"given\":\"Anthony\",\"name\":\"Viselli, Anthony\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:33Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/en15207649\"}]"
     },
     {
       "key": "container",
@@ -30,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -50,7 +62,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"mdpi\",\"label\":\"MDPI\",\"url\":\"https://www.mdpi.com/1996-1073/15/20/7649\"}]"
     },
     {
       "key": "published_date",

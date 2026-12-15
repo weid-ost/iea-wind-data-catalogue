@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"In Wind Energy Science, found by a Crossref search, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:wind-energy-science-iea-wind\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-2053-2026\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"In Wind Energy Science, found by a Crossref search, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:wind-energy-science-iea-wind\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-2053-2026\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/1618/5/052052\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1618/5/052052\"}]"
     },
     {
       "key": "container",
@@ -38,11 +38,11 @@
     },
     {
       "key": "inclusion_basis",
-      "value": "none"
+      "value": "cites"
     },
     {
       "key": "inclusion_evidence",
-      "value": "In Wind Energy Science, found by a Crossref search, which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Cites 10.1088/1742-6596/1618/5/052052, which the catalogue holds."
     },
     {
       "key": "last_seen",

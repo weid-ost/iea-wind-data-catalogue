@@ -1,12 +1,28 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Apache License 2.0, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.23569978\",\"10.5281/zenodo.24374428\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Wind Energy Institute, Technical University of Munich, Garching bei München, Germany\",\"family\":\"Kainz\",\"given\":\"Samuel\",\"name\":\"Kainz, Samuel\",\"orcid\":\"0009-0003-4163-494X\"},{\"affiliation\":\"Department of Wind and Energy Systems, Technical University of Denmark, Roskilde, Denmark\",\"family\":\"Quick\",\"given\":\"Julian\",\"name\":\"Quick, Julian\",\"orcid\":\"0000-0002-1460-9808\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO, USA\",\"family\":\"Bay\",\"given\":\"Christopher J.\",\"name\":\"Bay, Christopher J.\",\"orcid\":\"0000-0002-2658-5559\"},{\"affiliation\":\"Electrical and Computer Engineering Department, University of Massachusetts Boston, Boston, MA, USA\",\"family\":\"Valotta Rodrigues\",\"given\":\"Rafael\",\"name\":\"Valotta Rodrigues, Rafael\",\"orcid\":\"0000-0002-2395-9957\"},{\"affiliation\":\"Department of Wind and Energy Systems, Technical University of Denmark, Roskilde, Denmark\",\"family\":\"Arasteh\",\"given\":\"Amir\",\"name\":\"Arasteh, Amir\"},{\"affiliation\":\"Department of Wind and Energy Systems, Technical University of Denmark, Roskilde, Denmark\",\"family\":\"Souza de Alencar\",\"given\":\"Mauricio\",\"name\":\"Souza de Alencar, Mauricio\",\"orcid\":\"0000-0002-5923-5619\"},{\"affiliation\":\"RWE Offshore Wind, Hamburg, Germany\",\"family\":\"Kapila\",\"given\":\"Abhinav\",\"name\":\"Kapila, Abhinav\"},{\"affiliation\":\"Department of Wind and Energy Systems, Technical University of Denmark, Roskilde, Denmark\",\"family\":\"Réthoré\",\"given\":\"Pierre-Elouan\",\"name\":\"Réthoré, Pierre-Elouan\",\"orcid\":\"0000-0002-2300-5440\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO, USA\",\"family\":\"Bortolotti\",\"given\":\"Pietro\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"Wind Energy Institute, Technical University of Munich, Garching bei München, Germany\",\"family\":\"Bottasso\",\"given\":\"Carlo L.\",\"name\":\"Bottasso, Carlo L.\",\"orcid\":\"0000-0002-9931-4389\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:19Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23569977\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository IEAWindSystems/IEA-Wind-2200-22-ROWP\",\"provenance\":\"api\",\"url\":\"https://github.com/IEAWindSystems/IEA-Wind-2200-22-ROWP\"}]"
+    },
+    {
       "key": "doi",
-      "value": "10.5281/zenodo.24374428"
+      "value": "10.5281/zenodo.23569977"
     },
     {
       "key": "first_seen",
@@ -14,7 +30,7 @@
     },
     {
       "key": "identity_key",
-      "value": "10.5281/zenodo.24374428"
+      "value": "10.5281/zenodo.23569977"
     },
     {
       "key": "identity_kind",
@@ -26,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -46,7 +62,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.23569977\"}]"
     },
     {
       "key": "published_date",
@@ -58,7 +78,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"https://github.com/IEAWindSystems/IEA-Wind-2200-22-ROWP\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.23569977\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+      "value": "[{\"identifier\":\"https://github.com/IEAWindSystems/IEA-Wind-2200-22-ROWP\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.23569978\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.24374428\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -70,7 +90,7 @@
     },
     {
       "key": "source_id",
-      "value": "10.5281/zenodo.24374428"
+      "value": "10.5281/zenodo.23569977"
     },
     {
       "key": "source_key",
@@ -86,11 +106,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/doi/10.5281/zenodo.24374428"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.23569977"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.24374428\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23569977\"]"
     },
     {
       "key": "withdrawn",
@@ -99,7 +119,7 @@
   ],
   "groups": [],
   "license_id": "apache",
-  "name": "doi-10-5281-zenodo-24374428",
+  "name": "doi-10-5281-zenodo-23569977",
   "notes": "This repository contains the data and computational tools defining the IEA Wind 2200-22-MW Reference Offshore Wind Plants, encoded following the windIO ontology. The reference plants comprise three closely spaced wind plants with a total of 100 IEA Wind 22-MW turbines, exhibiting strong internal and external wake interactions.",
   "owner_org": "dtu",
   "private": false,
@@ -123,6 +143,6 @@
     }
   ],
   "title": "The IEA Wind 2200-22-MW Reference Offshore Wind Plants",
-  "url": "https://zenodo.org/doi/10.5281/zenodo.24374428",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.23569977",
   "version": "v1.1"
 }
