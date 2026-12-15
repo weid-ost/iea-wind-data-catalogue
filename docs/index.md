@@ -163,7 +163,7 @@ your job to update it.
 - [[add-a-source-adapter]] — the full checklist, fixtures included
 - [[correct-a-record]] — the whole ADR-0038 annotation matrix, worked
 - [[handle-a-withdrawn-record]] — retention, never deletion
-- [[drain-the-pending-extraction-queue]] — the human-operated LLM
+- [[drain-the-pending-extraction-queue]] — the Tier-3 pages CI could not extract
 
 **Gates and operations**
 
@@ -186,7 +186,7 @@ your job to update it.
   it. An inheritor landing on any note can walk to context.
 - **Every command in a runbook is copy-pasteable, and the runbook says whether
   it has been run.** The `last_executed` frontmatter field is the answer, and it
-  is kept equal to the body's *Last executed* line. Eleven of the thirteen
+  is kept equal to the body's *Last executed* line. Twelve of the fourteen
   runbooks carry a date. **Two say `never`, honestly**, and no blanket claim
   overrides them:
   - [[promote-to-ckan]] §§2–5 — standing up CKAN is a future decision, not a
