@@ -171,7 +171,12 @@ class TestANewSourceJoinsEveryRegister:
         import re
 
         body = source.split(f"{name}: Record<string, ", 1)[1].split("};", 1)[0]
-        return set(re.findall(r"^\s*'?([a-z0-9]+)'?:", body, re.M))
+        keys = set(re.findall(r"(?:^|[{,])\s*'?([a-z0-9]+)'?:", body, re.M))
+        # A map built on another (AUTHORITY_LABELS is SOURCE_LABELS with one
+        # override) holds that map's keys too.
+        for spread in re.findall(r"\.\.\.([A-Z_]+)", body):
+            keys |= TestANewSourceJoinsEveryRegister._ts_keys(source, spread)
+        return keys
 
     def registers(self) -> dict[str, set[str]]:
         from harvest.access import SOURCE_LABELS
