@@ -1,4 +1,4 @@
-"""The GitHub adapter (Track D) — fixtures gh-01 .. gh-10.
+"""The GitHub adapter (Track D) — fixtures gh-01 .. gh-13.
 
 Everything here is offline. ``map()`` is pure by contract, and the two things
 that are not — GitHub itself and the DOI resolver — are injected as fakes, so
@@ -9,19 +9,24 @@ from __future__ import annotations
 
 import base64
 import copy
+import itertools
 import json
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
+import httpx
 import pytest
 
 from harvest import config
+from harvest import http
 from harvest.adapters.base import SourceConfig, SourceUnreachable, payload_hash, run_adapter
 from harvest.adapters.base import stamp
 from harvest.adapters.github import (
     MAPPING_VERSION,
     BADGE_MARKER,
     GitHubAdapter,
+    ReadLimitReached,
     badge_doi_candidates,
     concept_doi_of,
     content_bytes,
@@ -31,7 +36,7 @@ from harvest.adapters.github import (
     source_key_for,
 )
 from harvest.events import read_events
-from harvest.http import FetchResult
+from harvest.http import FetchResult, HarvestClient, build_client
 from harvest.identity import slug_for_identity
 from harvest.materialize import materialize_all
 from harvest.models import RawObservation
@@ -75,6 +80,38 @@ def fixture_by_id(fixture_id: str) -> dict:
     raise AssertionError(f"fixture {fixture_id} is missing")
 
 
+#: windIO's badge carries the version DOI; DataCite says it is a version of the concept DOI.
+VERSION_DOI, CONCEPT_DOI = "10.5281/zenodo.15191297", "10.5281/zenodo.15191296"
+
+
+def _zenodo_registry(fake_client: type, concept_resolves: bool = True) -> Any:
+    """A DOI resolver that knows windIO's badge DOI and the concept DOI it is a version of."""
+
+    class Registry(fake_client):
+        def get(self, url: str, **kwargs: Any):
+            response = super().get(url, **kwargs)
+            if url.endswith(VERSION_DOI) and response.status_code == 200:
+                response._payload = {
+                    "data": {
+                        "attributes": {
+                            "relatedIdentifiers": [
+                                {
+                                    "relationType": "IsVersionOf",
+                                    "relatedIdentifier": CONCEPT_DOI,
+                                    "relatedIdentifierType": "DOI",
+                                }
+                            ]
+                        }
+                    }
+                }
+            return response
+
+    known = {VERSION_DOI: "datacite"}
+    if concept_resolves:
+        known[CONCEPT_DOI] = "datacite"
+    return Registry(known=known)
+
+
 def test_every_catalogued_fixture_exists() -> None:
     """The catalogue rows this track owns are a required set, not a menu."""
     have = {fixture["fixture_id"] for fixture in ALL}
@@ -89,6 +126,7 @@ def test_every_catalogued_fixture_exists() -> None:
         "gh-08-personal-account",
         "gh-09-monorepo",
         "gh-10-empty",
+        "gh-11-push-only",
     } <= have
 
 
@@ -235,70 +273,26 @@ class TestGh03StaleBadge:
         assert len(adapter.drop_log) == 1
 
     def test_a_resolving_badge_is_followed_to_its_concept_doi(self, fake_client) -> None:
-        version, concept = "10.5281/zenodo.15191297", "10.5281/zenodo.15191296"
-
-        class Resolver(fake_client):
-            def get(self, url: str, **kwargs: Any):
-                response = super().get(url, **kwargs)
-                if url.endswith(version) and response.status_code == 200:
-                    response._payload = {
-                        "data": {
-                            "attributes": {
-                                "relatedIdentifiers": [
-                                    {
-                                        "relationType": "IsVersionOf",
-                                        "relatedIdentifier": concept,
-                                        "relatedIdentifierType": "DOI",
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                return response
-
-        adapter = GitHubAdapter(
-            doi_client=Resolver(known={version: "datacite", concept: "datacite"})
-        )
+        adapter = GitHubAdapter(doi_client=_zenodo_registry(fake_client))
         envelope = raw_payload(fixture_by_id("gh-02-zenodo-badge"))
         outcome = adapter._resolve_badge(envelope, "IEAWindSystems/windIO")
         assert outcome == {
-            "doi": concept,
-            "version_doi": version,
+            "doi": CONCEPT_DOI,
+            "version_doi": VERSION_DOI,
             "dropped_dois": [],
-            "badge_candidates": [version],
+            "badge_candidates": [VERSION_DOI],
         }
         assert len(adapter.drop_log) == 0
 
     def test_a_version_doi_whose_concept_doi_is_dead_keeps_the_version(
         self, fake_client
     ) -> None:
-        version, concept = "10.5281/zenodo.15191297", "10.5281/zenodo.15191296"
-
-        class Resolver(fake_client):
-            def get(self, url: str, **kwargs: Any):
-                response = super().get(url, **kwargs)
-                if url.endswith(version) and response.status_code == 200:
-                    response._payload = {
-                        "data": {
-                            "attributes": {
-                                "relatedIdentifiers": [
-                                    {
-                                        "relationType": "IsVersionOf",
-                                        "relatedIdentifier": concept,
-                                        "relatedIdentifierType": "DOI",
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                return response
-
-        adapter = GitHubAdapter(doi_client=Resolver(known={version: "datacite"}))
+        adapter = GitHubAdapter(doi_client=_zenodo_registry(fake_client, concept_resolves=False))
         outcome = adapter._resolve_badge(
             raw_payload(fixture_by_id("gh-02-zenodo-badge")), "IEAWindSystems/windIO"
         )
-        assert outcome["doi"] == version
-        assert outcome["dropped_dois"] == [concept]
+        assert outcome["doi"] == VERSION_DOI
+        assert outcome["dropped_dois"] == [CONCEPT_DOI]
 
     def test_concept_doi_extraction(self) -> None:
         payload = {
@@ -503,7 +497,7 @@ class TestGh09Monorepo:
 
 
 # ---------------------------------------------------------------------------
-# The source key (ADR-0026)
+# The source key (ADR-0026 as amended by #30): what the record shows
 # ---------------------------------------------------------------------------
 
 
@@ -513,16 +507,23 @@ class TestTheSourceKey:
 
     def test_it_is_the_documented_composite(self) -> None:
         payload = self.payload()
-        sha = payload["head_ref"]["object"]["sha"]
+        repository = payload["repository"]
         tag = payload["latest_release"]["tag_name"]
+        readme_sha = payload["readme"]["sha"]
         digest = payload_hash(
             {
-                "description": payload["repository"]["description"],
-                "topics": sorted(payload["repository"]["topics"]),
-                "license": payload["repository"]["license"]["spdx_id"],
+                "description": repository["description"],
+                "topics": sorted(repository["topics"]),
+                "license": repository["license"]["spdx_id"],
+                "full_name": repository["full_name"],
+                "archived": repository["archived"],
             }
         )
-        assert source_key_for(payload) == stamp(f"{sha}:{tag}:{digest}", MAPPING_VERSION)
+        assert source_key_for(payload) == stamp(f"{tag}:{readme_sha}:{digest}", MAPPING_VERSION)
+
+    def test_the_mapping_version_was_bumped_for_it(self) -> None:
+        """ADR-0041: without the bump no held record would ever be re-keyed."""
+        assert MAPPING_VERSION == 3
 
     def test_it_is_stable_across_runs(self) -> None:
         assert source_key_for(self.payload()) == source_key_for(self.payload())
@@ -532,6 +533,7 @@ class TestTheSourceKey:
         [
             ("pushed_at", "2030-01-01T00:00:00Z"),
             ("updated_at", "2030-01-01T00:00:00Z"),
+            ("size", 99999),
             ("stargazers_count", 99999),
             ("forks_count", 4242),
             ("open_issues_count", 7),
@@ -545,6 +547,13 @@ class TestTheSourceKey:
         payload["repository"][field] = value
         assert source_key_for(payload) == before
 
+    def test_the_default_branch_head_is_not_in_it(self) -> None:
+        """gh-11: every push moved the head SHA, and the record shows none of it."""
+        payload = self.payload()
+        before = source_key_for(payload)
+        payload["head_ref"] = {"ref": "refs/heads/master", "object": {"sha": "0" * 40}}
+        assert source_key_for(payload) == before
+
     @pytest.mark.parametrize(
         "mutate",
         [
@@ -552,8 +561,11 @@ class TestTheSourceKey:
             pytest.param(lambda p: p["repository"].update(topics=["lidar"]), id="topics"),
             pytest.param(lambda p: p["repository"].update(license={"spdx_id": "MIT"}),
                          id="licence"),
-            pytest.param(lambda p: p["head_ref"]["object"].update(sha="0" * 40), id="head-sha"),
             pytest.param(lambda p: p["latest_release"].update(tag_name="v9.9.9"), id="tag"),
+            pytest.param(lambda p: p["readme"].update(sha="0" * 40), id="readme"),
+            pytest.param(lambda p: p["repository"].update(archived=True), id="archived"),
+            pytest.param(lambda p: p["repository"].update(full_name="IEA-Task-43/renamed"),
+                         id="name"),
         ],
     )
     def test_real_change_moves_it(self, mutate) -> None:
@@ -562,14 +574,15 @@ class TestTheSourceKey:
         mutate(payload)
         assert source_key_for(payload) != before
 
-    def test_it_survives_a_repo_with_no_release_and_no_ref(self) -> None:
+    def test_it_survives_a_repo_with_no_release_and_no_readme(self) -> None:
         payload = self.payload()
-        payload["head_ref"] = None
+        payload["readme"] = None
         payload["latest_release"] = None
         assert source_key_for(payload).startswith("::")
 
     def test_the_separator_cannot_occur_in_a_git_tag(self) -> None:
-        assert ":" not in fixture_by_id("gh-01-canonical")["source_key"].split(":")[1]
+        tag = fixture_by_id("gh-01-canonical")["source_key"].split(":")[0]
+        assert tag == raw_payload(fixture_by_id("gh-01-canonical"))["latest_release"]["tag_name"]
 
 
 # ---------------------------------------------------------------------------
@@ -599,43 +612,106 @@ class _FakeGitHub:
         pass
 
 
+API = "https://api.github.com"
+
+
+def org_listing_url(org: str = "IEA-Task-43", page: int = 1) -> str:
+    url = f"{API}/orgs/{org}/repos?per_page=100&type=public&sort=full_name&direction=asc"
+    return url if page == 1 else f"{url}&page={page}"
+
+
+def topic_search_url(topic: str, page: int = 1) -> str:
+    url = f"{API}/search/repositories?q=topic:{topic}&per_page=100&sort=updated&order=desc"
+    return url if page == 1 else f"{url}&page={page}"
+
+
+def _serve(
+    routes: dict[str, tuple[int, Any, dict]],
+    envelope: dict,
+    path: str | None = None,
+    head_sha: str | None = None,
+) -> None:
+    """The routes one repository answers on: itself, its README and its latest release.
+
+    ``head_sha`` also serves its default-branch ref, which the adapter no
+    longer asks for (#30): a test that serves it shows what the old one read.
+    """
+    repository = envelope["repository"]
+    full = repository["full_name"]
+    for name in {path or full, full}:
+        routes[f"{API}/repos/{name}"] = (200, repository, {})
+    routes[f"{API}/repos/{full}/readme"] = (
+        (200, envelope["readme"], {}) if envelope.get("readme") else (404, None, {})
+    )
+    routes[f"{API}/repos/{full}/releases/latest"] = (
+        (200, envelope["latest_release"], {}) if envelope.get("latest_release")
+        else (404, None, {})
+    )
+    if head_sha:
+        branch = repository.get("default_branch") or "main"
+        routes[f"{API}/repos/{full}/git/ref/heads/{branch}"] = (
+            200, {"ref": f"refs/heads/{branch}", "object": {"sha": head_sha, "type": "commit"}}, {}
+        )
+
+
 def _fake_github(
     repos: dict[str, dict],
     org: str = "IEA-Task-43",
     listing_status: int = 200,
+    head_shas: dict[str, str] | None = None,
 ) -> _FakeGitHub:
-    """Routes for one org whose listing offers ``repos`` keyed by path."""
-    api = "https://api.github.com"
-    listing = [{"full_name": path} for path in repos]
+    """Routes for one org whose listing offers ``repos`` keyed by path.
+
+    A listing gives whole repository objects, which is what the adapter reads.
+    """
+    listing = [envelope["repository"] for envelope in repos.values()]
     routes: dict[str, tuple[int, Any, dict]] = {
-        f"{api}/orgs/{org}/repos?per_page=100&type=public&sort=full_name&direction=asc": (
-            listing_status, listing, {}
-        )
+        org_listing_url(org): (listing_status, listing, {})
     }
     for path, envelope in repos.items():
-        repository = envelope["repository"]
-        full = repository["full_name"]
-        branch = repository["default_branch"]
-        routes[f"{api}/repos/{path}"] = (200, repository, {})
-        routes[f"{api}/repos/{full}/git/ref/heads/{branch}"] = (
-            (200, envelope["head_ref"], {}) if envelope.get("head_ref") else (404, None, {})
-        )
-        routes[f"{api}/repos/{full}/releases/latest"] = (
-            (200, envelope["latest_release"], {})
-            if envelope.get("latest_release")
-            else (404, None, {})
-        )
-        routes[f"{api}/repos/{full}/readme"] = (
-            (200, envelope["readme"], {}) if envelope.get("readme") else (404, None, {})
-        )
+        _serve(routes, envelope, path, (head_shas or {}).get(path))
     return _FakeGitHub(routes)
 
 
+def _listed(index: int, owner: str = "someone") -> dict:
+    """The least a listing says about a repository that belongs in the catalogue."""
+    name = f"repo-{index}"
+    return {
+        "id": 5_000_000 + index,
+        "name": name,
+        "full_name": f"{owner}/{name}",
+        "html_url": f"https://github.com/{owner}/{name}",
+        "description": "A wind energy model.",
+        "size": 100,
+        "fork": False,
+        "private": False,
+        "topics": ["wind-energy"],
+    }
+
+
+def _search_pages(
+    routes: dict[str, tuple[int, Any, dict]],
+    topic: str,
+    repositories: list[dict],
+    total: int | None = None,
+) -> None:
+    """A topic search over ``repositories``, 100 a page, stating ``total``."""
+    total = len(repositories) if total is None else total
+    for start in range(0, max(len(repositories), 1), 100):
+        routes[topic_search_url(topic, start // 100 + 1)] = (
+            200,
+            {"total_count": total, "incomplete_results": False,
+             "items": repositories[start:start + 100]},
+            {},
+        )
+
+
 def _github_adapter(
-    client: _FakeGitHub,
+    client: Any,
     events_directory: Path,
     org: str = "IEA-Task-43",
     tasks: list[str] | None = None,
+    doi_client: Any = None,
     **options: Any,
 ) -> GitHubAdapter:
     source_config = SourceConfig.from_mapping(
@@ -643,7 +719,7 @@ def _github_adapter(
         {
             "enabled": True,
             "tier": 1,
-            "api": "https://api.github.com",
+            "api": API,
             "orgs": [{"login": org, "iea_task": tasks or ["task-43"]}],
             "exclude_forks": True,
             "min_content_bytes": 2048,
@@ -653,7 +729,7 @@ def _github_adapter(
     return GitHubAdapter(
         config=source_config,
         client=client,
-        doi_client=_NoDois(),
+        doi_client=doi_client or _NoDois(),
         events_directory=events_directory,
     )
 
@@ -726,46 +802,82 @@ class TestHarvest:
         observations = list(adapter.harvest())
         assert adapter.map(observations[0]).source.iea_task == ["task-43", "task-52"]
 
-    def test_a_missing_org_is_a_warning_not_a_failure(self, events_dir: Path) -> None:
+    def test_a_missing_org_is_reported_not_a_failure(self, events_dir: Path) -> None:
+        """A configured org that is gone or renamed reads nothing, and says so every run."""
         adapter = _github_adapter(_fake_github({}, listing_status=404), events_dir)
-        assert list(adapter.harvest()) == []
+        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        assert (result.reachable, result.seen) == (True, 0)
+        [notice] = adapter.notices
+        assert notice["type"] == "source_read_incomplete"
+        assert "org:IEA-Task-43 answered HTTP 404" in notice["detail"]
 
-    def test_topic_search_is_only_reached_when_orgs_do_not_fill_the_cap(
-        self, events_dir: Path
-    ) -> None:
+    def test_topic_search_follows_the_orgs(self, events_dir: Path) -> None:
         fixture = fixture_by_id("gh-01-canonical")
         client = _fake_github({fixture["source_id"]: raw_payload(fixture)})
         found = fixture_by_id("gh-06-no-license")
-        client.routes[
-            "https://api.github.com/search/repositories?q=topic:iea-wind"
-            "&per_page=25&sort=updated&order=desc"
-        ] = (200, {"items": [{"full_name": found["source_id"]}]}, {})
         payload = raw_payload(found)
-        api = "https://api.github.com"
-        repository = payload["repository"]
-        full = repository["full_name"]
-        client.routes[f"{api}/repos/{full}"] = (200, repository, {})
-        client.routes[
-            f"{api}/repos/{full}/git/ref/heads/{repository['default_branch']}"
-        ] = (200, payload["head_ref"], {})
-        client.routes[f"{api}/repos/{full}/releases/latest"] = (404, None, {})
-        client.routes[f"{api}/repos/{full}/readme"] = (200, payload["readme"], {})
+        _search_pages(client.routes, "iea-wind", [payload["repository"]])
+        _serve(client.routes, payload)
 
         adapter = _github_adapter(client, events_dir, topics=["iea-wind"])
-        assert [obs.source_id for obs in adapter.harvest()] == [
+        observations = list(adapter.harvest())
+        assert [obs.source_id for obs in observations] == [
             fixture["source_id"],
             found["source_id"],
+        ]
+        assert [obs.discovered_via for obs in observations] == [
+            ["org:IEA-Task-43"], ["topic:iea-wind"]
         ]
 
     def test_a_repo_reachable_two_ways_is_harvested_once(self, events_dir: Path) -> None:
         fixture = fixture_by_id("gh-01-canonical")
         client = _fake_github({fixture["source_id"]: raw_payload(fixture)})
-        client.routes[
-            "https://api.github.com/search/repositories?q=topic:iea-wind"
-            "&per_page=25&sort=updated&order=desc"
-        ] = (200, {"items": [{"full_name": fixture["source_id"]}]}, {})
+        _search_pages(client.routes, "iea-wind", [raw_payload(fixture)["repository"]])
         adapter = _github_adapter(client, events_dir, topics=["iea-wind"])
         assert len(list(adapter.harvest())) == 1
+
+    def test_a_listed_repository_costs_its_readme_and_its_release_and_nothing_else(
+        self, events_dir: Path
+    ) -> None:
+        """#30: the listing's object is the repository; no head ref is asked for."""
+        fixture = fixture_by_id("gh-01-canonical")
+        payload = raw_payload(fixture)
+        full = payload["repository"]["full_name"]
+        client = _fake_github({fixture["source_id"]: payload},
+                              head_shas={fixture["source_id"]: "1" * 40})
+        assert len(list(_github_adapter(client, events_dir).harvest())) == 1
+        assert client.calls == [
+            org_listing_url(),
+            f"{API}/repos/{full}/readme",
+            f"{API}/repos/{full}/releases/latest",
+        ]
+
+    def test_a_fork_costs_no_request_of_its_own(self, events_dir: Path) -> None:
+        fork = fixture_by_id("gh-04-fork")
+        client = _fake_github({fork["source_id"]: raw_payload(fork)})
+        assert list(_github_adapter(client, events_dir).harvest()) == []
+        assert client.calls == [org_listing_url()]
+
+    def test_a_repository_its_readme_excludes_costs_no_release_request(
+        self, events_dir: Path
+    ) -> None:
+        envelope = copy.deepcopy(raw_payload(fixture_by_id("gh-01-canonical")))
+        envelope["repository"].update(description=None, name="something")
+        envelope["readme"] = None
+        full = envelope["repository"]["full_name"]
+        client = _fake_github({full: envelope})
+        assert list(_github_adapter(client, events_dir).harvest()) == []
+        assert client.calls == [org_listing_url(), f"{API}/repos/{full}/readme"]
+
+    def test_a_named_repository_is_fetched_by_its_path(self, events_dir: Path) -> None:
+        """Only a repository no listing gave is asked for itself: the path follows a rename."""
+        fixture = fixture_by_id("gh-08-personal-account")
+        client = _fake_github({})
+        _serve(client.routes, raw_payload(fixture))
+        adapter = _github_adapter(client, events_dir, repos=[fixture["source_id"]])
+        observations = list(adapter.harvest())
+        assert [obs.source_id for obs in observations] == [fixture["source_id"]]
+        assert f"{API}/repos/{fixture['source_id']}" in client.calls
 
     def test_metadata_only_no_archive_is_ever_downloaded(self, events_dir: Path) -> None:
         fixture = fixture_by_id("gh-01-canonical")
@@ -779,7 +891,7 @@ class TestHarvest:
 
 
 class TestDegradation:
-    """A rate limit disables the source for the run; it never crashes it."""
+    """A limit or a failure stops the read; it never crashes the run."""
 
     def rate_limited(self, status: int = 403) -> _FakeGitHub:
         url = (
@@ -842,13 +954,48 @@ class TestDegradation:
     ) -> None:
         fixture = fixture_by_id("gh-01-canonical")
         client = _fake_github({fixture["source_id"]: raw_payload(fixture)})
-        client.routes[f"https://api.github.com/repos/{fixture['source_id']}"] = (
+        client.routes[f"{API}/repos/{fixture['source_id']}/readme"] = (
             500, {"message": "boom"}, {}
         )
         result = run_adapter(_github_adapter(client, events_dir), max_changes=5,
                              events_dir=events_dir)
         assert result.reachable is False
         assert result.changed == 0
+
+    def test_a_server_error_after_some_reads_keeps_them_and_says_so(
+        self, events_dir: Path
+    ) -> None:
+        """As a failed later page does (#28): unreachable only if nothing was read."""
+        repositories = [_listed(i, owner="IEA-Task-43") for i in range(3)]
+        client = _FakeGitHub({org_listing_url(): (200, repositories, {})})
+        client.routes[f"{API}/repos/{repositories[1]['full_name']}/readme"] = (
+            502, {"message": "Server Error"}, {}
+        )
+        adapter = _github_adapter(client, events_dir)
+        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        assert (result.reachable, result.seen, result.changed) == (True, 1, 1)
+        assert "HTTP 502" in adapter.notices[0]["detail"]
+
+    def test_a_304_nothing_asked_for_is_not_read_as_a_missing_readme(
+        self, events_dir: Path
+    ) -> None:
+        """Nothing is asked conditionally, so a 304 has no body to stand for."""
+        repositories = [_listed(i, owner="IEA-Task-43") for i in range(2)]
+        client = _FakeGitHub({org_listing_url(): (200, repositories, {})})
+        client.routes[f"{API}/repos/{repositories[1]['full_name']}/readme"] = (304, None, {})
+        adapter = _github_adapter(client, events_dir)
+        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        assert (result.seen, result.changed) == (1, 1)
+        assert "HTTP 304" in adapter.notices[0]["detail"]
+
+    def test_a_limit_hit_before_anything_is_read_is_an_unreachable_source(
+        self, events_dir: Path
+    ) -> None:
+        """A clean stop needs something read; a run that read nothing reached nothing."""
+        adapter = _github_adapter(self.rate_limited(), events_dir)
+        with pytest.raises(ReadLimitReached):
+            list(adapter.harvest())
+        assert adapter.notices == []
 
 
 class TestChangeDetection:
@@ -880,24 +1027,284 @@ class TestChangeDetection:
         )
         assert len(read_events(fixture["identity_key"], events_dir)) == 2
 
-    def test_a_push_that_changes_nothing_we_record_still_moves_the_sha(
+    def test_a_push_that_changes_nothing_shown_writes_no_event(
+        self, events_dir: Path, fake_client
+    ) -> None:
+        """gh-11: windIO between two real captures, pushed to and starred in between.
+
+        Before #30 the key carried the default-branch head SHA, so this push
+        wrote an event although the record shows nothing it changed.
+        """
+        before, after = fixture_by_id("gh-02-zenodo-badge"), fixture_by_id("gh-11-push-only")
+        path = after["source_id"]
+
+        def harvest(fixture: dict, head_sha: str):
+            client = _fake_github({path: raw_payload(fixture)}, org="IEAWindSystems",
+                                  head_shas={path: head_sha})
+            adapter = _github_adapter(client, events_dir, org="IEAWindSystems",
+                                      tasks=["task-37"], doi_client=_zenodo_registry(fake_client))
+            return run_adapter(adapter, max_changes=5, events_dir=events_dir)
+
+        first = harvest(before, after["head_sha_before"])
+        pushed = harvest(after, after["head_sha_after"])
+
+        assert (first.changed, pushed.changed, pushed.skipped_unchanged) == (1, 0, 1)
+        events = read_events(after["identity_key"], events_dir)
+        assert [event.source_key for event in events] == [after["source_key"]]
+
+
+# ---------------------------------------------------------------------------
+# gh-12: every page of every listing (#44)
+# ---------------------------------------------------------------------------
+
+
+class TestEveryPage:
+    """Read to the end: a short page, the stated total, or a page already listed."""
+
+    def searched(self, count: int, total: int | None = None) -> _FakeGitHub:
+        client = _fake_github({})  # the org lists nothing
+        _search_pages(client.routes, "wind-energy", [_listed(i) for i in range(count)], total)
+        return client
+
+    def adapter(self, client: _FakeGitHub, events_dir: Path) -> GitHubAdapter:
+        return _github_adapter(client, events_dir, topics=["wind-energy"])
+
+    @staticmethod
+    def pages_asked(client: _FakeGitHub, *numbers: int) -> bool:
+        asked = [url for url in client.calls if "/search/" in url]
+        return asked == [topic_search_url("wind-energy", number) for number in numbers]
+
+    def test_every_page_of_a_topic_search_is_read(self, events_dir: Path) -> None:
+        client = self.searched(250)
+        adapter = self.adapter(client, events_dir)
+        assert len(list(adapter.harvest())) == 250
+        assert self.pages_asked(client, 1, 2, 3)
+        assert adapter.notices == []
+
+    def test_the_stated_total_ends_the_read_without_an_empty_page(self, events_dir: Path) -> None:
+        client = self.searched(200)
+        assert len(list(self.adapter(client, events_dir).harvest())) == 200
+        assert self.pages_asked(client, 1, 2)
+
+    def test_a_short_page_ends_the_read(self, events_dir: Path) -> None:
+        """The search's total is an estimate: a page with room to spare is the last."""
+        client = self.searched(150, total=400)
+        assert len(list(self.adapter(client, events_dir).harvest())) == 150
+        assert self.pages_asked(client, 1, 2)
+
+    def test_a_page_of_repositories_already_listed_ends_the_read(self, events_dir: Path) -> None:
+        """A server that ignores the page number cannot loop the run."""
+        hundred = [_listed(i, owner="IEA-Task-43") for i in range(100)]
+        client = _FakeGitHub({org_listing_url(page=page): (200, hundred, {}) for page in range(1, 5)})
+        assert len(list(_github_adapter(client, events_dir).harvest())) == 100
+        assert [url for url in client.calls if "/orgs/" in url] == [
+            org_listing_url(page=1), org_listing_url(page=2)
+        ]
+
+    def test_an_org_of_more_than_a_hundred_repositories_is_read_to_the_end(
         self, events_dir: Path
     ) -> None:
-        """Honest about the cost: a commit re-scrapes. It never clobbers a local
-        annotation, because local.* is additive (ADR-0038)."""
-        fixture = fixture_by_id("gh-01-canonical")
-        run_adapter(
-            _github_adapter(_fake_github({fixture["source_id"]: raw_payload(fixture)}),
-                            events_dir),
-            max_changes=5, events_dir=events_dir,
+        repositories = [_listed(i, owner="IEA-Task-43") for i in range(130)]
+        client = _FakeGitHub({
+            org_listing_url(page=1): (200, repositories[:100], {}),
+            org_listing_url(page=2): (200, repositories[100:], {}),
+        })
+        assert len(list(_github_adapter(client, events_dir).harvest())) == 130
+
+    def test_a_failed_later_page_keeps_the_pages_read_and_says_so(self, events_dir: Path) -> None:
+        client = self.searched(250)
+        client.routes[topic_search_url("wind-energy", 2)] = (502, {"message": "Server Error"}, {})
+        adapter = self.adapter(client, events_dir)
+        result = run_adapter(adapter, max_changes=1000, events_dir=events_dir)
+        assert (result.reachable, result.seen) == (True, 100)
+        [notice] = adapter.notices
+        assert notice["type"] == "source_read_incomplete"
+        assert "topic:wind-energy page 2 could not be read" in notice["detail"]
+
+    def test_the_search_serves_a_thousand_and_a_bigger_topic_is_reported(
+        self, events_dir: Path
+    ) -> None:
+        client = self.searched(1100, total=1500)
+        adapter = self.adapter(client, events_dir)
+        assert len(list(adapter.harvest())) == 1000
+        assert topic_search_url("wind-energy", 11) not in client.calls
+        [notice] = adapter.notices
+        assert "lists 1500 repositories" in notice["detail"]
+        assert "split the query" in notice["detail"]
+
+
+# ---------------------------------------------------------------------------
+# gh-13: within the limits — stop cleanly, keep what was read, pick up next run
+# ---------------------------------------------------------------------------
+
+
+class _MeteredGitHub(_FakeGitHub):
+    """GitHub's rate-limit headers: the hourly allowance falls by one a request."""
+
+    def __init__(self, routes: dict[str, tuple[int, Any, dict]], remaining: int,
+                 limit: int = 1000):
+        super().__init__(routes)
+        self.remaining, self.limit = remaining, limit
+
+    def get(self, url: str, **kwargs: Any) -> FetchResult:
+        result = super().get(url, **kwargs)
+        if "/search/" in url:  # the search has an allowance of its own, 30 a minute
+            result.headers = {**result.headers, "x-ratelimit-resource": "search",
+                              "x-ratelimit-limit": "30", "x-ratelimit-remaining": "29"}
+            return result
+        self.remaining -= 1
+        result.headers = {
+            **result.headers,
+            "x-ratelimit-resource": "core",
+            "x-ratelimit-limit": str(self.limit),
+            "x-ratelimit-remaining": str(self.remaining),
+            "x-ratelimit-reset": "1797000000",
+        }
+        return result
+
+
+class _GitHubServer:
+    """GitHub behind ``httpx.MockTransport``, for the real ``HarvestClient`` and pacer."""
+
+    def __init__(self, routes: dict[str, tuple[int, Any, dict]]):
+        self.routes = routes
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        status, body, headers = self.routes.get(str(request.url), (404, None, {}))
+        if body is None:
+            return httpx.Response(status, headers=headers)
+        return httpx.Response(status, json=body, headers=headers)
+
+    def client(self) -> HarvestClient:
+        return HarvestClient(
+            client=build_client(transport=httpx.MockTransport(self)),
+            respect_robots=False,
+            min_interval=0,
         )
-        pushed = copy.deepcopy(raw_payload(fixture))
-        pushed["head_ref"]["object"]["sha"] = "a" * 40
-        result = run_adapter(
-            _github_adapter(_fake_github({fixture["source_id"]: pushed}), events_dir),
-            max_changes=5, events_dir=events_dir,
+
+
+class TestTheReadBudget:
+    def org_of(self, count: int, client_class: type = _FakeGitHub, **options: Any):
+        repositories = [_listed(i, owner="IEA-Task-43") for i in range(count)]
+        client = client_class({org_listing_url(): (200, repositories, {})}, **options)
+        return client, repositories
+
+    def test_the_read_stops_at_the_reserve_and_keeps_what_it_read(self, events_dir: Path) -> None:
+        client, _ = self.org_of(5, _MeteredGitHub, remaining=110)
+        adapter = _github_adapter(client, events_dir)
+        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        assert (result.reachable, result.seen, result.changed) == (True, 4, 4)
+        assert client.remaining == 100  # the deploy job's share is never spent
+        [notice] = adapter.notices
+        assert (notice["type"], notice["read"], notice["listed"]) == (
+            "source_read_incomplete", 4, 5
         )
-        assert result.changed == 1
+        assert "kept for the deploy job" in notice["detail"]
+
+    def test_the_next_run_picks_up_what_the_last_one_did_not_read(
+        self, events_dir: Path
+    ) -> None:
+        client, _ = self.org_of(5, _MeteredGitHub, remaining=110)
+        run_adapter(_github_adapter(client, events_dir), max_changes=50, events_dir=events_dir)
+        fresh, _ = self.org_of(5, _MeteredGitHub, remaining=1000)
+        adapter = _github_adapter(fresh, events_dir)
+        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        assert (result.seen, result.changed, result.skipped_unchanged) == (5, 1, 4)
+        assert adapter.notices == []
+
+    def test_an_unauthenticated_run_reads_what_its_hour_allows_and_says_why(
+        self, events_dir: Path
+    ) -> None:
+        """60 an hour, 6 kept back: a few repositories read, and the remedy named."""
+        client, _ = self.org_of(40, _MeteredGitHub, remaining=60, limit=60)
+        adapter = _github_adapter(client, events_dir)
+        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        assert (result.reachable, result.seen, client.remaining) == (True, 26, 6)
+        assert "set $GITHUB_TOKEN" in adapter.notices[0]["detail"]
+
+    def test_the_reserve_is_configurable_and_never_more_than_a_tenth(
+        self, events_dir: Path
+    ) -> None:
+        assert _github_adapter(_FakeGitHub({}), events_dir)._reserve(1000) == 100
+        assert _github_adapter(_FakeGitHub({}), events_dir, rate_limit_reserve=40)._reserve(1000) == 40
+        assert _github_adapter(_FakeGitHub({}), events_dir)._reserve(60) == 6  # unauthenticated
+
+    def test_a_rate_limit_refusal_mid_run_stops_cleanly(self, events_dir: Path) -> None:
+        client, repositories = self.org_of(3)
+        client.routes[f"{API}/repos/{repositories[2]['full_name']}/readme"] = (
+            403, {"message": "API rate limit exceeded"},
+            {"x-ratelimit-remaining": "0", "x-ratelimit-reset": "1797000000"},
+        )
+        adapter = _github_adapter(client, events_dir)
+        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        assert (result.reachable, result.seen) == (True, 2)
+        assert "rate limit exhausted" in adapter.notices[0]["detail"]
+
+    @pytest.mark.parametrize(
+        "status, headers, message",
+        [
+            pytest.param(403, {"retry-after": "60"},
+                         "You have exceeded a secondary rate limit.", id="403-retry-after"),
+            pytest.param(429, {}, "Too Many Requests", id="429"),
+        ],
+    )
+    def test_a_secondary_rate_limit_stops_cleanly(
+        self, events_dir: Path, status: int, headers: dict, message: str
+    ) -> None:
+        client, repositories = self.org_of(3)
+        client.routes[f"{API}/repos/{repositories[1]['full_name']}/readme"] = (
+            status, {"message": message}, headers
+        )
+        adapter = _github_adapter(client, events_dir)
+        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        assert (result.reachable, result.seen) == (True, 1)
+        assert "secondary rate limit" in adapter.notices[0]["detail"]
+
+    def test_the_hosts_time_budget_stops_the_read_cleanly(
+        self, events_dir: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """x-28's budget through the real client and pacer; here every request takes 1 s."""
+        ticks = itertools.count()
+        monkeypatch.setattr(http.PACER, "clock", lambda: float(next(ticks)))
+        http.PACER.configure({"api.github.com": {"max_seconds_per_run": 4.5}})
+        _, repositories = self.org_of(5)
+        server = _GitHubServer({org_listing_url(): (200, repositories, {})})
+        adapter = _github_adapter(server.client(), events_dir)
+        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        assert (result.reachable, result.seen) == (True, 2)
+        assert "time budget" in adapter.notices[0]["detail"]
+        assert http.PACER.hosts["api.github.com"].skipped == 1
+
+
+class TestReadingOrder:
+    """Attributed repositories first, every run; a generic route's from alternating ends."""
+
+    def harvest(self, events_dir: Path, day: date) -> list[str]:
+        org = [_listed(i, owner="IEA-Task-43") for i in (7, 3)]
+        client = _FakeGitHub({org_listing_url(): (200, org, {})})
+        _search_pages(client.routes, "iea-wind", [_listed(40, owner="ksk5429")])
+        _search_pages(client.routes, "wind-energy", [_listed(i) for i in (20, 10, 30)] + org[:1])
+        adapter = _github_adapter(client, events_dir, topics=["iea-wind", "wind-energy"],
+                                  generic_routes=["topic:wind-energy"])
+        adapter.today = lambda: day
+        return [observation.source_id for observation in adapter.harvest()]
+
+    def test_attributed_repositories_are_read_first(self, events_dir: Path) -> None:
+        order = self.harvest(events_dir, date(2026, 12, 14))
+        assert order[:3] == ["IEA-Task-43/repo-7", "IEA-Task-43/repo-3", "ksk5429/repo-40"]
+        assert sorted(order[3:]) == ["someone/repo-10", "someone/repo-20", "someone/repo-30"]
+
+    def test_a_generic_route_is_read_from_the_other_end_the_week_after(
+        self, events_dir: Path
+    ) -> None:
+        monday = date(2026, 12, 14)
+        this_week = self.harvest(events_dir, monday)[3:]
+        assert this_week in (
+            ["someone/repo-10", "someone/repo-20", "someone/repo-30"],
+            ["someone/repo-30", "someone/repo-20", "someone/repo-10"],
+        )
+        assert self.harvest(events_dir, monday + timedelta(days=6))[3:] == this_week
+        assert self.harvest(events_dir, monday + timedelta(days=7))[3:] == this_week[::-1]
 
 
 class TestTheRecordItPromotes:
@@ -954,6 +1361,11 @@ class TestConfiguration:
     def test_the_source_key_string_matches_the_adapter(self) -> None:
         declared = config.load_sources()["github"]["source_key"]
         assert declared == GitHubAdapter.source_key_semantics
+
+    def test_the_harvest_leaves_the_deploy_job_its_share_of_the_hour(self) -> None:
+        github = config.load_sources()["github"]
+        assert github["rate_limit_reserve"] == 100
+        assert github["generic_routes"] == ["topic:wind-energy"]
 
     def test_the_token_env_var_is_used_when_present(self, monkeypatch) -> None:
         adapter = GitHubAdapter(config=SourceConfig.from_mapping("github", {}))

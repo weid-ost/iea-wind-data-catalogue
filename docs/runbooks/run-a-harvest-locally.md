@@ -111,17 +111,25 @@ Prints `data/state/last-run.json`. What to look at, in order:
 | `validation_violations` | why `ok` is false |
 
 All seven adapters are built, so a healthy run reports `"implemented": true`
-for all seven. **Two sources are routinely unreachable locally, and both are
-expected:**
+for all seven. **One source is routinely unreachable locally, and that is
+expected:** `wdh`, always. Its listing endpoint is behind an authentication
+wall and the adapter disables itself rather than guessing (fixture `wdh-07`).
 
-- **`wdh`, always.** Its listing endpoint is behind an authentication wall and
-  the adapter disables itself rather than guessing (fixture `wdh-07`).
-- **`github`, whenever `$GITHUB_TOKEN` is unset.** Unauthenticated GitHub gets
-  60 requests/hour, which one harvest exhausts, and the adapter says so:
-  `GitHub rate limit exhausted (resets at epoch …); set $GITHUB_TOKEN for
-  5,000 requests/hour`. Export a token — any classic token with no scopes
-  works, since every repository read here is public — and the source comes
-  back.
+**`github` often reads only part of its routes locally**, and a
+`source_read_incomplete` notice says how many of the listed repositories it
+read and why it stopped. The next run starts with what this one did not reach
+(fixture `gh-13`; the numbers are in `harvest/CONTRACT.md` §1):
+
+- With `$GITHUB_TOKEN` unset, GitHub allows 60 requests an hour, and the read
+  stops after about 25 repositories with `set $GITHUB_TOKEN`. Export one
+  (`export GITHUB_TOKEN=$(gh auth token)`, or any classic token with no
+  scopes: every repository read here is public). A personal token allows
+  5,000 requests an hour.
+- With a token, a full read is about 800 requests, which took 241–284 s from
+  a laptop: close to the 300 s a host is allowed per run. A slower connection
+  runs out first, and a `host_time_budget_spent` notice comes with the other.
+  To read everything in one local run, give `api.github.com` a longer
+  `max_seconds_per_run` under `sources.yaml -> hosts`, and don't commit that.
 
 `GITHUB_TOKEN` no longer arms the model. Since GitHub Models was replaced
 by Claude ([[adr-0030-llm-access-via-github-models]] as amended), only

@@ -39,7 +39,7 @@ years.
 | database | there is none |
 | object storage | there is none — `data/records/` and `data/cache/` are in the repo |
 | LLM inference in CI | Claude via **Workload Identity Federation**: the harvest job's GitHub identity token (`permissions: id-token: write`) is exchanged per run for a ten-minute Claude token. **No PAT, no API key, no repo secret.** The four federation IDs are repository *variables*, not secrets. There **is** one account: the Claude Console organization, funded with prepaid credit ([[set-up-claude-federation]], [[adr-0030-llm-access-via-github-models]] as amended) |
-| GitHub API rate limit for the harvest | the same built-in `GITHUB_TOKEN` (5,000/hr rather than 60/hr) |
+| GitHub API rate limit for the harvest | the same built-in `GITHUB_TOKEN`: 1,000 requests an hour for the repository, rather than 60 |
 | LLM inference for a local backfill or queue drain | **the operator's own sign-in** (`ant auth login`), a short-lived token in their own shell, never in the repo |
 | monitoring | optional, and a free ping URL is not a credential worth protecting |
 

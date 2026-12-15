@@ -54,10 +54,11 @@ straight through.
 
 `Adapter.harvest()` takes no cap. It yields **everything** its configured
 routes list, unchanged records included, and never stops early to save a
-budget. A listing is read to its **last page** (#28): a short page, the total
-the source states (`hits.total`, `meta.totalPages`) or a page whose records the
-listing already returned ends it, the last so that a server ignoring the page
-number cannot loop the run. A failed later page keeps the pages already read.
+budget. A listing is read to its **last page** (#28; GitHub's since #44): a
+short page, the total the source states (`hits.total`, `meta.totalPages`,
+GitHub's `total_count`) or a page whose records the listing already returned
+ends it, the last so that a server ignoring the page number cannot loop the
+run. A failed later page keeps the pages already read.
 Crossref is the exception that proves the rule: `query.title` ranks every work
 Crossref holds rather than filtering them, so a query is read down its ranking
 until a page holds no title naming its phrase (`title_names`), and keeps only
@@ -81,6 +82,45 @@ make harvest MAX_CHANGES=500                       # same thing
 ```
 
 There is no per-source cap in `sources.yaml`; do not add one.
+
+### Reading GitHub within its limits (fixtures `gh-12`, `gh-13`)
+
+GitHub is the one source whose limits a full read comes near. Measured live and
+read-only on 15 December 2026, its routes listed 403 repositories: 375 for
+`topic:wind-energy` (four pages), 29 in the four orgs that answer and 2 for
+`topic:iea-wind`, less 3 listed twice. `org:IEA-Task-43` answers 404: the org
+was renamed `iea-wind-digitalisation`, and `sources.yaml` still names the old
+login. A listing returns whole repository objects, so a repository costs two
+requests of its own, its README and its latest release (four before #30), and
+one the listing excludes (fork, template, under `min_content_bytes`) costs
+none. A full read was **802 requests**: 11 listing pages, 395 READMEs (7 none),
+395 latest releases (300 none) and `robots.txt`. **795** of them count against
+the hour: the search has its own allowance of 30 a minute, and `robots.txt` is
+not the API.
+
+| Limit | Allows | A full read |
+|---|---|---|
+| The Actions `GITHUB_TOKEN`'s hour, shared with the deploy job | 1,000 requests; the harvest stops with `rate_limit_reserve` (100) left | 795 requests: room for about 50 more repositories |
+| The host's time per run (`x-28`) | 300 s of request time | about 230 s in Actions (0.29 s a request, run 49530871125); 241–284 s from a laptop |
+
+So one scheduled run reads every repository the routes list. When a limit runs
+out all the same (the topic outgrows the hour, another run spent it, GitHub
+refuses with a secondary rate limit, a slow connection spends the time), the
+read **stops cleanly**: it keeps what it read, stays reachable, and a
+`source_read_incomplete` notice says how many of the listed repositories it
+read and why it stopped. The next run starts with what this one did not reach:
+attributed repositories first, every run, then `topic:wind-energy`'s in
+repository-id order from alternating ends, week by week. A repository updated
+while the search is being paged can move onto a page already read; the next
+run reads it.
+
+Nothing GitHub is asked is conditional yet. GitHub does not count a `304`, and
+an unchanged README or release answers one to a conditional request. With
+validators kept for every README and release, a third consecutive full read
+cost 313 counted requests rather than 795, in much the same time (241 s against
+248): a `304` still takes its turn. A `404` carries no validator, so the 307
+answers that said "no release" or "no README" count every run. Validators kept
+between runs are #29's, and the adapter does not ask for them yet.
 
 ---
 
@@ -244,7 +284,7 @@ current routes find them now.
 | `zenodo` | `"<revision>@<version DOI>~m<MAPPING_VERSION>"` | **Verified live 2026-08-31**: the field is `revision` (top-level int); there is no `revision_id` on this API surface. The version DOI is load-bearing, not decoration — the identity is the *concept* DOI, so a new version is a different record whose revision counter restarts, and OpenOA's v3.1.4 and v3.2 are both `revision 4`. See the `harvest/adapters/zenodo.py` docstring. The `~m<n>` suffix is the adapter's **mapping version** (ADR-0041) |
 | `datacite` | `attributes.updated` | reflects client metadata pushes |
 | `crossref` | `deposited` | **not** `indexed`, which churns without content change |
-| `github` | default-branch SHA + latest release tag + `hash(description, topics, licence)` | no single trustworthy field exists |
+| `github` | `"<latest release tag>:<README blob SHA>:<hash(description, topics, licence, name, archived)>~m<MAPPING_VERSION>"` | What the record shows (ADR-0026 as amended, #30). Not the default-branch head, which moved on every push and wrote an event each time although the record shows nothing a push changes (fixture `gh-11`). See the `harvest/adapters/github.py` docstring |
 | `osti` | metadata-updated field if provided, else fallback | |
 | `wdh` | dataset-updated field if provided, else fallback | |
 | `ieawind` | normalised main-content hash | **the same value as the LLM cache key input** |
