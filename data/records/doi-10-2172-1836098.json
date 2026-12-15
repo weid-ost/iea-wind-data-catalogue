@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Pacific Northwest National Lab. (PNNL), Richland, WA (United States)\",\"name\":\"Preziuso, Danielle C.\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Sempreviva, Anna Maria\"},{\"affiliation\":\"Pacific Northwest National Lab. (PNNL), Richland, WA (United States)\",\"name\":\"Orrell, Alice C.\",\"orcid\":\"0000-0002-9418-9451\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 41\",\"provenance\":\"pattern\",\"task\":\"task-41\",\"url\":\"https://www.osti.gov/biblio/1836098\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/1836098\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.2172/1836098"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Attributed to task-41."
+      "value": "Its OSTI record names Task 41."
     },
     {
       "key": "last_seen",

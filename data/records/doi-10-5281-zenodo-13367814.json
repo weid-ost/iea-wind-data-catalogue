@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"clockworkX\",\"family\":\"Nicolas Munoz Castellano\",\"name\":\"Nicolas Munoz Castellano\"},{\"affiliation\":\"clockworkX\",\"family\":\"Marcus Duschl\",\"name\":\"Marcus Duschl\"},{\"affiliation\":\"Siemens (Germany)\",\"family\":\"Altug Emiroglu\",\"name\":\"Altug Emiroglu\"},{\"affiliation\":\"ServusNet Analytics\",\"family\":\"Des Farren\",\"name\":\"Des Farren\"},{\"affiliation\":\"Fraunhofer IEE\",\"family\":\"Berthold Hahn\",\"name\":\"Berthold Hahn\"},{\"affiliation\":\"UKA\",\"family\":\"Marc Alexander Lutz\",\"name\":\"Marc Alexander Lutz\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Noah Myrent\",\"name\":\"Noah Myrent\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Julian Quick\",\"name\":\"Julian Quick\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Anna Maria Sempreviva\",\"name\":\"Anna Maria Sempreviva\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Lili Haus\",\"name\":\"Lili Haus\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13367814\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.13367814"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", community:iea_wind_task_43 and task-page:task-43, which is an IEA Wind attribution."
+      "value": "In the Task 43 Zenodo community; on the Task 43 publications page; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

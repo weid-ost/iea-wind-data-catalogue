@@ -21,9 +21,7 @@ from harvest.adapters.osti import (
     MAPPING_VERSION,
     OSTI_DOI_PREFIXES,
     PRODUCT_TYPES,
-    TASK_GROUPS,
     OstiAdapter,
-    iea_tasks,
 )
 from harvest.events import read_events
 from harvest.http import FetchResult
@@ -369,63 +367,6 @@ class TestOsti05ReportNumber:
         extras = {extra["key"]: extra["value"] for extra in record["extras"]}
         assert extras["report_number"] == "NREL/PR-5C00-80872"
         assert record["groups"] == [{"name": "task-25"}]
-
-
-# ---------------------------------------------------------------------------
-# Task attribution
-# ---------------------------------------------------------------------------
-
-
-class TestTaskAttribution:
-    def test_every_task_group_exists_in_groups_yaml(self) -> None:
-        """The literal map and groups.yaml are one contract stated twice."""
-        known = config.group_names()
-        missing = {group for group in TASK_GROUPS.values() if group not in known}
-        assert not missing, f"TASK_GROUPS points at groups that do not exist: {sorted(missing)}"
-
-    @pytest.mark.parametrize(
-        "text, expected",
-        [
-            ("IEA Wind TCP Task 49: Reference Site Conditions", ["task-49"]),
-            ("run under the International Energy Agency (IEA) Wind Task 30", ["task-30"]),
-            ("activities in the IEA Wind TCT Task 25", ["task-25"]),
-            ("IEA-Wind Task 43 digitalisation", ["task-43"]),
-            ("IEA Wind Task 25/63 reporting", ["task-25"]),
-            ("the former IEA Wind Task 36 Forecasting", ["task-36"]),
-            ("IEA Wind Technology Collaboration Programme Task 11", ["task-11"]),
-        ],
-    )
-    def test_the_task_pattern_reads_what_the_source_wrote(
-        self, text: str, expected: list[str]
-    ) -> None:
-        assert iea_tasks(text) == expected
-
-    @pytest.mark.parametrize(
-        "text",
-        [
-            "the IEA-Wind 15MW Reference Wind Turbine",
-            "the IEA Wind 15 MW Reference Wind Turbine",
-            "a new IEA Wind Task with a much broader scope",
-            "Task 49 without the programme name",
-            "17 WIND ENERGY",
-        ],
-    )
-    def test_a_reference_turbine_is_never_read_as_a_task(self, text: str) -> None:
-        assert iea_tasks(text) == []
-
-    def test_renumbered_tasks_resolve_to_the_current_group(self) -> None:
-        assert iea_tasks("IEA Wind Task 19 cold climates") == ["task-54"]
-        assert iea_tasks("IEA Wind Task 34 WREN") == ["task-59"]
-        assert iea_tasks("IEA Wind Task 63") == ["task-25"]
-
-    def test_an_unknown_task_number_is_ignored_not_guessed(self) -> None:
-        """groups[].name must exist in groups.yaml or the CKAN gate fails."""
-        assert iea_tasks("IEA Wind Task 99") == []
-
-    def test_first_mention_order_is_preserved_and_deduplicated(self) -> None:
-        assert iea_tasks("IEA Wind Task 43 and IEA Wind Task 25 and IEA Wind Task 43") == [
-            "task-43", "task-25"
-        ]
 
 
 # ---------------------------------------------------------------------------

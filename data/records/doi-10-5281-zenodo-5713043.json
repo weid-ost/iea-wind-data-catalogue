@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Fraunhofer IWES\",\"name\":\"Santos, Pedro\",\"orcid\":\"0000-0003-2962-1364\"},{\"affiliation\":\"Fraunhofer IWES\",\"name\":\"Gottschall, Julia\",\"orcid\":\"0000-0001-7129-9247\"},{\"affiliation\":\"GEO-NET\",\"name\":\"Becker, Johannes\"},{\"affiliation\":\"GEO-NET\",\"name\":\"Schempf, Linda\",\"orcid\":\"0000-0003-2004-9525\"},{\"affiliation\":\"GEO-NET\",\"name\":\"Knörr, Ute\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.5713043"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:ieawindtask32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community."
     },
     {
       "key": "last_seen",

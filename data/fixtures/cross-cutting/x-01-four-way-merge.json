@@ -25,6 +25,10 @@
         "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Müller, Søren Ø.\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Okafor, Chidi\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"In the Task 43 GitHub organisation IEA-Task-43\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://github.com/IEA-Task-43\"},{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/zenodo.1234566\"}]"
+      },
+      {
         "key": "doi",
         "value": "10.5072/zenodo.1234566"
       },
@@ -50,7 +54,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through community:iea_wind_task_43, query:\"IEA Wind Task\", org:IEA-Task-43 and task-page:task-43, which is an IEA Wind attribution."
+        "value": "In the Task 43 Zenodo community; in the Task 43 GitHub organisation IEA-Task-43; on the Task 43 page at iea-wind.org; found by the DataCite search \"IEA Wind Task\"."
       },
       {
         "key": "last_seen",
@@ -173,6 +177,10 @@
           "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Müller, Søren Ø.\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Okafor, Chidi\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"In the Task 43 GitHub organisation IEA-Task-43\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://github.com/IEA-Task-43\"},{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/zenodo.1234566\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/zenodo.1234566"
         },
@@ -198,7 +206,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, query:\"IEA Wind Task\", org:IEA-Task-43 and task-page:task-43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community; in the Task 43 GitHub organisation IEA-Task-43; on the Task 43 page at iea-wind.org; found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",

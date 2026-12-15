@@ -229,7 +229,7 @@ Verbatim in content; mapped only in field *names*.
 | `keywords` | `list[str]` | **set-valued**; become CKAN tags via `tagify` |
 | `resources` | `list[dict]` | CKAN resource dicts. **Links, never mirrors** |
 | `related_identifiers` | `list[dict]` | **set-valued**; `{relation, identifier, identifier_type}` |
-| `iea_task` | `list[str]` | **set-valued**; group names, when the source states one |
+| `iea_task` | `list[str]` | **set-valued**; group names, when the source states membership (a community, an organisation, a Task page). A Task named in free text is a claim, read at materialise time (#59) |
 | `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs (#52): every one observed for it or declared by it (`HasVersion`) |
 | `withdrawn` | `bool` | |
 | `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in |
@@ -323,12 +323,13 @@ is [[correct-a-record]].
     { "key": "access_status", "value": "open" },                // derived, strongest evidence first (§4.6)
     { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },   // the version DOIs; the page's Version DOIs
     { "key": "authors", "value": "[{\"affiliation\":\"Technical University of Denmark\",…}]" },
+    { "key": "claims", "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 49\",…}]" },   // what places it, each with a link (#59)
     { "key": "curator_notes", "value": "[{\"added_at\":\"2026-08-28T09:00:00Z\",\"field\":\"license_id\",…}]" },
     { "key": "doi", "value": "10.5072/zenodo.1234566" },
     { "key": "first_seen", "value": "2026-08-24T03:11:07Z" },   // our clock, first event
     { "key": "identity_key", "value": "10.5072/zenodo.1234566" },
     { "key": "identity_kind", "value": "doi" },                 // doi | source | fragile
-    { "key": "iea_task", "value": "[\"task-43\",\"task-49\"]" },  // UNION: 43 from Zenodo, 49 by hand
+    { "key": "iea_task", "value": "[\"task-43\",\"task-49\"]" },  // the Tasks the claims support: 43 from Zenodo, 49 by hand
     { "key": "last_seen", "value": "2026-08-28T09:00:00Z" },
     { "key": "license_mapped", "value": "true" },               // false ⇒ flagged in the run report
     { "key": "license_raw", "value": "cc-by-4.0" },
@@ -339,7 +340,7 @@ is [[correct-a-record]].
     { "key": "resource_kind", "value": "dataset" },              // the coarse facet
     { "key": "resource_type", "value": "dataset" },              // the specific type (ADR-0040)
     { "key": "inclusion_basis", "value": "direct" },             // why it is here (ADR-0043)
-    { "key": "inclusion_evidence", "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution." },
+    { "key": "inclusion_evidence", "value": "In the Task 43 Zenodo community; a curator attributes it to Task 49." },  // the claims, as a sentence
     { "key": "source_id", "value": "1234567" },                 // the describing system's own id
     { "key": "source_key", "value": "3" },                      // … and its change token (ADR-0026)
     { "key": "source_system", "value": "zenodo" },              // the system that describes it: the title's source (#54)

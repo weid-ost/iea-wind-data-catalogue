@@ -265,9 +265,9 @@ class TestValidationIsRunOnMaterialise:
         would fail the CKAN gate on this run *and on every run after it* —
         blocking the deploy until a human edited ``groups.yaml``. A Zenodo
         community slug is enough to trigger that, and anyone can make one. So
-        the group is dropped, loudly: the attribution survives in
-        ``extras.iea_task`` and in the event log, and adding the task to the
-        register brings the group back on the next materialise.
+        the group is dropped, loudly: the attribution survives in the event
+        log, and adding the task to the register brings the group back on the
+        next materialise. ``extras.iea_task`` holds only Tasks with a claim (#59).
         """
         seed(events_dir)
         annotate(KEY, {"iea_task": ["task-999"]}, events_dir=events_dir,
@@ -283,7 +283,7 @@ class TestValidationIsRunOnMaterialise:
         package = json.loads((repo / "data" / "records" / "doi-10-5281-zenodo-1234.json").read_text())
         assert package["groups"] == []
         extras = {extra["key"]: extra["value"] for extra in package["extras"]}
-        assert "task-999" in extras["iea_task"]
+        assert "task-999" not in extras.get("iea_task", "")
 
     def test_the_gate_still_refuses_a_hand_edited_record_with_an_unknown_group(
         self, repo: Path, events_dir: Path

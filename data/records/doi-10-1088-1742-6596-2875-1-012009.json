@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Creane\",\"given\":\"Shauna\",\"name\":\"Creane, Shauna\"},{\"family\":\"Santos\",\"given\":\"Pedro\",\"name\":\"Santos, Pedro\"},{\"family\":\"Kölle\",\"given\":\"Konstanze\",\"name\":\"Kölle, Konstanze\"},{\"family\":\"Ecenarro Diaz-Tejeiro\",\"given\":\"Laura\",\"name\":\"Ecenarro Diaz-Tejeiro, Laura\"},{\"family\":\"Zouaoui\",\"given\":\"Aimen\",\"name\":\"Zouaoui, Aimen\"},{\"family\":\"Airoldi\",\"given\":\"Davide\",\"name\":\"Airoldi, Davide\"},{\"family\":\"Bakhoday-Paskyabi\",\"given\":\"Mostafa\",\"name\":\"Bakhoday-Paskyabi, Mostafa\"},{\"family\":\"Biglu\",\"given\":\"Michael\",\"name\":\"Biglu, Michael\"},{\"family\":\"Brown\",\"given\":\"William\",\"name\":\"Brown, William\"},{\"family\":\"Frøyd\",\"given\":\"Lars\",\"name\":\"Frøyd, Lars\"},{\"family\":\"Li\",\"given\":\"Lin\",\"name\":\"Li, Lin\"},{\"family\":\"Cheynet\",\"given\":\"Etienne\",\"name\":\"Cheynet, Etienne\"},{\"family\":\"Hagerman\",\"given\":\"George\",\"name\":\"Hagerman, George\"},{\"family\":\"Hall\",\"given\":\"Matthew\",\"name\":\"Hall, Matthew\"},{\"family\":\"Kim\",\"given\":\"Yong-Yook\",\"name\":\"Kim, Yong-Yook\"},{\"family\":\"Guo Larsén\",\"given\":\"Xiaoli\",\"name\":\"Guo Larsén, Xiaoli\"},{\"family\":\"Musialik\",\"given\":\"Mateusz\",\"name\":\"Musialik, Mateusz\"},{\"family\":\"Park\",\"given\":\"Miho\",\"name\":\"Park, Miho\"},{\"family\":\"Tronfeldt Sørensen\",\"given\":\"Jacob\",\"name\":\"Tronfeldt Sørensen, Jacob\"},{\"family\":\"Tanemoto\",\"given\":\"Jun\",\"name\":\"Tanemoto, Jun\"},{\"family\":\"You\",\"given\":\"Young-Jae\",\"name\":\"You, Young-Jae\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2875/1/012009\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://www.osti.gov/biblio/2481280\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2875/1/012009\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/2481280\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/2447928\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/2447928\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.8375735\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.8375735\"}]"
+    },
+    {
       "key": "container",
       "value": "Journal of Physics: Conference Series"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title and task-page:task-49, which is an IEA Wind attribution."
+      "value": "On the Task 49 page at iea-wind.org; its title names Task 49; its keywords name Task 49; found by the Crossref search iea-wind-task-by-title."
     },
     {
       "key": "last_seen",

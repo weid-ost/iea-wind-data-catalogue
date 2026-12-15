@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Vaisala\",\"family\":\"Black\",\"given\":\"Andrew\",\"name\":\"Black, Andrew\"},{\"affiliation\":\"Leosphere\",\"family\":\"Mazoyer\",\"given\":\"Paul\",\"name\":\"Mazoyer, Paul\"},{\"affiliation\":\"ZX LIdars\",\"family\":\"Wylie\",\"given\":\"Scott\",\"name\":\"Wylie, Scott\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Debnath\",\"given\":\"Mishu\",\"name\":\"Debnath, Mishu\",\"orcid\":\"0000-0002-9446-4310\"},{\"affiliation\":\"Pattern Development\",\"family\":\"Lammers\",\"given\":\"Andrew\",\"name\":\"Lammers, Andrew\"},{\"affiliation\":\"Natural Power\",\"family\":\"Spalding\",\"given\":\"Taurin\",\"name\":\"Spalding, Taurin\"},{\"affiliation\":\"RWE\",\"family\":\"Schultz\",\"given\":\"Robert\",\"name\":\"Schultz, Robert\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4302362\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.4302362"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

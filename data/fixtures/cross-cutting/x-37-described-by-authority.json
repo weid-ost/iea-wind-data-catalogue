@@ -28,6 +28,10 @@
         "value": "[{\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"family\":\"Clark\",\"given\":\"Thomas\",\"name\":\"Clark, Thomas\"},{\"family\":\"Day\",\"given\":\"Justin\",\"name\":\"Day, Justin\",\"orcid\":\"0000-0002-5226-6105\"},{\"family\":\"Wiens\",\"given\":\"Marcus\",\"name\":\"Wiens, Marcus\",\"orcid\":\"0000-0002-1646-1691\"},{\"family\":\"Henderson\",\"given\":\"Charles\",\"name\":\"Henderson, Charles\"},{\"family\":\"Quick\",\"given\":\"Julian\",\"name\":\"Quick, Julian\"},{\"family\":\"Abdallah\",\"given\":\"Imad\",\"name\":\"Abdallah, Imad\",\"orcid\":\"0000-0001-8678-0965\"},{\"family\":\"Sempreviva\",\"given\":\"Anna Maria\",\"name\":\"Sempreviva, Anna Maria\",\"orcid\":\"0000-0003-4124-9040\"},{\"family\":\"Calbimonte\",\"given\":\"Jean-Paul\",\"name\":\"Calbimonte, Jean-Paul\"},{\"family\":\"Chatzi\",\"given\":\"Eleni\",\"name\":\"Chatzi, Eleni\"},{\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"none\",\"label\":\"Found through describe:doi at Crossref\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5194/wes-9-883-2024\"}]"
+      },
+      {
         "key": "container",
         "value": "Wind Energy Science"
       },
@@ -57,7 +61,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+        "value": "On the Task 43 publications page."
       },
       {
         "key": "last_seen",
@@ -160,6 +164,10 @@
           "value": "[{\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"family\":\"Clark\",\"given\":\"Thomas\",\"name\":\"Clark, Thomas\"},{\"family\":\"Day\",\"given\":\"Justin\",\"name\":\"Day, Justin\",\"orcid\":\"0000-0002-5226-6105\"},{\"family\":\"Wiens\",\"given\":\"Marcus\",\"name\":\"Wiens, Marcus\",\"orcid\":\"0000-0002-1646-1691\"},{\"family\":\"Henderson\",\"given\":\"Charles\",\"name\":\"Henderson, Charles\"},{\"family\":\"Quick\",\"given\":\"Julian\",\"name\":\"Quick, Julian\"},{\"family\":\"Abdallah\",\"given\":\"Imad\",\"name\":\"Abdallah, Imad\",\"orcid\":\"0000-0001-8678-0965\"},{\"family\":\"Sempreviva\",\"given\":\"Anna Maria\",\"name\":\"Sempreviva, Anna Maria\",\"orcid\":\"0000-0003-4124-9040\"},{\"family\":\"Calbimonte\",\"given\":\"Jean-Paul\",\"name\":\"Calbimonte, Jean-Paul\"},{\"family\":\"Chatzi\",\"given\":\"Eleni\",\"name\":\"Chatzi, Eleni\"},{\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"none\",\"label\":\"Found through describe:doi at Crossref\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5194/wes-9-883-2024\"}]"
+        },
+        {
           "key": "container",
           "value": "Wind Energy Science"
         },
@@ -189,7 +197,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+          "value": "On the Task 43 publications page."
         },
         {
           "key": "last_seen",
@@ -295,6 +303,10 @@
           "value": "[{\"name\":\"Perr-Sauer, Jordan\",\"orcid\":\"0000-0003-1571-1887\"},{\"name\":\"Optis, Mike\",\"orcid\":\"0000-0001-5617-6134\"},{\"name\":\"Fields, Jason M.\",\"orcid\":\"0000-0002-8781-6138\"},{\"name\":\"Bodini, Nicola\",\"orcid\":\"0000-0002-2550-9853\"},{\"name\":\"Lee, Joseph C.Y.\",\"orcid\":\"0000-0003-1897-6290\"},{\"name\":\"Todd, Austin\",\"orcid\":\"0000-0002-1123-0982\"},{\"name\":\"Simley, Eric\",\"orcid\":\"0000-0002-1027-9848\"},{\"name\":\"Hammond, Robert\",\"orcid\":\"0000-0003-4476-6406\"},{\"name\":\"Phillips, Caleb\"},{\"name\":\"Lunacek, Monte\",\"orcid\":\"0000-0003-3755-224X\"},{\"name\":\"Kemper, Travis\"},{\"name\":\"Williams, Lindy\"},{\"name\":\"Craig, Anna\"},{\"name\":\"Agarwal, Nathan\",\"orcid\":\"0000-0002-2734-5514\"},{\"name\":\"Sheng, Shawn\",\"orcid\":\"0000-0003-0134-0907\"},{\"name\":\"Meissner, John\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"On the Task 49 publications page\",\"provenance\":\"api\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5281/zenodo.4549875"
         },
@@ -320,7 +332,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, task-page:task-43 and task-page:task-49, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community; on the Task 43 publications page; on the Task 49 publications page."
         },
         {
           "key": "last_seen",

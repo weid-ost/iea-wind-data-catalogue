@@ -344,7 +344,14 @@
     {
       "field_name": "inclusion_evidence",
       "label": "Inclusion evidence",
-      "help_text": "One sentence naming the specific grounds — the community, organisation, Task or cited record. Written for a reader, not for a machine.",
+      "help_text": "One sentence naming the specific grounds — the community, organisation, Task or cited record. Written for a reader, not for a machine. Rendered from the claims that count towards inclusion_basis.",
+      "extras": true
+    },
+    {
+      "field_name": "claims",
+      "label": "Claims",
+      "help_text": "JSON string: list of {label, url, task?, provenance, basis}. Each piece of evidence that places the work: a route that found it (community, organisation, Task page, search, topic), a Task its own title, keywords or publisher names, a curator's annotation, a citation. label is in the reader's words; url is where to check it; task is the Task it supports; provenance is api (a source stated it), pattern (the catalogue matched it in the work's own metadata) or curator; basis is the inclusion limb it counts towards (direct, cites, cited-by), or none for a route that is not an IEA Wind attribution. Every Task in iea_task has at least one claim. Derived at materialise time (ADR-0043 §3 as amended by #59).",
+      "json_type": "list[object]",
       "extras": true
     },
     {

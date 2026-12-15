@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"X1WIND\",\"family\":\"Casanovas\",\"given\":\"Carlos\",\"name\":\"Casanovas, Carlos\"},{\"affiliation\":\"X1WIND\",\"family\":\"Raventos\",\"given\":\"Alex\",\"name\":\"Raventos, Alex\"},{\"affiliation\":\"X1WIND\",\"family\":\"Verges\",\"given\":\"Maria\",\"name\":\"Verges, Maria\"},{\"affiliation\":\"X1WIND\",\"name\":\"Rocio Torres\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 40\",\"provenance\":\"pattern\",\"task\":\"task-40\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.7945102\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.7945102\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/7945103\"}]"
+    },
+    {
       "key": "container",
       "value": "Floating Offshore Wind Turbines 2019"
     },
@@ -46,7 +50,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names Task 40; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

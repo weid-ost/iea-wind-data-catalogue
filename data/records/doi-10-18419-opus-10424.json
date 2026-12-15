@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\"},{\"family\":\"Clive\",\"given\":\"Peter\",\"name\":\"Clive, Peter\"},{\"family\":\"Gottschall\",\"given\":\"Julia\",\"name\":\"Gottschall, Julia\"},{\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\"},{\"family\":\"Simley\",\"given\":\"Eric\",\"name\":\"Simley, Eric\"},{\"family\":\"Simmons\",\"given\":\"Luke\",\"name\":\"Simmons, Luke\"},{\"family\":\"Stein\",\"given\":\"Detlef\",\"name\":\"Stein, Detlef\"},{\"family\":\"Trabucchi\",\"given\":\"Davide\",\"name\":\"Trabucchi, Davide\"},{\"family\":\"Vasiljevic\",\"given\":\"Nikola\",\"name\":\"Vasiljevic, Nikola\"},{\"family\":\"Würth\",\"given\":\"Ines\",\"name\":\"Würth, Ines\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.18419/opus-10424\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.18419/opus-10424\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.18419/opus-10424"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 32; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

@@ -13,6 +13,10 @@
       "value": "[{\"name\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Gaertner\",\"given\":\"Evan\",\"name\":\"Gaertner, Evan\",\"orcid\":\"0000-0001-6033-2654\"},{\"name\":\"USDOE Office of Energy Efficiency and Renewable Energy (EERE), Renewable Power Office. Wind Energy Technologies Office\"},{\"affiliation\":\"Technical University of Denmark, Lyngby (Denmark)\",\"family\":\"Rinker\",\"given\":\"Jennifer\",\"name\":\"Rinker, Jennifer\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Sethuraman\",\"given\":\"Latha\",\"name\":\"Sethuraman, Latha\",\"orcid\":\"0000-0001-6270-0430\"},{\"affiliation\":\"Technical University of Denmark, Lyngby (Denmark)\",\"family\":\"Zahle\",\"given\":\"Frederik\",\"name\":\"Zahle, Frederik\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Anderson\",\"given\":\"Benjamin\",\"name\":\"Anderson, Benjamin\",\"orcid\":\"0000-0003-3619-9042\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Barter\",\"given\":\"Garrett\",\"name\":\"Barter, Garrett\",\"orcid\":\"0000-0001-7757-8853\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Abbas\",\"given\":\"Nikhar\",\"name\":\"Abbas, Nikhar\"},{\"affiliation\":\"Technical University of Denmark, Lyngby (Denmark)\",\"family\":\"Meng\",\"given\":\"Fanzhong\",\"name\":\"Meng, Fanzhong\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Bortolotti\",\"given\":\"Pietro\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"Technical University of Denmark, Lyngby (Denmark)\",\"family\":\"Skrzypinski\",\"given\":\"Witold\",\"name\":\"Skrzypinski, Witold\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Scott\",\"given\":\"George\",\"name\":\"Scott, George\",\"orcid\":\"0000-0002-7983-3050\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Feil\",\"given\":\"Roland\",\"name\":\"Feil, Roland\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Bredmose\",\"given\":\"Henrik\",\"name\":\"Bredmose, Henrik\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Dykes\",\"given\":\"Katherine\",\"name\":\"Dykes, Katherine\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Shields\",\"given\":\"Matthew\",\"name\":\"Shields, Matthew\",\"orcid\":\"0000-0002-0698-3816\"},{\"affiliation\":\"University of Maine\",\"family\":\"Allen\",\"given\":\"Christopher\",\"name\":\"Allen, Christopher\"},{\"affiliation\":\"University of Maine\",\"family\":\"Viselli\",\"given\":\"Anthony\",\"name\":\"Viselli, Anthony\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://api.crossref.org/works/10.2172/1603478\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.2172/1603478\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.2172/1603478"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 37; found by the Crossref search iea-wind-task-by-title."
     },
     {
       "key": "last_seen",

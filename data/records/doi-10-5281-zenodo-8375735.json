@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"DHI\",\"name\":\"Santos, Pedro\",\"orcid\":\"0000-0003-2962-1364\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"name\":\"Creane, Shauna\",\"orcid\":\"0000-0002-9637-1636\"},{\"affiliation\":\"SINTEF\",\"name\":\"Kölle, Konstanze\",\"orcid\":\"0000-0002-6680-5392\"},{\"affiliation\":\"Ricerca sul Sistema Energetico (Italy)\",\"name\":\"Airoldi, Davide\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Biglu, Michael\"},{\"affiliation\":\"University of Bergen\",\"name\":\"Cheynet, Etienne\",\"orcid\":\"0000-0002-4854-1469\"},{\"affiliation\":\"4Subsea (Norway)\",\"name\":\"Frøyd, Lars\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Hall, Matthew\",\"orcid\":\"0000-0002-0398-8320\"},{\"affiliation\":\"Institute for Advanced Engineering\",\"name\":\"Kim, Yong-Yook\"},{\"affiliation\":\"Ricerca sul Sistema Energetico (Italy)\",\"name\":\"Lanni, Francesco\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Larsén, Xiaoli Guo\"},{\"affiliation\":\"University of Stavanger\",\"name\":\"Li, Lin\",\"orcid\":\"0000-0001-9654-8318\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Lozon, Ericka\"},{\"affiliation\":\"University of Bergen\",\"name\":\"Paskyabi, Mostafa Bakhoday\"},{\"affiliation\":\"Ashikaga University\",\"name\":\"Yamagushi, Atsushi\"},{\"affiliation\":\"University of Ulsan\",\"name\":\"You, Young-Jae\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/2875/1/012009\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/2875/1/012009\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.8375735"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-49, which is an IEA Wind attribution."
+      "value": "On the Task 49 page at iea-wind.org."
     },
     {
       "key": "last_seen",

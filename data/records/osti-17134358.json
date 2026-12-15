@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Housner, Stein\",\"orcid\":\"0000-0002-5427-9962\"},{\"affiliation\":\"Stanford University\",\"name\":\"Davies, Ryan\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Hall, Matthew\",\"orcid\":\"0000-0002-0398-8320\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Alkarem, Yuksel\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Moreno, Felipe\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Baca, Elena\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17134358\"}]"
+    },
+    {
       "key": "first_seen",
       "value": "2026-10-12T12:21:07Z"
     },
@@ -30,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:\"IEA Wind Task\", which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Found by the OSTI search \"IEA Wind Task\", which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",

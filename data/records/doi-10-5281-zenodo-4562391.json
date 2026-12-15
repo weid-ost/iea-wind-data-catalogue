@@ -17,6 +17,10 @@
       "value": "[{\"name\":\"Clive, Peter James Macdonald\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.4562391"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:ieawindtask32 and task-page:task-43, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community; on the Task 43 publications page."
     },
     {
       "key": "last_seen",

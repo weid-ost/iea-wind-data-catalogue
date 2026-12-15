@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"Shanghai Jiao Tong University\",\"family\":\"Guo\",\"given\":\"Feng\",\"name\":\"Guo, Feng\",\"orcid\":\"0000-0003-3275-6243\"},{\"affiliation\":\"sowento\",\"family\":\"van den Broek\",\"given\":\"Maarten\",\"name\":\"van den Broek, Maarten\",\"orcid\":\"0000-0001-7396-4001\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Weich\",\"given\":\"Simon\",\"name\":\"Weich, Simon\",\"orcid\":\"0009-0009-5300-6151\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Preuschoff\",\"given\":\"Julius\",\"name\":\"Preuschoff, Julius\",\"orcid\":\"0009-0006-8537-3931\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20625930\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20625930\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.20625930"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names Task 52; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

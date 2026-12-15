@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Sempreviva, Anna Maria\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Clerc, Jeff\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science Conference 2025"
     },
@@ -46,7 +50,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+      "value": "In the Task 43 Zenodo community."
     },
     {
       "key": "last_seen",

@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Nergica\",\"family\":\"Godreau\",\"given\":\"Charles\",\"name\":\"Godreau, Charles\",\"orcid\":\"0000-0002-3889-878X\"},{\"affiliation\":\"Vattenfall (Sweden)\",\"family\":\"Wickman\",\"given\":\"Helena\",\"name\":\"Wickman, Helena\"},{\"affiliation\":\"VTT Technical Research Centre of Finland\",\"family\":\"Karlsson\",\"given\":\"Timo\",\"name\":\"Karlsson, Timo\",\"orcid\":\"0000-0002-5568-8768\"},{\"affiliation\":\"DNV (Norway)\",\"family\":\"Söderberg\",\"given\":\"Stefan\",\"name\":\"Söderberg, Stefan\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15281366\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.15281366"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:coldclimatewind, which is an IEA Wind attribution."
+      "value": "In the Task 54 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Blair, Nate\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Baring-Gould, Ian\",\"orcid\":\"0000-0002-5856-3370\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Olis, Dan\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Ovaitt, Silvana\",\"orcid\":\"0000-0003-0180-728X\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17427627\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.66816/tp3904210"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:\"IEA Wind\", which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Found by the OSTI search \"IEA Wind\", which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",

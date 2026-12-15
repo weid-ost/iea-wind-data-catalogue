@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Energiewerkstatt Verein\",\"name\":\"Krenn, Andreas\"},{\"affiliation\":\"Energiewerkstatt Verein\",\"name\":\"Stökl, Alexander\"},{\"affiliation\":\"Energiewerkstatt Verein\",\"name\":\"Rittinghaus, Claas\"},{\"affiliation\":\"Enercon (Germany)\",\"name\":\"Rodriguez, Hector\"},{\"affiliation\":\"Enercon (Germany)\",\"name\":\"Schürmann, Gregor\"},{\"affiliation\":\"TÜV SÜD (Germany)\",\"name\":\"Weidl, Thorsten\"},{\"affiliation\":\"TÜV SÜD (Germany)\",\"name\":\"Jenssen, Ullrich\"},{\"affiliation\":\"Norconsult (Norway)\",\"name\":\"Bredesen, Rolv\"},{\"affiliation\":\"Norconsult (Norway)\",\"name\":\"Ingebrigsten, Karl-Ove\"},{\"affiliation\":\"Renewable Energy Systems Limited\",\"name\":\"Derrick, Alan\"},{\"affiliation\":\"Fluid & Energy Engineering GmbH & Co. KG\",\"name\":\"Hahm, Thomas\"},{\"name\":\"Mäusling, Sliva\"},{\"affiliation\":\"TÜV Nord (Germany)\",\"name\":\"Cromm, Nikolas\"},{\"affiliation\":\"TÜV Nord (Germany)\",\"name\":\"Lautenschalger, Frederik\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.15050461"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:coldclimatewind, which is an IEA Wind attribution."
+      "value": "In the Task 54 Zenodo community."
     },
     {
       "key": "last_seen",

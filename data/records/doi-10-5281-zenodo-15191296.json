@@ -13,12 +13,16 @@
       "value": "[{\"affiliation\":\"NWTC\",\"name\":\"Pietro Bortolotti\"},{\"affiliation\":\"@NREL\",\"name\":\"Rafael M Mudafort\"},{\"name\":\"Julian Quick\"},{\"name\":\"Frederik Zahle\"},{\"name\":\"kenloen\"},{\"affiliation\":\"National Renewable Energy Lab\",\"name\":\"Chris Bay\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Garrett Barter\"},{\"name\":\"dzalkind\"},{\"name\":\"Maxime Lejeune\"},{\"name\":\"rsmouradi\"},{\"name\":\"amirarasteh1990\"},{\"affiliation\":\"EDF R&D\",\"name\":\"Antoine Mathieu\"},{\"affiliation\":\"Fraunhofer IWES\",\"name\":\"Jonas Schulte\"},{\"name\":\"madsmpedersen\"},{\"name\":\"koendev\"},{\"name\":\"Yingqian Liao\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 37 GitHub organisation IEAWindSystems\",\"provenance\":\"api\",\"task\":\"task-37\",\"url\":\"https://github.com/IEAWindSystems\"},{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 55\",\"provenance\":\"pattern\",\"task\":\"task-55\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15191296\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15191296\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.15191296"
     },
     {
       "key": "first_seen",
-      "value": "2026-09-08T14:04:57Z"
+      "value": "2026-09-01T23:21:02Z"
     },
     {
       "key": "identity_key",
@@ -30,7 +34,7 @@
     },
     {
       "key": "iea_task",
-      "value": "[\"task-55\"]"
+      "value": "[\"task-37\",\"task-55\"]"
     },
     {
       "key": "inclusion_basis",
@@ -38,11 +42,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "In the Task 37 GitHub organisation IEAWindSystems; its DataCite record names Task 55; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:27:56Z"
+      "value": "2026-09-28T10:56:28Z"
     },
     {
       "key": "license_mapped",
@@ -58,7 +62,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
     },
     {
       "key": "published_date",
@@ -70,7 +74,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.15191296\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://github.com/IEAWindSystems/windIO/tree/2.1.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.15191297\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.15191296\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://github.com/IEAWindSystems/windIO/tree/2.1.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"}]"
     },
     {
       "key": "resource_kind",
@@ -82,27 +86,27 @@
     },
     {
       "key": "source_id",
-      "value": "10.5281/zenodo.15191296"
+      "value": "IEAWindSystems/windIO"
     },
     {
       "key": "source_key",
-      "value": "2025-06-30T22:13:25Z~m2"
+      "value": "63dcad638a9ac41d24f7a68172e24bde378c23e6:2.1.1:0de205c28644697a~m2"
     },
     {
       "key": "source_system",
-      "value": "datacite"
+      "value": "github"
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\",\"zenodo\"]"
+      "value": "[\"datacite\",\"github\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/18774325"
+      "value": "https://github.com/IEAWindSystems/windIO"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/18774325\"]"
+      "value": "[\"https://github.com/IEAWindSystems/windIO\",\"https://zenodo.org/records/18774325\"]"
     },
     {
       "key": "withdrawn",
@@ -111,13 +115,16 @@
   ],
   "groups": [
     {
+      "name": "task-37"
+    },
+    {
       "name": "task-55"
     }
   ],
   "license_id": "notspecified",
   "name": "doi-10-5281-zenodo-15191296",
   "notes": "<p>Incorporate the following PRs:</p>\n<ul>\n<li>#180, adding turbulence intensity to plant schema</li>\n<li>#181, fixing a bug in the way multi-point coordinates are defined</li>\n<li>#183, reintroducing cut in and cut out wind speeds, which were removed during the restructuring of the control block in PR #175. these two fields are now in the assembly block and adopt 3 and 25 m/s as default values</li>\n</ul>",
-  "owner_org": "nrel",
+  "owner_org": "iea-wind",
   "private": false,
   "resources": [
     {

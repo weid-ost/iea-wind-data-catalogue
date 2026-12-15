@@ -25,6 +25,10 @@
         "value": "[{\"name\":\"Andersson, Karin\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 49\",\"provenance\":\"curator\",\"task\":\"task-49\",\"url\":\"https://github.com/weid-ost/iea-wind-data-catalogue/blob/main/data/annotations/doi-10-5281-zenodo-4000004.yaml\"}]"
+      },
+      {
         "key": "doi",
         "value": "10.5281/zenodo.4000004"
       },
@@ -50,7 +54,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+        "value": "In the Task 43 Zenodo community; a curator attributes it to Task 49."
       },
       {
         "key": "last_seen",
@@ -156,6 +160,10 @@
           "value": "[{\"name\":\"Andersson, Karin\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 49\",\"provenance\":\"curator\",\"task\":\"task-49\",\"url\":\"https://github.com/weid-ost/iea-wind-data-catalogue/blob/main/data/annotations/doi-10-5281-zenodo-4000004.yaml\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5281/zenodo.4000004"
         },
@@ -181,7 +189,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community; a curator attributes it to Task 49."
         },
         {
           "key": "last_seen",

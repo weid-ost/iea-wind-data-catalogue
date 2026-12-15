@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"University of Stuttgart\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Würth\",\"given\":\"Ines\",\"name\":\"Würth, Ines\"},{\"affiliation\":\"Flensburg University of Applied Science\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4292207\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4292207\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.4292207"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community; its title names Task 32; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

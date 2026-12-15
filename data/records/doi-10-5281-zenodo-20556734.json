@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"affiliation\":\"ServusNet Informatics (Ireland)\",\"family\":\"Farren\",\"given\":\"Des\",\"name\":\"Farren, Des\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"MaGill\",\"given\":\"Charles\",\"name\":\"MaGill, Charles\"},{\"affiliation\":\"HES-SO University of Applied Sciences and Arts Western Switzerland\",\"family\":\"Calbimonte\",\"given\":\"Jean-Paul\",\"name\":\"Calbimonte, Jean-Paul\",\"orcid\":\"0000-0002-0364-6945\"},{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20556734\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20556734\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20556734\"}]"
+    },
+    {
       "key": "container",
       "value": "WindEurope Annual Event 2026"
     },
@@ -46,7 +50,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", community:iea_wind_task_43 and query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "In the Task 43 Zenodo community; its keywords name Task 43; found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

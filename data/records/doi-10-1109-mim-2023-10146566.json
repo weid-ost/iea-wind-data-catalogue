@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Polonelli\",\"given\":\"Tommaso\",\"name\":\"Polonelli, Tommaso\"},{\"family\":\"Deparday\",\"given\":\"Julien\",\"name\":\"Deparday, Julien\"},{\"family\":\"Abdallah\",\"given\":\"Imad\",\"name\":\"Abdallah, Imad\"},{\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\"},{\"family\":\"Chatzi\",\"given\":\"Eleni\",\"name\":\"Chatzi, Eleni\"},{\"family\":\"Magno\",\"given\":\"Michele\",\"name\":\"Magno, Michele\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
+    },
+    {
       "key": "container",
       "value": "IEEE Instrumentation &amp; Measurement Magazine"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-47, which is an IEA Wind attribution."
+      "value": "On the Task 47 publications page."
     },
     {
       "key": "last_seen",

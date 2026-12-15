@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Bergua\",\"given\":\"Roger\",\"name\":\"Bergua, Roger\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 30\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://www.osti.gov/biblio/1574499\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.21947/1574499\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/1574499\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.21947/1574499"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its OSTI record names Task 30; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

@@ -30,6 +30,10 @@
         "value": "[{\"name\":\"Lindqvist, Maren\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900001\"}]"
+      },
+      {
         "key": "first_seen",
         "value": "2026-09-07T03:15:00Z"
       },
@@ -47,7 +51,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found only through query:\"IEA Wind\", which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+        "value": "Found by the OSTI search \"IEA Wind\", which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
       },
       {
         "key": "last_seen",
@@ -134,6 +138,10 @@
           "value": "[{\"name\":\"Okafor, Chidi\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/osti.9900002\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900002\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/osti.9900002"
         },
@@ -155,7 +163,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "Found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -241,6 +249,10 @@
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900001\"}]"
+        },
+        {
           "key": "first_seen",
           "value": "2026-09-07T03:15:00Z"
         },
@@ -258,7 +270,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found only through query:\"IEA Wind\", which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+          "value": "Found by the OSTI search \"IEA Wind\", which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
         },
         {
           "key": "last_seen",
@@ -344,6 +356,10 @@
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://www.osti.gov/biblio/9900003\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900003\"},{\"basis\":\"direct\",\"label\":\"Found by the OSTI search (title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/9900003\"}]"
+        },
+        {
           "key": "first_seen",
           "value": "2026-09-07T03:15:00Z"
         },
@@ -356,12 +372,16 @@
           "value": "source"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-37\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+          "value": "Its title names Task 37; found by the OSTI search (title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\")."
         },
         {
           "key": "last_seen",
@@ -420,7 +440,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-37"
+        }
+      ],
       "license_id": "notspecified",
       "name": "osti-9900003",
       "notes": "",

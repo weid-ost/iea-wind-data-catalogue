@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Fraunhofer Institute for Wind Energy and Energy System Technology IWES Bremerhaven Germany\",\"family\":\"Vorpahl\",\"given\":\"Fabian\",\"name\":\"Vorpahl, Fabian\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy and Energy System Technology IWES Bremerhaven Germany\",\"family\":\"Strobel\",\"given\":\"Michael\",\"name\":\"Strobel, Michael\"},{\"affiliation\":\"National Renewable Energy Laboratory Golden, Colorado USA\",\"family\":\"Jonkman\",\"given\":\"Jason M.\",\"name\":\"Jonkman, Jason M.\"},{\"affiliation\":\"Risø DTU National Laboratory for Sustainable Energy Roskilde Denmark\",\"family\":\"Larsen\",\"given\":\"Torben J.\",\"name\":\"Larsen, Torben J.\"},{\"affiliation\":\"Rambøll Wind Energy Esbjerg Denmark\",\"family\":\"Passon\",\"given\":\"Patrik\",\"name\":\"Passon, Patrik\"},{\"affiliation\":\"GL Garrad Hassan Bristol UK\",\"family\":\"Nichols\",\"given\":\"James\",\"name\":\"Nichols, James\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.1002/we.1588\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Found by the Crossref search iea-wind-task-by-title."
     },
     {
       "key": "last_seen",

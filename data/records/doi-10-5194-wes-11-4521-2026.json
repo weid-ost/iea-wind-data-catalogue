@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Lancaster University (Lancaster, United Kingdom)\",\"family\":\"Campobasso\",\"given\":\"M. Sergio\",\"name\":\"Campobasso, M. Sergio\",\"orcid\":\"0000-0001-8885-0517\"},{\"family\":\"Castorrini\",\"given\":\"Alessio\",\"name\":\"Castorrini, Alessio\"},{\"family\":\"Bretos\",\"given\":\"David\",\"name\":\"Bretos, David\"},{\"family\":\"Mendez\",\"given\":\"Beatriz\",\"name\":\"Mendez, Beatriz\"},{\"family\":\"Maniaci\",\"given\":\"David C.\",\"name\":\"Maniaci, David C.\"},{\"family\":\"Theron\",\"given\":\"Johannes N.\",\"name\":\"Theron, Johannes N.\",\"orcid\":\"0000-0002-2867-8919\"},{\"family\":\"Meyer Forsting\",\"given\":\"Alexander\",\"name\":\"Meyer Forsting, Alexander\",\"orcid\":\"0000-0002-3133-1860\"},{\"family\":\"Sørensen\",\"given\":\"Niels N.\",\"name\":\"Sørensen, Niels N.\"},{\"family\":\"Vimalakanthan\",\"given\":\"Kisorthman\",\"name\":\"Vimalakanthan, Kisorthman\"},{\"family\":\"Caboni\",\"given\":\"Marco\",\"name\":\"Caboni, Marco\",\"orcid\":\"0009-0006-9383-8057\"},{\"family\":\"Gutierrez\",\"given\":\"Ruben\",\"name\":\"Gutierrez, Ruben\",\"orcid\":\"0000-0003-1471-9668\"},{\"family\":\"Gorbachova\",\"given\":\"Yana\",\"name\":\"Gorbachova, Yana\"},{\"family\":\"Aihara\",\"given\":\"Aya\",\"name\":\"Aihara, Aya\",\"orcid\":\"0000-0001-8181-8119\"},{\"family\":\"Grasso\",\"given\":\"Francesco\",\"name\":\"Grasso, Francesco\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 46\",\"provenance\":\"pattern\",\"task\":\"task-46\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-4521-2026\"},{\"basis\":\"none\",\"label\":\"Found by the Crossref search wind-energy-science-iea-wind, which no longer counts\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-4521-2026\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17432395\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.22810000\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.22810000\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Attributed to task-46."
+      "value": "Its title names Task 46."
     },
     {
       "key": "last_seen",

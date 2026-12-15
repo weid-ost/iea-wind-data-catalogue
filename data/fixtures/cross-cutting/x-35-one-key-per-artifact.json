@@ -30,6 +30,10 @@
         "value": "[{\"family\":\"Perr-Sauer\",\"given\":\"Jordan\",\"name\":\"Perr-Sauer, Jordan\",\"orcid\":\"0000-0003-1571-1887\"},{\"family\":\"Optis\",\"given\":\"Mike\",\"name\":\"Optis, Mike\",\"orcid\":\"0000-0001-5617-6134\"},{\"family\":\"Fields\",\"given\":\"Jason M.\",\"name\":\"Fields, Jason M.\",\"orcid\":\"0000-0002-8781-6138\"},{\"family\":\"Bodini\",\"given\":\"Nicola\",\"name\":\"Bodini, Nicola\",\"orcid\":\"0000-0002-2550-9853\"},{\"family\":\"Lee\",\"given\":\"Joseph C.Y.\",\"name\":\"Lee, Joseph C.Y.\",\"orcid\":\"0000-0003-1897-6290\"},{\"family\":\"Todd\",\"given\":\"Austin\",\"name\":\"Todd, Austin\",\"orcid\":\"0000-0002-1123-0982\"},{\"family\":\"Simley\",\"given\":\"Eric\",\"name\":\"Simley, Eric\",\"orcid\":\"0000-0002-1027-9848\"},{\"family\":\"Hammond\",\"given\":\"Robert\",\"name\":\"Hammond, Robert\",\"orcid\":\"0000-0003-4476-6406\"},{\"family\":\"Phillips\",\"given\":\"Caleb\",\"name\":\"Phillips, Caleb\"},{\"family\":\"Lunacek\",\"given\":\"Monte\",\"name\":\"Lunacek, Monte\",\"orcid\":\"0000-0003-3755-224X\"},{\"family\":\"Kemper\",\"given\":\"Travis\",\"name\":\"Kemper, Travis\"},{\"family\":\"Williams\",\"given\":\"Lindy\",\"name\":\"Williams, Lindy\"},{\"family\":\"Craig\",\"given\":\"Anna\",\"name\":\"Craig, Anna\"},{\"family\":\"Agarwal\",\"given\":\"Nathan\",\"name\":\"Agarwal, Nathan\",\"orcid\":\"0000-0002-2734-5514\"},{\"family\":\"Sheng\",\"given\":\"Shawn\",\"name\":\"Sheng, Shawn\",\"orcid\":\"0000-0003-0134-0907\"},{\"family\":\"Meissner\",\"given\":\"John\",\"name\":\"Meissner, John\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"On the Task 49 publications page\",\"provenance\":\"api\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4549875\"}]"
+      },
+      {
         "key": "doi",
         "value": "10.5281/zenodo.4549875"
       },
@@ -55,7 +59,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through community:iea_wind_task_43, query:\"IEA Wind Task\", task-page:task-43 and task-page:task-49, which is an IEA Wind attribution."
+        "value": "In the Task 43 Zenodo community; on the Task 43 publications page; on the Task 49 publications page; found by the DataCite search \"IEA Wind Task\"."
       },
       {
         "key": "last_seen",
@@ -172,6 +176,10 @@
           "value": "[{\"family\":\"Perr-Sauer\",\"given\":\"Jordan\",\"name\":\"Perr-Sauer, Jordan\",\"orcid\":\"0000-0003-1571-1887\"},{\"family\":\"Optis\",\"given\":\"Mike\",\"name\":\"Optis, Mike\",\"orcid\":\"0000-0001-5617-6134\"},{\"family\":\"Fields\",\"given\":\"Jason M.\",\"name\":\"Fields, Jason M.\",\"orcid\":\"0000-0002-8781-6138\"},{\"family\":\"Bodini\",\"given\":\"Nicola\",\"name\":\"Bodini, Nicola\",\"orcid\":\"0000-0002-2550-9853\"},{\"family\":\"Lee\",\"given\":\"Joseph C.Y.\",\"name\":\"Lee, Joseph C.Y.\",\"orcid\":\"0000-0003-1897-6290\"},{\"family\":\"Todd\",\"given\":\"Austin\",\"name\":\"Todd, Austin\",\"orcid\":\"0000-0002-1123-0982\"},{\"family\":\"Simley\",\"given\":\"Eric\",\"name\":\"Simley, Eric\",\"orcid\":\"0000-0002-1027-9848\"},{\"family\":\"Hammond\",\"given\":\"Robert\",\"name\":\"Hammond, Robert\",\"orcid\":\"0000-0003-4476-6406\"},{\"family\":\"Phillips\",\"given\":\"Caleb\",\"name\":\"Phillips, Caleb\"},{\"family\":\"Lunacek\",\"given\":\"Monte\",\"name\":\"Lunacek, Monte\",\"orcid\":\"0000-0003-3755-224X\"},{\"family\":\"Kemper\",\"given\":\"Travis\",\"name\":\"Kemper, Travis\"},{\"family\":\"Williams\",\"given\":\"Lindy\",\"name\":\"Williams, Lindy\"},{\"family\":\"Craig\",\"given\":\"Anna\",\"name\":\"Craig, Anna\"},{\"family\":\"Agarwal\",\"given\":\"Nathan\",\"name\":\"Agarwal, Nathan\",\"orcid\":\"0000-0002-2734-5514\"},{\"family\":\"Sheng\",\"given\":\"Shawn\",\"name\":\"Sheng, Shawn\",\"orcid\":\"0000-0003-0134-0907\"},{\"family\":\"Meissner\",\"given\":\"John\",\"name\":\"Meissner, John\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"On the Task 49 publications page\",\"provenance\":\"api\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4549875\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5281/zenodo.4549875"
         },
@@ -197,7 +205,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, query:\"IEA Wind Task\", task-page:task-43 and task-page:task-49, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community; on the Task 43 publications page; on the Task 49 publications page; found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",

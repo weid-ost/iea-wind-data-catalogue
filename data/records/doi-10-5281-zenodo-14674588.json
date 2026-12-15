@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"University of the Basque Country UPV/EHU\",\"family\":\"Jugo\",\"given\":\"Josu\",\"name\":\"Jugo, Josu\"},{\"affiliation\":\"TECNALIA, Basque Research and Technology Alliance (BRTA)\",\"family\":\"Lopez-Queija\",\"given\":\"Javier\",\"name\":\"Lopez-Queija, Javier\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.14674588\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.14674588"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask52, which is an IEA Wind attribution."
+      "value": "In the Task 52 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

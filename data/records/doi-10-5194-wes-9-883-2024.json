@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"ETH Zurich (Zurich, Switzerland)\",\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"family\":\"Clark\",\"given\":\"Thomas\",\"name\":\"Clark, Thomas\"},{\"family\":\"Day\",\"given\":\"Justin\",\"name\":\"Day, Justin\",\"orcid\":\"0000-0002-5226-6105\"},{\"family\":\"Wiens\",\"given\":\"Marcus\",\"name\":\"Wiens, Marcus\",\"orcid\":\"0000-0002-1646-1691\"},{\"family\":\"Henderson\",\"given\":\"Charles\",\"name\":\"Henderson, Charles\"},{\"family\":\"Quick\",\"given\":\"Julian\",\"name\":\"Quick, Julian\",\"orcid\":\"0000-0002-1460-9808\"},{\"family\":\"Abdallah\",\"given\":\"Imad\",\"name\":\"Abdallah, Imad\",\"orcid\":\"0000-0001-8678-0965\"},{\"family\":\"Sempreviva\",\"given\":\"Anna Maria\",\"name\":\"Sempreviva, Anna Maria\",\"orcid\":\"0000-0003-4124-9040\"},{\"family\":\"Calbimonte\",\"given\":\"Jean-Paul\",\"name\":\"Calbimonte, Jean-Paul\"},{\"family\":\"Chatzi\",\"given\":\"Eleni\",\"name\":\"Chatzi, Eleni\",\"orcid\":\"0000-0002-6870-240X\"},{\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+      "value": "On the Task 43 publications page."
     },
     {
       "key": "last_seen",

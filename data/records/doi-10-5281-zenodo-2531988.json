@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Lodz University of Technology, Institute of Turbomachinery\",\"family\":\"Domagalski\",\"given\":\"Piotr\",\"name\":\"Domagalski, Piotr\",\"orcid\":\"0000-0001-5851-7799\"},{\"affiliation\":\"Department of Energy and Process Engineering, Norwegian University of Science and Technology\",\"family\":\"Sætran\",\"given\":\"Lars Roar\",\"name\":\"Sætran, Lars Roar\",\"orcid\":\"0000-0002-0479-4608\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 27\",\"provenance\":\"pattern\",\"task\":\"task-27\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.2531988\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.2531988\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/2557500\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.2531988"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names Task 27; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"clockworkX (Germany)\",\"family\":\"Castellano\",\"given\":\"Nicolas Munoz\",\"name\":\"Castellano, Nicolas Munoz\"},{\"affiliation\":\"clockworkX (Germany)\",\"family\":\"Duschl\",\"given\":\"Marcus\",\"name\":\"Duschl, Marcus\"},{\"affiliation\":\"Siemens (Germany)\",\"family\":\"Emiroglu\",\"given\":\"Altug\",\"name\":\"Emiroglu, Altug\"},{\"affiliation\":\"ServusNet Analytics (Ireland)\",\"family\":\"Farren\",\"given\":\"Des\",\"name\":\"Farren, Des\"},{\"affiliation\":\"Fraunhofer IEE (Germany)\",\"family\":\"Hahn\",\"given\":\"Berthold\",\"name\":\"Hahn, Berthold\"},{\"affiliation\":\"UKA (Germany)\",\"family\":\"Lutz\",\"given\":\"Marc Alexander\",\"name\":\"Lutz, Marc Alexander\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Myrent\",\"given\":\"Noah\",\"name\":\"Myrent, Noah\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Quick\",\"given\":\"Julian\",\"name\":\"Quick, Julian\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Sempreviva\",\"given\":\"Anna Maria\",\"name\":\"Sempreviva, Anna Maria\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Haus\",\"given\":\"Lili\",\"name\":\"Haus, Lili\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.11225636\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.11225636\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/11225637\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.11225636"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 43; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

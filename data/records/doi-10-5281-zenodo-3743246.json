@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"University of Applied Sciences Rapperswil\",\"name\":\"Sarah Barber\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.3743246"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:wakebench, which is an IEA Wind attribution."
+      "value": "In the Task 31 Zenodo community."
     },
     {
       "key": "last_seen",

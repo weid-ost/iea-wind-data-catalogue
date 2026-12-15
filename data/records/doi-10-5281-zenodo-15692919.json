@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Thedin\",\"given\":\"Regis\",\"name\":\"Thedin, Regis\",\"orcid\":\"0000-0001-5336-7875\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Rybchuk\",\"given\":\"Alex\",\"name\":\"Rybchuk, Alex\",\"orcid\":\"0000-0003-4433-3993\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy and Energy System\",\"family\":\"Lukas\",\"given\":\"Vollmer\",\"name\":\"Lukas, Vollmer\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Moriarty\",\"given\":\"Patrick\",\"name\":\"Moriarty, Patrick\",\"orcid\":\"0000-0001-7122-5993\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Bodini\",\"given\":\"Nicola\",\"name\":\"Bodini, Nicola\",\"orcid\":\"0000-0002-2550-9853\"},{\"affiliation\":\"Zentrum für Sonnenenergie- und Wasserstoff-Forschung Baden-Württemberg (ZSW)\",\"family\":\"Rettenmeier\",\"given\":\"Andreas\",\"name\":\"Rettenmeier, Andreas\",\"orcid\":\"0000-0002-9953-5392\"},{\"affiliation\":\"Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)\",\"family\":\"Wildmann\",\"given\":\"Norman\",\"name\":\"Wildmann, Norman\",\"orcid\":\"0000-0001-9475-4206\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 57 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-57\",\"url\":\"https://zenodo.org/communities/jam\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15692919\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.15692919"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\" and community:jam, which is an IEA Wind attribution."
+      "value": "In the Task 57 Zenodo community; found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"."
     },
     {
       "key": "last_seen",

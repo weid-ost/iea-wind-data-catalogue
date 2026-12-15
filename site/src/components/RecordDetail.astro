@@ -32,6 +32,7 @@ import {
   formatDate,
   inferredFields,
   inclusionBasisOf,
+  inclusionClaimOf,
   inclusionEvidenceOf,
   isOutOfScope,
   isCuratorSuppressed,
@@ -169,6 +170,10 @@ const licenseRaw = extra(pkg, 'license_raw');
 const licenseUnmapped = extra(pkg, 'license_mapped') === 'false';
 const pinned = boolExtra(pkg, 'pinned');
 
+// The evidence sentence, with a link to the first claim behind it; #60 shows
+// every claim, with its Task.
+const inclusionClaim = inclusionClaimOf(pkg);
+
 // Facets are declared on the elements that display the value. Pagefind reads
 // one filter per element, so each of the six lives somewhere different: kind on
 // its badge, task and source on their chips, and year, licence and institution
@@ -180,7 +185,11 @@ const rows = [
   // Why this record is here at all (ADR-0043). Shown on every record, not just
   // the excluded ones: a catalogue that can say why it holds something is a
   // different proposition from one that cannot.
-  { label: 'In the catalogue because', value: inclusionEvidenceOf(pkg) },
+  {
+    label: 'In the catalogue because',
+    value: inclusionEvidenceOf(pkg),
+    link: inclusionClaim?.url ? { href: inclusionClaim.url, label: 'Check it' } : undefined,
+  },
   {
     field: 'published_date',
     label: 'Published',

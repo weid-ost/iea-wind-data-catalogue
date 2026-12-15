@@ -13,6 +13,10 @@
       "value": "[{\"name\":\"Hofsäß, Martin\"},{\"name\":\"Kühn, Paul\"},{\"name\":\"Bischoff, Oliver\"},{\"name\":\"Cheng, Po Wen\"},{\"name\":\"Gramitzky, Kira\"},{\"name\":\"Jäger, Florian\"},{\"name\":\"Rieß, Barbara\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.34657/42560\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.34657/42560"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

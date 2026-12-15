@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"DTU Wind and Energy Systems\",\"family\":\"Fu\",\"given\":\"Wei\",\"name\":\"Fu, Wei\",\"orcid\":\"0000-0001-5111-5631\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Guo\",\"given\":\"Feng\",\"name\":\"Guo, Feng\",\"orcid\":\"0000-0003-3275-6243\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"DTU Wind and Energy Systems\",\"family\":\"Peña\",\"given\":\"Alfredo\",\"name\":\"Peña, Alfredo\",\"orcid\":\"0000-0002-7900-9651\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In a Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/records/8033374\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8033373\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/8033374\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science Conference"
     },
@@ -46,7 +50,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "In a Task 52 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

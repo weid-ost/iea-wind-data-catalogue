@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"sowento GmbH\",\"family\":\"Fu\",\"given\":\"Wei\",\"name\":\"Fu, Wei\",\"orcid\":\"0000-0001-5111-5631\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"sowento GmbH\",\"family\":\"Raach\",\"given\":\"Steffen\",\"name\":\"Raach, Steffen\",\"orcid\":\"0000-0002-1264-0422\"},{\"affiliation\":\"ZXLidars\",\"family\":\"White\",\"given\":\"Steven\",\"name\":\"White, Steven\"},{\"affiliation\":\"ZXLidars\",\"family\":\"Pitter\",\"given\":\"Mark\",\"name\":\"Pitter, Mark\"},{\"affiliation\":\"ZXLidars\",\"family\":\"Slinger\",\"given\":\"Chris\",\"name\":\"Slinger, Chris\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.12666567\"}]"
+    },
+    {
       "key": "container",
       "value": "22nd Coherent Laser Radar Conference"
     },
@@ -46,7 +50,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\" and community:ieawindtask52, which is an IEA Wind attribution."
+      "value": "In the Task 52 Zenodo community; found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"."
     },
     {
       "key": "last_seen",

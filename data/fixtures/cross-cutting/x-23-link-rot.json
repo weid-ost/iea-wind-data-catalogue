@@ -25,6 +25,10 @@
         "value": "[{\"name\":\"Nowak, Piotr\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 11 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-11\"}]"
+      },
+      {
         "key": "doi",
         "value": "10.5281/zenodo.8000008"
       },
@@ -42,7 +46,7 @@
       },
       {
         "key": "iea_task",
-        "value": "[\"task-11\"]"
+        "value": "[\"task-11\",\"task-43\"]"
       },
       {
         "key": "inclusion_basis",
@@ -50,7 +54,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+        "value": "On the Task 43 page at iea-wind.org; on the Task 11 page at iea-wind.org."
       },
       {
         "key": "last_seen",
@@ -116,6 +120,9 @@
     "groups": [
       {
         "name": "task-11"
+      },
+      {
+        "name": "task-43"
       }
     ],
     "license_id": "cc-by",
@@ -151,6 +158,10 @@
           "value": "[{\"name\":\"Nowak, Piotr\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 11 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-11\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5281/zenodo.8000008"
         },
@@ -168,7 +179,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-11\"]"
+          "value": "[\"task-11\",\"task-43\"]"
         },
         {
           "key": "inclusion_basis",
@@ -176,7 +187,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+          "value": "On the Task 43 page at iea-wind.org; on the Task 11 page at iea-wind.org."
         },
         {
           "key": "last_seen",
@@ -242,6 +253,9 @@
       "groups": [
         {
           "name": "task-11"
+        },
+        {
+          "name": "task-43"
         }
       ],
       "license_id": "cc-by",

@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"DTU Wind Energy\",\"name\":\"Santos, Pedro\",\"orcid\":\"0000-0003-2962-1364\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.4705803"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:ieawindtask32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community."
     },
     {
       "key": "last_seen",

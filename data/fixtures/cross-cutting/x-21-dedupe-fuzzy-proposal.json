@@ -27,6 +27,10 @@
         "value": "[{\"name\":\"Nowak, Piotr\"},{\"name\":\"Andersson, Karin\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.11583/dtu.6000007\"}]"
+      },
+      {
         "key": "doi",
         "value": "10.11583/dtu.6000007"
       },
@@ -48,7 +52,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+        "value": "Found by the DataCite search \"IEA Wind Task\"."
       },
       {
         "key": "last_seen",
@@ -143,6 +147,10 @@
           "value": "[{\"name\":\"Nowak, Piotr\"},{\"name\":\"Andersson, Karin\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.11583/dtu.6000007\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.11583/dtu.6000007"
         },
@@ -164,7 +172,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "Found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -258,6 +266,10 @@
           "value": "[{\"name\":\"Nowak, Piotr\"},{\"name\":\"Andersson, Karin\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5281/zenodo.6000006"
         },
@@ -274,12 +286,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-43\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community."
         },
         {
           "key": "last_seen",
@@ -346,7 +362,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-43"
+        }
+      ],
       "license_id": "cc-by",
       "name": "doi-10-5281-zenodo-6000006",
       "notes": "",
@@ -390,6 +410,10 @@
           "value": "[{\"name\":\"Nowak, Piotr\"},{\"name\":\"Andersson, Karin\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.11583/dtu.6000007\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.11583/dtu.6000007"
         },
@@ -411,7 +435,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "Found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -505,6 +529,10 @@
           "value": "[{\"name\":\"Nowak, Piotr\"},{\"name\":\"Andersson, Karin\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5281/zenodo.6000006"
         },
@@ -521,12 +549,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-43\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community."
         },
         {
           "key": "last_seen",
@@ -593,7 +625,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-43"
+        }
+      ],
       "license_id": "cc-by",
       "name": "doi-10-5281-zenodo-6000006",
       "notes": "",

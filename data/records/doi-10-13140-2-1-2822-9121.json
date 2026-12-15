@@ -13,6 +13,10 @@
       "value": "[{\"name\":\"Preprint A Robertson\"},{\"name\":\"J Jonkman\"},{\"name\":\"F Vorpahl\"},{\"name\":\"W Popko\"},{\"name\":\"J Qvist\"},{\"name\":\"L Frøyd\"},{\"name\":\"X Chen\"},{\"name\":\"J Azcona\"},{\"name\":\"E Uzungoglu\"},{\"name\":\"Guedes Soares\"},{\"name\":\"C Luan\"},{\"name\":\"H Yutong\"},{\"name\":\"F Pengcheng\"},{\"name\":\"A Yde\"},{\"name\":\"T Larsen\"},{\"name\":\"J Nichols\"},{\"name\":\"R Buils\"},{\"name\":\"L Lei\"},{\"name\":\"T Anders Nygard\"},{\"name\":\"D Manolas\"},{\"name\":\"A Heege\"},{\"name\":\"S Ringdalen Vatne\"},{\"name\":\"H Ormberg\"},{\"name\":\"T Duarte\"},{\"name\":\"C Godreau\"},{\"name\":\"H Fabricius\"},{\"name\":\"Wedel Nielsen\"},{\"name\":\"H Riber\"},{\"name\":\"C Le Cunff\"},{\"name\":\"R Abele\"},{\"name\":\"F Beyer\"},{\"name\":\"A Yamaguchi\"},{\"name\":\"K Jin Jung\"},{\"name\":\"H Shin\"},{\"name\":\"W Shi\"},{\"name\":\"H Park\"},{\"name\":\"M Alves\"},{\"name\":\"M Guérinel\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 30\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/2.1.2822.9121\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/2.1.2822.9121\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.13140/2.1.2822.9121"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 30; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

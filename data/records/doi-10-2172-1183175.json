@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\"},{\"affiliation\":\"Lawrence Berkeley National Lab. (LBNL), Berkeley, CA (United States)\",\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"family\":\"Hand\",\"given\":\"Maureen\",\"name\":\"Hand, Maureen\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 26\",\"provenance\":\"pattern\",\"task\":\"task-26\",\"url\":\"https://api.crossref.org/works/10.2172/1183175\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.2172/1183175\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.2172/1183175"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 26; found by the Crossref search iea-wind-task-by-title."
     },
     {
       "key": "last_seen",

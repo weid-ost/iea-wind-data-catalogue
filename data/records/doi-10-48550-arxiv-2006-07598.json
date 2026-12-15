@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"van Wingerden\",\"given\":\"J. W.\",\"name\":\"van Wingerden, J. W.\"},{\"family\":\"Fleming\",\"given\":\"P. A.\",\"name\":\"Fleming, P. A.\"},{\"family\":\"Göçmen\",\"given\":\"T.\",\"name\":\"Göçmen, T.\"},{\"family\":\"Eguinoa\",\"given\":\"I.\",\"name\":\"Eguinoa, I.\"},{\"family\":\"Doekemeijer\",\"given\":\"B. M.\",\"name\":\"Doekemeijer, B. M.\"},{\"family\":\"Dykes\",\"given\":\"K.\",\"name\":\"Dykes, K.\"},{\"family\":\"Lawson\",\"given\":\"M.\",\"name\":\"Lawson, M.\"},{\"family\":\"Simley\",\"given\":\"E.\",\"name\":\"Simley, E.\"},{\"family\":\"King\",\"given\":\"J.\",\"name\":\"King, J.\"},{\"family\":\"Astrain\",\"given\":\"D.\",\"name\":\"Astrain, D.\"},{\"family\":\"Iribas\",\"given\":\"M.\",\"name\":\"Iribas, M.\"},{\"family\":\"Bottasso\",\"given\":\"C. L.\",\"name\":\"Bottasso, C. L.\"},{\"family\":\"Meyers\",\"given\":\"J.\",\"name\":\"Meyers, J.\"},{\"family\":\"Raach\",\"given\":\"S.\",\"name\":\"Raach, S.\"},{\"family\":\"Kölle\",\"given\":\"K.\",\"name\":\"Kölle, K.\"},{\"family\":\"Giebel\",\"given\":\"G.\",\"name\":\"Giebel, G.\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2006.07598\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.48550/arxiv.2006.07598"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"."
     },
     {
       "key": "last_seen",

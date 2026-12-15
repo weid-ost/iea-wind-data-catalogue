@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Energiewerkstatt e.V.\",\"family\":\"Stökl\",\"given\":\"Alexander\",\"name\":\"Stökl, Alexander\"},{\"affiliation\":\"Meteotest AG\",\"family\":\"Koller\",\"given\":\"Sara\",\"name\":\"Koller, Sara\"},{\"affiliation\":\"Deutsche WindGuard Consulting GmbH\",\"family\":\"Cordes\",\"given\":\"Johannes\",\"name\":\"Cordes, Johannes\"},{\"affiliation\":\"Ramboll Deutschland GmbH\",\"family\":\"Grüning\",\"given\":\"Oliver\",\"name\":\"Grüning, Oliver\"},{\"affiliation\":\"Vaisala France\",\"name\":\"Black Andrew\"},{\"affiliation\":\"Green Power Investment\",\"family\":\"Yoshimura\",\"given\":\"Atsushi\",\"name\":\"Yoshimura, Atsushi\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.7598337\"},{\"basis\":\"direct\",\"label\":\"In a Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/records/7598338\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.7598337\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/7598338\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.7598337"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 32; in a Task 52 Zenodo community; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

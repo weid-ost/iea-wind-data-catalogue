@@ -2,7 +2,7 @@
   "fixture_id": "cr-03-proceedings",
   "fixture_kind": "source_namespace",
   "case": "Conference paper in Journal of Physics: Conference Series — series as container, volume/issue retained",
-  "note": "cr-03. NOTE a live-verified discrepancy with fixtures-catalogue.md: Crossref types JPCS papers as `journal-article`, not `proceedings-article` (verified 2026-08-31). The behaviour the catalogue asks for is unaffected: the container is the series title, and volume 1618 / issue 4 / page 042029 are retained — in source.extra, because the record format has no first-class field for them. See cr-03b for a genuine `proceedings-article`. Note also extra.iea_task_candidates: the title names Task 32 and Task 37 and the abstract names both again, but these stay CANDIDATES — Crossref does not state task membership, and a pure map() cannot check a task number against groups.yaml.",
+  "note": "cr-03. NOTE a live-verified discrepancy with fixtures-catalogue.md: Crossref types JPCS papers as `journal-article`, not `proceedings-article` (verified 2026-08-31). The behaviour the catalogue asks for is unaffected: the container is the series title, and volume 1618 / issue 4 / page 042029 are retained — in source.extra, because the record format has no first-class field for them. See cr-03b for a genuine `proceedings-article`. The title names Task 32 and Task 37, and map() matches neither: Crossref does not state Task membership, and the work's own title is read at materialise time by harvest.claims.named_tasks, which every source shares (#59).",
   "raw": "raw/cr-03-proceedings.json",
   "identity_key": "10.1088/1742-6596/1618/4/042029",
   "source_system": "crossref",
@@ -149,10 +149,6 @@
           "content-version": "vor",
           "intended-application": "similarity-checking"
         }
-      ],
-      "iea_task_candidates": [
-        "task-32",
-        "task-37"
       ]
     }
   },

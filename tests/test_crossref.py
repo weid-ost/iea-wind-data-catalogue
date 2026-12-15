@@ -363,13 +363,12 @@ class TestCr03Container:
         source = mapped("cr-03b-proceedings-article", payload=payload).source
         assert source.container == "AIAA Scitech 2021 Forum"
 
-    def test_task_numbers_named_in_the_text_stay_candidates(self) -> None:
-        """Crossref does not state task membership, and ``map()`` is pure, so
-        it cannot check a number against ``groups.yaml``. Emitting an
-        unregistered group would fail the CKAN gate for the whole run."""
+    def test_map_matches_no_task_name(self) -> None:
+        """Crossref does not state Task membership. The Tasks the title names
+        are read at materialise time, by the matcher every source shares (#59)."""
         source = mapped("cr-03-proceedings").source
         assert source.iea_task == []
-        assert source.extra["iea_task_candidates"] == ["task-32", "task-37"]
+        assert "iea_task_candidates" not in source.extra
 
 
 # ---------------------------------------------------------------------------

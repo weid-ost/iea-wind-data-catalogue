@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Kjeller Vindteknikk (Norway)\",\"family\":\"Bredesen\",\"given\":\"Rolv\",\"name\":\"Bredesen, Rolv\"},{\"family\":\"Cattin\",\"given\":\"René\",\"name\":\"Cattin, René\"},{\"family\":\"Clausen,\",\"given\":\"Niels-Erik\",\"name\":\"Clausen,, Niels-Erik\"},{\"family\":\"Davis\",\"given\":\"Neil\",\"name\":\"Davis, Neil\"},{\"family\":\"Jordaens\",\"given\":\"Pieter Jan\",\"name\":\"Jordaens, Pieter Jan\"},{\"family\":\"Khadiri-Yazami\",\"given\":\"Zouhair\",\"name\":\"Khadiri-Yazami, Zouhair\"},{\"family\":\"Klintström\",\"given\":\"Rebecka\",\"name\":\"Klintström, Rebecka\"},{\"family\":\"Krenn\",\"given\":\"Andreas\",\"name\":\"Krenn, Andreas\"},{\"family\":\"Lehtomäki\",\"given\":\"Ville\",\"name\":\"Lehtomäki, Ville\"},{\"family\":\"Ronsten\",\"given\":\"Göran\",\"name\":\"Ronsten, Göran\"},{\"family\":\"Wadham-Gagnon\",\"given\":\"Matthew\",\"name\":\"Wadham-Gagnon, Matthew\"},{\"family\":\"Wickman\",\"given\":\"Helena\",\"name\":\"Wickman, Helena\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind TCP\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.14179845\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.14179845"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind TCP\" and community:coldclimatewind, which is an IEA Wind attribution."
+      "value": "In the Task 54 Zenodo community; found by the DataCite search \"IEA Wind TCP\"."
     },
     {
       "key": "last_seen",

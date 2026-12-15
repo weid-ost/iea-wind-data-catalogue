@@ -13,6 +13,10 @@
       "value": "[{\"name\":\"Schlipf, David\"},{\"name\":\"Hille, Nikolai\"},{\"name\":\"Raach, Steffen\"},{\"name\":\"Scholbrock, Andrew\"},{\"name\":\"Simley, Eric\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.18419/opus-19150\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.18419/opus-19150\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.18419/opus-19150"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 32; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

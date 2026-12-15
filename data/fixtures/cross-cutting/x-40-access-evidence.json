@@ -42,6 +42,10 @@
         "value": "[{\"name\":\"Lindqvist, Maren\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 46\",\"provenance\":\"pattern\",\"task\":\"task-46\",\"url\":\"https://api.crossref.org/works/10.5072/journal.4000407\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5072/journal.4000407\"}]"
+      },
+      {
         "key": "doi",
         "value": "10.5072/journal.4000407"
       },
@@ -58,12 +62,16 @@
         "value": "doi"
       },
       {
+        "key": "iea_task",
+        "value": "[\"task-46\"]"
+      },
+      {
         "key": "inclusion_basis",
         "value": "direct"
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+        "value": "Its title names Task 46; found by the Crossref search iea-wind-task-by-title."
       },
       {
         "key": "last_seen",
@@ -130,7 +138,11 @@
         "value": "false"
       }
     ],
-    "groups": [],
+    "groups": [
+      {
+        "name": "task-46"
+      }
+    ],
     "license_id": "cc-by",
     "name": "doi-10-5072-journal-4000407",
     "notes": "",
@@ -158,6 +170,10 @@
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 46\",\"provenance\":\"pattern\",\"task\":\"task-46\",\"url\":\"https://api.crossref.org/works/10.5072/journal.4000407\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5072/journal.4000407\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/journal.4000407"
         },
@@ -174,12 +190,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-46\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+          "value": "Its title names Task 46; found by the Crossref search iea-wind-task-by-title."
         },
         {
           "key": "last_seen",
@@ -246,7 +266,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-46"
+        }
+      ],
       "license_id": "cc-by",
       "name": "doi-10-5072-journal-4000407",
       "notes": "",
@@ -273,6 +297,10 @@
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 25\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://api.crossref.org/works/10.5072/journal.4000408\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5072/journal.4000408\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/journal.4000408"
         },
@@ -289,12 +317,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-25\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+          "value": "Its title names Task 25; found by the Crossref search iea-wind-task-by-title."
         },
         {
           "key": "last_seen",
@@ -353,7 +385,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-25"
+        }
+      ],
       "license_id": "notspecified",
       "name": "doi-10-5072-journal-4000408",
       "notes": "",
@@ -380,6 +416,10 @@
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000403\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000403\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/repo.4000403"
         },
@@ -396,12 +436,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-52\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "Its title names Task 52; found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -468,7 +512,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-52"
+        }
+      ],
       "license_id": "cc-nc-nd",
       "name": "doi-10-5072-repo-4000403",
       "notes": "",
@@ -495,6 +543,10 @@
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000404\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000404\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/repo.4000404"
         },
@@ -511,12 +563,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-37\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "Its title names Task 37; found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -583,7 +639,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-37"
+        }
+      ],
       "license_id": "cc-by",
       "name": "doi-10-5072-repo-4000404",
       "notes": "",
@@ -610,6 +670,10 @@
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000405\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000405\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/repo.4000405"
         },
@@ -626,12 +690,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-36\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "Its title names Task 36; found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -698,7 +766,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-36"
+        }
+      ],
       "license_id": "cc-nc-nd",
       "name": "doi-10-5072-repo-4000405",
       "notes": "",
@@ -725,6 +797,10 @@
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 54\",\"provenance\":\"pattern\",\"task\":\"task-54\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/tib.4000402\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/tib.4000402\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/tib.4000402"
         },
@@ -741,12 +817,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-54\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "Its title names Task 54; found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -813,7 +893,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-54"
+        }
+      ],
       "license_id": "notspecified",
       "name": "doi-10-5072-tib-4000402",
       "notes": "",
@@ -840,6 +924,10 @@
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 44\",\"provenance\":\"pattern\",\"task\":\"task-44\",\"url\":\"https://api.crossref.org/works/10.5072/wes.4000406\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5072/wes.4000406\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/wes.4000406"
         },
@@ -856,12 +944,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-44\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+          "value": "Its title names Task 44; found by the Crossref search iea-wind-task-by-title."
         },
         {
           "key": "last_seen",
@@ -928,7 +1020,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-44"
+        }
+      ],
       "license_id": "cc-by",
       "name": "doi-10-5072-wes-4000406",
       "notes": "",
@@ -955,6 +1051,10 @@
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/zenodo.4000401\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/zenodo.4000401\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/zenodo.4000401"
         },
@@ -971,12 +1071,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-43\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\" and community:iea_wind_task_43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community; its title names Task 43; found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -1043,7 +1147,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-43"
+        }
+      ],
       "license_id": "cc-by",
       "name": "doi-10-5072-zenodo-4000401",
       "notes": "",
@@ -1064,6 +1172,10 @@
         {
           "key": "access_status",
           "value": "unknown"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 GitHub organisation IEA-Task-43\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://github.com/IEA-Task-43\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://github.com/IEA-Task-43/campaign-notebooks\"}]"
         },
         {
           "key": "first_seen",
@@ -1087,7 +1199,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through org:IEA-Task-43, which is an IEA Wind attribution."
+          "value": "In the Task 43 GitHub organisation IEA-Task-43; its title names Task 43."
         },
         {
           "key": "last_seen",
@@ -1173,6 +1285,10 @@
           "value": "open"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 GitHub organisation IEA-Task-43\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://github.com/IEA-Task-43\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://github.com/IEA-Task-43/wra-converter\"}]"
+        },
+        {
           "key": "first_seen",
           "value": "2026-12-01T06:09:00Z"
         },
@@ -1194,7 +1310,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through org:IEA-Task-43, which is an IEA Wind attribution."
+          "value": "In the Task 43 GitHub organisation IEA-Task-43; its title names Task 43."
         },
         {
           "key": "last_seen",

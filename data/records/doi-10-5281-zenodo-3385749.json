@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"DTU Wind Energy\",\"family\":\"Dykes\",\"given\":\"Katherine\",\"name\":\"Dykes, Katherine\",\"orcid\":\"0000-0002-5734-3122\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3385749\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3385749\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/3385750\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.3385749"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 37; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

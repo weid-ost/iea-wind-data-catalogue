@@ -27,6 +27,10 @@
         "value": "[{\"name\":\"Nowak, Piotr\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 65 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-65\",\"url\":\"https://iea-wind.org/task11/\"}]"
+      },
+      {
         "key": "first_seen",
         "value": "2026-08-24T03:11:07Z"
       },
@@ -40,7 +44,7 @@
       },
       {
         "key": "iea_task",
-        "value": "[\"task-65\"]"
+        "value": "[\"task-43\",\"task-65\"]"
       },
       {
         "key": "inclusion_basis",
@@ -48,7 +52,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+        "value": "On the Task 43 page at iea-wind.org; on the Task 65 page at iea-wind.org."
       },
       {
         "key": "last_seen",
@@ -105,6 +109,9 @@
     ],
     "groups": [
       {
+        "name": "task-43"
+      },
+      {
         "name": "task-65"
       }
     ],
@@ -135,6 +142,10 @@
           "value": "[{\"name\":\"Nowak, Piotr\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 65 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-65\",\"url\":\"https://iea-wind.org/task11/\"}]"
+        },
+        {
           "key": "first_seen",
           "value": "2026-08-24T03:11:07Z"
         },
@@ -148,7 +159,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-65\"]"
+          "value": "[\"task-43\",\"task-65\"]"
         },
         {
           "key": "inclusion_basis",
@@ -156,7 +167,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+          "value": "On the Task 43 page at iea-wind.org; on the Task 65 page at iea-wind.org."
         },
         {
           "key": "last_seen",
@@ -213,6 +224,9 @@
       ],
       "groups": [
         {
+          "name": "task-43"
+        },
+        {
           "name": "task-65"
         }
       ],
@@ -242,6 +256,10 @@
           "value": "[{\"name\":\"Nowak, Piotr\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 65 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-65\",\"url\":\"https://iea-wind.org/task11/\"}]"
+        },
+        {
           "key": "first_seen",
           "value": "2026-08-31T03:11:07Z"
         },
@@ -255,7 +273,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-65\"]"
+          "value": "[\"task-43\",\"task-65\"]"
         },
         {
           "key": "inclusion_basis",
@@ -263,7 +281,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+          "value": "On the Task 43 page at iea-wind.org; on the Task 65 page at iea-wind.org."
         },
         {
           "key": "last_seen",
@@ -319,6 +337,9 @@
         }
       ],
       "groups": [
+        {
+          "name": "task-43"
+        },
         {
           "name": "task-65"
         }
@@ -366,6 +387,10 @@
           "value": "[{\"name\":\"Nowak, Piotr\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 65 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-65\",\"url\":\"https://iea-wind.org/task11/\"}]"
+        },
+        {
           "key": "first_seen",
           "value": "2026-08-24T03:11:07Z"
         },
@@ -379,7 +404,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-65\"]"
+          "value": "[\"task-43\",\"task-65\"]"
         },
         {
           "key": "inclusion_basis",
@@ -387,7 +412,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+          "value": "On the Task 43 page at iea-wind.org; on the Task 65 page at iea-wind.org."
         },
         {
           "key": "last_seen",
@@ -444,6 +469,9 @@
       ],
       "groups": [
         {
+          "name": "task-43"
+        },
+        {
           "name": "task-65"
         }
       ],
@@ -473,6 +501,10 @@
           "value": "[{\"name\":\"Nowak, Piotr\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 65 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-65\",\"url\":\"https://iea-wind.org/task11/\"}]"
+        },
+        {
           "key": "first_seen",
           "value": "2026-08-31T03:11:07Z"
         },
@@ -486,7 +518,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-65\"]"
+          "value": "[\"task-43\",\"task-65\"]"
         },
         {
           "key": "inclusion_basis",
@@ -494,7 +526,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+          "value": "On the Task 43 page at iea-wind.org; on the Task 65 page at iea-wind.org."
         },
         {
           "key": "last_seen",
@@ -550,6 +582,9 @@
         }
       ],
       "groups": [
+        {
+          "name": "task-43"
+        },
         {
           "name": "task-65"
         }

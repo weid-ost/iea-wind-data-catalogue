@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"CENER\",\"name\":\"Javier Sanz Rodrigo\",\"orcid\":\"0000-0003-0291-6429\"},{\"affiliation\":\"KU-Leuven\",\"name\":\"Dries Allaerts\"},{\"affiliation\":\"BSC\",\"name\":\"Matias Avila\"},{\"affiliation\":\"BSC\",\"name\":\"Jordi Barcons\"},{\"affiliation\":\"DTU\",\"name\":\"Dalivor Cavar\"},{\"affiliation\":\"CENER\",\"name\":\"Roberto Aurelio Chávez Arroyo\"},{\"affiliation\":\"NREL\",\"name\":\"Matthiew Churchfield\"},{\"affiliation\":\"NCAR\",\"name\":\"Branko Kosovic\"},{\"affiliation\":\"CU-Boulder\",\"name\":\"Julie K Lundquist\"},{\"affiliation\":\"KU-Leuven\",\"name\":\"Johan Meyers\"},{\"affiliation\":\"NCAR\",\"name\":\"Domingo Muñoz Esparza\"},{\"affiliation\":\"FEUP-Porto\",\"name\":\"José M L M Palma\"},{\"affiliation\":\"CU-Boulder\",\"name\":\"Jessica M Tomaszewski\"},{\"affiliation\":\"DTU\",\"name\":\"Niels Troldborg\"},{\"affiliation\":\"DTU\",\"name\":\"Paul van der Laan\"},{\"affiliation\":\"FEUP-Porto\",\"name\":\"Carlos Veiga Rodrigues\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"}]"
+    },
+    {
       "key": "container",
       "value": "Wake Conference 2017"
     },
@@ -46,7 +50,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:wakebench, which is an IEA Wind attribution."
+      "value": "In the Task 31 Zenodo community."
     },
     {
       "key": "last_seen",

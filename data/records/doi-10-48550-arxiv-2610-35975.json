@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Wang\",\"given\":\"Zhen-Fan\",\"name\":\"Wang, Zhen-Fan\"},{\"family\":\"Zhang\",\"given\":\"Kai\",\"name\":\"Zhang, Kai\"},{\"family\":\"Du\",\"given\":\"Xianping\",\"name\":\"Du, Xianping\"},{\"family\":\"Han\",\"given\":\"Zhaolong\",\"name\":\"Han, Zhaolong\"},{\"family\":\"Zhou\",\"given\":\"Dai\",\"name\":\"Zhou, Dai\"},{\"family\":\"Bilgen\",\"given\":\"Onur\",\"name\":\"Bilgen, Onur\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2610.35975\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.48550/arxiv.2610.35975"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

@@ -310,6 +310,10 @@ def map(self, raw: RawObservation) -> MappedObservation:
   candidates to the reconciler.
 * Invent a value the source did not state. An absent licence is
   `notspecified` + `license_mapped: false`, never a guess.
+* Match Task names in free text. A Task a title, keyword or publisher names
+  is read at materialise time, for every source alike (§7, "Claims"). `map()`
+  states `iea_task` only where the source states membership: a Zenodo
+  community, a GitHub organisation, an iea-wind.org Task page.
 
 ### Failing
 
@@ -498,6 +502,10 @@ OSTI's searched full text, and is retired). A record whose only routes are
 retired keeps its page, is not listed unless a citation qualifies it, and its
 evidence names the retired route (fixture `x-29`).
 
+**Every route is a claim** (§7, "Claims"): it is shown to the reader in their
+words, with a link, and a route that names a Task (a community, an organisation,
+a Task page) is evidence for that Task.
+
 **A source with a rolling query window owes a route backfill.** If a record can
 fall out of every listing — OSTI's queries do exactly that — then a record
 harvested before routes existed can never recover one, and the scope rule cannot
@@ -664,7 +672,7 @@ mapped only in field *names*.
 | `keywords` | `list[str]` | **set-valued**; become CKAN tags via `tagify` |
 | `resources` | `list[dict]` | CKAN resource dicts. **Links, never mirrors** |
 | `related_identifiers` | `list[dict]` | **set-valued**; `{relation, identifier, identifier_type}` |
-| `iea_task` | `list[str]` | **set-valued**; group names, when the source states one |
+| `iea_task` | `list[str]` | **set-valued**; group names, when the source states membership (a community, an organisation, a Task page). Never matched from free text: that is §7's claims |
 | `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs, from `canonical_doi()` (§4): every one observed for it or declared by it (`HasVersion`) |
 | `withdrawn` | `bool` | |
 | `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in |
@@ -888,6 +896,7 @@ run in which nothing changed produces no diff in `data/records/`.
     { "key": "access_basis", "value": "Stated by Zenodo, the repository that holds the work." },
     { "key": "access_status", "value": "open" },                   // derived (§7, "Access")
     { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },       // its version DOIs (#52)
+    { "key": "claims", "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 49\",\"provenance\":\"curator\",\"task\":\"task-49\",\"url\":\"https://github.com/weid-ost/iea-wind-data-catalogue/blob/main/data/annotations/doi-10-5072-zenodo-1234566.yaml\"}]" },   // what places it (#59)
     { "key": "authors", "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Müller, Søren Ø.\",\"orcid\":\"0000-0002-1825-0097\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Okafor, Chidi\",\"orcid\":\"0000-0001-5109-3700\"}]" },
     { "key": "curator_notes", "value": "[{\"added_at\":\"2026-08-28T09:00:00Z\",\"field\":\"license_id\",\"note\":\"OST note: the licence stated at source appears incorrect; see the LICENCE file in the archive.\"}]" },
     { "key": "doi", "value": "10.5072/zenodo.1234566" },
@@ -905,7 +914,7 @@ run in which nothing changed produces no diff in `data/records/`.
     { "key": "resource_kind", "value": "dataset" },              // the coarse facet
     { "key": "resource_type", "value": "dataset" },              // the specific type (ADR-0040)
     { "key": "inclusion_basis", "value": "direct" },             // why it is here (ADR-0043)
-    { "key": "inclusion_evidence", "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution." },
+    { "key": "inclusion_evidence", "value": "In the Task 43 Zenodo community; a curator attributes it to Task 49." },
     { "key": "source_id", "value": "1234567" },
     { "key": "source_key", "value": "3" },
     { "key": "source_system", "value": "zenodo" },
@@ -984,6 +993,37 @@ saying which rung answered, naming the source and, for rung 4, the licence; for
 rung 5, what was looked at. The record page shows it under the value and in the
 availability badge's tooltip. Its terms ("repository", "DOI registry",
 "curator", "open licence") are defined in `vocabulary.yaml`. Fixture `x-40`.
+
+### Claims — what places the work (ADR-0043 §3 as amended, #59)
+
+`extras.claims` is a JSON list string, one entry per piece of evidence that
+places the work, derived at materialise time by `harvest/claims.py` from what
+the log already holds:
+
+| key | value |
+|---|---|
+| `label` | in the reader's words: "In the Task 43 Zenodo community", "On the Task 43 publications page", "Its keywords name Task 43", "Found by the DataCite search \"IEA Wind Task\"", "A curator attributes it to Task 49", "Cites 10.5281/zenodo.1" |
+| `url` | where to check it: the community, the organisation, the Task page that lists it, the record at its registry (DataCite Commons, `api.crossref.org/works/…`, `osti.gov/biblio/…`), the curator's annotation file, the cited record |
+| `task` | the Task it supports, when it supports one |
+| `provenance` | `api` (a source stated it: a community's membership, a search's match, a Task page's listing), `pattern` (the catalogue matched it in the work's own metadata), `curator` |
+| `basis` | the inclusion limb it counts towards: `direct`, `cites`, `cited-by`; or `none` for a generic or retired route |
+
+They come from: **each route** each source recorded (judged per source, so a
+retired route is a claim with basis `none`); **the work's own metadata**, every
+source's title, keywords and publisher read by `harvest.claims.named_tasks`,
+the one Task-name matcher (a bare "Task 25" in a title counts when the work's
+own metadata names IEA Wind); **a Task a source stated** with no route to
+explain it (a Zenodo record in a Task community found by a search gets that
+community); **annotations** (a curator's, and the reconciler's promotions
+written before #59); and **citations** to and from records the catalogue holds.
+A Task `groups.yaml` does not know is never a claim (scrape-02). Claims that
+support a Task come first; two with the same label and Task are one.
+
+`iea_task` and `groups` are the Tasks the claims support, so **every Task on a
+record has a claim**, and a test holds the shipped catalogue to it.
+`inclusion_basis` is the strongest limb any claim counts towards, and
+`inclusion_evidence` is those claims' labels as one sentence of clauses ("In the
+Task 43 Zenodo community; on the Task 43 publications page.").
 
 ### Provenance encoding — read this before rendering anything
 
@@ -1257,6 +1297,9 @@ Per-record rendering notes:
   or is embargoed.
 * `extras.source_urls` → "view at source" links, one per contributing system.
 * `extras.iea_task` → task chips; resolve display names from `groups.yaml`.
+* `extras.claims` → why the record is here, and why it is in each Task: each
+  claim's label, linked to its `url` (#60). Until then, "In the catalogue
+  because" shows `inclusion_evidence` and links the first claim behind it.
 * `extras.alias_dois` → the record's Version DOIs, under its DOI, once: in
   full up to ten, folded behind "Show all N" past that, searchable, and not
   repeated as `HasVersion` or `IsVersionOf` related identifiers (#52, fixture

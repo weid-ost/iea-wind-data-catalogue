@@ -28,6 +28,10 @@
         "value": "unknown"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 54 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-54\",\"url\":\"https://iea-wind.org/task54/\"}]"
+      },
+      {
         "key": "first_seen",
         "value": "2026-08-24T04:00:00Z"
       },
@@ -41,7 +45,7 @@
       },
       {
         "key": "iea_task",
-        "value": "[\"task-54\"]"
+        "value": "[\"task-43\",\"task-54\"]"
       },
       {
         "key": "inclusion_basis",
@@ -49,7 +53,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+        "value": "On the Task 43 page at iea-wind.org; on the Task 54 page at iea-wind.org."
       },
       {
         "key": "last_seen",
@@ -102,6 +106,9 @@
     ],
     "groups": [
       {
+        "name": "task-43"
+      },
+      {
         "name": "task-54"
       }
     ],
@@ -128,6 +135,10 @@
           "value": "unknown"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 54 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-54\",\"url\":\"https://iea-wind.org/task54/\"}]"
+        },
+        {
           "key": "first_seen",
           "value": "2026-08-24T04:00:00Z"
         },
@@ -141,7 +152,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-54\"]"
+          "value": "[\"task-43\",\"task-54\"]"
         },
         {
           "key": "inclusion_basis",
@@ -149,7 +160,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+          "value": "On the Task 43 page at iea-wind.org; on the Task 54 page at iea-wind.org."
         },
         {
           "key": "last_seen",
@@ -201,6 +212,9 @@
         }
       ],
       "groups": [
+        {
+          "name": "task-43"
+        },
         {
           "name": "task-54"
         }

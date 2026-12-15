@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"German Aerospace Center (Oberpfaffenhofen)\",\"family\":\"Englberger\",\"given\":\"Antonia\",\"name\":\"Englberger, Antonia\",\"orcid\":\"0000-0002-4584-2186\"},{\"affiliation\":\"Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)\",\"family\":\"Wildmann\",\"given\":\"Norman\",\"name\":\"Wildmann, Norman\",\"orcid\":\"0000-0001-9475-4206\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 57 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-57\",\"url\":\"https://zenodo.org/communities/jam\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23807316\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23807316\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.24933287\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.24933287\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.23807316"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:jam, which is an IEA Wind attribution."
+      "value": "In the Task 57 Zenodo community; its title names Task 57; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

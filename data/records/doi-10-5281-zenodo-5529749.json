@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"RWE Renewables\",\"name\":\"St. Pé, Alexandra\"},{\"affiliation\":\"UL\",\"name\":\"Weyer, Ellie\"},{\"affiliation\":\"RES\",\"name\":\"Campbell, Iain\"},{\"affiliation\":\"NRG Systems\",\"name\":\"Arntsen, Alexandra E.\"},{\"affiliation\":\"APEX\",\"name\":\"Kondabala, Nikhil\"},{\"affiliation\":\"APEX\",\"name\":\"Mibus, Marcel\"},{\"affiliation\":\"TransAlta\",\"name\":\"Coulombe-Pontbriand, Philippe\"},{\"affiliation\":\"Leosphere, a Vaisala Company\",\"name\":\"Black , Andrew H.\",\"orcid\":\"0000-0002-2319-4384\"},{\"affiliation\":\"Nordex\",\"name\":\"Parker, Zach\"},{\"affiliation\":\"Nergica\",\"name\":\"Swytink-Binnema, Nigel\",\"orcid\":\"0000-0002-2402-0060\"},{\"affiliation\":\"Nergica\",\"name\":\"Jolin, Nicolas\"},{\"affiliation\":\"NRG Systems\",\"name\":\"Goudeau, Barrett T.\"},{\"affiliation\":\"EMD\",\"name\":\"Meklenborg Miltersen Slot, René\"},{\"affiliation\":\"EMD\",\"name\":\"Svenningsen, Lasse\"},{\"affiliation\":\"NREL\",\"name\":\"Lee, Joseph C. Y.\"},{\"affiliation\":\"NREL\",\"name\":\"Debnath, Mithu\",\"orcid\":\"0000-0002-9446-4310\"},{\"affiliation\":\"ZX Lidars\",\"name\":\"Wylie, Scott\"},{\"affiliation\":\"GE\",\"name\":\"Apgar, Dale\"},{\"affiliation\":\"GE\",\"name\":\"Fric, Thomas\"},{\"affiliation\":\"GE\",\"name\":\"Michaud, Dan\"},{\"affiliation\":\"RES\",\"name\":\"Smith, Elizabeth\"},{\"affiliation\":\"Leosphere, a Vaisala Company\",\"name\":\"Mazoyer, Paul\"},{\"affiliation\":\"Avangrid\",\"name\":\"Tocco, Mackenzie\"},{\"affiliation\":\"IFPEN\",\"name\":\"Guillemin, Fabrice\"},{\"affiliation\":\"EDP\",\"name\":\"Teoh, Krystina\"},{\"affiliation\":\"RWE\",\"name\":\"Matthew Meyers\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.5529749"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:ieawindtask32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community."
     },
     {
       "key": "last_seen",

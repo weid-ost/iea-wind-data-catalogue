@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Letizia, Stefano\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Hamilton, Nicholas\",\"orcid\":\"0000-0003-3462-341X\"},{\"affiliation\":\"Ecole Polytechnique Federale de Lausanne\",\"name\":\"Brugger, Peter\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Bodini, Nicola\",\"orcid\":\"0000-0002-2550-9853\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Scholbrock, Andy\",\"orcid\":\"0000-0003-1241-6356\"},{\"affiliation\":\"Ecole Polytechnique Federale de Lausanne\",\"name\":\"Porte-Agel, Fernando\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Moriarty, Patrick\",\"orcid\":\"0000-0001-7122-5993\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17427988\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.66816/tp3003097"
     },
@@ -34,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:\"IEA Wind Task\", which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Found by the OSTI search \"IEA Wind Task\", which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",

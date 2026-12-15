@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Aalborg University\",\"family\":\"Jannie Sønderkær Nielsen\",\"name\":\"Jannie Sønderkær Nielsen\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Nikolay Dimitrov\",\"name\":\"Nikolay Dimitrov\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Ryan Clark\",\"name\":\"Ryan Clark\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Joshua Paquette\",\"name\":\"Joshua Paquette\"},{\"affiliation\":\"DNV GL\",\"family\":\"Alex Byrne\",\"name\":\"Alex Byrne\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.13222881"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+      "value": "On the Task 43 publications page."
     },
     {
       "key": "last_seen",

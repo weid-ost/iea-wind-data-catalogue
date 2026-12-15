@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\",\"orcid\":\"0000-0001-8052-0441\"},{\"family\":\"Lutz\",\"given\":\"Thorsten\",\"name\":\"Lutz, Thorsten\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
+    },
+    {
       "key": "container",
       "value": "Energy"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-47, which is an IEA Wind attribution."
+      "value": "On the Task 47 publications page."
     },
     {
       "key": "last_seen",

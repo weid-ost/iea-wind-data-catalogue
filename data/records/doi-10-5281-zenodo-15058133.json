@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Icetek\",\"family\":\"Roberge\",\"given\":\"Patrice\",\"name\":\"Roberge, Patrice\"},{\"affiliation\":\"Vattenfall (Sweden)\",\"family\":\"Petterson\",\"given\":\"Jennifer\",\"name\":\"Petterson, Jennifer\"},{\"family\":\"Rittinghaus\",\"given\":\"Claas\",\"name\":\"Rittinghaus, Claas\"},{\"affiliation\":\"Nergica\",\"family\":\"Godreau\",\"given\":\"Charles\",\"name\":\"Godreau, Charles\",\"orcid\":\"0000-0002-3889-878X\"},{\"affiliation\":\"Meteotest (Switzerland)\",\"family\":\"Froidevaux\",\"given\":\"Paul\",\"name\":\"Froidevaux, Paul\"},{\"affiliation\":\"Meteotest (Switzerland)\",\"family\":\"Gerber\",\"given\":\"Franziska\",\"name\":\"Gerber, Franziska\"},{\"affiliation\":\"Borealis Wind, Canada\",\"family\":\"Roeper\",\"given\":\"Daniela\",\"name\":\"Roeper, Daniela\"},{\"affiliation\":\"Wicetec, Finland\",\"family\":\"Wallenius\",\"given\":\"Tomas\",\"name\":\"Wallenius, Tomas\"},{\"affiliation\":\"Université Laval\",\"family\":\"Bégin-Drolet\",\"given\":\"André\",\"name\":\"Bégin-Drolet, André\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 54\",\"provenance\":\"pattern\",\"task\":\"task-54\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15058133\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15058133\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.15058133"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\" and community:coldclimatewind, which is an IEA Wind attribution."
+      "value": "In the Task 54 Zenodo community; its title names Task 54; found by the DataCite search creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\"."
     },
     {
       "key": "last_seen",

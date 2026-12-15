@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR) (Cologne, Germany); Technical University of Munich (Munich, Germany)\",\"family\":\"Faccioni\",\"given\":\"Matteo\",\"name\":\"Faccioni, Matteo\",\"orcid\":\"0009-0005-7959-1222\"},{\"family\":\"Kiehn\",\"given\":\"Daniel\",\"name\":\"Kiehn, Daniel\",\"orcid\":\"0000-0001-7383-0740\"},{\"family\":\"Vrancken\",\"given\":\"Patrick\",\"name\":\"Vrancken, Patrick\",\"orcid\":\"0000-0003-2364-5576\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"label\":\"Found by the Crossref search wind-energy-science-iea-wind, which no longer counts\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-2093-2026\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:wind-energy-science-iea-wind, which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Found by the Crossref search wind-energy-science-iea-wind, which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",

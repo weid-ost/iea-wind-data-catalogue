@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"family\":\"Deparday\",\"given\":\"Julien\",\"name\":\"Deparday, Julien\",\"orcid\":\"0000-0001-8040-546X\"},{\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"family\":\"Chatzi\",\"given\":\"Eleni\",\"name\":\"Chatzi, Eleni\",\"orcid\":\"0000-0002-6870-240X\"},{\"family\":\"Abdallah\",\"given\":\"Imad\",\"name\":\"Abdallah, Imad\",\"orcid\":\"0000-0001-8678-0965\"},{\"family\":\"Duthé\",\"given\":\"Gregory\",\"name\":\"Duthé, Gregory\"},{\"family\":\"Magno\",\"given\":\"Michele\",\"name\":\"Magno, Michele\"},{\"family\":\"Polonelli\",\"given\":\"Tommaso\",\"name\":\"Polonelli, Tommaso\"},{\"family\":\"Fischer\",\"given\":\"Raphael\",\"name\":\"Fischer, Raphael\"},{\"family\":\"Müller\",\"given\":\"Hanna\",\"name\":\"Müller, Hanna\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-47, which is an IEA Wind attribution."
+      "value": "On the Task 47 publications page."
     },
     {
       "key": "last_seen",

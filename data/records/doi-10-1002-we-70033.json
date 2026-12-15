@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"Department of Engineering University of Perugia  Perugia Italy\",\"family\":\"Khedr\",\"given\":\"Amr\",\"name\":\"Khedr, Amr\",\"orcid\":\"0000-0002-4417-3267\"},{\"affiliation\":\"Department of Engineering University of Perugia  Perugia Italy\",\"family\":\"Castellani\",\"given\":\"Francesco\",\"name\":\"Castellani, Francesco\",\"orcid\":\"0000-0002-4748-8256\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-41, which is an IEA Wind attribution."
+      "value": "On the Task 41 publications page."
     },
     {
       "key": "last_seen",

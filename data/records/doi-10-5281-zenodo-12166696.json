@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Delft University of Technology\",\"family\":\"Joshi\",\"given\":\"Rishikesh\",\"name\":\"Joshi, Rishikesh\",\"orcid\":\"0000-0003-1401-9127\"},{\"affiliation\":\"Polytechnic University of Milan\",\"family\":\"Trevisi\",\"given\":\"Filippo\",\"name\":\"Trevisi, Filippo\",\"orcid\":\"0000-0001-7356-9212\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind TCP\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.12166696\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/12166697\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.12166696"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind TCP\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search \"IEA Wind TCP\"."
     },
     {
       "key": "last_seen",

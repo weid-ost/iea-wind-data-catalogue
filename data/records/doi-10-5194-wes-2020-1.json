@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Schepers\",\"given\":\"Gerard\",\"name\":\"Schepers, Gerard\"},{\"family\":\"van Dorp\",\"given\":\"Pim\",\"name\":\"van Dorp, Pim\",\"orcid\":\"0000-0002-8723-2319\"},{\"family\":\"Verzijlbergh\",\"given\":\"Remco\",\"name\":\"Verzijlbergh, Remco\"},{\"family\":\"Baas\",\"given\":\"Peter\",\"name\":\"Baas, Peter\"},{\"family\":\"Jonker\",\"given\":\"Harmen\",\"name\":\"Jonker, Harmen\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 47 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5194/wes-2020-1"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-47, which is an IEA Wind attribution."
+      "value": "On the Task 47 page at iea-wind.org."
     },
     {
       "key": "last_seen",

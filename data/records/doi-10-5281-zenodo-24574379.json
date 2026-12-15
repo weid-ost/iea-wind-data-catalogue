@@ -17,6 +17,10 @@
       "value": "[{\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/24574380\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/2767/9/092034\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/2767/9/092034\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.24574379"
     },
@@ -33,12 +37,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-57\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 57; its keywords name Task 57; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",
@@ -109,7 +117,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-57"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-24574379",
   "notes": "A ready-to-use benchmark for wind farm wake models: the observations of one diurnal cycle at the King Plains wind farm, Oklahoma, on 24 August 2023 (a nocturnal low-level jet, a stable night and an unstable afternoon) as released to the 16 participating groups of the AWAKEN benchmark of IEA Wind TCP Task 57 (JAM), over three phases of progressively richer observations: turbine SCADA at 1 min, profiling and scanning lidar wind profiles, nacelle-lidar wake scans, sonic anemometers, thermodynamic profiles and air density, with the turbine layout of King Plains and Armadillo Flats and the terrain.\n\nThe observations are published as 52 netCDF files of the three phase archives of the benchmark inputs record: 10.5281/zenodo.15623845 (see Related works). This record holds machine readble sidecar metadata for those files in croissant.json (mlcroissant 1.0). Additionally this record supplies a derived awaken.derived.terrain.parquet file with processed terrain data.\n\nThe metdata file describes the three archives and every file used from them, each with its SHA-256, and the observation tables built from those files: every column with its type, its QUDT unit, its meaning, the netCDF variable it comes from, and for the lidar columns the IEA Wind Task 32 Wind Lidar Ontology concept. Every value is as released: variables renamed to one spelling, rows in time order, nothing averaged or converted. Inline it carries the reference tables (turbines, observation sites, participants, the 41 submission-phase records) and a source-files table: all 148 files of the archives (69 distinct), their netCDF headers, which table their values go to, and every correction applied.\n\nawaken.derived.terrain.parquet is derived from the original record and is not present in the original dataset. It contains the USGS terrain of the inputs, clipped to the benchmark domain and coarsened to 50 m.\n\nThe companion code builds each observation table from its own files on first use, fetched singly from the inputs record (9 MB for everything but the 1 s and 4 s lidar streams), checks each file against its SHA-256 here, and scores your own model against the observations with the metric definitions of the benchmark papers, on your own machine. The participants' model results are not available. Only the Participant 2 submission was reporduced using openly published setup files. \n\nCompanion code: https://github.com/WeDoWind/IEA-Wind-Task-57-awaken_benchmark",

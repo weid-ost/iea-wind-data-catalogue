@@ -17,6 +17,10 @@
       "value": "[{\"family\":\"Gräfe\",\"given\":\"Moritz\",\"name\":\"Gräfe, Moritz\",\"orcid\":\"0000-0002-8541-2324\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Pettas\",\"given\":\"Vasilis\",\"name\":\"Pettas, Vasilis\",\"orcid\":\"0000-0001-9985-9031\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Ioannou\",\"given\":\"Anastasia\",\"name\":\"Ioannou, Anastasia\",\"orcid\":\"0000-0002-0548-7220\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Shields\",\"given\":\"Matt\",\"name\":\"Shields, Matt\",\"orcid\":\"0000-0002-0698-3816\"},{\"affiliation\":\"University of Strathclyde\",\"family\":\"Kolios\",\"given\":\"Athanasios\",\"name\":\"Kolios, Athanasios\",\"orcid\":\"0000-0001-6711-641X\"},{\"family\":\"Dimitrov\",\"given\":\"Nikolay\",\"name\":\"Dimitrov, Nikolay\",\"orcid\":\"0000-0003-0980-1771\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.17641605\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.17641605\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.17641605"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names Task 49; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"GeoSphere Austria\",\"family\":\"Schicker\",\"given\":\"Irene\",\"name\":\"Schicker, Irene\",\"orcid\":\"0000-0001-6401-2412\"},{\"affiliation\":\"AustroControl Digital Services GmbH\",\"family\":\"Strauss\",\"given\":\"Lukas\",\"name\":\"Strauss, Lukas\",\"orcid\":\"0000-0001-8275-0806\"},{\"affiliation\":\"WEB Wind Energy GmbH\",\"family\":\"Mader\",\"given\":\"Florian\",\"name\":\"Mader, Florian\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 51 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-51\",\"url\":\"https://zenodo.org/communities/ieawindtask51_austria\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.17605818\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.17605818\"}]"
+    },
+    {
       "key": "container",
       "value": "IEA Wind TCP Task 51 \"Forecasting for the weather driven energy system\" - 2nd Austrian Workshop"
     },
@@ -46,7 +50,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask51_austria, which is an IEA Wind attribution."
+      "value": "In the Task 51 Zenodo community; its title names Task 51; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

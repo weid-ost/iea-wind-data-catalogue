@@ -25,6 +25,10 @@
         "value": "[{\"name\":\"Andersson, Karin\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 31\",\"provenance\":\"curator\",\"task\":\"task-31\",\"url\":\"https://github.com/weid-ost/iea-wind-data-catalogue/blob/main/data/annotations/doi-10-5281-zenodo-2000001.yaml\"}]"
+      },
+      {
         "key": "curator_notes",
         "value": "[{\"added_at\":\"2026-08-25T08:05:00Z\",\"field\":\"title\",\"note\":\"The first release omitted 'offshore'; corrected upstream on 2026-08-27.\"}]"
       },
@@ -46,7 +50,7 @@
       },
       {
         "key": "iea_task",
-        "value": "[\"task-31\"]"
+        "value": "[\"task-31\",\"task-43\"]"
       },
       {
         "key": "inclusion_basis",
@@ -54,7 +58,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+        "value": "In the Task 43 Zenodo community; a curator attributes it to Task 31."
       },
       {
         "key": "last_seen",
@@ -124,6 +128,9 @@
     "groups": [
       {
         "name": "task-31"
+      },
+      {
+        "name": "task-43"
       }
     ],
     "license_id": "cc-by",
@@ -160,6 +167,10 @@
           "value": "[{\"name\":\"Andersson, Karin\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 31\",\"provenance\":\"curator\",\"task\":\"task-31\",\"url\":\"https://github.com/weid-ost/iea-wind-data-catalogue/blob/main/data/annotations/doi-10-5281-zenodo-2000001.yaml\"}]"
+        },
+        {
           "key": "curator_notes",
           "value": "[{\"added_at\":\"2026-08-25T08:05:00Z\",\"field\":\"title\",\"note\":\"The first release omitted 'offshore'; corrected upstream on 2026-08-27.\"}]"
         },
@@ -181,7 +192,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-31\"]"
+          "value": "[\"task-31\",\"task-43\"]"
         },
         {
           "key": "inclusion_basis",
@@ -189,7 +200,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community; a curator attributes it to Task 31."
         },
         {
           "key": "last_seen",
@@ -259,6 +270,9 @@
       "groups": [
         {
           "name": "task-31"
+        },
+        {
+          "name": "task-43"
         }
       ],
       "license_id": "cc-by",

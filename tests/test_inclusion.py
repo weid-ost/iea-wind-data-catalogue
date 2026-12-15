@@ -159,7 +159,7 @@ class TestRetiredRoutes:
         basis, evidence = basis_with_retired(resolved, {"osti": {'query:"IEA Wind"'}})
         assert basis == "none"
         # The page that lists what is not included (#39) quotes this.
-        assert evidence.startswith('Found only through query:"IEA Wind", which the catalogue no longer counts')
+        assert evidence.startswith('Found by the OSTI search "IEA Wind", which no longer counts')
 
     def test_the_same_route_reported_by_a_source_that_still_runs_it_still_attributes(self) -> None:
         """DataCite and OSTI both ran "IEA Wind Task": DataCite's is a metadata
@@ -167,13 +167,13 @@ class TestRetiredRoutes:
         resolved = routed_by("a", osti=['query:"IEA Wind Task"'], datacite=['query:"IEA Wind Task"'])
         basis, evidence = basis_with_retired(resolved, {"osti": {'query:"IEA Wind Task"'}})
         assert basis == "direct"
-        assert 'query:"IEA Wind Task"' in evidence
+        assert evidence == 'Found by the DataCite search "IEA Wind Task".'
 
     def test_a_retired_route_beside_a_current_one_changes_nothing(self) -> None:
         resolved = routed_by("a", osti=['query:"IEA Wind"', "query:(title:...)"])
         basis, evidence = basis_with_retired(resolved, {"osti": {'query:"IEA Wind"'}})
         assert basis == "direct"
-        assert "query:(title:...)" in evidence and '"IEA Wind"' not in evidence
+        assert "(title:...)" in evidence and '"IEA Wind"' not in evidence
 
     def test_a_retired_route_still_leaves_citations_to_qualify_it(self) -> None:
         cited = record("10.5281/zenodo.1", routes=["community:iea_wind_task_43"],
@@ -194,13 +194,17 @@ class TestDirectAttribution:
         records = resolve_all(record("a", routes=["community:iea_wind_task_43"]))
         basis, evidence = basis_of(records, "a")
         assert basis == "direct"
-        assert "community:iea_wind_task_43" in evidence
+        assert evidence == "In the Task 43 Zenodo community."
 
     def test_a_task_attribution_is_enough(self) -> None:
-        records = resolve_all(record("a", tasks=["task-43"]))
-        basis, evidence = basis_of(records, "a")
+        """A Task a source states, reached by no route that names it: Zenodo
+        lists a record in the Task 43 community that a search found."""
+        found = record("a", routes=["topic:wind-energy"], tasks=["task-43"]).model_copy(update={
+            "systems": {"zenodo": {"source": {"iea_task": ["task-43"]}, "source_id": "1"}},
+        })
+        basis, evidence = basis_of(resolve_all(found), "a", {"topic:wind-energy"})
         assert basis == "direct"
-        assert "task-43" in evidence
+        assert evidence == "In the Task 43 Zenodo community."
 
     def test_a_generic_route_alone_is_not(self) -> None:
         records = resolve_all(record("a", routes=["topic:wind-energy"]))
@@ -214,8 +218,7 @@ class TestDirectAttribution:
         )
         basis, evidence = basis_of(records, "a", {"topic:wind-energy"})
         assert basis == "direct"
-        assert "org:IEAWindSystems" in evidence
-        assert "wind-energy" not in evidence
+        assert evidence == "In the Task 37 GitHub organisation IEAWindSystems."
 
 
 class TestCitationLimbs:

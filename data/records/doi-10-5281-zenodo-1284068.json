@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"EnBW Energie Baden-Württemberg AG\",\"family\":\"Reith\",\"given\":\"Sören\",\"name\":\"Reith, Sören\"},{\"affiliation\":\"EnBW Energie Baden-Württemberg AG\",\"family\":\"Kölbel\",\"given\":\"Thomas\",\"name\":\"Kölbel, Thomas\"},{\"affiliation\":\"EnBW Energie Baden-Württemberg AG\",\"family\":\"Schlagermann\",\"given\":\"Pascal\",\"name\":\"Schlagermann, Pascal\"},{\"affiliation\":\"University of Milan\",\"family\":\"Pellizzone\",\"given\":\"Anna\",\"name\":\"Pellizzone, Anna\"},{\"affiliation\":\"University of Siena\",\"family\":\"Allansdottir\",\"given\":\"Agnes\",\"name\":\"Allansdottir, Agnes\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.1284068\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/1284069\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.1284068"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

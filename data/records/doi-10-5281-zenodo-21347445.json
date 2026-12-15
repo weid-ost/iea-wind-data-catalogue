@@ -17,6 +17,10 @@
       "value": "[{\"family\":\"Kamidelivand\",\"given\":\"Mitra\",\"name\":\"Kamidelivand, Mitra\",\"orcid\":\"0000-0002-3888-1769\"},{\"family\":\"Yildirim\",\"given\":\"Bursa\",\"name\":\"Yildirim, Bursa\",\"orcid\":\"0000-0003-1204-9066\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its publisher names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.21347445\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.21347445\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.21347445"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its publisher names Task 49; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

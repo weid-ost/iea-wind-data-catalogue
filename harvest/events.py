@@ -667,6 +667,7 @@ def resolve(
     # Kept per system, so the record's union composes in precedence order and
     # names every system that named one, as any other union does (#54).
     alias_dois_by_system: dict[str, list[str]] = {}
+    task_annotations: list[dict[str, Any]] = []
 
     for event in log_events:
         # "Seen" means seen UPSTREAM. A scrape is an observation of the
@@ -710,6 +711,15 @@ def resolve(
                 withdrawn_by.pop(system, None)
 
         elif event.event_type == "annotated":
+            if event.local.get("iea_task"):
+                method = event.provenance.get("iea_task")
+                task_annotations.append(
+                    {
+                        "actor": event.actor or "",
+                        "iea_task": list(event.local["iea_task"]),
+                        "method": method.extraction_method if method else None,
+                    }
+                )
             for key, value in event.local.items():
                 if key in SET_VALUED_FIELDS:
                     local[key] = _union(local.get(key), value)
@@ -815,6 +825,11 @@ def resolve(
         event_count=len(log_events),
         discovered_via=discovered_via,
         routes_by_source=routes_by_source,
+        systems={
+            system: {"source": block["source"], "source_id": block["source_id"]}
+            for system, block in sorted(by_system.items())
+        },
+        task_annotations=task_annotations,
     )
 
 

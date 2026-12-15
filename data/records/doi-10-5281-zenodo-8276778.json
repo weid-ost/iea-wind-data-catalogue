@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"IDCORE\",\"name\":\"Russell, Andrew James\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.8276778"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:ieawindtask52, which is an IEA Wind attribution."
+      "value": "In the Task 52 Zenodo community."
     },
     {
       "key": "last_seen",

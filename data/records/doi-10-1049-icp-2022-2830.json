@@ -13,6 +13,10 @@
       "value": "[{\"name\":\"Giebel, Gregor\"},{\"name\":\"Draxl, Caroline\",\"orcid\":\"0000-0001-5532-6268\"},{\"name\":\"Frank, Helmut\"},{\"name\":\"Zack, John\"},{\"name\":\"Mohrlen, Corinna\"},{\"name\":\"Kariniotakis, George\"},{\"name\":\"Browell, Jethro\"},{\"name\":\"Bessa, Ricardo\"},{\"name\":\"Lenaghan, David\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://www.osti.gov/biblio/1995466\"},{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://www.osti.gov/biblio/1995466\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind Task\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/1995466\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.1049/icp.2022.2830"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Attributed to task-36 and task-51."
+      "value": "Its OSTI record names Task 36; its OSTI record names Task 51."
     },
     {
       "key": "last_seen",

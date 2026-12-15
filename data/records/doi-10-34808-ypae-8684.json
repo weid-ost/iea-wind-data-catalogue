@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Yuriy Marykovskiy\",\"orcid\":\"0000-0002-6570-6966\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.34808/ypae-8684"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-47, which is an IEA Wind attribution."
+      "value": "On the Task 47 publications page."
     },
     {
       "key": "last_seen",

@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Cornell University\",\"family\":\"Pryor\",\"given\":\"S.C.\",\"name\":\"Pryor, S.C.\",\"orcid\":\"0000-0003-4847-3440\"},{\"affiliation\":\"Cornell University\",\"family\":\"Barthelmie\",\"given\":\"R.J.\",\"name\":\"Barthelmie, R.J.\"},{\"affiliation\":\"Lancaster University\",\"family\":\"Campobasso\",\"given\":\"Sergio\",\"name\":\"Campobasso, Sergio\"},{\"affiliation\":\"DTU\",\"family\":\"Delwik\",\"given\":\"E.\",\"name\":\"Delwik, E.\"},{\"affiliation\":\"DTU\",\"family\":\"Hannisdottir\",\"given\":\"A.\",\"name\":\"Hannisdottir, A.\"},{\"affiliation\":\"DTU\",\"family\":\"Hasager\",\"given\":\"C.\",\"name\":\"Hasager, C.\"},{\"affiliation\":\"University of Bergen\",\"family\":\"Kral\",\"given\":\"S.T.\",\"name\":\"Kral, S.T.\"},{\"affiliation\":\"University of Bergen\",\"family\":\"Reuder\",\"given\":\"J.\",\"name\":\"Reuder, J.\"},{\"affiliation\":\"WEICan\",\"family\":\"Rodgers\",\"given\":\"M.\",\"name\":\"Rodgers, M.\"},{\"affiliation\":\"Orsted\",\"family\":\"Veraart\",\"given\":\"M.\",\"name\":\"Veraart, M.\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 46\",\"provenance\":\"pattern\",\"task\":\"task-46\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.7734764\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.7734764\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/7734765\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.7734764"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 46; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

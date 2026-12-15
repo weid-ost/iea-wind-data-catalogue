@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Delft University of Technology\",\"family\":\"Rishikesh Joshi\",\"name\":\"Rishikesh Joshi\",\"orcid\":\"0000-0003-1401-9127\"},{\"affiliation\":\"Politecnico di Milano\",\"family\":\"Filippo Trevisi\",\"name\":\"Filippo Trevisi\",\"orcid\":\"0000-0001-7356-9212\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its publisher names Task 48\",\"provenance\":\"pattern\",\"task\":\"task-48\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8114627\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.8114627\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/10959930\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.8114627"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its publisher names Task 48; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

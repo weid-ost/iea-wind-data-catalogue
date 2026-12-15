@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"University of Stuttgart, Institute of Aerodynamics and Gas Dynamics (IAG) Stuttgart Germany\",\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\",\"orcid\":\"0000-0001-8052-0441\"},{\"affiliation\":\"DNV Services UK, One Linear Park Bristol United Kingdom\",\"family\":\"Parkinson\",\"given\":\"Steven\",\"name\":\"Parkinson, Steven\"},{\"affiliation\":\"University of Stuttgart, Institute of Aerodynamics and Gas Dynamics (IAG) Stuttgart Germany\",\"family\":\"Lutz\",\"given\":\"Thorsten\",\"name\":\"Lutz, Thorsten\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
+    },
+    {
       "key": "container",
       "value": "IET Renewable Power Generation"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-47, which is an IEA Wind attribution."
+      "value": "On the Task 47 publications page."
     },
     {
       "key": "last_seen",

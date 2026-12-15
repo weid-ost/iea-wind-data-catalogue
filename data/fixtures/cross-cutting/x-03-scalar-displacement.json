@@ -25,6 +25,10 @@
         "value": "[{\"name\":\"Okafor, Chidi\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
+      },
+      {
         "key": "first_seen",
         "value": "2026-08-24T03:11:07Z"
       },
@@ -37,12 +41,16 @@
         "value": "source"
       },
       {
+        "key": "iea_task",
+        "value": "[\"task-43\"]"
+      },
+      {
         "key": "inclusion_basis",
         "value": "direct"
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+        "value": "In the Task 43 Zenodo community."
       },
       {
         "key": "last_seen",
@@ -109,7 +117,11 @@
         "value": "false"
       }
     ],
-    "groups": [],
+    "groups": [
+      {
+        "name": "task-43"
+      }
+    ],
     "license_id": "cc-by",
     "name": "zenodo-3000003",
     "notes": "",
@@ -137,6 +149,10 @@
           "value": "[{\"name\":\"Okafor, Chidi\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
+        },
+        {
           "key": "first_seen",
           "value": "2026-08-24T03:11:07Z"
         },
@@ -149,12 +165,16 @@
           "value": "source"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-43\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community."
         },
         {
           "key": "last_seen",
@@ -221,7 +241,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-43"
+        }
+      ],
       "license_id": "cc-by",
       "name": "zenodo-3000003",
       "notes": "",

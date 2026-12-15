@@ -27,6 +27,10 @@
         "value": "[{\"affiliation\":\"Institute of Invented Studies\",\"family\":\"Example\",\"given\":\"Ada\",\"name\":\"Example, Ada\"},{\"affiliation\":\"Placeholder Laboratory\",\"family\":\"Sample\",\"given\":\"Ben\",\"name\":\"Sample, Ben\"}]"
       },
       {
+        "key": "claims",
+        "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/zenodo.3500353\"}]"
+      },
+      {
         "key": "doi",
         "value": "10.5072/zenodo.3500353"
       },
@@ -52,7 +56,7 @@
       },
       {
         "key": "inclusion_evidence",
-        "value": "Found through task-page:task-43 and query:\"IEA Wind Task\", which is an IEA Wind attribution."
+        "value": "On the Task 43 page at iea-wind.org; its title names Task 43; found by the DataCite search \"IEA Wind Task\"."
       },
       {
         "key": "last_seen",
@@ -168,6 +172,10 @@
           "value": "[{\"affiliation\":\"Institute of Invented Studies\",\"family\":\"Example\",\"given\":\"Ada\",\"name\":\"Example, Ada\"},{\"affiliation\":\"Placeholder Laboratory\",\"family\":\"Sample\",\"given\":\"Ben\",\"name\":\"Sample, Ben\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/zenodo.3500353\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/zenodo.3500353"
         },
@@ -193,7 +201,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through task-page:task-43 and query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "On the Task 43 page at iea-wind.org; its title names Task 43; found by the DataCite search \"IEA Wind Task\"."
         },
         {
           "key": "last_seen",
@@ -308,6 +316,10 @@
           "value": "[{\"affiliation\":\"Institute of Invented Studies\",\"name\":\"Example, Ada\"}]"
         },
         {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/t49-publications/\"}]"
+        },
+        {
           "key": "doi",
           "value": "10.5072/zenodo.3500411"
         },
@@ -333,7 +345,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43 and task-page:task-49, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community; on the Task 49 page at iea-wind.org."
         },
         {
           "key": "last_seen",

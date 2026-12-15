@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"University of Stuttgart\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"affiliation\":\"Nergica\",\"family\":\"Jolin\",\"given\":\"Nicolas\",\"name\":\"Jolin, Nicolas\"},{\"affiliation\":\"Energiewerkstatt\",\"family\":\"Stoekl\",\"given\":\"Alexander\",\"name\":\"Stoekl, Alexander\"},{\"affiliation\":\"Vaisala\",\"family\":\"Mazoyer\",\"given\":\"Paul\",\"name\":\"Mazoyer, Paul\"},{\"affiliation\":\"Black & Veatch\",\"family\":\"Clive\",\"given\":\"Peter\",\"name\":\"Clive, Peter\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"label\":\"In the Task 32 GitHub organisation IEA-Wind-Task-32\",\"provenance\":\"api\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32/RP15-status-update\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32/RP15-status-update\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3862383\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.3862383"
     },
@@ -38,11 +42,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community; in the Task 32 GitHub organisation IEA-Wind-Task-32; its title names Task 32; its keywords name Task 32; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:06Z"
+      "value": "2026-09-08T15:32:00Z"
     },
     {
       "key": "license_mapped",
@@ -58,7 +62,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
     },
     {
       "key": "published_date",
@@ -82,27 +86,27 @@
     },
     {
       "key": "source_id",
-      "value": "3862384"
+      "value": "IEA-Wind-Task-32/RP15-status-update"
     },
     {
       "key": "source_key",
-      "value": "9@10.5281/zenodo.3862384~m3"
+      "value": "92c2e82ab4d1c1604024816d62eb41673dfa3c7e:1.0:630c7a935335679c~m2"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "github"
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\",\"zenodo\"]"
+      "value": "[\"datacite\",\"github\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/record/3862383"
+      "value": "https://github.com/IEA-Wind-Task-32/RP15-status-update"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/record/3862383\",\"https://zenodo.org/records/3862384\"]"
+      "value": "[\"https://github.com/IEA-Wind-Task-32/RP15-status-update\",\"https://zenodo.org/records/3862384\",\"https://zenodo.org/record/3862383\"]"
     },
     {
       "key": "withdrawn",
@@ -117,7 +121,7 @@
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-3862383",
   "notes": "Wind lidar are often used to supply the wind data needed for wind resource assessments. In this review by members of IEA Wind Task 32 we give our perspective on the current best practices when deploying vertically-profiling wind lidar for wind resource assessments in 2020. This review is particularly intended for use by new users who wish to understand the standards landscape for this use case. This document is also available through our GitHub repository at https://github.com/IEA-Wind-Task-32/RP15-status-update/releases/tag/1.0.",
-  "owner_org": "zenodo-community",
+  "owner_org": "iea-wind",
   "private": false,
   "resources": [
     {
@@ -128,6 +132,12 @@
   ],
   "state": "active",
   "tags": [
+    {
+      "name": "iea-wind"
+    },
+    {
+      "name": "iea-wind-task-32"
+    },
     {
       "name": "recommended-practices"
     },

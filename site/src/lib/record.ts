@@ -208,6 +208,26 @@ export const inclusionEvidenceOf = (pkg: CkanPackage): string | undefined =>
   extra(pkg, 'inclusion_evidence');
 
 /**
+ * One piece of evidence that places the work (ADR-0043 §3 as amended, #59): a
+ * route that found it, a Task its own metadata names, a curator's annotation or
+ * a citation, with the link a reader can open to check it. `basis` is the
+ * inclusion limb it counts towards, or `none`.
+ */
+export interface Claim {
+  label: string;
+  url?: string;
+  task?: string;
+  provenance: 'api' | 'pattern' | 'curator';
+  basis: 'direct' | 'cites' | 'cited-by' | 'none';
+}
+
+export const claimsOf = (pkg: CkanPackage): Claim[] => jsonExtra<Claim[]>(pkg, 'claims', []);
+
+/** The first claim behind the record's inclusion basis that a reader can open. */
+export const inclusionClaimOf = (pkg: CkanPackage): Claim | undefined =>
+  claimsOf(pkg).find((claim) => claim.basis === inclusionBasisOf(pkg) && claim.url);
+
+/**
  * Out of scope: it meets none of the three inclusion tests, so it is not
  * listed. It is **not** deleted — the page and the URL stay, and the decision
  * is re-made on every rebuild, so a repository that later gets cited by a Task

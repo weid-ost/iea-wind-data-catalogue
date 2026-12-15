@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"University of Leeds\",\"family\":\"Mackie\",\"given\":\"Colin\",\"name\":\"Mackie, Colin\",\"orcid\":\"0000-0002-8560-2427\"},{\"affiliation\":\"ECHT\",\"family\":\"Lobregt\",\"given\":\"Maarten\",\"name\":\"Lobregt, Maarten\"},{\"affiliation\":\"University of Leeds\",\"family\":\"Velenturf\",\"given\":\"Anne\",\"name\":\"Velenturf, Anne\",\"orcid\":\"0000-0003-2635-0546\"},{\"affiliation\":\"Vestas Wind Systems A/S\",\"family\":\"Vasudevan\",\"given\":\"Karthik\",\"name\":\"Vasudevan, Karthik\"},{\"affiliation\":\"Vattenfall\",\"family\":\"Frid\",\"given\":\"Gustav\",\"name\":\"Frid, Gustav\"},{\"affiliation\":\"Verband Deutscher Maschinen- und Anlagenbau\",\"family\":\"Najib\",\"given\":\"Haras\",\"name\":\"Najib, Haras\"},{\"affiliation\":\"National Composite Centre\",\"family\":\"Agirregomezkorta\",\"given\":\"Asier\",\"name\":\"Agirregomezkorta, Asier\"},{\"affiliation\":\"Engie - Laborelec\",\"family\":\"Barcelo Basanez\",\"given\":\"Areil\",\"name\":\"Barcelo Basanez, Areil\"},{\"family\":\"Monnaie\",\"given\":\"Frederic\",\"name\":\"Monnaie, Frederic\"},{\"affiliation\":\"DNV\",\"family\":\"Krüger\",\"given\":\"Bernhard\",\"name\":\"Krüger, Bernhard\"},{\"affiliation\":\"Vattenfall\",\"family\":\"Straarup Skygebjerg\",\"given\":\"Lene\",\"name\":\"Straarup Skygebjerg, Lene\"},{\"affiliation\":\"TPI Composites Germany GmbH\",\"family\":\"Spring\",\"given\":\"Philippe\",\"name\":\"Spring, Philippe\"},{\"affiliation\":\"Ørsted\",\"family\":\"Marchante Jiménez\",\"given\":\"Miriam\",\"name\":\"Marchante Jiménez, Miriam\"},{\"affiliation\":\"Ørsted\",\"family\":\"Travia\",\"given\":\"William Frederic\",\"name\":\"Travia, William Frederic\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Beauson\",\"given\":\"Justine\",\"name\":\"Beauson, Justine\",\"orcid\":\"0000-0003-3534-3516\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 45\",\"provenance\":\"pattern\",\"task\":\"task-45\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.11207873\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.11207873\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/11207874\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.11207873"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 45; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",

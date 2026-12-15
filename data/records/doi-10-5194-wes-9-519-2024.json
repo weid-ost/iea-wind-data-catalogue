@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Schliffke\",\"given\":\"Benyamin\",\"name\":\"Schliffke, Benyamin\"},{\"family\":\"Conan\",\"given\":\"Boris\",\"name\":\"Conan, Boris\",\"orcid\":\"0000-0001-8464-6551\"},{\"family\":\"Aubrun\",\"given\":\"Sandrine\",\"name\":\"Aubrun, Sandrine\",\"orcid\":\"0000-0002-0440-3005\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"label\":\"Found by the Crossref search wind-energy-science-iea-wind, which no longer counts\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.5194/wes-9-519-2024\"}]"
+    },
+    {
       "key": "container",
       "value": "Wind Energy Science"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:wind-energy-science-iea-wind, which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Found by the Crossref search wind-energy-science-iea-wind, which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",

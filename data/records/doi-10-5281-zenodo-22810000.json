@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"School of Engineering, Lancaster University, Lancaster, United Kingdom\",\"family\":\"Campobasso\",\"given\":\"M. Sergio\",\"name\":\"Campobasso, M. Sergio\"},{\"affiliation\":\"Department of Mechanical and Aerospace Engineering, Sapienza University of Rome, Rome, Italy\",\"family\":\"Castorrini\",\"given\":\"Alessio\",\"name\":\"Castorrini, Alessio\"},{\"affiliation\":\"National Renewable Energy Center (CENER), Sarriguren, Spain\",\"family\":\"Bretos\",\"given\":\"David\",\"name\":\"Bretos, David\"},{\"affiliation\":\"National Renewable Energy Center (CENER), Sarriguren, Spain\",\"family\":\"Mendez\",\"given\":\"Beatriz\",\"name\":\"Mendez, Beatriz\"},{\"affiliation\":\"Sandia National Laboratories, Albuquerque, New Mexico, United States\",\"family\":\"Maniaci\",\"given\":\"David C.\",\"name\":\"Maniaci, David C.\"},{\"affiliation\":\"Fraunhofer IWES, Oldenburg, Germany\",\"family\":\"Theron\",\"given\":\"Johannes N.\",\"name\":\"Theron, Johannes N.\"},{\"affiliation\":\"DTU Wind, Technical University of Denmark, Risø, Denmark\",\"family\":\"Meyer Forsting\",\"given\":\"Alexander\",\"name\":\"Meyer Forsting, Alexander\"},{\"affiliation\":\"DTU Wind, Technical University of Denmark, Risø, Denmark\",\"family\":\"Sørensen\",\"given\":\"Niels N.\",\"name\":\"Sørensen, Niels N.\"},{\"affiliation\":\"TNO, Wind Energy Technology, Petten, The Netherlands\",\"family\":\"Vimalakanthan\",\"given\":\"Kisorthman\",\"name\":\"Vimalakanthan, Kisorthman\"},{\"affiliation\":\"TNO, Wind Energy Technology, Petten, The Netherlands\",\"family\":\"Caboni\",\"given\":\"Marco\",\"name\":\"Caboni, Marco\"},{\"affiliation\":\"Nordex SE, Hamburg, Germany\",\"family\":\"Gutierrez\",\"given\":\"Ruben\",\"name\":\"Gutierrez, Ruben\"},{\"affiliation\":\"Nordex SE, Hamburg, Germany\",\"family\":\"Gorbachova\",\"given\":\"Yana\",\"name\":\"Gorbachova, Yana\"},{\"affiliation\":\"National Institute of Advanced Industrial Science and Technology (AIST), Fukushima, Japan\",\"family\":\"Aihara\",\"given\":\"Aya\",\"name\":\"Aihara, Aya\"},{\"affiliation\":\"Vestas Technology Centre Porto, Leça do Balio, Porto, Portugal\",\"family\":\"Grasso\",\"given\":\"Francesco\",\"name\":\"Grasso, Francesco\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 46\",\"provenance\":\"pattern\",\"task\":\"task-46\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22810000\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22810000\"},{\"basis\":\"none\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"url\":\"https://zenodo.org/records/22810001\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-11-4521-2026\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-11-4521-2026\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.22810000"
     },
@@ -33,12 +37,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-46\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 46; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",
@@ -109,7 +117,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-46"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-22810000",
   "notes": "This dataset contains the experimental and numerical data underlying the figures of the paper IEA Wind Task 46 Aerodynamic Benchmark: Computational Aerodynamics Approaches for Assessing Blade Airfoil and Wind Turbine Performance Reduction due to Leading Edge Degradation, published in Wind Energy Science",

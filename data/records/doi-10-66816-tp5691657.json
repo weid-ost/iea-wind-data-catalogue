@@ -13,6 +13,10 @@
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Wang, Lu\",\"orcid\":\"0000-0001-6739-8998\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Robertson, Amy\",\"orcid\":\"0000-0001-7448-4632\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Liao, Yingqian\"},{\"affiliation\":\"National Laboratory of the Rockies, Golden, CO (United States)\",\"name\":\"Jonkman, Jason\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"SINTEF\",\"name\":\"Berthelsen, Petter Andreas\"},{\"affiliation\":\"SINTEF\",\"name\":\"Abdelmoteleb, Serag-Eldin\"},{\"affiliation\":\"University of Central Florida\",\"name\":\"Das, Tuhin\"},{\"affiliation\":\"University of Central Florida\",\"name\":\"Sarker, Doyal\"},{\"affiliation\":\"University of Central Florida\",\"name\":\"Ngo, Tri\"},{\"affiliation\":\"Norwegian University of Science & Technology\",\"name\":\"Rohrer, Peter\"},{\"affiliation\":\"Norwegian University of Science & Technology\",\"name\":\"Ramachandran Nair Rajasree, Vishnu\"},{\"affiliation\":\"Norwegian University of Science & Technology\",\"name\":\"Bachynski-Polic, Erin\"},{\"affiliation\":\"PRINCIPIA Group\",\"name\":\"Clement, Constance\"},{\"affiliation\":\"PRINCIPIA Group\",\"name\":\"Le Cunff, Cedric\"},{\"affiliation\":\"Electricite de France\",\"name\":\"Vlachogiannis, Prokopios\"},{\"affiliation\":\"Electricite de France\",\"name\":\"Peyrard, Christophe\"},{\"affiliation\":\"University College Cork\",\"name\":\"Pham, Dam Thanh\"},{\"affiliation\":\"University College Cork\",\"name\":\"Leahy, Paul\"},{\"affiliation\":\"Bureau Veritas\",\"name\":\"Bouysses, Valerie\"},{\"affiliation\":\"Bureau Veritas\",\"name\":\"Brun, Cedric\"},{\"affiliation\":\"Shanghai Jiao Tong University\",\"name\":\"Cheng, Zhengshun\"},{\"affiliation\":\"Shanghai Jiao Tong University\",\"name\":\"Chen, Peng\"},{\"affiliation\":\"Shanghai Jiao Tong University\",\"name\":\"Hu, Zhirong\"},{\"affiliation\":\"Norwegian University of Science & Technology; Ocean University of China\",\"name\":\"Bai, Haozhe\"},{\"affiliation\":\"Ocean University of China\",\"name\":\"Xu, Kun\"},{\"affiliation\":\"Polytechnic University of Turin\",\"name\":\"Niosi, Francesco\"},{\"affiliation\":\"Polytechnic University of Turin\",\"name\":\"Dell'Edera, Oronzo\"},{\"affiliation\":\"Polytechnic University of Turin\",\"name\":\"Paduano, Bruno\"},{\"affiliation\":\"Polytechnic University of Turin\",\"name\":\"Bertozzi, Andrea\"},{\"affiliation\":\"Polytechnic University of Turin\",\"name\":\"Bracco, Giovanni\"},{\"affiliation\":\"University of Salerno; Uppsala University\",\"name\":\"Tagliafierro, Bonaventura\"},{\"affiliation\":\"Dalian University of Technology\",\"name\":\"Shi, Wei\"},{\"affiliation\":\"Dalian University of Technology\",\"name\":\"Fu, Yushun\"},{\"affiliation\":\"Dalian University of Technology\",\"name\":\"Abid, Ali\"},{\"affiliation\":\"University of Tokyo\",\"name\":\"Goncalves, Rodolfo\"},{\"affiliation\":\"Technical University of Berlin\",\"name\":\"Marten, David\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its OSTI record names Task 56\",\"provenance\":\"pattern\",\"task\":\"task-56\",\"url\":\"https://www.osti.gov/biblio/17429414\"},{\"basis\":\"none\",\"label\":\"Found by the OSTI search \\\"IEA Wind\\\", which no longer counts\",\"provenance\":\"api\",\"url\":\"https://www.osti.gov/biblio/17429414\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.66816/tp5691657"
     },
@@ -38,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Attributed to task-56."
+      "value": "Its OSTI record names Task 56."
     },
     {
       "key": "last_seen",

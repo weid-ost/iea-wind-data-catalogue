@@ -765,3 +765,10 @@ class ResolvedRecord(BaseModel):
     #: and a source can retire a route the other still runs, so the scope rule
     #: judges a retired route per source (``sources.yaml -> retired_routes``).
     routes_by_source: dict[str, list[str]] = Field(default_factory=dict)
+    #: Each system's latest account of the work, ``{system: {"source": …,
+    #: "source_id": …}}``: what the claims are read from, since a claim says
+    #: which system stated it and where to check it (ADR-0043 §3 as amended, #59).
+    systems: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    #: Every annotation that added a Task, ``{"actor", "iea_task", "method"}``,
+    #: in log order: a Task a curator or the reconciler added is a claim too.
+    task_annotations: list[dict[str, Any]] = Field(default_factory=list)

@@ -13,6 +13,10 @@
       "value": "[{\"family\":\"Giebel\",\"given\":\"G\",\"name\":\"Giebel, G\"},{\"family\":\"Cline\",\"given\":\"J\",\"name\":\"Cline, J\"},{\"family\":\"Frank\",\"given\":\"H\",\"name\":\"Frank, H\"},{\"family\":\"Shaw\",\"given\":\"W\",\"name\":\"Shaw, W\"},{\"family\":\"Pinson\",\"given\":\"P\",\"name\":\"Pinson, P\"},{\"family\":\"Hodge\",\"given\":\"B-M\",\"name\":\"Hodge, B-M\"},{\"family\":\"Kariniotakis\",\"given\":\"G\",\"name\":\"Kariniotakis, G\"},{\"family\":\"Madsen\",\"given\":\"J\",\"name\":\"Madsen, J\"},{\"family\":\"Möhrlen\",\"given\":\"C\",\"name\":\"Möhrlen, C\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 51 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-51\",\"url\":\"https://iea-wind.org/task51/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"},{\"basis\":\"direct\",\"label\":\"Found by the Crossref search iea-wind-task-by-title\",\"provenance\":\"api\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"}]"
+    },
+    {
       "key": "container",
       "value": "Journal of Physics: Conference Series"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title and task-page:task-51, which is an IEA Wind attribution."
+      "value": "On the Task 51 page at iea-wind.org; its title names Task 36; found by the Crossref search iea-wind-task-by-title."
     },
     {
       "key": "last_seen",

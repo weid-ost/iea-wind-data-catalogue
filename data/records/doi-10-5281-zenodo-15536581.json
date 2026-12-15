@@ -17,6 +17,10 @@
       "value": "[{\"affiliation\":\"Ostschweizer Fachhochschule OST\",\"family\":\"Hammer\",\"given\":\"Florian\",\"name\":\"Hammer, Florian\"},{\"affiliation\":\"Ostschweizer Fachhochschule OST\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\"},{\"affiliation\":\"von Karman Institute for Fluid Dynamics\",\"family\":\"Venkatraman\",\"given\":\"Kartik\",\"name\":\"Venkatraman, Kartik\"},{\"affiliation\":\"Wobben Research and Development GmbH\",\"family\":\"Remmler\",\"given\":\"Sebastian\",\"name\":\"Remmler, Sebastian\"},{\"affiliation\":\"UTD Wind\",\"family\":\"Bernardoni\",\"given\":\"Federico\",\"name\":\"Bernardoni, Federico\"},{\"family\":\"Diez Sanchez\",\"given\":\"Gustavo Adolfo\",\"name\":\"Diez Sanchez, Gustavo Adolfo\"},{\"family\":\"Schubiger\",\"given\":\"Alain\",\"name\":\"Schubiger, Alain\"},{\"affiliation\":\"Von Karman Institute for Fluid Dynamics\",\"family\":\"Hågbo\",\"given\":\"Trond-Ola\",\"name\":\"Hågbo, Trond-Ola\"},{\"affiliation\":\"Von Karman Institute for Fluid Dynamics\",\"family\":\"Buckingham\",\"given\":\"Sophia\",\"name\":\"Buckingham, Sophia\"},{\"affiliation\":\"University of Stavanger\",\"family\":\"Giljarhus\",\"given\":\"Knut Erik\",\"name\":\"Giljarhus, Knut Erik\"}]"
     },
     {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its DataCite record names Task 31\",\"provenance\":\"pattern\",\"task\":\"task-31\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15536581\"},{\"basis\":\"direct\",\"label\":\"Found by the DataCite search \\\"IEA Wind Task\\\"\",\"provenance\":\"api\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15536581\"}]"
+    },
+    {
       "key": "doi",
       "value": "10.5281/zenodo.15536581"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names Task 31; found by the DataCite search \"IEA Wind Task\"."
     },
     {
       "key": "last_seen",
