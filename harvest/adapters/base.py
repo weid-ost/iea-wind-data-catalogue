@@ -72,6 +72,7 @@ __all__ = [
     "available_adapters",
     "load_adapters",
     "payload_hash",
+    "is_unchanged",
     "run_adapter",
 ]
 
@@ -294,13 +295,24 @@ def available_adapters() -> dict[str, type[Adapter]]:
     return dict(ADAPTERS)
 
 
-def _new_routes(
-    identity_key: str, source_system: str, routes: list[str], events_dir: Path | None
+def is_unchanged(
+    identity_key: str,
+    source_system: str,
+    source_key: str,
+    routes: Iterable[str],
+    events_dir: Path | None,
 ) -> bool:
-    """Does this observation carry a route its source has not recorded for it yet?"""
-    if not routes:
+    """Would this observation write nothing? Its source key has not moved (ADR-0026),
+    and every route it carries is one its source has recorded for it (``x-30``).
+
+    :func:`run_adapter` asks it of every observation; an adapter that can tell
+    from 304s alone that a record is unchanged asks it before serving the
+    record from its memos instead of yielding it (#29, #67).
+    """
+    if has_changed(identity_key, source_system, source_key, events_dir):
         return False
-    return not set(map(str, routes)) <= recorded_routes(identity_key, source_system, events_dir)
+    routes = set(map(str, routes or []))
+    return not routes or routes <= recorded_routes(identity_key, source_system, events_dir)
 
 
 #: The harvester's own package, ``harvest/``: the code that reads the pages.
@@ -406,9 +418,9 @@ def run_adapter(
                 continue
 
             routes = mapped.discovered_via or raw.discovered_via
-            if not has_changed(
-                mapped.identity_key, mapped.source_system, mapped.source_key, events_dir
-            ) and not _new_routes(mapped.identity_key, mapped.source_system, routes, events_dir):
+            if is_unchanged(
+                mapped.identity_key, mapped.source_system, mapped.source_key, routes, events_dir
+            ):
                 result.skipped_unchanged += 1
                 continue  # ADR-0026: unchanged writes NO event
 

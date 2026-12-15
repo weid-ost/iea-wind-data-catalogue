@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import copy
+import hashlib
 import itertools
 import json
 from datetime import date, timedelta
@@ -696,7 +697,8 @@ def _serve(
     path: str | None = None,
     head_sha: str | None = None,
 ) -> None:
-    """The routes one repository answers on: itself, its README and its latest release.
+    """The routes one repository answers on: itself, its README, its release list and
+    its latest release.
 
     ``head_sha`` also serves its default-branch ref, which the adapter no
     longer asks for (#30): a test that serves it shows what the old one read.
@@ -707,6 +709,9 @@ def _serve(
         routes[f"{API}/repos/{name}"] = (200, repository, {})
     routes[f"{API}/repos/{full}/readme"] = (
         (200, envelope["readme"], {}) if envelope.get("readme") else (404, None, {})
+    )
+    routes[f"{API}/repos/{full}/releases?per_page=1"] = (
+        200, [envelope["latest_release"]] if envelope.get("latest_release") else [], {}
     )
     routes[f"{API}/repos/{full}/releases/latest"] = (
         (200, envelope["latest_release"], {}) if envelope.get("latest_release")
@@ -914,7 +919,11 @@ class TestHarvest:
     def test_a_listed_repository_costs_its_readme_and_its_release_and_nothing_else(
         self, events_dir: Path
     ) -> None:
-        """#30: the listing's object is the repository; no head ref is asked for."""
+        """#30: the listing's object is the repository; no head ref is asked for.
+
+        #67: the release list is asked first, because it answers a repository
+        with no release with an ETag, and ``/releases/latest`` with a 404.
+        """
         fixture = fixture_by_id("gh-01-canonical")
         payload = raw_payload(fixture)
         full = payload["repository"]["full_name"]
@@ -924,8 +933,21 @@ class TestHarvest:
         assert client.calls == [
             org_listing_url(),
             f"{API}/repos/{full}/readme",
+            f"{API}/repos/{full}/releases?per_page=1",
             f"{API}/repos/{full}/releases/latest",
         ]
+
+    def test_a_repository_with_no_release_is_not_asked_for_its_latest(
+        self, events_dir: Path
+    ) -> None:
+        """#67: an empty release list is the answer; ``/releases/latest`` would be a 404."""
+        envelope = copy.deepcopy(raw_payload(fixture_by_id("gh-01-canonical")))
+        envelope["latest_release"] = None
+        full = envelope["repository"]["full_name"]
+        client = _fake_github({full: envelope})
+        [found] = list(_github_adapter(client, events_dir).harvest())
+        assert found.payload["latest_release"] is None
+        assert f"{API}/repos/{full}/releases/latest" not in client.calls
 
     def test_a_fork_costs_no_request_of_its_own(self, events_dir: Path) -> None:
         fork = fixture_by_id("gh-04-fork")
@@ -1558,3 +1580,207 @@ class TestTheRenamedOrg:
                                   events_dir, orgs=[config.load_sources()["github"]["orgs"][1]])
         observations = list(adapter.harvest())
         assert [raw.payload["_resolved"]["iea_task"] for raw in observations] == [["task-66"]]
+
+
+# ---------------------------------------------------------------------------
+# x-39: READMEs and releases asked conditionally (#67)
+# ---------------------------------------------------------------------------
+
+
+class _ConditionalGitHub:
+    """api.github.com behind ``httpx.HTTPTransport``, with GitHub's validators.
+
+    Every 200 carries a strong ``ETag`` of its body, and ``If-None-Match`` with
+    it gets a 304; a 404 carries none, as on the live API (2026-12-15).
+    ``X-RateLimit-Remaining`` falls by one for every answer except a 304,
+    which an authenticated request is not charged for. ``routes`` maps a URL
+    to its body, and a URL it does not hold answers 404.
+    """
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch, routes: dict[str, Any]) -> None:
+        self.routes = routes
+        self.counted: list[str] = []
+        self.not_modified: list[str] = []
+        server = self
+
+        def handle_request(transport: httpx.HTTPTransport, request: httpx.Request) -> httpx.Response:
+            return server.answer(request)
+
+        monkeypatch.setattr(httpx.HTTPTransport, "handle_request", handle_request)
+
+    def answer(self, request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404, request=request)
+        body = self.routes.get(url)
+        if body is not None:
+            content = json.dumps(body, sort_keys=True).encode()
+            etag = f'"{hashlib.sha256(content).hexdigest()}"'
+            if request.headers.get("if-none-match") == etag:
+                self.not_modified.append(url)
+                return httpx.Response(304, headers={"ETag": etag, **self.allowance()},
+                                      request=request)
+        self.counted.append(url)
+        if body is None:
+            return httpx.Response(404, headers=self.allowance(), request=request)
+        return httpx.Response(200, headers={"ETag": etag, "Content-Type": "application/json",
+                                            **self.allowance()},
+                              content=content, request=request)
+
+    def allowance(self) -> dict[str, str]:
+        return {"X-RateLimit-Resource": "core", "X-RateLimit-Limit": "5000",
+                "X-RateLimit-Remaining": str(5000 - len(self.counted)),
+                "X-RateLimit-Reset": "1797000000"}
+
+    def serve(self, envelope: dict, listing: list | None = None) -> None:
+        """One repository's README, release list and latest release; ``listing`` lists it."""
+        full = envelope["repository"]["full_name"]
+        release = envelope.get("latest_release")
+        self.routes[f"{API}/repos/{full}/readme"] = envelope.get("readme")
+        self.routes[f"{API}/repos/{full}/releases?per_page=1"] = [release] if release else []
+        self.routes[f"{API}/repos/{full}/releases/latest"] = release
+        if listing is not None:
+            listing.append(envelope["repository"])
+
+
+def _comparable_events(events: Path) -> list[dict]:
+    """Every event in ``events``, without the time it was observed at."""
+    found = []
+    for path in sorted(events.glob("*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            event = json.loads(line)
+            event.pop("observed_at", None)
+            found.append(event)
+    return found
+
+
+class TestConditionalReads:
+    """x-39: an unchanged repository costs only 304s, and writes what a full read writes."""
+
+    CONFIG = {"enabled": True, "tier": 1, "api": API, "min_request_interval_seconds": 0.001,
+              "orgs": [{"login": "IEA-Task-43", "iea_task": ["task-43"]}],
+              "topics": ["iea-wind"], "exclude_forks": True, "min_content_bytes": 2048}
+
+    def world(self, monkeypatch: pytest.MonkeyPatch) -> tuple[_ConditionalGitHub, dict, list]:
+        """An org listing four repositories, and a topic listing a fifth.
+
+        gh-01 and gh-02 (whose badge resolves) have releases; gh-06 has none;
+        one has a description and no README. gh-05 only the topic lists.
+        """
+        org: list = []
+        server = _ConditionalGitHub(monkeypatch, {org_listing_url(): org})
+        envelopes = {fixture: copy.deepcopy(raw_payload(fixture_by_id(fixture)))
+                     for fixture in ("gh-01-canonical", "gh-02-zenodo-badge", "gh-06-no-license",
+                                     "gh-05-archived")}
+        for name in ("gh-01-canonical", "gh-02-zenodo-badge", "gh-06-no-license"):
+            server.serve(envelopes[name], org)
+        org.append(_listed(1, owner="IEA-Task-43"))
+        server.routes[f"{API}/repos/IEA-Task-43/repo-1/releases?per_page=1"] = []
+        topic: list = []
+        server.serve(envelopes["gh-05-archived"], topic)
+        server.routes[topic_search_url("iea-wind")] = {
+            "total_count": 1, "incomplete_results": False, "items": topic
+        }
+        return server, envelopes, org
+
+    def run(self, events: Path, states: dict | None, registry: Any):
+        adapter = GitHubAdapter(config=SourceConfig.from_mapping("github", self.CONFIG),
+                                doi_client=registry, events_directory=events)
+        return run_adapter(adapter, max_changes=50, events_dir=events, fetch_states=states)
+
+    def test_a_second_run_costs_only_its_listing_and_the_404s(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
+    ) -> None:
+        server, _, _ = self.world(monkeypatch)
+        registry = _zenodo_registry(fake_client)
+        events, states = tmp_path / "events", {}
+        first = self.run(events, states, registry)
+        written = _comparable_events(events)
+        resolved = len(registry.calls)
+        server.counted.clear()
+        second = self.run(events, states, registry)
+
+        assert (first.changed, first.not_modified) == (5, 0)
+        assert (second.seen, second.changed, second.skipped_unchanged, second.not_modified) == (
+            5, 0, 5, 4
+        )
+        # The listing, and the README that is not there: a 404 has no validator.
+        # The search is not counted against the core allowance on GitHub.
+        assert [url for url in server.counted if "/search/" not in url] == [
+            org_listing_url(), f"{API}/repos/IEA-Task-43/repo-1/readme"
+        ]
+        assert not any(url.endswith("/releases/latest") for url in server.not_modified)
+        assert len(registry.calls) == resolved  # an unchanged README's badge is not resolved again
+        assert _comparable_events(events) == written
+
+    def test_a_run_served_from_memos_writes_the_same_events_as_one_without_them(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
+    ) -> None:
+        """The Done-when of #67: memos change what is asked, never what is written."""
+        server, envelopes, org = self.world(monkeypatch)
+        registry = _zenodo_registry(fake_client)
+        served, full = tmp_path / "served" / "events", tmp_path / "full" / "events"
+        states: dict = {}
+        self.run(served, states, registry)
+        self.run(full, None, registry)
+        assert _comparable_events(served) == _comparable_events(full)
+
+        # A week later: a description edited (its README and releases answer 304),
+        # a new release, a README rewritten, and gh-05 listed by the org as well,
+        # a route this source has not recorded for it (x-30).
+        org[0]["description"] = "The WRA data model, edited."
+        moved = envelopes["gh-02-zenodo-badge"]
+        moved["latest_release"] = {**moved["latest_release"], "id": 1, "tag_name": "v9.0.0",
+                                   "published_at": "2026-12-14T00:00:00Z"}
+        server.serve(moved)
+        rewritten = envelopes["gh-06-no-license"]
+        rewritten["readme"] = {**rewritten["readme"], "sha": "f" * 40,
+                               "content": base64.b64encode(b"# Rewritten").decode()}
+        server.serve(rewritten)
+        org.append(envelopes["gh-05-archived"]["repository"])
+
+        server.counted.clear()
+        with_memos = self.run(served, states, registry)
+        counted_with_memos = len(server.counted)
+        server.counted.clear()
+        without = self.run(full, None, registry)
+
+        assert (with_memos.changed, without.changed) == (4, 4)
+        assert with_memos.not_modified == 0  # the one unchanged repository has no README
+        assert counted_with_memos < len(server.counted)
+        assert _comparable_events(served) == _comparable_events(full)
+        assert [event.discovered_via for event in read_events(
+            fixture_by_id("gh-05-archived")["identity_key"], served
+        )] == [["topic:iea-wind"], ["org:IEA-Task-43"]]
+
+    def test_a_release_list_that_moved_only_in_its_counts_asks_nothing_more(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
+    ) -> None:
+        """A download count is in the list's body, so it moves the ETag, not the latest release."""
+        server, envelopes, _ = self.world(monkeypatch)
+        registry = _zenodo_registry(fake_client)
+        events, states = tmp_path / "events", {}
+        self.run(events, states, registry)
+        full = envelopes["gh-01-canonical"]["repository"]["full_name"]
+        listed = copy.deepcopy(server.routes[f"{API}/repos/{full}/releases?per_page=1"])
+        listed[0]["assets"] = [{"name": "model.zip", "download_count": 1234}]
+        server.routes[f"{API}/repos/{full}/releases?per_page=1"] = listed
+        server.counted.clear()
+        second = self.run(events, states, registry)
+
+        assert f"{API}/repos/{full}/releases?per_page=1" in server.counted
+        assert f"{API}/repos/{full}/releases/latest" not in server.counted
+        assert (second.changed, second.not_modified) == (0, 3)
+
+    def test_a_readme_whose_badge_did_not_resolve_is_read_again(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
+    ) -> None:
+        """The registry may have been down: the badge is tried again, so its README is not kept."""
+        server, envelopes, _ = self.world(monkeypatch)
+        events, states = tmp_path / "events", {}
+        self.run(events, states, _NoDois())
+        server.counted.clear()
+        self.run(events, states, _NoDois())
+        full = envelopes["gh-02-zenodo-badge"]["repository"]["full_name"]
+        assert f"{API}/repos/{full}/readme" in server.counted
+        assert f"{API}/repos/{full}/releases?per_page=1" not in server.counted

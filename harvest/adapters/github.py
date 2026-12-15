@@ -158,10 +158,17 @@ from urllib.parse import urlsplit
 
 import harvest.http as http_module
 from harvest import config as _config
-from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
+from harvest.adapters.base import (
+    Adapter,
+    SourceUnreachable,
+    is_unchanged,
+    payload_hash,
+    register,
+    stamp,
+)
 from harvest.describe import BADGE_RELATION
 from harvest.doi import DoiDropLog, extract_dois, normalise_doi, resolve_or_drop
-from harvest.http import HarvestClient, build_client
+from harvest.http import FetchResult, HarvestClient, build_client
 from harvest.identity import canonical_doi, identity_key
 from harvest.licenses import map_license
 from harvest.models import (
@@ -378,7 +385,9 @@ def exclusion_reason(
     reason = listing_exclusion(repository, exclude_forks, min_content_bytes)
     if reason is not None:
         return reason
-    if not (repository.get("description") or "").strip() and not readme_text(payload):
+    # A README served from its memo (#67) has no content, and says whether it had text.
+    has_readme = bool(readme_text(payload)) or bool((payload.get("readme") or {}).get("has_text"))
+    if not (repository.get("description") or "").strip() and not has_readme:
         return "no description and no README"
     return None
 
@@ -415,6 +424,66 @@ def known_repository_paths(events_directory: Path | None = None) -> dict[str, st
                 continue
             paths.setdefault(str(repo_id), str(source_id))  # first-seen wins
     return paths
+
+
+def _parsed(result: FetchResult) -> Any:
+    try:
+        return result.json()
+    except Exception as exc:
+        raise SourceUnreachable(f"unparseable response from {result.url}: {exc}") from exc
+
+
+# -- memos: what stands in for a body when GitHub answers 304 (#67) ----------
+#
+# The fetch state is committed every week, so a memo holds only what the key
+# and ``map()`` read, and the ``_resolved`` block the badge became.
+
+
+def readme_memo(readme: dict[str, Any], badge: dict[str, Any]) -> dict[str, Any]:
+    """What a README's 304 is served from: its blob SHA, whether it has any
+    text (a repository with neither a description nor a README is excluded),
+    and what its badge resolved to (``gh-02``), so a README that has not
+    changed is not resolved again."""
+    return {
+        "sha": readme.get("sha"),
+        "has_text": bool(readme_text({"readme": readme})),
+        "badge": badge,
+    }
+
+
+def _is_readme_memo(memo: Any) -> bool:
+    return (
+        isinstance(memo, dict)
+        and isinstance(memo.get("sha"), (str, type(None)))
+        and isinstance(memo.get("has_text"), bool)
+        and isinstance(memo.get("badge"), dict)
+        and isinstance(memo["badge"].get("dropped_dois"), list)
+    )
+
+
+def release_summary(release: dict[str, Any] | None) -> dict[str, Any] | None:
+    """What the record shows of the latest release: its tag, its date and its page."""
+    if not release:
+        return None
+    return {key: release.get(key) for key in ("tag_name", "published_at", "html_url")}
+
+
+def _newest_marker(releases: Any) -> list[Any] | None:
+    """The newest release the release list gives, as far as which one is latest
+    turns on: a release published, deleted, retagged or taken out of
+    pre-release moves it; a download count or a reaction does not."""
+    if not isinstance(releases, list) or not releases or not isinstance(releases[0], dict):
+        return None
+    newest = releases[0]
+    return [newest.get(key) for key in ("id", "tag_name", "draft", "prerelease", "published_at")]
+
+
+def _is_release_memo(memo: Any) -> bool:
+    return (
+        isinstance(memo, dict)
+        and isinstance(memo.get("newest"), (list, type(None)))
+        and isinstance(memo.get("latest"), (dict, type(None)))
+    )
 
 
 class _Candidate(NamedTuple):
@@ -482,7 +551,8 @@ class GitHubAdapter(Adapter):
             return self.client
         if self._owned_client is None:
             self._owned_client = HarvestClient(
-                min_interval=float(self.config.get("min_request_interval_seconds", 0.2) or 0.2)
+                min_interval=float(self.config.get("min_request_interval_seconds", 0.2) or 0.2),
+                fetch_state=self.fetch_state,
             )
         return self._owned_client
 
@@ -558,15 +628,46 @@ class GitHubAdapter(Adapter):
         return pace is not None and pace.spent >= pace.budget
 
     def _request(self, url: str) -> Any:
-        """One GitHub GET: the parsed body, or ``None`` for a 404.
+        """One unconditional GitHub GET: the parsed body, or ``None`` for a 404."""
+        result = self._get(url, conditional=False)
+        return None if result.status_code == 404 else _parsed(result)
 
-        A limit — the rate limit's reserve, a primary or secondary rate-limit
-        refusal, the host's spent time — raises :class:`ReadLimitReached`.
-        Anything else that is not an answer raises :class:`SourceUnreachable`.
+    def _conditional(
+        self, url: str, servable: Callable[[Any], bool]
+    ) -> tuple[FetchResult | None, Any, Any]:
+        """A GET asked with the validator the last committed run kept (#67).
+
+        ``(result, body, memo)``: on a 304, ``memo`` is what was kept with the
+        validator and stands in for the body, which is ``None``. On a 200,
+        ``body`` is the parsed answer and ``memo`` is ``None``. On a 404 all
+        three are ``None``: a 404 carries no validator, so there is nothing to
+        keep. A 304 whose memo is not one ``servable`` recognises is asked
+        again in full.
+        """
+        result = self._get(url)
+        if result.status_code == 304:
+            if servable(result.memo):
+                return result, None, result.memo
+            result = self._get(url, conditional=False)
+        if result.status_code == 404:
+            return None, None, None
+        return result, _parsed(result), None
+
+    def _get(self, url: str, conditional: bool = True) -> FetchResult:
+        """One GitHub GET that answered 200, 404, or 304 to a conditional request.
+
+        Conditional only for a URL the source's fetch state kept (#29), and
+        never when ``conditional`` is false. A limit — the rate limit's
+        reserve, a primary or secondary rate-limit refusal, the host's spent
+        time — raises :class:`ReadLimitReached`. Anything else that is not an
+        answer raises :class:`SourceUnreachable`.
         """
         resource = "search" if "/search/" in url else "core"
         self._check_allowance(resource)
-        result = self._http().get(url, headers=self._headers())
+        if conditional:
+            result = self._http().get(url, headers=self._headers())
+        else:
+            result = self._http().get(url, conditional=False, headers=self._headers())
         headers = {str(k).lower(): v for k, v in (result.headers or {}).items()}
         self._note_allowance(headers)
         status = result.status_code
@@ -589,14 +690,14 @@ class GitHubAdapter(Adapter):
                 )
             raise SourceUnreachable(f"HTTP {status} from {url}")
         if status == 404:
-            return None
-        # Nothing is asked conditionally, so a 304 has no body to stand for.
+            return result
+        # A 304 stands for a body only when it answers a conditional request:
+        # then the caller has the memo kept with the validator.
+        if status == 304 and conditional and result.ok:
+            return result
         if status != 200 or not result.ok:
             raise SourceUnreachable(result.error or f"HTTP {status} from {url}")
-        try:
-            return result.json()
-        except Exception as exc:
-            raise SourceUnreachable(f"unparseable response from {url}: {exc}") from exc
+        return result
 
     def _former_org_tasks(self) -> dict[str, list[str]]:
         """``{former login (lower case): its Tasks}``, from each org's ``renamed_from``.
@@ -806,13 +907,16 @@ class GitHubAdapter(Adapter):
         read, stop = 0, None
         for candidate in order:
             try:
-                observation = self._observe(candidate, known, exclude_forks, min_content)
+                observation, keep = self._observe(candidate, known, exclude_forks, min_content)
             except SourceUnreachable as reason:
                 stop = reason
                 break
             read += 1
             if observation is not None:
                 yield observation
+            # Only now: the observation has been dealt with (#29).
+            for result, memo in keep:
+                self.fetch_state.keep(result, memo)
 
         if read == 0 and (stop or listing_stop):
             raise stop or listing_stop  # nothing could be read at all: not reached
@@ -841,8 +945,15 @@ class GitHubAdapter(Adapter):
         known: dict[str, str],
         exclude_forks: bool,
         min_content: int,
-    ) -> RawObservation | None:
-        """Read one repository: the listing's object, its README, its latest release."""
+    ) -> tuple[RawObservation | None, list[tuple[FetchResult, Any]]]:
+        """Read one repository: the listing's object, its README, its latest release.
+
+        Returns the observation, or ``None``, and the ``(response, memo)``
+        pairs to keep once it has been dealt with (#67). A repository whose
+        README and release list both answer 304 is built from their memos; if
+        that writes nothing, because the key has not moved and every route is
+        recorded, it is not yielded at all and counts as ``not_modified``.
+        """
         api = self._api()
         repository = candidate.listed if (candidate.listed or {}).get("id") is not None else None
         if repository is None:
@@ -850,26 +961,43 @@ class GitHubAdapter(Adapter):
             repository = self._request(f"{api}/repos/{candidate.path}")
             if not repository:
                 log.info("github repository %s is gone or private; skipping", candidate.path)
-                return None
+                return None, []
 
         full_name = str(repository.get("full_name") or candidate.path)
         reason = listing_exclusion(repository, exclude_forks, min_content)
         if reason is not None:
             log.info("excluding github repository %s: %s", full_name, reason)
-            return None
+            return None, []
 
         # The README first: a repository with no description and no README is
         # excluded without its release being asked for.
+        keep: list[tuple[FetchResult, Any]] = []
+        readme_result, readme, readme_kept = self._conditional(
+            f"{api}/repos/{full_name}/readme", _is_readme_memo
+        )
         envelope: dict[str, Any] = {
             "repository": repository,
-            "readme": self._request(f"{api}/repos/{full_name}/readme"),
+            "readme": (
+                {"sha": readme_kept["sha"], "has_text": readme_kept["has_text"]}
+                if readme_kept is not None else readme
+            ),
         }
+        # A README with no text has no badge, so an excluded one asks nothing here.
+        badge = (dict(readme_kept["badge"]) if readme_kept is not None
+                 else self._resolve_badge(envelope, full_name))
+        if readme_result is not None and (readme_kept or not badge["dropped_dois"]):
+            # A badge that did not resolve may have met an outage: it is
+            # resolved again next run, so its README is not kept.
+            keep.append((readme_result, readme_kept or readme_memo(readme, dict(badge))))
         reason = exclusion_reason(envelope, exclude_forks, min_content)
         if reason is not None:
             log.info("excluding github repository %s: %s", full_name, reason)
-            return None
-        envelope["latest_release"] = self._request(f"{api}/repos/{full_name}/releases/latest")
-        envelope["_resolved"] = self._resolve_badge(envelope, full_name)
+            return None, keep
+        envelope["_resolved"] = badge
+
+        release_result, envelope["latest_release"], release_kept = self._latest_release(full_name)
+        if release_result is not None:
+            keep.append((release_result, release_kept))
 
         # gh-07: the first-seen path owns the identity for this repo id.
         repo_id = repository.get("id")
@@ -883,7 +1011,7 @@ class GitHubAdapter(Adapter):
             {*candidate.tasks, *self._former_org_tasks().get(source_id.split("/", 1)[0].lower(), [])}
         )
 
-        return RawObservation(
+        observation = RawObservation(
             source_system=self.source_name,
             source_id=source_id,
             source_key=source_key_for(envelope),
@@ -891,6 +1019,52 @@ class GitHubAdapter(Adapter):
             payload=envelope,
             discovered_via=list(candidate.routes),
         )
+        directory = self._events_directory or self.events_dir
+        if (
+            readme_kept is not None  # the README answered 304
+            and release_result is not None and release_result.status_code == 304
+            and directory is not None
+            and is_unchanged(identity_key(source_system=self.source_name, source_id=source_id),
+                             self.source_name, observation.source_key, candidate.routes, directory)
+        ):
+            # Served from its memos: nothing GitHub said about it has moved,
+            # and this run's routes are recorded (#29), so it would write nothing.
+            self.fetch_state.not_modified += 1
+            return None, keep
+        return observation, keep
+
+    def _latest_release(
+        self, full_name: str
+    ) -> tuple[FetchResult | None, dict[str, Any] | None, dict[str, Any] | None]:
+        """The latest release, asked through the one-item release list (#67).
+
+        ``(list response, latest release, memo)``. ``/releases/latest`` answers
+        404 for a repository with no release, most of them, and a 404 has no
+        validator, so asking it every run would cost a counted request every
+        run. The release list answers ``[]`` with an ``ETag`` instead. So the
+        list is asked, conditionally, and ``/releases/latest`` only when the
+        newest release on it has moved since the memo; on a 304 the memo
+        (the latest release's tag, date and page) stands in for both. The
+        release is the verbatim answer when it was asked, and the memo's
+        summary otherwise.
+        """
+        api = self._api()
+        url = f"{api}/repos/{full_name}/releases?per_page=1"
+        result, releases, kept = self._conditional(url, _is_release_memo)
+        if kept is not None:
+            return result, kept["latest"], kept
+        newest = _newest_marker(releases)
+        if newest is None:
+            latest = None  # no release, or no such list
+        else:
+            # A list whose newest release has not moved (only a download count
+            # or a reaction did) leaves the latest release where it was.
+            before = (self.fetch_state.previous.get(url) or {}).get("memo")
+            if _is_release_memo(before) and before["newest"] == newest:
+                latest = before["latest"]
+            else:
+                latest = self._request(f"{api}/repos/{full_name}/releases/latest")
+        return result, latest, {"newest": newest, "latest": release_summary(latest)}
 
     def _resolve_badge(self, envelope: dict[str, Any], context: str) -> dict[str, Any]:
         """Resolve the README's Zenodo badge, concept DOI first (gh-02, gh-03).
