@@ -115,9 +115,11 @@ not the API.
 So one scheduled run reads every repository the routes list. When a limit runs
 out all the same (the topic outgrows the hour, another run spent it, GitHub
 refuses with a secondary rate limit, a slow connection spends the time), the
-read **stops cleanly**: it keeps what it read, stays reachable, and a
-`source_read_incomplete` notice says how many of the listed repositories it
-read and why it stopped. The next run starts with what this one did not reach:
+read **stops cleanly**: it keeps what it read, stays reachable, and lists in
+`unread` why it stopped, so the source is read in part (§2, Failing), as it is
+when a configured org answers 404. A `source_read_incomplete` notice says the
+same for the curator, with how many of the listed repositories it read. The
+next run starts with what this one did not reach:
 attributed repositories first, every run, then `topic:wind-energy`'s in
 repository-id order from alternating ends, week by week. A repository updated
 while the search is being paged can move onto a page already read; the next

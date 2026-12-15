@@ -115,11 +115,11 @@ was last done.
 - [ ] `unreachable_sources` is empty, or each one is expected. One is:
       **`wdh`**, always (the auth wall, fixture `wdh-07`). Anything else on that
       list needs an explanation before release.
-- [ ] No `source_read_incomplete` notice from `github`, or it is explained. A
-      configured org that answers 404 has been renamed or removed: fix
-      `sources.yaml`. A run without `$GITHUB_TOKEN` (60 requests an hour), or a
-      local one that met the host's time budget, reads only part of GitHub
-      (fixture `gh-13`).
+- [ ] `github` is `read-in-full`, or what its `unread` and its
+      `source_read_incomplete` notice say is explained. A configured org that
+      answers 404 has been renamed or removed: fix `sources.yaml`. A run
+      without `$GITHUB_TOKEN` (60 requests an hour), or a local one that met
+      the host's time budget, reads only part of GitHub (fixture `gh-13`).
 - [ ] Withdrawn records still render, with their banner, at their original URLs.
 - [ ] `/dev/components` is `noindex` **and** `data-pagefind-ignore`.
 - [ ] Every new component appears in the gallery; every new harvest behaviour

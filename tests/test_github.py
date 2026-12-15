@@ -40,6 +40,7 @@ from harvest.http import FetchResult, HarvestClient, build_client
 from harvest.identity import slug_for_identity
 from harvest.materialize import materialize_all
 from harvest.models import RawObservation
+from harvest.runreport import READ_IN_FULL, READ_IN_PART, RunReport
 
 FIXTURES = config.fixtures_dir() / "github"
 
@@ -811,6 +812,16 @@ class TestHarvest:
         assert notice["type"] == "source_read_incomplete"
         assert "org:IEA-Task-43 answered HTTP 404" in notice["detail"]
 
+    def test_a_missing_org_leaves_the_source_read_in_part(self, events_dir: Path) -> None:
+        """#40: a configured route that lists nothing is a route not read, as a
+        configured iea-wind.org Task page that fails is."""
+        adapter = _github_adapter(_fake_github({}, listing_status=404), events_dir)
+        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        assert result.unread == ["org:IEA-Task-43 answered HTTP 404, so nothing it holds was read"]
+        report = RunReport()
+        report.add_source("github", result)
+        assert report.sources["github"]["read"] == READ_IN_PART
+
     def test_topic_search_follows_the_orgs(self, events_dir: Path) -> None:
         fixture = fixture_by_id("gh-01-canonical")
         client = _fake_github({fixture["source_id"]: raw_payload(fixture)})
@@ -1080,6 +1091,7 @@ class TestEveryPage:
         assert len(list(adapter.harvest())) == 250
         assert self.pages_asked(client, 1, 2, 3)
         assert adapter.notices == []
+        assert adapter.unread == []
 
     def test_the_stated_total_ends_the_read_without_an_empty_page(self, events_dir: Path) -> None:
         client = self.searched(200)
@@ -1120,6 +1132,10 @@ class TestEveryPage:
         [notice] = adapter.notices
         assert notice["type"] == "source_read_incomplete"
         assert "topic:wind-energy page 2 could not be read" in notice["detail"]
+        assert result.unread == [
+            "topic:wind-energy page 2 could not be read (HTTP 502 from "
+            f"{topic_search_url('wind-energy', 2)})"
+        ]
 
     def test_the_search_serves_a_thousand_and_a_bigger_topic_is_reported(
         self, events_dir: Path
@@ -1201,6 +1217,21 @@ class TestTheReadBudget:
         )
         assert "kept for the deploy job" in notice["detail"]
 
+    def test_a_read_the_limits_stop_is_read_in_part(self, events_dir: Path) -> None:
+        """#40: the run report says GitHub was read in part, and what was not read.
+
+        The notice is the curator's summary of the same lines.
+        """
+        client, _ = self.org_of(5, _MeteredGitHub, remaining=110)
+        adapter = _github_adapter(client, events_dir)
+        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        [line] = result.unread
+        assert line.startswith("stopped after 4 of the 5 repositories its routes listed")
+        assert adapter.notices[0]["detail"] == line
+        report = RunReport()
+        report.add_source("github", result)
+        assert report.sources["github"]["read"] == READ_IN_PART
+
     def test_the_next_run_picks_up_what_the_last_one_did_not_read(
         self, events_dir: Path
     ) -> None:
@@ -1211,6 +1242,9 @@ class TestTheReadBudget:
         result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
         assert (result.seen, result.changed, result.skipped_unchanged) == (5, 1, 4)
         assert adapter.notices == []
+        report = RunReport()
+        report.add_source("github", result)
+        assert (result.unread, report.sources["github"]["read"]) == ([], READ_IN_FULL)
 
     def test_an_unauthenticated_run_reads_what_its_hour_allows_and_says_why(
         self, events_dir: Path
@@ -1274,6 +1308,12 @@ class TestTheReadBudget:
         assert (result.reachable, result.seen) == (True, 2)
         assert "time budget" in adapter.notices[0]["detail"]
         assert http.PACER.hosts["api.github.com"].skipped == 1
+        # #40: GitHub's own line, and run_adapter's for the request the pacer refused.
+        assert result.unread[0].startswith("stopped after 2 of the 5 repositories")
+        assert result.unread[-1] == (
+            "api.github.com: 1 request(s) not sent, because the host's time budget "
+            "for the run was spent"
+        )
 
 
 class TestReadingOrder:

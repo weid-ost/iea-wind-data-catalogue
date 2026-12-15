@@ -35,10 +35,12 @@ The request budget (``gh-13``)
     asking once ``X-RateLimit-Remaining`` is down to the reserve
     (``rate_limit_reserve``), or when GitHub refuses with a primary or
     secondary rate limit, or when the host's time is spent. A failure part way,
-    such as a 502, stops it the same way. Everything read so far is kept, a
-    ``source_read_incomplete`` notice says how far it got, and the source stays
-    reachable unless nothing at all was read. Unauthenticated, GitHub allows 60
-    requests an hour; set ``$GITHUB_TOKEN``.
+    such as a 502, stops it the same way. Everything read so far is kept, and
+    the source stays reachable unless nothing at all was read. What was not
+    read is listed in :attr:`unread`, so the run report says the source was
+    read in part (#40), and a ``source_read_incomplete`` notice says how far it
+    got. Unauthenticated, GitHub allows 60 requests an hour; set
+    ``$GITHUB_TOKEN``.
 
     The next run picks up where this one stopped. The attributed repositories
     (orgs, named repositories, attributing topics) are read first, every run.
@@ -595,13 +597,14 @@ class GitHubAdapter(Adapter):
 
     # -- discovery ---------------------------------------------------------
 
-    def _pages(self, first: str, route: str, search: bool, incomplete: list[str]) -> Iterator[dict]:
+    def _pages(self, first: str, route: str, search: bool) -> Iterator[dict]:
         """Every repository one listing gives, page by page (``gh-12``).
 
         Ends at a short page, at the stated ``total_count`` (the search's
         1,000 at most), or at a page of repositories this listing already
         gave, so a server that ignores the page number cannot loop the run. A
-        failed later page keeps the pages already read and says so.
+        failed later page keeps the pages already read, and is listed in
+        :attr:`unread`.
         """
         listed: set[Any] = set()
         last_page = MAX_LISTING_PAGES if not search else SEARCH_RESULT_LIMIT // PAGE_SIZE
@@ -614,14 +617,14 @@ class GitHubAdapter(Adapter):
             except SourceUnreachable as exc:
                 if page == 1:
                     raise
-                incomplete.append(f"{route} page {page} could not be read ({exc})")
+                self.unread.append(f"{route} page {page} could not be read ({exc})")
                 log.warning("github: page %d of %s failed (%s); keeping the pages read",
                             page, route, exc)
                 return
             if body is None:
                 if page == 1:
                     # A configured org that is gone or renamed: every run says so.
-                    incomplete.append(f"{route} answered HTTP 404, so nothing it holds was read")
+                    self.unread.append(f"{route} answered HTTP 404, so nothing it holds was read")
                     log.warning("github: %s lists nothing (HTTP 404)", route)
                 return
             items = body.get("items") if search and isinstance(body, dict) else body
@@ -632,7 +635,7 @@ class GitHubAdapter(Adapter):
                     log.warning("github: the search for %s timed out upstream; its results "
                                 "may be incomplete", route)
                 if isinstance(total, int) and total > SEARCH_RESULT_LIMIT:
-                    incomplete.append(
+                    self.unread.append(
                         f"{route} lists {total} repositories and the search serves the first "
                         f"{SEARCH_RESULT_LIMIT}; split the query to read the rest"
                     )
@@ -646,7 +649,7 @@ class GitHubAdapter(Adapter):
                 return
             listed |= ids
 
-    def _candidates(self, incomplete: list[str]) -> tuple[list[_Candidate], ReadLimitReached | None]:
+    def _candidates(self) -> tuple[list[_Candidate], ReadLimitReached | None]:
         """Every repository the configured routes list, and the limit that cut them short.
 
         From orgs, then explicit repos, then topics. Deduplicates by path so a
@@ -665,8 +668,9 @@ class GitHubAdapter(Adapter):
         wins, and a repo in an IEA Wind org that also carries the
         ``wind-energy`` topic is in scope because of the org.
 
-        One listing that fails costs that listing, not the others; the source
-        is unreachable only if none could be read at all.
+        One listing that fails costs that listing, not the others, and is
+        listed in :attr:`unread`; the source is unreachable only if none could
+        be read at all.
         """
         api = self._api()
         seen: set[str] = set()
@@ -707,14 +711,14 @@ class GitHubAdapter(Adapter):
         def read_listing(route: str, first: str, search: bool, tasks: list[str]) -> None:
             nonlocal reached
             try:
-                for item in self._pages(first, route, search, incomplete):
+                for item in self._pages(first, route, search):
                     offer(str(item.get("full_name") or ""), item, tasks, route)
                 reached = True
             except ReadLimitReached:
                 raise
             except SourceUnreachable as exc:
                 failures.append(f"{route}: {exc}")
-                incomplete.append(f"{route} could not be read ({exc})")
+                self.unread.append(f"{route} could not be read ({exc})")
                 log.warning("github: %s could not be read: %s", route, exc)
 
         current = ""
@@ -731,7 +735,7 @@ class GitHubAdapter(Adapter):
                 current = route
                 read_listing(route, first, search, tasks)
         except ReadLimitReached as limit:
-            incomplete.append(f"listing stopped at {current} ({limit})")
+            self.unread.append(f"listing stopped at {current} ({limit})")
             return found, limit
 
         if not reached and failures:
@@ -775,8 +779,7 @@ class GitHubAdapter(Adapter):
 
         # A limit met while listing still leaves what was listed to read, if the
         # allowance it spent was the search's own.
-        incomplete: list[str] = []
-        candidates, listing_stop = self._candidates(incomplete)
+        candidates, listing_stop = self._candidates()
         order = self._reading_order(candidates)
 
         # A limit, or a failure such as a 502, stops the read; what was read is
@@ -795,13 +798,15 @@ class GitHubAdapter(Adapter):
         if read == 0 and (stop or listing_stop):
             raise stop or listing_stop  # nothing could be read at all: not reached
         if stop is not None:
-            incomplete.insert(0, (
+            self.unread.insert(0, (
                 f"stopped after {read} of the {len(order)} repositories its routes listed "
                 f"({stop}); the rest wait for the next run"
             ))
-        if not incomplete:
+        if not self.unread:
             return
-        detail = "; ".join(incomplete)
+        # What was not read makes the source read in part (#40); the notice is
+        # the curator's summary of the same lines, with the counts.
+        detail = "; ".join(self.unread)
         log.warning("github: %s", detail)
         self.notices.append({
             "type": "source_read_incomplete",

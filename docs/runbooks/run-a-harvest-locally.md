@@ -119,8 +119,8 @@ for all seven. **One source is routinely unreachable locally, and that is
 expected:** `wdh`, always. Its listing endpoint is behind an authentication
 wall and the adapter disables itself rather than guessing (fixture `wdh-07`).
 
-**`github` often reads only part of its routes locally**, and a
-`source_read_incomplete` notice says how many of the listed repositories it
+**`github` is often read in part locally** (`read-in-part`): `unread` and a
+`source_read_incomplete` notice say how many of the listed repositories it
 read and why it stopped. The next run starts with what this one did not reach
 (fixture `gh-13`; the numbers are in `harvest/CONTRACT.md` §1):
 
