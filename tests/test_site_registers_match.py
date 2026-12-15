@@ -83,3 +83,13 @@ def test_the_site_names_each_source_as_the_access_basis_does() -> None:
     body = source.split("export const SOURCE_LABELS", 1)[1].split("};", 1)[0]
     site = dict(re.findall(r"^\s*(\w+):\s*'([^']+)'", body, re.MULTILINE))
     assert site == SOURCE_LABELS
+
+
+def test_the_site_knows_the_resolvers_the_harvest_knows() -> None:
+    """``harvest.published.RESOLVERS`` is not a host, and the record page's
+    "Files" leaves out a link to one (ux-05): one list, in both."""
+    from harvest.published import RESOLVERS
+
+    source = (SITE / "src" / "lib" / "record.ts").read_text(encoding="utf-8")
+    body = source.split("export const RESOLVERS = [", 1)[1].split("]", 1)[0]
+    assert set(re.findall(r"'([^']+)'", body)) == set(RESOLVERS)

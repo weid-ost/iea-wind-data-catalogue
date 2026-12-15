@@ -137,7 +137,7 @@ rebuild with nothing re-harvested.
 | reconcile Task tables | `harvest.tasktables.reconcile` | nothing | each iea-wind.org Task publication table the run read, against the listed records: held, held under another DOI, missing (with cause), unmatched (#41, `iea-18`) |
 | keep validators | `harvest.http.save_fetch_states` | `data/state/fetch-state.json` | only after a run that passed the gate, and per source only if it wrote every change it found; ignored beside any other `data/events/` (#29) |
 | report | `harvest.runreport.RunReport.write` | `data/state/last-run.json` | **written every run, always** |
-| render | `astro build` | `site/dist/` | records load via glob; a record page says what the work is, why it's here (each Task with its claims as links) and where it is, with an origin for every value, said once per section and again only where a value's differs (`Origin.astro`, #60) and the internals in a collapsed "Technical details" |
+| render | `astro build` | `site/dist/` | records load via glob; a record page says what the work is, why it's here (each Task with its claims as links) and where it is, with an origin for every value, said once beside the title, once per section where it differs, and again only where a value's differs (`Origin.astro`, #60), and the internals under a "Technical details" heading, behind a closed disclosure |
 
 `uv run python -m harvest run` performs harvest → change detection → append →
 replay `data/annotations/` → check pins → materialise → validate → reconcile

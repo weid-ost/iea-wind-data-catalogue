@@ -9,12 +9,15 @@
  */
 import {
   authorityLabel,
+  bareDoi,
   claimsOf,
   extra,
   formatDate,
   provenanceOf,
   reportIssueUrl,
+  sourceSystemsOf,
   statedAt,
+  systemOfUrl,
   tasksOf,
   CATALOGUE_REPOSITORY,
   type Claim,
@@ -22,6 +25,8 @@ import {
   type Provenance,
 } from './record';
 import { termLabel } from './vocabulary';
+import { routeLabel, type RouteClaim } from './notIncluded';
+import { recordPath } from './url';
 
 export type OriginKind = 'stated' | 'derived' | 'inferred' | 'curator' | 'unknown';
 
@@ -39,8 +44,8 @@ export interface Origin {
   sentence?: string;
   /** Where the value can be checked. */
   see?: OriginLink;
-  /** Where a fix sticks. */
-  correct?: OriginLink;
+  /** Where a fix sticks: one place, or one per authority when several made the claims (ux-06). */
+  correct?: OriginLink | OriginLink[];
 }
 
 /**
@@ -234,12 +239,19 @@ export function originOf(pkg: CkanPackage, field: OriginField, dates: ReadDates 
   return provenance ? fromProvenance(pkg, field, provenance, dates) : unknownOrigin(pkg, field);
 }
 
-/** A mapped licence: the note quotes the source's own wording, which then needs no row of its own. */
+/**
+ * A mapped licence: the note quotes the source's own wording, which then needs
+ * no row of its own. Only the wording of the system whose licence is shown:
+ * another system's wording (OSTI's, where DataCite's licence won) would put
+ * words in the shown system's mouth.
+ */
 function licenceOrigin(pkg: CkanPackage, provenance: Provenance, dates: ReadDates): Origin {
   const origin = fromProvenance(pkg, 'license_id', provenance, dates);
   const raw = extra(pkg, 'license_raw');
   const [system] = systemsOf(provenance);
+  const rawSystems = systemsOf(provenanceOf(pkg).license_raw ?? provenance);
   if (!raw || !system || origin.kind !== 'derived' || extra(pkg, 'license_mapped') === 'false') return origin;
+  if (rawSystems[0] !== system) return origin;
   const read = dateOf(system, dates);
   return { ...origin, sentence: `${authorityLabel(system)} states it as “${raw}”${read ? `, read ${read}` : ''}.` };
 }
@@ -281,10 +293,30 @@ function typeOrigin(pkg: CkanPackage, provenance: Provenance | undefined, dates:
     sentence:
       provenance?.extraction_method === 'api' && stated
         ? `From the type ${authorityLabel(stated)} states.`
-        : "From the work's title and the types its sources state.",
+        : SOFTWARE_TYPES.has(extra(pkg, 'resource_type') ?? '')
+          ? softwareSentence(pkg)
+          : "From the work's title and the types its sources state.",
     see: stated ? seeAt(pkg, stated) : undefined,
     correct: reportToCatalogue(pkg, 'resource_type'),
   };
+}
+
+const SOFTWARE_TYPES = new Set(['research-software', 'other-software']);
+const CODE_HOSTS = new Set(['github', 'ieawind', 'wdh']);
+
+/**
+ * Software is research software or not by `harvest/resource_types.py`
+ * `research_software_type`, never by its title: a DOI, an IEA Wind Task, an
+ * IEA Wind route or a research repository, in that order. The note names the
+ * first that holds, or says none does.
+ */
+function softwareSentence(pkg: CkanPackage): string {
+  if (extra(pkg, 'doi')) return 'Research software, because it has a DOI.';
+  if (tasksOf(pkg).length) return 'Research software, because it is attributed to an IEA Wind Task.';
+  if (extra(pkg, 'inclusion_basis') === 'direct') return 'Research software, because an IEA Wind route found it.';
+  const repository = sourceSystemsOf(pkg).find((system) => !CODE_HOSTS.has(system));
+  if (repository) return `Research software, because ${authorityLabel(repository)}, a research repository, holds it.`;
+  return 'Other software: it has no DOI and no IEA Wind Task, no IEA Wind route found it, and no research repository holds it.';
 }
 
 /** What `harvest/institutions.py` matched the institution from. */
@@ -336,24 +368,19 @@ export const publishedAtOrigin = (pkg: CkanPackage): Origin => ({
 /** A curator's note on the record. */
 export const curatorOrigin = (pkg: CkanPackage): Origin => fromProvenance(pkg, 'curator_notes', { extraction_method: 'curator' });
 
-const CLAIM_HOSTS: [RegExp, string][] = [
-  [/^https?:\/\/(?:sandbox\.)?zenodo\.org\//, 'zenodo'],
-  [/^https?:\/\/(?:www\.)?iea-wind\.org\//, 'ieawind'],
-  [/^https?:\/\/github\.com\//, 'github'],
-  [/^https?:\/\/commons\.datacite\.org\//, 'datacite'],
-  [/^https?:\/\/(?:api|search)\.crossref\.org\//, 'crossref'],
-  [/^https?:\/\/(?:www\.)?osti\.gov\//, 'osti'],
-  [/^https?:\/\/(?:wdh|a2e)\.energy\.gov\//, 'wdh'],
-];
+/** A route that lists the work: a community, an organisation, a topic or a Task page. */
+const LISTING_ROUTE = /^(?:community|org|task-page|topic):/;
 
-const claimSystem = (claim: Claim): string | undefined =>
-  CLAIM_HOSTS.find(([pattern]) => pattern.test(claim.url ?? ''))?.[1];
+/** Who made a claim: the system its route names, or the one its URL is at. */
+const claimSystem = (claim: Claim): string | undefined => claim.system ?? systemOfUrl(claim.url);
 
 /**
  * The origin of a group of claims: one Task's evidence, or the other grounds
  * (ADR-0043 §3 as amended). The claims are on the page as links, so the label
- * names who made them and the note links where a wrong one is corrected: an
- * IEA Wind page where IEA Wind listed it, the work's own record otherwise.
+ * names who made them and the note links where a wrong one is corrected, once
+ * for each authority (CONTRACT §11): a listing — a Zenodo community, a GitHub
+ * organisation, an IEA Wind Task page — on the page that lists it, and what a
+ * system's record of the work says, in that record.
  */
 export function claimsOrigin(pkg: CkanPackage, claims: Claim[]): Origin {
   const cites = (claim: Claim) => claim.basis === 'cites' || claim.basis === 'cited-by';
@@ -366,20 +393,23 @@ export function claimsOrigin(pkg: CkanPackage, claims: Claim[]): Origin {
     ...(claims.some(derived) ? [DERIVED()] : []),
     ...(claims.some((claim) => claim.provenance === 'curator') ? [CURATOR()] : []),
   ];
-  const [system] = systems;
-  const listing = stated.find((claim) => claimSystem(claim) === 'ieawind');
-  const correct = system
-    ? correctAt(
-        system === 'ieawind' && listing
-          ? reportIssueUrl(pkg, { kind: 'listing', url: listing.url, label: 'IEA Wind' })
-          : reportIssueUrl(pkg, { kind: 'description', system })
-      )
-    : reportToCatalogue(pkg, claims.some((claim) => claim.task) ? 'iea_task' : 'claims');
+  const corrections = systems.flatMap((system) => {
+    const listing = stated.find((claim) => claimSystem(claim) === system && claim.url && LISTING_ROUTE.test(claim.route ?? ''));
+    const link = correctAt(
+      listing
+        ? reportIssueUrl(pkg, { kind: 'listing', url: listing.url, label: authorityLabel(system) })
+        : reportIssueUrl(pkg, { kind: 'description', system })
+    );
+    return link ? [link] : [];
+  });
+  const unique = corrections.filter((link, index) => corrections.findIndex((other) => other.href === link.href) === index);
   return {
     kind: stated.length ? 'stated' : claims.some(derived) ? 'derived' : 'curator',
     label: [...new Set(labels)].join(', ') || NOT_RECORDED(),
     sentence: claims.some(cites) ? 'From the references and related identifiers its sources state.' : undefined,
-    correct,
+    correct: unique.length
+      ? unique
+      : reportToCatalogue(pkg, claims.some((claim) => claim.task) ? 'iea_task' : 'claims'),
   };
 }
 
@@ -405,18 +435,39 @@ export function underChip(label: string, task: string): string {
 export interface ClaimRow {
   label: string;
   task?: string;
-  items: { value: string; href?: string; external: true }[];
+  items: { value: string; href?: string; external: boolean }[];
   origin?: Origin;
 }
 
-const linked = (claims: Claim[], label: (claim: Claim) => string = (claim) => claim.label) =>
-  claims.map((claim) => ({ value: label(claim), href: claim.url, external: true as const }));
+/** A DOI's record page here, if a record holds it. */
+export type PageOfDoi = (doi: string) => string | undefined;
+
+/** The DOI a citation claim names. */
+export const citedDoi = (claim: Claim): string | undefined => {
+  if (claim.basis !== 'cites' && claim.basis !== 'cited-by') return undefined;
+  const doi = bareDoi(claim.url ?? claim.label.replace(/^(?:Cites|Cited by) /, ''));
+  return doi.startsWith('10.') ? doi : undefined;
+};
+
+const linked = (
+  claims: Claim[],
+  label: (claim: Claim) => string = (claim) => claim.label,
+  pageOf: PageOfDoi = () => undefined
+) =>
+  claims.map((claim) => {
+    // A citation of a work this catalogue holds links to its page here: that
+    // it is in the catalogue is the fact the claim stands on (ux-07).
+    const page = citedDoi(claim) && pageOf(citedDoi(claim) as string);
+    return page
+      ? { value: label(claim), href: recordPath(page), external: false as const }
+      : { value: label(claim), href: claim.url, external: true as const };
+  });
 
 /**
  * "Why it's here" (ADR-0043 §3 as amended): each Task's chip with the claims
  * behind it, as links to where each was made (#10), then the other grounds.
  */
-export function whyRows(pkg: CkanPackage): ClaimRow[] {
+export function whyRows(pkg: CkanPackage, pageOf?: PageOfDoi): ClaimRow[] {
   const claims = claimsOf(pkg);
   const tasks = [...new Set([...tasksOf(pkg), ...claims.map((claim) => claim.task ?? '')])].filter(
     (task) => task && claims.some((claim) => claim.task === task)
@@ -425,9 +476,9 @@ export function whyRows(pkg: CkanPackage): ClaimRow[] {
   return [
     ...tasks.map((task) => {
       const own = claims.filter((claim) => claim.task === task);
-      return { label: task, task, items: linked(own, (claim) => underChip(claim.label, task)), origin: claimsOrigin(pkg, own) };
+      return { label: task, task, items: linked(own, (claim) => underChip(claim.label, task), pageOf), origin: claimsOrigin(pkg, own) };
     }),
-    ...(grounds.length ? [{ label: 'Other grounds', items: linked(grounds), origin: claimsOrigin(pkg, grounds) }] : []),
+    ...(grounds.length ? [{ label: 'Other grounds', items: linked(grounds, undefined, pageOf), origin: claimsOrigin(pkg, grounds) }] : []),
   ];
 }
 
@@ -439,12 +490,36 @@ export function whyRows(pkg: CkanPackage): ClaimRow[] {
 export function notCountedRow(pkg: CkanPackage): ClaimRow | undefined {
   const claims = claimsOf(pkg).filter((claim) => !claim.task && claim.basis === 'none');
   return claims.length
-    ? { label: 'Not counted', items: linked(claims, (claim) => claim.label.replace(/, which no longer counts$/, '')) }
+    ? { label: 'Not counted', items: linked(claims, (claim) => routeLabel(claim as RouteClaim)) }
     : undefined;
 }
 
 const keyOf = (origin: Origin): string =>
-  JSON.stringify([origin.kind, origin.label, origin.sentence, origin.see?.href, origin.correct?.href]);
+  JSON.stringify([origin.kind, origin.label, origin.sentence, origin.see?.href, [origin.correct ?? []].flat().map((link) => link.href)]);
+
+/** Two origins that read the same: one label, one note, the same links. */
+export const sameOrigin = (a?: Origin, b?: Origin): boolean => Boolean(a && b && keyOf(a) === keyOf(b));
+
+/**
+ * The record's header origin: the title's, said once beside it, which the
+ * authors and the values below inherit where theirs is the same (ux-03;
+ * ADR-0028 as amended). An AI-inferred title is marked where it stands and
+ * scopes nothing, as no section's origin is ever an inferred one.
+ */
+export const headerOrigin = (title: Origin): Origin | undefined =>
+  title.kind === 'inferred' || title.kind === 'unknown' ? undefined : title;
+
+/**
+ * "What it is" under the header: its own origin beside its heading where most
+ * of its values share one the header does not, and otherwise none, its values
+ * then inheriting the header's where theirs is the same. Either way an
+ * unmarked value has the nearest origin above it.
+ */
+export function underHeader<T extends { origin?: Origin }>(header: Origin | undefined, rows: T[]): { origin?: Origin; rows: T[] } {
+  const own = sectionOrigin(rows);
+  if (own.origin && !sameOrigin(own.origin, header)) return own;
+  return { rows: rows.map((row) => (sameOrigin(row.origin, header) ? { ...row, origin: undefined } : row)) };
+}
 
 /**
  * A section's own origin: the one most of its values share, said once under

@@ -11,7 +11,7 @@
  * The fallback is all-or-nothing: one real record and the fixtures disappear.
  */
 import { getCollection } from 'astro:content';
-import { isMergedAway, isOutOfScope, isSuppressed, type CkanPackage } from './record';
+import { aliasDoisOf, bareDoi, extra, isListed, isMergedAway, type CkanPackage } from './record';
 
 export interface CatalogueEntry {
   pkg: CkanPackage;
@@ -42,8 +42,10 @@ let cache: CatalogueEntry[] | undefined;
  *
  * Use this to *build* pages. A record merged away into another still has a
  * page, a URL and a citation — it is retained, never deleted (ADR-0027,
- * ADR-0042) — so the page generator, the sitemap and `byName` all work from
- * here. Use `catalogue()` for anything that *lists* records. A version DOI
+ * ADR-0042) — so the page generator, `byName` and the Not included page work
+ * from here. Use `catalogue()` for anything that *lists* records: the listing,
+ * the search, the DCAT export and the sitemap, which offers search engines the
+ * listed records only, as the listing does. A version DOI
  * whose registry names its concept is not a record at all: it is one of its
  * concept's `alias_dois` (#52, #63).
  */
@@ -84,9 +86,21 @@ export async function allEntries(): Promise<CatalogueEntry[]> {
  * citation, and that page says why it is not listed.
  */
 export async function catalogue(): Promise<CatalogueEntry[]> {
-  return (await allEntries()).filter(
-    (entry) => !isSuppressed(entry.pkg) && !isOutOfScope(entry.pkg)
-  );
+  return (await allEntries()).filter((entry) => isListed(entry.pkg));
+}
+
+let doiPages: Map<string, string> | undefined;
+
+/** The record page here of each DOI a record holds, its own or a version's. */
+export async function pageOfDoi(): Promise<(doi: string) => string | undefined> {
+  if (!doiPages) {
+    doiPages = new Map();
+    for (const { pkg } of await allEntries()) {
+      for (const doi of [extra(pkg, 'doi'), ...aliasDoisOf(pkg)]) if (doi) doiPages.set(bareDoi(doi), pkg.name);
+    }
+  }
+  const pages = doiPages;
+  return (doi) => pages.get(bareDoi(doi));
 }
 
 /** The gallery's own data: always the fixtures, whether or not records exist. */
@@ -123,7 +137,10 @@ export async function byName(name: string): Promise<CatalogueEntry | undefined> 
  */
 export async function mergedTarget(pkg: CkanPackage): Promise<CatalogueEntry | undefined> {
   const index = new Map<string, CatalogueEntry>();
-  for (const entry of await allEntries()) {
+  // The fixtures too, so the gallery renders r-17 and r-18 as the two sides of
+  // a merge (check-render B.10). Their keys sit on the reserved 10.5072
+  // prefix, so no real record ever resolves to one.
+  for (const entry of [...(await fixtures()), ...(await allEntries())]) {
     const key = extraValue(entry, 'identity_key');
     if (key) index.set(key, entry);
   }
@@ -149,8 +166,10 @@ let listedAsIndex: Map<string, CatalogueEntry[]> | undefined;
 export async function mergedSources(pkg: CkanPackage): Promise<CatalogueEntry[]> {
   if (!listedAsIndex) {
     const index = new Map<string, CatalogueEntry[]>();
-    for (const entry of await allEntries()) {
-      if (!isMergedAway(entry.pkg)) continue;
+    const seen = new Set<string>();
+    for (const entry of [...(await allEntries()), ...(await fixtures())]) {
+      if (!isMergedAway(entry.pkg) || seen.has(entry.pkg.name)) continue;
+      seen.add(entry.pkg.name);
       const target = await mergedTarget(entry.pkg);
       if (target) index.set(target.pkg.name, [...(index.get(target.pkg.name) ?? []), entry]);
     }

@@ -13,9 +13,9 @@ import {
   claimsOf,
   extra,
   isCuratorSuppressed,
+  isListed,
   isMergedAway,
   isOutOfScope,
-  isSuppressed,
   type CkanPackage,
   type Claim,
 } from './record';
@@ -115,7 +115,7 @@ export function reasonsOf(pkg: CkanPackage): Reason[] {
   return reasons;
 }
 
-export const isListed = (pkg: CkanPackage): boolean => !isSuppressed(pkg) && !isOutOfScope(pkg);
+export { isListed };
 
 export const reasonLabel = (reason: Reason): string => termLabel(reason);
 

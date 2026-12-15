@@ -411,10 +411,8 @@ terms:
     definition: >-
       Who said a value: the system that stated it (DataCite, Crossref,
       Zenodo, GitHub, OSTI, arXiv, the Wind Data Hub or IEA Wind), or "derived",
-      "AI-inferred" or "curator". Each section of a record page names the
-      origin most of its values share, and a value with another names its
-      own. It names when the catalogue read the value, where to check it and
-      where to correct it.
+      "AI-inferred" or "curator". It names when the catalogue read the value,
+      where to check it and where to correct it.
 
   - name: derived
     label: Derived

@@ -289,7 +289,7 @@ class TestTheSinksAreGuarded:
     def test_rendered_links_go_through_the_scheme_allow_list(self) -> None:
         detail = self._read("src", "components", "RecordDetail.astro")
         assert "safeLinks(localLinksOf(pkg))" in detail
-        assert "safeLinks(pkg.resources" in detail
+        assert "safeLinks(filesOf(pkg))" in detail
         for component in ("Origin.astro", "MetadataList.astro", "WithdrawnBanner.astro", "RetractionFlag.astro"):
             assert "safeHref(" in self._read("src", "components", component), component
 

@@ -44,6 +44,17 @@ tags: [provenance, trust, site]
 >   `Origin.astro` replaces `ProvenanceBadge.astro` and `SourceBadge.astro`.
 >   Fixture `x-60`.
 
+> **Amended 2026-12-15 (#60, review of #62): the title's origin is the
+> header's, and a claim is corrected where it was made.** The title, the
+> authors and "What it is" each carried the same note, one after another, on
+> 386 of 572 pages. Now the title's origin stands once beside it, as the
+> header's; the authors and the values below inherit it where theirs is the
+> same, and "What it is" names its own beside its heading only where most of
+> it shares another. An inferred title scopes nothing. A section's label reads
+> "Origin:", like a value's: where it stands says what it covers. A group of
+> claims made by several authorities links a correction for each, a listing on
+> the page that lists it, so a note may carry more than two links.
+>
 > **Amended 2026-12-15 (#54): provenance describes the value the record
 > shows.** Point 1 said each field carries a `source_system` without saying
 > whose. `resolve()` composed each value by `sources.yaml` precedence but kept

@@ -442,7 +442,8 @@ A value a system stated with no entry of its own is `api` from that system,
 and an annotation with none is `pattern` (the catalogue's own rule) or
 `curator`, so every value a record shows has an origin (#60). `owner_org`'s
 entry is `pattern` with a `basis` naming what the institution was matched
-from. The record page names each section's common origin beside its heading
+from. The record page names the title's origin once beside it, as the
+header's, each section's common origin beside its heading where it differs,
 and any other beside its value ([[adr-0028-provenance-is-displayed]] as
 amended).
 

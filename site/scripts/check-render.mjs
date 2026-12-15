@@ -191,7 +191,7 @@ if (!existsSync(catalogPath)) {
 // B.4 — the facets (ADR-0040 §2 as amended by #57), in the built HTML of the
 // index (`/`), where the filter sidebar lives. One classification: Type, with
 // the kinds as its group headings, and no Kind facet or Kind row beside it.
-const EXPECTED_FACETS = ['task', 'type', 'year', 'licence', 'host', 'institution'];
+const EXPECTED_FACETS = ['task', 'type', 'year', 'licence', 'host', 'institution', 'availability'];
 const cataloguePage = join(dist, 'index.html');
 if (!existsSync(cataloguePage)) {
   fail('dist/index.html is missing');
@@ -204,7 +204,7 @@ if (!existsSync(cataloguePage)) {
     fail(
       `/ renders ${rendered.size} facets, missing ${missing.join(', ')}. ` +
         'ADR-0040 §2, as amended by #57 and #61, names task, type, year, licence, ' +
-        'Published at (host) and institution.'
+        'Published at (host), institution and availability.'
     );
   }
   const html = read(cataloguePage);
@@ -468,50 +468,86 @@ if (!existsSync(manyVersions)) {
 //         and the link the merge wrote to the other's landing page is not
 //         listed beside the source badges.
 const allRecords = recordFiles.map((path) => JSON.parse(read(path)));
-const byKey = new Map(allRecords.map((pkg) => [extraOf(pkg, 'identity_key'), pkg]));
 const literally = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// The gallery renders every fixture's record body, each in its own case: the
+// merge fixtures (r-17, r-18) are checked there, so the check runs whether or
+// not the corpus holds a merge (the real one has none).
+const recordFixtures = existsSync(fixturesDir)
+  ? readdirSync(fixturesDir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(read(join(fixturesDir, f))))
+      .filter((fixture) => fixture.fixture_kind === 'record')
+  : [];
+const galleryCases = new Map(
+  (existsSync(galleryHtml) ? read(galleryHtml) : '')
+    .split('class="case case--detail"')
+    .slice(1)
+    .map((chunk) => [chunk.match(/<code[^>]*>([^<]+)<\/code>/)?.[1], chunk])
+);
 let mergesChecked = 0;
-for (const pkg of allRecords) {
-  if (extraOf(pkg, 'suppressed') !== 'true' || !extraOf(pkg, 'merged_into')) continue;
-  // The record listed, following a chain as the page does (mergedTarget).
-  let target;
-  const seen = new Set();
-  for (let key = extraOf(pkg, 'merged_into'); key && !seen.has(key) && byKey.has(key); ) {
-    seen.add(key);
-    target = byKey.get(key);
-    key = extraOf(target, 'merged_into');
-  }
-  if (!target) continue;
-  mergesChecked += 1;
-  for (const [here, other, row, mergeLink] of [
-    [pkg, target, 'Listed as', `Catalogued as ${extraOf(pkg, 'merged_into')}`],
-    [target, pkg, 'Also catalogued as', `Also catalogued as ${extraOf(pkg, 'identity_key')}`],
-  ]) {
-    const path = join(dist, 'record', here.name, 'index.html');
-    if (!existsSync(path)) {
-      fail(`record/${here.name}/ was not built, so its "${row}" row is nowhere`);
+const checkMerges = (records, pageOf, where) => {
+  const byKey = new Map(records.map((pkg) => [extraOf(pkg, 'identity_key'), pkg]));
+  for (const pkg of records) {
+    if (extraOf(pkg, 'suppressed') !== 'true' || !extraOf(pkg, 'merged_into')) continue;
+    // The record listed, following a chain as the page does (mergedTarget).
+    let target;
+    const seen = new Set();
+    for (let key = extraOf(pkg, 'merged_into'); key && !seen.has(key) && byKey.has(key); ) {
+      seen.add(key);
+      target = byKey.get(key);
+      key = extraOf(target, 'merged_into');
+    }
+    if (!target) {
+      // No page for the record it was merged into: the page still says it is
+      // not listed, linking to the Not included page under that reason.
+      const page = pageOf(pkg);
+      if (page !== undefined && !page.includes('/not-included/?reason=merged-record')) {
+        fail(`${where(pkg)}: merged into a record the catalogue does not hold, and does not say it is not listed`);
+      }
       continue;
     }
-    const page = read(path);
-    const doi = extraOf(other, 'doi');
-    if (doi) {
-      const shown = page.match(new RegExp(`>\\s*${literally(doi)}\\s*<`, 'gi'))?.length ?? 0;
-      const linked = new RegExp(
-        `<a[^>]*href="[^"]*/record/${literally(other.name)}/"[^>]*>\\s*${literally(doi)}\\s*</a>`,
-        'i'
-      );
-      if (shown !== 1 || !linked.test(page)) {
-        fail(
-          `record/${here.name}/: ${doi} appears ${shown} times; it should stand once, in the "${row}" row, ` +
-            `linked to record/${other.name}/ (ADR-0042)`
+    mergesChecked += 1;
+    for (const [here, other, row, mergeLink] of [
+      [pkg, target, 'Listed as', `Catalogued as ${extraOf(pkg, 'merged_into')}`],
+      [target, pkg, 'Also catalogued as', `Also catalogued as ${extraOf(pkg, 'identity_key')}`],
+    ]) {
+      const page = pageOf(here);
+      if (page === undefined) {
+        fail(`${where(here)} was not built, so its "${row}" row is nowhere`);
+        continue;
+      }
+      const doi = extraOf(other, 'doi');
+      if (doi) {
+        const shown = page.match(new RegExp(`>\\s*${literally(doi)}\\s*<`, 'gi'))?.length ?? 0;
+        const linked = new RegExp(
+          `<a[^>]*href="[^"]*/record/${literally(other.name)}/"[^>]*>\\s*${literally(doi)}\\s*</a>`,
+          'i'
         );
+        if (shown !== 1 || !linked.test(page)) {
+          fail(
+            `${where(here)}: ${doi} appears ${shown} times; it should stand once, in the "${row}" row, ` +
+              `linked to record/${other.name}/ (ADR-0042)`
+          );
+        }
+      }
+      if (new RegExp(`>\\s*${literally(mergeLink)}\\s*<`).test(page)) {
+        fail(`${where(here)}: "${mergeLink}" is listed again beside the source badges`);
       }
     }
-    if (new RegExp(`>\\s*${literally(mergeLink)}\\s*<`).test(page)) {
-      fail(`record/${here.name}/: "${mergeLink}" is listed again beside the source badges`);
-    }
   }
-}
+};
+checkMerges(
+  allRecords,
+  (pkg) => (existsSync(join(dist, 'record', pkg.name, 'index.html')) ? read(join(dist, 'record', pkg.name, 'index.html')) : undefined),
+  (pkg) => `record/${pkg.name}/`
+);
+const fixtureOf = new Map(recordFixtures.map((fixture) => [fixture.record.name, fixture.fixture_id]));
+checkMerges(
+  recordFixtures.map((fixture) => fixture.record),
+  (pkg) => galleryCases.get(fixtureOf.get(pkg.name)),
+  (pkg) => `/dev/components/ (${fixtureOf.get(pkg.name)})`
+);
+if (!mergesChecked) fail('no merge was checked: neither the corpus nor a rendering fixture holds one (r-17, r-18)');
 
 // B.11 — each origin is said once (#60). A section names the origin most of
 // its values share beside its heading; a value whose origin is that one shows
@@ -519,7 +555,10 @@ for (const pkg of allRecords) {
 // stands (ADR-0028). "Why it's here" holds the reasons only: the routes that
 // do not count stand in Technical details, and a claim under a Task's chip
 // does not name that Task again (ADR-0043 §3 as amended).
-const SECTION_PREFIX = 'Origin of the values below, unless one names its own: ';
+// A scope's note: the one in the Origin marked `data-origin-scope` — beside a
+// section's heading, or beside the title, as the header's.
+const scopeNote = (html) =>
+  html.match(/data-origin-scope="section"[^>]*>\s*<div class="origin__value"[^>]*>[\s\S]*?<\/div>\s*<details class="origin__note"[^>]*>([\s\S]*?)<\/details>/)?.[1];
 const noteText = (note) =>
   note
     .replace(/<span class="visually-hidden">[^<]*<\/span>/g, '')
@@ -529,9 +568,12 @@ const noteText = (note) =>
 let sectionsChecked = 0;
 for (const path of htmlFiles.filter((file) => /(^|\/)record\/[^/]+\/index\.html$/.test(rel(file)))) {
   const page = read(path);
-  for (const [, section] of page.matchAll(/<section aria-labelledby="[^"]*-(?:what|why)-heading"[^>]*>([\s\S]*?)<\/section>/g)) {
+  const titleAt = page.indexOf('class="record__title"');
+  const header = scopeNote(page.slice(page.lastIndexOf('<div class="origin"', titleAt)));
+  for (const [, id, section] of page.matchAll(/<section aria-labelledby="[^"]*-(what|why)-heading"[^>]*>([\s\S]*?)<\/section>/g)) {
     const notes = [...section.matchAll(/<details class="origin__note"[^>]*>([\s\S]*?)<\/details>/g)].map((match) => match[1]);
-    const own = notes.find((note) => note.includes(SECTION_PREFIX));
+    // "What it is" inherits the header's origin where it states none of its own.
+    const own = scopeNote(section) ?? (id === 'what' ? header : undefined);
     if (!own) continue;
     sectionsChecked += 1;
     if (/>AI-inferred</.test(own.split('</summary>')[0])) {
@@ -613,6 +655,154 @@ if (recordFiles.length && !existsSync(notIncludedPath)) {
   }
 }
 
+// B.13 — what a record page says is true, and said once (the final review of
+//         #62). Each origin note names the system that said the value, and a
+//         correction goes where the fix sticks (#60, CONTRACT §11); the header's
+//         origin is said once; an out-of-scope record states its evidence once;
+//         every section heading is in the outline; "Files" lists files, not the
+//         hosts above it or the DOI's resolver; a citation that earns the record
+//         its place is not repeated under Related and links to its record here.
+const AUTHORITY = {
+  zenodo: 'Zenodo', datacite: 'DataCite', crossref: 'Crossref', github: 'GitHub',
+  osti: 'OSTI', arxiv: 'arXiv', wdh: 'Wind Data Hub', ieawind: 'IEA Wind',
+};
+const LISTING_ROUTE = /^(?:community|org|task-page|topic):/;
+const decode = (html) =>
+  html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+const attr = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const sectionHtml = (page, id) =>
+  page.match(new RegExp(`<section aria-labelledby="[^"]*-${id}-heading"[^>]*>([\\s\\S]*?)</section>`))?.[1] ?? '';
+const rowHtml = (html, label) =>
+  html.match(new RegExp(`<dt class="dl__label"[^>]*>${literally(label)}</dt>\\s*<dd[^>]*>([\\s\\S]*?)</dd>`))?.[1] ?? '';
+const bare = (doi) => doi.trim().toLowerCase().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)/, '');
+const pageOfDoi = new Map();
+for (const pkg of allRecords) {
+  for (const doi of [extraOf(pkg, 'doi'), ...JSON.parse(extraOf(pkg, 'alias_dois') ?? '[]')].filter(Boolean)) {
+    pageOfDoi.set(bare(doi), pkg.name);
+  }
+}
+const truth = { licence: 0, type: 0, listings: 0, evidence: 0, files: 0, citations: 0 };
+for (const pkg of allRecords) {
+  const path = join(dist, 'record', pkg.name, 'index.html');
+  if (!existsSync(path)) continue;
+  const page = read(path);
+  const provenance = JSON.parse(extraOf(pkg, 'provenance') ?? '{}');
+
+  // The licence's note quotes the wording only of the system that stated it.
+  const rawSystem = provenance.license_raw?.source_system ?? provenance.license_id?.source_system;
+  if (extraOf(pkg, 'license_raw') && rawSystem) {
+    truth.licence += 1;
+    for (const [system, label] of Object.entries(AUTHORITY)) {
+      if (system !== rawSystem && new RegExp(`\\b${literally(label)} states it as`).test(page)) {
+        fail(`record/${pkg.name}/: the licence's note says ${label} states it, but ${AUTHORITY[rawSystem] ?? rawSystem} did`);
+      }
+    }
+  }
+
+  // Software is research software or not by the research-software rule, never by its title.
+  const type = extraOf(pkg, 'resource_type');
+  if ((type === 'research-software' || type === 'other-software') && provenance.resource_type?.extraction_method === 'pattern' && !provenance.resource_type?.listing) {
+    truth.type += 1;
+    if (/From the work(?:'|&#39;)s title/.test(page)) {
+      fail(`record/${pkg.name}/: its type, ${type}, says it was derived from the work's title`);
+    }
+  }
+
+  // A listing is corrected on the community, organisation or Task page that made it.
+  const why = sectionHtml(page, 'why');
+  const claims = JSON.parse(extraOf(pkg, 'claims') ?? '[]');
+  for (const claim of claims) {
+    if (claim.provenance !== 'api' || !claim.task || !claim.url || !LISTING_ROUTE.test(claim.route ?? '')) continue;
+    truth.listings += 1;
+    if (!why.includes(`class="origin__link" href="${attr(claim.url)}"`)) {
+      fail(`record/${pkg.name}/: the listing "${claim.label}" has no correction link to ${claim.url} (CONTRACT §11)`);
+    }
+  }
+
+  // An out-of-scope record states its evidence once.
+  const evidence = extraOf(pkg, 'inclusion_evidence');
+  if (extraOf(pkg, 'inclusion_basis') === 'none' && evidence) {
+    truth.evidence += 1;
+    const times = decode(page).split(evidence).length - 1;
+    if (times > 1) fail(`record/${pkg.name}/: its inclusion evidence is stated ${times} times`);
+  }
+
+  // "Files" lists files: not a host "Published at" already links, nor the DOI's resolver.
+  const where = sectionHtml(page, 'where');
+  const hosts = new Set([...rowHtml(where, 'Published at').matchAll(/href="([^"]*)"/g)].map((match) => match[1]));
+  const files = [...(where.match(/<ul class="record__files"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? '').matchAll(/href="([^"]*)"/g)].map((match) => match[1]);
+  truth.files += files.length;
+  for (const href of files) {
+    if (hosts.has(href)) fail(`record/${pkg.name}/: "Files" repeats ${href}, which "Published at" links`);
+    if (/^https?:\/\/(?:dx\.)?doi\.org\//.test(href)) fail(`record/${pkg.name}/: "Files" lists the DOI resolver, ${href}`);
+  }
+
+  // A citation that places the work stands once, linked to its record here when it has one.
+  const related = decode(rowHtml(sectionHtml(page, 'what'), 'Related')).toLowerCase();
+  for (const claim of claims.filter((c) => c.basis === 'cites' || c.basis === 'cited-by')) {
+    const doi = bare(claim.url ?? claim.label.replace(/^(?:Cites|Cited by) /, ''));
+    if (!doi.startsWith('10.')) continue;
+    truth.citations += 1;
+    if (related.includes(doi)) fail(`record/${pkg.name}/: "${claim.label}" stands again under Related`);
+    const here = pageOfDoi.get(doi);
+    if (here && !new RegExp(`href="[^"]*/record/${literally(here)}/"`).test(why)) {
+      fail(`record/${pkg.name}/: "${claim.label}" does not link to record/${here}/, which holds that DOI`);
+    }
+  }
+
+  // Every section heading is in the outline: none inside a <summary>.
+  if (/<summary[^>]*>\s*<h[1-6]/.test(page)) fail(`record/${pkg.name}/: a heading stands inside a <summary>, out of the outline`);
+  if (!/<h2[^>]*>Technical details<\/h2>/.test(page)) fail(`record/${pkg.name}/: no "Technical details" heading`);
+}
+if (!truth.licence || !truth.type || !truth.listings || !truth.evidence) {
+  fail(`B.13 checked nothing of one kind: ${JSON.stringify(truth)} — the corpus lost the case, so add a fixture`);
+}
+
+// The header's origin is said once (ADR-0028 as amended): the title, the
+// authors and "What it is" do not each carry the same note.
+let headersChecked = 0;
+for (const path of htmlFiles.filter((file) => /(^|\/)record\/[^/]+\/index\.html$/.test(rel(file)))) {
+  const page = read(path);
+  const start = page.indexOf('class="record__title"');
+  const end = page.indexOf('</h2>', page.search(/<h2 id="[^"]*-what-heading"/));
+  if (start < 0 || end < 0) continue;
+  headersChecked += 1;
+  const notes = [...page.slice(start, end).matchAll(/<details class="origin__note"[^>]*>([\s\S]*?)<\/details>/g)].map((match) => noteText(match[1]));
+  if (new Set(notes).size !== notes.length) fail(`${rel(path)}: the title, the authors and "What it is" repeat one origin`);
+}
+if (!headersChecked) fail('no record page has a title and a "What it is" heading');
+
+// Words for the content, not the interface (ux-10), and none twice (ux-08, ux-09).
+for (const path of htmlFiles) {
+  if (read(path).includes('Origin of the values below')) fail(`${rel(path)}: a section's origin narrates the interface`);
+}
+if (existsSync(aboutPage) && read(aboutPage).includes('in a sentence beside its availability')) {
+  fail('/about/ says the access basis stands beside the availability; it is in the origin note');
+}
+for (const pkg of allRecords.filter((p) => extraOf(p, 'suppressed') === 'true' && !extraOf(p, 'merged_into'))) {
+  const path = join(dist, 'record', pkg.name, 'index.html');
+  if (existsSync(path) && /This page is kept|A curator removed this record/.test(read(path))) {
+    fail(`record/${pkg.name}/: the curator's banner says the removal and the retention again under its heading`);
+  }
+}
+if (existsSync(notIncludedPath)) {
+  const page = read(notIncludedPath);
+  const intro = page.match(/<h1[^>]*>Not included<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+  if (/\d/.test(intro)) fail('not-included/: the intro gives counts the yield table already gives');
+  if (!allRecords.some((p) => extraOf(p, 'merged_into')) && /merged/.test(intro)) {
+    fail('not-included/: the intro names merged records, and no record is merged');
+  }
+  if (/<dt class="dl__label"[^>]*>Not listed<\/dt>/.test(page)) fail('not-included/: each card labels its reason "Not listed" on a page titled Not included');
+}
+
 // ============================================================ verdict
 
 if (failures.length) {
@@ -627,5 +817,8 @@ console.log(
     `${versionsChecked} version DOI(s) shown once on their record's page, ` +
     `${mergesChecked} merge(s) named once from each side, ` +
     `${sectionsChecked} section origin(s) said once, ` +
+    `${headersChecked} header origin(s) said once, ` +
+    `origin notes true on ${truth.licence} licence(s), ${truth.type} software type(s), ${truth.listings} listing(s), ` +
+    `${truth.evidence} out-of-scope record(s) stating their evidence once, ${truth.files} file(s) that are files, ${truth.citations} citation(s) once, ` +
     `${unlistedChecked} record(s) not listed each on not-included/ with route and reason, no unlinkable href`
 );

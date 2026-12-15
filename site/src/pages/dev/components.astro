@@ -96,11 +96,12 @@ const mostVersions = real
   .sort((a, b) => aliasDoisOf(b.pkg).length - aliasDoisOf(a.pkg).length)[0];
 const manyVersions = pick('r-14-many-versions');
 const versionHistory = mostVersions ? readEvents(mostVersions.pkg.name) : [];
-// The two sides of a merge: a real one when the build has one, else two listed
-// records stand in, each of which has a page in either mode.
-const mergedAway = (await allEntries()).find((entry) => isMergedAway(entry.pkg));
-const listedAs = (mergedAway && (await mergedTarget(mergedAway.pkg))) ?? (await catalogue())[0];
-const alsoCatalogued = mergedAway ? await mergedSources(listedAs.pkg) : [(await catalogue())[1]];
+// The two sides of a merge: a real one when the build has one, else fixtures
+// r-17 and r-18, the preprint and the published version it was folded into.
+const mergedAway =
+  (await allEntries()).find((entry) => isMergedAway(entry.pkg) && entry.origin === 'records') ?? pick('r-17-merged-away');
+const listedAs = (await mergedTarget(mergedAway.pkg)) ?? pick('r-18-merge-target');
+const alsoCatalogued = await mergedSources(listedAs.pkg);
 
 const facets = facetsFor(fixtureEntries);
 // The Type facet over the real records too, at the catalogue's own limit: the
@@ -608,15 +609,13 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
 
       <div class="case">
         <h3>Metadata list — “Listed as”, on a merged-away record</h3>
-        {mergedAway && <p class="secondary">Rendered for <code>{mergedAway.pkg.name}</code>.</p>}
-        <MetadataList
-          rows={identifierRows(mergedAway?.pkg ?? alsoCatalogued[0].pkg, { listedAs: listedAs.pkg })}
-        />
+        <p class="secondary">Rendered for <code>{mergedAway.fixtureId ?? mergedAway.pkg.name}</code>.</p>
+        <MetadataList rows={identifierRows(mergedAway.pkg, { listedAs: listedAs.pkg })} />
       </div>
 
       <div class="case">
         <h3>Metadata list — “Also catalogued as”, on the record listed</h3>
-        {mergedAway && <p class="secondary">Rendered for <code>{listedAs.pkg.name}</code>.</p>}
+        <p class="secondary">Rendered for <code>{listedAs.fixtureId ?? listedAs.pkg.name}</code>.</p>
         <MetadataList
           rows={identifierRows(listedAs.pkg, { alsoCatalogued: alsoCatalogued.map((entry) => entry.pkg) })}
         />

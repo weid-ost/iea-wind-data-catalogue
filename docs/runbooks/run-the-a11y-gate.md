@@ -141,11 +141,13 @@ gate and the manual passes audit it directly.
 - an `<h1>` title; metadata as `<dl>` definition lists; badges carry **text**,
   with `aria-hidden` icons; the withdrawn banner is `role="status"` at the top
   of `<main>`; the event-history list is a real list with meaningful text, not
-  icon soup; every origin note is a native `<details>` whose summary names the
-  origin (beside a section's heading it is announced as the origin of the
-  values below, unless one names its own), and "Correct it at …" is a link
+  icon soup; every origin note is a native `<details>` whose summary is
+  announced as "Origin:" and the origin, beside a value or beside a heading
+  alike (where it stands says what it covers), and "Correct it at …" is a link
   that says where it goes; each "Published at"
-  link is named for where it goes.
+  link is named for where it goes. "Technical details" is an `<h2>` in the
+  outline, with its rows behind a native disclosure after it, never inside the
+  `<summary>`, whose children are presentational.
 
 **Cards and lists**
 

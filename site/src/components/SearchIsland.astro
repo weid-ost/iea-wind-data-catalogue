@@ -514,8 +514,11 @@ const shown = rows.length;
     font-size: var(--font-size-small);
   }
 
+  /* One column no wider than the list: a card's longest unbreakable line
+     wraps inside it rather than widening the page (WCAG 1.4.10). */
   .search__list {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
     margin: 0;
     padding: 0;
