@@ -78,6 +78,22 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", blocked_async)
 
 
+@pytest.fixture(autouse=True)
+def no_pacing_waits(monkeypatch: pytest.MonkeyPatch):
+    """``harvest run`` paces Crossref (x-27); no test waits for it.
+
+    The CLI tests run the real pipeline against the real ``sources.yaml``, which
+    configures the process-wide pacer. Its waits are skipped, and its hosts are
+    cleared afterwards so one test's counts never reach the next. The pacer's
+    own tests build a :class:`harvest.http.Pacer` with a fake clock instead.
+    """
+    from harvest import http
+
+    monkeypatch.setattr(http.PACER, "sleep", lambda seconds: None)
+    yield
+    http.PACER.configure({})
+
+
 #: Every credential the harvester can pick up from the environment. Cleared for
 #: every test, so that a developer with a real ``GITHUB_TOKEN`` exported (or a
 #: CI job that has one) never gets a different suite from everyone else. The
@@ -154,9 +170,16 @@ class FakeResponse:
 class FakeClient:
     """A DOI resolver stand-in. ``known`` maps a DOI to the agency that has it."""
 
-    def __init__(self, known: dict[str, str] | None = None, raise_for: set[str] | None = None):
+    def __init__(
+        self,
+        known: dict[str, str] | None = None,
+        raise_for: set[str] | None = None,
+        refuse_for: set[str] | None = None,
+    ):
         self.known = known or {}
         self.raise_for = raise_for or set()
+        #: Agencies that answer HTTP 429, as a rate-limited registry does (x-27).
+        self.refuse_for = refuse_for or set()
         self.calls: list[str] = []
 
     def get(self, url: str, **kwargs):  # noqa: ANN003
@@ -169,6 +192,8 @@ class FakeClient:
                 doi = url[len(prefix):]
                 if agency in self.raise_for:
                     raise ConnectionError(f"{agency} is down")
+                if agency in self.refuse_for:
+                    return FakeResponse(429)
                 if self.known.get(doi) == agency:
                     return FakeResponse(200, {"data": {"id": doi}})
                 return FakeResponse(404)

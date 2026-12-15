@@ -233,6 +233,8 @@ never gets the `malformed` reason that exists at `doi.py:263-265` (vs `:285`). A
 curator can't tell "our parser broke" from "this DOI isn't registered."
 **Decision needed:** split drop reasons into
 `malformed` / `did-not-resolve` / `resolver-unreachable` in the run report?
+*December 2026:* a DOI a registry refused with HTTP 429 is now dropped as
+`rate-limited` (fixture `x-27`). The rest of this split is still open.
 
 ### E4. Two clean Zenodo DOIs genuinely failed — and a transport error silently drops
 **What:** the only 2 non-junk drops — `10.5281/zenodo.10176528`,

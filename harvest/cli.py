@@ -29,7 +29,7 @@ import logging
 import sys
 from pathlib import Path
 
-from harvest import DEFAULT_MAX_CHANGES, __version__, config
+from harvest import DEFAULT_MAX_CHANGES, __version__, config, http
 from harvest.adapters.base import (
     ADAPTERS,
     SourceConfig,
@@ -163,6 +163,9 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
 
     wanted = args.source or list(sources)
     load_adapters(list(sources), root)
+    # x-27: an API's limit is per harvester, not per source, so the pace is
+    # set once for the whole run, before any source asks.
+    http.PACER.configure(config.load_hosts(root))
 
     for name in wanted:
         source_config = SourceConfig.from_mapping(name, sources.get(name))
@@ -196,6 +199,7 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
 
     report.cache_hits = extraction.STATS.hits
     report.cache_misses = extraction.STATS.misses
+    report.add_hosts(http.PACER.report())
     report.pending_extraction = len(
         extraction.read_pending(config.state_dir(root) if root else None)
     )

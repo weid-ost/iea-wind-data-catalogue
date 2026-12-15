@@ -275,6 +275,7 @@ def resolve_doi(doi: str, client: _Fetcher, timeout: float = 20.0) -> DoiResolut
     if not normalised:
         return DoiResolution(doi=str(doi), resolved=False, reason="malformed")
 
+    refused = False
     for agency, endpoint in (("datacite", DATACITE_ENDPOINT), ("crossref", CROSSREF_ENDPOINT)):
         url = endpoint + normalised
         try:
@@ -291,9 +292,15 @@ def resolve_doi(doi: str, client: _Fetcher, timeout: float = 20.0) -> DoiResolut
             return DoiResolution(doi=normalised, resolved=True, agency=agency, payload=payload)
         if status in (404, 410):
             continue
+        refused = refused or status == 429
         log.info("DOI resolver %s returned %s for %s", agency, status, normalised)
 
-    return DoiResolution(doi=normalised, resolved=False, reason="did-not-resolve")
+    # x-27: a registry that refused to answer has not said the DOI is wrong. The
+    # drop still happens (nothing unresolved becomes a record), but the report
+    # says it was the rate limit, so nobody goes hunting for a typo.
+    return DoiResolution(
+        doi=normalised, resolved=False, reason="rate-limited" if refused else "did-not-resolve"
+    )
 
 
 def resolve_or_drop(

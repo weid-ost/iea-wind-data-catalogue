@@ -650,7 +650,7 @@ class IeaWindAdapter(Adapter):
                 content_hash=content_hash(content),
             )
         if classification is None:
-            classification = self._classify_with_model(url, content, cached)
+            classification = self._classify_with_model(url, content)
         page["classification"] = classification
 
         if not classification.record_bearing:
@@ -682,19 +682,21 @@ class IeaWindAdapter(Adapter):
             self._record_pdf_gap(url, result.text, task)
         return page
 
-    def _classify_with_model(
-        self, url: str, content: str, cached: Any = None
-    ) -> PageClassification:
+    def _classify_with_model(self, url: str, content: str) -> PageClassification:
         """Ambiguous page: ask the model, or queue it and treat it as not a list.
 
         ADR-0031: no model and no cache entry means ``None``, the page is
         queued, and the run carries on. Unclassified therefore means **no
         records**, which is the safe direction to fail in — a missing record is
         a gap, a wrong one is a defect.
+
+        Always through ``llm_extract``, which consults the committed cache
+        first and costs no call on a hit: it is the one place hits and misses
+        are counted for the run report (iea-17). Serving the adapter's own
+        cache lookup here instead left ``cache.hits`` at 0 on a run that
+        answered every page from the cache.
         """
-        result = cached if cached is not None else llm_extract(
-            content, context={"url": url, "dois": extract_dois(content)}
-        )
+        result = llm_extract(content, context={"url": url, "dois": extract_dois(content)})
         if result is not None:
             try:
                 result.page()
@@ -846,6 +848,18 @@ class IeaWindAdapter(Adapter):
                     params={"query.bibliographic": title, "rows": 3, "mailto": "tom@octue.com"},
                     timeout=20.0,
                 )
+                status = getattr(response, "status_code", None)
+                if status != 200:
+                    # x-27: a refusal has no JSON body. Reading one anyway hid
+                    # 72 refusals on 2026-12-14 behind "JSONDecodeError".
+                    self._note(
+                        "title_search_failed",
+                        page["url"],
+                        f"Crossref answered HTTP {status}"
+                        + (" (rate limited, after retries)" if status == 429 else ""),
+                        title=title,
+                    )
+                    continue
                 items = (response.json().get("message") or {}).get("items") or []
             except Exception as exc:
                 self._note("title_search_failed", page["url"], f"{type(exc).__name__}: {exc}")

@@ -120,6 +120,13 @@ class TestResolveOrDrop:
         assert drops.drops[0]["reason"] == "did-not-resolve"
         assert "dropped DOI" in caplog.text  # never silent
 
+    def test_x27_a_registry_that_refused_is_named_as_the_reason(self, fake_client) -> None:  # noqa: ANN001
+        """A 429 is not a verdict on the DOI: the drop says it was the rate limit."""
+        client = fake_client({"10.1002/we.1": "crossref"}, refuse_for={"crossref"})
+        drops = DoiDropLog()
+        assert resolve_or_drop("10.1002/we.1", client, drops, "task47 page") is None
+        assert drops.drops[0]["reason"] == "rate-limited"
+
     def test_malformed_doi_is_dropped_not_raised(self, fake_client) -> None:  # noqa: ANN001
         drops = DoiDropLog()
         assert resolve_or_drop("nonsense", fake_client({}), drops) is None

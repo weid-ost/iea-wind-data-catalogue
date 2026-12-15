@@ -35,7 +35,15 @@ from harvest.adapters.ieawind import (
 )
 from harvest.doi import extract_dois
 from harvest.events import read_events
-from harvest.extract import PROMPT_VERSION, content_hash, lookup_cache, main_text, read_pending
+from harvest.extract import (
+    PROMPT_VERSION,
+    STATS,
+    content_hash,
+    lookup_cache,
+    main_text,
+    read_pending,
+    reset_stats,
+)
 from harvest.http import FetchResult
 from harvest.identity import slug_for_identity
 from harvest.models import RawObservation
@@ -556,6 +564,38 @@ class TestIea07TitleSearch:
         assert list(adapter.harvest()) == []
         assert [drop["doi"] for drop in adapter.drop_log.as_notices()] == [doi]
 
+    def test_x27_a_refused_search_is_reported_as_a_refusal_not_a_json_error(self) -> None:
+        """On 2026-12-14, 72 refusals reached the report as "JSONDecodeError"."""
+        url = self.fixture["page_url"]
+        adapter = adapter_for(
+            PageServer({url: html(self.fixture)}),
+            RefusingSearch(),
+            task_pages=[{"iea_task": self.fixture["iea_task"], "url": url}],
+        )
+
+        assert list(adapter.harvest()) == []
+        failures = [n for n in adapter.notices if n["type"] == "title_search_failed"]
+        assert [n["title"] for n in failures] == self.fixture["expected_titles_without_doi"]
+        assert {n["detail"] for n in failures} == {
+            "Crossref answered HTTP 429 (rate limited, after retries)"
+        }
+
+
+class RefusingSearch(Resolver):
+    """Crossref over its limit: every search is a 429 whose body is not JSON."""
+
+    def get(self, url: str, params=None, **kwargs):
+        if params:
+            return Refusal()
+        return super().get(url, params=params, **kwargs)
+
+
+class Refusal:
+    status_code = 429
+
+    def json(self) -> dict:
+        raise ValueError("Expecting value: line 1 column 1 (char 0)")
+
 
 # ---------------------------------------------------------------------------
 # iea-08 — task renumbering
@@ -676,6 +716,58 @@ class TestIea09NotARecord:
         assert {n["type"] for n in adapter.notices} == {
             "extraction_queued", "page_not_record_bearing"
         }
+
+
+@pytest.fixture
+def fresh_stats():
+    """The extraction counters are process-wide: zero them either side."""
+    reset_stats()
+    yield STATS
+    reset_stats()
+
+
+class TestIea17TheCacheIsCounted:
+    """``cache.hits`` read 0 on 14 December 2026, on a run the cache answered.
+
+    The adapter served its own cache lookup, and only ``extract()`` counts.
+    Every page that needs the model now goes through ``extract()``, which reads
+    the cache first and costs no call on a hit.
+    """
+
+    fixture = load("iea-13-workshop-page")
+
+    def adapter(self) -> IeaWindAdapter:
+        url = self.fixture["page_url"]
+        return adapter_for(
+            PageServer({url: html(self.fixture)}),
+            Resolver(datacite={d: {"data": {}} for d in self.fixture["dois_present_on_page"]}),
+        )
+
+    def test_a_page_the_cache_answers_is_a_hit(self, fresh_stats) -> None:  # noqa: ANN001
+        page = self.adapter()._read(self.fixture["page_url"], self.fixture["iea_task"], trusted=False)
+
+        assert page["classification"].method == "llm", "answered by the committed entry"
+        assert (fresh_stats.hits, fresh_stats.misses, fresh_stats.calls) == (1, 0, 0)
+
+    def test_a_page_it_cannot_answer_is_a_miss(
+        self, fresh_stats, repo: Path, monkeypatch: pytest.MonkeyPatch  # noqa: ANN001
+    ) -> None:
+        monkeypatch.setenv("HARVEST_ROOT", str(repo))  # an empty cache, and no model
+
+        self.adapter()._read(self.fixture["page_url"], self.fixture["iea_task"], trusted=False)
+
+        assert (fresh_stats.hits, fresh_stats.misses) == (0, 1)
+
+    def test_a_page_the_patterns_classify_is_neither(self, fresh_stats) -> None:  # noqa: ANN001
+        """Not every page needs the model, so not every page is a lookup that counts."""
+        fixture = load("iea-01-canonical")
+        url = fixture["page_url"]
+        adapter = adapter_for(PageServer({url: html(fixture)}))
+
+        page = adapter._read(url, "task-43", trusted=True)
+
+        assert page["classification"].method != "llm", "classified without the model"
+        assert (fresh_stats.hits, fresh_stats.misses) == (0, 0)
 
 
 class TestAPinnedExtraction:

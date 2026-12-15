@@ -27,6 +27,26 @@ defaults:
   respect_robots: true
   min_request_interval_seconds: 0.2
 
+# Per-host pacing, for an API whose rate limit applies to the harvester as a
+# whole, whichever source is asking (x-27). Every request to a host named here,
+# from any client, waits its turn, and a 429 from it is waited out and retried
+# (at most twice, and at most 60 s of waiting per host per run).
+# data/state/last-run.json -> hosts.<host> reports each run's requests,
+# refusals and give-ups, and the limit the host advertised: if `refused` is not
+# 0, lengthen the interval; if it stays 0 for a few runs, it may be shortened.
+hosts:
+  # Crossref's polite pool (requests that carry a mailto, as ours do) allows 3
+  # requests a second for searches and filtered lists, and 10 for single DOI
+  # lookups (crossref.org/documentation/retrieve-metadata/rest-api/
+  # access-and-authentication, checked 2026-12-15; the x-api-pool and
+  # x-rate-limit-* headers on every answer say the same). Three sources reach
+  # it: the crossref adapter, the DOI resolver and the iea-wind.org title
+  # search. One request every 0.5 s is two a second, under the tighter limit
+  # with room to spare. Unpaced, the title search was refused 72 times in 83 on
+  # 2026-12-14.
+  api.crossref.org:
+    min_request_interval_seconds: 0.5
+
 sources:
 
   # -------------------------------------------------------------------------

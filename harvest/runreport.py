@@ -50,8 +50,13 @@ class RunReport:
     unmapped_licenses: list[dict] = field(default_factory=list)
     #: ``{inclusion_basis: count}``; ``unassessed`` should always be zero.
     inclusion: dict[str, int] = field(default_factory=dict)
+    #: Pages that needed the model: a hit is one the committed cache answered,
+    #: a miss one it could not, which then cost a model call or a queue entry.
     cache_hits: int = 0
     cache_misses: int = 0
+    #: ``{host: pacing and counts}`` for each host ``sources.yaml -> hosts``
+    #: paces (x-27): ``harvest.http.Pacer.report``.
+    hosts: dict[str, dict[str, Any]] = field(default_factory=dict)
     pending_extraction: int = 0
     validation_violations: list[str] = field(default_factory=list)
     ok: bool = True
@@ -84,6 +89,33 @@ class RunReport:
         for notice in notices:
             self.notices.append(dict(notice))
 
+    def add_hosts(self, hosts: Mapping[str, Mapping[str, Any]]) -> None:
+        """Record each paced host, and say so when one refused anything (x-27).
+
+        The pace in ``sources.yaml -> hosts`` is tuned by reading this: a
+        refusal means the interval is too short for the limit the host
+        enforced, whatever it advertised.
+        """
+        self.hosts = {host: dict(hosts[host]) for host in sorted(hosts)}
+        for host, counts in self.hosts.items():
+            refused = int(counts.get("refused", 0) or 0)
+            if not refused:
+                continue
+            gave_up = int(counts.get("gave_up", 0) or 0)
+            self.notices.append({
+                "type": "rate_limited",
+                "host": host,
+                "detail": (
+                    f"{host} refused {refused} of {counts.get('requests', 0)} requests "
+                    f"with HTTP 429, paced at one every "
+                    f"{counts.get('min_request_interval_seconds')} s; "
+                    f"{counts.get('retried', 0)} retried, {gave_up} given up"
+                    + ("" if not gave_up else ", so their answers are missing from this run")
+                ),
+                "refused": refused,
+                "gave_up": gave_up,
+            })
+
     @property
     def cache_hit_rate(self) -> float:
         total = self.cache_hits + self.cache_misses
@@ -114,6 +146,7 @@ class RunReport:
                 "misses": self.cache_misses,
                 "hit_rate": self.cache_hit_rate,
             },
+            "hosts": self.hosts,
             "pending_extraction": self.pending_extraction,
             "validation_violations": self.validation_violations,
         }

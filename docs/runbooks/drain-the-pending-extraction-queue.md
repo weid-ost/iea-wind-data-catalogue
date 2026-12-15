@@ -105,7 +105,10 @@ implemented and covered by `tests/test_extract.py`:
   unchanged from the foundation: the Tier-3 source key derives from the same
   normalised content, and the adapters and the reconciler have to agree.
 - `data/state/last-run.json` carries real `cache.hits`, `cache.misses` and
-  `pending_extraction`.
+  `pending_extraction`. They count the pages that needed the model, and every
+  such page goes through `extract()`, the one place they are counted: before
+  December 2026 the adapter served the cache itself and `cache.hits` read 0
+  whatever the cache answered (fixture `iea-17`).
 - no more than `MAX_EXTRACTIONS` model calls per invocation.
 - content reaching `extract()` is `trafilatura` main content through
   `harvest.sanitize.html_to_text` — never raw HTML. `harvest.extract.main_text`

@@ -26,6 +26,8 @@ export interface LastRun {
   unmapped_licenses?: { identity_key?: string; name?: string; license_raw?: string }[];
   notices?: Record<string, unknown>[];
   cache?: { hits?: number; misses?: number; hit_rate?: number };
+  /** Per-host pacing and its counts (x-27); see `sources.yaml -> hosts`. */
+  hosts?: Record<string, Record<string, unknown>>;
   records?: { total?: number; written?: number; unchanged?: number; pruned?: number };
   sources?: Record<string, Record<string, unknown>>;
 }
