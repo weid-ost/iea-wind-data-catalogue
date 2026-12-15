@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Northern Arizona University, PO Box 15600, Flagstaff AZ USA 86011\",\"family\":\"Acker\",\"given\":\"Thomas L.\",\"name\":\"Acker, Thomas L.\"},{\"affiliation\":\"Hydro-Québec Production, 75 boul René Lévesque Ouest 9e étage, Montréal, Québec, Canada, H2Z 1A4\",\"family\":\"Robitaille\",\"given\":\"André\",\"name\":\"Robitaille, André\"},{\"affiliation\":\"VTT Technical Research Centre of Finland, P.O. Box 1000, 02044 VTT, Finland\",\"family\":\"Holttinen\",\"given\":\"Hannele\",\"name\":\"Holttinen, Hannele\"},{\"affiliation\":\"Hydro Tasmania, Hobart, Australia\",\"family\":\"Piekutowski\",\"given\":\"Marian\",\"name\":\"Piekutowski, Marian\"},{\"affiliation\":\"SINTEF Energi AS, 7465 Trondheim, Norway\",\"family\":\"Tande\",\"given\":\"John Olav Giæver\",\"name\":\"Tande, John Olav Giæver\"}]"
     },

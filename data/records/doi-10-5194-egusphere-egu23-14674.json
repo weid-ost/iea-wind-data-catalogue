@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Giebel\",\"given\":\"Gregor\",\"name\":\"Giebel, Gregor\",\"orcid\":\"0000-0002-4453-8756\"},{\"family\":\"Draxl\",\"given\":\"Caroline\",\"name\":\"Draxl, Caroline\",\"orcid\":\"0000-0001-5532-6268\"},{\"family\":\"Frank\",\"given\":\"Helmut\",\"name\":\"Frank, Helmut\"},{\"family\":\"Zack\",\"given\":\"John\",\"name\":\"Zack, John\"},{\"family\":\"Möhrlen\",\"given\":\"Corinna\",\"name\":\"Möhrlen, Corinna\",\"orcid\":\"0000-0002-8842-1533\"},{\"family\":\"Kariniotakis\",\"given\":\"George\",\"name\":\"Kariniotakis, George\"},{\"family\":\"Browell\",\"given\":\"Jethro\",\"name\":\"Browell, Jethro\"},{\"family\":\"Bessa\",\"given\":\"Ricardo\",\"name\":\"Bessa, Ricardo\"},{\"family\":\"Lenaghan\",\"given\":\"David\",\"name\":\"Lenaghan, David\"}]"
     },

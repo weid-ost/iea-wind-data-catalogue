@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"School of Engineering, Lancaster University, Lancaster, United Kingdom\",\"family\":\"Campobasso\",\"given\":\"M. Sergio\",\"name\":\"Campobasso, M. Sergio\"},{\"affiliation\":\"Department of Mechanical and Aerospace Engineering, Sapienza University of Rome, Rome, Italy\",\"family\":\"Castorrini\",\"given\":\"Alessio\",\"name\":\"Castorrini, Alessio\"},{\"affiliation\":\"National Renewable Energy Center (CENER), Sarriguren, Spain\",\"family\":\"Bretos\",\"given\":\"David\",\"name\":\"Bretos, David\"},{\"affiliation\":\"National Renewable Energy Center (CENER), Sarriguren, Spain\",\"family\":\"Mendez\",\"given\":\"Beatriz\",\"name\":\"Mendez, Beatriz\"},{\"affiliation\":\"Sandia National Laboratories, Albuquerque, New Mexico, United States\",\"family\":\"Maniaci\",\"given\":\"David C.\",\"name\":\"Maniaci, David C.\"},{\"affiliation\":\"Fraunhofer IWES, Oldenburg, Germany\",\"family\":\"Theron\",\"given\":\"Johannes N.\",\"name\":\"Theron, Johannes N.\"},{\"affiliation\":\"DTU Wind, Technical University of Denmark, Risø, Denmark\",\"family\":\"Meyer Forsting\",\"given\":\"Alexander\",\"name\":\"Meyer Forsting, Alexander\"},{\"affiliation\":\"DTU Wind, Technical University of Denmark, Risø, Denmark\",\"family\":\"Sørensen\",\"given\":\"Niels N.\",\"name\":\"Sørensen, Niels N.\"},{\"affiliation\":\"TNO, Wind Energy Technology, Petten, The Netherlands\",\"family\":\"Vimalakanthan\",\"given\":\"Kisorthman\",\"name\":\"Vimalakanthan, Kisorthman\"},{\"affiliation\":\"TNO, Wind Energy Technology, Petten, The Netherlands\",\"family\":\"Caboni\",\"given\":\"Marco\",\"name\":\"Caboni, Marco\"},{\"affiliation\":\"Nordex SE, Hamburg, Germany\",\"family\":\"Gutierrez\",\"given\":\"Ruben\",\"name\":\"Gutierrez, Ruben\"},{\"affiliation\":\"Nordex SE, Hamburg, Germany\",\"family\":\"Gorbachova\",\"given\":\"Yana\",\"name\":\"Gorbachova, Yana\"},{\"affiliation\":\"National Institute of Advanced Industrial Science and Technology (AIST), Fukushima, Japan\",\"family\":\"Aihara\",\"given\":\"Aya\",\"name\":\"Aihara, Aya\"},{\"affiliation\":\"Vestas Technology Centre Porto, Leça do Balio, Porto, Portugal\",\"family\":\"Grasso\",\"given\":\"Francesco\",\"name\":\"Grasso, Francesco\"}]"
     },
@@ -46,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_date",

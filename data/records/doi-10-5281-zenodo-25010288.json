@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"ZX Lidars\",\"family\":\"Pitter\",\"given\":\"Mark\",\"name\":\"Pitter, Mark\"},{\"affiliation\":\"ZX Lidars\",\"family\":\"Slinger\",\"given\":\"Chris\",\"name\":\"Slinger, Chris\"},{\"affiliation\":\"ZX Lidars\",\"family\":\"MacDonald\",\"given\":\"Euan\",\"name\":\"MacDonald, Euan\",\"orcid\":\"0000-0003-2313-1954\"},{\"affiliation\":\"ZX Lidars\",\"family\":\"Glindon\",\"given\":\"Zack\",\"name\":\"Glindon, Zack\"},{\"affiliation\":\"ZX Lidars\",\"family\":\"White\",\"given\":\"Steven\",\"name\":\"White, Steven\"},{\"affiliation\":\"ZX Lidars\",\"family\":\"Harris\",\"given\":\"Mike\",\"name\":\"Harris, Mike\"},{\"affiliation\":\"sowento GmbH\",\"family\":\"Fu\",\"given\":\"Wei\",\"name\":\"Fu, Wei\",\"orcid\":\"0000-0001-5111-5631\"},{\"affiliation\":\"sowento GmbH\",\"family\":\"van den Broek\",\"given\":\"Maarten\",\"name\":\"van den Broek, Maarten\",\"orcid\":\"0000-0001-7396-4001\"},{\"affiliation\":\"sowento GmbH\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"}]"
     },
@@ -46,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_date",

@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Stehly\",\"given\":\"Tyler J.\",\"name\":\"Stehly, Tyler J.\"},{\"affiliation\":\"Offshore Renewable Energy Catapult (United Kingdom)\",\"family\":\"Noonan\",\"given\":\"Miriam\",\"name\":\"Noonan, Miriam\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"family\":\"Mora\",\"given\":\"David\",\"name\":\"Mora, David\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"family\":\"Kitzing\",\"given\":\"Lena\",\"name\":\"Kitzing, Lena\"},{\"affiliation\":\"Offshore Renewable Energy Catapult (United Kingdom)\",\"family\":\"Smart\",\"given\":\"Gavin\",\"name\":\"Smart, Gavin\"},{\"affiliation\":\"Fraunhofer Institute (Germany)\",\"family\":\"Berkhout\",\"given\":\"Volker\",\"name\":\"Berkhout, Volker\"},{\"affiliation\":\"Univ. of Tokyo (Japan)\",\"family\":\"Kikuchi\",\"given\":\"Yuka\",\"name\":\"Kikuchi, Yuka\"}]"
     },

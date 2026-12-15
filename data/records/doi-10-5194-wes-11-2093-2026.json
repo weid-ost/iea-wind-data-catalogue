@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR) (Cologne, Germany); Technical University of Munich (Munich, Germany)\",\"family\":\"Faccioni\",\"given\":\"Matteo\",\"name\":\"Faccioni, Matteo\",\"orcid\":\"0009-0005-7959-1222\"},{\"family\":\"Kiehn\",\"given\":\"Daniel\",\"name\":\"Kiehn, Daniel\",\"orcid\":\"0000-0001-7383-0740\"},{\"family\":\"Vrancken\",\"given\":\"Patrick\",\"name\":\"Vrancken, Patrick\",\"orcid\":\"0000-0003-2364-5576\"}]"
     },

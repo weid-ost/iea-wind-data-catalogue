@@ -1,6 +1,14 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Risø DTU\",\"family\":\"Gregor\",\"given\":\"Giebel\",\"name\":\"Gregor, Giebel\"},{\"affiliation\":\"EPRI\",\"family\":\"Caroline\",\"given\":\"Drax\",\"name\":\"Caroline, Drax\"},{\"affiliation\":\"DWD\",\"family\":\"Corinna\",\"given\":\"M{ö}hrlen\",\"name\":\"Corinna, M{ö}hrlen\"},{\"affiliation\":\"DWD\",\"family\":\"Helmut\",\"given\":\"Frank\",\"name\":\"Helmut, Frank\"},{\"affiliation\":\"PERSEE\",\"family\":\"Kariniotakis\",\"given\":\"Georges\",\"name\":\"Kariniotakis, Georges\"},{\"affiliation\":\"INESC\",\"family\":\"Jethro\",\"given\":\"Browell\",\"name\":\"Jethro, Browell\"},{\"affiliation\":\"INESC\",\"family\":\"Jorge\",\"given\":\"Bessa Ricardo\",\"name\":\"Jorge, Bessa Ricardo\"},{\"affiliation\":\"VTT\",\"family\":\"David\",\"given\":\"Lenaghan\",\"name\":\"David, Lenaghan\"},{\"affiliation\":\"VTT\",\"family\":\"Jie\",\"given\":\"Yan\",\"name\":\"Jie, Yan\"},{\"affiliation\":\"VTT\",\"family\":\"Irene\",\"given\":\"Schicker\",\"name\":\"Irene, Schicker\"},{\"affiliation\":\"VTT\",\"family\":\"Niina\",\"given\":\"Helist{ö}\",\"name\":\"Niina, Helist{ö}\"},{\"family\":\"Hannele\",\"given\":\"Holttinen\",\"name\":\"Hannele, Holttinen\"}]"
     },
