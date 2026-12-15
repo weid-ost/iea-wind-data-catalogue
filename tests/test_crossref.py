@@ -258,6 +258,17 @@ class TestCr01Canonical:
         assert raw == "http://onlinelibrary.wiley.com/termsAndConditions#vor"
         assert map_license(raw) == ("notspecified", False)
 
+    def test_every_licence_entry_is_kept_verbatim_for_the_access_to_be_weighed(self) -> None:
+        """#55, MAPPING_VERSION 3: each entry's content version and delay decide
+        whether its licence is evidence of open access, so all of them are kept,
+        not only the URL of the one shown as the licence (harvest.access)."""
+        assert MAPPING_VERSION == 3
+        for fixture_id in ("cr-01-canonical", "cr-02-partial-date", "cr-07b-retraction-notice"):
+            source = mapped(fixture_id).source
+            assert source.extra["crossref_license"] == payload_of(fixture_id)["license"]
+            assert source.access_status is None
+        assert "crossref_license" not in mapped("cr-03b-proceedings-article").source.extra
+
     def test_crossrefs_duplicate_relation_assertions_are_deduplicated(self) -> None:
         """Crossref asserts each relation twice, by subject and by object."""
         raw = payload_of("cr-01-canonical")

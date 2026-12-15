@@ -13,8 +13,12 @@
   "record": {
     "extras": [
       {
+        "key": "access_basis",
+        "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+      },
+      {
         "key": "access_status",
-        "value": "open"
+        "value": "unknown"
       },
       {
         "key": "first_seen",
@@ -115,8 +119,12 @@
     "github-api-evangelist-sunedison": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
         },
         {
           "key": "first_seen",

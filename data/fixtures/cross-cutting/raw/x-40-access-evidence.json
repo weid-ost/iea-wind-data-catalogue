@@ -1,0 +1,535 @@
+{
+  "note": "INVENTED, on the reserved 10.5072 prefix and with invented repositories: ten identities, one per rung of the access evidence (#55, ADR-0041 §3 as amended). 1: Zenodo states restricted and DataCite's rights list says open access; the repository comes first, though DataCite outranks Zenodo in sources.yaml. 2: DataCite says \"Open Access\" in words only. 3: DataCite gives a COAR open-access URI beside an NC-ND licence. 4: DataCite gives CC BY and no access term, so the catalogue derives open from the licence. 5: DataCite gives CC BY-NC-ND, which is not an open licence: Not stated. 6: Crossref gives CC BY for the version of record with delay 0: open. 7: Crossref gives CC BY only 365 days after publication, and a text-mining licence from day one: Not stated. 8: Crossref gives no licence, and a curator states that the publisher asks readers to register. 9: a GitHub repository with an MIT licence: open, with the licence as its basis. 10: a public GitHub repository with no licence, as the adapter wrote it before #55 (access_status open because it was public), which reads Not stated: GitHub takes access from the licence field, never from being public. Restricted is never inferred.",
+  "annotations_yaml": {
+    "identity_key": "10.5072/journal.4000408",
+    "actor": "curator:example",
+    "annotations": [
+      {
+        "local": {
+          "access_status": "registration-required"
+        },
+        "note": "the publisher serves the full text to registered readers only",
+        "observed_at": "2026-12-02T09:00:00Z"
+      }
+    ]
+  },
+  "events": [
+    {
+      "observed_at": "2026-12-01T06:00:00Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/zenodo.4000401",
+      "source_system": "datacite",
+      "source_id": "10.5072/zenodo.4000401",
+      "source_key": "2026-11-30T10:00:00Z~m2",
+      "actor": "harvest/datacite",
+      "discovered_via": [
+        "query:\"IEA Wind Task\""
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA Wind Task 43 met-mast measurements, campaign 2",
+        "doi": "10.5072/zenodo.4000401",
+        "url": "https://doi.org/10.5072/zenodo.4000401",
+        "source_urls": [
+          "https://doi.org/10.5072/zenodo.4000401"
+        ],
+        "authors": [
+          {
+            "name": "Lindqvist, Maren"
+          }
+        ],
+        "publisher": "Zenodo",
+        "published_date": "2025-06-01",
+        "resource_kind": "dataset",
+        "withdrawn": false,
+        "extra": {
+          "rights_list": [
+            {
+              "rights": "Creative Commons Attribution 4.0 International",
+              "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+              "rightsIdentifier": "cc-by-4.0"
+            },
+            {
+              "rights": "Open Access",
+              "rightsUri": "info:eu-repo/semantics/openAccess"
+            }
+          ]
+        },
+        "license_raw": "cc-by-4.0",
+        "license_id": "cc-by"
+      }
+    },
+    {
+      "observed_at": "2026-12-01T06:01:00Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/zenodo.4000401",
+      "source_system": "zenodo",
+      "source_id": "4000401",
+      "source_key": "3@10.5072/zenodo.4000401~m3",
+      "actor": "harvest/zenodo",
+      "discovered_via": [
+        "community:iea_wind_task_43"
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA Wind Task 43 met-mast measurements, campaign 2",
+        "doi": "10.5072/zenodo.4000401",
+        "url": "https://zenodo.org/records/4000401",
+        "source_urls": [
+          "https://zenodo.org/records/4000401"
+        ],
+        "authors": [
+          {
+            "name": "Lindqvist, Maren"
+          }
+        ],
+        "publisher": "Zenodo",
+        "published_date": "2025-06-01",
+        "resource_kind": "dataset",
+        "withdrawn": false,
+        "extra": {
+          "zenodo_resource_type": "dataset"
+        },
+        "license_raw": "cc-by-4.0",
+        "license_id": "cc-by",
+        "access_status": "restricted"
+      }
+    },
+    {
+      "observed_at": "2026-12-01T06:02:00Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/tib.4000402",
+      "source_system": "datacite",
+      "source_id": "10.5072/tib.4000402",
+      "source_key": "2026-11-02T08:00:00Z~m2",
+      "actor": "harvest/datacite",
+      "discovered_via": [
+        "query:\"IEA Wind Task\""
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "Icing losses at Nordic wind farms: IEA Wind Task 54 report",
+        "doi": "10.5072/tib.4000402",
+        "url": "https://doi.org/10.5072/tib.4000402",
+        "source_urls": [
+          "https://doi.org/10.5072/tib.4000402"
+        ],
+        "authors": [
+          {
+            "name": "Lindqvist, Maren"
+          }
+        ],
+        "publisher": "Technische Informationsbibliothek (TIB)",
+        "published_date": "2025-06-01",
+        "resource_kind": "report",
+        "withdrawn": false,
+        "extra": {
+          "rights_list": [
+            {
+              "rights": "Open Access"
+            }
+          ]
+        },
+        "license_raw": "Open Access",
+        "license_id": "notspecified"
+      }
+    },
+    {
+      "observed_at": "2026-12-01T06:03:00Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/repo.4000403",
+      "source_system": "datacite",
+      "source_id": "10.5072/repo.4000403",
+      "source_key": "2026-10-15T08:00:00Z~m2",
+      "actor": "harvest/datacite",
+      "discovered_via": [
+        "query:\"IEA Wind Task\""
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA Wind Task 52 lidar scan geometry, thesis data",
+        "doi": "10.5072/repo.4000403",
+        "url": "https://doi.org/10.5072/repo.4000403",
+        "source_urls": [
+          "https://doi.org/10.5072/repo.4000403"
+        ],
+        "authors": [
+          {
+            "name": "Lindqvist, Maren"
+          }
+        ],
+        "publisher": "Example University Repository",
+        "published_date": "2025-06-01",
+        "resource_kind": "dataset",
+        "withdrawn": false,
+        "extra": {
+          "rights_list": [
+            {
+              "rightsUri": "http://purl.org/coar/access_right/c_abf2"
+            },
+            {
+              "rights": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+              "rightsIdentifier": "cc-by-nc-nd-4.0"
+            }
+          ]
+        },
+        "license_raw": "cc-by-nc-nd-4.0",
+        "license_id": "cc-nc-nd"
+      }
+    },
+    {
+      "observed_at": "2026-12-01T06:04:00Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/repo.4000404",
+      "source_system": "datacite",
+      "source_id": "10.5072/repo.4000404",
+      "source_key": "2026-10-16T08:00:00Z~m2",
+      "actor": "harvest/datacite",
+      "discovered_via": [
+        "query:\"IEA Wind Task\""
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA Wind Task 37 reference turbine ontology",
+        "doi": "10.5072/repo.4000404",
+        "url": "https://doi.org/10.5072/repo.4000404",
+        "source_urls": [
+          "https://doi.org/10.5072/repo.4000404"
+        ],
+        "authors": [
+          {
+            "name": "Lindqvist, Maren"
+          }
+        ],
+        "publisher": "Example University Repository",
+        "published_date": "2025-06-01",
+        "resource_kind": "dataset",
+        "withdrawn": false,
+        "extra": {
+          "rights_list": [
+            {
+              "rights": "Creative Commons Attribution 4.0 International",
+              "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+              "rightsIdentifier": "cc-by-4.0"
+            }
+          ]
+        },
+        "license_raw": "cc-by-4.0",
+        "license_id": "cc-by"
+      }
+    },
+    {
+      "observed_at": "2026-12-01T06:05:00Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/repo.4000405",
+      "source_system": "datacite",
+      "source_id": "10.5072/repo.4000405",
+      "source_key": "2026-10-17T08:00:00Z~m2",
+      "actor": "harvest/datacite",
+      "discovered_via": [
+        "query:\"IEA Wind Task\""
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA Wind Task 36 forecast trial, verification set",
+        "doi": "10.5072/repo.4000405",
+        "url": "https://doi.org/10.5072/repo.4000405",
+        "source_urls": [
+          "https://doi.org/10.5072/repo.4000405"
+        ],
+        "authors": [
+          {
+            "name": "Lindqvist, Maren"
+          }
+        ],
+        "publisher": "Example University Repository",
+        "published_date": "2025-06-01",
+        "resource_kind": "dataset",
+        "withdrawn": false,
+        "extra": {
+          "rights_list": [
+            {
+              "rights": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+              "rightsIdentifier": "cc-by-nc-nd-4.0"
+            }
+          ]
+        },
+        "license_raw": "cc-by-nc-nd-4.0",
+        "license_id": "cc-nc-nd"
+      }
+    },
+    {
+      "observed_at": "2026-12-01T06:06:00Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/wes.4000406",
+      "source_system": "crossref",
+      "source_id": "10.5072/wes.4000406",
+      "source_key": "2026-09-01T00:00:00Z~m3",
+      "actor": "harvest/crossref",
+      "discovered_via": [
+        "query:iea-wind-task-by-title"
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "Wake steering in IEA Wind Task 44: a field campaign",
+        "doi": "10.5072/wes.4000406",
+        "url": "https://doi.org/10.5072/wes.4000406",
+        "source_urls": [
+          "https://doi.org/10.5072/wes.4000406"
+        ],
+        "authors": [
+          {
+            "name": "Lindqvist, Maren"
+          }
+        ],
+        "publisher": "Copernicus GmbH",
+        "published_date": "2025-06-01",
+        "resource_kind": "publication",
+        "withdrawn": false,
+        "extra": {
+          "crossref_type": "journal-article",
+          "crossref_license": [
+            {
+              "URL": "http://creativecommons.org/licenses/by/4.0/",
+              "content-version": "vor",
+              "delay-in-days": 0,
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    6,
+                    1
+                  ]
+                ],
+                "date-time": "2025-06-01T00:00:00Z",
+                "timestamp": 1748736000000
+              }
+            }
+          ]
+        },
+        "license_raw": "http://creativecommons.org/licenses/by/4.0/",
+        "license_id": "cc-by"
+      }
+    },
+    {
+      "observed_at": "2026-12-01T06:07:00Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/journal.4000407",
+      "source_system": "crossref",
+      "source_id": "10.5072/journal.4000407",
+      "source_key": "2026-09-02T00:00:00Z~m3",
+      "actor": "harvest/crossref",
+      "discovered_via": [
+        "query:iea-wind-task-by-title"
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "Blade erosion in IEA Wind Task 46: a review",
+        "doi": "10.5072/journal.4000407",
+        "url": "https://doi.org/10.5072/journal.4000407",
+        "source_urls": [
+          "https://doi.org/10.5072/journal.4000407"
+        ],
+        "authors": [
+          {
+            "name": "Lindqvist, Maren"
+          }
+        ],
+        "publisher": "Example Publisher",
+        "published_date": "2025-06-01",
+        "resource_kind": "publication",
+        "withdrawn": false,
+        "extra": {
+          "crossref_type": "journal-article",
+          "crossref_license": [
+            {
+              "URL": "http://creativecommons.org/licenses/by/4.0/",
+              "content-version": "vor",
+              "delay-in-days": 365,
+              "start": {
+                "date-parts": [
+                  [
+                    2026,
+                    6,
+                    1
+                  ]
+                ],
+                "date-time": "2026-06-01T00:00:00Z",
+                "timestamp": 1780272000000
+              }
+            },
+            {
+              "URL": "https://example.org/tdm-licence",
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "start": {
+                "date-parts": [
+                  [
+                    2025,
+                    6,
+                    1
+                  ]
+                ],
+                "date-time": "2025-06-01T00:00:00Z",
+                "timestamp": 1748736000000
+              }
+            }
+          ]
+        },
+        "license_raw": "http://creativecommons.org/licenses/by/4.0/",
+        "license_id": "cc-by"
+      }
+    },
+    {
+      "observed_at": "2026-12-01T06:08:00Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/journal.4000408",
+      "source_system": "crossref",
+      "source_id": "10.5072/journal.4000408",
+      "source_key": "2026-09-03T00:00:00Z~m3",
+      "actor": "harvest/crossref",
+      "discovered_via": [
+        "query:iea-wind-task-by-title"
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA Wind Task 25 grid integration recommendations",
+        "doi": "10.5072/journal.4000408",
+        "url": "https://doi.org/10.5072/journal.4000408",
+        "source_urls": [
+          "https://doi.org/10.5072/journal.4000408"
+        ],
+        "authors": [
+          {
+            "name": "Lindqvist, Maren"
+          }
+        ],
+        "publisher": "Example Society",
+        "published_date": "2025-06-01",
+        "resource_kind": "publication",
+        "withdrawn": false,
+        "extra": {
+          "crossref_type": "journal-article"
+        },
+        "license_id": "notspecified"
+      }
+    },
+    {
+      "observed_at": "2026-12-01T06:09:00Z",
+      "event_type": "scraped",
+      "identity_key": "github|IEA-Task-43/wra-converter",
+      "source_system": "github",
+      "source_id": "IEA-Task-43/wra-converter",
+      "source_key": "v1.2.0:3f2e1d:4c5b6a7d8e9f0a1b~m3",
+      "actor": "harvest/github",
+      "discovered_via": [
+        "org:IEA-Task-43"
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA-Task-43/wra-converter",
+        "notes": "Converts met-mast logger files to the WRA data model.",
+        "url": "https://github.com/IEA-Task-43/wra-converter",
+        "source_urls": [
+          "https://github.com/IEA-Task-43/wra-converter"
+        ],
+        "authors": [],
+        "publisher": "GitHub",
+        "published_date": "2025-03-01",
+        "version": "v1.2.0",
+        "license_raw": "MIT",
+        "license_id": "mit",
+        "resource_kind": "software",
+        "keywords": [],
+        "iea_task": [
+          "task-43"
+        ],
+        "withdrawn": false,
+        "extra": {
+          "github_full_name": "IEA-Task-43/wra-converter",
+          "github_archived": false
+        }
+      }
+    },
+    {
+      "observed_at": "2026-12-01T06:10:00Z",
+      "event_type": "scraped",
+      "identity_key": "github|IEA-Task-43/campaign-notebooks",
+      "source_system": "github",
+      "source_id": "IEA-Task-43/campaign-notebooks",
+      "source_key": ":9a8b7c:0f1e2d3c4b5a6978~m3",
+      "actor": "harvest/github",
+      "discovered_via": [
+        "org:IEA-Task-43"
+      ],
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA-Task-43/campaign-notebooks",
+        "notes": "Notebooks from the Task 43 measurement campaigns.",
+        "url": "https://github.com/IEA-Task-43/campaign-notebooks",
+        "source_urls": [
+          "https://github.com/IEA-Task-43/campaign-notebooks"
+        ],
+        "authors": [],
+        "publisher": "GitHub",
+        "published_date": "2024-11-12",
+        "license_id": "notspecified",
+        "resource_kind": "software",
+        "access_status": "open",
+        "keywords": [],
+        "iea_task": [
+          "task-43"
+        ],
+        "withdrawn": false,
+        "extra": {
+          "github_full_name": "IEA-Task-43/campaign-notebooks",
+          "github_archived": false
+        }
+      }
+    }
+  ]
+}

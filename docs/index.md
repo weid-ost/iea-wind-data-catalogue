@@ -132,7 +132,7 @@ tabulated in [[ckan-promotion-path]] §11.
 ### What the words mean
 
 - [[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]] — `vocabulary.yaml`, kind › type, IEA Wind's own publication types
-- [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]] — mapping versions and the Zenodo DOI backfill
+- [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]] — mapping versions, the Zenodo DOI backfill, and access from the strongest evidence (amended, #55)
 - [[adr-0042-the-concept-doi-is-the-record]] — version DOIs merge into the concept, and are kept
 - [[adr-0043-what-belongs-in-the-catalogue]] — attributed to IEA Wind, or citing/cited by something that is
 

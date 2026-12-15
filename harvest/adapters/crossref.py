@@ -98,8 +98,12 @@ What this adapter deliberately does not do
       authentication. Publishing them as CKAN resources would imply a download
       that often is not there. They are kept verbatim in
       ``source.extra.crossref_links``; the landing page is in ``source_urls``.
-    * **No ``access_status``.** Crossref does not state one, and an open
-      licence is not a promise of an open copy. Absent beats guessed.
+    * **No ``access_status``.** Crossref does not state one. Its ``license``
+      array is kept verbatim in ``source.extra.crossref_license``, with each
+      entry's content version and ``delay-in-days``, and :mod:`harvest.access`
+      reads it when the record is materialised: an open licence for the
+      version of record from publication is evidence of open access, and a
+      delayed or text-mining licence is not (#55).
     * **No ``iea_task``.** Crossref never states task membership. A title
       saying "IEA Wind Task 43" is the *work* saying it, not the registry, and
       a pure ``map()`` cannot check the number against ``groups.yaml``.
@@ -199,7 +203,10 @@ SELECT_FIELDS: tuple[str, ...] = (
 #:
 #: 2 — preserve the DOIs of the work's reference list as
 #:     ``extra.crossref_references`` (ADR-0043).
-MAPPING_VERSION = 2
+#: 3 — preserve the ``license`` array verbatim as ``extra.crossref_license``:
+#:     an open licence for the version of record from publication
+#:     (``delay-in-days`` 0) is evidence of open access (#55).
+MAPPING_VERSION = 3
 
 #: Crossref's ``type`` vocabulary mapped to the catalogue's ``resource_kind``.
 #: Unlisted types fall back to ``publication``: Crossref registers published
@@ -647,6 +654,9 @@ def _extra(item: dict[str, Any], own_doi: str | None, preprint_of: str | None) -
         ("crossref_issn", "ISSN"),
         ("crossref_isbn", "ISBN"),
         ("crossref_event", "event"),
+        # Every entry, with its content version, start and delay: the record's
+        # licence is one of them, and access is weighed from all (#55).
+        ("crossref_license", "license"),
         ("crossref_links", "link"),
         ("crossref_update_to", "update-to"),
         ("crossref_updated_by", "updated-by"),

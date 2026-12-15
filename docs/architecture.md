@@ -110,7 +110,7 @@ visitor rather than only to a CI dashboard.
 | replay annotations | `harvest.annotations.apply_annotations` | `data/events/<slug>.jsonl` | `data/annotations/*.yaml` → `annotated` events, idempotently; part of `run` and `materialize` |
 | check pins | `harvest.annotations.check_pins` | `data/events/<slug>.jsonl` | one `pin_notice` per observed source key when a pinned page moves (§4.3) |
 | resolve | `harvest.events.resolve` | nothing | folds a log into a `ResolvedRecord` |
-| materialise | `harvest.materialize.materialize_all` | `data/records/<slug>.json` | byte-stable; prunes orphans |
+| materialise | `harvest.materialize.materialize_all` | `data/records/<slug>.json` | byte-stable; prunes orphans. Derives what no source states alone: the specific type ([[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]]), the inclusion basis ([[adr-0043-what-belongs-in-the-catalogue]]) and the access status with its basis, strongest evidence first (`harvest.access`, #55) |
 | validate | `harvest.ckan_compat.validate_records` | nothing | prints **every** violation, not the first |
 | reconcile Task tables | `harvest.tasktables.reconcile` | nothing | each iea-wind.org Task publication table the run read, against the listed records: held, held under another DOI, missing (with cause), unmatched (#41, `iea-18`) |
 | keep validators | `harvest.http.save_fetch_states` | `data/state/fetch-state.json` | only after a run that passed the gate, and per source only if it wrote every change it found; ignored beside any other `data/events/` (#29) |
@@ -273,7 +273,7 @@ and the pipeline has been run end to end against the live upstreams. `uv run
 pytest` is green.
 
 The foundation: `harvest/models.py`, `identity.py`, `doi.py`, `licenses.py`,
-`sanitize.py`, `http.py`, `events.py`, `materialize.py`, `ckan_compat.py`,
+`sanitize.py`, `http.py`, `events.py`, `materialize.py`, `access.py`, `ckan_compat.py`,
 `config.py`, `runreport.py`, `cli.py`, the adapter base and registry, the three
 YAML registers, `schema/ckan-scheming.json`, the `Makefile` and
 `harvest/CONTRACT.md`.

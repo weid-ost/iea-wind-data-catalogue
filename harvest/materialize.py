@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from harvest import config
+from harvest.access import derive_access
 from harvest.ckan_compat import Violation, tagify, validate_records
 from harvest.events import iter_identity_keys, log_problems, resolve
 from harvest.institutions import infer_owner_org
@@ -48,6 +49,7 @@ log = logging.getLogger(__name__)
 #: The custom fields carried in ``extras``, all as strings. Documented in
 #: ``schema/ckan-scheming.json`` and in ``harvest/CONTRACT.md``.
 EXTRA_KEYS = (
+    "access_basis",
     "access_status",
     "authors",
     "container",
@@ -161,6 +163,14 @@ def build_extras(
         elif "resource_kind" in provenance:
             provenance["resource_type"] = dict(provenance["resource_kind"])
 
+    # Access is weighed from what each source stated, strongest evidence first,
+    # and always says why (harvest.access, #55). Its provenance is the evidence
+    # it rests on; "Not stated" rests on none, so it has no provenance.
+    access = derive_access(resolved)
+    provenance.pop("access_status", None)
+    if access.provenance is not None:
+        provenance["access_status"] = access.provenance.model_dump(mode="json", exclude_none=True)
+
     candidates: dict[str, Any] = {
         "identity_key": resolved.identity_key,
         "identity_kind": identity_kind(resolved.identity_key),
@@ -188,7 +198,10 @@ def build_extras(
         # finding, not a missing field.
         "inclusion_basis": (inclusion or ("none", ""))[0],
         "inclusion_evidence": (inclusion or ("none", ""))[1] or None,
-        "access_status": effective.get("access_status"),
+        # Always present, like the inclusion basis: "nothing states it" is a
+        # finding, and the sentence says what was looked at.
+        "access_status": access.status,
+        "access_basis": access.basis,
         "embargo_date": effective.get("embargo_date"),
         "authors": effective.get("authors") or None,
         "publisher": effective.get("publisher"),

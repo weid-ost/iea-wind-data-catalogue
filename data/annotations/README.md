@@ -70,4 +70,7 @@ into this directory and point its `identity_key` at a record that exists.
 * `resource_kind`, `access_status`, `suppressed`, `pinned` — **scalar**: the
   latest local event wins, and if a source ever starts providing the field, the
   source displaces you and a `displacement` notice appears in the run report.
+  For `access_status` the source is the repository or the DOI registry; an
+  access the catalogue only derives from an open licence does not displace you
+  (#55).
 * Deletion is never an option. Suppression retains the record and its URL.

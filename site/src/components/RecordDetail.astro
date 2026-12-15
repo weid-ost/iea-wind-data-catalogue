@@ -60,7 +60,7 @@ import { deadLinksFor, readLinkCheck, type DeadLink } from '../lib/state';
 import { organization, organizationTitle, taskShort } from '../lib/registers';
 import { filterHref, recordPath } from '../lib/url';
 import { hostTip, kindTip, withdrawnTip, pinnedTip } from '../lib/tooltips';
-import { typeLabel } from '../lib/vocabulary';
+import { statusLabel, typeLabel } from '../lib/vocabulary';
 import { safeHtml, safeLinks } from '../safety.mjs';
 
 interface Props {
@@ -106,6 +106,9 @@ const resourceType = resourceTypeOf(pkg);
 // Where the artifact lives, as against which adapter read about it (issue #2).
 const hosts = hostsOf(pkg);
 const access = extra(pkg, 'access_status');
+// One sentence: who stated the access, or what the catalogue derived it from
+// (harvest/access.py, #55). Shown under the value and in the badge's tooltip.
+const accessBasis = extra(pkg, 'access_basis');
 const retraction = retractionOf(pkg);
 const withdrawn = isWithdrawn(pkg);
 // Merged away into another record: kept and citable, but not listed
@@ -190,7 +193,12 @@ const rows = [
   // What the source actually said, alongside what it was mapped to. The mapping
   // is ours; the string is theirs, and both belong on the page.
   { label: 'Licence as stated', value: licenseRaw, mono: true },
-  { field: 'access_status', label: 'Availability', value: access && access.replace(/-/g, ' ') },
+  {
+    field: 'access_status',
+    label: 'Availability',
+    value: access && statusLabel(access),
+    detail: accessBasis,
+  },
   { field: 'embargo_date', label: 'Embargoed until', value: formatDate(extra(pkg, 'embargo_date')) },
   {
     label: 'Institution',
@@ -259,7 +267,7 @@ const rows = [
         )}
       </span>
     )}
-    <AvailabilityBadge status={access} embargoDate={extra(pkg, 'embargo_date')} />
+    <AvailabilityBadge status={access} embargoDate={extra(pkg, 'embargo_date')} basis={accessBasis} />
     {withdrawn && <Badge tone="withdrawn" icon="⊘" tip={withdrawnTip}>Withdrawn</Badge>}
     {/* Not violet: violet is reserved site-wide for machine inference
         (ADR-0028 §5, ADR-0039 §4), and a pin is the opposite — a human

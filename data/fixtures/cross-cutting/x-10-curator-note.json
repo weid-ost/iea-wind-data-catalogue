@@ -13,6 +13,10 @@
   "record": {
     "extras": [
       {
+        "key": "access_basis",
+        "value": "Stated by Zenodo, the repository that holds the work."
+      },
+      {
         "key": "access_status",
         "value": "open"
       },
@@ -66,7 +70,7 @@
       },
       {
         "key": "provenance",
-        "value": "{\"curator_notes\":{\"extraction_method\":\"curator\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+        "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"curator_notes\":{\"extraction_method\":\"curator\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
       },
       {
         "key": "published_date",
@@ -133,6 +137,10 @@
     "doi-10-5281-zenodo-5000005": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Stated by Zenodo, the repository that holds the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
@@ -186,7 +194,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"curator_notes\":{\"extraction_method\":\"curator\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"curator_notes\":{\"extraction_method\":\"curator\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
         },
         {
           "key": "published_date",

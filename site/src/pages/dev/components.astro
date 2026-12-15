@@ -49,8 +49,18 @@ import {
   type LinkCheck,
   type SourceStatus,
 } from '../../lib/state';
-import { provenanceOf, curatorNotesOf, retractionOf, extra } from '../../lib/record';
-import { resourceKinds, typesOfKind } from '../../lib/vocabulary';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { repoRoot } from '../../repo-root.mjs';
+import {
+  provenanceOf,
+  curatorNotesOf,
+  retractionOf,
+  extra,
+  type CkanPackage,
+  type Provenance,
+} from '../../lib/record';
+import { resourceKinds, statusLabel, typesOfKind } from '../../lib/vocabulary';
 import { recordPath } from '../../lib/url';
 
 // The gallery renders real records from `data/records/` when they exist, plus the
@@ -102,6 +112,28 @@ const rot = uiFixture<{ link_check: LinkCheck; case: string }>('r-09-dead-link')
 const rotSlug = Object.keys(rot.link_check.dead_by_record ?? {})[0];
 const rotLinks = (rot.link_check.dead_by_record?.[rotSlug] ?? []).map(
   (url) => (rot.link_check.dead ?? []).find((link) => link.url === url) ?? { url }
+);
+
+// Every access basis the harvest writes, read from the records
+// `x-40-access-evidence` materialises (#55), so the gallery shows the
+// sentences themselves rather than a copy that could drift from them.
+const accessFixture = JSON.parse(
+  readFileSync(
+    join(repoRoot, 'data', 'fixtures', 'cross-cutting', 'x-40-access-evidence.json'),
+    'utf8'
+  )
+) as { expected_records: Record<string, CkanPackage> };
+const accessExamples = Object.entries(accessFixture.expected_records).map(([name, pkg]) => ({
+  name,
+  field: `access:${name}`,
+  label: pkg.title,
+  value: statusLabel(extra(pkg, 'access_status')),
+  basis: extra(pkg, 'access_basis'),
+  provenance: provenanceOf(pkg).access_status as Provenance | undefined,
+}));
+const accessExample = (name: string) => accessExamples.find((example) => example.name === name)!;
+const accessProvenance = Object.fromEntries(
+  accessExamples.flatMap((example) => (example.provenance ? [[example.field, example.provenance]] : []))
 );
 
 const llm = pick('rep-05-llm-inferred');
@@ -317,6 +349,36 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
           <AvailabilityBadge status="unknown" />
           <AvailabilityBadge />
         </div>
+      </div>
+
+      <div class="case">
+        <h3>Availability with its basis — what the record page shows (#55)</h3>
+        <p class="secondary">
+          Every record says what its availability rests on, in one sentence under
+          the value and in the badge's tooltip: the repository or DOI registry
+          that states it, the curator who set it, or the open licence the
+          catalogue derived it from. "Not stated" says what was looked at. The
+          rows are the bases <code>x-40-access-evidence</code> materialises.
+        </p>
+        <div class="row">
+          <AvailabilityBadge
+            status="open"
+            basis={accessExample('github-iea-task-43-wra-converter').basis}
+          />
+          <AvailabilityBadge
+            status="unknown"
+            basis={accessExample('github-iea-task-43-campaign-notebooks').basis}
+          />
+        </div>
+        <MetadataList
+          rows={accessExamples.map((example) => ({
+            field: example.field,
+            label: example.label,
+            value: example.value,
+            detail: example.basis,
+          }))}
+          provenance={accessProvenance}
+        />
       </div>
 
       <div class="case">

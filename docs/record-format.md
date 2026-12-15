@@ -226,7 +226,7 @@ Verbatim in content; mapped only in field *names*.
 | `license_raw` | `str` | exactly what the source said |
 | `license_id` | `str` | mapped through `harvest.licenses.map_license` |
 | `resource_kind` | `str` | `dataset` `publication` `software` `report` `model` `other`. The **coarse** facet, fixed by the CKAN promotion contract |
-| `access_status` | `str` | `open` `restricted` `embargoed` `registration-required` `metadata-only` `unknown` |
+| `access_status` | `str` | `open` `restricted` `embargoed` `registration-required` `metadata-only` `unknown`. Stated only by a repository that holds the work (Zenodo, OSTI, the Wind Data Hub); the record's access is derived from every block (§4.6) |
 | `embargo_date` | `str` | |
 | `container` | `str` | journal / series / community title |
 | `keywords` | `list[str]` | **set-valued**; become CKAN tags via `tagify` |
@@ -254,7 +254,7 @@ Zenodo 30, OSTI 40, WDH 50, GitHub 60, `ieawind` 90.
 |---|---|---|
 | `iea_task` | `list[str]` | **set-valued** — the one ADR-0038 names explicitly |
 | `resource_kind` | `str` | where the source does not type it |
-| `access_status` | `str` | |
+| `access_status` | `str` | where no repository or DOI registry states it; a statement from either displaces it, an open licence does not (§4.6) |
 | `curator_notes` | `list[dict]` | `{field?, note, added_at?}` — rendered beside the value |
 | `links` | `list[dict]` | `{url, label}` |
 | `source_urls` | `list[str]` | |
@@ -307,7 +307,8 @@ is [[correct-a-record]].
 ```jsonc
 {
   "extras": [                                   // ALL VALUES ARE STRINGS. Sorted by key.
-    { "key": "access_status", "value": "open" },
+    { "key": "access_basis", "value": "Stated by Zenodo, the repository that holds the work." },  // why (§4.6)
+    { "key": "access_status", "value": "open" },                // derived, strongest evidence first (§4.6)
     { "key": "authors", "value": "[{\"affiliation\":\"Technical University of Denmark\",…}]" },
     { "key": "curator_notes", "value": "[{\"added_at\":\"2026-08-28T09:00:00Z\",\"field\":\"license_id\",…}]" },
     { "key": "doi", "value": "10.5072/zenodo.1234566" },
@@ -394,7 +395,9 @@ promotion day; the URL and the citation survive. Procedure:
 }
 ```
 
-- `extraction_method` is `api` | `pattern` | `llm`.
+- `extraction_method` is `api` | `pattern` | `llm` | `curator`. `curator` is a
+  value a curator set where no source states one, such as an access status
+  (§4.6); it renders neutral, never violet.
 - `llm` **requires** `model` and `prompt_version` — `FieldProvenance` raises
   otherwise — and should carry `confidence`.
 - Absent keys are omitted, so an ordinary field is exactly
@@ -429,6 +432,28 @@ Licences map through `harvest.licenses.map_license(raw) -> (license_id, mapped)`
 `zen-08`, `dc-09`). An *absent* licence also yields `notspecified` but with
 `mapped=True` — nothing went wrong, the source simply said nothing.
 **Never infer an open licence.**
+
+### 4.6 Access, and what it rests on
+
+`extras.access_status` is derived when the record is materialised
+(`harvest/access.py`, #55; [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]]
+§3 as amended), from what each system stated, strongest evidence first:
+
+1. stated by the repository that holds the work — Zenodo, then OSTI, then the
+   Wind Data Hub (provenance `api`);
+2. stated by the DOI registry — an `info:eu-repo` or COAR access term, or the
+   words ("Open Access"), in DataCite's rights list (`api`);
+3. set by a curator, `local.access_status` (`curator`);
+4. `open`, from an open licence: DataCite's, Crossref's for the version of
+   record from publication (`delay-in-days` 0), or a GitHub repository's
+   (`pattern`), as `harvest/licenses.py` marks it;
+5. otherwise `unknown`, which reads "Not stated", with no provenance.
+
+Restricted is never inferred, and a GitHub repository is never open for being
+public. `extras.access_basis` is always written beside the status: one sentence
+naming the source, and the licence where one decided it, or saying what was
+looked at. The record page shows it under the value and in the availability
+badge's tooltip. Fixture `x-40`.
 
 ---
 

@@ -19,7 +19,7 @@ import {
 export type Extras = Record<string, string>;
 
 export interface Provenance {
-  extraction_method: 'api' | 'pattern' | 'llm';
+  extraction_method: 'api' | 'pattern' | 'llm' | 'curator';
   source_system?: string;
   model?: string;
   prompt_version?: string;

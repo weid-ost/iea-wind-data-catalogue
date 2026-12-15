@@ -23,6 +23,9 @@ export interface Row {
   /** An outbound link shown beside the value — a ROR record, say. The href is
    *  scheme-checked here, so a caller cannot make an unlinkable one. */
   link?: { href: string; label: string };
+  /** One sentence under the value saying what it rests on: the access basis
+   *  (#55). Plain text, never HTML. */
+  detail?: string;
   /**
    * `name:value` for Pagefind. Declared on the element that displays the value,
    * which is the point of declaring facets in the template rather than in a
@@ -66,6 +69,7 @@ const visible = rows.filter((row) => row.value || row.html);
               )}
               {fieldProvenance && <ProvenanceBadge provenance={fieldProvenance} />}
             </div>
+            {row.detail && <p class="dl__detail secondary">{row.detail}</p>}
             {fieldNotes.map((note) => (
               <Panel tone="info" icon="✎" class="dl__note">
                 <p>{note.note}</p>
@@ -115,6 +119,11 @@ const visible = rows.filter((row) => row.value || row.html);
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-2);
+  }
+
+  .dl__detail {
+    margin: var(--space-1) 0 0;
+    font-size: var(--font-size-small);
   }
 
   .dl__note {

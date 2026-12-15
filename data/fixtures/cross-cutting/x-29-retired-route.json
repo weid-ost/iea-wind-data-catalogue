@@ -18,6 +18,14 @@
   "record": {
     "extras": [
       {
+        "key": "access_basis",
+        "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      },
+      {
+        "key": "access_status",
+        "value": "unknown"
+      },
+      {
         "key": "authors",
         "value": "[{\"name\":\"Lindqvist, Maren\"}]"
       },
@@ -113,6 +121,14 @@
   "expected_records": {
     "doi-10-5072-osti-9900002": {
       "extras": [
+        {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
         {
           "key": "authors",
           "value": "[{\"name\":\"Okafor, Chidi\"}]"
@@ -213,6 +229,14 @@
     "osti-9900001": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
           "key": "authors",
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"
         },
@@ -307,6 +331,14 @@
     },
     "osti-9900003": {
       "extras": [
+        {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
         {
           "key": "authors",
           "value": "[{\"name\":\"Lindqvist, Maren\"}]"

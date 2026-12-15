@@ -5,7 +5,7 @@ title: A mapping improvement must reach the records already harvested
 status: accepted
 date: 2026-09-08
 deciders: [project author (OST)]
-related: [adr-0026-change-detection-by-source-key, adr-0037-events-are-the-source-of-truth, adr-0038-source-metadata-is-never-updated-only-annotated, adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels, adr-0042-the-concept-doi-is-the-record, run-a-harvest-locally, adr-0043-what-belongs-in-the-catalogue]
+related: [adr-0026-change-detection-by-source-key, adr-0037-events-are-the-source-of-truth, adr-0038-source-metadata-is-never-updated-only-annotated, adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels, adr-0042-the-concept-doi-is-the-record, run-a-harvest-locally, adr-0043-what-belongs-in-the-catalogue, correct-a-record]
 tags: [harvest, adapters, change-detection, backfill]
 ---
 
@@ -13,7 +13,52 @@ tags: [harvest, adapters, change-detection, backfill]
 
 ## Status
 
-**Accepted.**
+> **Amended 2026-12-15 (#55): access is derived from the strongest evidence,
+> an open licence included.** This relitigates §3, which rejected inferring
+> open access from an open licence and kept the word "Unknown". The review
+> behind epic #18 counted 118 of 419 listed records with no access stated, and
+> only 27 of them had nothing stated anywhere: 48 were Zenodo DOIs whose access
+> only Zenodo states, 2 said "Open Access" in DataCite's rights text, which was
+> not read, and 41 carried an open licence. Leaving a CC BY deposit at "Access
+> unknown" was not caution; it hid a statement the record carried. GitHub was
+> the opposite case: a repository read "open" for being public, whatever its
+> licence, and every repository the harvest can see is public.
+>
+> So access is now derived when a record is materialised (`harvest/access.py`,
+> [[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]]), from the
+> strongest evidence the record carries, and each record says which in one
+> sentence, `extras.access_basis`, shown beside the value:
+>
+> 1. **stated by the repository that holds the work**: Zenodo's
+>    `access_right`, OSTI's full text, the Wind Data Hub's access level (`api`);
+> 2. **stated by the DOI registry**: an `info:eu-repo` or COAR access term, or
+>    the words ("Open Access"), in DataCite's rights list (`api`);
+> 3. **set by a curator** (`local.access_status`), which a statement from 1 or
+>    2 displaces ([[adr-0038-source-metadata-is-never-updated-only-annotated]])
+>    and an inference does not (`curator`);
+> 4. **an open licence stated for the work**, as `harvest/licenses.py` marks
+>    it: in DataCite's rights list, in a Crossref licence for the version of
+>    record from publication (`delay-in-days` 0), or as a GitHub repository's
+>    licence, the only evidence a repository's access is taken from
+>    (`open`, `pattern`);
+> 5. otherwise **"Not stated"**, the new label of `unknown`, whose value is
+>    kept so that facet links keep working.
+>
+> Restricted is never inferred. The adapters keep what their source stated and
+> no longer interpret it: DataCite's eu-repo mapping and GitHub's "public means
+> open" are gone from `map()`, and the rights list both read is already kept
+> verbatim, so the rule reaches every record on the next rebuild. Crossref's
+> `map()` now keeps the `license` array, content version and delay included, as
+> `extra.crossref_license`, and its mapping version went to 3 (§1), so each
+> Crossref record is re-scraped once. A licence that only iea-wind.org's
+> adapter read is not evidence: it is the registry's statement re-read and
+> attributed to the page, and #53 describes each DOI by its registry instead.
+>
+> What §3 feared is answered by the basis: a record that is open because of its
+> licence says so, and names the licence. On the committed events, listed
+> records with no access stated went from 106 of 398 to 69. Fixture `x-40`.
+
+**Accepted, then amended (above).**
 
 ## Context
 
@@ -86,13 +131,17 @@ catalogue goes and asks Zenodo — rather than by inferring open access from an
 open licence. That inference was considered and rejected: `AvailabilityBadge`
 is explicit that implying a download which is actually gated is the one thing a
 catalogue must not get wrong, and a CC-BY licence on the metadata is not a
-statement about the files.
+statement about the files. *(Relitigated 2026-12-15 (#55): the repository's
+statement still comes first, but an open licence stated for the work is now
+evidence of open access, and the record names it as the basis. See Status.)*
 
 **"Unknown" keeps its name.** It would have been easy to relabel it "Access not
 stated" and sound more precise. This is a prototype, other gaps in the same area
 are entirely plausible, and a word that sounds settled would hide them. The
 definition in `vocabulary.yaml` says what it means and says the bucket should
-keep shrinking.
+keep shrinking. *(Relitigated 2026-12-15 (#55): the label is now "Not stated",
+because #3 asked what "Access unknown" meant, and every record now says, beside
+the label, what was looked at. The value is still `unknown`.)*
 
 ### 4. A backfill enriches the identity the catalogue already holds
 
@@ -146,6 +195,7 @@ merges belong to the reconciler — [[adr-0042-the-concept-doi-is-the-record]].
 
 ## Source
 
+`harvest/access.py` (access, strongest evidence first, #55);
 `harvest/adapters/zenodo.py` (`MAPPING_VERSION`, `zenodo_dois_to_backfill`);
 `harvest/adapters/base.py` (`Adapter.events_dir`); `harvest/models.py`
 (`RawObservation.identity_override`); fixture `zen-13`;

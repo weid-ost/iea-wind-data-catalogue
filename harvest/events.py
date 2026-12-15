@@ -721,6 +721,7 @@ def resolve(
         source_system=last_scrape.source_system if last_scrape else None,
         source_id=last_scrape.source_id if last_scrape else None,
         source_systems=sorted(by_system),
+        by_system={system: dict(by_system[system]["source"]) for system in sorted(by_system)},
         first_seen=first_seen,
         last_seen=last_seen,
         withdrawn=withdrawn,
