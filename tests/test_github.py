@@ -1492,7 +1492,9 @@ class TestConfiguration:
 
     def test_a_full_read_has_more_than_the_default_time(self) -> None:
         """#31: with the new orgs, a full read is about 850 requests, about
-        250 s in Actions and 340 s from a laptop, past the default 300 s."""
+        250 s in Actions and 340 s from a laptop, past the default 300 s.
+        #67: 941 requests and 336 s of request time from a laptop with no fetch
+        state, 841 and 264 s with it, the 304s included."""
         budget = config.load_hosts()["api.github.com"]["max_seconds_per_run"]
         assert budget > http.MAX_SECONDS_PER_HOST and budget == 480
 
@@ -1583,7 +1585,7 @@ class TestTheRenamedOrg:
 
 
 # ---------------------------------------------------------------------------
-# x-39: READMEs and releases asked conditionally (#67)
+# gh-15: READMEs and releases asked conditionally (#67)
 # ---------------------------------------------------------------------------
 
 
@@ -1655,7 +1657,7 @@ def _comparable_events(events: Path) -> list[dict]:
 
 
 class TestConditionalReads:
-    """x-39: an unchanged repository costs only 304s, and writes what a full read writes."""
+    """gh-15: an unchanged repository costs only 304s, and writes what a full read writes."""
 
     CONFIG = {"enabled": True, "tier": 1, "api": API, "min_request_interval_seconds": 0.001,
               "orgs": [{"login": "IEA-Task-43", "iea_task": ["task-43"]}],

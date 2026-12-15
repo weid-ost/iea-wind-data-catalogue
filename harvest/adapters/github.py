@@ -23,8 +23,30 @@ Source
 
     A listing and a search answer with whole repository objects, which carry
     everything the key and ``map()`` read, so a listed repository costs two
-    requests of its own: its README and its latest release. Only a repository
-    named by path is fetched itself (``/repos/{path}``, which follows a rename).
+    requests of its own: its README and its one-item release list, and a
+    third, ``/releases/latest``, when the newest release on the list has
+    moved. Only a repository named by path is fetched itself
+    (``/repos/{path}``, which follows a rename).
+
+Conditional requests (#67, ``gh-15``)
+    The README and the release list are asked with the ``ETag`` the last
+    committed run kept (#29), and GitHub does not charge a ``304`` to an
+    authenticated request. A memo kept with each stands in for the body: the
+    README's blob SHA, whether it has text, and what its badge resolved to;
+    the latest release's tag, date and page. The release *list* is asked
+    rather than ``/releases/latest`` because most repositories have no
+    release, and ``/releases/latest`` answers them with a ``404``, which
+    carries no validator and is charged every run; the list answers ``[]``
+    with an ``ETag``. A ``404`` README is charged every run for the same
+    reason, and a README whose badge did not resolve is not kept, so the
+    badge is tried again.
+
+    A repository whose README and release list both answer 304 is built from
+    the memos. When that would write nothing (its key has not moved and this
+    run's routes are recorded, as #29 requires) it is not yielded and counts
+    as ``not_modified``; otherwise it is yielded like a full read, so a new
+    route or a new description is written all the same. The memos change what
+    is asked, never what is written.
 
 The request budget (``gh-13``)
     The Actions ``GITHUB_TOKEN`` allows 1,000 requests an hour per repository,
@@ -135,13 +157,15 @@ Granularity
 Payload envelope
     A GitHub "record" is three endpoints, so ``RawObservation.payload`` is an
     envelope. ``repository`` (as the listing gave it), ``latest_release`` and
-    ``readme`` are the verbatim responses (``null`` where the endpoint 404s).
+    ``readme`` are the verbatim responses (``null`` where the endpoint 404s,
+    or there is no release), or, where GitHub answered 304, what their memos
+    keep of them.
     ``_resolved`` is the one adapter-derived block, and it exists because the
     contract requires DOI resolution to happen in ``harvest()`` while ``map()``
     must stay pure — it is the only channel between the two.
 
 Fixtures owned
-    ``gh-01`` .. ``gh-13``.
+    ``gh-01`` .. ``gh-15``.
 """
 
 from __future__ import annotations

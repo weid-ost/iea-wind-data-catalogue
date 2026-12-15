@@ -129,10 +129,15 @@ read and why it stopped. The next run starts with what this one did not reach
   (`export GITHUB_TOKEN=$(gh auth token)`, or any classic token with no
   scopes: every repository read here is public). A personal token allows
   5,000 requests an hour.
-- With a token, a full read is about 800 requests, which took 241–284 s from
-  a laptop: close to the 300 s a host is allowed per run. A slower connection
-  runs out first, and a `host_time_budget_spent` notice comes with the other.
-  To read everything in one local run, give `api.github.com` a longer
+- With a token, a full read with no fetch state is about 940 requests, 934
+  of them counted against the hour, which took 344 s from a laptop. Once
+  `data/state/fetch-state.json` holds GitHub's validators it is about 840,
+  812 of them `304`s, which counted 22 and took 267 s (#67,
+  `harvest/CONTRACT.md` §1). Any change to `harvest/` discards the fetch
+  state, so the first run after one is the expensive kind. Both fit the
+  480 s `api.github.com` is allowed per run; a slower connection runs out
+  first, and a `host_time_budget_spent` notice comes with the other. To read
+  everything in one local run, give `api.github.com` a longer
   `max_seconds_per_run` under `sources.yaml -> hosts`, and don't commit that.
 
 `GITHUB_TOKEN` no longer arms the model. Since GitHub Models was replaced
@@ -165,8 +170,9 @@ byte-stable and that is a bug.
 The second run should also be cheaper. Each page the first run read and kept
 answers `304 Not Modified` (a log line each), and the run report counts them:
 `hosts.<host>.not_modified` for the requests, `sources.<name>.not_modified` for
-the records they served without a body (fixture `x-34`). Only DataCite's
-listings are asked conditionally so far (harvest/CONTRACT.md §2).
+the records they served without a body (fixture `x-34`). DataCite's listings
+and GitHub's READMEs and release lists are asked conditionally
+(harvest/CONTRACT.md §2; fixture `gh-15`), and nothing else so far.
 
 ## 6. Etiquette — non-negotiable while harvesting
 

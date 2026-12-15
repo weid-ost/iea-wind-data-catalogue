@@ -53,8 +53,20 @@ tags: [harvest, reconciliation, events]
 > whose README badges name the same Zenodo DOI share one identity, and each
 > still writes an event every run (34 so far, unchanged keys): an identity
 > collision, which no key can fix (#18).
+>
+> **Amended 2026-12-15 (#67): a repository that has not changed is not read
+> again.** The #29 amendment above covered listing pages; GitHub's per-repository
+> requests are now asked conditionally too, the README and the one-item release
+> list, each kept with a memo that stands in for its body (the README's blob
+> SHA and what its badge resolved to; the latest release's tag, date and page).
+> A repository whose requests all answer 304 is built from its memos, and its
+> key and routes are compared as #29 requires: only if it would write nothing
+> is it counted `not_modified` instead of yielded. So the memos change what is
+> asked, never what is written. A `404` carries no validator, which is why the
+> release *list* is asked: `/releases/latest` answers most repositories, those
+> with no release, with a 404. Fixture `gh-15`.
 
-**Accepted (revision 2), then amended three times (above).** Revision 1 — a
+**Accepted (revision 2), then amended four times (above).** Revision 1 — a
 value-comparison event stream, agreed in turn 11 — was superseded in turn 12 by
 the author's better model.
 
