@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.20211173\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Danmarks Tekniske Universitetet\",\"family\":\"Yildirim\",\"given\":\"Busra\",\"name\":\"Yildirim, Busra\",\"orcid\":\"0000-0003-1204-9066\"},{\"affiliation\":\"University College Cork\",\"family\":\"Kamidelivand\",\"given\":\"Mitra\",\"name\":\"Kamidelivand, Mitra\",\"orcid\":\"0000-0002-3888-1769\"},{\"affiliation\":\"BlueFloat Energy\",\"family\":\"Nasr\",\"given\":\"Charbel\",\"name\":\"Nasr, Charbel\"},{\"affiliation\":\"IFP Energies Nouvelles\",\"family\":\"Persent\",\"given\":\"Emmanuel\",\"name\":\"Persent, Emmanuel\"},{\"affiliation\":\"The University of Texas at Arlington\",\"family\":\"Slack\",\"given\":\"Emma\",\"name\":\"Slack, Emma\"},{\"affiliation\":\"NORCE Research AS\",\"family\":\"Schlanbusch\",\"given\":\"Rune\",\"name\":\"Schlanbusch, Rune\"},{\"affiliation\":\"University of Agder\",\"family\":\"Zhiyu\",\"given\":\"Jiang\",\"name\":\"Zhiyu, Jiang\"},{\"affiliation\":\"Danmarks Tekniske Universitet - Riso Campus\",\"family\":\"Kolios\",\"given\":\"Athanasios\",\"name\":\"Kolios, Athanasios\",\"orcid\":\"0000-0001-6711-641X\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.20211173\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.20211173\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/20211173\",\"https://zenodo.org/doi/10.5281/zenodo.20211172\",\"https://zenodo.org/doi/10.5281/zenodo.20211173\"]"
+      "value": "[\"https://zenodo.org/records/20211173\",\"https://zenodo.org/doi/10.5281/zenodo.20211172\"]"
     },
     {
       "key": "withdrawn",

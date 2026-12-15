@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.14981730\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"University of Florence\",\"family\":\"Papi\",\"given\":\"Francesco\",\"name\":\"Papi, Francesco\",\"orcid\":\"0000-0002-5723-7805\"},{\"affiliation\":\"Università degli Studi di Firenze Scuola di Ingegneria\",\"family\":\"Bianchini\",\"given\":\"Alessandro\",\"name\":\"Bianchini, Alessandro\",\"orcid\":\"0000-0002-8042-5863\"},{\"affiliation\":\"University of Florence\",\"family\":\"Travaglini\",\"given\":\"Riccardo\",\"name\":\"Travaglini, Riccardo\",\"orcid\":\"0009-0008-2236-272X\"}]"
     },
@@ -47,10 +51,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.14981730\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.14981730\"}]"
     },
     {
       "key": "provenance",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/14981730\",\"https://zenodo.org/doi/10.5281/zenodo.14981729\",\"https://zenodo.org/doi/10.5281/zenodo.14981730\"]"
+      "value": "[\"https://zenodo.org/records/14981730\",\"https://zenodo.org/doi/10.5281/zenodo.14981729\"]"
     },
     {
       "key": "withdrawn",

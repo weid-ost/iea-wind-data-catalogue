@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.20556735\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"affiliation\":\"ServusNet Informatics (Ireland)\",\"family\":\"Farren\",\"given\":\"Des\",\"name\":\"Farren, Des\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"MaGill\",\"given\":\"Charles\",\"name\":\"MaGill, Charles\"},{\"affiliation\":\"HES-SO University of Applied Sciences and Arts Western Switzerland\",\"family\":\"Calbimonte\",\"given\":\"Jean-Paul\",\"name\":\"Calbimonte, Jean-Paul\",\"orcid\":\"0000-0002-0364-6945\"},{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"}]"
     },
@@ -57,10 +61,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.20556735\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.20556735\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
@@ -106,7 +106,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/20556735\",\"https://zenodo.org/doi/10.5281/zenodo.20556734\",\"https://zenodo.org/doi/10.5281/zenodo.20556735\"]"
+      "value": "[\"https://zenodo.org/records/20556735\",\"https://zenodo.org/doi/10.5281/zenodo.20556734\"]"
     },
     {
       "key": "withdrawn",

@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.5614872\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"IEA\",\"family\":\"Barth\",\"given\":\"Stephan\",\"name\":\"Barth, Stephan\"}]"
     },
@@ -47,10 +51,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.5614872\",\"url\":\"https://zenodo.org/record/5614872\"}]"
     },
     {
       "key": "provenance",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/5614872\",\"https://zenodo.org/record/5614871\",\"https://zenodo.org/record/5614872\"]"
+      "value": "[\"https://zenodo.org/records/5614872\",\"https://zenodo.org/record/5614871\"]"
     },
     {
       "key": "withdrawn",

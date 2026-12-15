@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.14932613\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"University College Dublin\",\"family\":\"Creane\",\"given\":\"Shauna\",\"name\":\"Creane, Shauna\",\"orcid\":\"0000-0002-9637-1636\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Friel\",\"given\":\"Dallán\",\"name\":\"Friel, Dallán\",\"orcid\":\"0000-0001-5435-4398\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Gudipati\",\"given\":\"Sowmya Reddy\",\"name\":\"Gudipati, Sowmya Reddy\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Bohan\",\"given\":\"Greg\",\"name\":\"Bohan, Greg\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Neves\",\"given\":\"Diogo\",\"name\":\"Neves, Diogo\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.14932613\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.14932613\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/14932613\",\"https://zenodo.org/doi/10.5281/zenodo.14932612\",\"https://zenodo.org/doi/10.5281/zenodo.14932613\"]"
+      "value": "[\"https://zenodo.org/records/14932613\",\"https://zenodo.org/doi/10.5281/zenodo.14932612\"]"
     },
     {
       "key": "withdrawn",

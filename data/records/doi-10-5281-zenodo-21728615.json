@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.21728616\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Lehmann\",\"given\":\"Felix\",\"name\":\"Lehmann, Felix\",\"orcid\":\"0009-0008-7434-2616\"},{\"affiliation\":\"Shanghai Jiao Tong University\",\"family\":\"Guo\",\"given\":\"Feng\",\"name\":\"Guo, Feng\",\"orcid\":\"0000-0003-3275-6243\"},{\"affiliation\":\"University of Warwick\",\"family\":\"ZHANG\",\"given\":\"Jincheng\",\"name\":\"ZHANG, Jincheng\",\"orcid\":\"0000-0003-3319-2478\"},{\"affiliation\":\"Universidad de la República de Uruguay\",\"family\":\"Correa\",\"given\":\"Santiago\",\"name\":\"Correa, Santiago\",\"orcid\":\"0000-0002-8520-3047\"},{\"affiliation\":\"sowento GmbH\",\"family\":\"Pérez Brovia\",\"given\":\"Santiago\",\"name\":\"Pérez Brovia, Santiago\",\"orcid\":\"0009-0003-6602-4419\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Schedat\",\"given\":\"Marcel\",\"name\":\"Schedat, Marcel\",\"orcid\":\"0009-0009-0491-0187\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Weich\",\"given\":\"Simon\",\"name\":\"Weich, Simon\",\"orcid\":\"0009-0009-5300-6151\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.21728616\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.21728616\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/21728616\",\"https://zenodo.org/doi/10.5281/zenodo.21728615\",\"https://zenodo.org/doi/10.5281/zenodo.21728616\"]"
+      "value": "[\"https://zenodo.org/records/21728616\",\"https://zenodo.org/doi/10.5281/zenodo.21728615\"]"
     },
     {
       "key": "withdrawn",

@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.5851606\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Camarena\",\"given\":\"Ernesto\",\"name\":\"Camarena, Ernesto\",\"orcid\":\"0000-0001-7835-6689\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Anderson\",\"given\":\"Evan\",\"name\":\"Anderson, Evan\",\"orcid\":\"0000-0002-5455-6018\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Ruehl\",\"given\":\"Kelley\",\"name\":\"Ruehl, Kelley\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Clarke\",\"given\":\"Ryan James\",\"name\":\"Clarke, Ryan James\",\"orcid\":\"0000-0002-4757-4322\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Paquette\",\"given\":\"Joshua\",\"name\":\"Paquette, Joshua\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Ennis\",\"given\":\"Brandon Lee\",\"name\":\"Ennis, Brandon Lee\"}]"
     },
@@ -47,10 +51,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.5851606\",\"url\":\"https://zenodo.org/record/5851606\"}]"
     },
     {
       "key": "provenance",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/5851606\",\"https://zenodo.org/record/5851605\",\"https://zenodo.org/record/5851606\"]"
+      "value": "[\"https://zenodo.org/records/5851606\",\"https://zenodo.org/record/5851605\"]"
     },
     {
       "key": "withdrawn",

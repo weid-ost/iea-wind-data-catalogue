@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.13937132\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Universidad de la República (UDELAR)\",\"family\":\"Silveira\",\"given\":\"Victor\",\"name\":\"Silveira, Victor\",\"orcid\":\"0000-0002-5021-5515\"},{\"affiliation\":\"Universidad de la República (UDELAR)\",\"family\":\"Franco\",\"given\":\"Ignacio\",\"name\":\"Franco, Ignacio\",\"orcid\":\"0000-0002-1006-752X\"},{\"affiliation\":\"Universidad de la República (UDELAR)\",\"family\":\"González Borges\",\"given\":\"Joaquín\",\"name\":\"González Borges, Joaquín\",\"orcid\":\"0009-0004-0408-8326\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.13937132\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.13937132\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/13937132\",\"https://zenodo.org/doi/10.5281/zenodo.13937131\",\"https://zenodo.org/doi/10.5281/zenodo.13937132\"]"
+      "value": "[\"https://zenodo.org/records/13937132\",\"https://zenodo.org/doi/10.5281/zenodo.13937131\"]"
     },
     {
       "key": "withdrawn",

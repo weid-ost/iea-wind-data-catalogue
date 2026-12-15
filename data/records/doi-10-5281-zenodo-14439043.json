@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.14439044\",\"10.5281/zenodo.14447171\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Meteotest (Switzerland)\",\"family\":\"Froidevaux\",\"given\":\"Paul\",\"name\":\"Froidevaux, Paul\"},{\"affiliation\":\"Nergica\",\"family\":\"Godreau\",\"given\":\"Charles\",\"name\":\"Godreau, Charles\",\"orcid\":\"0000-0002-3889-878X\"},{\"family\":\"Rittinghaus\",\"given\":\"Claas\",\"name\":\"Rittinghaus, Claas\"},{\"family\":\"Roberge\",\"given\":\"Patrice\",\"name\":\"Roberge, Patrice\"},{\"family\":\"Bégin-Drolet\",\"given\":\"André\",\"name\":\"Bégin-Drolet, André\",\"orcid\":\"0000-0003-3963-5284\"},{\"family\":\"Petterson\",\"given\":\"Jennifer\",\"name\":\"Petterson, Jennifer\"},{\"affiliation\":\"Meteotest (Switzerland)\",\"family\":\"Gerber\",\"given\":\"Franziska\",\"name\":\"Gerber, Franziska\",\"orcid\":\"0009-0007-2989-1344\"},{\"affiliation\":\"Meteotest (Switzerland)\",\"family\":\"Kopp\",\"given\":\"Jérôme\",\"name\":\"Kopp, Jérôme\",\"orcid\":\"0000-0003-1853-9648\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.14439044\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.14439044\"},{\"label\":\"Also catalogued as 10.5281/zenodo.14447171\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.14447171\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/14447171\",\"https://zenodo.org/doi/10.5281/zenodo.14439043\",\"https://zenodo.org/records/14439044\",\"https://zenodo.org/doi/10.5281/zenodo.14439044\",\"https://zenodo.org/doi/10.5281/zenodo.14447171\"]"
+      "value": "[\"https://zenodo.org/records/14447171\",\"https://zenodo.org/doi/10.5281/zenodo.14439043\"]"
     },
     {
       "key": "withdrawn",

@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.18052644\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"University of Córdoba\",\"family\":\"Garrido\",\"given\":\"Juan\",\"name\":\"Garrido, Juan\",\"orcid\":\"0000-0001-5122-4803\"},{\"affiliation\":\"University of Córdoba\",\"family\":\"Ruz\",\"given\":\"Mario L.\",\"name\":\"Ruz, Mario L.\",\"orcid\":\"0000-0002-2356-5253\"},{\"affiliation\":\"University of Córdoba\",\"family\":\"Vázquez\",\"given\":\"Francisco\",\"name\":\"Vázquez, Francisco\",\"orcid\":\"0000-0003-4544-6084\"},{\"affiliation\":\"University of Córdoba\",\"family\":\"Lara\",\"given\":\"Manuel\",\"name\":\"Lara, Manuel\",\"orcid\":\"0000-0002-0330-2982\"}]"
     },
@@ -47,10 +51,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.18052644\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.18052644\"}]"
     },
     {
       "key": "provenance",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/18052644\",\"https://zenodo.org/doi/10.5281/zenodo.18052643\",\"https://zenodo.org/doi/10.5281/zenodo.18052644\"]"
+      "value": "[\"https://zenodo.org/records/18052644\",\"https://zenodo.org/doi/10.5281/zenodo.18052643\"]"
     },
     {
       "key": "withdrawn",

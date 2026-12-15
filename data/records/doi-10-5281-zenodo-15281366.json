@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.15281367\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Nergica\",\"family\":\"Godreau\",\"given\":\"Charles\",\"name\":\"Godreau, Charles\",\"orcid\":\"0000-0002-3889-878X\"},{\"affiliation\":\"Vattenfall (Sweden)\",\"family\":\"Wickman\",\"given\":\"Helena\",\"name\":\"Wickman, Helena\"},{\"affiliation\":\"VTT Technical Research Centre of Finland\",\"family\":\"Karlsson\",\"given\":\"Timo\",\"name\":\"Karlsson, Timo\",\"orcid\":\"0000-0002-5568-8768\"},{\"affiliation\":\"DNV (Norway)\",\"family\":\"Söderberg\",\"given\":\"Stefan\",\"name\":\"Söderberg, Stefan\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.15281367\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.15281367\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/15281367\",\"https://zenodo.org/doi/10.5281/zenodo.15281366\",\"https://zenodo.org/doi/10.5281/zenodo.15281367\"]"
+      "value": "[\"https://zenodo.org/records/15281367\",\"https://zenodo.org/doi/10.5281/zenodo.15281366\"]"
     },
     {
       "key": "withdrawn",

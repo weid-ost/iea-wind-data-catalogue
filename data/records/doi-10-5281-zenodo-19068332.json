@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.19068333\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Netherlands Organisation for Applied Scientific Research\",\"family\":\"Schepers\",\"given\":\"J.G.\",\"name\":\"Schepers, J.G.\"},{\"affiliation\":\"Netherlands Organisation for Applied Scientific Research\",\"family\":\"Boorsma\",\"given\":\"K.\",\"name\":\"Boorsma, K.\"},{\"affiliation\":\"Fachhochscule OST\",\"family\":\"Deparday\",\"given\":\"J.\",\"name\":\"Deparday, J.\"},{\"affiliation\":\"Sandia National Laboratories California\",\"family\":\"Kelley\",\"given\":\"C\",\"name\":\"Kelley, C\"},{\"affiliation\":\"Ecole de Nantes\",\"family\":\"Braud\",\"given\":\"C.\",\"name\":\"Braud, C.\"},{\"affiliation\":\"Fachhochschule Kiel\",\"family\":\"Schaffarczyk,\",\"given\":\"A.P.\",\"name\":\"Schaffarczyk,, A.P.\"},{\"affiliation\":\"SGRE\",\"family\":\"Gomez Gonzales\",\"given\":\"A\",\"name\":\"Gomez Gonzales, A\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Madsen\",\"given\":\"H.A.\",\"name\":\"Madsen, H.A.\"},{\"affiliation\":\"Netherlands Organisation for Applied Scientific Research\",\"family\":\"Fritz\",\"given\":\"E.\",\"name\":\"Fritz, E.\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.19068333\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.19068333\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/19068333\",\"https://zenodo.org/doi/10.5281/zenodo.19068332\",\"https://zenodo.org/doi/10.5281/zenodo.19068333\"]"
+      "value": "[\"https://zenodo.org/records/19068333\",\"https://zenodo.org/doi/10.5281/zenodo.19068332\"]"
     },
     {
       "key": "withdrawn",

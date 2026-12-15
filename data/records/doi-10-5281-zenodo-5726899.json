@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.5726900\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"DTU Wind Energy, Denmark\",\"family\":\"Pathan\",\"given\":\"Shahbaz\",\"name\":\"Pathan, Shahbaz\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"name\":\"Liqin Jin\"},{\"affiliation\":\"Stuttgart Wind Energy, University of Stuttgart\",\"family\":\"Costa\",\"given\":\"Francisco\",\"name\":\"Costa, Francisco\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Systems, University of Oldenburg\",\"family\":\"Rubio\",\"given\":\"Hugo\",\"name\":\"Rubio, Hugo\"},{\"affiliation\":\"University of Porto, Faculty of Engineering\",\"name\":\"Isadora Coimbra\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"name\":\"Haichen Zuo\"},{\"affiliation\":\"Geophysical Institute, University of Bergen, Norway\",\"family\":\"Diezel\",\"given\":\"Jan Markus\",\"name\":\"Diezel, Jan Markus\"},{\"affiliation\":\"UL International GmbH\",\"family\":\"Orozco\",\"given\":\"Priscila\",\"name\":\"Orozco, Priscila\"},{\"affiliation\":\"Center for Wind energy research, University of Oldenburg\",\"family\":\"Anantharaman\",\"given\":\"Arjun\",\"name\":\"Anantharaman, Arjun\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"family\":\"Sebastiani\",\"given\":\"Alessandro\",\"name\":\"Sebastiani, Alessandro\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Guo\",\"given\":\"Feng\",\"name\":\"Guo, Feng\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"family\":\"Fu\",\"given\":\"Wei\",\"name\":\"Fu, Wei\"},{\"affiliation\":\"Department of Mechanical and Structural Engineering and Material Science, University of Stavanger\",\"family\":\"Nafisifard\",\"given\":\"Mohammad\",\"name\":\"Nafisifard, Mohammad\"},{\"affiliation\":\"Department of Mechanical Engineering, Politecnico di Milano\",\"name\":\"Zhaoyu Zhang\"},{\"affiliation\":\"University of Bergen, Norway\",\"family\":\"Wang\",\"given\":\"Sai\",\"name\":\"Wang, Sai\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.5726900\",\"url\":\"https://zenodo.org/record/5726900\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/5726900\",\"https://zenodo.org/record/5726899\",\"https://zenodo.org/record/5726900\"]"
+      "value": "[\"https://zenodo.org/records/5726900\",\"https://zenodo.org/record/5726899\"]"
     },
     {
       "key": "withdrawn",

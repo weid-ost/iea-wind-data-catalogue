@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.15380254\",\"10.5281/zenodo.17333961\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Alterric Deutschland GmbH\",\"family\":\"Mönnig\",\"given\":\"Alexander\",\"name\":\"Mönnig, Alexander\",\"orcid\":\"0009-0000-5703-9289\"},{\"affiliation\":\"Technische Universität Braunschweig\",\"family\":\"Römer\",\"given\":\"Ulrich\",\"name\":\"Römer, Ulrich\",\"orcid\":\"0000-0002-1277-7509\"}]"
     },
@@ -47,10 +51,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.15380254\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.15380254\"},{\"label\":\"Also catalogued as 10.5281/zenodo.17333961\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.17333961\"}]"
     },
     {
       "key": "provenance",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/17333961\",\"https://zenodo.org/doi/10.5281/zenodo.15380253\",\"https://zenodo.org/records/15380254\",\"https://zenodo.org/doi/10.5281/zenodo.15380254\",\"https://zenodo.org/doi/10.5281/zenodo.17333961\"]"
+      "value": "[\"https://zenodo.org/records/17333961\",\"https://zenodo.org/doi/10.5281/zenodo.15380253\"]"
     },
     {
       "key": "withdrawn",

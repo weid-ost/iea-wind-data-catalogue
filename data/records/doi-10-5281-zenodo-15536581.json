@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.15536582\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Ostschweizer Fachhochschule OST\",\"family\":\"Hammer\",\"given\":\"Florian\",\"name\":\"Hammer, Florian\"},{\"affiliation\":\"Ostschweizer Fachhochschule OST\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\"},{\"affiliation\":\"von Karman Institute for Fluid Dynamics\",\"family\":\"Venkatraman\",\"given\":\"Kartik\",\"name\":\"Venkatraman, Kartik\"},{\"affiliation\":\"Wobben Research and Development GmbH\",\"family\":\"Remmler\",\"given\":\"Sebastian\",\"name\":\"Remmler, Sebastian\"},{\"affiliation\":\"UTD Wind\",\"family\":\"Bernardoni\",\"given\":\"Federico\",\"name\":\"Bernardoni, Federico\"},{\"family\":\"Diez Sanchez\",\"given\":\"Gustavo Adolfo\",\"name\":\"Diez Sanchez, Gustavo Adolfo\"},{\"family\":\"Schubiger\",\"given\":\"Alain\",\"name\":\"Schubiger, Alain\"},{\"affiliation\":\"Von Karman Institute for Fluid Dynamics\",\"family\":\"Hågbo\",\"given\":\"Trond-Ola\",\"name\":\"Hågbo, Trond-Ola\"},{\"affiliation\":\"Von Karman Institute for Fluid Dynamics\",\"family\":\"Buckingham\",\"given\":\"Sophia\",\"name\":\"Buckingham, Sophia\"},{\"affiliation\":\"University of Stavanger\",\"family\":\"Giljarhus\",\"given\":\"Knut Erik\",\"name\":\"Giljarhus, Knut Erik\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.15536582\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.15536582\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/15536582\",\"https://zenodo.org/doi/10.5281/zenodo.15536581\",\"https://zenodo.org/doi/10.5281/zenodo.15536582\"]"
+      "value": "[\"https://zenodo.org/records/15536582\",\"https://zenodo.org/doi/10.5281/zenodo.15536581\"]"
     },
     {
       "key": "withdrawn",

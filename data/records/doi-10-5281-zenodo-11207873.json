@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.11207874\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"University of Leeds\",\"family\":\"Mackie\",\"given\":\"Colin\",\"name\":\"Mackie, Colin\",\"orcid\":\"0000-0002-8560-2427\"},{\"affiliation\":\"ECHT\",\"family\":\"Lobregt\",\"given\":\"Maarten\",\"name\":\"Lobregt, Maarten\"},{\"affiliation\":\"University of Leeds\",\"family\":\"Velenturf\",\"given\":\"Anne\",\"name\":\"Velenturf, Anne\",\"orcid\":\"0000-0003-2635-0546\"},{\"affiliation\":\"Vestas Wind Systems A/S\",\"family\":\"Vasudevan\",\"given\":\"Karthik\",\"name\":\"Vasudevan, Karthik\"},{\"affiliation\":\"Vattenfall\",\"family\":\"Frid\",\"given\":\"Gustav\",\"name\":\"Frid, Gustav\"},{\"affiliation\":\"Verband Deutscher Maschinen- und Anlagenbau\",\"family\":\"Najib\",\"given\":\"Haras\",\"name\":\"Najib, Haras\"},{\"affiliation\":\"National Composite Centre\",\"family\":\"Agirregomezkorta\",\"given\":\"Asier\",\"name\":\"Agirregomezkorta, Asier\"},{\"affiliation\":\"Engie - Laborelec\",\"family\":\"Barcelo Basanez\",\"given\":\"Areil\",\"name\":\"Barcelo Basanez, Areil\"},{\"family\":\"Monnaie\",\"given\":\"Frederic\",\"name\":\"Monnaie, Frederic\"},{\"affiliation\":\"DNV\",\"family\":\"Krüger\",\"given\":\"Bernhard\",\"name\":\"Krüger, Bernhard\"},{\"affiliation\":\"Vattenfall\",\"family\":\"Straarup Skygebjerg\",\"given\":\"Lene\",\"name\":\"Straarup Skygebjerg, Lene\"},{\"affiliation\":\"TPI Composites Germany GmbH\",\"family\":\"Spring\",\"given\":\"Philippe\",\"name\":\"Spring, Philippe\"},{\"affiliation\":\"Ørsted\",\"family\":\"Marchante Jiménez\",\"given\":\"Miriam\",\"name\":\"Marchante Jiménez, Miriam\"},{\"affiliation\":\"Ørsted\",\"family\":\"Travia\",\"given\":\"William Frederic\",\"name\":\"Travia, William Frederic\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Beauson\",\"given\":\"Justine\",\"name\":\"Beauson, Justine\",\"orcid\":\"0000-0003-3534-3516\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.11207874\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.11207874\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/11207874\",\"https://zenodo.org/doi/10.5281/zenodo.11207873\",\"https://zenodo.org/doi/10.5281/zenodo.11207874\"]"
+      "value": "[\"https://zenodo.org/records/11207874\",\"https://zenodo.org/doi/10.5281/zenodo.11207873\"]"
     },
     {
       "key": "withdrawn",

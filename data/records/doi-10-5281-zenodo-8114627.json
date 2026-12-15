@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.8114628\",\"10.5281/zenodo.10959930\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Delft University of Technology\",\"family\":\"Rishikesh Joshi\",\"name\":\"Rishikesh Joshi\",\"orcid\":\"0000-0003-1401-9127\"},{\"affiliation\":\"Politecnico di Milano\",\"family\":\"Filippo Trevisi\",\"name\":\"Filippo Trevisi\",\"orcid\":\"0000-0001-7356-9212\"}]"
     },
@@ -53,10 +57,6 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.10959930\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.10959930\"}]"
-    },
-    {
       "key": "provenance",
       "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/10959930\",\"https://zenodo.org/doi/10.5281/zenodo.8114627\",\"https://zenodo.org/doi/10.5281/zenodo.10959930\"]"
+      "value": "[\"https://zenodo.org/records/10959930\",\"https://zenodo.org/doi/10.5281/zenodo.8114627\"]"
     },
     {
       "key": "withdrawn",

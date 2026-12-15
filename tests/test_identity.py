@@ -306,3 +306,80 @@ class TestOneKeyPerArtifact:
         assert {"10.5281/zenodo.11289823", "10.5281/zenodo.18424146"} <= set(aliases)
         assert fixture["identity_key"] not in aliases
 
+
+class TestTheShippedCatalogueHoldsNoVersionRecord:
+    """#52's Done-when, checked against ``data/records/`` as it actually is.
+
+    The one-off migration (``scripts/migrate_concept_dois.py``) folded 254
+    Zenodo version identities into their concepts, gave 50 records the 53
+    version DOIs their logs named without a record, and the canonicaliser keeps
+    new ones out; a version record in the shipped data means one of the two
+    stopped working.
+    """
+
+    OPENOA = "10.5281/zenodo.4549875"
+
+    def _records(self) -> dict[str, dict[str, str]]:
+        import json
+
+        from harvest import config
+
+        out = {}
+        for path in sorted(config.records_dir().glob("*.json")):
+            record = json.loads(path.read_text(encoding="utf-8"))
+            out[path.stem] = {e["key"]: e["value"] for e in record["extras"]}
+        return out
+
+    def test_no_record_is_keyed_on_another_records_version(self) -> None:
+        import json
+
+        records = self._records()
+        keys = {extras["identity_key"]: slug for slug, extras in records.items()}
+        claimed: dict[str, str] = {}
+        for slug, extras in records.items():
+            for alias in json.loads(extras.get("alias_dois", "[]")):
+                assert alias not in claimed, f"{alias} is a version of {claimed[alias]} and {slug}"
+                claimed[alias] = slug
+                if ZENODO_DOI.match(alias):
+                    assert alias not in keys, f"{alias} is {slug}'s version and a record of its own"
+
+    def test_no_zenodo_record_is_keyed_on_a_version_its_payload_names(self) -> None:
+        """What the canonicaliser would say, given what each record states."""
+        import json
+
+        for slug, extras in self._records().items():
+            key = extras["identity_key"]
+            if not ZENODO_DOI.match(key):
+                continue
+            related = json.loads(extras.get("related_identifiers", "[]"))
+            payload = {"attributes": {"relatedIdentifiers": [
+                {"relationType": r.get("relation"), "relatedIdentifier": r.get("identifier"),
+                 "relatedIdentifierType": r.get("identifier_type")}
+                for r in related if (r.get("identifier") or "").lower() != key
+            ]}}
+            assert canonical_doi(key, payload).doi == key, slug
+
+    def test_openoa_is_one_record_on_its_concept_doi(self) -> None:
+        import json
+
+        records = self._records()
+        openoa = records["doi-10-5281-zenodo-4549875"]
+        assert openoa["identity_key"] == openoa["doi"] == self.OPENOA
+        # The version that was a record, and the one Zenodo's own scrape named.
+        assert {"10.5281/zenodo.11289823", "10.5281/zenodo.18424146"} <= set(
+            json.loads(openoa["alias_dois"])
+        )
+        assert openoa.get("suppressed") != "true"
+        for version in ("11289823", "18424146", "4549876"):
+            assert f"doi-10-5281-zenodo-{version}" not in records
+
+    def test_every_version_a_record_declares_is_one_of_its_alias_dois(self) -> None:
+        """A declared version finds the record, and is not repeated as a relation."""
+        import json
+
+        for slug, extras in self._records().items():
+            aliases = set(json.loads(extras.get("alias_dois", "[]")))
+            for related in json.loads(extras.get("related_identifiers", "[]")):
+                target = (related.get("identifier") or "").lower()
+                if related.get("relation") == "HasVersion" and ZENODO_DOI.match(target):
+                    assert target in aliases, f"{slug} declares {target}"

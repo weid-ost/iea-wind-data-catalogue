@@ -5,6 +5,10 @@
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.21224752\",\"10.5281/zenodo.21986357\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Kobayashi\",\"given\":\"Kazuma\",\"name\":\"Kobayashi, Kazuma\"},{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Ahmed\",\"given\":\"Farid\",\"name\":\"Ahmed, Farid\"},{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Park\",\"given\":\"Jaewan\",\"name\":\"Park, Jaewan\"},{\"affiliation\":\"Indian Institute of Technology Delhi\",\"family\":\"Sarkar\",\"given\":\"Subhankar\",\"name\":\"Sarkar, Subhankar\"},{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Koric\",\"given\":\"Seid\",\"name\":\"Koric, Seid\"},{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Chakraborty\",\"given\":\"Souvik\",\"name\":\"Chakraborty, Souvik\"},{\"affiliation\":\"University of Illinois Urbana-Champaign\",\"family\":\"Alam\",\"given\":\"Syed Bahauddin\",\"name\":\"Alam, Syed Bahauddin\"}]"
     },
@@ -47,10 +51,6 @@
     {
       "key": "lifecycle_state",
       "value": "active"
-    },
-    {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.21224752\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.21224752\"},{\"label\":\"Also catalogued as 10.5281/zenodo.21986357\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.21986357\"}]"
     },
     {
       "key": "provenance",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/21986357\",\"https://zenodo.org/doi/10.5281/zenodo.21224751\",\"https://zenodo.org/records/21224752\",\"https://zenodo.org/doi/10.5281/zenodo.21224752\",\"https://zenodo.org/doi/10.5281/zenodo.21986357\"]"
+      "value": "[\"https://zenodo.org/records/21986357\",\"https://zenodo.org/doi/10.5281/zenodo.21224751\"]"
     },
     {
       "key": "withdrawn",
