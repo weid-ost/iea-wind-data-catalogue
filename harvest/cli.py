@@ -175,7 +175,9 @@ def run_order(sources: dict, asked: list[str] | None = None) -> list[str]:
 
     ``sources.yaml`` order, except that the sources that describe DOIs (an
     adapter with a ``describes`` rule: DataCite, Crossref, Zenodo) read after
-    every other, so a DOI any source found this run is described this run (#53).
+    every other, so a DOI a non-describing source found this run is described
+    this run (#53); one a describing source's own routes found (a Zenodo
+    listing) waits one run for the describing sources read before it.
     Among them DataCite reads before Crossref, which describes only what
     DataCite did not. ``asked`` (``--source``) narrows the run, never reorders it.
     """

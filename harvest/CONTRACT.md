@@ -485,8 +485,11 @@ re-maps another source's payload. `harvest/describe.py`; fixture `x-37`.
 * **Where and when in a run.** At the end of each describing adapter's
   `harvest()`, after its own routes, for the DOIs those routes did not read this
   run. `harvest.cli.run_order` runs the describing sources (DataCite, Crossref,
-  Zenodo, arXiv, in that order) after every other, so a DOI found this run is
-  described this run.
+  Zenodo, arXiv, in that order) after every other, so a DOI a source that
+  describes nothing found this run (an iea-wind.org page, a README badge, an
+  OSTI record) is described this run. A DOI a describing source's own routes
+  found (a Zenodo community or subject listing) is described by the sources
+  before it in that order at the next run.
 * **How often.** A DOI that lacks this authority's description is asked every
   run, first. One already described is **refreshed once every four weeks**
   (`describe_refresh_weeks` in `sources.yaml`, default 4), in the week its hash

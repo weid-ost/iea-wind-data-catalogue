@@ -198,7 +198,9 @@ class MySourceAdapter(Adapter):
   (#53): every DOI the catalogue holds that the rule picks is described by its
   authority, newest gaps first, the rest on a rotation. An adapter with a
   `describes` rule runs after every other (`harvest.cli.run_order`), so a DOI
-  found this run is described this run. Read `harvest/describe.py` and
+  a non-describing source found this run is described this run; one a
+  describing source's own routes found waits a run for the describing sources
+  that read before it. Read `harvest/describe.py` and
   `harvest/CONTRACT.md` §3 first; an adapter with no route of its own, like
   arXiv, only describes.
 
