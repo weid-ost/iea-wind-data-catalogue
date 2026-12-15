@@ -246,7 +246,10 @@ When several systems describe one identity (fixture `x-01`), each system's
 block is replaced independently and the blocks compose by the `precedence`
 declared in `sources.yaml` — **lower wins** for scalars, set-valued fields
 union across all of them. Current register: DataCite 10, Crossref 20,
-Zenodo 30, OSTI 40, WDH 50, GitHub 60, `ieawind` 90.
+Zenodo 30, OSTI 40, arXiv 45, WDH 50, GitHub 60, `ieawind` 90. A licence is one
+statement: `license_id` and `license_raw` come together from the best-placed
+system that states one, so a `notspecified` (the system said nothing) never
+hides another system's licence.
 
 **Provenance follows the value** (#54, fixture `x-36`): the same composition
 says which systems supplied each value, and a field's provenance comes from
@@ -289,7 +292,7 @@ The set-valued fields are declared once, in
 | both, **scalar** | **source displaces local**; local retained in the log; a `displacement` notice appears in `resolved.notices` and the run report (`x-03`) |
 | both, **set-valued** | **union** — a Zenodo community adding Task 43 never erases a hand-added Task 49 (`x-04`) |
 | `local.access_status` | weighed, not composed (§4.6): the evidence a record shows displaces it, and the `displacement` notice names the value shown, the system that gave it (`source_system`) and the record's `access_basis`. An `access_status` no rung reads displaces nothing (`x-42`) |
-| provenance of a source value | the entry the supplying system recorded: the winner's for a scalar, naming it; every contributor's, named best ranked first, for a union. None if the winner recorded none (`x-36`, §4.4) |
+| provenance of a source value | the entry the supplying system recorded: the winner's for a scalar, naming it; every contributor's, named best ranked first, for a union. `api` from the winner if it recorded none (#60, `x-60`, §4.4) |
 | provenance of a local value | the annotation's entry, only where no source's entry attributes the field: a displaced local scalar is not shown, so neither is its entry |
 | a `withdrawn` event exists | `withdrawn: true`, metadata retained, record still materialised (`zen-12`) |
 
@@ -415,10 +418,13 @@ promotion day; the URL and the citation survive. Procedure:
   above is DataCite's, so its entry is the one DataCite recorded, and says so,
   however recently iea-wind.org scraped the same work.
 - A **scalar's** entry names the one system whose value won, in
-  `source_system`. If that system recorded no entry for the field, the field
-  has none: another system's entry would describe a value that is not shown.
-  Zenodo states `published_date` and `publisher` without an entry, so a record
-  whose date is Zenodo's carries no provenance for it.
+  `source_system`. If that system recorded no entry for the field, the entry
+  is `api` from that system (#60), never another system's, which would
+  describe a value that is not shown. Zenodo states `published_date` and
+  `publisher` without an entry, so a record whose date is Zenodo's carries
+  `{"extraction_method": "api", "source_system": "zenodo"}` for it. Only
+  `extra`, `withdrawn` and `archived` keep just the entries their systems
+  recorded.
 - A **set-valued field's** entry names, in `source_systems`, every system that
   contributed to the union, best ranked first, and has no `source_system`.
   Every one of them put members there; none supplied the whole value. Its

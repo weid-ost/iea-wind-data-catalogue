@@ -751,7 +751,12 @@ When several systems describe one identity (fixture `x-01`), each system's
 block is replaced independently and the blocks compose by the `precedence`
 declared in `sources.yaml` — lower wins for scalars, set-valued fields union
 across all of them. DataCite (10) outranks Crossref (20) outranks Zenodo (30)
-… outranks `ieawind` (90).
+… outranks `ieawind` (90). **A licence is one statement**: `license_id` and
+`license_raw` both come from the best-placed system that states a licence,
+an id other than `notspecified` or any raw text. An adapter writes
+`notspecified` where its system states none, and that never hides a licence
+another system states, nor leaves one system's raw text beside another's id
+(`events._compose_licence`, `tests/test_events.py`).
 
 **Provenance follows the value shown** (#54, fixture `x-36`). The composition
 that picks each field's value also says which systems supplied it, and the
@@ -1181,9 +1186,11 @@ Task 43 Zenodo community; on the Task 43 publications page.").
 * Absent keys are omitted. An adapter's entry in an event is exactly
   `{"extraction_method": "api"}`; `resolve()` adds the system.
 * `pinned: true` appears only on a pinned Tier-3 extraction.
-* A field with no entry is one whose winning system recorded none: Zenodo
-  states `published_date` and `publisher` without saying how, so a record
-  whose date is Zenodo's carries no provenance for it.
+* A value its winning system stated with no entry is `api`, naming that
+  system (#60): Zenodo states `published_date` and `publisher` without saying
+  how, and a record whose date is Zenodo's carries `{"extraction_method":
+  "api", "source_system": "zenodo"}` for it. Only `extra`, `withdrawn` and
+  `archived` keep just the entries their systems recorded.
 * `resource_type` is derived (ADR-0040), and its provenance says how the
   *type* was known. When IEA Wind's own listing stated it (#56, §9c) it is
   `{"extraction_method": "api", "source_system": "ieawind", "listing": <the

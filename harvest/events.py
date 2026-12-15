@@ -53,6 +53,7 @@ from typing import Any, Iterable, Iterator, Sequence
 from harvest import config
 from harvest.access import displacing_evidence
 from harvest.identity import disambiguated_slug, slug_for_identity
+from harvest.licenses import UNMAPPED_LICENSE_ID
 from harvest.models import (
     SET_VALUED_FIELDS,
     sanitise_payload,
@@ -594,7 +595,45 @@ def _compose_source(
                 supplied_by[key] = [system]
             else:
                 composed.setdefault(key, value)
+    _compose_licence(composed, supplied_by, by_system, precedence)
     return composed, supplied_by
+
+
+def _states_a_licence(block: dict[str, Any]) -> bool:
+    """A licence the system stated: an id other than ``notspecified``, or any raw text."""
+    license_id = block.get("license_id")
+    return not _is_empty(block.get("license_raw")) or (
+        not _is_empty(license_id) and license_id != UNMAPPED_LICENSE_ID
+    )
+
+
+def _compose_licence(
+    composed: dict[str, Any],
+    supplied_by: dict[str, list[str]],
+    by_system: dict[str, dict[str, Any]],
+    precedence: dict[str, int],
+) -> None:
+    """``license_id`` and ``license_raw`` from one system: the best placed that states one.
+
+    An adapter writes ``notspecified`` where its system states no licence, and
+    that is not a statement to rank: DataCite's ``notspecified`` displaced
+    OSTI's ``bsd-3-clause`` while OSTI's raw text stayed beside it
+    (doi-10-11578-dc-20260708-1). The pair is one statement, so the raw text
+    always describes the licence shown.
+    """
+    stating = [system for system in _ranked(by_system, precedence)
+               if _states_a_licence(by_system[system]["source"])]
+    if not stating:
+        return
+    winner = stating[0]
+    block = by_system[winner]["source"]
+    for key in ("license_id", "license_raw"):
+        if _is_empty(block.get(key)):
+            composed.pop(key, None)
+            supplied_by.pop(key, None)
+        else:
+            composed[key] = block[key]
+            supplied_by[key] = [winner]
 
 
 #: Source fields given no ``api`` entry by default: ``extra`` is each source's
