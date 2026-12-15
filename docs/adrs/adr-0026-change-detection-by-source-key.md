@@ -14,6 +14,17 @@ tags: [harvest, reconciliation, events]
 
 ## Status
 
+> **Amended 2026-12-15 (#28): a new discovery route is also a change.** The
+> source key says whether the source's metadata changed. It cannot say that a
+> record was found a new way, and why a record was found is part of what the
+> log records ([[adr-0043-what-belongs-in-the-catalogue]]). So `run_adapter`
+> also writes an event when a record carries a route the same source has not
+> recorded for it, with the unchanged key. Routes already recorded, in any
+> order, write nothing, and another source's routes do not count. Without this,
+> retiring a query (ADR-0043 §2, as amended) would take the grounds away from
+> every record it once reached, however many current routes find them now.
+> Fixture `x-30`.
+>
 > **Amended 2026-12-15 (#29): a page that has not changed is not read again.**
 > A listing page the last committed run read is asked conditionally, and a 304
 > is served from what that run kept with the page's validator: its records
@@ -26,17 +37,6 @@ tags: [harvest, reconciliation, events]
 > behind a 304. The run report counts these records as `not_modified`, and a
 > no-op run now also changes `data/state/fetch-state.json` wherever a page
 > moved. Fixture `x-34`.
->
-> **Amended 2026-12-15 (#28): a new discovery route is also a change.** The
-> source key says whether the source's metadata changed. It cannot say that a
-> record was found a new way, and why a record was found is part of what the
-> log records ([[adr-0043-what-belongs-in-the-catalogue]]). So `run_adapter`
-> also writes an event when a record carries a route the same source has not
-> recorded for it, with the unchanged key. Routes already recorded, in any
-> order, write nothing, and another source's routes do not count. Without this,
-> retiring a query (ADR-0043 §2, as amended) would take the grounds away from
-> every record it once reached, however many current routes find them now.
-> Fixture `x-30`.
 >
 > **Amended 2026-12-15 (#30): GitHub's key is what the record shows.** The
 > default-branch head SHA moved on every push, so every push wrote an event
@@ -54,9 +54,9 @@ tags: [harvest, reconciliation, events]
 > still writes an event every run (34 so far, unchanged keys): an identity
 > collision, which no key can fix (#18).
 
-**Accepted (revision 2), then amended twice (above).** Revision 1 — a value-comparison
-event stream, agreed in turn 11 — was superseded in turn 12 by the author's
-better model.
+**Accepted (revision 2), then amended three times (above).** Revision 1 — a
+value-comparison event stream, agreed in turn 11 — was superseded in turn 12 by
+the author's better model.
 
 ## Context
 
