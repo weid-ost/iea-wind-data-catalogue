@@ -498,11 +498,11 @@ class ZenodoAdapter(Adapter):
         — that is the record whose metadata the concept identity displays.
         A community that cannot be fetched is logged and skipped; the source is
         only reported unreachable when **no** community could be read at all,
-        so one dead community never costs the others.
+        so one dead community never costs the others. Each page that failed is
+        in :attr:`unread`, so the run report says the source was read in part.
         """
         client = self._ensure_client()
         seen_ids: set[str] = set()
-        failures: list[str] = []
         reached = False
 
         for community in self.communities():
@@ -516,8 +516,10 @@ class ZenodoAdapter(Adapter):
                 url = self._listing_url(slug, MAX_PAGE_SIZE, page)
                 result = client.get(url)
                 if not result.ok:
-                    failures.append(f"{slug}: {result.error or f'HTTP {result.status_code}'}")
-                    log.warning("zenodo community %s unreachable: %s", slug, failures[-1])
+                    self.unread.append(
+                        f"community:{slug} page {page}: {result.error or f'HTTP {result.status_code}'}"
+                    )
+                    log.warning("zenodo community %s unreachable: %s", slug, self.unread[-1])
                     break
                 if not result.text:
                     reached = True
@@ -526,7 +528,7 @@ class ZenodoAdapter(Adapter):
                     found = result.json()["hits"]
                     hits = found["hits"]
                 except (ValueError, KeyError, TypeError) as exc:
-                    failures.append(f"{slug}: unexpected response shape ({exc})")
+                    self.unread.append(f"community:{slug} page {page}: unexpected response shape ({exc})")
                     log.warning("zenodo community %s returned an unreadable body: %s", slug, exc)
                     break
                 reached = True
@@ -553,7 +555,7 @@ class ZenodoAdapter(Adapter):
 
         if not reached:
             raise SourceUnreachable(
-                "; ".join(failures) or "no Zenodo community listing could be fetched"
+                "; ".join(self.unread) or "no Zenodo community listing could be fetched"
             )
 
     # -- backfill ----------------------------------------------------------

@@ -99,10 +99,12 @@ Prints `data/state/last-run.json`. What to look at, in order:
 | `ok` | did the CKAN gate pass |
 | `sources.<name>.implemented` | `false` = the adapter is still a stub. **All seven are now built, so this should never be `false`** — if it is, an adapter module has regressed to carrying its `_TODO` marker |
 | `sources.<name>.reachable` | `false` = network, auth wall, robots, or an exception; see `errors` |
+| `sources.<name>.read` / `unread` | `read-in-full`, `read-in-part` or `not-read` (#40). `unread` lists what a source that answered could not give: a failed page or query, or requests its host's time budget stopped. Read in part is not a failure; the next run asks for all of it again |
 | `sources.<name>.seen` / `changed` / `skipped_unchanged` | change detection working as designed: `seen` is everything the source lists |
 | `sources.<name>.deferred` | changed records over `max_changes`, read but not written; the next run writes them (§2) |
 | `sources.<name>.not_modified` | records on pages that answered 304, served from what the last committed run kept (fixture `x-34`); counted in `seen` and `skipped_unchanged` too |
-| `unreachable_sources` | rendered on the site as an honest degradation notice |
+| `unreachable_sources` | the sources not read this run |
+| `last_read` | when a run last read each source, carried from the report this one replaced; a run that is not `ok`, or a `--dry-run`, moves no date. The home page names each source a run had read and this one could not, with this date, and each read in part. A source absent here has never been read: only the About page's status table says so ("never"). Its status sentence links `run_url` (the Actions run; `null` locally) |
 | `notices` | displacement and pin notices — **this is the monthly curator read** |
 | `dropped_dois` | DOIs that failed resolve-or-drop. Never silent |
 | `unmapped_licenses` | the source said something the licence table did not recognise |

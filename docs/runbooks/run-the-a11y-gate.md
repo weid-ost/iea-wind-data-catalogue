@@ -62,7 +62,7 @@ must be replaced in the list, not silently skipped.
 
 | URL | Why it is on the list |
 |---|---|
-| `/` | homepage, freshness banner in its warning state |
+| `/` | homepage, and its status card in whatever state the committed report gives it |
 | `/search/` | the page a screen-reader user lives on |
 | `/browse/` | the no-JavaScript path, and pagination |
 | `/record/doi-10-2172-2447928/` | the rich one (OSTI): seven tags, a task group, a resource, two related identifiers, a 3,200-character abstract, a very long author list — the widest set of surfaces any real record lights up |

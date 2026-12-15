@@ -326,7 +326,10 @@ access_statuses:
       should keep shrinking.
 
 # ---------------------------------------------------------------------------
-# The rest of the vocabulary a reader meets on a record page.
+# The rest of the vocabulary a reader meets: on a record page, and in the
+# catalogue's status (read-in-full, read-in-part and not-read are the values
+# data/state/last-run.json gives each source, #40; the About page defines them
+# under "The catalogue's status", by site/src/lib/state.ts READ_STATES).
 # ---------------------------------------------------------------------------
 terms:
   - name: source
@@ -422,3 +425,22 @@ terms:
       The source has removed or retracted the artifact. The catalogue keeps the
       record and stops offering the files. Link rot is the thing a catalogue
       exists to resist, so nothing is ever deleted.
+
+  - name: read-in-full
+    label: Read in full
+    definition: >-
+      The latest harvest read everything the catalogue asks this source for:
+      every page of every listing it follows there.
+
+  - name: read-in-part
+    label: Read in part
+    definition: >-
+      The latest harvest reached this source but could not read all of it. What
+      it read is in the catalogue; the rest stays as it was.
+
+  - name: not-read
+    label: Not read
+    definition: >-
+      The latest harvest could not read this source: it could not reach it, or
+      was refused. The catalogue's records from it stay as they were when a
+      harvest last read it. A source no harvest has read is "never read".

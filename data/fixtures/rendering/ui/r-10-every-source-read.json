@@ -1,0 +1,66 @@
+{
+  "fixture_id": "r-10-every-source-read",
+  "fixture_kind": "ui_state",
+  "case": "A data/state/last-run.json in which the latest harvest read every source in full: the status card says when the catalogue was last updated and nothing else",
+  "invented": "INVENTED. A hand-built run report, cut to three sources; its dates and counts are illustrative. See data/fixtures/rendering/README.md.",
+  "note": "previous_last_read is the last_read map the run before it carried (#40). tests/test_runreport_and_cli.py builds last_run from it through harvest.runreport.RunReport, so this fixture is what the harvest writes, not a guess at it. now is the moment the gallery renders it at, and expected_named the sources its status card names then; site/scripts/check-render.mjs holds the gallery to both.",
+  "now": "2026-12-15T09:00:00Z",
+  "expected_named": [],
+  "previous_last_read": {
+    "crossref": "2026-12-07T15:26:47Z",
+    "datacite": "2026-12-07T15:26:47Z",
+    "zenodo": "2026-12-07T15:26:47Z"
+  },
+  "last_run": {
+    "ok": true,
+    "harvest_version": "0.1.0",
+    "started_at": "2026-12-14T23:24:31Z",
+    "finished_at": "2026-12-14T23:27:43Z",
+    "run_url": null,
+    "pending_extraction": 0,
+    "unreachable_sources": [],
+    "sources": {
+      "crossref": {
+        "enabled": true,
+        "reachable": true,
+        "implemented": true,
+        "seen": 40,
+        "changed": 0,
+        "skipped_unchanged": 40,
+        "deferred": 0,
+        "errors": [],
+        "unread": [],
+        "read": "read-in-full"
+      },
+      "datacite": {
+        "enabled": true,
+        "reachable": true,
+        "implemented": true,
+        "seen": 50,
+        "changed": 2,
+        "skipped_unchanged": 48,
+        "deferred": 0,
+        "errors": [],
+        "unread": [],
+        "read": "read-in-full"
+      },
+      "zenodo": {
+        "enabled": true,
+        "reachable": true,
+        "implemented": true,
+        "seen": 50,
+        "changed": 1,
+        "skipped_unchanged": 49,
+        "deferred": 0,
+        "errors": [],
+        "unread": [],
+        "read": "read-in-full"
+      }
+    },
+    "last_read": {
+      "crossref": "2026-12-14T23:27:43Z",
+      "datacite": "2026-12-14T23:27:43Z",
+      "zenodo": "2026-12-14T23:27:43Z"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+---
+/**
+ * How the latest harvest read one source, in the words the site always uses
+ * for it: "read in full", "read in part", "not read since" a date, "never
+ * read" (#40). The terms are `vocabulary.yaml`'s; the About page defines them,
+ * and the banner links each phrase to that definition with `href`.
+ *
+ * `compact` drops the verb, for a column headed "Read": "in full", "in part",
+ * "not since" a date, "never".
+ */
+import { formatDate } from '../lib/record';
+import { termLabel } from '../lib/vocabulary';
+import type { SourceStatus } from '../lib/state';
+
+interface Props {
+  status: SourceStatus;
+  href?: string;
+  compact?: boolean;
+}
+const { status, href, compact = false } = Astro.props;
+const { read, lastRead, neverRead } = status;
+const Phrase = href ? 'a' : 'span';
+// Mid-sentence, so the label's capital goes; under a "Read" column, the verb.
+const words = (term: string) => {
+  const label = termLabel(term).charAt(0).toLowerCase() + termLabel(term).slice(1);
+  return compact ? label.replace(/\s*\bread\b\s*/, ' ').trim() : label;
+};
+---
+
+<Phrase href={href} class="read-state">
+  {read !== 'not-read' ? (
+    words(read)
+  ) : neverRead ? (
+    compact ? 'never' : 'never read'
+  ) : lastRead ? (
+    <>{words('not-read')} since <time datetime={lastRead}>{formatDate(lastRead)}</time></>
+  ) : compact ? (
+    'no'
+  ) : (
+    words('not-read')
+  )}
+</Phrase>
+
+<style>
+  /* A date never breaks across lines; the line wraps before it instead. */
+  .read-state time {
+    white-space: nowrap;
+  }
+</style>

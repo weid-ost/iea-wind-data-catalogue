@@ -31,6 +31,9 @@ inconsistently seven times.
    change, 500 from upstream: log it, let :func:`run_adapter` mark the source
    unreachable in the run report, and let the other six sources finish
    (fixtures ``wdh-07``, ``iea-12``). Raising out of ``run_adapter`` is a bug.
+   A page that fails while the source answers otherwise is not a reason to
+   stop: append it to :attr:`Adapter.unread` and carry on, so the run report
+   says the source was read in part (#40).
 
 A page that answers 304 is still read, from what the last committed run kept
 about it (#29, ``harvest/CONTRACT.md`` §2): see :class:`harvest.http.FetchState`.
@@ -51,6 +54,7 @@ from typing import Any, ClassVar, Iterable
 
 from harvest import DEFAULT_MAX_CHANGES
 from harvest import config as _config
+from harvest import http as _http
 from harvest.events import has_changed, record_scrape, recorded_routes
 from harvest.http import FetchState
 from harvest.models import MappedObservation, RawObservation
@@ -156,6 +160,10 @@ class SourceResult:
     #: ``skipped_unchanged`` too.
     not_modified: int = 0
     errors: list[str] = field(default_factory=list)
+    #: What the run meant to read from a source it reached, and could not: a
+    #: failed page, or requests a host's spent time budget stopped. Non-empty
+    #: means the source was read in part (#40).
+    unread: list[str] = field(default_factory=list)
     identity_keys: list[str] = field(default_factory=list)
     #: The identities of the deferred records, so a Task table row this run
     #: found but did not write can say why it is missing (#41).
@@ -172,6 +180,7 @@ class SourceResult:
             "not_modified": self.not_modified,
             "deferred": self.deferred,
             "errors": self.errors,
+            "unread": self.unread,
         }
 
     @property
@@ -209,11 +218,18 @@ class Adapter(ABC):
     #: conditional.
     fetch_state: FetchState
 
+    #: Each page or listing this run could not read while the source otherwise
+    #: answered, as one line saying which and why. ``harvest()`` appends to it
+    #: and goes on to the next page; :func:`run_adapter` empties it before the
+    #: run and reports it after, which makes the source read in part (#40).
+    unread: list[str]
+
     def __init__(self, config: SourceConfig | None = None, client: Any = None) -> None:
         self.config = config or SourceConfig(name=self.source_name)
         self.client = client
         self.events_dir = None
         self.fetch_state = FetchState()
+        self.unread = []
 
     # -- the two methods every adapter implements --------------------------
     @abstractmethod
@@ -351,6 +367,11 @@ def run_adapter(
     sends the older validators, so every page whose changes are still unwritten
     has changed since them, and is read in full. The records a call site
     served from 304s count as seen and unchanged.
+
+    **What could not be read is said** (#40). The pages ``harvest()`` lists in
+    :attr:`Adapter.unread`, and every request a host's spent time budget
+    stopped while this source was being read (x-28), whichever part of the
+    source asked, become ``unread``: the source was read in part.
     """
     result = SourceResult(source=adapter.source_name, enabled=adapter.config.enabled)
 
@@ -361,6 +382,10 @@ def run_adapter(
     # An adapter that backfills needs to know what the catalogue already holds;
     # nothing else may assume a default (see Adapter.events_dir).
     adapter.events_dir = events_dir if events_dir is not None else _config.events_dir()
+    adapter.unread = []
+    # The harvest is one thread and reads one source at a time, so a request
+    # the pacer refuses to send while this source is read is this source's.
+    skipped_before = {host: pace.skipped for host, pace in _http.PACER.hosts.items()}
 
     scope = fetch_state_scope(adapter)
     if fetch_states is not None:
@@ -444,6 +469,17 @@ def run_adapter(
         )
     if fetch_states is not None and not dry_run and result.wrote_everything:
         fetch_states[adapter.source_name] = {**scope, "urls": adapter.fetch_state.kept}
+
+    result.unread = list(adapter.unread)
+    for host, pace in sorted(_http.PACER.hosts.items()):
+        skipped = pace.skipped - skipped_before.get(host, 0)
+        if skipped:
+            result.unread.append(
+                f"{host}: {skipped} request(s) not sent, because the host's time budget "
+                "for the run was spent"
+            )
+    if result.reachable and result.unread:
+        log.warning("source %s read in part: %s", adapter.source_name, "; ".join(result.unread))
 
     if result.deferred:
         log.warning(

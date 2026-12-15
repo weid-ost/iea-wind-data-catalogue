@@ -10,9 +10,22 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
+from harvest import config
 from harvest.adapters.base import SourceResult
 from harvest.cli import main
-from harvest.runreport import RunReport, read_run_report
+from harvest.runreport import (
+    NOT_READ,
+    READ_IN_FULL,
+    READ_IN_PART,
+    READ_STATES,
+    RunReport,
+    actions_run_url,
+    carried_last_read,
+    read_run_report,
+    read_state,
+)
 
 from conftest import SEVEN_SOURCES, stub_sources
 
@@ -138,6 +151,173 @@ class TestRunReport:
         assert read_run_report(root=repo) == {}
 
 
+#: Three successive runs, a week apart.
+OCT_19, DEC_07, DEC_14 = "2026-10-19T09:58:08Z", "2026-12-07T15:26:47Z", "2026-12-14T23:27:43Z"
+
+
+class TestHowEachSourceWasRead:
+    """#40: each source is read in full, read in part, or not read.
+
+    iea-wind.org was not read by a scheduled run for seven weeks in 2026 and
+    nobody saw it: the only place that said so was this file (F7).
+    """
+
+    @pytest.mark.parametrize(("source", "expected"), [
+        ({"enabled": False}, None),
+        ({"enabled": True, "implemented": False, "reachable": True}, NOT_READ),
+        ({"enabled": True, "reachable": False}, NOT_READ),
+        ({"enabled": True, "reachable": True, "unread": []}, READ_IN_FULL),
+        ({"enabled": True, "reachable": True, "unread": ["query:x page 2: HTTP 503"]}, READ_IN_PART),
+        ({"enabled": True, "reachable": True}, READ_IN_FULL),  # a report from before #40
+    ])
+    def test_the_read_state(self, source: dict, expected: str | None) -> None:
+        assert read_state(source) == expected
+
+    def test_each_source_says_how_it_was_read(self) -> None:
+        report = RunReport()
+        report.add_source("zenodo", SourceResult("zenodo", seen=5))
+        report.add_source("osti", SourceResult("osti", seen=3, unread=["query:x page 2: HTTP 503"]))
+        report.add_source("ieawind", SourceResult("ieawind", reachable=False))
+        report.add_source("wdh", {"enabled": True, "reachable": False, "implemented": False})
+        sources = report.as_dict()["sources"]
+        assert {name: source["read"] for name, source in sources.items()} == {
+            "ieawind": NOT_READ, "osti": READ_IN_PART, "wdh": NOT_READ, "zenodo": READ_IN_FULL,
+        }
+        assert sources["osti"]["unread"] == ["query:x page 2: HTTP 503"]
+
+    def test_a_source_read_in_part_is_not_called_unreachable(self) -> None:
+        report = RunReport()
+        report.add_source("osti", SourceResult("osti", unread=["query:x page 2: HTTP 503"]))
+        assert report.as_dict()["unreachable_sources"] == []
+
+    def test_every_read_state_is_a_defined_term(self) -> None:
+        """The site names them (ADR-0040): each must be in vocabulary.yaml."""
+        terms = {term["name"] for term in config.load_vocabulary()["terms"]}
+        assert set(READ_STATES) <= terms
+
+
+class TestWhenEachSourceWasLastRead:
+    """#40: ``last_read`` carries forward, because the report is rewritten every run."""
+
+    def test_a_source_read_this_run_was_last_read_when_it_finished(self) -> None:
+        report = RunReport(finished_at=DEC_14, last_read={"zenodo": DEC_07})
+        report.add_source("zenodo", SourceResult("zenodo", seen=5))
+        assert report.as_dict()["last_read"] == {"zenodo": DEC_14}
+
+    def test_a_source_read_in_part_was_read(self) -> None:
+        report = RunReport(finished_at=DEC_14, last_read={"osti": DEC_07})
+        report.add_source("osti", SourceResult("osti", unread=["query:x page 2: HTTP 503"]))
+        assert report.as_dict()["last_read"] == {"osti": DEC_14}
+
+    def test_a_source_not_read_keeps_the_date_it_had(self) -> None:
+        report = RunReport(finished_at=DEC_14, last_read={"ieawind": OCT_19, "zenodo": DEC_07})
+        report.add_source("ieawind", SourceResult("ieawind", reachable=False))
+        report.add_source("zenodo", SourceResult("zenodo", seen=5))
+        assert report.as_dict()["last_read"] == {"ieawind": OCT_19, "zenodo": DEC_14}
+
+    def test_a_source_never_read_has_no_date(self) -> None:
+        report = RunReport(finished_at=DEC_14)
+        report.add_source("wdh", SourceResult("wdh", reachable=False))
+        assert report.as_dict()["last_read"] == {}
+
+    def test_a_source_this_run_did_not_ask_keeps_its_date(self) -> None:
+        """`harvest run --source zenodo` says nothing about the other six."""
+        report = RunReport(finished_at=DEC_14, last_read={"crossref": DEC_07})
+        report.add_source("zenodo", SourceResult("zenodo", seen=5))
+        assert report.as_dict()["last_read"] == {"crossref": DEC_07, "zenodo": DEC_14}
+
+    def test_a_failed_run_moves_no_date(self) -> None:
+        """The workflow keeps none of a failed run's events (#48), so nothing it
+        read reached the catalogue."""
+        report = RunReport(finished_at=DEC_14, last_read={"zenodo": DEC_07}, ok=False)
+        report.add_source("zenodo", SourceResult("zenodo", seen=5))
+        assert report.as_dict()["last_read"] == {"zenodo": DEC_07}
+
+    def test_a_dry_run_moves_no_date(self) -> None:
+        """It reads, and appends no events: nothing it read reached the catalogue."""
+        report = RunReport(finished_at=DEC_14, last_read={"zenodo": DEC_07}, dry_run=True)
+        report.add_source("zenodo", SourceResult("zenodo", seen=5))
+        payload = report.as_dict()
+        assert payload["last_read"] == {"zenodo": DEC_07}
+        assert payload["dry_run"] is True
+
+    def test_the_dates_carry_from_the_previous_report(self) -> None:
+        previous = {"finished_at": DEC_07, "last_read": {"ieawind": OCT_19, "zenodo": DEC_07}}
+        assert carried_last_read(previous) == {"ieawind": OCT_19, "zenodo": DEC_07}
+
+    def test_a_report_from_before_the_dates_starts_them_at_its_own_run(self) -> None:
+        """The first run after #40 has no map to carry, but the report it
+        replaces still says which sources its run read, and when it finished."""
+        previous = {
+            "ok": True,
+            "finished_at": DEC_07,
+            "sources": {
+                "ieawind": {"enabled": True, "reachable": False, "implemented": True},
+                "wdh": {"enabled": True, "reachable": False, "implemented": True},
+                "zenodo": {"enabled": True, "reachable": True, "implemented": True},
+            },
+        }
+        assert carried_last_read(previous) == {"zenodo": DEC_07}
+
+    def test_nothing_carries_from_a_failed_report_or_none(self) -> None:
+        failed = {"ok": False, "finished_at": DEC_07,
+                  "sources": {"zenodo": {"enabled": True, "reachable": True}}}
+        assert carried_last_read(failed) == {}
+        assert carried_last_read({}) == {}
+
+    def test_a_report_of_the_wrong_shape_carries_nothing_and_raises_nothing(self) -> None:
+        """The run that reads it still has to write its own heartbeat."""
+        assert carried_last_read([1, 2]) == {}  # type: ignore[arg-type]
+        assert carried_last_read({"ok": True, "finished_at": DEC_07, "sources": ["zenodo"]}) == {}
+
+    def test_the_actions_run_is_named_from_githubs_environment(self) -> None:
+        env = {"GITHUB_SERVER_URL": "https://github.com/", "GITHUB_REPOSITORY": "weid-ost/x",
+               "GITHUB_RUN_ID": "47853684773"}
+        assert actions_run_url(env) == "https://github.com/weid-ost/x/actions/runs/47853684773"
+        assert actions_run_url({**env, "GITHUB_RUN_ID": ""}) is None
+        assert actions_run_url({}) is None
+
+    def test_the_report_records_the_run(self) -> None:
+        url = "https://github.com/weid-ost/x/actions/runs/1"
+        assert RunReport(run_url=url).as_dict()["run_url"] == url
+        assert RunReport().as_dict()["run_url"] is None
+
+
+UI_FIXTURES = config.fixtures_dir() / "rendering" / "ui"
+READ_FIXTURES = (
+    "r-10-every-source-read",
+    "r-11-source-not-read",
+    "r-12-source-never-read",
+    "r-13-source-read-in-part",
+)
+
+
+@pytest.mark.parametrize("fixture_id", READ_FIXTURES)
+class TestTheGalleryShowsWhatTheHarvestWrites:
+    """r-10 to r-13 are the gallery's run reports. Each is rebuilt here from its
+    sources and the dates the run before it carried, so the site is tested
+    against what :class:`RunReport` writes, not against a guess at it."""
+
+    def test_the_fixture_is_what_the_run_report_writes(self, fixture_id: str) -> None:
+        fixture = json.loads((UI_FIXTURES / f"{fixture_id}.json").read_text(encoding="utf-8"))
+        written = fixture["last_run"]
+        report = RunReport(
+            started_at=written["started_at"],
+            finished_at=written["finished_at"],
+            ok=written["ok"],
+            run_url=written["run_url"],
+            last_read=carried_last_read({"last_read": fixture["previous_last_read"]}),
+        )
+        for name, source in written["sources"].items():
+            report.add_source(name, {key: value for key, value in source.items() if key != "read"})
+        rebuilt = report.as_dict()
+        assert rebuilt["last_read"] == written["last_read"]
+        assert rebuilt["unreachable_sources"] == written["unreachable_sources"]
+        assert {name: source["read"] for name, source in rebuilt["sources"].items()} == {
+            name: source["read"] for name, source in written["sources"].items()
+        }
+
+
 class TestCli:
     def test_validate_on_an_empty_catalogue(self, repo: Path, capsys) -> None:  # noqa: ANN001
         assert main(["--root", str(repo), "validate"]) == 0
@@ -205,6 +385,55 @@ class TestCli:
     def test_report_without_a_run(self, repo: Path, capsys) -> None:  # noqa: ANN001
         assert main(["--root", str(repo), "report"]) == 1
         assert "no run report yet" in capsys.readouterr().err
+
+
+class TestTheRunCarriesTheLastReadDates:
+    """#40 at the CLI boundary: the report a run replaces is where the dates
+    come from. With the network blocked, Zenodo cannot be read."""
+
+    def _previous(self, repo: Path, payload: dict) -> None:
+        (repo / "data" / "state" / "last-run.json").write_text(json.dumps(payload), encoding="utf-8")
+
+    def test_a_source_the_run_cannot_read_keeps_its_date(self, repo: Path) -> None:
+        self._previous(repo, {"ok": True, "finished_at": DEC_07,
+                              "last_read": {"crossref": DEC_07, "zenodo": OCT_19}})
+        main(["--root", str(repo), "run", "--source", "zenodo"])
+        payload = read_run_report(root=repo)
+        assert payload["sources"]["zenodo"]["read"] == NOT_READ
+        assert payload["last_read"] == {"crossref": DEC_07, "zenodo": OCT_19}
+
+    def test_the_first_run_after_the_change_starts_from_the_old_report(self, repo: Path) -> None:
+        self._previous(repo, {"ok": True, "finished_at": DEC_07, "sources": {
+            "zenodo": {"enabled": True, "reachable": True, "implemented": True}}})
+        main(["--root", str(repo), "run", "--source", "zenodo"])
+        assert read_run_report(root=repo)["last_read"] == {"zenodo": DEC_07}
+
+    def test_an_unreadable_previous_report_costs_the_dates_not_the_heartbeat(
+        self, repo: Path
+    ) -> None:
+        (repo / "data" / "state" / "last-run.json").write_text('{"truncated', encoding="utf-8")
+        assert main(["--root", str(repo), "run", *only_stubs()]) == 0
+        assert read_run_report(root=repo)["last_read"] == {}
+
+        (repo / "data" / "state" / "last-run.json").write_text("[1, 2]", encoding="utf-8")
+        assert main(["--root", str(repo), "run", *only_stubs()]) == 0
+        assert read_run_report(root=repo)["last_read"] == {}
+
+    def test_a_run_in_github_actions_records_its_url(
+        self, repo: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setenv("GITHUB_SERVER_URL", "https://github.com")
+        monkeypatch.setenv("GITHUB_REPOSITORY", "weid-ost/iea-wind-data-catalogue")
+        monkeypatch.setenv("GITHUB_RUN_ID", "47853684773")
+        main(["--root", str(repo), "run", *only_stubs()])
+        assert read_run_report(root=repo)["run_url"] == (
+            "https://github.com/weid-ost/iea-wind-data-catalogue/actions/runs/47853684773"
+        )
+
+    def test_a_local_run_records_none(self, repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+        main(["--root", str(repo), "run", *only_stubs()])
+        assert read_run_report(root=repo)["run_url"] is None
 
 
 class TestTheHeartbeatSurvivesTheRunFailing:

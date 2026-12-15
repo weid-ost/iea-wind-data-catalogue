@@ -724,6 +724,14 @@ class TestEveryPage:
         client = Flaky(records=[synthetic("1"), synthetic("2")])
         result = run_adapter(adapter_with(client, rows=2), max_changes=10, events_dir=events_dir)
         assert result.reachable is True and result.changed == 2
+        # #40: the source was read in part, and the run report says where.
+        [unread] = result.unread
+        assert " page 2: OSTI returned a body that is not JSON" in unread
+
+    def test_a_query_read_to_its_last_page_leaves_nothing_unread(self, events_dir: Path) -> None:
+        client = FakeOstiClient(records=[synthetic("1")])
+        result = run_adapter(adapter_with(client, rows=2), max_changes=10, events_dir=events_dir)
+        assert result.reachable is True and result.unread == []
 
 
 class TestTheMetadataSearch:

@@ -755,6 +755,19 @@ class TestEveryPage:
         adapter = adapter_with([page_of(ids, total_pages=3), broken], page_size=2)
         assert len(list(adapter.harvest())) == 2
 
+    def test_a_failed_later_page_is_named_as_unread(self) -> None:
+        """#40: the source was read in part, and the run report says where."""
+        ids = self._ids()[:2]
+        broken = FetchResult(url="fake", status_code=503, changed=False, error="HTTP 503")
+        adapter = adapter_with([page_of(ids, total_pages=3), broken], page_size=2)
+        list(adapter.harvest())
+        assert adapter.unread == ['query:"IEA Wind Task" page 2: HTTP 503']
+
+    def test_a_query_read_to_its_last_page_leaves_nothing_unread(self) -> None:
+        adapter = adapter_with([page_of(self._ids()[:2], total_pages=1)], page_size=2)
+        list(adapter.harvest())
+        assert adapter.unread == []
+
 
 # ---------------------------------------------------------------------------
 # x-34 (#29) — a page that has not changed answers 304

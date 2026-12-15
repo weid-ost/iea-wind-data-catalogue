@@ -13,7 +13,24 @@ tags: [llm, degradation, operations]
 
 ## Status
 
-**Accepted.** The design called this "the part that actually
+> **Amended 2026-12-15 (#40): the degradation notice is on the home page, and
+> it names each source with the date it was last read.** The mitigation below
+> had lapsed. From September 2026 the home page drew a status card of its own
+> and the banner that rendered `unreachable_sources` was left in the component
+> gallery, so iea-wind.org went unread for seven weeks and no page said so (F7).
+> The banner is now the home page's status card. Each source in the run report
+> says how it was read (`read-in-full`, `read-in-part`, `not-read`, terms in
+> `vocabulary.yaml`), and `last_read` carries the date a run last read it from
+> one report to the next, so the card names each source a run had read and the
+> latest could not, with that date. A source read in part (a failed later page,
+> a spent host budget) is named as that, not as stale. Each phrase links to its
+> definition on the About page, whose status sentence links the Actions run. A
+> source no run has read, like the Wind Data Hub, is not named, because a line
+> that never goes away is one nobody reads; the About page says it is not read.
+> The render gate fails a build whose home page or gallery names a source it
+> should not, or misses one it should. Fixtures `r-10` to `r-13`.
+
+**Accepted, then amended (above).** The design called this "the part that actually
 matters"; `CLAUDE.md` makes it an invariant.
 
 ## Context
@@ -89,9 +106,10 @@ escaping `run_adapter` is a bug in `run_adapter`.**
 **Costs**
 
 - Silent partial coverage. The mitigation is that the backlog is a number on the
-  homepage rather than a line in a log, and that
-  `data/state/last-run.json` → `unreachable_sources` is rendered as an honest
-  degradation notice.
+  homepage rather than a line in a log, and that the homepage names each source
+  a run had read and the latest could not, with the date it was last read, and
+  each read in part (`data/state/last-run.json` → `sources.*.read`,
+  `last_read`; amended above).
 - "Never fails" makes genuine bugs harder to notice, because everything is a
   report rather than an exit code. The countermeasure is that the run report is
   short and human-readable, and reading it is the monthly curator task.
@@ -102,5 +120,6 @@ escaping `run_adapter` is a bug in `run_adapter`.**
 
 ## Source
 
-`harvest/extract.py`; `harvest/adapters/base.py::run_adapter`; fixtures `x-07`,
-`wdh-07`; [[decision-history]] §2 turns 5, 7.
+`harvest/extract.py`; `harvest/adapters/base.py::run_adapter`;
+`harvest/runreport.py`; `site/src/components/FreshnessBanner.astro`; fixtures
+`x-07`, `wdh-07`, `r-10` … `r-13`; [[decision-history]] §2 turns 5, 7.

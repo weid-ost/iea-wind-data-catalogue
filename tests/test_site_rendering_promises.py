@@ -23,6 +23,7 @@ finding the site shipped with:
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -126,6 +127,111 @@ class TestLinkRotIsRendered:
         assert fixture["fixture_kind"] == "ui_state"
         assert fixture["link_check"]["dead_by_record"], "a fixture with no dead link proves nothing"
         assert "r-09-dead-link" in read("src", "pages", "dev", "components.astro")
+
+
+class TestAnUnreadSourceIsNamed:
+    """#40 / F7: iea-wind.org went unread for seven weeks in 2026 and no page
+    said so. The banner that named unread sources had been left in the gallery
+    while the home page drew a status card of its own; now there is one."""
+
+    READ_FIXTURES = (
+        "r-10-every-source-read",
+        "r-11-source-not-read",
+        "r-12-source-never-read",
+        "r-13-source-read-in-part",
+    )
+
+    def test_the_home_page_renders_the_banner_and_no_card_of_its_own(self) -> None:
+        index = read("src", "pages", "index.astro")
+        assert "<FreshnessBanner freshness={fresh} />" in index
+        assert "Last updated" not in index, "the status card is the banner's, not the page's"
+
+    def test_the_banner_names_each_source_and_links_the_phrase_to_its_definition(self) -> None:
+        """The phrase is a term (ADR-0040), so it links to the definition; the
+        run's log is one click further, from the About page's status sentence."""
+        banner = read("src", "components", "FreshnessBanner.astro")
+        assert "unread.map(" in banner and "data-unread={status.source}" in banner
+        assert "sourceLabel(status.source)" in banner
+        assert "withBase('/about/#definitions-status')" in banner
+        assert "<ReadState status={status} href={definitionHref} />" in banner
+        assert "runUrl" not in banner
+        about = read("src", "pages", "about.astro")
+        assert 'id="definitions-status"' in about
+        assert "<Finished href={runHref}>" in about
+
+    def test_the_age_is_counted_by_the_readers_clock_and_only_shown_when_stale(self) -> None:
+        """The site is rebuilt only after a harvest, so a count made at build time
+        said "today" all week and could never reach 45 days while the harvest
+        was stopped, which is the case the warning is for."""
+        banner = read("src", "components", "FreshnessBanner.astro")
+        assert "customElements.define('freshness-age'" in banner
+        assert "hidden={!stale}" in banner
+        assert "'today'" not in banner, "the date is the fact; an age under 45 days says it again"
+        state = read("src", "lib", "state.ts")
+        assert "utcDay(" in state, "count UTC calendar days, the date formatDate prints"
+
+    def test_the_read_state_says_when_it_was_last_read(self) -> None:
+        phrase = read("src", "components", "ReadState.astro")
+        assert "<time datetime={lastRead}>" in phrase
+        assert "'never read'" in phrase
+
+    def test_the_about_page_says_the_run_in_a_readers_words(self) -> None:
+        about = read("src", "pages", "about.astro")
+        for machine in ("harvest_version", "events_appended", "appended"):
+            assert machine not in about, f"the status sentence still renders {machine}"
+        assert "formatDate(fresh.finishedAt)" in about
+        assert '<th scope="col">Read</th>' in about
+        assert "<ReadState status={statuses.get(name)!} compact />" in about
+
+    def test_the_state_module_reads_the_dates_and_the_run(self) -> None:
+        state = read("src", "lib", "state.ts")
+        assert "last_read" in state and "run_url" in state
+
+    def test_the_site_knows_the_harvests_read_states(self) -> None:
+        """The About page groups these terms under "The catalogue's status"; a
+        state the site did not list would land among a record's terms."""
+        from harvest.runreport import READ_STATES
+
+        state = read("src", "lib", "state.ts")
+        listed = re.search(r"READ_STATES = \[([^\]]*)\] as const", state)
+        assert listed, "state.ts no longer lists READ_STATES"
+        assert tuple(re.findall(r"'([a-z-]+)'", listed.group(1))) == READ_STATES
+
+    def test_the_gallery_shows_every_read_state(self) -> None:
+        gallery = read("src", "pages", "dev", "components.astro")
+        for fixture_id in self.READ_FIXTURES:
+            assert (config.fixtures_dir() / "rendering" / "ui" / f"{fixture_id}.json").exists()
+            assert fixture_id in gallery, f"the gallery does not render {fixture_id}"
+        assert "data-fixture={id}" in gallery, "check-render finds each card by its fixture"
+
+    def test_each_read_fixture_says_what_its_card_names(self) -> None:
+        """A source no harvest has read is not named: it is no news, and the
+        Wind Data Hub would be on every page view for good (r-12)."""
+        expected = {
+            "r-10-every-source-read": [],
+            "r-11-source-not-read": ["ieawind"],
+            "r-12-source-never-read": [],
+            "r-13-source-read-in-part": ["zenodo"],
+        }
+        for fixture_id, named in expected.items():
+            fixture = json.loads(
+                (config.fixtures_dir() / "rendering" / "ui" / f"{fixture_id}.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            assert fixture["expected_named"] == named, fixture_id
+            assert "expected_age" not in fixture, f"{fixture_id} is not stale"
+        stale = json.loads(
+            (config.fixtures_dir() / "rendering" / "ui" / "r-08-stale-banner.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        assert stale["expected_age"] == "78 days ago · refresh due"
+
+    def test_the_gate_checks_the_built_home_page_and_the_gallery(self) -> None:
+        gate = read("scripts", "check-render.mjs")
+        assert "data-unread" in gate and "last_read" in gate
+        assert "expected_named" in gate and "expected_age" in gate
 
 
 class TestTheHomepageCounts:

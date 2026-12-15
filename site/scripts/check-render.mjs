@@ -14,10 +14,12 @@
 //      a JSON-LD block that does not parse, a `javascript:` href, a script tag
 //      inside a record description. Plus the promises ADR-0023 makes about the
 //      output — the facets (ADR-0023 §3, ADR-0040), every dataset typed `Dataset`, no
-//      invented DCAT licence, no download list on a withdrawn record.
+//      invented DCAT licence, no download list on a withdrawn record — and the
+//      one the home page makes: a source the harvest could not read is named,
+//      and the gallery's status cards say what their fixtures say they do.
 //
 // Findings: scrape-01, site-01, site-02, site-03, product-e2e-02/site-04,
-// product-e2e-04, compliance-03.
+// product-e2e-04, compliance-03, F7.
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -296,6 +298,91 @@ if (!existsSync(rotFixture)) {
   }
 }
 
+// B.7 — the home page names each source a harvest had read and the latest
+//        could not, with the date it was last read, and each source read in
+//        part — and no other (#40). iea-wind.org went unread for seven weeks in
+//        2026 and no page said so (F7): the home page drew a status card of its
+//        own, and the banner that named unread sources was left in the
+//        gallery. A source no harvest has read is not news, and would be on
+//        every page view for good (the Wind Data Hub): the About page says it.
+//        Each name's phrase links to its definition there (ADR-0040).
+const statusCard = (html) =>
+  new Map(
+    [...html.matchAll(/<li[^>]*\bdata-unread="([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/li>/g)].map((match) => [
+      match[1],
+      match[2],
+    ])
+  );
+// `read` is the harvest's word, and `last_read` its dates; a report written
+// before #40 has neither, so nothing in it is named.
+const toName = (lastRun) =>
+  Object.entries(lastRun.sources ?? {})
+    .filter(([name, source]) =>
+      source?.read === 'read-in-part' || (source?.read === 'not-read' && lastRun.last_read?.[name])
+    )
+    .map(([name]) => name);
+const checkCard = (where, html, lastRun, expected) => {
+  const items = statusCard(html);
+  for (const name of expected) {
+    const item = items.get(name);
+    const lastRead = lastRun.last_read?.[name];
+    if (item === undefined) {
+      fail(`${where} does not name ${name}, which the latest harvest did not read in full (#40)`);
+    } else if (lastRun.sources?.[name]?.read === 'not-read' && !item.includes(`datetime="${lastRead}"`)) {
+      fail(`${where} names ${name} without the date a harvest last read it, ${lastRead} (#40)`);
+    } else if (!item.includes('/about/#definitions-status"')) {
+      fail(`${where} names ${name}, but its phrase does not link to its definition on /about/ (ADR-0040)`);
+    }
+  }
+  for (const name of items.keys()) {
+    if (!expected.includes(name)) {
+      fail(`${where} names ${name}, which the latest harvest read in full or no harvest has read (#40)`);
+    }
+  }
+  return expected.length;
+};
+const aboutPage = join(dist, 'about', 'index.html');
+if (!existsSync(aboutPage) || !read(aboutPage).includes('id="definitions-status"')) {
+  fail('/about/ has no #definitions-status: the status card links each phrase to it (ADR-0040)');
+}
+const lastRunPath = join(repoRoot, 'data', 'state', 'last-run.json');
+let unreadNamed = 0;
+if (existsSync(lastRunPath) && existsSync(cataloguePage)) {
+  const lastRun = JSON.parse(read(lastRunPath));
+  unreadNamed = checkCard('/', read(cataloguePage), lastRun, toName(lastRun));
+}
+
+// B.8 — the gallery's status cards say what each fixture says they say: the
+//        sources named (`expected_named`), and the age line, which is there
+//        only past 45 days (`expected_age`, r-08). An age under that is a
+//        number beside the date that says it already. The fixtures are rendered
+//        at their own `now`; the live card's age is the reader's clock's.
+const galleryPage = join(dist, 'dev', 'components', 'index.html');
+const cards = new Map(
+  [...(existsSync(galleryPage) ? read(galleryPage) : '').matchAll(
+    /<figure[^>]*\bdata-fixture="([^"]+)"[^>]*>([\s\S]*?)<\/figure>/g
+  )].map((match) => [match[1], match[2]])
+);
+for (const id of [
+  'r-08-stale-banner',
+  'r-10-every-source-read',
+  'r-11-source-not-read',
+  'r-12-source-never-read',
+  'r-13-source-read-in-part',
+]) {
+  const fixture = JSON.parse(read(join(repoRoot, 'data', 'fixtures', 'rendering', 'ui', `${id}.json`)));
+  const card = cards.get(id);
+  if (card === undefined) {
+    fail(`/dev/components/ does not render the status card for ${id}`);
+    continue;
+  }
+  if (fixture.expected_named) checkCard(`/dev/components/ (${id})`, card, fixture.last_run, fixture.expected_named);
+  const age = /<p class="freshness__age[^"]*"[^>]*>([^<]*)<\/p>/.exec(card)?.[1].trim() ?? '';
+  if (age !== (fixture.expected_age ?? '')) {
+    fail(`/dev/components/ (${id}): the age line says "${age}", not "${fixture.expected_age ?? ''}"`);
+  }
+}
+
 // ============================================================ verdict
 
 if (failures.length) {
@@ -306,5 +393,5 @@ if (failures.length) {
 console.log(
   `check-render: OK — ${jsonLdBlocks} JSON-LD block(s) parse and cannot break out, ` +
     `${datasetsChecked} dataset(s) typed Dataset, ${EXPECTED_FACETS.length} facets rendered, ` +
-    'no unlinkable href'
+    `${unreadNamed} source(s) not read in full named on /, no unlinkable href`
 );

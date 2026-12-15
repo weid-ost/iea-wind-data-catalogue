@@ -487,6 +487,77 @@ class TestDegradation:
         assert adapter.closed is True
 
 
+class TestReadInPart:
+    """#40: a source the run reached but could not read all of says so.
+
+    A failed later page used to be a log line, and the run report said the
+    source was fine. The site names a source read in part, so the report has to
+    know: what ``harvest()`` lists in ``unread``, and every request a host's
+    spent time budget stopped while the source was read.
+    """
+
+    class PartlyRead(FakeAdapter):
+        def harvest(self) -> Iterable[RawObservation]:
+            yield from super().harvest()
+            self.unread.append("query:x page 2: HTTP 503")
+
+    def test_what_harvest_could_not_read_reaches_the_result(self, events_dir: Path) -> None:
+        result = run_adapter(self.PartlyRead(records(2)), max_changes=5, events_dir=events_dir)
+        assert result.reachable is True and result.changed == 2
+        assert result.unread == ["query:x page 2: HTTP 503"]
+        assert result.as_dict()["unread"] == ["query:x page 2: HTTP 503"]
+
+    def test_a_source_read_in_full_has_nothing_unread(self, events_dir: Path) -> None:
+        result = run_adapter(FakeAdapter(records(2)), max_changes=5, events_dir=events_dir)
+        assert result.unread == []
+
+    def test_each_run_starts_with_nothing_unread(self, events_dir: Path) -> None:
+        adapter = self.PartlyRead(records(1))
+        run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        adapter.records = []
+        assert run_adapter(adapter, max_changes=5, events_dir=events_dir).unread == [
+            "query:x page 2: HTTP 503"
+        ], "one line from this run, not two"
+
+    def test_requests_a_spent_time_budget_stopped_make_it_read_in_part(
+        self, events_dir: Path
+    ) -> None:
+        import httpx
+
+        from harvest import http
+
+        http.PACER.configure({"example.org": {"max_seconds_per_run": 1}})
+        http.PACER.hosts["example.org"].spent = 5.0
+        http.PACER.hosts["example.org"].skipped = 4  # an earlier source's, not this one's
+
+        class Budgeted(FakeAdapter):
+            def harvest(self) -> Iterable[RawObservation]:
+                yield from super().harvest()
+                for page in (2, 3):
+                    try:
+                        http.PACER.send(httpx.Request("GET", f"https://example.org/?page={page}"),
+                                        transport=None)
+                    except http.HostBudgetSpent:
+                        continue
+
+        result = run_adapter(Budgeted(records(1)), max_changes=5, events_dir=events_dir)
+        assert result.reachable is True
+        assert result.unread == [
+            "example.org: 2 request(s) not sent, because the host's time budget for the run "
+            "was spent"
+        ]
+
+    def test_an_unreachable_source_keeps_what_it_could_not_read(self, events_dir: Path) -> None:
+        class Dead(FakeAdapter):
+            def harvest(self) -> Iterable[RawObservation]:
+                self.unread.append("query:x page 1: HTTP 503")
+                raise SourceUnreachable("; ".join(self.unread))
+
+        result = run_adapter(Dead([]), max_changes=5, events_dir=events_dir)
+        assert result.reachable is False
+        assert result.unread == ["query:x page 1: HTTP 503"]
+
+
 class TestSourceConfig:
     def test_reads_a_sources_yaml_entry(self) -> None:
         from harvest import config

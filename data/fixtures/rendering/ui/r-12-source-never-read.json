@@ -1,0 +1,64 @@
+{
+  "fixture_id": "r-12-source-never-read",
+  "fixture_kind": "ui_state",
+  "case": "A data/state/last-run.json in which a source no harvest has ever read was not read again: the status card does not name it, because a line that is always there is no news, and its bar stays the ordinary colour. The About page says the source is not read, and its status table says never",
+  "invented": "INVENTED. A hand-built run report, cut to three sources; its dates and counts are illustrative. The Wind Data Hub's error is the real one: its listing has never answered without a credential. See data/fixtures/rendering/README.md.",
+  "note": "previous_last_read is the last_read map the run before it carried (#40); the Wind Data Hub is absent from it because no run has read it. tests/test_runreport_and_cli.py builds last_run from it through harvest.runreport.RunReport, so this fixture is what the harvest writes, not a guess at it. now is the moment the gallery renders it at, and expected_named the sources its status card names then; site/scripts/check-render.mjs holds the gallery to both.",
+  "now": "2026-12-15T09:00:00Z",
+  "expected_named": [],
+  "previous_last_read": {
+    "datacite": "2026-12-07T15:26:47Z",
+    "zenodo": "2026-12-07T15:26:47Z"
+  },
+  "last_run": {
+    "ok": true,
+    "harvest_version": "0.1.0",
+    "started_at": "2026-12-14T23:24:31Z",
+    "finished_at": "2026-12-14T23:27:43Z",
+    "run_url": null,
+    "pending_extraction": 0,
+    "unreachable_sources": ["wdh"],
+    "sources": {
+      "datacite": {
+        "enabled": true,
+        "reachable": true,
+        "implemented": true,
+        "seen": 50,
+        "changed": 2,
+        "skipped_unchanged": 48,
+        "deferred": 0,
+        "errors": [],
+        "unread": [],
+        "read": "read-in-full"
+      },
+      "wdh": {
+        "enabled": true,
+        "reachable": false,
+        "implemented": true,
+        "seen": 0,
+        "changed": 0,
+        "skipped_unchanged": 0,
+        "deferred": 0,
+        "errors": ["Wind Data Hub listing is not machine-readable without credentials"],
+        "unread": [],
+        "read": "not-read"
+      },
+      "zenodo": {
+        "enabled": true,
+        "reachable": true,
+        "implemented": true,
+        "seen": 50,
+        "changed": 1,
+        "skipped_unchanged": 49,
+        "deferred": 0,
+        "errors": [],
+        "unread": [],
+        "read": "read-in-full"
+      }
+    },
+    "last_read": {
+      "datacite": "2026-12-14T23:27:43Z",
+      "zenodo": "2026-12-14T23:27:43Z"
+    }
+  }
+}

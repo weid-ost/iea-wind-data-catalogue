@@ -197,7 +197,7 @@ flowchart LR
     ACT -->|"resets the 60-day clock"| CRON
     COMMIT --> BUILD["build + deploy<br/><b>same workflow run</b>"]
     BUILD --> PAGES["GitHub Pages"]
-    HB --> BANNER["freshness banner on the homepage<br/>warning state past 45 days"]
+    HB --> BANNER["status card on the homepage<br/>warning past 45 days (the reader's clock),<br/>or when a source read before could not be read"]
 ```
 
 Three consequences that bite people:

@@ -859,6 +859,17 @@ class TestDegradation:
         )
         assert len(list(adapter.harvest())) == 1
 
+    def test_one_query_failing_is_named_as_unread(self) -> None:
+        """#40: the source was read in part, and the run report says which query."""
+        adapter, _ = _mock_adapter(
+            ["cr-01-canonical"],
+            statuses=[503, 200],
+            queries=[{"name": "a", "params": {"query.title": "a"}, "title_names": "wind"},
+                     {"name": "b", "params": {"query.title": "b"}, "title_names": "wind"}],
+        )
+        list(adapter.harvest())
+        assert adapter.unread == ["query:a offset 0: HTTP 503"]
+
     def test_an_unreachable_source_is_reported_never_raised(self, events_dir: Path) -> None:
         adapter, _ = _mock_adapter(["cr-01-canonical"], statuses=[500])
         result = run_adapter(adapter, max_changes=5, events_dir=events_dir)

@@ -40,7 +40,7 @@ from harvest.adapters.base import (
 )
 from harvest.ckan_compat import format_violations, validate_records
 from harvest.materialize import materialize_all
-from harvest.runreport import RunReport
+from harvest.runreport import RunReport, actions_run_url, carried_last_read, read_run_report
 
 __all__ = ["main", "build_parser"]
 
@@ -131,9 +131,22 @@ def cmd_run(args: argparse.Namespace) -> int:
     banner, so a crash anywhere in the pipeline must still leave a report
     behind saying the run happened and what broke — a frozen heartbeat with a
     live cron committing beside it is the one failure nobody would notice.
+
+    The report it replaces is read first, for the date each source was last
+    read: a source this run cannot read keeps that date (#40).
     """
     root: Path | None = args.root
-    report = RunReport(max_changes=args.max_changes)
+    try:
+        previous = read_run_report(root=root)
+    except (OSError, ValueError):
+        log.warning("the previous run report is unreadable; no source carries a last-read date")
+        previous = {}
+    report = RunReport(
+        max_changes=args.max_changes,
+        run_url=actions_run_url(),
+        last_read=carried_last_read(previous),
+        dry_run=args.dry_run,
+    )
     from harvest import events as event_log
 
     event_log.reset_log_problems()
@@ -397,8 +410,6 @@ def cmd_extract(args: argparse.Namespace) -> int:
 
 
 def cmd_report(args: argparse.Namespace) -> int:
-    from harvest.runreport import read_run_report
-
     report = read_run_report(root=args.root)
     if not report:
         print("no run report yet — run `python -m harvest run`", file=sys.stderr)

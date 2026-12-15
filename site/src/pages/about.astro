@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Panel from '../components/Panel.astro';
+import ReadState from '../components/ReadState.astro';
 import { withBase } from '../lib/url';
-import { readLastRun, freshness } from '../lib/state';
-import { sourceLabel } from '../lib/record';
+import { READ_STATES, readLastRun, freshness, sourceStatuses } from '../lib/state';
+import { formatDate, sourceLabel } from '../lib/record';
+import { safeHref } from '../safety.mjs';
 import {
   accessStatuses,
   authorityOf,
@@ -15,12 +17,24 @@ import {
 const lastRun = readLastRun();
 const fresh = freshness(lastRun);
 const sources = Object.entries(lastRun?.sources ?? {});
+const statuses = new Map(
+  (lastRun ? sourceStatuses(lastRun) : []).map((status) => [status.source, status])
+);
+// The run's log says why a source was not read; the date links to it.
+const runHref = safeHref(fresh.runUrl);
+const Finished = runHref ? 'a' : 'span';
+const written = lastRun?.records?.written ?? 0;
 
 // The Definitions section renders `vocabulary.yaml` directly (ADR-0040). It is
 // the same file the tooltip on every chip reads, so the page explaining a term
 // and the chip using it cannot say different things — which is exactly how they
 // drifted before.
 const kinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(kind.name) }));
+// How a harvest read a source is the catalogue's status, not a record's: its
+// own group, which the home page's status card links to.
+const isReadState = (name: string) => (READ_STATES as readonly string[]).includes(name);
+const recordTerms = terms.filter((term) => !isReadState(term.name));
+const statusTerms = terms.filter((term) => isReadState(term.name));
 ---
 
 <Base
@@ -39,9 +53,10 @@ const kinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(kind.name)
 
     <h2>What it does</h2>
     <p>
-      A scheduled job reads seven sources — Zenodo, DataCite, Crossref, GitHub,
-      OSTI, the Wind Data Hub and iea-wind.org — and writes what it finds into an
-      append-only event log. The records you see are derived from that log and
+      A scheduled job reads Zenodo, DataCite, Crossref, GitHub, OSTI and
+      iea-wind.org, and writes what it finds into an append-only event log. The
+      Wind Data Hub's listing needs a credential the catalogue does not have, so
+      it is not read. The records you see are derived from that log and
       regenerated from it; delete them and they come back byte for byte.
     </p>
 
@@ -191,7 +206,17 @@ const kinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(kind.name)
 
     <h3 id="definitions-terms">Everything else on a record</h3>
     <dl class="defs__list">
-      {terms.map((term) => (
+      {recordTerms.map((term) => (
+        <>
+          <dt>{term.label}</dt>
+          <dd>{term.definition}</dd>
+        </>
+      ))}
+    </dl>
+
+    <h3 id="definitions-status">The catalogue's status</h3>
+    <dl class="defs__list">
+      {statusTerms.map((term) => (
         <>
           <dt>{term.label}</dt>
           <dd>{term.definition}</dd>
@@ -233,17 +258,14 @@ const kinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(kind.name)
     ) : (
       <>
         <p>
-          Harvest {lastRun?.harvest_version} finished {fresh.finishedAt}, wrote{' '}
-          {lastRun?.records?.written ?? 0} record
-          {lastRun?.records?.written === 1 ? '' : 's'} and appended{' '}
-          {lastRun?.events_appended ?? 0} event
-          {lastRun?.events_appended === 1 ? '' : 's'}.
+          The last harvest <Finished href={runHref}>finished on <time datetime={fresh.finishedAt}>{formatDate(fresh.finishedAt)}</time></Finished>
+          and wrote {written === 0 ? 'no' : written} record{written === 1 ? '' : 's'}.
         </p>
         {sources.length > 0 && (
           <table class="sources scroll-x">
             <caption class="visually-hidden">Per-source result of the last harvest</caption>
             <thead>
-              <tr><th scope="col">Source</th><th scope="col">Seen</th><th scope="col">Changed</th><th scope="col">State</th></tr>
+              <tr><th scope="col">Source</th><th scope="col">Seen</th><th scope="col">Changed</th><th scope="col">Read</th></tr>
             </thead>
             <tbody>
               {sources.map(([name, result]) => (
@@ -251,13 +273,7 @@ const kinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(kind.name)
                   <th scope="row">{sourceLabel(name)}</th>
                   <td>{String(result.seen ?? 0)}</td>
                   <td>{String(result.changed ?? 0)}</td>
-                  <td>
-                    {result.implemented === false
-                      ? 'not implemented'
-                      : result.reachable === false
-                        ? 'unreachable'
-                        : 'ok'}
-                  </td>
+                  <td>{statuses.has(name) ? <ReadState status={statuses.get(name)!} compact /> : '—'}</td>
                 </tr>
               ))}
             </tbody>

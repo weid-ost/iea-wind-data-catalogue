@@ -80,7 +80,7 @@ started it, which is the wrong lifecycle for the a11y gate to drive.
 
 | URL | Why |
 |---|---|
-| `/` | the freshness banner from `data/state/last-run.json` → `finished_at`; the pending backlog beside it |
+| `/` | the status card from `data/state/last-run.json`: `finished_at`, the pending backlog, each source a run had read and the latest could not, with the date it was last read, and each read in part. Past 45 days the card says how many, by your browser's clock |
 | `/record/<slug>/` | a canonical record: provenance badges, task chips, source links, JSON-LD |
 | `/search/` (or the home search island) | Pagefind, and its six filters |
 | `/browse/` | the static, paginated, no-JavaScript path |

@@ -604,6 +604,11 @@ class IeaWindAdapter(Adapter):
                 result.error or f"HTTP {result.status_code}",
                 iea_task=task,
             )
+            if trusted:
+                # A configured Task page is one of this source's routes, so the
+                # source was read in part (#40). A link followed from one is
+                # content the page points at, and stays a notice.
+                self.unread.append(f"{url}: {result.error or f'HTTP {result.status_code}'}")
             return None
 
         document = document_type(result.text, result.headers)

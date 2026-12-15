@@ -794,14 +794,13 @@ class CrossrefAdapter(Adapter):
         rows = int(self.config.get("rows") or 20)
         max_rows = int(self.config.get("max_rows") or DEFAULT_MAX_ROWS)
         collected: dict[str, dict[str, Any]] = {}
-        failures: list[str] = []
         queries = self._queries()
 
         for route, params, pattern in queries:
             read = kept = 0
             for offset in range(0, max(1, max_rows), max(1, rows)):
                 url = self._query_url(params, rows, offset)
-                found = self._page(client, url, failures)
+                found = self._page(client, url, f"{route} offset {offset}")
                 if found is None:
                     break
                 read += len(found)
@@ -823,21 +822,22 @@ class CrossrefAdapter(Adapter):
             log.info("crossref %s: read %d works, kept the %d whose title names %r",
                      route, read, kept, pattern.pattern)
 
-        if failures and not collected:
-            raise SourceUnreachable("; ".join(failures))
+        if self.unread and not collected:
+            raise SourceUnreachable("; ".join(self.unread))
         return list(collected.values())
 
-    def _page(self, client: HarvestClient, url: str, failures: list[str]) -> list[dict[str, Any]] | None:
-        """The works on one page, or ``None`` if it could not be read."""
+    def _page(self, client: HarvestClient, url: str, where: str) -> list[dict[str, Any]] | None:
+        """The works on one page, or ``None`` if it could not be read, saying which
+        (``where``) and why in :attr:`unread`."""
         result = client.get(url)
         if not result.ok:
-            failures.append(result.error or f"HTTP {result.status_code}")
-            log.warning("crossref query failed (%s): %s", failures[-1], url)
+            self.unread.append(f"{where}: {result.error or f'HTTP {result.status_code}'}")
+            log.warning("crossref query failed (%s): %s", self.unread[-1], url)
             return None
         try:
             found = result.json()["message"]["items"]
         except Exception as exc:  # upstream changed its shape
-            failures.append(f"unexpected response shape: {exc}")
+            self.unread.append(f"{where}: unexpected response shape: {exc}")
             log.warning("crossref returned an unexpected shape for %s: %s", url, exc)
             return None
         return [item for item in found if isinstance(item, dict)]
