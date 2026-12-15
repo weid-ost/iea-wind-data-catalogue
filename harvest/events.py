@@ -56,6 +56,7 @@ __all__ = [
     "last_event",
     "last_source_key",
     "has_changed",
+    "recorded_routes",
     "resolve",
     "replay",
     "record_scrape",
@@ -321,6 +322,21 @@ def last_source_key(
     return event.source_key if event else None
 
 
+def recorded_routes(
+    identity_key: str,
+    source_system: str,
+    events_dir: Path | None = None,
+) -> set[str]:
+    """Every discovery route ``source_system``'s scrapes have recorded for this identity."""
+    wanted = source_system.strip().lower()
+    return {
+        str(route)
+        for event in read_events(identity_key, events_dir)
+        if event.event_type == "scraped" and event.source_system == wanted
+        for route in event.discovered_via
+    }
+
+
 def has_changed(
     identity_key: str,
     source_system: str,
@@ -561,6 +577,7 @@ def resolve(
     # a generic topic search was, in fact, reachable both ways, and the scope
     # rule should see the strongest claim available (ADR-0043).
     discovered_via: list[str] = []
+    routes_by_source: dict[str, list[str]] = {}
 
     for event in log_events:
         # "Seen" means seen UPSTREAM. A scrape is an observation of the
@@ -579,6 +596,9 @@ def resolve(
             for route in event.discovered_via:
                 if route not in discovered_via:
                     discovered_via.append(route)
+                reported = routes_by_source.setdefault(system, [])
+                if route not in reported:
+                    reported.append(route)
             by_system[system] = {
                 "source": dict(event.source),
                 "source_key": event.source_key,
@@ -691,6 +711,7 @@ def resolve(
         notices=notices,
         event_count=len(log_events),
         discovered_via=discovered_via,
+        routes_by_source=routes_by_source,
     )
 
 

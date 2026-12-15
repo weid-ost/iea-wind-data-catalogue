@@ -686,3 +686,59 @@ class TestConfiguration:
             mapped = OstiAdapter().map(raw_for(fixture))
             assert mapped.source.license_id == "notspecified"
             assert mapped.source.license_raw is None
+
+
+# ---------------------------------------------------------------------------
+# #28 — every page, and the metadata search
+# ---------------------------------------------------------------------------
+
+
+def listings(client: FakeOstiClient) -> list[str]:
+    return [url for url in client.calls if url.startswith("https://www.osti.gov/api/v1/records?")]
+
+
+class TestEveryPage:
+    def test_it_reads_a_query_to_its_last_page(self) -> None:
+        client = FakeOstiClient(pages={"page=2": [synthetic("3")],
+                                       "q=": [synthetic("1"), synthetic("2")]})
+        adapter = adapter_with(client, rows=2)
+        assert [o.source_id for o in adapter.harvest()] == ["1", "2", "3"]
+        assert len(listings(client)) == 2 and "page=2" in listings(client)[1]
+
+    def test_a_query_answering_the_same_page_again_cannot_loop(self) -> None:
+        client = FakeOstiClient(records=[synthetic("1"), synthetic("2")])
+        assert len(list(adapter_with(client, rows=2).harvest())) == 2
+        assert len(listings(client)) == 2
+
+    def test_a_later_page_that_is_not_json_keeps_the_pages_already_read(
+        self, events_dir: Path
+    ) -> None:
+        class Flaky(FakeOstiClient):
+            def get(self, url: str, **kwargs):  # noqa: ANN003, ANN201
+                if "page=2" in url:
+                    self.calls.append(url)
+                    return FetchResult(url=url, status_code=200, changed=True,
+                                       text="<html>maintenance</html>")
+                return super().get(url, **kwargs)
+
+        client = Flaky(records=[synthetic("1"), synthetic("2")])
+        result = run_adapter(adapter_with(client, rows=2), max_changes=10, events_dir=events_dir)
+        assert result.reachable is True and result.changed == 2
+
+
+class TestTheMetadataSearch:
+    """A bare `q` searches OSTI's full text: "IEA Wind" matched 775 reports in
+    December 2026, most only mentioning IEA Wind somewhere in their text."""
+
+    def test_the_configured_query_names_the_fields_it_searches(self) -> None:
+        osti = config.load_sources()["osti"]
+        assert osti["queries"] == ['(title:"IEA Wind" OR description:"IEA Wind" OR subject:"IEA Wind")']
+
+    def test_with_no_query_configured_the_default_is_the_metadata_search(self) -> None:
+        (route, url), = adapter_with(FakeOstiClient())._query_urls()
+        assert route.startswith("query:(title:")
+        assert "title%3A%22IEA+Wind%22" in url
+
+    def test_the_full_text_routes_are_retired(self) -> None:
+        assert set(config.load_sources()["osti"]["retired_routes"]) == {
+            'query:"IEA Wind"', 'query:"IEA Wind Task"'}

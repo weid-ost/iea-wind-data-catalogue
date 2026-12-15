@@ -14,8 +14,20 @@ tags: [harvest, reconciliation, events]
 
 ## Status
 
-**Accepted (revision 2).** Revision 1 — a value-comparison event stream, agreed
-in turn 11 — was superseded in turn 12 by the author's better model.
+> **Amended 2026-12-15 (#28): a new discovery route is also a change.** The
+> source key says whether the source's metadata changed. It cannot say that a
+> record was found a new way, and why a record was found is part of what the
+> log records ([[adr-0043-what-belongs-in-the-catalogue]]). So `run_adapter`
+> also writes an event when a record carries a route the same source has not
+> recorded for it, with the unchanged key. Routes already recorded, in any
+> order, write nothing, and another source's routes do not count. Without this,
+> retiring a query (ADR-0043 §2, as amended) would take the grounds away from
+> every record it once reached, however many current routes find them now.
+> Fixture `x-30`.
+
+**Accepted (revision 2), then amended (above).** Revision 1 — a value-comparison
+event stream, agreed in turn 11 — was superseded in turn 12 by the author's
+better model.
 
 ## Context
 

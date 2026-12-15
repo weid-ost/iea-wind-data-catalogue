@@ -602,10 +602,12 @@ def _response_for(url: str, fixture_ids: list[str], resolvable: bool) -> httpx.R
     if url.startswith("https://api.crossref.org/works/"):
         return httpx.Response(200 if resolvable else 404, json={"message": {}})
     items = [payload_of(fixture_id) for fixture_id in fixture_ids]
+    query = httpx.URL(url).params
+    offset, rows = int(query.get("offset", 0)), int(query.get("rows", 20))
     return httpx.Response(
         200,
         json={"status": "ok", "message-type": "work-list",
-              "message": {"total-results": len(items), "items": items}},
+              "message": {"total-results": len(items), "items": items[offset:offset + rows]}},
     )
 
 
@@ -636,7 +638,13 @@ def _mock_adapter(
     options = {
         "api": "https://api.crossref.org/works",
         "mailto": "tom@octue.com",
-        "queries": queries if queries is not None else [{"params": {"query.title": "IEA Wind Task"}}],
+        # Every fixture's title names "wind", and most don't name "IEA Wind":
+        # these tests are about mapping and etiquette, so the phrase the query
+        # keeps titles by is one they all pass. TestReadingDownTheRanking
+        # tests the phrase itself.
+        "queries": queries if queries is not None else [
+            {"params": {"query.title": "IEA Wind Task"}, "title_names": "wind"}
+        ],
         "rows": 20,
     }
     adapter = CrossrefAdapter(config=SourceConfig(name="crossref", options=options), client=client)
@@ -733,8 +741,8 @@ class TestHarvest:
     def test_every_configured_query_is_run_and_results_deduplicate(self) -> None:
         adapter, seen = _mock_adapter(
             ["cr-01-canonical"],
-            queries=[{"params": {"query.title": "IEA Wind Task"}},
-                     {"params": {"filter": "issn:2366-7451"}}],
+            queries=[{"params": {"query.title": "IEA Wind Task"}, "title_names": "wind"},
+                     {"params": {"filter": "issn:2366-7451"}, "title_names": "wind"}],
         )
         assert len(list(adapter.harvest())) == 1  # same DOI from both queries
         assert len([url for url in seen if url.startswith("https://api.crossref.org/works?")]) == 2
@@ -743,15 +751,97 @@ class TestHarvest:
         cfg = SourceConfig.from_mapping("crossref", config.load_sources()["crossref"])
         adapter = CrossrefAdapter(config=cfg)
         urls = adapter._query_urls(rows=5)
-        assert len(urls) == 2
+        assert len(urls) == 1
         assert all(url.startswith("https://api.crossref.org/works?") for _, url in urls)
         assert all("mailto=tom%40octue.com" in url for _, url in urls)
         # Each URL carries the discovery route that produced it (ADR-0043),
         # named from `sources.yaml` rather than reconstructed from the params.
-        assert [route for route, _ in urls] == [
-            "query:iea-wind-task-by-title",
-            "query:wind-energy-science-iea-wind",
-        ]
+        assert [route for route, _ in urls] == ["query:iea-wind-task-by-title"]
+
+    def test_the_journal_query_is_retired_not_forgotten(self) -> None:
+        """#28: `filter=issn:2366-7451` with `query.bibliographic` ranks the
+        whole of Wind Energy Science (1,054 articles) rather than filtering it.
+        Records it reached keep the route in their logs, so the register names
+        it as retired, and it no longer counts as an IEA Wind attribution."""
+        crossref = config.load_sources()["crossref"]
+        assert "query:wind-energy-science-iea-wind" in crossref["retired_routes"]
+        assert all(q.get("name") != "wind-energy-science-iea-wind" for q in crossref["queries"])
+
+
+def _work(n: int, title: str) -> dict:
+    """A distinct Crossref work with this title, built on the cr-02 payload."""
+    payload = payload_of("cr-02-partial-date")
+    payload["DOI"] = f"10.5194/wes-28-{n}"
+    payload["title"] = [title]
+    return payload
+
+
+def _ranking_adapter(
+    pages: list[list[dict]], rows: int, max_rows: int | None = None, **query
+) -> tuple[CrossrefAdapter, list[str]]:
+    """An adapter over a relevance ranking served ``rows`` at a time."""
+    ranking = [work for page in pages for work in page]
+    listings: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if url.startswith("https://api.crossref.org/works?"):
+            listings.append(url)
+            offset = int(request.url.params.get("offset", 0))
+            items = ranking[offset:offset + rows]
+            return httpx.Response(200, json={"message": {"total-results": 477625, "items": items}})
+        return httpx.Response(404, json={})
+
+    client = HarvestClient(client=httpx.Client(transport=httpx.MockTransport(handler)),
+                           respect_robots=False, min_interval=0.0)
+    options = {"queries": [{"name": "iea-wind-task-by-title",
+                            "params": {"query.title": "IEA Wind Task"}, **query}],
+               "rows": rows}
+    if max_rows:
+        options["max_rows"] = max_rows
+    return CrossrefAdapter(config=SourceConfig(name="crossref", options=options), client=client), listings
+
+
+class TestReadingDownTheRanking:
+    """#28: Crossref ranks every work it holds, so a query has no end to read to.
+
+    It is read until a page holds no title naming IEA Wind, and only titles
+    naming it are kept: in December 2026, 54 of the top 100 for "IEA Wind
+    Task" did, 4 of rows 201–300, and none of rows 301–400.
+    """
+
+    def test_it_reads_on_while_titles_name_iea_wind_and_stops_where_none_does(self) -> None:
+        adapter, listings = _ranking_adapter([
+            [_work(1, "IEA Wind TCP Task 37: a reference turbine"), _work(2, "Wind tasks in general")],
+            [_work(3, "Wake steering: lessons from IEA-Wind Task 44"), _work(4, "Task scheduling")],
+            [_work(5, "Wind farm control"), _work(6, "International wind energy")],
+            [_work(7, "IEA Wind Task 99, beyond the cliff"), _work(8, "Never read")],
+        ], rows=2)
+        yielded = sorted(raw.source_id for raw in adapter.harvest())
+
+        assert yielded == ["10.5194/wes-28-1", "10.5194/wes-28-3"]
+        assert len(listings) == 3, "page 3 names no IEA Wind, so page 4 is never asked for"
+        assert "offset=2" in listings[1] and "offset=4" in listings[2]
+
+    def test_a_title_that_does_not_name_iea_wind_is_not_found_by_the_query(self) -> None:
+        """The route is an attribution because the title names IEA Wind. A
+        title naming only its reference turbine comes in through what it cites."""
+        adapter, _ = _ranking_adapter([[
+            _work(1, "IEA Wind Task 36 forecasting"),
+            _work(2, "Aerodynamics of the IEA 15 MW reference wind turbine"),
+        ]], rows=20)
+        assert [raw.source_id for raw in adapter.harvest()] == ["10.5194/wes-28-1"]
+
+    def test_a_query_can_name_its_own_phrase(self) -> None:
+        adapter, _ = _ranking_adapter([[_work(1, "OC6 Phase III"), _work(2, "IEA Wind Task 30")]],
+                                      rows=20, title_names="OC6")
+        assert [raw.source_id for raw in adapter.harvest()] == ["10.5194/wes-28-1"]
+
+    def test_max_rows_bounds_a_query_whose_titles_never_stop_naming_it(self) -> None:
+        pages = [[_work(n * 2 + i, f"IEA Wind Task {n}.{i}") for i in range(2)] for n in range(10)]
+        adapter, listings = _ranking_adapter(pages, rows=2, max_rows=6)
+        assert len(list(adapter.harvest())) == 6
+        assert len(listings) == 3
 
 
 class TestDegradation:
@@ -764,7 +854,8 @@ class TestDegradation:
         adapter, _ = _mock_adapter(
             ["cr-01-canonical"],
             statuses=[503, 200],
-            queries=[{"params": {"query.title": "a"}}, {"params": {"query.title": "b"}}],
+            queries=[{"params": {"query.title": "a"}, "title_names": "wind"},
+                     {"params": {"query.title": "b"}, "title_names": "wind"}],
         )
         assert len(list(adapter.harvest())) == 1
 
@@ -787,7 +878,7 @@ class TestDegradation:
         assert "unexpected response shape" in result.errors[0]
 
     def test_a_malformed_doi_in_the_listing_is_dropped_and_logged(self) -> None:
-        payload = payload_of("cr-01-canonical")
+        payload = payload_of("cr-02-partial-date")  # a title that names IEA Wind
         payload["DOI"] = "definitely-not-a-doi"
 
         def handler(request: httpx.Request) -> httpx.Response:

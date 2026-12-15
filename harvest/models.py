@@ -700,3 +700,8 @@ class ResolvedRecord(BaseModel):
     #: (ADR-0043); an identity found through an IEA Wind community, org, Task
     #: page or IEA-Wind-named query is in scope by that fact alone.
     discovered_via: list[str] = Field(default_factory=list)
+    #: The same routes, by the source that reported them. Two sources can run
+    #: the same query string (DataCite and OSTI both ran ``"IEA Wind Task"``),
+    #: and a source can retire a route the other still runs, so the scope rule
+    #: judges a retired route per source (``sources.yaml -> retired_routes``).
+    routes_by_source: dict[str, list[str]] = Field(default_factory=dict)

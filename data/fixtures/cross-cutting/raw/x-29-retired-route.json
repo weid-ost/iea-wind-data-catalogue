@@ -1,0 +1,113 @@
+{
+  "note": "INVENTED. Three OSTI deposits, each a case of #28. Until December 2026 OSTI ran two FULL-TEXT searches, \"IEA Wind\" and \"IEA Wind Task\", and a record either found counted as directly attributed to IEA Wind. Read to the end, they matched 775 and 409 reports, most of which only mention IEA Wind somewhere in their text. sources.yaml now retires both routes for OSTI and runs one search of the metadata fields instead. (1) osti|9900001 was found only through the retired full-text \"IEA Wind\": the route stays in its log and no longer counts, so it is kept and not listed. (2) 10.5072/osti.9900002 was found through \"IEA Wind Task\" by OSTI and by DataCite. DataCite's search of the same name is a metadata search and is not retired, so the record stays listed on DataCite's route: routes are retired per source. (3) osti|9900003 was found through the retired route first; a later run found it through the metadata search with an unchanged source key, and that new route was written as an event of its own (x-30), so it stays listed.",
+  "events": [
+    {
+      "observed_at": "2026-09-07T03:15:00Z",
+      "event_type": "scraped",
+      "identity_key": "osti|9900001",
+      "source_system": "osti",
+      "source_id": "9900001",
+      "source_key": "2024-03-01T00:00:00Z",
+      "actor": "harvest/osti",
+      "discovered_via": ["query:\"IEA Wind\""],
+      "provenance": {"title": {"extraction_method": "api"}},
+      "source": {
+        "title": "Grid Integration Costs of Wind Power in Three US Balancing Areas",
+        "url": "https://www.osti.gov/biblio/9900001",
+        "source_urls": ["https://www.osti.gov/biblio/9900001"],
+        "authors": [{"name": "Lindqvist, Maren"}],
+        "publisher": "National Renewable Energy Laboratory",
+        "published_date": "2024-02-12",
+        "resource_kind": "publication",
+        "withdrawn": false
+      }
+    },
+    {
+      "observed_at": "2026-09-07T03:15:00Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/osti.9900002",
+      "source_system": "osti",
+      "source_id": "9900002",
+      "source_key": "2024-05-20T00:00:00Z",
+      "actor": "harvest/osti",
+      "discovered_via": ["query:\"IEA Wind Task\""],
+      "provenance": {"title": {"extraction_method": "api"}, "doi": {"extraction_method": "api"}},
+      "source": {
+        "title": "Offshore Code Comparison Collaboration, Continuation, with Correlation and unCertainty (OC6) Phase III: Results",
+        "doi": "10.5072/osti.9900002",
+        "url": "https://www.osti.gov/biblio/9900002",
+        "source_urls": ["https://www.osti.gov/biblio/9900002"],
+        "authors": [{"name": "Okafor, Chidi"}],
+        "publisher": "National Renewable Energy Laboratory",
+        "published_date": "2024-05-01",
+        "resource_kind": "publication",
+        "withdrawn": false
+      }
+    },
+    {
+      "observed_at": "2026-09-14T03:15:00Z",
+      "event_type": "scraped",
+      "identity_key": "10.5072/osti.9900002",
+      "source_system": "datacite",
+      "source_id": "10.5072/osti.9900002",
+      "source_key": "2024-05-21T08:00:00Z~m1",
+      "actor": "harvest/datacite",
+      "discovered_via": ["query:\"IEA Wind Task\""],
+      "provenance": {"title": {"extraction_method": "api"}, "doi": {"extraction_method": "api"}},
+      "source": {
+        "title": "Offshore Code Comparison Collaboration, Continuation, with Correlation and unCertainty (OC6) Phase III: Results",
+        "doi": "10.5072/osti.9900002",
+        "url": "https://www.osti.gov/biblio/9900002",
+        "source_urls": ["https://doi.org/10.5072/osti.9900002"],
+        "authors": [{"name": "Okafor, Chidi"}],
+        "publisher": "National Renewable Energy Laboratory",
+        "published_date": "2024-05-01",
+        "resource_kind": "publication",
+        "subjects": ["IEA Wind Task 30"],
+        "withdrawn": false
+      }
+    },
+    {
+      "observed_at": "2026-09-07T03:15:00Z",
+      "event_type": "scraped",
+      "identity_key": "osti|9900003",
+      "source_system": "osti",
+      "source_id": "9900003",
+      "source_key": "2025-01-15T00:00:00Z",
+      "actor": "harvest/osti",
+      "discovered_via": ["query:\"IEA Wind\""],
+      "provenance": {"title": {"extraction_method": "api"}},
+      "source": {
+        "title": "IEA Wind TCP Task 37: Systems Engineering in Wind Energy, Final Report",
+        "url": "https://www.osti.gov/biblio/9900003",
+        "source_urls": ["https://www.osti.gov/biblio/9900003"],
+        "authors": [{"name": "Lindqvist, Maren"}],
+        "publisher": "National Renewable Energy Laboratory",
+        "published_date": "2025-01-10",
+        "resource_kind": "publication",
+        "withdrawn": false
+      }
+    },
+    {
+      "observed_at": "2026-12-21T03:15:00Z",
+      "event_type": "scraped",
+      "identity_key": "osti|9900003",
+      "source_system": "osti",
+      "source_id": "9900003",
+      "source_key": "2025-01-15T00:00:00Z",
+      "actor": "harvest/osti",
+      "discovered_via": ["query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\")"],
+      "provenance": {"title": {"extraction_method": "api"}},
+      "source": {
+        "title": "IEA Wind TCP Task 37: Systems Engineering in Wind Energy, Final Report",
+        "url": "https://www.osti.gov/biblio/9900003",
+        "source_urls": ["https://www.osti.gov/biblio/9900003"],
+        "authors": [{"name": "Lindqvist, Maren"}],
+        "publisher": "National Renewable Energy Laboratory",
+        "published_date": "2025-01-10",
+        "resource_kind": "publication",
+        "withdrawn": false
+      }
+    }
+  ]
+}

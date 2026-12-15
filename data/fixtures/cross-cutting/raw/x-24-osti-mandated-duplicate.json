@@ -36,7 +36,7 @@
         "withdrawn": false
       },
       "discovered_via": [
-        "query:wind-energy-science-iea-wind"
+        "query:iea-wind-task-by-title"
       ]
     },
     {
@@ -76,7 +76,7 @@
         "withdrawn": false
       },
       "discovered_via": [
-        "query:\"IEA Wind\""
+        "query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\")"
       ]
     }
   ],

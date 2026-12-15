@@ -208,6 +208,69 @@ class TestChangeDetection:
         assert read_events("10.5281/zenodo.0", events_dir) == []
 
 
+class Routed(FakeAdapter):
+    """Reports each record as found through the routes in its ``via``."""
+
+    def harvest(self) -> Iterable[RawObservation]:
+        for raw, record in zip(super().harvest(), self.records):
+            raw.discovered_via = list(record.get("via", []))
+            yield raw
+
+
+def routed(*via: str) -> list[dict]:
+    return [{**records(1)[0], "via": list(via)}]
+
+
+class TestANewRouteIsAChange:
+    """x-30: why a record was found is part of what the log records (ADR-0043).
+
+    The source key says whether the source's metadata changed, and not
+    whether the record was found a new way. A record first found through a
+    route that was later retired would otherwise never have its new route
+    written, and would lose its grounds for inclusion with the old one.
+    """
+
+    def test_an_unchanged_record_found_through_a_new_route_writes_an_event(
+        self, events_dir: Path
+    ) -> None:
+        run_adapter(Routed(routed("query:old")), max_changes=5, events_dir=events_dir)
+        result = run_adapter(Routed(routed("query:new")), max_changes=5, events_dir=events_dir)
+
+        assert (result.changed, result.skipped_unchanged) == (1, 0)
+        events = read_events("10.5281/zenodo.0", events_dir)
+        assert [e.discovered_via for e in events] == [["query:old"], ["query:new"]]
+        assert events[0].source_key == events[1].source_key
+
+    def test_routes_already_recorded_write_nothing_however_they_are_ordered(
+        self, events_dir: Path
+    ) -> None:
+        run_adapter(Routed(routed("query:a", "query:b")), max_changes=5, events_dir=events_dir)
+        again = run_adapter(Routed(routed("query:b")), max_changes=5, events_dir=events_dir)
+        assert (again.changed, again.skipped_unchanged) == (0, 1)
+
+    def test_no_route_at_all_is_never_a_new_one(self, events_dir: Path) -> None:
+        run_adapter(Routed(routed("query:a")), max_changes=5, events_dir=events_dir)
+        again = run_adapter(Routed(routed()), max_changes=5, events_dir=events_dir)
+        assert again.changed == 0
+
+    def test_another_source_s_routes_do_not_count(self, events_dir: Path) -> None:
+        """Routes are recorded per source: DataCite and OSTI both ran
+        "IEA Wind Task", as different searches."""
+        class Other(Routed):
+            source_name = "other"
+
+            def harvest(self) -> Iterable[RawObservation]:
+                for raw in super().harvest():
+                    yield raw.model_copy(update={"source_system": "other"})
+
+            def map(self, raw: RawObservation) -> MappedObservation:
+                return super().map(raw).model_copy(update={"source_system": "other"})
+
+        run_adapter(Routed(routed("query:shared")), max_changes=5, events_dir=events_dir)
+        result = run_adapter(Other(routed("query:shared")), max_changes=5, events_dir=events_dir)
+        assert result.changed == 1
+
+
 class TestDegradation:
     """wdh-07: an adapter that cannot reach its source disables itself cleanly."""
 

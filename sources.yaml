@@ -70,16 +70,18 @@ sources:
     #   * the dominant prefix is 10.5281, which is the whole of Zenodo — a bare
     #     prefix sweep would enumerate millions of unrelated DOIs. There is
     #     therefore no `prefixes:` key here, deliberately.
-    # Each query is one request; hit counts are as of 2026-08-31.
+    # Each query is read to its last page every run (#28). DataCite's search
+    # matches metadata only, so every result names IEA Wind somewhere in its
+    # own record. Hit counts are as of 2026-12-15 (2026-08-31 in brackets);
+    # together they reach 471 DOIs.
     queries:
-      - '"IEA Wind Task"'                                                          # 308
-      - '"IEA Wind TCP"'                                                           # 65
-      - 'subjects.subject:"IEA Wind Task"'                                         # 10
-      - 'creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"'  # 334
-    # Newest metadata push first, so the one page each query reads tracks the
-    # source key rather than an arbitrary corner of the corpus.
+      - '"IEA Wind Task"'                                                          # 378 (308)
+      - '"IEA Wind TCP"'                                                           # 85 (65)
+      - 'subjects.subject:"IEA Wind Task"'                                         # 31 (10)
+      - 'creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"'  # 391 (334)
+    # Newest metadata push first, so pages read in a stable order.
     sort: "-updated"
-    page_size: 25
+    page_size: 100
 
   # -------------------------------------------------------------------------
   crossref:
@@ -101,27 +103,41 @@ sources:
       - issn: "1742-6596"           # verified: J. Phys. Conf. Ser., IOP (fixture cr-03)
         title: "Journal of Physics: Conference Series"
         note: "TORQUE / EAWE / WindEurope proceedings live here (fixture cr-03)"
-    # The queries, decided by Track C and verified live 2026-08-31. Each entry
-    # is passed to https://api.crossref.org/works verbatim, plus `rows`,
-    # `select` and `mailto`.
+    # The queries. Each entry is passed to https://api.crossref.org/works
+    # verbatim, plus `rows`, `offset`, `select` and `mailto`.
+    #
+    # Crossref has no phrase search: `query.title` RANKS every work it holds
+    # by relevance (477,625 for "IEA Wind Task" on 2026-12-15), so a query has
+    # no last page. The adapter reads down the ranking until a page holds no
+    # title naming `title_names` ("IEA Wind" unless a query says otherwise),
+    # and keeps only the works whose title names it (#28). On 2026-12-15, 54
+    # of the top 100 titles named IEA Wind, 8 of rows 101-200, 4 of rows
+    # 201-300 and none of rows 301-400.
     #
     # NOTE on sorting: `sort=deposited` is deliberately absent. It ranks the
-    # whole 160-million-work corpus by deposit time and, in the one page each
-    # query reads, returns unrelated chemistry. Crossref's relevance ranking, checked live,
-    # returns the IEA Wind task literature at the top. The source key is still
-    # `deposited` — sorting and change detection are different questions.
+    # whole 160-million-work corpus by deposit time, and the first page holds
+    # unrelated chemistry. The relevance ranking puts the IEA Wind Task
+    # literature at the top. The source key is still `deposited`: sorting and
+    # change detection are different questions.
     queries:
       - name: "iea-wind-task-by-title"
-        note: "Works that name an IEA Wind task: task reports, benchmarks, overviews."
+        note: "Works whose title names IEA Wind: task reports, benchmarks, overviews."
         params:
           query.title: "IEA Wind Task"
-      - name: "wind-energy-science-iea-wind"
-        note: "The anchor journal, narrowed to IEA-Wind-relevant works."
-        params:
-          filter: "issn:2366-7451"
-          query.bibliographic: "IEA Wind"
-    # Rows per query: the adapter reads one page of this many.
-    rows: 20
+        title_names: "IEA Wind"
+    # Rows per page, and the furthest down a ranking any query reads.
+    rows: 100
+    max_rows: 1000
+    # Routes this source no longer runs (#28). Records they reached keep them in
+    # their event logs, and they no longer count as an IEA Wind attribution.
+    # `wind-energy-science-iea-wind` was `filter=issn:2366-7451` with
+    # `query.bibliographic=IEA Wind`, meant to narrow the journal to IEA Wind
+    # work. It narrowed nothing: the filter returns all 1,054 Wind Energy
+    # Science articles, ranked, and of the 23 listed records it alone had
+    # reached, 2 named IEA Wind. Its articles that cite something in the
+    # catalogue stay listed on that ground.
+    retired_routes:
+      - "query:wind-energy-science-iea-wind"
 
   # -------------------------------------------------------------------------
   zenodo:
@@ -176,6 +192,15 @@ sources:
         iea_task: ["task-66"]
     queries:
       - '"IEA Wind Task"'
+    # `backfill:doi` is what the backfill records when it asks Zenodo about a
+    # Zenodo DOI the catalogue already holds, for the access conditions DataCite
+    # does not carry (fixture zen-13). It says nothing about the work: the
+    # record is held for whatever route found it first, so it is not an
+    # attribution. Until #28 it counted as one, and a repository found only
+    # through the generic `wind-energy` topic was listed as soon as its Zenodo
+    # DOI was backfilled (fixture x-33).
+    generic_routes:
+      - "backfill:doi"
 
   # -------------------------------------------------------------------------
   osti:
@@ -189,24 +214,37 @@ sources:
     # https://www.osti.gov/robots.txt. The v2 endpoint (/api/v2/records) answers
     # 403 to an anonymous client and is deliberately NOT used.
     api: "https://www.osti.gov/api/v1/records"
-    # Free-text search. Both queries already surface the DOE laboratories'
-    # IEA Wind output, so no research_org filter is applied — narrowing by lab
-    # would drop the international Task participants' co-authored deposits.
+    # A search of the metadata fields only, read to its last page every run
+    # (#28): 108 records on 2026-12-15, 96 of which name IEA Wind in their
+    # title, description or subjects. A bare `q` would search OSTI's full text,
+    # where "IEA Wind" matched 775 reports, most of them only mentioning IEA
+    # Wind somewhere in their text. No research_org filter is applied:
+    # narrowing by lab would drop the international Task participants'
+    # co-authored deposits.
     queries:
-      - '"IEA Wind"'
-      - '"IEA Wind Task"'
-    rows: 25
-    # OSTI's queries return a ROLLING WINDOW, so a record harvested before
-    # discovery routes existed may never appear in a listing again. The adapter
-    # therefore re-asks OSTI about any record with no recorded route, scoping
-    # the query to that one record (`?q=...&osti_id=...`, which genuinely
-    # filters — a nonsense query returns nothing where a real one returns the
-    # record). `query:no-match` is what it records when OSTI associates the
-    # record with none of the queries above: we asked, and the answer was no.
-    # That is an assessment on evidence, not an absence of one, so it belongs
-    # here rather than leaving the record unassessed (ADR-0043).
+      - '(title:"IEA Wind" OR description:"IEA Wind" OR subject:"IEA Wind")'
+    rows: 100
+    # A record harvested before discovery routes existed, and not matched by
+    # the query since, has no recorded route. The adapter re-asks OSTI about any
+    # such record, scoping the query to that one record (`?q=...&osti_id=...`,
+    # which genuinely filters: a nonsense query returns nothing where a real
+    # one returns the record). `query:no-match` is what it records when OSTI
+    # associates the record with none of the queries above: we asked, and the
+    # answer was no. That is an assessment on evidence, not an absence of one,
+    # so it belongs here rather than leaving the record unassessed (ADR-0043).
     generic_routes:
       - "query:no-match"
+    # Routes this source no longer runs (#28). Records they reached keep them in
+    # their event logs, and they no longer count as an IEA Wind attribution:
+    # both were full-text searches, so what they found mentioned IEA Wind
+    # somewhere in its text, not necessarily in its own metadata. A record the
+    # metadata query above finds carries that route instead. One that cites, or
+    # is cited by, something in the catalogue stays listed on that ground.
+    # Retired per source: DataCite still runs "IEA Wind Task" as a metadata
+    # search, and its route of the same name still counts.
+    retired_routes:
+      - 'query:"IEA Wind"'
+      - 'query:"IEA Wind Task"'
 
   # -------------------------------------------------------------------------
   wdh:

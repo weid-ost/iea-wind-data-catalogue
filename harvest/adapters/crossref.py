@@ -7,20 +7,22 @@ Source
     already carries the same address.
 
     The queries themselves live in ``sources.yaml`` under ``crossref.queries``
-    and were decided and live-verified on 2026-08-31 (see
-    :meth:`CrossrefAdapter._query_urls`):
+    (see :meth:`CrossrefAdapter._query_urls`). Today there is one:
+    ``query.title=IEA Wind Task``, the works whose title names IEA Wind.
 
-    1. ``query.title=IEA Wind Task`` — the works that *name* an IEA Wind task.
-       Relevance-ranked, and the top of that ranking is unambiguously the task
-       literature: reference-turbine reports, task benchmarks, task overviews.
-    2. ``filter=issn:2366-7451`` + ``query.bibliographic=IEA Wind`` — *Wind
-       Energy Science*, the anchor journal, narrowed to the IEA-Wind-relevant
-       works (the IEA 15 MW / 22 MW reference turbines, task benchmarks).
+    Crossref has no phrase search: ``query.title`` **ranks** every work it
+    holds by relevance (477,625 for "IEA Wind Task" on 2026-12-15) rather than
+    filtering them, so a query has no last page to read to. It is read down
+    the ranking until a page holds no title naming the query's phrase
+    (``title_names``, :data:`DEFAULT_TITLE_NAMES`), and only works whose title
+    names it are kept, so the route is an attribution because of what the
+    title says (#28; fixture ``x-32``). The *Wind Energy Science* query
+    (``filter=issn:2366-7451`` + ``query.bibliographic=IEA Wind``) was retired
+    on the same day: the filter returned the whole journal, ranked.
 
     ``sort=deposited`` is deliberately **not** used: it ranks the whole corpus
-    by deposit time and returns unrelated chemistry, which is worse than
-    useless in the one page each query reads. Relevance ranking, verified live,
-    returns the right works.
+    by deposit time and returns unrelated chemistry. Relevance ranking,
+    verified live, puts the IEA Wind Task literature at the top.
 
     Every request carries ``select=...`` (see :data:`SELECT_FIELDS`), an
     ordinary API parameter that keeps every field this adapter maps and drops
@@ -152,6 +154,31 @@ API = "https://api.crossref.org/works"
 #: or is cited by, something already in the catalogue, and a reference list is
 #: the only place that edge is stated. Only the DOIs are kept — the rest of each
 #: reference entry is discarded in ``map()``.
+#: The phrase a work's title must name for a query to count as having found it,
+#: unless the query sets its own ``title_names``. Crossref has no phrase search:
+#: ``query.title`` ranks every work Crossref holds by relevance (477,625 matched
+#: "IEA Wind Task" in December 2026), so a query has no end to read to. It is
+#: read down the ranking until a page holds no title naming the phrase, and
+#: only titles naming it are kept (#28).
+DEFAULT_TITLE_NAMES = "IEA Wind"
+
+#: A guard on one query: titles still named IEA Wind 300 rows down the ranking
+#: in December 2026, and none did between rows 301 and 400.
+DEFAULT_MAX_ROWS = 1000
+
+
+def title_pattern(phrase: str) -> re.Pattern[str]:
+    """``"IEA Wind"`` as a case-blind pattern that also matches ``IEA-Wind``, ``IEAWind`` and line breaks."""
+    words = [re.escape(word) for word in str(phrase).split()]
+    return re.compile(r"\b" + r"[\s\-\u2010\u2011]*".join(words) + r"\b", re.IGNORECASE)
+
+
+def names_in_title(item: dict[str, Any], pattern: re.Pattern[str]) -> bool:
+    titles = item.get("title") or []
+    text = " ".join(str(t) for t in titles) if isinstance(titles, list) else str(titles)
+    return bool(pattern.search(text))
+
+
 SELECT_FIELDS: tuple[str, ...] = (
     "DOI", "type", "title", "subtitle", "short-title", "original-title",
     "container-title", "short-container-title", "group-title", "event",
@@ -691,34 +718,41 @@ class CrossrefAdapter(Adapter):
     def _api(self) -> str:
         return str(self.config.get("api") or API)
 
-    def _queries(self) -> list[tuple[str, dict[str, str]]]:
-        """``[(discovery route, {param: value})]`` — the route travels with the
-        query, because the catalogue's scope rule turns on why a record was
-        fetched (ADR-0043) and the query is otherwise gone by the time a payload
-        is in hand."""
+    def _queries(self) -> list[tuple[str, dict[str, str], re.Pattern[str]]]:
+        """``[(discovery route, {param: value}, title pattern)]`` — the route
+        travels with the query, because the catalogue's scope rule turns on why
+        a record was fetched (ADR-0043) and the query is otherwise gone by the
+        time a payload is in hand. The pattern is what a title must name for the
+        query to count as having found the work (``title_names``)."""
         configured = self.config.get("queries") or []
-        queries: list[tuple[str, dict[str, str]]] = []
+        queries: list[tuple[str, dict[str, str], re.Pattern[str]]] = []
         for entry in configured:
             if isinstance(entry, dict) and isinstance(entry.get("params"), dict):
                 name = str(entry.get("name") or entry["params"])
-                queries.append((f"query:{name}", {str(k): str(v) for k, v in entry["params"].items()}))
+                phrase = str(entry.get("title_names") or DEFAULT_TITLE_NAMES)
+                params = {str(k): str(v) for k, v in entry["params"].items()}
+                queries.append((f"query:{name}", params, title_pattern(phrase)))
             elif isinstance(entry, str) and entry.strip():
-                queries.append((f"query:{entry.strip()}", {"query.bibliographic": entry.strip()}))
-        return queries or [("query:iea-wind-task-by-title", {"query.title": "IEA Wind Task"})]
+                queries.append((f"query:{entry.strip()}", {"query.bibliographic": entry.strip()},
+                                title_pattern(DEFAULT_TITLE_NAMES)))
+        return queries or [("query:iea-wind-task-by-title", {"query.title": "IEA Wind Task"},
+                            title_pattern(DEFAULT_TITLE_NAMES))]
+
+    def _query_url(self, params: dict[str, str], rows: int, offset: int = 0) -> str:
+        query = dict(params)
+        query["rows"] = str(max(1, rows))
+        if offset:
+            query["offset"] = str(offset)
+        query["select"] = ",".join(SELECT_FIELDS)
+        mailto = str(self.config.get("mailto") or "").strip()
+        if mailto:
+            query["mailto"] = mailto
+        return f"{self._api()}?{urlencode(query)}"
 
     def _query_urls(self, rows: int) -> list[tuple[str, str]]:
-        """``[(discovery route, url)]``, one per configured query, with
-        ``select``, ``rows`` and ``mailto``."""
-        api, urls = self._api(), []
-        mailto = str(self.config.get("mailto") or "").strip()
-        for route, params in self._queries():
-            query = dict(params)
-            query["rows"] = str(max(1, rows))
-            query["select"] = ",".join(SELECT_FIELDS)
-            if mailto:
-                query["mailto"] = mailto
-            urls.append((route, f"{api}?{urlencode(query)}"))
-        return urls
+        """``[(discovery route, url)]``: the first page of each configured query,
+        with ``select``, ``rows`` and ``mailto``."""
+        return [(route, self._query_url(params, rows)) for route, params, _ in self._queries()]
 
     # -- harvest -----------------------------------------------------------
     def harvest(self) -> Iterable[RawObservation]:
@@ -750,40 +784,63 @@ class CrossrefAdapter(Adapter):
         return self._client
 
     def _collect(self, client: HarvestClient) -> list[dict[str, Any]]:
-        """Run every configured query; dedupe by DOI, order preserved."""
+        """Run every configured query down its ranking; dedupe by DOI, order preserved.
+
+        A page is ``rows`` works from ``offset``. The query ends at a short page
+        (the end of the results), at the first page where no title names the
+        query's phrase (where its relevance has run out), or at ``max_rows``.
+        Only works whose title names the phrase are kept.
+        """
         rows = int(self.config.get("rows") or 20)
+        max_rows = int(self.config.get("max_rows") or DEFAULT_MAX_ROWS)
         collected: dict[str, dict[str, Any]] = {}
         failures: list[str] = []
-        urls = self._query_urls(rows)
+        queries = self._queries()
 
-        for route, url in urls:
-            result = client.get(url)
-            if not result.ok:
-                failures.append(result.error or f"HTTP {result.status_code}")
-                log.warning("crossref query failed (%s): %s", failures[-1], url)
-                continue
-            try:
-                message = result.json()["message"]
-                found = message["items"]
-            except Exception as exc:  # upstream changed its shape
-                failures.append(f"unexpected response shape: {exc}")
-                log.warning("crossref returned an unexpected shape for %s: %s", url, exc)
-                continue
-            for item in found:
-                doi = normalise_doi(item.get("DOI"))
-                if not doi:
-                    self.drop_log.record(str(item.get("DOI")), "malformed", "crossref listing")
-                    continue
-                collected.setdefault(doi, item)
-                # A work two queries both return was discovered by both, and
-                # the union is what the scope rule should see.
-                routes = self._routes.setdefault(doi, [])
-                if route not in routes:
-                    routes.append(route)
+        for route, params, pattern in queries:
+            read = kept = 0
+            for offset in range(0, max(1, max_rows), max(1, rows)):
+                url = self._query_url(params, rows, offset)
+                found = self._page(client, url, failures)
+                if found is None:
+                    break
+                read += len(found)
+                named = [item for item in found if names_in_title(item, pattern)]
+                kept += len(named)
+                for item in named:
+                    doi = normalise_doi(item.get("DOI"))
+                    if not doi:
+                        self.drop_log.record(str(item.get("DOI")), "malformed", "crossref listing")
+                        continue
+                    collected.setdefault(doi, item)
+                    # A work two queries both return was discovered by both, and
+                    # the union is what the scope rule should see.
+                    routes = self._routes.setdefault(doi, [])
+                    if route not in routes:
+                        routes.append(route)
+                if len(found) < rows or not named:
+                    break
+            log.info("crossref %s: read %d works, kept the %d whose title names %r",
+                     route, read, kept, pattern.pattern)
 
         if failures and not collected:
             raise SourceUnreachable("; ".join(failures))
         return list(collected.values())
+
+    def _page(self, client: HarvestClient, url: str, failures: list[str]) -> list[dict[str, Any]] | None:
+        """The works on one page, or ``None`` if it could not be read."""
+        result = client.get(url)
+        if not result.ok:
+            failures.append(result.error or f"HTTP {result.status_code}")
+            log.warning("crossref query failed (%s): %s", failures[-1], url)
+            return None
+        try:
+            found = result.json()["message"]["items"]
+        except Exception as exc:  # upstream changed its shape
+            failures.append(f"unexpected response shape: {exc}")
+            log.warning("crossref returned an unexpected shape for %s: %s", url, exc)
+            return None
+        return [item for item in found if isinstance(item, dict)]
 
     def _prefer_published(
         self, items: list[dict[str, Any]], client: HarvestClient

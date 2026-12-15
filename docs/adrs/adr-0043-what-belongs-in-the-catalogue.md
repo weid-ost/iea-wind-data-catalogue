@@ -13,7 +13,25 @@ tags: [scope, inclusion, provenance, harvest]
 
 ## Status
 
-**Accepted.**
+> **Amended 2026-12-15 (#28): a route can be retired, per source, and a query
+> route must be a filter.** Reading every listing to its end showed that three
+> query routes were not filters. OSTI's `"IEA Wind"` and `"IEA Wind Task"` were
+> full-text searches, matching 775 and 409 reports, most of which only mention
+> IEA Wind somewhere in their text. Crossref's Wind Energy Science query ranked
+> the whole journal, 1,054 articles, and of the 23 listed records it alone had
+> reached, 2 named IEA Wind. OSTI now runs one search of the metadata fields
+> (108 records, 96 naming IEA Wind in their title, description or subjects),
+> and Crossref keeps only works whose title names IEA Wind.
+>
+> Since routes stay in the log, `sources.yaml` lists the routes a source no
+> longer runs under `retired_routes`, and §2 gains a rule: a route retired by
+> every source that reported it is not an attribution. DataCite's
+> `"IEA Wind Task"` is a metadata search and still counts. A record whose only
+> routes are retired is kept with its page (§5), is listed again if a citation
+> qualifies it (§3), and its evidence names the retired route. Fixture `x-29`;
+> the companion change to change detection is ADR-0026 as amended.
+
+**Accepted, then amended (above).**
 
 ## Context
 
@@ -84,6 +102,11 @@ those topics is a claim about the work, made by whoever published it.
 
 Putting the judgement in the register rather than in code means a human can see
 it, argue with it, and change it without a commit to `harvest/`.
+
+A route a source stops running is listed under that source's `retired_routes`
+(amended above): the log keeps it, and it stops counting. A query route is an
+attribution only if the query is a filter, so a search of full text, or a
+ranking, is retired rather than kept.
 
 ### 3. Three limbs, decided at materialise time, recorded per record
 
