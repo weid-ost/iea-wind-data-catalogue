@@ -194,8 +194,21 @@ sources:
       - slug: "ieawind-digitalisation"
         title: "IEA Wind Task 66 Digitalisation"
         iea_task: ["task-66"]
-    queries:
-      - '"IEA Wind Task"'
+      # Verified live 2026-12-15: 2 records. A Task 49 project's community.
+      - slug: "idea-irl"
+        title: "IDEA-IRL Project (IEA Wind Task 49)"
+        iea_task: ["task-49"]
+    # Searches of the subjects (keywords) field, never the full text, read to
+    # their last page every run (#31). The IEA Wind FAIR publishing
+    # recommendations (https://zenodo.org/records/23691369) ask a Task to give
+    # each deposit the keywords "IEA Wind TCP" and "IEA Wind Task xx". Zenodo
+    # matches the phrase within a keyword, so "IEA Wind" reaches both (16
+    # records on 2026-12-15, against 7 for "IEA Wind TCP" and 14 for "IEA Wind
+    # Task"), and the adapter keeps a hit only if one of its own keywords names
+    # the phrase: the route is a filter (ADR-0043 §2). The route is
+    # `subject:<phrase>`.
+    subjects:
+      - "IEA Wind"
     # `backfill:doi` is what the backfill records when it asks Zenodo about a
     # Zenodo DOI the catalogue already holds, for the access conditions DataCite
     # does not carry (fixture zen-13). It says nothing about the work: the

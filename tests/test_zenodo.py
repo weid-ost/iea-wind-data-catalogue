@@ -23,9 +23,11 @@ from harvest.adapters.zenodo import (
     ZENODO_API,
     ZenodoAdapter,
     access_status_for,
+    names_subject,
     resource_kind_for,
     tasks_for_community,
 )
+from harvest.adapters.crossref import title_pattern
 from harvest.ckan_compat import validate_package
 from harvest.events import read_events, replay, resolve
 from harvest.http import FetchResult
@@ -140,6 +142,10 @@ class FakeClient:
 
     def close(self) -> None:
         self.closed = True
+
+
+#: What every subject search's URL carries, and nothing else's (#31).
+SUBJECT = "metadata.subjects.subject"
 
 
 def listing(*payloads: dict[str, Any]) -> dict[str, Any]:
@@ -924,10 +930,11 @@ class TestHarvest:
         """x-26. Under the old cap on reads, the first community or two filled
         the budget and the other seven were never read at all."""
         payload = raw_payload(fixture_by_id("zen-05-restricted-access"))
-        client = FakeClient(pages={"communities=": listing(payload)})
+        client = FakeClient(pages={"communities=": listing(payload), SUBJECT: listing()})
         adapter = configured_adapter(client)
         list(adapter.harvest())
-        assert len(client.calls) == len(adapter.communities()) == 10
+        assert len(adapter.communities()) == 11
+        assert len(client.calls) == len(adapter.communities()) + len(adapter.subjects())
 
     def test_a_total_failure_is_reported_as_unreachable_not_raised(
         self, events_dir: Path
@@ -1024,12 +1031,16 @@ class TestConfiguration:
         assert ZenodoAdapter.tier == 1
 
     def test_the_configured_communities_are_used_in_order(self) -> None:
-        client = FakeClient(pages={"communities=": listing()})
+        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing()})
         adapter = configured_adapter(client)
         list(adapter.harvest())
         declared = [entry["slug"] for entry in adapter.communities()]
-        called = [url.split("communities=")[1].split("&")[0] for url in client.calls]
+        called = [url.split("communities=")[1].split("&")[0]
+                  for url in client.calls if "communities=" in url]
         assert called == declared
+        # The subject searches follow the communities (#31).
+        assert all(SUBJECT in url for url in client.calls[len(declared):])
+        assert len(client.calls) == len(declared) + len(adapter.subjects())
 
     def test_it_falls_back_to_verified_communities_with_no_config(self) -> None:
         client = FakeClient(pages={"communities=": listing()})
@@ -1135,10 +1146,11 @@ class TestEveryPage:
     def test_a_listing_that_ignores_the_page_number_cannot_loop(self) -> None:
         """A server that answers every page with page 1 must not keep the run
         asking forever."""
-        client = FakeClient(pages={"communities=": page_of(distinct_records(25), total=1000)})
+        client = FakeClient(pages={"communities=": page_of(distinct_records(25), total=1000),
+                                   SUBJECT: listing()})
         adapter = configured_adapter(client)
         assert len(list(adapter.harvest())) == 25
-        assert len(client.calls) == 2 * len(adapter.communities())
+        assert len(client.calls) == 2 * len(adapter.communities()) + len(adapter.subjects())
 
     def test_a_failed_later_page_keeps_the_pages_already_read(self, events_dir: Path) -> None:
         client = FakeClient(
@@ -1152,7 +1164,7 @@ class TestEveryPage:
         """#40: the run report names each page it could not read, so the site
         says Zenodo was read in part instead of saying nothing."""
         client = FakeClient(
-            pages={"communities=": page_of(distinct_records(25), total=30)},
+            pages={"communities=": page_of(distinct_records(25), total=30), SUBJECT: listing()},
             failures={"page=2": "HTTP 503"},
         )
         adapter = configured_adapter(client)
@@ -1162,6 +1174,102 @@ class TestEveryPage:
         ]
 
     def test_every_page_read_leaves_nothing_unread(self, events_dir: Path) -> None:
-        client = FakeClient(pages={"communities=": page_of(distinct_records(25), total=25)})
+        client = FakeClient(pages={"communities=": page_of(distinct_records(25), total=25),
+                                   SUBJECT: listing()})
         result = run_adapter(configured_adapter(client), max_changes=100, events_dir=events_dir)
         assert result.reachable is True and result.unread == []
+
+
+# ---------------------------------------------------------------------------
+# #31 — the subject search the FAIR publishing recommendations make possible
+# ---------------------------------------------------------------------------
+
+
+def keyworded(payload: dict[str, Any], *keywords: str) -> dict[str, Any]:
+    copy = json.loads(json.dumps(payload))
+    copy["metadata"]["keywords"] = list(keywords)
+    return copy
+
+
+class TestSubjectSearch:
+    """zen-14: a deposit outside every IEA Wind community, keyworded as the
+    recommendations (zenodo.org/records/23691369) ask, is found by its keywords."""
+
+    FIXTURE = "zen-14-subject-search"
+
+    def test_the_queries_key_nothing_read_is_gone(self) -> None:
+        zenodo = config.load_sources()["zenodo"]
+        assert "queries" not in zenodo
+        assert zenodo["subjects"] == ["IEA Wind"]
+
+    def test_a_deposit_outside_every_community_is_found_by_its_keywords(self) -> None:
+        payload = raw_payload(fixture_by_id(self.FIXTURE))
+        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing(payload)})
+        observations = list(configured_adapter(client).harvest())
+        assert [raw.source_id for raw in observations] == ["24574380"]
+        assert observations[0].discovered_via == fixture_by_id(self.FIXTURE)["discovered_via"]
+        assert observations[0].payload == payload
+        searched = [url for url in client.calls if SUBJECT in url]
+        assert searched == [
+            f"{ZENODO_API}?q=metadata.subjects.subject%3A%22IEA%20Wind%22"
+            "&size=25&sort=mostrecent&all_versions=false"
+        ]
+
+    def test_the_search_is_a_filter(self) -> None:
+        """A hit whose own keywords do not name IEA Wind is not kept, so the
+        route only ever reaches what says it is IEA Wind's (ADR-0043 §2)."""
+        payload = keyworded(raw_payload(fixture_by_id(self.FIXTURE)), "Wind energy", "Benchmark")
+        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing(payload)})
+        assert list(configured_adapter(client).harvest()) == []
+
+    def test_a_record_a_community_lists_is_yielded_once_under_the_community(self) -> None:
+        payload = raw_payload(fixture_by_id(self.FIXTURE))
+        client = FakeClient(pages={"communities=iea_wind_task_43": listing(payload),
+                                   "communities=": listing(), SUBJECT: listing(payload)})
+        observations = list(configured_adapter(client).harvest())
+        assert [raw.discovered_via for raw in observations] == [["community:iea_wind_task_43"]]
+
+    def test_it_is_read_to_its_last_page(self) -> None:
+        records = [keyworded(record, "IEA Wind TCP") for record in distinct_records(30)]
+        client = FakeClient(pages={
+            "page=2": page_of(records[25:], total=30),
+            SUBJECT: page_of(records[:25], total=30),
+            "communities=": listing(),
+        })
+        yielded = list(configured_adapter(client).harvest())
+        assert len(yielded) == 30
+        assert {route for raw in yielded for route in raw.discovered_via} == {"subject:IEA Wind"}
+
+    def test_a_failed_search_makes_the_source_read_in_part(self, events_dir: Path) -> None:
+        client = FakeClient(pages={"communities=": listing()}, failures={SUBJECT: "HTTP 503"})
+        result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
+        assert result.reachable is True
+        assert result.unread == ["subject:IEA Wind page 1: HTTP 503"]
+
+    def test_the_route_is_an_attribution(self, events_dir: Path) -> None:
+        from harvest.inclusion import generic_routes, retired_routes
+
+        payload = raw_payload(fixture_by_id(self.FIXTURE))
+        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing(payload)})
+        run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
+        resolved = resolve("10.5281/zenodo.24574379", events_dir=events_dir)
+        assert resolved.discovered_via == ["subject:IEA Wind"]
+        assert "subject:IEA Wind" not in generic_routes()
+        assert "subject:IEA Wind" not in retired_routes().get("zenodo", set())
+
+    @pytest.mark.parametrize("keyword,named", [
+        ("IEA Wind TCP", True),
+        ("IEA Wind Task 57", True),
+        ("IEA WInd Task 43", True),
+        ("IEA-Wind", True),
+        ("Lidar, Turbulence Intensity, IEA Wind, Lidar-Assisted Control", True),
+        ("IEA Hydropower TCP", False),
+        ("Wind energy", False),
+    ])
+    def test_which_keywords_name_it(self, keyword: str, named: bool) -> None:
+        hit = {"metadata": {"keywords": [keyword]}}
+        assert names_subject(hit, title_pattern("IEA Wind")) is named
+
+    def test_a_controlled_subject_names_it_too(self) -> None:
+        hit = {"metadata": {"subjects": [{"subject": "IEA Wind TCP", "scheme": "x"}]}}
+        assert names_subject(hit, title_pattern("IEA Wind"))

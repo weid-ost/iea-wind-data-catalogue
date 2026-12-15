@@ -437,8 +437,8 @@ default directory and reading the live repository from inside a test.
 
 Every observation an adapter yields carries `discovered_via`: why this record
 was fetched, as `"<kind>:<value>"` — `community:iea_wind_task_43`,
-`org:IEAWindSystems`, `topic:wind-energy`, `query:iea-wind-task-by-title`,
-`task-page:task-43`, `backfill:doi`.
+`subject:IEA Wind`, `org:IEAWindSystems`, `topic:wind-energy`,
+`query:iea-wind-task-by-title`, `task-page:task-43`, `backfill:doi`.
 
 It is set on the **raw** observation, in `harvest()`, which is the only place
 that knows it; `run_adapter` carries it onto the event, so `map()` stays pure
@@ -447,7 +447,8 @@ and no adapter has to remember to copy it across. (The version that relied on
 
 The catalogue's scope rule runs on it. Most routes ARE an IEA Wind
 attribution — an IEA Wind community, organisation, Task page, or a query that
-names IEA Wind — and a record reached through one is in scope by that fact
+names IEA Wind, or a Zenodo search of the keywords for "IEA Wind" whose hits
+are kept only if a keyword names it (#31) — and a record reached through one is in scope by that fact
 alone. `sources.yaml` lists the exceptions per source under `generic_routes`:
 today `topic:wind-energy` (GitHub), `query:no-match` (OSTI's answer when asked
 about one record) and `backfill:doi` (Zenodo asked about a DOI the catalogue
