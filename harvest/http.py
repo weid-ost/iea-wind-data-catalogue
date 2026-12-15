@@ -12,6 +12,10 @@ must be a good citizen about it:
 * **an API's own rate limit is kept** — a host named in ``sources.yaml ->
   hosts`` is paced across the whole run, whichever source is asking, and a
   429 from it is waited out rather than read as an answer (:class:`Pacer`);
+* **no host can take the run down with it** — each host has a time budget
+  per run (:data:`MAX_SECONDS_PER_HOST`). Once a slow or silent host has spent
+  it, further requests to it fail at once, and its source carries on as it
+  does after any failed fetch;
 * **metadata and links only.** The catalogue never mirrors a file. If you find
   yourself writing bytes from a resource URL to disk, stop.
 """
@@ -35,9 +39,11 @@ __all__ = [
     "DEFAULT_TIMEOUT",
     "MAX_RESPONSE_BYTES",
     "MAX_RETRIES",
+    "MAX_SECONDS_PER_HOST",
     "MAX_WAIT_PER_HOST",
     "PACER",
     "FetchResult",
+    "HostBudgetSpent",
     "HostPace",
     "PacedTransport",
     "Pacer",
@@ -72,12 +78,35 @@ MAX_WAIT_PER_HOST = 60.0
 #: only "wait a short while and try your request again at a lower rate".
 FIRST_RETRY_WAIT = 2.0
 
+#: How long one run may wait on any one host, counted in request time: from
+#: sending a request to its answer, or to its timeout. The job has 30 minutes,
+#: and on 15 December 2026 Zenodo timed out on 28 requests at 30 s each, so one
+#: slow host used 24 of them and the job was cancelled before anything was
+#: materialised (x-28). A normal run spends under a minute on most hosts and
+#: two or three on the busiest, so five minutes is ample on a good day and
+#: bounds a bad one. Once it is spent, further requests to that host fail at
+#: once (:class:`HostBudgetSpent`). A host's entry in ``sources.yaml -> hosts``
+#: can set ``max_seconds_per_run`` to change it.
+MAX_SECONDS_PER_HOST = 300.0
+
+
+class HostBudgetSpent(httpx.TransportError):
+    """Raised in place of a request to a host whose time budget for the run is spent.
+
+    A transport error, so every caller treats it as the fetch failure it is:
+    :class:`HarvestClient` returns a failed result, DOI resolution reports the
+    registry unreachable, and the adapter degrades as it would for a timeout.
+    """
+
 
 @dataclass
 class HostPace:
     """The pace set for one host, and what the run saw from it."""
 
     min_interval: float
+    #: False for a host ``sources.yaml -> hosts`` doesn't name: it is timed
+    #: against its budget, but not paced, and a 429 from it goes straight back.
+    paced: bool = True
     last_request: float | None = None
     requests: int = 0
     refused: int = 0
@@ -88,6 +117,13 @@ class HostPace:
     #: host's answers. Crossref sends both on every response, so the run report
     #: shows which pool the harvest was in and the limit that pool had that day.
     advertised: dict[str, str] = field(default_factory=dict)
+    #: Seconds of request time this run may spend on the host, and has spent.
+    budget: float = MAX_SECONDS_PER_HOST
+    spent: float = 0.0
+    #: Requests that failed in transit (a timeout, a refused connection), and
+    #: requests never sent because the budget was already spent.
+    failed: int = 0
+    skipped: int = 0
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -97,6 +133,10 @@ class HostPace:
             "retried": self.retried,
             "gave_up": self.gave_up,
             "advertised_limits": dict(sorted(self.advertised.items())),
+            "request_seconds": round(self.spent, 1),
+            "max_seconds_per_run": self.budget,
+            "failed": self.failed,
+            "skipped": self.skipped,
         }
 
 
@@ -127,26 +167,36 @@ class Pacer:
         """Pace the hosts ``sources.yaml -> hosts`` names, and zero the counts."""
         self.hosts = {
             str(host).lower(): HostPace(
-                min_interval=float((options or {}).get("min_request_interval_seconds") or 0.0)
+                min_interval=float((options or {}).get("min_request_interval_seconds") or 0.0),
+                budget=float((options or {}).get("max_seconds_per_run") or MAX_SECONDS_PER_HOST),
             )
             for host, options in (hosts or {}).items()
         }
 
     def report(self) -> dict[str, dict[str, Any]]:
-        """``data/state/last-run.json -> hosts``: one entry per paced host."""
+        """``data/state/last-run.json -> hosts``: every host the run asked or paces."""
         return {host: self.hosts[host].as_dict() for host in sorted(self.hosts)}
 
     def send(self, request: httpx.Request, transport: httpx.BaseTransport) -> httpx.Response:
-        pace = self.hosts.get(request.url.host.lower())
+        host = request.url.host.lower()
+        pace = self.hosts.get(host)
         if pace is None:
-            return transport.handle_request(request)
+            # Not paced, but still on the clock: the budget is for every host.
+            pace = self.hosts[host] = HostPace(min_interval=0.0, paced=False)
         attempt = 0
         while True:
+            if pace.spent >= pace.budget:
+                pace.skipped += 1
+                raise HostBudgetSpent(
+                    f"{host} has had its {pace.budget:.0f} s for this run; not asking it again "
+                    "until the next run",
+                    request=request,
+                )
             self._wait_turn(pace)
             pace.requests += 1  # attempts: a request that fails in transit still took a turn
-            response = transport.handle_request(request)
+            response = self._timed(pace, request, transport)
             self._note_limits(pace, response)
-            if response.status_code != 429:
+            if response.status_code != 429 or not pace.paced:
                 return response
             pace.refused += 1
             wait = _retry_after(response) or FIRST_RETRY_WAIT * 2**attempt
@@ -163,6 +213,25 @@ class Pacer:
             log.info("%s answered HTTP 429; waiting %.1f s before retrying", request.url.host, wait)
             self.sleep(wait)
             attempt += 1
+
+    def _timed(
+        self, pace: HostPace, request: httpx.Request, transport: httpx.BaseTransport
+    ) -> httpx.Response:
+        """Send, and charge the time to the host's budget, whether it answered or not."""
+        started = self.clock()
+        try:
+            return transport.handle_request(request)
+        except Exception:
+            pace.failed += 1
+            raise
+        finally:
+            pace.spent += self.clock() - started
+            if pace.spent >= pace.budget and not pace.skipped:
+                log.warning(
+                    "%s has taken %.0f s over %d requests this run, its budget; further "
+                    "requests to it fail until the next run",
+                    request.url.host, pace.spent, pace.requests,
+                )
 
     def _wait_turn(self, pace: HostPace) -> None:
         if pace.last_request is not None:

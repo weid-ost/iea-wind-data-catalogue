@@ -140,6 +140,17 @@ class TestResolveOrDrop:
         client = fake_client({"10.1002/we.1": "crossref"}, raise_for={"datacite", "crossref"})
         assert resolve_doi("10.1002/we.1", client).resolved is False
 
+    def test_x28_registries_that_never_answered_are_named_unreachable(self, fake_client) -> None:  # noqa: ANN001
+        """Down, or no longer asked this run: either way they said nothing about the DOI."""
+        client = fake_client({"10.1002/we.1": "crossref"}, raise_for={"datacite", "crossref"})
+        drops = DoiDropLog()
+        assert resolve_or_drop("10.1002/we.1", client, drops, "task47 page") is None
+        assert drops.drops[0]["reason"] == "resolver-unreachable"
+
+    def test_x28_one_registry_answering_is_still_a_verdict(self, fake_client) -> None:  # noqa: ANN001
+        client = fake_client({}, raise_for={"datacite"})
+        assert resolve_doi("10.1002/we.1", client).reason == "did-not-resolve"
+
     def test_resolve_all_keeps_only_resolvable(self, fake_client) -> None:  # noqa: ANN001
         client = fake_client({"10.5281/zenodo.good": "datacite"})
         drops = DoiDropLog()

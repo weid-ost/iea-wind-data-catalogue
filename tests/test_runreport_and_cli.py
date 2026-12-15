@@ -105,6 +105,27 @@ class TestRunReport:
         report.add_hosts({"api.crossref.org": {"requests": 140, "refused": 0}})
         assert report.as_dict()["notices"] == []
 
+    def test_x28_a_host_that_spent_its_time_budget_is_noticed(self) -> None:
+        report = RunReport()
+        report.add_hosts({
+            "zenodo.org": {
+                "min_request_interval_seconds": 0.0, "requests": 14, "refused": 0,
+                "request_seconds": 300.4, "max_seconds_per_run": 300.0,
+                "failed": 9, "skipped": 112,
+            },
+        })
+        [notice] = report.as_dict()["notices"]
+        assert (notice["type"], notice["host"], notice["skipped"], notice["failed"]) == (
+            "host_time_budget_spent", "zenodo.org", 112, 9,
+        )
+        assert "took 300 s over 14 requests, 9 of which failed in transit" in notice["detail"]
+        assert "wait for the next run" in notice["detail"]
+
+    def test_x28_a_host_within_its_budget_raises_no_notice(self) -> None:
+        report = RunReport()
+        report.add_hosts({"zenodo.org": {"requests": 40, "request_seconds": 41.0, "skipped": 0}})
+        assert report.as_dict()["notices"] == []
+
     def test_cache_hit_rate_with_no_calls(self) -> None:
         assert RunReport().cache_hit_rate == 0.0
 
