@@ -71,6 +71,10 @@ Watch for
     * ``iea-12`` — a 404 or redirected task page is recorded and skipped;
       existing records are untouched. Only when *every* page fails does the
       source declare itself unreachable.
+    * ``iea-18`` — a citation table on a record-bearing page is kept in
+      :attr:`IeaWindAdapter.tables`, row by row, for the run report to reconcile
+      against the catalogue (:mod:`harvest.tasktables`). It is read from the
+      same text as the DOI sweep; nothing is fetched twice.
 """
 
 from __future__ import annotations
@@ -107,6 +111,7 @@ from harvest.models import (
     SourceNamespace,
 )
 from harvest.sanitize import sanitize_html
+from harvest.tasktables import read_tables
 
 __all__ = [
     "IeaWindAdapter",
@@ -467,6 +472,9 @@ class IeaWindAdapter(Adapter):
         self.drop_log = DoiDropLog()
         #: Coverage gaps and page failures, for the run report (``iea-11``, ``iea-12``).
         self.notices: list[dict] = []
+        #: Each Task publication table read, ``{url, iea_task, rows}``, for the run
+        #: report to reconcile against the catalogue (#41, ``iea-18``).
+        self.tables: list[dict] = []
         self._resolver = resolver
         self._owned: list[Any] = []
 
@@ -668,6 +676,9 @@ class IeaWindAdapter(Adapter):
 
         page["record_bearing"] = True
         page["dois"] = extract_dois(content)
+        rows = read_tables(content)
+        if rows:
+            self.tables.append({"url": url, "iea_task": page["iea_task"], "rows": rows})
         if cached is not None:
             # iea-07: citations the extraction found with no DOI attached. Read
             # from the committed cache only — an unambiguous publication list

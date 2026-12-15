@@ -1021,6 +1021,70 @@ class TestIea12DeadPage:
 
 
 # ---------------------------------------------------------------------------
+# iea-18 — a Task's publication table, reconciled in the run report (#41)
+# ---------------------------------------------------------------------------
+
+
+class TestIea18TheTaskTableIsReconciled:
+    fixture = load("iea-18-task-table-coverage")
+    LIDAR, KNOWLEDGE = "10.5072/iea-18.101", "10.5072/iea-18.1000"
+
+    def adapter(self, **options) -> IeaWindAdapter:
+        url = self.fixture["page_url"]
+        resolver = Resolver(crossref={
+            self.LIDAR: {"message": {"DOI": self.LIDAR, "title": ["Lidar Data Standard Gap Analysis"]}},
+            self.KNOWLEDGE: {"message": {"DOI": self.KNOWLEDGE,
+                                         "title": ["Knowledge Engineering for Wind Energy"]}},
+        })
+        return adapter_for(
+            PageServer({url: html(self.fixture), **options.pop("pages", {})}),
+            resolver,
+            task_pages=[{"iea_task": self.fixture["iea_task"], "url": url}, *options.pop("more", [])],
+        )
+
+    def test_the_adapter_keeps_the_table_it_swept(self) -> None:
+        adapter = self.adapter()
+        list(adapter.harvest())
+        assert adapter.tables == [{
+            "url": self.fixture["page_url"],
+            "iea_task": self.fixture["expected_iea_task"],
+            "rows": self.fixture["expected_rows"],
+        }]
+
+    def test_a_page_without_a_citation_table_adds_none(self) -> None:
+        prose = load("iea-14-doi-markdown-link")
+        adapter = self.adapter(
+            pages={prose["page_url"]: html(prose)},
+            more=[{"iea_task": prose["iea_task"], "url": prose["page_url"]}],
+        )
+        list(adapter.harvest())
+        assert [table["url"] for table in adapter.tables] == [self.fixture["page_url"]]
+
+    def test_the_run_report_lists_the_tables_coverage(self, repo: Path, monkeypatch) -> None:
+        """End to end: the run reads the table, writes what it may, and says what it holds."""
+        from harvest.cli import main
+        from harvest.runreport import read_run_report
+
+        monkeypatch.setattr("harvest.cli.get_adapter", lambda name: lambda config: self.adapter())
+
+        assert main(["--root", str(repo), "run", "--source", "ieawind", "--max-changes", "1"]) == 0
+
+        report = read_run_report(root=repo)
+        [table] = report["task_tables"]
+        assert (table["url"], table["iea_task"]) == (self.fixture["page_url"], ["task-43"])
+        assert (table["rows"], table["rows_with_doi"], table["rows_with_doi_held"], table["held"]) == (
+            10, 8, 1, 1
+        )
+        causes = {row["doi"]: row["cause"] for row in table["missing"]}
+        assert causes[self.KNOWLEDGE] == (
+            "deferred: over this run's cap on writes, so the next run writes it"
+        )
+        assert causes["10.5072/iea-18.501"] == "dropped this run: did-not-resolve"
+        assert [row.get("doi") for row in table["unmatched"]] == [self.LIDAR, None, None]
+        assert [n["type"] for n in report["notices"]].count("task_table_rows_not_held") == 1
+
+
+# ---------------------------------------------------------------------------
 # The adapter contract
 # ---------------------------------------------------------------------------
 

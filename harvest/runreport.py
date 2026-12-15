@@ -60,6 +60,9 @@ class RunReport:
     hosts: dict[str, dict[str, Any]] = field(default_factory=dict)
     pending_extraction: int = 0
     validation_violations: list[str] = field(default_factory=list)
+    #: Each Task publication table the run read, reconciled against the
+    #: catalogue (#41): :func:`harvest.tasktables.reconcile`.
+    task_tables: list[dict[str, Any]] = field(default_factory=list)
     ok: bool = True
 
     # -- assembly ----------------------------------------------------------
@@ -136,6 +139,30 @@ class RunReport:
                 "gave_up": gave_up,
             })
 
+    def add_task_tables(self, tables: Iterable[Mapping[str, Any]]) -> None:
+        """Record each Task table's coverage, and say so when a DOI row is not held.
+
+        A row without a DOI is often a video or a talk the catalogue has no
+        record of, so only the rows with a DOI raise the notice.
+        """
+        self.task_tables = [dict(table) for table in tables]
+        for table in self.task_tables:
+            held, with_doi = table["rows_with_doi_held"], table["rows_with_doi"]
+            if held == with_doi:
+                continue
+            not_held = [
+                row["doi"] for row in (*table["missing"], *table["unmatched"]) if row.get("doi")
+            ]
+            self.notices.append({
+                "type": "task_table_rows_not_held",
+                "url": table["url"],
+                "detail": (
+                    f"the catalogue holds {held} of the {with_doi} rows with a DOI in this "
+                    "table; task_tables names each of the others, and why"
+                ),
+                "dois": not_held,
+            })
+
     @property
     def cache_hit_rate(self) -> float:
         total = self.cache_hits + self.cache_misses
@@ -168,6 +195,7 @@ class RunReport:
             },
             "hosts": self.hosts,
             "pending_extraction": self.pending_extraction,
+            "task_tables": self.task_tables,
             "validation_violations": self.validation_violations,
         }
 

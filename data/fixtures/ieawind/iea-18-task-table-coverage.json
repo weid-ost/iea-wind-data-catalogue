@@ -1,0 +1,326 @@
+{
+  "case": "INVENTED page (marked in the file), modelled on the live Task 43 publications table: ten rows, eight with a DOI, reconciled against an INVENTED catalogue of nine records (#41). Row 1 is held under its own DOI; row 2 under its concept DOI, because its version record was merged into it (ADR-0042); row 3 under the record that states it as a version (HasVersion); row 4 under the one listed record with its title, its own DOI being held nowhere; row 8 under the DOI its URL cell links, the DOI cell being empty. Row 5's DOI did not resolve this run and row 6's was suppressed by a curator, so both are missing, each with that cause. Row 7 carries row 1's DOI, so the catalogue lists its DOI under another title, and it is unmatched, not held. Row 9 gives no DOI and its title is only on a record the catalogue does not list, so it is unmatched; row 10 gives no DOI and its title is on one listed record, which holds it.",
+  "catalogue": [
+    {
+      "extras": [
+        {
+          "key": "doi",
+          "value": "10.5072/iea-18.101"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/iea-18.101"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        }
+      ],
+      "name": "doi-10-5072-iea-18-101",
+      "title": "Lidar Data Standard Gap Analysis"
+    },
+    {
+      "extras": [
+        {
+          "key": "doi",
+          "value": "10.5072/iea-18.200"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/iea-18.200"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        }
+      ],
+      "name": "doi-10-5072-iea-18-200",
+      "title": "Uncertainty and metadata"
+    },
+    {
+      "extras": [
+        {
+          "key": "doi",
+          "value": "10.5072/iea-18.201"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/iea-18.201"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "merged_into",
+          "value": "10.5072/iea-18.200"
+        },
+        {
+          "key": "suppressed",
+          "value": "true"
+        }
+      ],
+      "name": "doi-10-5072-iea-18-201",
+      "title": "Uncertainty and Metadata"
+    },
+    {
+      "extras": [
+        {
+          "key": "doi",
+          "value": "10.5072/iea-18.300"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/iea-18.300"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "related_identifiers",
+          "value": "[{\"identifier\":\"10.5072/iea-18.301\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+        }
+      ],
+      "name": "doi-10-5072-iea-18-300",
+      "title": "Schema, taxonomies and Wind I/O"
+    },
+    {
+      "extras": [
+        {
+          "key": "doi",
+          "value": "10.5072/iea-18.400"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/iea-18.400"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        }
+      ],
+      "name": "doi-10-5072-iea-18-400",
+      "title": "A Roadmap for Wind Energy Data Standards"
+    },
+    {
+      "extras": [
+        {
+          "key": "doi",
+          "value": "10.5072/iea-18.600"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/iea-18.600"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "suppressed",
+          "value": "true"
+        },
+        {
+          "key": "suppressed_reason",
+          "value": "Not IEA Wind work. The iea-wind.org Task 43 publications page listed this DOI against “Wind Turbine Reliability Benchmarking”, but the DOI belongs to an unrelated work."
+        }
+      ],
+      "name": "doi-10-5072-iea-18-600",
+      "title": "Guiding principles for a resilience-enabling environment"
+    },
+    {
+      "extras": [
+        {
+          "key": "doi",
+          "value": "10.5072/iea-18.900"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/iea-18.900"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        }
+      ],
+      "name": "doi-10-5072-iea-18-900",
+      "title": "Metadata Challenge Webinar Summary"
+    },
+    {
+      "extras": [
+        {
+          "key": "doi",
+          "value": "10.5072/iea-18.1000"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/iea-18.1000"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        }
+      ],
+      "name": "doi-10-5072-iea-18-1000",
+      "title": "Knowledge engineering for wind energy"
+    },
+    {
+      "extras": [
+        {
+          "key": "identity_key",
+          "value": "github|iea-18-invented/metadata-challenge-webinar-series-8"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "none"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+        }
+      ],
+      "name": "github-iea-18-invented-metadata-challenge-webinar-series-8",
+      "title": "Metadata Challenge webinar series #8"
+    }
+  ],
+  "dropped_dois": [
+    {
+      "context": "https://iea-wind.org/task43/t43-publications/",
+      "doi": "10.5072/iea-18.501",
+      "reason": "did-not-resolve"
+    }
+  ],
+  "expected_classification": {
+    "kind": "publication-list",
+    "method": "pattern"
+  },
+  "expected_content_chars": 1755,
+  "expected_content_hash": "dd3bd31c8a448467",
+  "expected_coverage": {
+    "held": 2,
+    "held_under_another_doi": [
+      {
+        "doi": "10.5072/iea-18.201",
+        "held_as": "10.5072/iea-18.200",
+        "matched_by": "merge",
+        "title": "Uncertainty and Metadata"
+      },
+      {
+        "doi": "10.5072/iea-18.301",
+        "held_as": "10.5072/iea-18.300",
+        "matched_by": "version",
+        "title": "Schema, Taxonomies and Wind I/O"
+      },
+      {
+        "doi": "10.5072/iea-18.401",
+        "held_as": "10.5072/iea-18.400",
+        "matched_by": "title",
+        "title": "A roadmap for wind energy data standards"
+      },
+      {
+        "held_as": "10.5072/iea-18.900",
+        "matched_by": "title",
+        "title": "Metadata challenge webinar summary"
+      }
+    ],
+    "iea_task": [
+      "task-43"
+    ],
+    "missing": [
+      {
+        "cause": "dropped this run: did-not-resolve",
+        "doi": "10.5072/iea-18.501",
+        "title": "Digitalisation Maturity Model for Wind O&M"
+      },
+      {
+        "cause": "suppressed by a curator: Not IEA Wind work. The iea-wind.org Task 43 publications page listed this DOI against “Wind Turbine Reliability Benchmarking”, but the DOI belongs to an unrelated work.",
+        "doi": "10.5072/iea-18.600",
+        "title": "Wind Turbine Reliability Benchmarking"
+      }
+    ],
+    "rows": 10,
+    "rows_with_doi": 8,
+    "rows_with_doi_held": 5,
+    "unmatched": [
+      {
+        "doi": "10.5072/iea-18.101",
+        "reason": "the catalogue lists 10.5072/iea-18.101 as “Lidar Data Standard Gap Analysis”",
+        "title": "Blade Erosion Damage Growth Model"
+      },
+      {
+        "reason": "no DOI, and no listed record has this title",
+        "title": "Metadata Challenge webinar series #8"
+      }
+    ],
+    "url": "https://iea-wind.org/task43/t43-publications/"
+  },
+  "expected_dois": [
+    "10.5072/iea-18.101",
+    "10.5072/iea-18.201",
+    "10.5072/iea-18.301",
+    "10.5072/iea-18.401",
+    "10.5072/iea-18.501",
+    "10.5072/iea-18.600",
+    "10.5072/iea-18.1000"
+  ],
+  "expected_iea_task": [
+    "task-43"
+  ],
+  "expected_notice": {
+    "dois": [
+      "10.5072/iea-18.501",
+      "10.5072/iea-18.600",
+      "10.5072/iea-18.101"
+    ],
+    "type": "task_table_rows_not_held",
+    "url": "https://iea-wind.org/task43/t43-publications/"
+  },
+  "expected_record_bearing": true,
+  "expected_rows": [
+    {
+      "doi": "10.5072/iea-18.101",
+      "title": "Lidar Data Standard Gap Analysis"
+    },
+    {
+      "doi": "10.5072/iea-18.201",
+      "title": "Uncertainty and Metadata"
+    },
+    {
+      "doi": "10.5072/iea-18.301",
+      "title": "Schema, Taxonomies and Wind I/O"
+    },
+    {
+      "doi": "10.5072/iea-18.401",
+      "title": "A roadmap for wind energy data standards"
+    },
+    {
+      "doi": "10.5072/iea-18.501",
+      "title": "Digitalisation Maturity Model for Wind O&M"
+    },
+    {
+      "doi": "10.5072/iea-18.600",
+      "title": "Wind Turbine Reliability Benchmarking"
+    },
+    {
+      "doi": "10.5072/iea-18.101",
+      "title": "Blade Erosion Damage Growth Model"
+    },
+    {
+      "doi": "10.5072/iea-18.1000",
+      "title": "Knowledge Engineering for Wind Energy"
+    },
+    {
+      "title": "Metadata Challenge webinar series #8"
+    },
+    {
+      "title": "Metadata challenge webinar summary"
+    }
+  ],
+  "fixture_id": "iea-18-task-table-coverage",
+  "fixture_kind": "page",
+  "iea_task": "task-43",
+  "page_url": "https://iea-wind.org/task43/t43-publications/",
+  "raw": "raw/iea-18-task-table-coverage.html",
+  "trusted": false
+}

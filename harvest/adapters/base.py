@@ -147,6 +147,9 @@ class SourceResult:
     deferred: int = 0
     errors: list[str] = field(default_factory=list)
     identity_keys: list[str] = field(default_factory=list)
+    #: The identities of the deferred records, so a Task table row this run
+    #: found but did not write can say why it is missing (#41).
+    deferred_keys: list[str] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -312,6 +315,7 @@ def run_adapter(
 
             if result.changed >= max_changes:
                 result.deferred += 1
+                result.deferred_keys.append(mapped.identity_key)
                 continue
 
             if not dry_run:
