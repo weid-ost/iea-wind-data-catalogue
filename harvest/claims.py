@@ -174,6 +174,19 @@ class _Register:
         self.orgs = {
             str(entry.get("login")): entry for entry in (sources.get("github") or {}).get("orgs") or []
         }
+        #: ``{former login: the login it is now}``, from each org's ``renamed_from``
+        #: (#31). A repository found under the former login keeps that login's
+        #: Tasks, so its route still claims them; the link is the org's current
+        #: page, because the former one no longer answers.
+        self.renamed: dict[str, str] = {}
+        for login, entry in list(self.orgs.items()):
+            former = entry.get("renamed_from") if isinstance(entry, dict) else None
+            if isinstance(former, dict) and former.get("login"):
+                self.renamed[str(former["login"])] = login
+                self.orgs.setdefault(
+                    str(former["login"]),
+                    {"login": former["login"], "iea_task": list(former.get("iea_task") or [])},
+                )
         self.task_pages = {
             config.canonical_group(str(entry.get("iea_task")), root): str(entry.get("url"))
             for entry in (sources.get("ieawind") or {}).get("task_pages") or []
@@ -189,6 +202,11 @@ class _Register:
 
     def org_tasks(self, login: str) -> list[str]:
         return known_tasks((self.orgs.get(login) or {}).get("iea_task") or [], self.root)
+
+    def org_page(self, login: str) -> tuple[str, str]:
+        """The org's page and how to name it: a renamed org by both its logins."""
+        now = self.renamed.get(login)
+        return f"https://github.com/{now or login}", f"{login} (now {now})" if now else login
 
 
 def _route_claims(
@@ -219,15 +237,15 @@ def _route_claims(
         return [{"label": f"In the {value} Zenodo community", "url": url, "provenance": "api", "basis": basis}]
 
     if kind == "org":
-        url = f"https://github.com/{value}"
+        url, name = register.org_page(value)
         tasks = register.org_tasks(value)
         if tasks:
             return [
-                {"label": f"In the {_task_label(task)} GitHub organisation {value}", "url": url, "task": task,
+                {"label": f"In the {_task_label(task)} GitHub organisation {name}", "url": url, "task": task,
                  "provenance": "api", "basis": basis}
                 for task in tasks
             ]
-        return [{"label": f"In the {value} GitHub organisation", "url": url, "provenance": "api", "basis": basis}]
+        return [{"label": f"In the {name} GitHub organisation", "url": url, "provenance": "api", "basis": basis}]
 
     if kind == "task-page":
         task = config.canonical_group(value, register.root)
@@ -296,8 +314,9 @@ def _stated_task_claim(
         if login is None and len(logins) == 1:
             login = logins[0]
         if login:
-            return {"label": f"In the {_task_label(task)} GitHub organisation {login}",
-                    "url": f"https://github.com/{login}", "task": task,
+            url, name = register.org_page(login)
+            return {"label": f"In the {_task_label(task)} GitHub organisation {name}",
+                    "url": url, "task": task,
                     "provenance": "api", "basis": "direct"}
     if system == "ieawind":
         return _task_page_claim(task, block, register, "direct")

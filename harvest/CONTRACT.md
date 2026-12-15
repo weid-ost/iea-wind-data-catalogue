@@ -1020,7 +1020,9 @@ the log already holds:
 | `basis` | the inclusion limb it counts towards: `direct`, `cites`, `cited-by`; or `none` for a generic or retired route |
 
 They come from: **each route** each source recorded (judged per source, so a
-retired route is a claim with basis `none`); **the work's own metadata**, every
+retired route is a claim with basis `none`; a renamed org's former login, its
+`renamed_from` in `sources.yaml`, still claims its own Tasks, named by both
+logins and linked to the org's current page, `gh-14`); **the work's own metadata**, every
 source's title, keywords and publisher read by `harvest.claims.named_tasks`,
 the one Task-name matcher (a bare "Task 25" in a title counts when the work's
 own metadata names IEA Wind); **a Task a source stated** with no route to

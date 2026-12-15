@@ -248,6 +248,35 @@ class TestAnnotationsAreClaims:
         }
 
 
+class TestARenamedOrgKeepsItsTasks:
+    """#31 meets #59: IEA-Task-43 is now iea-wind-digitalisation (``renamed_from``).
+
+    The repositories the catalogue found under the former login carry the
+    route ``org:IEA-Task-43``. Their Task 43 must keep its organisation claim,
+    with a link that answers; what the org publishes now is Task 66's.
+    """
+
+    def claims(self, tmp_path: Path, owner: str, route: str) -> list[dict]:
+        key = f"github|{owner.lower()}/tool"
+        record_scrape(key, "github", f"{owner}/tool", "k1", {"title": "A tool"},
+                      discovered_via=[route], events_dir=tmp_path,
+                      observed_at="2026-01-01T00:00:00Z")
+        return collect(key, resolve(key, events_dir=tmp_path))
+
+    def test_the_former_logins_route_still_claims_its_task(self, tmp_path: Path) -> None:
+        [claim] = self.claims(tmp_path, "IEA-Task-43", "org:IEA-Task-43")
+        assert claim == {
+            "label": "In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation)",
+            "url": "https://github.com/iea-wind-digitalisation",
+            "task": "task-43", "provenance": "api", "basis": "direct",
+        }
+
+    def test_the_org_under_its_new_login_claims_its_own_task(self, tmp_path: Path) -> None:
+        [claim] = self.claims(tmp_path, "iea-wind-digitalisation", "org:iea-wind-digitalisation")
+        assert claim["task"] == "task-66"
+        assert claim["url"] == "https://github.com/iea-wind-digitalisation"
+
+
 class TestTheEvidenceIsRenderedFromTheClaims:
     def test_one_clause_per_claim(self) -> None:
         claims = [
