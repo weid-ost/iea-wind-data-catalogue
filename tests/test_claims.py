@@ -373,6 +373,23 @@ class TestARouteClaimSaysWhichRouteAndSinceWhen:
         assert not {"route", "system", "first_seen", "discounted"} & set(title)
 
 
+class TestATaskPageClaimLinksItsOwnTasksPage:
+    def test_a_doi_cited_on_two_task_pages_links_each_claim_to_its_task_s_page(
+        self, tmp_path: Path
+    ) -> None:
+        """HM-9: every Task-page claim linked cited_on[0], whichever Task it was for."""
+        key = "10.5072/zenodo.90"
+        pages = ["https://iea-wind.org/task-43/t43-publications/", "https://iea-wind.org/task49/"]
+        record_scrape(key, "ieawind", key, "k1",
+                      {"title": "A shared report", "doi": key, "iea_task": ["task-43", "task-49"],
+                       "extra": {"cited_on": pages}},
+                      discovered_via=["task-page:task-43", "task-page:task-49"], events_dir=tmp_path,
+                      observed_at="2026-01-01T00:00:00Z")
+        claims = {c["task"]: c["url"] for c in collect(key, resolve(key, events_dir=tmp_path))
+                  if c.get("task")}
+        assert claims == {"task-43": pages[0], "task-49": pages[1]}
+
+
 class TestTheEvidenceIsRenderedFromTheClaims:
     def test_one_clause_per_claim(self) -> None:
         claims = [

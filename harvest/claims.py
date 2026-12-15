@@ -57,7 +57,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 from typing import Any, Iterable, Mapping
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 from harvest import config
 from harvest.doi import normalise_doi
@@ -448,10 +448,28 @@ def _route_claims(
              "provenance": "api", "basis": basis}]
 
 
+def _page_of(task: str, cited: list[str], register: _Register) -> str | None:
+    """The page a Task-page claim links: the one of the pages citing the work that is the Task's.
+
+    The register's page for the Task, or a cited page whose path names the
+    Task's number; one cited page is the page; none, the register's (HM-9).
+    """
+    configured = register.task_pages.get(task)
+    if not cited:
+        return configured
+    if len(cited) == 1 or configured in cited:
+        return configured if configured in cited else cited[0]
+    number = task.removeprefix("task-")
+    for url in cited:
+        if number.isdigit() and re.search(rf"task[-_]?0*{int(number)}(?!\d)", urlsplit(url).path, re.I):
+            return url
+    return configured or cited[0]
+
+
 def _task_page_claim(task: str, block: Mapping[str, Any], register: _Register, basis: str) -> dict[str, Any]:
     """"On the Task 43 publications page", linked to the page that lists the work."""
     extra = (block.get("source") or {}).get("extra") or {}
-    url = next(iter(extra.get("cited_on") or []), None) or register.task_pages.get(task)
+    url = _page_of(task, [str(u) for u in extra.get("cited_on") or [] if u], register)
     listing = any(
         entry.get("classified_as") == "publication-list" and (url is None or entry.get("url") == url)
         for entry in extra.get("page_classification") or []

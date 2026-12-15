@@ -1127,7 +1127,7 @@ the log already holds:
 | key | value |
 |---|---|
 | `label` | in the reader's words: "In the Task 43 Zenodo community", "On the Task 43 publications page", "Its keywords name Task 43", "Its description says “as part of IEA Wind Task 43”", "Its DataCite record mentions “IEA Wind Task”", "A curator attributes it to Task 49", "Cites 10.5281/zenodo.1", "Cited by the GitHub repository o/r". A query or route is named by its `sources.yaml` `route_labels` entry, never by its code or query string (#60); every query and retired route has one, and a test holds `sources.yaml` to it |
-| `url` | where to check it: the community, the organisation, the Task page that lists it, the record at its registry (DataCite Commons, `api.crossref.org/works/…`, `osti.gov/biblio/…`), the curator's annotation file, the cited record |
+| `url` | where to check it: the community, the organisation, the Task page that lists it (that Task's own, when several Tasks' pages cite the work), the record at its registry (DataCite Commons, `api.crossref.org/works/…`, `osti.gov/biblio/…`), the curator's annotation file, the cited record |
 | `task` | the Task it supports, when it supports one |
 | `provenance` | `api` (a source stated it: a community's membership, a search's match, a Task page's listing), `pattern` (the catalogue matched it in the work's own metadata), `curator` |
 | `basis` | the inclusion limb it counts towards: `direct`, `cites`, `cited-by`; or `none` for a generic or retired route |
