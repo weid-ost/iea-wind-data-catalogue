@@ -658,9 +658,7 @@ class GitHubAdapter(Adapter):
 
     def _budget_spent(self) -> bool:
         """Has the host spent its time for this run (``x-28``)?"""
-        host = (urlsplit(self._api()).hostname or "").lower()
-        pace = http_module.PACER.hosts.get(host)
-        return pace is not None and pace.spent >= pace.budget
+        return http_module.PACER.spent(self._api())
 
     def _request(self, url: str) -> Any:
         """One unconditional GitHub GET: the parsed body, or ``None`` for a 404."""
