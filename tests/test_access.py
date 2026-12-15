@@ -124,8 +124,7 @@ class TestTheRepositoryComesFirst:
 
     @pytest.mark.parametrize(
         "system,status,label",
-        [("osti", "open", "OSTI"), ("osti", "metadata-only", "OSTI"),
-         ("wdh", "registration-required", "Wind Data Hub")],
+        [("osti", "open", "OSTI"), ("wdh", "registration-required", "Wind Data Hub")],
     )
     def test_osti_and_the_wind_data_hub_are_repositories(
         self, system: str, status: str, label: str
@@ -420,3 +419,83 @@ class TestTheRecordCarriesIt:
         assert extras["access_status"] == NOT_STATED
         assert extras["access_basis"].startswith("GitHub states no licence")
         assert "access_status" not in json.loads(extras.get("provenance", "{}"))
+
+
+def arxiv(resources: list[dict] | None = None, **more: Any) -> Event:
+    """arXiv's description, as its adapter writes it: no ``access_status``."""
+    return scraped("arxiv", {"publisher": "arXiv", "resources": resources or [], **more})
+
+
+PDF = {"url": "https://arxiv.org/pdf/2006.07598v2", "name": "Full text at arXiv", "format": "PDF"}
+
+
+class TestARepositoryThatServesTheFilesStatesThemOpen:
+    """#65: access is decided case by case, from whether the repository that holds
+    the work serves its files. Never from which repository it is."""
+
+    def test_arxiv_serving_the_pdf_reads_open_with_arxiv_as_its_basis(self) -> None:
+        result = access(arxiv([PDF]), datacite(license_id="other-closed"))
+        assert result.status == "open"
+        assert result.basis == (
+            "Stated by arXiv, the repository that holds the work, which serves its full "
+            "text as a PDF."
+        )
+        assert result.provenance.model_dump(exclude_none=True) == {
+            "extraction_method": "api",
+            "source_system": "arxiv",
+        }
+
+    def test_an_arxiv_paper_with_no_files_states_nothing(self) -> None:
+        """A withdrawn paper: arXiv serves no full text of it (fixture ``arx-02``)."""
+        result = access(arxiv([]), datacite(license_id="other-closed"))
+        assert result.status == NOT_STATED
+        assert result.provenance is None
+
+    def test_with_no_files_the_next_rung_decides(self) -> None:
+        result = access(arxiv([]), datacite(license_id="cc-by"))
+        assert result.status == "open"
+        assert result.provenance.source_system == "datacite"
+        assert result.provenance.extraction_method == "pattern"
+
+    def test_osti_serving_the_full_text_names_it(self) -> None:
+        full_text = {"url": "https://www.osti.gov/servlets/purl/1", "name": "Full text at OSTI"}
+        result = access(scraped("osti", {"access_status": "open", "resources": [full_text]}))
+        assert result.status == "open"
+        assert result.basis == (
+            "Stated by OSTI, the repository that holds the work, which serves its full text."
+        )
+
+    def test_osti_linking_no_full_text_states_nothing(self) -> None:
+        """OSTI indexes articles it does not hold: no copy at OSTI is not "metadata only"."""
+        crossref_cc_by = crossref([vor()])
+        result = access(scraped("osti", {"access_status": "metadata-only", "resources": []}), crossref_cc_by)
+        assert result.status == "open"
+        assert result.provenance.source_system == "crossref"
+        alone = access(scraped("osti", {"access_status": "metadata-only", "resources": []}))
+        assert alone.status == NOT_STATED
+
+    @pytest.mark.parametrize(
+        "files,named",
+        [
+            ([{"url": "https://zenodo.org/records/1/files/a.csv", "name": "a.csv", "format": "csv"}],
+             "its file “a.csv”"),
+            ([{"url": "https://zenodo.org/records/1/files/a.csv", "name": "a.csv"},
+              {"url": "https://zenodo.org/records/1/files/b.pdf", "name": "b.pdf"}],
+             "its 2 files, “a.csv” among them"),
+        ],
+    )
+    def test_zenodo_serving_files_names_them(self, files: list[dict], named: str) -> None:
+        result = access(scraped("zenodo", {"access_status": "open", "resources": files}))
+        assert result.status == "open"
+        assert result.basis == f"Stated by Zenodo, the repository that holds the work, which serves {named}."
+
+    def test_a_restriction_the_repository_states_stands_over_its_files(self) -> None:
+        files = [{"url": "https://zenodo.org/records/1/files/a.csv", "name": "a.csv"}]
+        result = access(scraped("zenodo", {"access_status": "embargoed", "resources": files}))
+        assert result.status == "embargoed"
+        assert result.basis == "Stated by Zenodo, the repository that holds the work."
+
+    def test_the_wind_data_hubs_dataset_page_is_not_a_file(self) -> None:
+        page = [{"url": "https://wdh.energy.gov/ds/a/b", "name": "Dataset page"}]
+        result = access(scraped("wdh", {"access_status": "registration-required", "resources": page}))
+        assert result.status == "registration-required"

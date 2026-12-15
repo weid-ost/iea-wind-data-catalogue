@@ -410,7 +410,7 @@ terms:
     label: Origin
     definition: >-
       Who said a value: the system that stated it (DataCite, Crossref,
-      Zenodo, GitHub, OSTI, the Wind Data Hub or IEA Wind), or "derived",
+      Zenodo, GitHub, OSTI, arXiv, the Wind Data Hub or IEA Wind), or "derived",
       "AI-inferred" or "curator". Each section of a record page names the
       origin most of its values share, and a value with another names its
       own. It names when the catalogue read the value, where to check it and
@@ -451,11 +451,14 @@ terms:
   - name: repository
     label: Repository
     definition: >-
-      The service that holds a work and serves its files: Zenodo, OSTI or the
-      Wind Data Hub. When it states the access conditions, that is the
-      strongest evidence of access the catalogue has, and it comes first.
-      GitHub holds code, but a repository being public there is not a statement
-      of access; its licence is.
+      The service that holds a work and serves its files: Zenodo, OSTI, arXiv
+      or the Wind Data Hub. When it states the access conditions, that is the
+      strongest evidence of access the catalogue has, and it comes first. A
+      repository that serves the work's files, with a link to each, states that
+      anyone can read it, and the record names the file; one that serves none,
+      such as arXiv for a withdrawn paper, states nothing. GitHub holds code,
+      but a repository being public there is not a statement of access; its
+      licence is.
 
   - name: doi-registry
     label: DOI registry

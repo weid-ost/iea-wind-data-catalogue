@@ -18,8 +18,8 @@ import pytest
 
 REAL_ROOT = Path(__file__).resolve().parent.parent
 
-#: The seven sources in ``sources.yaml``, in track order.
-SEVEN_SOURCES = ("zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh")
+#: The sources in ``sources.yaml``: the seven tracks, then arXiv (#65).
+SEVEN_SOURCES = ("zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh", "arxiv")
 
 
 def stub_sources() -> list[str]:

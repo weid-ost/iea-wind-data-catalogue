@@ -110,6 +110,17 @@ Note: harvest with the Actions `GITHUB_TOKEN`: 1,000 requests an hour for the re
 
 ---
 
+## arXiv
+
+arXiv only describes: it is asked about each arXiv DOI (`10.48550/arXiv.<id>`) the catalogue holds, which DataCite registers and finds (#53, #65). Both raw payloads are arXiv's Atom answers, captured verbatim on 2026-12-15 and held as a JSON string.
+
+| ID | Case | Tests | Expected handling |
+|---|---|---|---|
+| `arx-01-canonical` | A listed IEA Wind paper (`doi-10-48550-arxiv-2006-07598`) whose PDF arXiv serves. DataCite's record names arXiv's non-exclusive licence and no file | **#65**: three listed arXiv papers read "Not stated", because nothing the catalogue asked said whether the files were available | The entry's PDF link becomes the one resource, `Full text at arXiv`; the adapter states no `access_status`. The record reads **Open**, stated by arXiv (`api`), with the basis "Stated by arXiv, the repository that holds the work, which serves its full text as a PDF." The journal DOI the authors gave is kept in `extra`, not as a relation. `tests/test_arxiv.py`, and the same rule for Zenodo's files and OSTI's full text in `tests/test_access.py` |
+| `arx-02-withdrawn-no-files` | A withdrawn paper (not IEA Wind's: none listed is withdrawn). Its current version's comment says "Withdrawn", and arXiv answers 404 for its PDF, although the API still links it | A work with no files states nothing (#65) | No resource, `extra.arxiv_withdrawn: true`, and no access stated by arXiv: the next rung decides, and with DataCite's non-exclusive licence the record reads **Not stated**. The record is not withdrawn: arXiv keeps the earlier versions |
+
+---
+
 ## iea-wind.org (Tier 2/3)
 
 This is where most extraction bugs will live.

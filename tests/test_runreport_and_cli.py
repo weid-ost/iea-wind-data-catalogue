@@ -343,7 +343,11 @@ class TestCli:
         assert set(payload["sources"]) == set(SEVEN_SOURCES)
         for name, source in payload["sources"].items():
             assert source["implemented"] is (name not in stubs), name
-            if name not in stubs:
+            if name == "arxiv":
+                # It only describes the arXiv DOIs the catalogue holds (#65).
+                # This one holds none, so it asks nothing, and nothing fails.
+                assert source["reachable"] is True, name
+            elif name not in stubs:
                 assert source["reachable"] is False, name
             assert source["changed"] == 0, name
         assert payload["max_changes"] == 5

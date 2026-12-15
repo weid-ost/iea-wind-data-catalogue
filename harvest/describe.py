@@ -7,16 +7,21 @@ DOI, the description is that registry's own payload, mapped by that adapter's
 own ``map()`` and filed under its own ``source_system``, through the same change
 detection as everything else. Nobody re-maps another source's payload.
 
-Each describing adapter (``datacite``, ``crossref``, ``zenodo``) runs the step
-at the end of its ``harvest()``, after its own routes, for the DOIs those
-routes did not read this run. The run reads the describing sources after
+Each describing adapter (``datacite``, ``crossref``, ``zenodo``, ``arxiv``) runs
+the step at the end of its ``harvest()``, after its own routes, for the DOIs
+those routes did not read this run. arXiv has no routes of its own: it only
+describes, and it asks about many DOIs in one request
+(:func:`describe_in_batches`). The run reads the describing sources after
 every other (``harvest.cli.run_order``), so a DOI found this run is described
 this run.
 
 **Which DOIs.** Every record keyed on a DOI, and every DOI a GitHub
 repository's README badge names (the repository's record cites it, CONTRACT §4).
 
-**Which authority.** Zenodo describes the ``10.5281/zenodo.<n>`` DOIs. DataCite
+**Which authority.** Zenodo describes the ``10.5281/zenodo.<n>`` DOIs, and
+arXiv the ``10.48550/arXiv.<id>`` DOIs, each as the repository that holds the
+work: it states what the registry's copy does not, such as whether it serves
+the work's files (#65). DataCite
 and Crossref each describe the DOIs the other has not: a DOI neither has yet
 described is asked of DataCite first (it answers 404 for a Crossref DOI) and of
 Crossref after, which runs later in the run, so one run settles it.
@@ -49,6 +54,7 @@ __all__ = [
     "due",
     "targets",
     "describe",
+    "describe_in_batches",
     "badge_dois",
 ]
 
@@ -162,6 +168,29 @@ def describe(
     (CONTRACT §3, "The describe step"). When the host's time for the run is
     spent the step stops, and says how many DOIs wait for the next run.
     """
+    def observe_one(dois: list[str], url: str) -> list[Any]:
+        raw = observe(dois[0], url)
+        return [] if raw is None else [raw]
+
+    yield from describe_in_batches(adapter, describes, read, 1,
+                                   lambda dois: url_for(dois[0]), observe_one)
+
+
+def describe_in_batches(
+    adapter: Any,
+    describes: Callable[[str, frozenset[str]], bool],
+    read: Iterable[str],
+    size: int,
+    url_for: Callable[[list[str]], str],
+    observe: Callable[[list[str], str], list[Any]],
+) -> Iterator[Any]:
+    """:func:`describe`, for an authority that answers about several DOIs in one request.
+
+    The queue is asked ``size`` DOIs at a time: ``url_for(dois)`` is the one
+    request, and ``observe(dois, url)`` returns the raw observations it found,
+    any number from none to ``len(dois)``, noting any failure in
+    ``adapter.unread`` itself. arXiv's API takes a list of ids (#65).
+    """
     if adapter.events_dir is None or adapter.config.get("describe", True) is False:
         return
     from harvest import http
@@ -169,19 +198,19 @@ def describe(
     weeks = int(adapter.config.get("describe_refresh_weeks") or DEFAULT_REFRESH_WEEKS)
     queue = targets(adapter.source_name, describes, adapter.events_dir, read, weeks,
                     getattr(adapter, "today", None))
+    size = max(1, int(size))
     described = 0
-    for index, doi in enumerate(queue):
-        url = url_for(doi)
+    for start in range(0, len(queue), size):
+        dois = queue[start:start + size]
+        url = url_for(dois)
         if http.PACER.spent(url):
             adapter.unread.append(
-                f"describe: {len(queue) - index} DOI(s) wait for the next run, because "
+                f"describe: {len(queue) - start} DOI(s) wait for the next run, because "
                 f"{urlsplit(url).hostname} has had its time for this run"
             )
             break
-        raw = observe(doi, url)
-        if raw is None:
-            continue
-        described += 1
-        yield raw.model_copy(update={"discovered_via": [DESCRIBE_ROUTE]})
+        for raw in observe(dois, url):
+            described += 1
+            yield raw.model_copy(update={"discovered_via": [DESCRIBE_ROUTE]})
     log.info("%s: described %d of the %d DOI(s) it was asked about",
              adapter.source_name, described, len(queue))

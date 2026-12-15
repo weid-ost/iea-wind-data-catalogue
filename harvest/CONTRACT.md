@@ -438,8 +438,9 @@ kept.
 ### The describe step (#53, ADR-0041 as amended)
 
 Every DOI the catalogue holds is described by its authority: the registry that
-minted it, DataCite or Crossref, and a Zenodo DOI by Zenodo as well, which
-states what DataCite's copy of a deposit does not (access, resource subtype).
+minted it, DataCite or Crossref, and a Zenodo or arXiv DOI by the repository
+that holds the work as well, which states what the registry's copy does not
+(access, resource subtype, whether it serves the work's files).
 Whichever source found the DOI, the description is that authority's own
 payload, mapped by that adapter's own `map()` and filed under its own
 `source_system`, through the same change detection as everything else. Nobody
@@ -449,6 +450,10 @@ re-maps another source's payload. `harvest/describe.py`; fixture `x-37`.
   latest scrape cites from its README badge (§4).
 * **Which authority.** Zenodo describes `10.5281/zenodo.<n>` DOIs
   (`/api/records/<n>`, which answers for a concept with its latest version).
+  arXiv describes `10.48550/arXiv.<id>` DOIs (`export.arxiv.org/api/query?id_list=…`,
+  which answers in Atom, many ids a request, `batch` in `sources.yaml`; #65):
+  it has no route of its own, only this step, and is paced at one request
+  every 3 s as arXiv's API terms ask (`hosts`).
   DataCite and Crossref each describe the DOIs the other has not described: a
   DOI neither has is asked of DataCite first, which answers 404 for a Crossref
   DOI and says nothing, then of Crossref. Each adapter's `describes(doi,
@@ -456,8 +461,8 @@ re-maps another source's payload. `harvest/describe.py`; fixture `x-37`.
 * **Where and when in a run.** At the end of each describing adapter's
   `harvest()`, after its own routes, for the DOIs those routes did not read this
   run. `harvest.cli.run_order` runs the describing sources (DataCite, Crossref,
-  Zenodo, in that order) after every other, so a DOI found this run is described
-  this run.
+  Zenodo, arXiv, in that order) after every other, so a DOI found this run is
+  described this run.
 * **How often.** A DOI that lacks this authority's description is asked every
   run, first. One already described is **refreshed once every four weeks**
   (`describe_refresh_weeks` in `sources.yaml`, default 4), in the week its hash
@@ -707,7 +712,7 @@ mapped only in field *names*.
 | `license_raw` | `str` | exactly what the source said |
 | `license_id` | `str` | mapped through `harvest.licenses.map_license` |
 | `resource_kind` | `str` | `dataset` `publication` `software` `report` `model` `other`. The **coarse** facet, fixed by the CKAN promotion contract |
-| `access_status` | `str` | `open` `restricted` `embargoed` `registration-required` `metadata-only` `unknown`. Stated only by a repository that holds the work: Zenodo (`access_right`), OSTI (full text), the Wind Data Hub. DataCite, Crossref and GitHub state none; what they say about access stays in `extra` (`rights_list`, `crossref_license`) or in `license_id`, and the record's access is derived from it (§7, "Access") |
+| `access_status` | `str` | `open` `restricted` `embargoed` `registration-required` `metadata-only` `unknown`. Stated only by a repository that holds the work: Zenodo (`access_right`), OSTI (`open` when it links a full text, else `metadata-only`), the Wind Data Hub. arXiv states none: its files are its statement, read from `resources` (§7, "Access", #65). DataCite, Crossref and GitHub state none; what they say about access stays in `extra` (`rights_list`, `crossref_license`) or in `license_id`, and the record's access is derived from it (§7, "Access") |
 | `embargo_date` | `str` | |
 | `container` | `str` | journal / series / community title |
 | `keywords` | `list[str]` | **set-valued**; become CKAN tags via `tagify` |
@@ -947,7 +952,7 @@ run in which nothing changed produces no diff in `data/records/`.
 ```json
 {
   "extras": [
-    { "key": "access_basis", "value": "Stated by Zenodo, the repository that holds the work." },
+    { "key": "access_basis", "value": "Stated by Zenodo, the repository that holds the work, which serves its file “osterild-lidar-2021.csv”." },
     { "key": "access_status", "value": "open" },                   // derived (§7, "Access")
     { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },       // its version DOIs (#52)
     { "key": "claims", "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-01T23:28:59Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 49\",\"provenance\":\"curator\",\"task\":\"task-49\",\"url\":\"https://github.com/weid-ost/iea-wind-data-catalogue/blob/main/data/annotations/doi-10-5072-zenodo-1234566.yaml\"}]" },   // what places it (#59)
@@ -1032,7 +1037,7 @@ rung that answers decides (ADR-0041 §3, as amended):
 
 | rung | evidence | provenance |
 |---|---|---|
-| 1 | stated by the repository that holds the work: Zenodo, then OSTI, then the Wind Data Hub (`source.access_status`, anything but `unknown`) | `api`, that system |
+| 1 | stated by the repository that holds the work: Zenodo, then OSTI, then arXiv, then the Wind Data Hub. `open` where it serves the work's files: Zenodo's files, OSTI's full text or arXiv's PDF, in the repository's own `resources` (`harvest.access.SERVES_FILES`). Otherwise its `source.access_status`, anything but `unknown`, except OSTI's `metadata-only` (`HOLDS_NO_COPY`) | `api`, that system |
 | 2 | stated by the DOI registry: an `info:eu-repo/semantics` or COAR access term, or the words ("Open Access"), in DataCite's `extra.rights_list` | `api`, `datacite` |
 | 3 | `open`, from an open licence (`harvest.licenses`, `is_open`) that DataCite gives (`license_id`), that Crossref gives for the version of record or an unspecified version with `delay-in-days` 0 (`extra.crossref_license`), or that GitHub gives for a repository (`license_id`) | `pattern`, that system |
 | 4 | set by a curator (`local.access_status`), where no rung above answers | `curator` |
@@ -1042,6 +1047,24 @@ Restricted is never inferred. A GitHub repository takes its access from its
 licence only, never from being public, and the GitHub and DataCite adapters'
 own `access_status` in older events is not read. A licence only iea-wind.org's
 adapter read is not evidence (#53 describes those DOIs by their registry).
+
+**A repository that serves the work's files states it open** (#65): access is
+decided case by case, from whether the repository holding the work actually
+serves its files, never from which repository it is. The harvesters find that
+out: each repository adapter keeps the files its source lists, with their
+links, as `resources`, and arXiv is asked about every arXiv DOI the catalogue
+holds (§3, "The describe step"). The basis names the file: "Stated by arXiv,
+the repository that holds the work, which serves its full text as a PDF."
+A repository that serves no file of the work states nothing by it, and the next
+rung decides: arXiv for a withdrawn paper, whose PDF its API still links but no
+longer serves, and OSTI for a journal article it indexes but holds no copy of,
+whose `metadata-only` says only that. A restriction, an embargo or a closed
+deposit a repository states stands over its files, and Zenodo's `access_right`
+and the Wind Data Hub's access level are statements of their own. The rule
+applies only where a repository's own payload lists its files: DataCite's
+`contentUrl`, which would be the registry's, is kept as a resource but held by
+no record today, and the Wind Data Hub's one resource is the dataset's page,
+not a file. Fixtures `arx-01`, `arx-02`.
 
 Rungs 1 to 3 are the sources' evidence (`harvest.access.source_evidence`), and
 each displaces a curator's `local.access_status` that it differs from, with a
@@ -1602,6 +1625,7 @@ If you are certain you need a fifth, that is an ADR, not a commit.
 | E | OSTI | `harvest/adapters/osti.py` |
 | F | iea-wind.org (Tier 3) | `harvest/adapters/ieawind.py` |
 | G | Wind Data Hub | `harvest/adapters/wdh.py` |
+| #65 | arXiv (describes arXiv DOIs only) | `harvest/adapters/arxiv.py` |
 | H | LLM extraction, cache, pending queue | `harvest/extract.py` |
 | I | Reconciliation, merges, notices, link checking, `data/annotations/` replay, Task-table coverage | `harvest/dedupe.py`, `harvest/annotations.py`, `harvest/linkcheck.py`, `harvest/tasktables.py` |
 | J | The Astro site | `site/` |

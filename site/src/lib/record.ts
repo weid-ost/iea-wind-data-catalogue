@@ -349,6 +349,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   crossref: 'Crossref',
   github: 'GitHub',
   osti: 'OSTI',
+  arxiv: 'arXiv',
   wdh: 'Wind Data Hub',
   ieawind: 'iea-wind.org',
 };
@@ -372,6 +373,7 @@ export const AUTHORITY_LABELS: Record<string, string> = {
   zenodo: 'Zenodo',
   github: 'GitHub',
   osti: 'OSTI',
+  arxiv: 'arXiv',
   wdh: 'Wind Data Hub',
   ieawind: 'IEA Wind',
 };
@@ -382,6 +384,7 @@ const SYSTEM_HOSTS: Record<string, RegExp> = {
   zenodo: /^https?:\/\/(?:sandbox\.)?zenodo\.org\//,
   github: /^https?:\/\/github\.com\//,
   osti: /^https?:\/\/(?:www\.)?osti\.gov\//,
+  arxiv: /^https?:\/\/(?:export\.)?arxiv\.org\//,
   wdh: /^https?:\/\/(?:wdh|a2e)\.energy\.gov\//,
   ieawind: /^https?:\/\/(?:www\.)?iea-wind\.org\//,
 };

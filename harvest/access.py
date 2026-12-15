@@ -1,16 +1,23 @@
 """A record's access conditions, from the strongest evidence it carries (#55, #3).
 
 Derived when a record is materialised (ADR-0040), never in an adapter. Each
-adapter keeps what its source stated, verbatim: Zenodo's ``access_right``,
-OSTI's full-text link, DataCite's rights list, Crossref's licence entries,
-GitHub's licence. This module weighs them, so a better rule reaches every
+adapter keeps what its source stated, verbatim: Zenodo's ``access_right`` and
+files, OSTI's full-text link, arXiv's PDF link, DataCite's rights list,
+Crossref's licence entries, GitHub's licence. This module weighs them, so a better rule reaches every
 record on the next rebuild and nothing has to be harvested again.
 
 Strongest evidence first (ADR-0041 §3, as amended):
 
-1. **Stated by the repository that holds the work**: Zenodo's ``access_right``,
-   OSTI's full text, the Wind Data Hub's access level, in ``sources.yaml``
-   precedence order. Provenance ``api``.
+1. **Stated by the repository that holds the work**, in ``sources.yaml``
+   precedence order: Zenodo, OSTI, arXiv, the Wind Data Hub. Provenance
+   ``api``. **A repository that serves the work's files states it open** (#65):
+   Zenodo's files, OSTI's full text, arXiv's PDF, each listed with its link in
+   the repository's own record, and the basis names them. A repository that
+   serves no file of the work states nothing by it: arXiv states nothing of a
+   withdrawn paper, and OSTI's "metadata-only", which says only that OSTI
+   links no full text, is not read. Zenodo's ``access_right`` and the Wind Data
+   Hub's access level are statements of their own, and stand
+   (:func:`repository_statement`).
 2. **Stated by the DOI registry**: DataCite's rights list, as an
    ``info:eu-repo/semantics`` or COAR access-rights URI, or in words ("Open
    Access"). Provenance ``api``.
@@ -61,10 +68,13 @@ __all__ = [
     "Access",
     "NOT_STATED",
     "REPOSITORIES",
+    "HOLDS_NO_COPY",
+    "SERVES_FILES",
     "SOURCE_LABELS",
     "derive_access",
     "displacing_evidence",
     "registry_statement",
+    "repository_statement",
     "source_evidence",
 ]
 
@@ -80,6 +90,7 @@ SOURCE_LABELS: dict[str, str] = {
     "crossref": "Crossref",
     "github": "GitHub",
     "osti": "OSTI",
+    "arxiv": "arXiv",
     "wdh": "Wind Data Hub",
     "ieawind": "iea-wind.org",
 }
@@ -88,7 +99,24 @@ SOURCE_LABELS: dict[str, str] = {
 #: ``sources.yaml`` precedence order: the first that states one is the one
 #: shown. GitHub holds code too, but being public is not a statement of
 #: access, so it is not here: its licence is (rung 3).
-REPOSITORIES: tuple[str, ...] = ("zenodo", "osti", "wdh")
+REPOSITORIES: tuple[str, ...] = ("zenodo", "osti", "arxiv", "wdh")
+
+#: The repositories whose own record of a work lists the files it serves, each
+#: with a link, and what those files are (#65). Serving the files is a
+#: statement: the work reads open, and the basis names them. A restriction, an
+#: embargo or a closed deposit the repository states still stands. The Wind
+#: Data Hub is not here: its one resource is the dataset's page, never a file
+#: (``wdh-03``), and its access level is its statement.
+SERVES_FILES: dict[str, str] = {"zenodo": "files", "osti": "full text", "arxiv": "full text"}
+
+#: A status an adapter writes only because its repository lists no file, which
+#: says the repository holds no copy, not that the work is served nowhere: it
+#: states nothing. OSTI's adapter writes ``metadata-only`` whenever OSTI links
+#: no full text, and OSTI indexes journal articles it does not hold, which
+#: their publishers may serve openly. arXiv's adapter writes no status, so a
+#: paper it serves no file of, such as a withdrawn one, states nothing either.
+#: Zenodo's ``metadata-only`` is not here: it is Zenodo's own ``closed``.
+HOLDS_NO_COPY: dict[str, str] = {"osti": "metadata-only"}
 
 #: The access terms a registry's rights list uses, with the status each states.
 #: ``info:eu-repo/semantics`` is OpenAIRE's vocabulary; COAR's access-rights
@@ -241,6 +269,40 @@ def _stated(value: Any) -> str | None:
     return text if text in ACCESS_STATUSES and text != NOT_STATED else None
 
 
+def _served(kind: str, files: list[Mapping[str, Any]]) -> str:
+    """What a repository serves, for the basis: "its full text as a PDF", "its 3 files, …"."""
+    formats = {str(f.get("format") or "").upper() for f in files} - {""}
+    if kind == "full text":
+        return "its full text" + (f" as a {formats.pop()}" if len(formats) == 1 else "")
+    first = f"“{files[0].get('name') or files[0]['url']}”"
+    if len(files) == 1:
+        return f"its file {first}"
+    return f"its {len(files)} files, {first} among them"
+
+
+def repository_statement(system: str, block: Mapping[str, Any]) -> tuple[str, str] | None:
+    """``(status, basis)`` that a repository states, or ``None`` (rung 1).
+
+    A repository in :data:`SERVES_FILES` that serves the work's files states it
+    open, and the basis names them (#65). Otherwise it states what its
+    ``access_status`` says, unless that only says it holds no copy
+    (:data:`HOLDS_NO_COPY`), which states nothing.
+    """
+    label = _label(system)
+    status = _stated(block.get("access_status"))
+    files = [f for f in block.get("resources") or [] if isinstance(f, Mapping) and f.get("url")]
+    if system in SERVES_FILES and files and status in (None, "open"):
+        return "open", (
+            f"Stated by {label}, the repository that holds the work, which serves "
+            f"{_served(SERVES_FILES[system], files)}."
+        )
+    if status is not None and HOLDS_NO_COPY.get(system) == status and not files:
+        return None
+    if status:
+        return status, f"Stated by {label}, the repository that holds the work."
+    return None
+
+
 def source_evidence(by_system: Mapping[str, Mapping[str, Any]]) -> Access | None:
     """What the sources give: rung 1, 2 or 3, the first that answers, or ``None``.
 
@@ -248,13 +310,9 @@ def source_evidence(by_system: Mapping[str, Mapping[str, Any]]) -> Access | None
     :attr:`~harvest.models.ResolvedRecord.by_system` holds them.
     """
     for system in REPOSITORIES:
-        status = _stated((by_system.get(system) or {}).get("access_status"))
-        if status:
-            return Access(
-                status,
-                f"Stated by {_label(system)}, the repository that holds the work.",
-                FieldProvenance(extraction_method="api", source_system=system),
-            )
+        stated = repository_statement(system, by_system.get(system) or {})
+        if stated:
+            return Access(*stated, FieldProvenance(extraction_method="api", source_system=system))
 
     datacite = by_system.get("datacite") or {}
     stated = registry_statement((datacite.get("extra") or {}).get("rights_list"))

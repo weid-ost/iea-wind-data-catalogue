@@ -582,6 +582,11 @@ class TestEndToEnd:
     def test_a_metadata_only_record_offers_no_download(
         self, repo: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
+        """OSTI links no full text, so it serves no file: it states nothing (#65).
+
+        Its "metadata-only" says OSTI holds no copy, not that the work has none
+        anywhere, so the record reads "Not stated", and offers no download.
+        """
         from harvest.materialize import materialize_all
 
         monkeypatch.setenv("HARVEST_ROOT", str(repo))
@@ -589,8 +594,29 @@ class TestEndToEnd:
         materialize_all(root=repo)
         record = json.loads((repo / "data" / "records" / "osti-2323276.json").read_text("utf-8"))
         extras = {extra["key"]: extra["value"] for extra in record["extras"]}
-        assert extras["access_status"] == "metadata-only"
+        assert extras["access_status"] == "unknown"
+        assert not extras["access_basis"].startswith("Stated by OSTI")
         assert record["resources"] == []
+
+    def test_a_record_with_full_text_reads_open_and_names_it(
+        self, repo: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from harvest.materialize import materialize_all
+
+        monkeypatch.setenv("HARVEST_ROOT", str(repo))
+        run_adapter(adapter_with(self._client()), max_changes=5, events_dir=repo / "data" / "events")
+        materialize_all(root=repo)
+        opened = []
+        for path in (repo / "data" / "records").glob("*.json"):
+            record = json.loads(path.read_text("utf-8"))
+            extras = {extra["key"]: extra["value"] for extra in record["extras"]}
+            if record["resources"]:
+                assert extras["access_status"] == "open"
+                assert extras["access_basis"] == (
+                    "Stated by OSTI, the repository that holds the work, which serves its full text."
+                )
+                opened.append(path.stem)
+        assert opened
 
 
 # ---------------------------------------------------------------------------
