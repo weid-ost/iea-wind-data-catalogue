@@ -41,14 +41,17 @@ To run only the accessibility part:
 ```sh
 cd site
 npm run build          # dist/ must exist and be current — pa11y runs against the built output
-npm run gates          # token grep + x-08 gate proof + URL check + render-safety check + pa11y-ci, both themes
-npm run a11y           # just the pa11y part
+npm run gates          # token grep + x-08 gate proof + URL check + render-safety check + pa11y-ci, both themes, + reflow
+npm run a11y           # just the pa11y part and the reflow check
 ```
 
 `npm run a11y` starts `scripts/serve.mjs` on port 4321 (`A11Y_PORT` overrides
 it, `SITE_BASE` the base path), reads the path list from
 `site/.pa11yci`, doubles it with `?theme=light` and `?theme=dark`, runs
-`pa11y-ci`, and stops the server. It fails loudly if a path in `.pa11yci` is not
+`pa11y-ci`, then loads each path again in Chrome at 390 px and 1280 px wide
+and fails if any scrolls sideways (WCAG 1.4.10 reflow, which axe does not test:
+a closed tooltip bubble that took room past the right edge made `/not-included/`
+scroll at 1280 px), and stops the server. It fails loudly if a path in `.pa11yci` is not
 present in `dist/` — a record fixture that stops standing in for a real record
 must be replaced in the list, not silently skipped.
 
@@ -141,11 +144,13 @@ gate and the manual passes audit it directly.
 - an `<h1>` title; metadata as `<dl>` definition lists; badges carry **text**,
   with `aria-hidden` icons; the withdrawn banner is `role="status"` at the top
   of `<main>`; the event-history list is a real list with meaningful text, not
-  icon soup; every origin note is a native `<details>` whose summary names the
-  origin (beside a section's heading it is announced as the origin of the
-  values below, unless one names its own), and "Correct it at …" is a link
+  icon soup; every origin note is a native `<details>` whose summary is
+  announced as "Origin:" and the origin, beside a value or beside a heading
+  alike (where it stands says what it covers), and "Correct it at …" is a link
   that says where it goes; each "Published at"
-  link is named for where it goes.
+  link is named for where it goes. "Technical details" is an `<h2>` in the
+  outline, with its rows behind a native disclosure after it, never inside the
+  `<summary>`, whose children are presentational.
 
 **Cards and lists**
 
@@ -171,7 +176,8 @@ release, not optional extras ([[release-checklist]]):
    record. Listen specifically for: the live result count, the zero-results
    announcement, the withdrawn banner, and whether each origin note is announced
    as a collapsed or expanded disclosure named by its origin.
-3. **200% zoom / 320px reflow** — no horizontal scrolling, no clipped content,
+3. **200% zoom / 320px reflow** — no horizontal scrolling (the gate measures
+   it at 390 px and 1280 px, below, but not at 320 px or under zoom), no clipped content,
    the 300-character title (`r-01`) still wrapping with dignity, task chips
    (`r-03`) overflowing gracefully.
 

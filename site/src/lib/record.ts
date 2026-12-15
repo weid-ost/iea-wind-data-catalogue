@@ -164,7 +164,9 @@ const pageOf = (other: CkanPackage) => ({
  * as, or the records merged into this one. Another record is named by its DOI,
  * because two descriptions of one artifact share a title and differ in that.
  * `listedAsTag` marks the record listed in a merged-away one's place: a badge
- * linking to the records merged away, which are not listed (#39).
+ * linking to the records merged away, which are not listed (#39). A
+ * merged-away record (`mergedAway`) whose record the catalogue holds no page
+ * for still has the row: "Not listed", with the badge.
  */
 export function identifierRows(
   pkg: CkanPackage,
@@ -172,9 +174,10 @@ export function identifierRows(
     listedAs?: CkanPackage;
     alsoCatalogued?: CkanPackage[];
     listedAsTag?: { label: string; tip?: { title: string; body: string }; href?: string };
+    mergedAway?: boolean;
   } = {}
 ) {
-  const { listedAs, alsoCatalogued = [], listedAsTag } = merge;
+  const { listedAs, alsoCatalogued = [], listedAsTag, mergedAway = false } = merge;
   return [
     { field: 'doi', label: 'DOI', value: extra(pkg, 'doi'), mono: true },
     { field: 'alias_dois', label: 'Version DOIs', items: aliasDoisOf(pkg), mono: true },
@@ -185,7 +188,11 @@ export function identifierRows(
     },
     {
       label: 'Listed as',
-      ...(listedAs ? { ...pageOf(listedAs), tag: listedAsTag } : {}),
+      ...(listedAs
+        ? { ...pageOf(listedAs), tag: listedAsTag }
+        : mergedAway && listedAsTag
+          ? { value: 'Not listed', tag: listedAsTag }
+          : {}),
       mono: Boolean(listedAs && extra(listedAs, 'doi')),
     },
   ];
@@ -230,6 +237,10 @@ export interface Claim {
   label: string;
   url?: string;
   task?: string;
+  /** The discovery route that made it (`community:…`, `org:…`, `task-page:…`, `query:…`), when one did. */
+  route?: string;
+  /** The system whose route or record made it. */
+  system?: string;
   provenance: 'api' | 'pattern' | 'curator';
   basis: 'direct' | 'cites' | 'cited-by' | 'none';
 }
@@ -248,6 +259,12 @@ export const claimsOf = (pkg: CkanPackage): Claim[] => jsonExtra<Claim[]>(pkg, '
  */
 export const isOutOfScope = (pkg: CkanPackage): boolean =>
   inclusionBasisOf(pkg) === 'none';
+
+/**
+ * Listed: neither suppressed nor out of scope. The one rule `catalogue()` and
+ * the Not included page share, so every record is on exactly one of the two.
+ */
+export const isListed = (pkg: CkanPackage): boolean => !isSuppressed(pkg) && !isOutOfScope(pkg);
 
 /**
  * A retraction is a fact the *source* states, via an `IsRetractedBy` /
@@ -366,20 +383,19 @@ export interface Host {
 /** The catalogue's own repository: its code, its annotations and its issue forms. */
 export const CATALOGUE_REPOSITORY = 'https://github.com/weid-ost/iea-wind-data-catalogue';
 
-/** How the reader knows each system that states something about a work. */
-export const AUTHORITY_LABELS: Record<string, string> = {
-  datacite: 'DataCite',
-  crossref: 'Crossref',
-  zenodo: 'Zenodo',
-  github: 'GitHub',
-  osti: 'OSTI',
-  arxiv: 'arXiv',
-  wdh: 'Wind Data Hub',
-  ieawind: 'IEA Wind',
-};
+/**
+ * How the reader knows each system that states something about a work: the
+ * same names as `SOURCE_LABELS`, but one. A source the catalogue reads is a
+ * website, iea-wind.org, and is named so where the page lists what it read
+ * ("Described by", "Read from") and where an access basis cites it; the
+ * authority that states a value there is the organisation, IEA Wind, and is
+ * named so in each origin note.
+ */
+export const AUTHORITY_LABELS: Record<string, string> = { ...SOURCE_LABELS, ieawind: 'IEA Wind' };
 
 export const authorityLabel = (system: string): string => AUTHORITY_LABELS[system] ?? system;
 
+/** The one rule from a URL to the system it is at. */
 const SYSTEM_HOSTS: Record<string, RegExp> = {
   zenodo: /^https?:\/\/(?:sandbox\.)?zenodo\.org\//,
   github: /^https?:\/\/github\.com\//,
@@ -387,7 +403,13 @@ const SYSTEM_HOSTS: Record<string, RegExp> = {
   arxiv: /^https?:\/\/(?:export\.)?arxiv\.org\//,
   wdh: /^https?:\/\/(?:wdh|a2e)\.energy\.gov\//,
   ieawind: /^https?:\/\/(?:www\.)?iea-wind\.org\//,
+  datacite: /^https?:\/\/(?:commons|api|search)\.datacite\.org\//,
+  crossref: /^https?:\/\/(?:api|search)\.crossref\.org\//,
 };
+
+/** The system a URL is at, if it is one the catalogue reads. */
+export const systemOfUrl = (url?: string): string | undefined =>
+  url ? Object.entries(SYSTEM_HOSTS).find(([, pattern]) => pattern.test(url))?.[0] : undefined;
 
 /** Every URL the record names for the work, its own landing page first. */
 const urlsOf = (pkg: CkanPackage): string[] =>
@@ -465,6 +487,36 @@ export function reportIssueUrl(pkg: CkanPackage, problem: Problem): { href: stri
  * derives and names them (harvest/published.py); the site only reads them.
  */
 export const publishedAtOf = (pkg: CkanPackage): Host[] => jsonExtra<Host[]>(pkg, 'published_at', []);
+
+/**
+ * Hostnames that resolve an identifier to a host rather than hold anything:
+ * `harvest/published.py` `RESOLVERS`, which `tests/test_site_registers_match.py`
+ * keeps equal to this.
+ */
+export const RESOLVERS = ['doi.org', 'dx.doi.org'];
+
+const sameUrl = (a: string, b: string): boolean => a.replace(/\/+$/, '') === b.replace(/\/+$/, '');
+
+/**
+ * The work's files: its resources, less any that is not a file of its own. A
+ * host's page is "Published at", above it, and the DOI's resolver forwards to
+ * that host and is the DOI row (harvest/published.py), so neither stands
+ * under "Files" as well (ux-05).
+ */
+export function filesOf(pkg: CkanPackage) {
+  const hosts = publishedAtOf(pkg).map((host) => host.url);
+  const doi = extra(pkg, 'doi');
+  return (pkg.resources ?? []).filter((resource) => {
+    if (hosts.some((url) => sameUrl(url, resource.url))) return false;
+    let hostname = '';
+    try {
+      hostname = new URL(resource.url).hostname.toLowerCase();
+    } catch {
+      return true;
+    }
+    return !(RESOLVERS.includes(hostname) && doi && bareDoi(resource.url) === bareDoi(doi));
+  });
+}
 
 /**
  * The record page's "Published at" row: each host by name, linked to the work

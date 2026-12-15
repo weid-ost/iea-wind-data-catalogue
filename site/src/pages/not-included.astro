@@ -14,7 +14,7 @@ import SearchIsland from '../components/SearchIsland.astro';
 import NotListedNote from '../components/NotListedNote.astro';
 import { allEntries } from '../lib/catalogue';
 import { CATALOGUE_PAGE_SIZE } from '../lib/paginate';
-import { DISCOUNT_TERMS, isListed, notIncludedFacets, notIncludedFields, routeYield } from '../lib/notIncluded';
+import { DISCOUNT_TERMS, isListed, notIncludedFacets, notIncludedFields, reasonsOf, routeYield, type Reason } from '../lib/notIncluded';
 import { termTip } from '../lib/tooltips';
 import { termLabel } from '../lib/vocabulary';
 import { safeHref } from '../safety.mjs';
@@ -24,6 +24,16 @@ const unlisted = entries.filter((entry) => !isListed(entry.pkg));
 const { rows, unrouted, total } = routeYield(entries);
 const share = (listed: number, found: number) => `${Math.round((100 * listed) / Math.max(found, 1))}%`;
 const filtered = (route: string) => `?route=${encodeURIComponent(route)}#records`;
+// The intro names the reasons the records here have, and no other; the yield
+// table's last row gives the counts (ux-09).
+const WHY: Record<Reason, string> = {
+  'out-of-scope': 'nothing attributes them to IEA Wind and no citation links them to the catalogue',
+  'suppressed-record': 'a curator removed them',
+  'merged-record': 'they were merged into another record',
+};
+const present = (Object.keys(WHY) as Reason[]).filter((reason) => unlisted.some((entry) => reasonsOf(entry.pkg).includes(reason)));
+const why = present.map((reason) => WHY[reason]);
+const because = why.length > 1 ? `${why.slice(0, -1).join(', ')}, or ${why.at(-1)}` : why[0];
 ---
 
 <Base
@@ -34,10 +44,7 @@ const filtered = (route: string) => `?route=${encodeURIComponent(route)}#records
     <header class="stack">
       <h1>Not included</h1>
       <p class="prose">
-        The harvest has found {total.found} records. {total.notListed} of them are
-        kept, each at its own URL, but not listed: nothing attributes them to IEA Wind
-        and no citation links them to the catalogue, a curator removed them, or they
-        were merged into another record.
+        Records the harvest found that are kept at their own URLs but not listed{because ? `: ${because}.` : '.'}
       </p>
     </header>
 
@@ -99,7 +106,7 @@ const filtered = (route: string) => `?route=${encodeURIComponent(route)}#records
     </section>
 
     <section class="stack" aria-labelledby="records">
-      <h2 id="records">{unlisted.length} records</h2>
+      <h2 id="records">Records</h2>
       <SearchIsland
         facets={notIncludedFacets(unlisted)}
         initial={unlisted.map((entry) => entry.pkg)}

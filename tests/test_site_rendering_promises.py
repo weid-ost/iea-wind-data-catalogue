@@ -74,8 +74,11 @@ class TestTheFacets:
 
     def test_the_gate_checks_the_rendered_facet_set(self) -> None:
         gate = read("scripts", "check-render.mjs")
-        for facet in FACETS[:-1]:
-            assert f"'{facet}'" in gate
+        block = re.search(r"EXPECTED_FACETS = \[(.*?)\]", gate)
+        assert block, "check-render.mjs no longer declares EXPECTED_FACETS"
+        assert set(re.findall(r"'([a-z]+)'", block.group(1))) == set(FACETS), (
+            "check-render.mjs checks a different facet set from ADR-0040 §2 as amended"
+        )
 
 
 class TestOneClassification:

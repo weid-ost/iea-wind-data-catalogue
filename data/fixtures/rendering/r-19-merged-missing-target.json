@@ -1,0 +1,144 @@
+{
+  "fixture_id": "r-19-merged-missing-target",
+  "fixture_kind": "record",
+  "case": "A record merged into another that the catalogue holds no page for: merged_into names a key no record has. It is not listed, so its page says so in the one row a merge has, \"Listed as\", reading \"Merged into another record\" and linking to the Not included page, where it stands under that reason. It is never a page that reads like a listed record.",
+  "invented": "INVENTED. Every rendering fixture is hand-built — there is no upstream artifact with a fabricated 300-character title, and binding one to a live DOI would make a false claim about somebody's work. Identifiers use the reserved 10.5072 DataCite test prefix and the Zenodo sandbox host, and no author named here is a real person. See data/fixtures/rendering/README.md.",
+  "note": "suppressed 'true' and merged_into a key no record or fixture carries.",
+  "record": {
+    "name": "doi-10-5072-example-preprint-90000019",
+    "title": "Wake steering on a two-turbine array (preprint)",
+    "notes": "<p>We compare five engineering wake models against four years of SCADA data from two large offshore wind farms.</p>",
+    "license_id": "cc-by",
+    "tags": [
+      {
+        "name": "offshore"
+      },
+      {
+        "name": "scada"
+      },
+      {
+        "name": "wake-modelling"
+      }
+    ],
+    "owner_org": "unattributed",
+    "extras": [
+      {
+        "key": "access_basis",
+        "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+      },
+      {
+        "key": "access_status",
+        "value": "open"
+      },
+      {
+        "key": "authors",
+        "value": "[{\"name\":\"van Loon, Marijke\"},{\"name\":\"Ferreira, Nuria\"},{\"name\":\"Example Wake Modelling Collaboration\"}]"
+      },
+      {
+        "key": "doi",
+        "value": "10.5072/example-preprint-90000019"
+      },
+      {
+        "key": "first_seen",
+        "value": "2026-07-04T02:00:00Z"
+      },
+      {
+        "key": "identity_key",
+        "value": "10.5072/example-preprint-90000019"
+      },
+      {
+        "key": "identity_kind",
+        "value": "doi"
+      },
+      {
+        "key": "iea_task",
+        "value": "[\"task-31\"]"
+      },
+      {
+        "key": "last_seen",
+        "value": "2026-08-24T03:11:07Z"
+      },
+      {
+        "key": "license_mapped",
+        "value": "true"
+      },
+      {
+        "key": "license_raw",
+        "value": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "key": "lifecycle_state",
+        "value": "active"
+      },
+      {
+        "key": "merged_into",
+        "value": "10.5072/example-not-catalogued-90000099"
+      },
+      {
+        "key": "provenance",
+        "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      },
+      {
+        "key": "published_at",
+        "value": "[]"
+      },
+      {
+        "key": "published_date",
+        "value": "2023"
+      },
+      {
+        "key": "publisher",
+        "value": "Copernicus GmbH"
+      },
+      {
+        "key": "resource_kind",
+        "value": "publication"
+      },
+      {
+        "key": "resource_type",
+        "value": "journal-article"
+      },
+      {
+        "key": "source_id",
+        "value": "10.5072/example-preprint-90000019"
+      },
+      {
+        "key": "source_key",
+        "value": "2024-08-19T11:04:22Z"
+      },
+      {
+        "key": "source_system",
+        "value": "crossref"
+      },
+      {
+        "key": "source_systems",
+        "value": "[\"crossref\",\"ieawind\"]"
+      },
+      {
+        "key": "source_url",
+        "value": "https://doi.org/10.5072/example-preprint-90000019"
+      },
+      {
+        "key": "source_urls",
+        "value": "[\"https://doi.org/10.5072/example-preprint-90000019\"]"
+      },
+      {
+        "key": "suppressed",
+        "value": "true"
+      },
+      {
+        "key": "withdrawn",
+        "value": "false"
+      }
+    ],
+    "resources": [],
+    "groups": [
+      {
+        "name": "task-31"
+      }
+    ],
+    "state": "active",
+    "private": false,
+    "url": "https://doi.org/10.5072/example-preprint-90000019"
+  }
+}

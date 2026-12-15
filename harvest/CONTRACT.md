@@ -1602,11 +1602,18 @@ Per-record rendering notes:
 
 * `extras.provenance` → an **origin** for every value the page shows
   (`site/src/components/Origin.astro`, #60): the authority that stated it, or
-  "derived", "AI-inferred" (violet) or "curator". Each section names the
-  origin most of its values share beside its heading, and a value names its
-  own only where it differs (`sectionOrigin`). Opened, a note gives the read
+  "derived", "AI-inferred" (violet) or "curator". The title's origin stands
+  once beside it, as the header's, and the authors and the values below
+  inherit it where theirs is the same; "What it is" names its own beside its
+  heading only where most of it shares another, as does each section
+  (`headerOrigin`, `underHeader`, `sectionOrigin`). A value names its own only
+  where it differs from the nearest one above it. Opened, a note gives the read
   date or what a derived value was worked out from, where to see it and where
-  to correct it. `site/src/lib/origin.ts` lists the fields (`ORIGIN_FIELDS`).
+  to correct it. A mapped licence's note quotes `license_raw` only when the
+  system that stated the shown licence stated that wording. A software type's
+  note gives the research-software rule's reason (a DOI, a Task, an IEA Wind
+  route, a research repository), never the title. `site/src/lib/origin.ts`
+  lists the fields (`ORIGIN_FIELDS`).
 * `extras.claims` → "Why it's here": one Task chip per Task, each followed by
   its claims as links worded beside the chip ("In its Zenodo community"), then
   the other grounds (#10). Claims with `basis: none` stand in Technical
@@ -1614,11 +1621,27 @@ Per-record rendering notes:
 * Correction links go where a fix sticks (`reportIssueUrl`,
   `site/src/lib/record.ts`): a value a system stated → the repository's
   record of the work (the Zenodo deposit, the GitHub repository's issues, the
-  OSTI record, else the DOI's landing page); a listing → the community or Task
-  page; what the catalogue derived or a model inferred → the catalogue's
-  issue form (`.github/ISSUE_TEMPLATE/classification.yml`).
+  OSTI record, else the DOI's landing page); a listing (a claim whose route is
+  `community:`, `org:`, `task-page:` or `topic:`) → the community, organisation
+  or Task page at its `url`; what the catalogue derived or a model inferred →
+  the catalogue's issue form (`.github/ISSUE_TEMPLATE/classification.yml`). A
+  Task whose claims several systems made has a correction link for each.
 * Internals (identity key, source id and key, the systems harvested from, the
-  event history) sit in one collapsed "Technical details" at the page's end.
+  event history) sit under a "Technical details" heading at the page's end,
+  behind one closed disclosure.
+* `resources` → "Files", under "Published at": each resource that is a file of
+  the work's own. One whose URL a `published_at` host already links, or that is
+  the DOI resolver (`harvest/published.py` `RESOLVERS`) for the record's own
+  DOI, is left out, and with none left there is no "Files" heading.
+* `inclusion_basis: none` → the out-of-scope banner: the term, linked to the
+  Not included page under that reason, the `inclusion_evidence` once, and a
+  link to the rule on About; such a record has no "Why it's here" section. A
+  curator's suppression → the banner headed by its term, linked likewise, with
+  the curator's `suppressed_reason`. A merged-away record whose `merged_into`
+  names no record here still has its "Listed as" row: "Not listed", tagged
+  with the merged-record term (fixture `r-19`).
+* A `cites` or `cited-by` claim naming a DOI a record here holds links to that
+  record's page, and its DOI is not repeated under "Related".
 * `extras.lifecycle_state == "withdrawn"` → the withdrawal banner,
   `role="status"`, at the top of `<main>`. **Keep the page and the URL.**
 * `extras.curator_notes` → rendered *beside* the value it annotates, with the
@@ -1660,8 +1683,10 @@ Per-record rendering notes:
   record listed instead). The same search island filters it on its own facets, `reason` and
   `route`. Its yield table counts, per route, the records found, listed and not
   listed; a record several routes found counts under each, and the last row
-  counts every record once, which is the catalogue's own total. Each unlisted
-  record's page links to it. Fixture `r-16`.
+  counts every record once, which is the catalogue's own total. Its intro names
+  only the reasons its records have, and each card labels its reason
+  "Reason". Each unlisted record's page links to it. Fixture `r-16`. The
+  sitemap, like the listing, holds the listed records only (`catalogue()`).
 * `/dev/components` is `noindex`.
 
 ---

@@ -9,13 +9,16 @@
  * opens and closes from the keyboard, a screen reader announces it expanded or
  * collapsed, and no script is needed. Opened, it shows inline under the value,
  * covering nothing, what the label does not say (when it was read, what it was
- * worked out from) and at most two links: where to see the value and where to
- * correct it. A label with nothing more to say is plain text, not a control.
- * Print shows every note open.
+ * worked out from) and its links: where to see the value and where to correct
+ * it, once for each authority that made it. A label with nothing more to say
+ * is plain text, not a control. Print shows every note open. A label naming
+ * several authorities wraps between them, never inside a name.
  *
- * A section states the origin most of its values share once, under its heading
- * (`section`); a value with that origin is `inherited` and shows no label of
- * its own, but keeps the gutter, so the values below a heading line up.
+ * A section states the origin most of its values share once, beside its
+ * heading (`section`; the record's header is one, beside the title); a value
+ * with that origin is `inherited` and shows no label of its own, but keeps the
+ * gutter, so the values below a heading line up. Where it stands says what it
+ * covers, so it reads "Origin:" like any other.
  *
  * Violet is reserved for machine inference (ADR-0039 §4): only an AI-inferred
  * label wears it. Consumers position an Origin; they never restyle it.
@@ -34,12 +37,13 @@ interface Props {
 const { origin, section = false, inherited = false } = Astro.props;
 // Every href here is built from upstream strings; the allow-list applies (site-01).
 const see = origin?.see && safeHref(origin.see.href) ? { ...origin.see, href: safeHref(origin.see.href) } : undefined;
-const correct =
-  origin?.correct && safeHref(origin.correct.href) && origin.correct.href !== origin.see?.href
-    ? { ...origin.correct, href: safeHref(origin.correct.href) }
-    : undefined;
-const links = [see, correct].filter((link): link is { href: string; label: string } => Boolean(link));
-const prefix = section ? 'Origin of the values below, unless one names its own: ' : 'Origin: ';
+const corrections = [origin?.correct ?? []]
+  .flat()
+  .filter((link) => safeHref(link.href) && link.href !== origin?.see?.href)
+  .map((link) => ({ ...link, href: safeHref(link.href) as string }));
+const links = [see, ...corrections].filter((link): link is { href: string; label: string } => Boolean(link));
+// One name per authority, each kept whole; the mark stays with the last.
+const names = origin?.label.split(', ') ?? [];
 ---
 
 {!origin && !inherited ? <slot /> : !origin ? (
@@ -47,16 +51,18 @@ const prefix = section ? 'Origin of the values below, unless one names its own: 
   <div class="origin__value"><slot /></div>
 </div>
 ) : (
-<div class="origin" data-origin={origin.kind}>
+<div class="origin" data-origin={origin.kind} data-origin-scope={section ? 'section' : undefined}>
   <div class="origin__value"><slot /></div>
   {origin.sentence || links.length ? (
     <details class="origin__note">
       <summary class="origin__label">
-        <span class="visually-hidden">{prefix}</span>{origin.label}<span
-          class="icon origin__mark"
-          aria-hidden="true"
-          data-icon="▸"
-        ></span>
+        <span class="visually-hidden">Origin: </span>{names.map((name, index) => (
+          <span class="origin__name">{name}{index < names.length - 1 ? ',' : <span
+            class="icon origin__mark"
+            aria-hidden="true"
+            data-icon="▸"
+          ></span>}</span>
+        ))}
       </summary>
       <p class="origin__body">
         {origin.sentence}
@@ -70,7 +76,9 @@ const prefix = section ? 'Origin of the values below, unless one names its own: 
       </p>
     </details>
   ) : (
-    <span class="origin__label"><span class="visually-hidden">{prefix}</span>{origin.label}</span>
+    <span class="origin__label"><span class="visually-hidden">Origin: </span>{names.map((name, index) => (
+      <span class="origin__name">{name}{index < names.length - 1 && ','}</span>
+    ))}</span>
   )}
 </div>
 )}
@@ -83,8 +91,9 @@ const prefix = section ? 'Origin of the values below, unless one names its own: 
 
   .origin__label {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-1);
+    column-gap: var(--space-1);
     min-height: var(--space-6);
     color: var(--text-secondary);
     font-size: var(--font-size-caption);
@@ -107,8 +116,13 @@ const prefix = section ? 'Origin of the values below, unless one names its own: 
     color: var(--badge-provenance-llm);
   }
 
+  .origin__name {
+    white-space: nowrap;
+  }
+
   .origin__mark {
     display: inline-block;
+    margin-inline-start: var(--space-1);
     transition: transform var(--duration-fast) var(--easing-standard);
   }
 
@@ -125,7 +139,6 @@ const prefix = section ? 'Origin of the values below, unless one names its own: 
 
   .origin__link {
     margin-inline-start: var(--space-2);
-    white-space: nowrap;
   }
 
   /* Wide: the label stands in a right-hand gutter, level with the value's
@@ -133,14 +146,14 @@ const prefix = section ? 'Origin of the values below, unless one names its own: 
      their measure. The body still opens in the flow, under the value. */
   @media (min-width: 34rem) {
     .origin {
-      padding-inline-end: calc(var(--space-16) + var(--space-12));
+      padding-inline-end: calc(var(--space-16) + var(--space-16));
     }
 
     .origin__label {
       position: absolute;
       inset-block-start: 0;
       inset-inline-end: 0;
-      width: calc(var(--space-16) + var(--space-8));
+      width: calc(var(--space-16) + var(--space-12));
       justify-content: flex-end;
       text-align: end;
     }

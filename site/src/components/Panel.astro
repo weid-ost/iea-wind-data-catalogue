@@ -13,6 +13,8 @@ interface Props {
   icon?: string;
   role?: string;
   heading?: string;
+  /** The heading as a link: a defined term, to the page that lists its kind. */
+  headingHref?: string;
   headingLevel?: 'h2' | 'h3' | 'p';
   class?: string;
   'aria-live'?: string;
@@ -22,6 +24,7 @@ const {
   icon,
   role,
   heading,
+  headingHref,
   headingLevel = 'p',
   class: className,
   ...rest
@@ -37,7 +40,7 @@ const Heading = headingLevel;
 >
   {icon && <span class="icon panel__icon" aria-hidden="true" data-icon={icon}></span>}
   <div class="panel__body">
-    {heading && <Heading class="panel__heading">{heading}</Heading>}
+    {heading && <Heading class="panel__heading">{headingHref ? <a href={headingHref}>{heading}</a> : heading}</Heading>}
     <slot />
   </div>
 </div>

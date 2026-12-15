@@ -17,7 +17,7 @@
  * it keep working, and the suppression is reversed by a later annotation.
  */
 import Panel from './Panel.astro';
-import { termDefinition, termLabel } from '../lib/vocabulary';
+import { termLabel } from '../lib/vocabulary';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -27,18 +27,17 @@ interface Props {
 const { reason } = Astro.props;
 ---
 
-<Panel tone="warning" icon="⊖" role="status" heading={termLabel('suppressed-record')} headingLevel="p">
+{/* The heading is the term, linked to every record a curator removed; the body
+    is the curator's reason. The term's definition is on About (ux-08). */}
+<Panel
+  tone="warning"
+  icon="⊖"
+  role="status"
+  heading={termLabel('suppressed-record')}
+  headingHref={withBase('/not-included/?reason=suppressed-record')}
+  headingLevel="p"
+>
   <p>
-    A curator <a href={withBase('/not-included/?reason=suppressed-record')}>removed
-    this record from the catalogue's listings</a>.
-    {reason ? (
-      <> <strong>Reason:</strong> {reason}</>
-    ) : (
-      <> No reason was recorded.</>
-    )}
-  </p>
-  <p>
-    This page is kept, and this URL keeps resolving, so any citation already
-    made to it still works. {termDefinition('suppressed-record')}
+    {reason ? <><strong>Reason:</strong> {reason}</> : <>No reason was recorded.</>}
   </p>
 </Panel>

@@ -36,20 +36,27 @@ import {
   sourceLabel,
   sourceSystemsOf,
   availabilityOf,
+  bareDoi,
+  claimsOf,
+  filesOf,
   type CkanPackage,
 } from '../lib/record';
 import {
+  citedDoi,
   curatorOrigin,
+  headerOrigin,
   mergeOrigin,
   notCountedRow,
   originOf,
   publishedAtOrigin,
   readDatesOf,
+  sameOrigin,
   sectionOrigin,
+  underHeader,
   whyRows,
   type OriginField,
 } from '../lib/origin';
-import { mergedSources, mergedTarget, type EventLine } from '../lib/catalogue';
+import { mergedSources, mergedTarget, pageOfDoi, type EventLine } from '../lib/catalogue';
 import { deadLinksFor, readLinkCheck, type DeadLink } from '../lib/state';
 import { organization, organizationTitle } from '../lib/registers';
 import { filterHref, withBase } from '../lib/url';
@@ -102,10 +109,15 @@ const mergedIn = await mergedSources(pkg);
 const outOfScope = isOutOfScope(pkg);
 // The other side of a merge stands in a row of its own, by its DOI.
 const otherSide = [target, ...mergedIn].map((entry) => (entry && extra(entry.pkg, 'doi')) || '');
+// A citation that earns the record its place stands under "Why it's here",
+// so not under Related as well (ux-07).
+const cited = new Set(claimsOf(pkg).map(citedDoi).filter(Boolean));
 // The retraction has its own flag. Compared by value: each accessor parses the
 // extra afresh, so the same relation is never the same object twice.
 const related = otherRelatedIdentifiersOf(pkg, otherSide).filter(
-  (r) => !(retraction && r.relation === retraction.relation && r.identifier === retraction.identifier)
+  (r) =>
+    !(retraction && r.relation === retraction.relation && r.identifier === retraction.identifier) &&
+    !cited.has(bareDoi(r.identifier))
 );
 // Curator links and source resources are both strings somebody else chose, and
 // escaping an `href` does not disarm `javascript:`. The harvest filters them on
@@ -117,7 +129,9 @@ const mergeLinks = new Set([
   ...mergedIn.map((entry) => `Also catalogued as ${extra(entry.pkg, 'identity_key')}`),
 ]);
 const links = safeLinks(localLinksOf(pkg)).filter((link) => !mergeLinks.has(link.label ?? ''));
-const resources = safeLinks(pkg.resources ?? []);
+// Files are the work's own files: not a host "Published at" links, nor the
+// DOI's resolver (ux-05).
+const resources = safeLinks(filesOf(pkg));
 const institution = organizationTitle(pkg.owner_org);
 // The institution is *inferred* from publisher, affiliation or research
 // organisation (harvest/institutions.py) — nobody registers anything here — so
@@ -156,7 +170,9 @@ const withOrigin = (row: Row): Row => ({
 // What it is.
 const rows: Row[] = [
   // A merged-away record has no banner: its "Listed as" row carries the term,
-  // linked to every record merged away, on the Not included page (#39).
+  // linked to every record merged away, on the Not included page (#39). Where
+  // the catalogue holds no page for the record it was merged into, the row
+  // is the term alone, so the page still says it is not listed.
   ...identifierRows(pkg, {
     listedAs: target?.pkg,
     alsoCatalogued: mergedIn.map((entry) => entry.pkg),
@@ -165,6 +181,7 @@ const rows: Row[] = [
       tip: termTip('merged-record'),
       href: withBase('/not-included/?reason=merged-record'),
     },
+    mergedAway: merged,
   }),
   // One classification (#57), shown once: "Journal article (Publication)",
   // linked to everything else of its type. The record keeps both fields for
@@ -214,17 +231,25 @@ const rows: Row[] = [
 ]
   .filter((row) => row.value || row.items?.length)
   .map(withOrigin);
-// The origin most of "What it is" shares is said once, beside its heading;
-// the description and each row name their own only where it differs.
-const what = sectionOrigin([...(pkg.notes ? [{ origin: origin('notes') }] : []), ...rows]);
+// The title's origin is said once, beside it, as the header's (ux-03): the
+// authors and the values below inherit it where theirs is the same. "What it
+// is" names its own beside its heading only where most of it shares another;
+// the description and each row name theirs only where it differs.
+const titleOrigin = origin('title');
+const header = headerOrigin(titleOrigin);
+const authorsOrigin = header && sameOrigin(origin('authors'), header) ? undefined : origin('authors');
+const what = underHeader(header, [...(pkg.notes ? [{ origin: origin('notes') }] : []), ...rows]);
 const descriptionOrigin = pkg.notes ? what.rows[0].origin : undefined;
 const whatRows = (pkg.notes ? what.rows.slice(1) : what.rows) as Row[];
+const whatInherits = Boolean(what.origin || header);
 
 // Why it's here (ADR-0043 §3 as amended): each Task with the claims behind it,
 // as links to where each was made (#10), then the other grounds.
-const why = sectionOrigin(whyRows(pkg));
-// A record written before claims (#59) says why in one sentence.
-const whySentence = why.rows.length ? undefined : inclusionEvidenceOf(pkg);
+const why = sectionOrigin(whyRows(pkg, await pageOfDoi()));
+// A record written before claims (#59) says why in one sentence. An
+// out-of-scope record's banner is its why: the section would repeat it (ux-02).
+const whySentence = why.rows.length || outOfScope ? undefined : inclusionEvidenceOf(pkg);
+const showWhy = why.rows.length > 0 || Boolean(whySentence);
 const notCounted = notCountedRow(pkg);
 
 // Where it is published (#61): each host that holds the work or a copy, the
@@ -265,12 +290,12 @@ const technical: Row[] = [
 
   <LinkRotNote links={dead} checkedAt={deadCheckedAt} headingLevel={headingLevel === 'h1' ? 'h2' : 'h3'} />
 
-  <Origin origin={origin('title')}>
+  <Origin origin={titleOrigin} section={Boolean(header)}>
     <Heading class="record__title">{pkg.title}</Heading>
   </Origin>
 
   {authors.length > 0 && (
-    <Origin origin={origin('authors')}>
+    <Origin origin={authorsOrigin} inherited={Boolean(header)}>
       <p class="record__authors">
         {authors.map((author, index) => (
           <>
@@ -319,11 +344,11 @@ const technical: Row[] = [
         links — but through the allow-list, not raw. The adapters sanitise on the
         way in; this is the boundary refusing to depend on that (site-02). */}
     {pkg.notes && (
-      <Origin origin={descriptionOrigin} inherited={Boolean(what.origin)}>
+      <Origin origin={descriptionOrigin} inherited={whatInherits}>
         <div class="record__notes prose" set:html={safeHtml(pkg.notes)} />
       </Origin>
     )}
-    <MetadataList rows={whatRows} notes={notes} noteOrigin={curatorOrigin(pkg)} inheritOrigin={Boolean(what.origin)} />
+    <MetadataList rows={whatRows} notes={notes} noteOrigin={curatorOrigin(pkg)} inheritOrigin={whatInherits} />
     {notes
       .filter((note) => !note.field)
       .map((note) => (
@@ -336,12 +361,14 @@ const technical: Row[] = [
       ))}
   </section>
 
-  <section aria-labelledby={`${uid}-why-heading`}>
-    <Origin origin={why.origin} section>
-      <h2 id={`${uid}-why-heading`}>Why it's here</h2>
-    </Origin>
-    {why.rows.length > 0 ? <MetadataList rows={why.rows} inheritOrigin={Boolean(why.origin)} /> : <p>{whySentence}</p>}
-  </section>
+  {showWhy && (
+    <section aria-labelledby={`${uid}-why-heading`}>
+      <Origin origin={why.origin} section>
+        <h2 id={`${uid}-why-heading`}>Why it's here</h2>
+      </Origin>
+      {why.rows.length > 0 ? <MetadataList rows={why.rows} inheritOrigin={Boolean(why.origin)} /> : <p>{whySentence}</p>}
+    </section>
+  )}
 
   <section aria-labelledby={`${uid}-where-heading`}>
     <h2 id={`${uid}-where-heading`}>Where it is</h2>
@@ -403,19 +430,25 @@ const technical: Row[] = [
 
   <CitationBlock pkg={pkg} />
 
-  <details class="record__technical">
-    <summary class="record__technical-summary">
-      <h2 id={`${uid}-technical-heading`}>Technical details</h2>
-    </summary>
-    <MetadataList rows={technical} />
-    <EventHistory
-      events={events}
-      id={`${uid}-history`}
-      firstSeen={extra(pkg, 'first_seen')}
-      lastSeen={extra(pkg, 'last_seen')}
-      headingLevel="h3"
-    />
-  </details>
+  {/* The catalogue's own bookkeeping: its heading in the outline, where a
+      screen reader's heading list reaches it, and the rows behind one
+      disclosure, closed until asked for (ux-04). */}
+  <section aria-labelledby={`${uid}-technical-heading`}>
+    <h2 id={`${uid}-technical-heading`}>Technical details</h2>
+    <details class="record__technical">
+      <summary class="record__technical-summary">
+        Identity, sources and history<span class="icon record__technical-icon" aria-hidden="true" data-icon="▸"></span>
+      </summary>
+      <MetadataList rows={technical} />
+      <EventHistory
+        events={events}
+        id={`${uid}-history`}
+        firstSeen={extra(pkg, 'first_seen')}
+        lastSeen={extra(pkg, 'last_seen')}
+        headingLevel="h3"
+      />
+    </details>
+  </section>
 </article>
 
 <style>
@@ -432,8 +465,12 @@ const technical: Row[] = [
     max-width: var(--font-measure-prose);
   }
 
+  /* A name stays on one line where it fits, and wraps within itself where it
+     is longer than the line (a laboratory's full name), never widening the
+     page (WCAG 1.4.10). */
   .record__author {
-    white-space: nowrap;
+    display: inline-block;
+    max-width: 100%;
   }
 
   .record__orcid {
@@ -449,23 +486,36 @@ const technical: Row[] = [
     margin-block-start: var(--space-3);
   }
 
+  /* A description may hold a bare URL longer than a phone's line. */
   .record__notes {
+    overflow-wrap: anywhere;
     margin-block-start: var(--space-3);
     margin-block-end: var(--space-4);
   }
 
+  /* A file's name is often one long word: it wraps rather than widen the page. */
   .record__files,
   .record__links {
     margin: var(--space-3) 0 0;
     padding: 0 0 0 var(--space-4);
+    overflow-wrap: anywhere;
   }
 
-  /* The catalogue's own bookkeeping: closed until asked for, its heading the
-     control, with the site's disclosure glyph turning over when open. */
+  /* The catalogue's own bookkeeping: closed until asked for. The control reads
+     like every in-place action on the site — a facet's "Show all", a long
+     list's fold: text in the link colour, the glyph after it, an aria-hidden
+     span as Origin's is, turning over when open, at the --space-6 target
+     height (WCAG 2.2). */
+  .record__technical {
+    margin-block-start: var(--space-2);
+  }
+
   .record__technical-summary {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-2);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--space-6);
+    color: var(--text-link);
     list-style: none;
     cursor: pointer;
   }
@@ -474,18 +524,18 @@ const technical: Row[] = [
     display: none;
   }
 
-  .record__technical-summary::after {
-    content: '▸';
-    color: var(--text-secondary);
+  .record__technical-summary:hover {
+    color: var(--action-hover);
+    text-decoration: underline;
+  }
+
+  .record__technical-icon {
+    display: inline-block;
     transition: transform var(--duration-fast) var(--easing-standard);
   }
 
-  .record__technical[open] > .record__technical-summary::after {
+  .record__technical[open] .record__technical-icon {
     transform: rotate(90deg);
-  }
-
-  .record__technical-summary h2 {
-    margin: 0;
   }
 
   .record__technical > :global(* + *) {
