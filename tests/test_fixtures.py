@@ -21,7 +21,7 @@ from harvest.ckan_compat import validate_package
 from harvest.models import FieldProvenance, SourceNamespace
 
 FIXTURES = config.fixtures_dir()
-SOURCE_DIRS = ("zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh",
+SOURCE_DIRS = ("zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh", "arxiv",
                "cross-cutting", "rendering")
 
 

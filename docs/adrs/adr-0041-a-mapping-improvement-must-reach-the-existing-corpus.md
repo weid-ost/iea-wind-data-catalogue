@@ -58,6 +58,44 @@ tags: [harvest, adapters, change-detection, backfill]
 > licence says so, and names the licence. On the committed events, listed
 > records with no access stated went from 106 of 398 to 69. Fixture `x-40`.
 
+> **Amended 2026-12-15 (#65): a repository that serves the work's files states
+> it open.** This names and refines rung 1 above. Access is decided case by
+> case, from whether the repository holding the work actually serves its
+> files, and the harvesters find that out; the catalogue never assumes a whole
+> repository is open. Three listed arXiv papers read "Not stated" because
+> nothing the catalogue asked said whether their files were available:
+> DataCite registers arXiv's DOIs and its record names the licence and the
+> landing page, never a file. So arXiv, which holds them, now describes every
+> arXiv DOI the catalogue holds (the describe step, #53; `harvest/adapters/arxiv.py`,
+> 50 ids a request, one request every 3 s as arXiv's API terms ask), and the
+> PDF its entry links becomes the record's resource.
+>
+> **The rule.** Where a repository's own record of the work lists the work's
+> files, each with a link (Zenodo's files, OSTI's full text, arXiv's PDF:
+> `harvest.access.SERVES_FILES`), the work reads `open`, stated by that
+> repository (`api`), and `extras.access_basis` names the file: "Stated by
+> arXiv, the repository that holds the work, which serves its full text as a
+> PDF." A repository that serves no file of the work states nothing by it, and
+> the next rung decides: a withdrawn arXiv paper, whose current version's PDF
+> arXiv's API still links but no longer serves (arXiv marks the version's
+> comment "Withdrawn"), and a journal article OSTI indexes without a copy,
+> whose `metadata-only` the OSTI adapter writes from the missing full-text link
+> and which said, wrongly, that the files were available nowhere. A
+> restriction, an embargo or a closed deposit a repository states stands over
+> its files, and Zenodo's `access_right` and the Wind Data Hub's access level
+> are statements of their own. The rule reads only what a repository's payload
+> already holds, so no adapter asks anything new for it but arXiv: DataCite's
+> `contentUrl` is a registry's, and is held by no record; DTU Data's files reach
+> the catalogue only through DataCite; the Wind Data Hub's one resource is the
+> dataset's page.
+>
+> No mapping version moved: the adapters already kept the files, and the rule
+> is applied when a record is materialised. On the committed events, listed
+> records with no access stated went from 73 of 371 to 74 (the OSTI record of
+> an IET conference paper no longer reads "Metadata only", and nothing else
+> states its access); a harvest of arXiv takes the three arXiv papers to "Open".
+> Fixtures `arx-01`, `arx-02`.
+
 **Accepted, then amended (above).**
 
 > **Amended 2026-12-15 (#53): the Zenodo backfill (§3) is generalised into the
@@ -148,6 +186,11 @@ catalogue must not get wrong, and a CC-BY licence on the metadata is not a
 statement about the files. *(Relitigated 2026-12-15 (#55): the repository's
 statement still comes first, but an open licence stated for the work is now
 evidence of open access, and the record names it as the basis. See Status.)*
+*(Amended 2026-12-15 (#65): "a repository that serves the work's files states
+it open". The repository's statement is now read from its files where its own
+record lists them, so Zenodo states access by its files as well as by
+`access_right`, and arXiv is asked as Zenodo is. A repository that serves no
+file states nothing. See Status.)*
 
 **"Unknown" keeps its name.** It would have been easy to relabel it "Access not
 stated" and sound more precise. This is a prototype, other gaps in the same area
@@ -211,6 +254,7 @@ merges belong to the reconciler — [[adr-0042-the-concept-doi-is-the-record]].
 
 `harvest/access.py` (access, strongest evidence first, #55);
 `harvest/adapters/zenodo.py` (`MAPPING_VERSION`, `describes`);
-`harvest/describe.py` (the describe step, since #53);
+`harvest/describe.py` (the describe step, since #53); `harvest/adapters/arxiv.py`
+(arXiv's files, #65);
 `harvest/adapters/base.py` (`Adapter.events_dir`); fixtures `zen-13`, `x-37`;
 [GitHub issue #3](https://github.com/weid-ost/iea-wind-data-catalogue/issues).

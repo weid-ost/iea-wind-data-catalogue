@@ -263,7 +263,7 @@
       "extras": [
         {
           "key": "access_basis",
-          "value": "Stated by OSTI, the repository that holds the work."
+          "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
         },
         {
           "key": "access_status",
@@ -372,7 +372,12 @@
       "notes": "",
       "owner_org": "nrel",
       "private": false,
-      "resources": [],
+      "resources": [
+        {
+          "name": "Full text at OSTI",
+          "url": "https://www.osti.gov/servlets/purl/1854723"
+        }
+      ],
       "state": "active",
       "tags": [],
       "title": "Validation of a Nacelle-Mounted Lidar for Power Performance Testing",
@@ -535,7 +540,7 @@
       "extras": [
         {
           "key": "access_basis",
-          "value": "Stated by OSTI, the repository that holds the work."
+          "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
         },
         {
           "key": "access_status",
@@ -656,7 +661,12 @@
       "notes": "",
       "owner_org": "nrel",
       "private": false,
-      "resources": [],
+      "resources": [
+        {
+          "name": "Full text at OSTI",
+          "url": "https://www.osti.gov/servlets/purl/1854723"
+        }
+      ],
       "state": "active",
       "tags": [],
       "title": "Validation of a Nacelle-Mounted Lidar for Power Performance Testing",

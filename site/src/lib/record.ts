@@ -340,6 +340,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   crossref: 'Crossref',
   github: 'GitHub',
   osti: 'OSTI',
+  arxiv: 'arXiv',
   wdh: 'Wind Data Hub',
   ieawind: 'iea-wind.org',
 };
@@ -428,6 +429,7 @@ function matchesSystem(url: string, system: string): boolean {
     zenodo: /zenodo\.org/,
     github: /github\.com/,
     osti: /osti\.gov/,
+    arxiv: /arxiv\.org/,
     wdh: /(wdh|a2e)\.energy\.gov/,
     ieawind: /iea-wind\.org/,
     crossref: /doi\.org|crossref/,

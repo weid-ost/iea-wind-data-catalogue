@@ -223,7 +223,7 @@ Verbatim in content; mapped only in field *names*.
 | `license_raw` | `str` | exactly what the source said |
 | `license_id` | `str` | mapped through `harvest.licenses.map_license` |
 | `resource_kind` | `str` | `dataset` `publication` `software` `report` `model` `other`. The **coarse** facet, fixed by the CKAN promotion contract |
-| `access_status` | `str` | `open` `restricted` `embargoed` `registration-required` `metadata-only` `unknown`. Stated only by a repository that holds the work (Zenodo, OSTI, the Wind Data Hub); the record's access is derived from every block (§4.6) |
+| `access_status` | `str` | `open` `restricted` `embargoed` `registration-required` `metadata-only` `unknown`. Stated only by a repository that holds the work (Zenodo, OSTI, the Wind Data Hub; arXiv states none, its files being its statement); the record's access is derived from every block (§4.6) |
 | `embargo_date` | `str` | |
 | `container` | `str` | journal / series / community title |
 | `keywords` | `list[str]` | **set-valued**; become CKAN tags via `tagify` |
@@ -319,7 +319,7 @@ is [[correct-a-record]].
 ```jsonc
 {
   "extras": [                                   // ALL VALUES ARE STRINGS. Sorted by key.
-    { "key": "access_basis", "value": "Stated by Zenodo, the repository that holds the work." },  // why (§4.6)
+    { "key": "access_basis", "value": "Stated by Zenodo, the repository that holds the work, which serves its file “osterild-lidar-2021.csv”." },  // why (§4.6)
     { "key": "access_status", "value": "open" },                // derived, strongest evidence first (§4.6)
     { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },   // the version DOIs; the page's Version DOIs
     { "key": "authors", "value": "[{\"affiliation\":\"Technical University of Denmark\",…}]" },
@@ -482,8 +482,16 @@ Licences map through `harvest.licenses.map_license(raw) -> (license_id, mapped)`
 (`harvest/access.py`, #55; [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]]
 §3 as amended), from what each system stated, strongest evidence first:
 
-1. stated by the repository that holds the work — Zenodo, then OSTI, then the
-   Wind Data Hub (provenance `api`);
+1. stated by the repository that holds the work — Zenodo, then OSTI, then
+   arXiv, then the Wind Data Hub (provenance `api`). **A repository that serves
+   the work's files states it open** (#65): Zenodo's files, OSTI's full text
+   and arXiv's PDF, each listed with its link in the repository's own record
+   (`resources`), and the basis names them ("Stated by arXiv, the repository
+   that holds the work, which serves its full text as a PDF."). One that
+   serves no file of the work states nothing by it: a withdrawn arXiv paper,
+   or a journal article OSTI indexes without a copy, whose `metadata-only` is
+   not read. A restriction, an embargo or a closed deposit a repository states
+   stands;
 2. stated by the DOI registry — an `info:eu-repo` or COAR access term, or the
    words ("Open Access"), in DataCite's rights list (`api`);
 3. set by a curator, `local.access_status` (`curator`);
@@ -496,7 +504,7 @@ Restricted is never inferred, and a GitHub repository is never open for being
 public. `extras.access_basis` is always written beside the status: one sentence
 naming the source, and the licence where one decided it, or saying what was
 looked at. The record page shows it under the value and in the availability
-badge's tooltip. Fixture `x-40`.
+badge's tooltip. Fixtures `x-40`, `arx-01`, `arx-02`.
 
 ---
 

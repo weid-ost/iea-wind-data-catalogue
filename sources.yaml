@@ -58,6 +58,11 @@ hosts:
   # Retry-After asks, before the adapter's clean stop (gh-13) sees it.
   api.github.com:
     max_seconds_per_run: 480
+  # arXiv's API terms ask for no more than one request every 3 seconds
+  # (info.arxiv.org/help/api/tou.html). The arxiv adapter asks about up to 50
+  # ids a request, so the catalogue's few arXiv DOIs take one or two (#65).
+  export.arxiv.org:
+    min_request_interval_seconds: 3.0
 
 sources:
 
@@ -276,6 +281,29 @@ sources:
     retired_routes:
       - 'query:"IEA Wind"'
       - 'query:"IEA Wind Task"'
+
+  # -------------------------------------------------------------------------
+  # arXiv holds the arXiv works DataCite registers (10.48550/arXiv.<id>), and
+  # only it says whether it serves their files: DataCite's record names the
+  # licence and the landing page, never a file. It has no route of its own and
+  # only describes the arXiv DOIs the catalogue holds (#53, #65), so what it
+  # records is the generic `describe:doi`. Verified live 2026-12-15:
+  # export.arxiv.org/robots.txt disallows every path, and arxiv.org/api
+  # redirects there. The host exists to serve the API, which arXiv documents
+  # for programmatic use under its terms (info.arxiv.org/help/api/tou.html), so
+  # as with Zenodo's API we opt out of robots, identify ourselves and keep to
+  # the 3 s pace those terms ask (`hosts` above). Set this back to `true` and
+  # every request is skipped, and the source is reported unreachable.
+  arxiv:
+    enabled: true
+    tier: 1
+    precedence: 45
+    source_key: "the entry's <id> (the arXiv id with its version) and <updated>"
+    api: "https://export.arxiv.org/api/query"
+    respect_robots: false
+    min_request_interval_seconds: 3.0
+    # Ids asked in one request.
+    batch: 50
 
   # -------------------------------------------------------------------------
   wdh:

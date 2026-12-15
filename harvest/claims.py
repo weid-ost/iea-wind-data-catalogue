@@ -50,6 +50,7 @@ __all__ = ["named_tasks", "known_tasks", "collect", "tasks_of", "render_evidence
 
 #: How the reader knows each source system.
 SYSTEM_NAMES = {
+    "arxiv": "arXiv",
     "crossref": "Crossref",
     "datacite": "DataCite",
     "github": "GitHub",

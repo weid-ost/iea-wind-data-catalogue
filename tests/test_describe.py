@@ -301,8 +301,8 @@ class TestTheRunOrder:
         sources = config.load_sources()
         load_adapters(list(sources))
         order = run_order(sources)
-        describing = ["datacite", "crossref", "zenodo"]
-        assert order[-3:] == describing
+        describing = ["datacite", "crossref", "zenodo", "arxiv"]
+        assert order[-4:] == describing
         assert order.index("ieawind") < order.index("datacite")
         assert order.index("github") < order.index("datacite")
 

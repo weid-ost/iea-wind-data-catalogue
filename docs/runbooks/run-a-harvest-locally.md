@@ -114,8 +114,10 @@ Prints `data/state/last-run.json`. What to look at, in order:
 | `task_tables` | each Task publication table on iea-wind.org that the run read (Task 43's, today), against the catalogue: `rows_with_doi_held` of `rows_with_doi` is its figure; `held_under_another_doi`, `missing` (each with its `cause`) and `unmatched` (each with its `reason`) name every row not held under its own DOI. A shortfall in the DOI rows raises a `task_table_rows_not_held` notice (fixture `iea-18`) |
 | `validation_violations` | why `ok` is false |
 
-All seven adapters are built, so a healthy run reports `"implemented": true`
-for all seven. **One source is routinely unreachable locally, and that is
+All eight adapters are built, so a healthy run reports `"implemented": true`
+for all eight. `arxiv` has no listing: it asks arXiv's API about the arXiv DOIs
+the catalogue holds, about 50 a request at one request every 3 s, so a run
+asks it once or twice, and `--source arxiv` alone describes them (#65). **One source is routinely unreachable locally, and that is
 expected:** `wdh`, always. Its listing endpoint is behind an authentication
 wall and the adapter disables itself rather than guessing (fixture `wdh-07`).
 

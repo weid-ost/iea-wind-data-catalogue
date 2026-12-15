@@ -16,7 +16,7 @@ from harvest import config
 from harvest.ckan_compat import NAME_RE
 from harvest.events import DEFAULT_SOURCE_PRECEDENCE
 
-SEVEN = {"zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh"}
+SEVEN = {"zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh", "arxiv"}
 
 
 class TestSources:

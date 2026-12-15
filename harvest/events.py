@@ -87,6 +87,7 @@ DEFAULT_SOURCE_PRECEDENCE: dict[str, int] = {
     "crossref": 20,
     "zenodo": 30,
     "osti": 40,
+    "arxiv": 45,
     "wdh": 50,
     "github": 60,
     "ieawind": 90,

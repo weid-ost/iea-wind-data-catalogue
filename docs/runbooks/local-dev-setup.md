@@ -69,6 +69,7 @@ uv run python -m harvest sources
 `sources` prints one line per configured source. On a foundation-only checkout:
 
 ```
+arxiv      tier 1  enabled  harvest.adapters.arxiv.ArxivAdapter
 crossref   tier 1  enabled  harvest.adapters.crossref.CrossrefAdapter
 datacite   tier 1  enabled  harvest.adapters.datacite.DataCiteAdapter
 github     tier 1  enabled  harvest.adapters.github.GitHubAdapter
@@ -78,9 +79,11 @@ wdh        tier 2  enabled  harvest.adapters.wdh.WindDataHubAdapter
 zenodo     tier 1  enabled  harvest.adapters.zenodo.ZenodoAdapter
 ```
 
-Seven sources. Every one is read in full; the only cap is on what a run
+Eight sources. Every one is read in full; the only cap is on what a run
 writes, `--max-changes`, and it is not a per-source setting
-([[run-a-harvest-locally]] §2).
+([[run-a-harvest-locally]] §2). arXiv has no listing of its own: it only
+describes the arXiv DOIs the catalogue holds (#65), so on a clone with no
+events it asks nothing.
 
 Finally, confirm the gate runs:
 

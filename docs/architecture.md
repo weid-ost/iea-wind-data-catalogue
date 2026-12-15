@@ -41,6 +41,7 @@ flowchart TB
         CR["Crossref API<br/><i>tier 1</i>"]
         GH["GitHub API<br/><i>tier 1</i>"]
         OS["OSTI API<br/><i>tier 1</i>"]
+        AX["arXiv API<br/><i>tier 1, describes arXiv DOIs only</i>"]
         WD["Wind Data Hub<br/><i>tier 2</i>"]
         IW["iea-wind.org task pages + publications library<br/><i>tier 3, HTML; WordPress JSON</i>"]
     end
@@ -307,7 +308,7 @@ YAML registers, `schema/ckan-scheming.json`, the `Makefile` and
 
 | Built | Owner | The evidence it is done |
 |---|---|---|
-| the seven adapters' `harvest()` / `map()` — `zenodo`, `datacite`, `crossref`, `github`, `osti`, `ieawind`, `wdh` | tracks A–G | `uv run python -m harvest run` reports `implemented: true` for every source; each has its own `tests/test_<name>.py` and its fixture family |
+| the seven adapters' `harvest()` / `map()` — `zenodo`, `datacite`, `crossref`, `github`, `osti`, `ieawind`, `wdh` — and the eighth, `arxiv`, which only describes the arXiv DOIs the catalogue holds (#65) | tracks A–G; #65 | `uv run python -m harvest run` reports `implemented: true` for every source; each has its own `tests/test_<name>.py` and its fixture family |
 | Tier-3 extraction, committed cache, pending queue — `harvest/extract.py` | track H | `uv run python -m harvest extract` exits 0 and prints `extract: resolved N pending extraction(s)`; the committed `data/cache/` entries replay offline |
 | reconciliation, merges, link checking, `data/annotations/` replay, Task-table coverage — `harvest/dedupe.py`, `harvest/annotations.py`, `harvest/linkcheck.py`, `harvest/tasktables.py`, the `dedupe` / `linkcheck` / `annotations` verbs | track I | `uv run python -m harvest dedupe` and `linkcheck` exit 0; notices appear in `data/state/last-run.json` |
 | `site/` — Astro, the gallery, the a11y gate | track J | `make site` and `make gates` succeed |

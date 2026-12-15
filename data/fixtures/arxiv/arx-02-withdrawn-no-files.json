@@ -1,0 +1,64 @@
+{
+  "fixture_id": "arx-02-withdrawn-no-files",
+  "fixture_kind": "source_namespace",
+  "case": "A withdrawn arXiv paper: arXiv serves no full text of it, so it states nothing",
+  "note": "Captured 2026-12-15. Not an IEA Wind paper: no listed record is withdrawn, so this is the first withdrawn paper arXiv's API returned for co:withdrawn. Its current version (v2) is the withdrawal: the comment says 'Withdrawn', and arXiv answers 404 for https://arxiv.org/pdf/0910.4008v2 ('No PDF available' on the abstract page), although the API still links it. So the adapter keeps no resource, marks extra.arxiv_withdrawn, and states no access: the record's access comes from the next rung, or reads 'Not stated'. The record itself is not withdrawn: earlier versions stay on arXiv.",
+  "raw": "raw/arx-02-withdrawn-no-files.json",
+  "identity_key": "10.48550/arxiv.0910.4008",
+  "source_system": "arxiv",
+  "source_id": "10.48550/arxiv.0910.4008",
+  "source_key": "0910.4008v2|2009-11-11T09:24:00Z~m1",
+  "source": {
+    "title": "Characterising weakly almost periodic functionals on the measure algebra",
+    "notes": "This paper has been withdrawn, as it should not have been a new submission. Please instead see the latest version of arXiv:0904.0436.",
+    "doi": "10.48550/arxiv.0910.4008",
+    "url": "https://arxiv.org/abs/0910.4008",
+    "source_urls": [
+      "https://arxiv.org/abs/0910.4008"
+    ],
+    "authors": [
+      {
+        "name": "Matthew Daws"
+      }
+    ],
+    "publisher": "arXiv",
+    "published_date": "2009-10-21",
+    "version": "2",
+    "resource_kind": "publication",
+    "keywords": [],
+    "resources": [],
+    "related_identifiers": [],
+    "iea_task": [],
+    "extra": {
+      "arxiv_entry_id": "http://arxiv.org/abs/0910.4008v2",
+      "arxiv_updated": "2009-11-11T09:24:00Z",
+      "arxiv_comment": "Withdrawn",
+      "arxiv_primary_category": "math.FA",
+      "arxiv_categories": [
+        "math.FA"
+      ],
+      "arxiv_withdrawn": true
+    }
+  },
+  "provenance": {
+    "authors": {
+      "extraction_method": "api"
+    },
+    "doi": {
+      "extraction_method": "api"
+    },
+    "notes": {
+      "extraction_method": "api"
+    },
+    "published_date": {
+      "extraction_method": "api"
+    },
+    "title": {
+      "extraction_method": "api"
+    },
+    "version": {
+      "extraction_method": "api"
+    }
+  },
+  "expected_access_status": "unknown"
+}

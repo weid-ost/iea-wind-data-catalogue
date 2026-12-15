@@ -357,7 +357,7 @@ terms:
     label: Source
     definition: >-
       The system the catalogue harvested this record's metadata FROM — Zenodo,
-      DataCite, Crossref, OSTI, GitHub, iea-wind.org. It is a statement about
+      DataCite, Crossref, OSTI, arXiv, GitHub, iea-wind.org. It is a statement about
       where the description came from, not about where the artifact is
       published. A record found by reading a Task publication list on
       iea-wind.org, but deposited on Zenodo, has iea-wind.org as its source and
@@ -404,11 +404,14 @@ terms:
   - name: repository
     label: Repository
     definition: >-
-      The service that holds a work and serves its files: Zenodo, OSTI or the
-      Wind Data Hub. When it states the access conditions, that is the
-      strongest evidence of access the catalogue has, and it comes first.
-      GitHub holds code, but a repository being public there is not a statement
-      of access; its licence is.
+      The service that holds a work and serves its files: Zenodo, OSTI, arXiv
+      or the Wind Data Hub. When it states the access conditions, that is the
+      strongest evidence of access the catalogue has, and it comes first. A
+      repository that serves the work's files, with a link to each, states that
+      anyone can read it, and the record names the file; one that serves none,
+      such as arXiv for a withdrawn paper, states nothing. GitHub holds code,
+      but a repository being public there is not a statement of access; its
+      licence is.
 
   - name: doi-registry
     label: DOI registry
