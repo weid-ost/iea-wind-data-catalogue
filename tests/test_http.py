@@ -316,10 +316,13 @@ class TestTheTimeBudget:
 
     def test_the_hosts_budgets_fit_inside_the_run_s_deadline(self) -> None:
         """The deadline is the backstop, not the plan: on a slow day every host
-        the harvest asks spends its budget, and the sleeps charged to none of
+        the harvest asks spends its budget, and the waits charged to none of
         them come on top. A cold read on 2026-12-15 spent 233 s outside its
-        request time, and 429 waits can add 60 s on each of the three paced
-        hosts, so the budgets leave 7 minutes of the deadline for them."""
+        request time with Crossref paced at one request every 0.5 s; at one a
+        second, each Crossref request can wait up to 0.5 s longer, about 2
+        minutes for the 245 the last full run made. 429 waits can add 60 s on
+        each of the four hosts ``sources.yaml -> hosts`` names, so the budgets
+        leave all 10 minutes of the deadline for them."""
         from harvest import config
         from harvest.http import MAX_SECONDS_PER_HOST, MAX_SECONDS_PER_RUN
 
@@ -329,7 +332,7 @@ class TestTheTimeBudget:
         budgets = sum(float((hosts.get(h) or {}).get("max_seconds_per_run") or MAX_SECONDS_PER_HOST)
                       for h in asked)
         assert budgets == 30 * 60
-        assert budgets + 7 * 60 <= MAX_SECONDS_PER_RUN
+        assert budgets + 10 * 60 <= MAX_SECONDS_PER_RUN
 
     def test_a_host_that_has_had_its_time_is_not_asked_again(self) -> None:
         pacer, clock = paced(0.5)

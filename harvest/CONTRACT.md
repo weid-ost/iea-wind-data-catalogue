@@ -239,8 +239,10 @@ The harvest job has 50 minutes (`timeout-minutes` in
 add up to 30 minutes of request time (`api.github.com` 480 s, `www.osti.gov`
 and `export.arxiv.org` 60 s each, DataCite, Crossref, Zenodo and iea-wind.org
 300 s each), and pacing and throttle sleeps are charged to none of them: a
-cold read on 15 December 2026 spent 233 s outside its request time, and 429
-waits can add 60 s on each paced host. So the run also has a deadline: 40
+cold read on 15 December 2026 spent 233 s outside its request time, with
+Crossref paced at one request every 0.5 s (at one a second, its 245 requests
+can wait up to 2 minutes longer), and 429 waits can add 60 s on each host
+`sources.yaml -> hosts` names. So the run also has a deadline: 40
 minutes of wall-clock time from the moment the pacer is configured
 (`harvest.http.MAX_SECONDS_PER_RUN`, H8). Past it every host counts as spent:
 `PACER.spent(url)` is true and every request raises `HostBudgetSpent`, so each
