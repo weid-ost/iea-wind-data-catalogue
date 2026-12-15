@@ -51,7 +51,8 @@ class TestSources:
 
     def test_github_orgs_are_real(self) -> None:
         logins = {org["login"] for org in config.load_sources()["github"]["orgs"]}
-        assert {"IEAWindSystems", "IEA-Task-43", "IEAWindTask37"} <= logins
+        assert {"IEAWindSystems", "iea-wind-digitalisation", "IEAWindTask37"} <= logins
+        assert "IEA-Task-43" not in logins  # renamed: it answers 404 (#31)
 
     def test_crossref_anchors_on_wind_energy_science(self) -> None:
         journals = config.load_sources()["crossref"]["journals"]

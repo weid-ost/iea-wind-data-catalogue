@@ -1,0 +1,134 @@
+{
+  "fixture_id": "zen-14-subject-search",
+  "fixture_kind": "source_namespace",
+  "case": "A Zenodo deposit outside every IEA Wind community, found by the subject search the FAIR publishing recommendations make possible",
+  "note": "REAL CAPTURE, verbatim from the hit for record 24574380 in https://zenodo.org/api/records?q=metadata.subjects.subject:%22IEA%20Wind%22&size=25&sort=mostrecent&all_versions=false on 2026-12-15 (16 hits). Issue #31. The IEA Wind FAIR publishing recommendations (zenodo.org/records/23691369) ask a Task to give each deposit the keywords 'IEA Wind TCP' and 'IEA Wind Task xx'. This AWAKEN benchmark deposit does, but it sits in the wedowind community, not in any community sources.yaml lists, so the community sweep never sees it. The subject search finds it under the route subject:IEA Wind, an attribution (ADR-0043 §2). A hit is kept only if one of its own keywords names the phrase; the test strips the keywords from this payload to show a hit that does not is dropped. No iea_task: the keyword 'IEA Wind Task 57' is the depositor's claim, and wedowind is not a Task community.",
+  "raw": "raw/zen-14-subject-search.json",
+  "identity_key": "10.5281/zenodo.24574379",
+  "source_system": "zenodo",
+  "source_id": "24574380",
+  "source_key": "14@10.5281/zenodo.24574380~m4",
+  "discovered_via": [
+    "subject:IEA Wind"
+  ],
+  "source": {
+    "title": "Wind Farm Wake Benchmark Metadata (IEA Wind Task 57 AWAKEN)",
+    "notes": "<p>A ready-to-use benchmark for wind farm wake models: the observations of one diurnal cycle at the King Plains wind farm, Oklahoma, on 24 August 2023 (a nocturnal low-level jet, a stable night and an unstable afternoon) as released to the 16 participating groups of the AWAKEN benchmark of IEA Wind TCP Task 57 (JAM), over three phases of progressively richer observations: turbine SCADA at 1 min, profiling and scanning lidar wind profiles, nacelle-lidar wake scans, sonic anemometers, thermodynamic profiles and air density, with the turbine layout of King Plains and Armadillo Flats and the terrain.</p>\n<p>The observations are published as 52 netCDF files of the three phase archives of the benchmark inputs record: <a href=\"https://doi.org/10.5281/zenodo.15623845\" rel=\"nofollow noopener\">10.5281/zenodo.15623845</a> (see Related works). This record holds machine readble sidecar metadata for those files in <code>croissant.json</code> (mlcroissant 1.0). Additionally this record supplies a derived <code>awaken.derived.terrain.parquet</code> file with processed terrain data.</p>\n<p>The metdata file describes the three archives and every file used from them, each with its SHA-256, and the observation tables built from those files: every column with its type, its QUDT unit, its meaning, the netCDF variable it comes from, and for the lidar columns the IEA Wind Task 32 Wind Lidar Ontology concept. Every value is as released: variables renamed to one spelling, rows in time order, nothing averaged or converted. Inline it carries the reference tables (turbines, observation sites, participants, the 41 submission-phase records) and a source-files table: all 148 files of the archives (69 distinct), their netCDF headers, which table their values go to, and every correction applied.</p>\n<p><code>awaken.derived.terrain.parquet</code> is derived from the original record and is not present in the original dataset. It contains the USGS terrain of the inputs, clipped to the benchmark domain and coarsened to 50 m.</p>\n<p>The companion code builds each observation table from its own files on first use, fetched singly from the inputs record (9 MB for everything but the 1 s and 4 s lidar streams), checks each file against its SHA-256 here, and scores your own model against the observations with the metric definitions of the benchmark papers, on your own machine. The participants' model results are not available. Only the Participant 2 submission was reporduced using openly published setup files. </p>\n<p>Companion code:<a href=\"https://github.com/WeDoWind/IEA-Wind-Task-57-awaken_benchmark\" rel=\"nofollow noopener\"> https://github.com/WeDoWind/IEA-Wind-Task-57-awaken_benchmark</a></p>",
+    "doi": "10.5281/zenodo.24574379",
+    "url": "https://zenodo.org/records/24574380",
+    "source_urls": [
+      "https://zenodo.org/records/24574380"
+    ],
+    "authors": [
+      {
+        "name": "Marykovskiy, Yuriy",
+        "orcid": "0000-0002-6570-6966"
+      }
+    ],
+    "publisher": "Zenodo",
+    "published_date": "2026-12-01",
+    "license_raw": "cc-by-4.0",
+    "license_id": "cc-by",
+    "resource_kind": "dataset",
+    "access_status": "open",
+    "keywords": [
+      "IEA Wind TCP",
+      "IEA Wind Task 57",
+      "Wind energy",
+      "Benchmark"
+    ],
+    "resources": [
+      {
+        "url": "https://zenodo.org/records/24574380/files/awaken.derived.terrain.parquet",
+        "name": "awaken.derived.terrain.parquet",
+        "format": "parquet"
+      },
+      {
+        "url": "https://zenodo.org/records/24574380/files/croissant.json",
+        "name": "croissant.json",
+        "format": "json"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "relation": "isDerivedFrom",
+        "identifier": "10.5281/zenodo.15623845",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "isSupplementTo",
+        "identifier": "10.5194/wes-11-3107-2026",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "isSupplementTo",
+        "identifier": "10.5194/wes-11-4093-2026",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "isCompiledBy",
+        "identifier": "https://github.com/WeDoWind/IEA-Wind-Task-57-awaken_benchmark",
+        "identifier_type": "URL"
+      },
+      {
+        "relation": "isDocumentedBy",
+        "identifier": "https://awaken-benchmark.readthedocs.io/",
+        "identifier_type": "URL"
+      },
+      {
+        "relation": "references",
+        "identifier": "10.1088/1742-6596/2767/9/092034",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "references",
+        "identifier": "10.21947/AWAKEN/1914202",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "isMetadataFor",
+        "identifier": "10.5281/zenodo.15623845",
+        "identifier_type": "DOI"
+      },
+      {
+        "relation": "isSourceOf",
+        "identifier": "https://renkulab.io/p/wedowind/iea-wind-task-57-awaken-benchmark",
+        "identifier_type": "URL"
+      }
+    ],
+    "alias_dois": [
+      "10.5281/zenodo.24574380"
+    ],
+    "iea_task": [],
+    "withdrawn": false,
+    "extra": {
+      "zenodo_record_id": 24574380,
+      "zenodo_concept_recid": "24574379",
+      "zenodo_resource_type": {
+        "title": "Dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "provenance": {
+    "license_id": {
+      "extraction_method": "pattern"
+    },
+    "title": {
+      "extraction_method": "api"
+    },
+    "notes": {
+      "extraction_method": "api"
+    },
+    "doi": {
+      "extraction_method": "api"
+    },
+    "authors": {
+      "extraction_method": "api"
+    },
+    "resource_kind": {
+      "extraction_method": "api"
+    }
+  },
+  "expected_slug": "doi-10-5281-zenodo-24574379"
+}

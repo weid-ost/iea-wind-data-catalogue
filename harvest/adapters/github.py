@@ -4,12 +4,12 @@ Source
     ``https://api.github.com``. Three discovery paths, in this order:
 
     1. **Org enumeration** — ``GET /orgs/{login}/repos`` for every org in
-       ``sources.yaml`` ``github.orgs``. Checked live on 2026-12-15:
-       ``IEAWindSystems`` lists 12 public repos, ``IEA-Wind-Task-32`` 13,
-       ``IEAWindTask52`` 3 and ``IEAWindTask37`` 1. ``IEA-Task-43`` answers 404:
-       the org was renamed ``iea-wind-digitalisation`` ("IEA Wind Task 66
-       Digitalisation", 8 repos), and every run reports a configured org that
-       lists nothing.
+       ``sources.yaml`` ``github.orgs``, ten on 2026-12-15 (#31), each one's
+       profile or README naming its Task. A configured org that answers 404
+       is reported every run. ``IEA-Task-43`` did, from December 2026: it was
+       renamed ``iea-wind-digitalisation``, Task 66's org, and is configured
+       under that login with ``renamed_from`` (``gh-14``), so a repository
+       first seen under the old login keeps its Task 43 attribution.
     2. **Explicit repositories** — ``github.repos``, fetched by path. This is
        the path that follows GitHub's rename/transfer 301 redirect, and it is
        also where code living in an individual's account goes (``gh-08``).
@@ -598,6 +598,22 @@ class GitHubAdapter(Adapter):
         except Exception as exc:
             raise SourceUnreachable(f"unparseable response from {url}: {exc}") from exc
 
+    def _former_org_tasks(self) -> dict[str, list[str]]:
+        """``{former login (lower case): its Tasks}``, from each org's ``renamed_from``.
+
+        A repository first seen under an org's former login carries that
+        login's Tasks as well as the org's own (#31): ``IEA-Task-43`` became
+        ``iea-wind-digitalisation``, Task 66's org, and what the catalogue
+        found there as Task 43's stays Task 43's. A source block is replaced
+        wholesale by each scrape, so without this the next read would drop it.
+        """
+        tasks: dict[str, list[str]] = {}
+        for org in self.config.get("orgs") or []:
+            former = org.get("renamed_from") if isinstance(org, dict) else None
+            if isinstance(former, dict) and former.get("login"):
+                tasks[str(former["login"]).lower()] = [str(t) for t in former.get("iea_task") or []]
+        return tasks
+
     # -- discovery ---------------------------------------------------------
 
     def _pages(self, first: str, route: str, search: bool) -> Iterator[dict]:
@@ -854,7 +870,6 @@ class GitHubAdapter(Adapter):
             return None
         envelope["latest_release"] = self._request(f"{api}/repos/{full_name}/releases/latest")
         envelope["_resolved"] = self._resolve_badge(envelope, full_name)
-        envelope["_resolved"]["iea_task"] = list(candidate.tasks)
 
         # gh-07: the first-seen path owns the identity for this repo id.
         repo_id = repository.get("id")
@@ -864,6 +879,9 @@ class GitHubAdapter(Adapter):
                 "github repository %s was renamed from %s; keeping the original identity",
                 full_name, source_id,
             )
+        envelope["_resolved"]["iea_task"] = sorted(
+            {*candidate.tasks, *self._former_org_tasks().get(source_id.split("/", 1)[0].lower(), [])}
+        )
 
         return RawObservation(
             source_system=self.source_name,

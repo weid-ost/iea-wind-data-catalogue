@@ -1,8 +1,20 @@
 """Zenodo adapter — **owner: Track A (zenodo)**.
 
 Source
-    Zenodo's REST API at ``https://zenodo.org/api/records``, filtered by the
-    IEA Wind communities listed under ``sources.yaml -> sources.zenodo.communities``.
+    Zenodo's REST API at ``https://zenodo.org/api/records``, read two ways,
+    every page of each (#28):
+
+    1. the IEA Wind communities listed under ``sources.yaml ->
+       sources.zenodo.communities`` (route ``community:<slug>``);
+    2. a search of the subjects field for each phrase under ``subjects``
+       (route ``subject:<phrase>``, #31). The IEA Wind FAIR publishing
+       recommendations (``zenodo.org/records/23691369``) ask a Task to give its
+       deposits the keywords "IEA Wind TCP" and "IEA Wind Task xx", and a
+       deposit outside every Task community is found this way. A hit is kept
+       only if one of its own keywords names the phrase
+       (:func:`names_subject`), so the route is a filter (ADR-0043 §2).
+
+    A record two listings give is yielded once, under the first route.
     Public metadata needs no authentication.
 
 Source key (ADR-0026) — **VERIFIED LIVE 2026-08-31**
@@ -75,12 +87,13 @@ from __future__ import annotations
 import logging
 import re
 from pathlib import Path
-from typing import Any, Iterable, Iterator
+from typing import Any, Callable, Generator, Iterable, Iterator
 from urllib.parse import quote
 
 from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
 from harvest.describe import ZENODO_DOI, describe
+from harvest.adapters.crossref import title_pattern
 from harvest.doi import normalise_doi
 from harvest.http import HarvestClient
 from harvest.identity import canonical_doi, identity_key
@@ -95,7 +108,10 @@ from harvest.models import (
 )
 from harvest.sanitize import sanitize_html
 
-__all__ = ["ZenodoAdapter", "ZENODO_API", "resource_kind_for", "access_status_for", "tasks_for_community"]
+__all__ = [
+    "ZenodoAdapter", "ZENODO_API", "resource_kind_for", "access_status_for",
+    "tasks_for_community", "names_subject",
+]
 
 log = logging.getLogger(__name__)
 
@@ -245,6 +261,21 @@ def tasks_for_community(
                 canonical,
             )
     return kept
+
+
+def names_subject(hit: dict[str, Any], pattern: re.Pattern[str]) -> bool:
+    """Does one of the record's own keywords or subjects name the phrase?
+
+    The filter on a subject search (ADR-0043 §2): Zenodo matches the phrase
+    within any subject, so this is the record's metadata saying so itself.
+    """
+    metadata = hit.get("metadata") if isinstance(hit.get("metadata"), dict) else {}
+    terms = [str(word) for word in metadata.get("keywords") or []]
+    for subject in metadata.get("subjects") or []:
+        term = subject.get("subject") or subject.get("term") if isinstance(subject, dict) else subject
+        if term:
+            terms.append(str(term))
+    return any(pattern.search(term) for term in terms)
 
 
 def _file_format(entry: dict[str, Any]) -> str | None:
@@ -487,15 +518,29 @@ class ZenodoAdapter(Adapter):
             + (f"&page={page}" if page > 1 else "")
         )
 
-    def harvest(self) -> Iterable[RawObservation]:
-        """Yield every record the configured communities list, then describe the rest (#53).
+    def subjects(self) -> list[str]:
+        """The subject phrases ``sources.yaml`` asks Zenodo about, in order."""
+        return [str(s).strip() for s in self.config.get("subjects") or [] if str(s).strip()]
 
-        Only the latest version of each concept is listed (``all_versions=false``)
-        — that is the record whose metadata the concept identity displays.
-        A community that cannot be fetched is logged and skipped; the source is
-        only reported unreachable when **no** community could be read at all,
-        so one dead community never costs the others. Each page that failed is
-        in :attr:`unread`, so the run report says the source was read in part.
+    def _subject_url(self, subject: str, size: int, page: int = 1) -> str:
+        """A search of the subjects (keywords) field only, never the full text."""
+        query = quote(f'metadata.subjects.subject:"{subject}"', safe="")
+        return (
+            f"{self.api}?q={query}&size={size}&sort=mostrecent&all_versions=false"
+            + (f"&page={page}" if page > 1 else "")
+        )
+
+    def harvest(self) -> Iterable[RawObservation]:
+        """Yield every record the communities and subject searches list, then describe the rest (#53).
+
+        Communities first, then the subject searches (``subject:<phrase>``),
+        each read to its last page (#28). Only the latest version of each
+        concept is listed (``all_versions=false``): that is the record whose
+        metadata the concept identity displays. A listing that cannot be
+        fetched is logged and skipped; the source is only reported unreachable
+        when **no** listing could be read at all, so one dead community never
+        costs the others. Each page that failed is in :attr:`unread`, so the
+        run report says the source was read in part.
         """
         client = self._ensure_client()
         seen_ids: set[str] = set()
@@ -503,51 +548,86 @@ class ZenodoAdapter(Adapter):
 
         for community in self.communities():
             slug = str(community.get("slug") or "").strip()
-            if not slug:
-                continue
-            # Every page, every run (#28): a community lists 25 records a page,
-            # and the Task 43 community alone held 55 in December 2026.
-            listed: set[str] = set()
-            for page in range(1, MAX_PAGES + 1):
-                url = self._listing_url(slug, MAX_PAGE_SIZE, page)
-                result = client.get(url)
-                if not result.ok:
-                    self.unread.append(
-                        f"community:{slug} page {page}: {result.error or f'HTTP {result.status_code}'}"
-                    )
-                    log.warning("zenodo community %s unreachable: %s", slug, self.unread[-1])
-                    break
-                if not result.text:
-                    reached = True
-                    break
-                try:
-                    found = result.json()["hits"]
-                    hits = found["hits"]
-                except (ValueError, KeyError, TypeError) as exc:
-                    self.unread.append(f"community:{slug} page {page}: unexpected response shape ({exc})")
-                    log.warning("zenodo community %s returned an unreadable body: %s", slug, exc)
-                    break
-                reached = True
-                ids = {str(hit.get("id")) for hit in hits if isinstance(hit, dict)}
-                yield from self._observations(hits, seen_ids, f"community:{slug}")
-                total = found.get("total") if isinstance(found, dict) else None
-                if (
-                    len(hits) < MAX_PAGE_SIZE
-                    or ids <= listed  # a page this community already listed: stop, never loop
-                    or (isinstance(total, int) and page * MAX_PAGE_SIZE >= total)
-                ):
-                    break
-                listed |= ids
+            if slug:
+                reached = (yield from self._read_listing(
+                    f"community:{slug}", lambda page, s=slug: self._listing_url(s, MAX_PAGE_SIZE, page),
+                    client, seen_ids,
+                )) or reached
+
+        # The keywords the IEA Wind FAIR publishing recommendations ask Tasks
+        # to give a deposit (zenodo.org/records/23691369). Zenodo's subject
+        # search matches the phrase within a keyword, so each hit is checked
+        # against the phrase as well, and only one whose own keywords name it
+        # is kept: the route is a filter, not a ranking (ADR-0043 §2, #28).
+        for subject in self.subjects():
+            pattern = title_pattern(subject)
+            reached = (yield from self._read_listing(
+                f"subject:{subject}", lambda page, s=subject: self._subject_url(s, MAX_PAGE_SIZE, page),
+                client, seen_ids, keep=lambda hit, p=pattern: names_subject(hit, p),
+            )) or reached
 
         if not reached:
             raise SourceUnreachable(
-                "; ".join(self.unread) or "no Zenodo community listing could be fetched"
+                "; ".join(self.unread) or "no Zenodo listing could be fetched"
             )
         # #53: every Zenodo DOI the catalogue holds that the communities did not
         # list this run (fixture zen-13).
         yield from describe(self, self.describes, self._read,
                             lambda doi: f"{self.api}/{ZENODO_DOI.match(doi).group(1)}",
                             self._record)
+
+    def _read_listing(
+        self,
+        route: str,
+        url_of_page: Callable[[int], str],
+        client: HarvestClient,
+        seen_ids: set[str],
+        keep: Callable[[dict[str, Any]], bool] | None = None,
+    ) -> Generator[RawObservation, None, bool]:
+        """Every page of one listing, 25 records a page; returns whether any page was read.
+
+        Ends at a short page, at the stated total, or at a page of records the
+        listing already gave, so a server that ignores the page number cannot
+        loop the run. ``keep``, when given, is the filter a hit must pass.
+        """
+        reached = False
+        listed: set[str] = set()
+        for page in range(1, MAX_PAGES + 1):
+            result = client.get(url_of_page(page))
+            if not result.ok:
+                self.unread.append(
+                    f"{route} page {page}: {result.error or f'HTTP {result.status_code}'}"
+                )
+                log.warning("zenodo %s unreachable: %s", route, self.unread[-1])
+                break
+            if not result.text:
+                reached = True
+                break
+            try:
+                found = result.json()["hits"]
+                hits = found["hits"]
+            except (ValueError, KeyError, TypeError) as exc:
+                self.unread.append(f"{route} page {page}: unexpected response shape ({exc})")
+                log.warning("zenodo %s returned an unreadable body: %s", route, exc)
+                break
+            reached = True
+            ids = {str(hit.get("id")) for hit in hits if isinstance(hit, dict)}
+            kept = hits if keep is None else [
+                hit for hit in hits if isinstance(hit, dict) and keep(hit)
+            ]
+            if len(kept) < len(hits):
+                log.info("zenodo %s page %d: %d of %d hits do not name it in their keywords",
+                         route, page, len(hits) - len(kept), len(hits))
+            yield from self._observations(kept, seen_ids, route)
+            total = found.get("total") if isinstance(found, dict) else None
+            if (
+                len(hits) < MAX_PAGE_SIZE
+                or ids <= listed  # a page this listing already gave: stop, never loop
+                or (isinstance(total, int) and page * MAX_PAGE_SIZE >= total)
+            ):
+                break
+            listed |= ids
+        return reached
 
     # -- the describe step (#53) -------------------------------------------
     @staticmethod
