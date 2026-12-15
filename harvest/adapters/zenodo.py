@@ -78,7 +78,6 @@ from pathlib import Path
 from typing import Any, Iterable, Iterator
 from urllib.parse import quote
 
-from harvest import DEFAULT_MAX_RECORDS
 from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
 from harvest.doi import normalise_doi
@@ -486,8 +485,8 @@ class ZenodoAdapter(Adapter):
             f"&size={size}&sort=mostrecent&all_versions=false"
         )
 
-    def harvest(self, max_records: int = DEFAULT_MAX_RECORDS) -> Iterable[RawObservation]:
-        """Yield at most ``max_records`` records across the configured communities.
+    def harvest(self) -> Iterable[RawObservation]:
+        """Yield every record the configured communities list, then the backfill.
 
         Only the latest version of each concept is listed (``all_versions=false``)
         — that is the record whose metadata the concept identity displays.
@@ -499,15 +498,12 @@ class ZenodoAdapter(Adapter):
         seen_ids: set[str] = set()
         failures: list[str] = []
         reached = False
-        yielded = 0
 
         for community in self.communities():
-            if yielded >= max_records:
-                break
             slug = str(community.get("slug") or "").strip()
             if not slug:
                 continue
-            url = self._listing_url(slug, min(max_records, MAX_PAGE_SIZE))
+            url = self._listing_url(slug, MAX_PAGE_SIZE)
             result = client.get(url)
             if not result.ok:
                 failures.append(f"{slug}: {result.error or f'HTTP {result.status_code}'}")
@@ -523,11 +519,7 @@ class ZenodoAdapter(Adapter):
                 log.warning("zenodo community %s returned an unreadable body: %s", slug, exc)
                 continue
             reached = True
-            for observation in self._observations(hits, seen_ids, f"community:{slug}"):
-                yield observation
-                yielded += 1
-                if yielded >= max_records:
-                    break
+            yield from self._observations(hits, seen_ids, f"community:{slug}")
 
         # `events_dir is None` means nobody told this adapter what the catalogue
         # holds (a map() unit test, a fixture replay), so there is nothing to
@@ -537,13 +529,7 @@ class ZenodoAdapter(Adapter):
             and self.events_dir is not None
             and self.config.get("backfill_dois", True) is not False
         ):
-            for observation in self._backfill_observations(
-                seen_ids, max_records - yielded, self.events_dir
-            ):
-                yield observation
-                yielded += 1
-                if yielded >= max_records:
-                    break
+            yield from self._backfill_observations(seen_ids, self.events_dir)
 
         if not reached:
             raise SourceUnreachable(
@@ -588,7 +574,7 @@ class ZenodoAdapter(Adapter):
         return pending
 
     def _backfill_observations(
-        self, seen_ids: set[str], budget: int, events_dir: Path | None = None
+        self, seen_ids: set[str], events_dir: Path | None = None
     ) -> Iterator[RawObservation]:
         """Fetch known-but-unscraped Zenodo records, one request each.
 
@@ -599,10 +585,8 @@ class ZenodoAdapter(Adapter):
         DOI onto its concept is a merge, and merges belong to the reconciler,
         which now joins on ``IsVersionOf`` and records its evidence.
         """
-        if budget <= 0:
-            return
         client = self._ensure_client()
-        for identity, record_id in self.zenodo_dois_to_backfill(events_dir)[:budget]:
+        for identity, record_id in self.zenodo_dois_to_backfill(events_dir):
             if record_id in seen_ids:
                 continue
             result = client.get(f"{self.api}/{quote(record_id)}")

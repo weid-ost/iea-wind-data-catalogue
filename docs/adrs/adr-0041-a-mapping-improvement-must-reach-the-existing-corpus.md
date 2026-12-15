@@ -137,6 +137,12 @@ merges belong to the reconciler — [[adr-0042-the-concept-doi-is-the-record]].
 - The backfill shares `max_records` with the community sweep, so under the CI
   record cap it drains slowly. It drains, and it is idempotent, so this is a
   schedule question rather than a correctness one.
+  *(Amended 2026-12-15: it did not drain. The cap counted records read, the
+  community sweep spent all of it every week, and the backfill's budget was
+  zero. The cap now counts records written (`max_changes`, CONTRACT §1), the
+  backfill reads its whole queue every run, and a bump's re-writes are spread
+  over weekly runs at 50 per source, or written in one dispatch with a larger
+  `max_changes`.)*
 
 ## Source
 

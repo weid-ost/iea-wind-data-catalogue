@@ -12,14 +12,13 @@ Source
        the path that follows GitHub's rename/transfer 301 redirect, and it is
        also where code living in an individual's account goes (``gh-08``).
     3. **Topic search** — ``GET /search/repositories?q=topic:...`` for every
-       topic in ``github.topics``. Reached only when 1 and 2 have not already
-       filled the run's ``max_records``, which they usually do; it
-       exists so the discovery surface is real rather than aspirational, and
-       it is exercised offline in ``tests/test_github.py``.
+       topic in ``github.topics``, read after 1 and 2 on every run. It is
+       exercised offline in ``tests/test_github.py``.
 
-    Unauthenticated the core API allows 60 requests/hour, which is enough at
-    the five-record cap. ``$GITHUB_TOKEN`` (the Actions token, already present
-    in the workflow) raises that to 5,000 and is used when set. A rate-limit
+    Unauthenticated the core API allows 60 requests/hour, which is not enough
+    for a full read: every repository costs four requests. ``$GITHUB_TOKEN``
+    (the Actions token, already present in the workflow) raises the limit well
+    above that and is used when set. A rate-limit
     403/429 is **not** a crash: it raises :class:`SourceUnreachable` and the
     source disables itself for the run.
 
@@ -107,7 +106,6 @@ import re
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
-from harvest import DEFAULT_MAX_RECORDS
 from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
 from harvest.doi import DoiDropLog, extract_dois, normalise_doi, resolve_or_drop
@@ -433,9 +431,8 @@ class GitHubAdapter(Adapter):
     def _candidate_paths(self) -> Iterator[tuple[str, list[str], list[str]]]:
         """``("owner/repo", [iea tasks], [discovery route])``.
 
-        From orgs, then explicit repos, then topics. Yields lazily so a run at
-        the five-record cap never issues the search requests, and deduplicates
-        by path so a repo reachable two ways is harvested once.
+        From orgs, then explicit repos, then topics. Deduplicates by path so a
+        repo reachable two ways is harvested once.
 
         **The route matters here more than anywhere else in the harvest**
         (ADR-0043). An IEA Wind GitHub organisation is an attribution: whatever
@@ -492,12 +489,11 @@ class GitHubAdapter(Adapter):
 
     # -- the two contract methods -----------------------------------------
 
-    def harvest(self, max_records: int = DEFAULT_MAX_RECORDS) -> Iterable[RawObservation]:
+    def harvest(self) -> Iterable[RawObservation]:
         api = self._api()
         exclude_forks = bool(self.config.get("exclude_forks", True))
         min_content = int(self.config.get("min_content_bytes", 2048) or 0)
         known_paths = known_repository_paths(self._events_directory)
-        yielded = 0
 
         for path, tasks, routes in self._candidate_paths():
             # /repos/{owner}/{repo} follows the rename/transfer 301 (gh-07).
@@ -538,7 +534,6 @@ class GitHubAdapter(Adapter):
                     full_name, source_id,
                 )
 
-            yielded += 1
             yield RawObservation(
                 source_system=self.source_name,
                 source_id=source_id,
@@ -547,8 +542,6 @@ class GitHubAdapter(Adapter):
                 payload=envelope,
                 discovered_via=routes,
             )
-            if yielded >= max_records:
-                return
 
     def _resolve_badge(self, envelope: dict[str, Any], context: str) -> dict[str, Any]:
         """Resolve the README's Zenodo badge, concept DOI first (gh-02, gh-03).

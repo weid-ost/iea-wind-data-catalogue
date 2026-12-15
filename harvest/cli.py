@@ -1,6 +1,6 @@
 """``python -m harvest`` — run, materialize, validate, extract, report.
 
-    uv run python -m harvest run [--source X] [--max-records N]
+    uv run python -m harvest run [--source X] [--max-changes N]
     uv run python -m harvest materialize
     uv run python -m harvest validate
     uv run python -m harvest annotations [--dry-run]
@@ -29,7 +29,7 @@ import logging
 import sys
 from pathlib import Path
 
-from harvest import DEFAULT_MAX_RECORDS, __version__, config
+from harvest import DEFAULT_MAX_CHANGES, __version__, config
 from harvest.adapters.base import (
     ADAPTERS,
     SourceConfig,
@@ -61,8 +61,9 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--source", action="append", default=None,
                      help="limit to one source (repeatable); default: all enabled")
     run.add_argument(
-        "--max-records", type=int, default=DEFAULT_MAX_RECORDS, dest="max_records",
-        help=f"max records per source (default {DEFAULT_MAX_RECORDS})",
+        "--max-changes", type=int, default=DEFAULT_MAX_CHANGES, dest="max_changes",
+        help=("most new or changed records one source may write in this run "
+              f"(default {DEFAULT_MAX_CHANGES}); every source is still read in full"),
     )
     run.add_argument("--dry-run", action="store_true",
                      help="harvest and report, but append no events")
@@ -131,7 +132,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     live cron committing beside it is the one failure nobody would notice.
     """
     root: Path | None = args.root
-    report = RunReport(max_records=args.max_records)
+    report = RunReport(max_changes=args.max_changes)
     from harvest import events as event_log
 
     event_log.reset_log_problems()
@@ -176,7 +177,7 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
         adapter = adapter_class(config=source_config)
         result = run_adapter(
             adapter,
-            max_records=args.max_records,
+            max_changes=args.max_changes,
             events_dir=config.events_dir(root),
             dry_run=args.dry_run,
         )
@@ -222,7 +223,7 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
     if args.linkcheck:
         from harvest.linkcheck import check_records, write_link_report
 
-        link_report = check_records(root=root, limit=args.max_records)
+        link_report = check_records(root=root)
         write_link_report(link_report, root=root)
         report.add_notices(link_report.as_notices())
         log.info("%s", link_report.summary())

@@ -42,7 +42,7 @@ then they live here.
 |---|---|
 | Date | 2026-09-01 → 02 (observation time in events) |
 | Command | `python -m harvest run --max-records 100` |
-| Per-source cap | 100 (the prototype default was 5; the cap has since become the single `--max-records` knob, default 50) |
+| Per-source cap | 100 (the prototype default was 5; the cap has since become the single `--max-records` knob, default 50, and in December 2026 `--max-changes`, which caps writes instead of reads) |
 | Records after | **291** (was 30) |
 | Events appended | 291 |
 | Validation | **0 violations** (CKAN-compat gate clean) |

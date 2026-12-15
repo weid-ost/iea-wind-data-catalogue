@@ -47,8 +47,8 @@ on:
     - cron: "17 4 * * 1"
   workflow_dispatch:
     inputs:
-      max_records:
-        description: "Max records per source for this run. Blank = the harvester's default (50)."
+      max_changes:
+        description: "Most new or changed records one source may write in this run. Blank = the harvester's default (50). Every source is read in full either way; raise this to write a backlog in one go."
         required: false
         default: ""
       source:
@@ -131,7 +131,7 @@ jobs:
         env:
           # Inputs are read through the environment, never interpolated into the
           # shell, so a dispatch input cannot become a command.
-          INPUT_MAX_RECORDS: ${{ inputs.max_records }}
+          INPUT_MAX_CHANGES: ${{ inputs.max_changes }}
           INPUT_SOURCE: ${{ inputs.source }}
           # ADR-0030 / ADR-0035 (as amended): Claude's Messages API over plain
           # httpx, no vendor SDK. The credential is minted per run from this
@@ -146,14 +146,14 @@ jobs:
         run: |
           set -euo pipefail
 
-          max_records="${INPUT_MAX_RECORDS:-}"
-          case "$max_records" in
+          max_changes="${INPUT_MAX_CHANGES:-}"
+          case "$max_changes" in
             '') ;;  # no override: the harvester's default applies
-            *[!0-9]*) echo "::error::max_records must be a non-negative integer, got '$max_records'"; exit 2 ;;
+            *[!0-9]*) echo "::error::max_changes must be a non-negative integer, got '$max_changes'"; exit 2 ;;
           esac
 
           args=(run)
-          if [ -n "$max_records" ]; then args+=(--max-records "$max_records"); fi
+          if [ -n "$max_changes" ]; then args+=(--max-changes "$max_changes"); fi
 
           source_name="${INPUT_SOURCE:-}"
           if [ -n "$source_name" ]; then
@@ -163,7 +163,7 @@ jobs:
             args+=(--source "$source_name")
           fi
 
-          echo "::notice::harvest run ${max_records:+--max-records $max_records} ${source_name:+--source $source_name}"
+          echo "::notice::harvest run ${max_changes:+--max-changes $max_changes} ${source_name:+--source $source_name}"
 
           # Exit 0 = the run completed and the CKAN gate passed.
           # Exit 1 = validate-ckan-compat FAILED. That is the ONE thing allowed

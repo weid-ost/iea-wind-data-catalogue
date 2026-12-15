@@ -204,6 +204,54 @@ class TestEveryPageFixture:
 
 
 # ---------------------------------------------------------------------------
+# iea-16 — every configured page is read, however many DOIs come first (F6)
+# ---------------------------------------------------------------------------
+
+
+class TestEveryConfiguredPageIsRead:
+    fixture = load("iea-16-every-page-is-read")
+
+    def adapter(self) -> tuple[IeaWindAdapter, PageServer, list[str]]:
+        last = self.fixture["last_task_page"]
+        server = PageServer({
+            self.fixture["page_url"]: html(self.fixture),
+            last["url"]: (FIXTURES / last["raw"]).read_text(encoding="utf-8"),
+        })
+        dois = self.fixture["expected_dois"] + last["expected_dois"]
+        adapter = adapter_for(
+            server,
+            Resolver(crossref={doi: {"message": {"DOI": doi, "title": ["ok"]}} for doi in dois}),
+            task_pages=[
+                {"iea_task": self.fixture["iea_task"], "url": self.fixture["page_url"]},
+                {"iea_task": last["iea_task"], "url": last["url"]},
+            ],
+        )
+        return adapter, server, dois
+
+    def test_the_page_after_sixty_dois_is_still_read(self) -> None:
+        assert len(self.fixture["expected_dois"]) > 50, "more than the old cap on reads"
+        adapter, server, dois = self.adapter()
+
+        observations = list(adapter.harvest())
+
+        assert self.fixture["last_task_page"]["url"] in server.requested
+        assert [o.source_id for o in observations] == dois
+
+    def test_the_cap_defers_writes_and_the_next_run_catches_up(
+        self, events_dir: Path
+    ) -> None:
+        """x-26 end to end: fifty written, eleven deferred, then the eleven."""
+        first = run_adapter(self.adapter()[0], max_changes=50, events_dir=events_dir)
+        second = run_adapter(self.adapter()[0], max_changes=50, events_dir=events_dir)
+
+        assert (first.seen, first.changed, first.deferred) == (61, 50, 11)
+        assert (second.seen, second.skipped_unchanged, second.changed, second.deferred) == (
+            61, 50, 11, 0
+        )
+        assert len(list(events_dir.glob("*.jsonl"))) == 61
+
+
+# ---------------------------------------------------------------------------
 # iea-15 — a followed link that serves a document is a gap, not a crash (F7)
 # ---------------------------------------------------------------------------
 
@@ -236,7 +284,7 @@ class TestALinkedDocumentIsNeverParsed:
             follow_publication_links=True,
         )
 
-        observations = list(adapter.harvest(max_records=5))
+        observations = list(adapter.harvest())
 
         assert document["url"] not in server.requested, "a document link is never followed"
         assert nxt["url"] in server.requested, "the crawl reached the page after Task 49"
@@ -368,7 +416,7 @@ class TestTheDoiSweep:
             task_pages=[{"iea_task": fixture["iea_task"], "url": url}],
         )
 
-        observations = list(adapter.harvest(max_records=5))
+        observations = list(adapter.harvest())
 
         assert [o.source_id for o in observations] == [good]
         assert [drop["doi"] for drop in adapter.drop_log.as_notices()] == [bad]
@@ -383,7 +431,7 @@ class TestTheDoiSweep:
             Resolver(),  # nothing resolves at all
             task_pages=[{"iea_task": fixture["iea_task"], "url": url}],
         )
-        assert list(adapter.harvest(max_records=5)) == []
+        assert list(adapter.harvest()) == []
         assert len(adapter.drop_log) == 2, "both DOIs dropped, both logged"
 
 
@@ -435,7 +483,7 @@ class TestIea06MultiTask:
             ],
         )
 
-        observations = list(adapter.harvest(max_records=5))
+        observations = list(adapter.harvest())
 
         assert len(observations) == 1, "one DOI on two pages is ONE record"
         assert observations[0].payload["iea_task"] == ["task-43", "task-49"]
@@ -472,7 +520,7 @@ class TestIea07TitleSearch:
             task_pages=[{"iea_task": self.fixture["iea_task"], "url": url}],
         )
 
-        observations = list(adapter.harvest(max_records=5))
+        observations = list(adapter.harvest())
 
         assert [o.source_id for o in observations] == [accepted_doi]
         assert observations[0].payload["identifier_source"] == "crossref-title-search"
@@ -493,7 +541,7 @@ class TestIea07TitleSearch:
             task_pages=[{"iea_task": self.fixture["iea_task"], "url": url}],
         )
 
-        assert list(adapter.harvest(max_records=5)) == []
+        assert list(adapter.harvest()) == []
         assert {n["type"] for n in adapter.notices} == {"unresolved_citation"}
 
     def test_a_search_result_is_still_put_through_resolve_or_drop(self) -> None:
@@ -505,7 +553,7 @@ class TestIea07TitleSearch:
             resolver,
             task_pages=[{"iea_task": self.fixture["iea_task"], "url": url}],
         )
-        assert list(adapter.harvest(max_records=5)) == []
+        assert list(adapter.harvest()) == []
         assert [drop["doi"] for drop in adapter.drop_log.as_notices()] == [doi]
 
 
@@ -565,7 +613,7 @@ class TestIea09NotARecord:
             Resolver(crossref={d: {"message": {"DOI": d}} for d in fixture["dois_present_on_page"]}),
             task_pages=[{"iea_task": fixture["iea_task"], "url": url}],
         )
-        assert list(adapter.harvest(max_records=5)) == [], (
+        assert list(adapter.harvest()) == [], (
             "a news post never becomes a record, however many DOIs it quotes"
         )
         assert [n["type"] for n in adapter.notices] == ["page_not_record_bearing"]
@@ -816,7 +864,7 @@ class TestIea11PdfOnly:
             PageServer({url: html(fixture)}),
             task_pages=[{"iea_task": fixture["iea_task"], "url": url}],
         )
-        assert list(adapter.harvest(max_records=5)) == []
+        assert list(adapter.harvest()) == []
         gaps = [n for n in adapter.notices if n["type"] == "coverage_gap_pdf_only"]
         assert len(gaps) == 1
         assert sorted(gaps[0]["pdfs"]) == sorted(fixture["expected_gap_pdfs"])
@@ -841,7 +889,7 @@ class TestIea12DeadPage:
                 {"iea_task": live["iea_task"], "url": live_url},
             ],
         )
-        observations = list(adapter.harvest(max_records=5))
+        observations = list(adapter.harvest())
         assert [o.source_id for o in observations] == [good]
         assert [n["type"] for n in adapter.notices][0] == "page_unreachable"
 
@@ -854,7 +902,7 @@ class TestIea12DeadPage:
             ],
         )
         with pytest.raises(SourceUnreachable) as caught:
-            list(adapter.harvest(max_records=5))
+            list(adapter.harvest())
         assert "none of the 2 configured" in str(caught.value)
 
     def test_existing_records_are_untouched_by_a_dead_page(
@@ -868,7 +916,7 @@ class TestIea12DeadPage:
             PageServer({}),
             task_pages=[{"iea_task": "task-65", "url": self.fixture["page_url"]}],
         )
-        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
 
         assert result.reachable is False and result.changed == 0
         assert list(events_dir.glob("*.jsonl")) == []
@@ -877,7 +925,7 @@ class TestIea12DeadPage:
     def test_no_task_pages_configured_is_also_unreachable(self) -> None:
         adapter = adapter_for(PageServer({}), task_pages=[])
         with pytest.raises(SourceUnreachable):
-            list(adapter.harvest(max_records=5))
+            list(adapter.harvest())
 
 
 # ---------------------------------------------------------------------------
@@ -894,7 +942,8 @@ class TestTheContract:
         assert IeaWindAdapter.tier == 3
         assert "content hash" in IeaWindAdapter.source_key_semantics
 
-    def test_the_five_record_cap_is_honoured(self) -> None:
+    def test_every_doi_on_the_page_is_yielded(self) -> None:
+        """No cap on reads (x-26, iea-16): all thirty, not the first five."""
         fixture = load("iea-01-canonical")
         url = fixture["page_url"]
         page_html = (FIXTURES / "raw" / "iea-01-canonical.html").read_text(encoding="utf-8")
@@ -905,7 +954,7 @@ class TestTheContract:
             Resolver(datacite={doi: {"data": {"attributes": {}}} for doi in dois}),
             task_pages=[{"iea_task": "task-43", "url": url}],
         )
-        assert len(list(adapter.harvest(max_records=5))) == 5, "the limit is five"
+        assert [o.source_id for o in adapter.harvest()] == dois
 
     def test_map_is_pure(self) -> None:
         """No network, no clock, no filesystem: the same input, twice, identically."""
@@ -942,7 +991,7 @@ class TestTheContract:
                 Resolver(crossref={good: {"message": {"DOI": good, "title": ["ok"]}}}),
                 task_pages=[{"iea_task": fixture["iea_task"], "url": url}],
             )
-            return run_adapter(adapter, max_records=5, events_dir=events_dir)
+            return run_adapter(adapter, max_changes=5, events_dir=events_dir)
 
         first = once()
         assert first.changed == 1 and first.skipped_unchanged == 0

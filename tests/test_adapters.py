@@ -1,4 +1,4 @@
-"""The adapter contract — the 5-record cap, change detection, degradation (wdh-07)."""
+"""The adapter contract — the change cap (x-26), change detection, degradation (wdh-07)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import Iterable
 
 import pytest
 
-from harvest import DEFAULT_MAX_RECORDS
+from harvest import DEFAULT_MAX_CHANGES
 from harvest.adapters.base import (
     ADAPTERS,
     Adapter,
@@ -36,17 +36,16 @@ class FakeAdapter(Adapter):
     tier = 1
     source_key_semantics = "record revision"
 
-    def __init__(self, records=None, fail=None, yield_extra=0, **kwargs):  # noqa: ANN003
+    def __init__(self, records=None, fail=None, **kwargs):  # noqa: ANN003
         super().__init__(**kwargs)
         self.records = records or []
         self.fail = fail
-        self.yield_extra = yield_extra
         self.closed = False
 
-    def harvest(self, max_records: int = DEFAULT_MAX_RECORDS) -> Iterable[RawObservation]:
+    def harvest(self) -> Iterable[RawObservation]:
         if self.fail:
             raise self.fail
-        for index, record in enumerate(self.records[: max_records + self.yield_extra]):
+        for record in self.records:
             yield RawObservation(
                 source_system="fake",
                 source_id=record["id"],
@@ -112,39 +111,77 @@ class TestRegistry:
         for name in stub_sources():
             adapter = get_adapter(name)(config=SourceConfig(name=name))
             with pytest.raises(NotImplementedError, match="owner: Track"):
-                list(adapter.harvest(max_records=1))
+                list(adapter.harvest())
 
     def test_registry_is_keyed_by_source_name(self) -> None:
         for name, adapter_class in ADAPTERS.items():
             assert adapter_class.source_name == name
 
 
-class TestTheRecordCap:
-    def test_default_max_records_is_fifty(self) -> None:
-        assert DEFAULT_MAX_RECORDS == 50
+class TestTheChangeCap:
+    """x-26: the cap limits what a run writes, never what it reads.
 
-    def test_max_records_is_honoured(self, events_dir: Path) -> None:
-        result = run_adapter(FakeAdapter(records(20)), max_records=5, events_dir=events_dir)
-        assert result.seen == 5
+    The old cap counted observations *read*, before change detection, so the
+    same first rows of every listing used it up every week and nothing past
+    them was ever seen again. A cap on writes needs no memory of where a run
+    stopped: what one run writes is unchanged for the next, which therefore
+    starts on what was deferred.
+    """
 
-    def test_max_records_is_enforced_even_if_an_adapter_ignores_it(
-        self, events_dir: Path
-    ) -> None:
-        adapter = FakeAdapter(records(20), yield_extra=10)
-        assert run_adapter(adapter, max_records=5, events_dir=events_dir).seen == 5
+    def test_default_max_changes_is_fifty(self) -> None:
+        assert DEFAULT_MAX_CHANGES == 50
+
+    def test_every_record_is_read_whatever_the_cap(self, events_dir: Path) -> None:
+        result = run_adapter(FakeAdapter(records(20)), max_changes=5, events_dir=events_dir)
+        assert (result.seen, result.changed, result.deferred) == (20, 5, 15)
+        assert len(read_events("10.5281/zenodo.4", events_dir)) == 1
+        assert read_events("10.5281/zenodo.5", events_dir) == []
+
+    def test_unchanged_records_do_not_count_against_the_cap(self, events_dir: Path) -> None:
+        run_adapter(FakeAdapter(records(3)), max_changes=5, events_dir=events_dir)
+        result = run_adapter(FakeAdapter(records(10)), max_changes=5, events_dir=events_dir)
+        assert (result.seen, result.skipped_unchanged, result.changed, result.deferred) == (
+            10, 3, 5, 2
+        )
+
+    def test_what_one_run_defers_the_next_run_writes(self, events_dir: Path) -> None:
+        tallies = [
+            run_adapter(FakeAdapter(records(12)), max_changes=5, events_dir=events_dir)
+            for _ in range(4)
+        ]
+        assert [(r.skipped_unchanged, r.changed, r.deferred) for r in tallies] == [
+            (0, 5, 7), (5, 5, 2), (10, 2, 0), (12, 0, 0)
+        ]
+        assert all(len(read_events(f"10.5281/zenodo.{n}", events_dir)) == 1 for n in range(12))
+
+    def test_a_cap_of_zero_reads_everything_and_writes_nothing(self, events_dir: Path) -> None:
+        result = run_adapter(FakeAdapter(records(4)), max_changes=0, events_dir=events_dir)
+        assert (result.seen, result.changed, result.deferred) == (4, 0, 4)
+        assert read_events("10.5281/zenodo.0", events_dir) == []
+
+    def test_a_dry_run_honours_the_cap_too(self, events_dir: Path) -> None:
+        result = run_adapter(FakeAdapter(records(8)), max_changes=5, events_dir=events_dir,
+                             dry_run=True)
+        assert (result.changed, result.deferred) == (5, 3)
+        assert read_events("10.5281/zenodo.0", events_dir) == []
+
+    def test_the_run_report_carries_the_deferred_count(self, events_dir: Path) -> None:
+        result = run_adapter(FakeAdapter(records(7)), max_changes=5, events_dir=events_dir)
+        assert result.as_dict()["deferred"] == 2
 
     def test_sources_yaml_does_not_carry_a_cap(self) -> None:
-        """One knob: ``--max-records`` (CI passes it). Nothing per-source."""
+        """One knob: ``--max-changes`` (CI passes it). Nothing per-source."""
         from harvest import config
 
         for name, mapping in config.load_sources().items():
-            assert "max_records" not in mapping, name
-            assert "max_records" not in SourceConfig.from_mapping(name, mapping).options
+            for knob in ("max_records", "max_changes"):
+                assert knob not in mapping, name
+                assert knob not in SourceConfig.from_mapping(name, mapping).options
 
 
 class TestChangeDetection:
     def test_first_run_writes_one_event_per_record(self, events_dir: Path) -> None:
-        result = run_adapter(FakeAdapter(records(3)), max_records=5, events_dir=events_dir)
+        result = run_adapter(FakeAdapter(records(3)), max_changes=5, events_dir=events_dir)
         assert (result.seen, result.changed, result.skipped_unchanged) == (3, 3, 0)
         assert len(read_events("10.5281/zenodo.0", events_dir)) == 1
 
@@ -152,20 +189,20 @@ class TestChangeDetection:
         self, events_dir: Path
     ) -> None:
         """ADR-0026: unchanged means NO event, not an empty one."""
-        run_adapter(FakeAdapter(records(3)), max_records=5, events_dir=events_dir)
-        result = run_adapter(FakeAdapter(records(3)), max_records=5, events_dir=events_dir)
+        run_adapter(FakeAdapter(records(3)), max_changes=5, events_dir=events_dir)
+        result = run_adapter(FakeAdapter(records(3)), max_changes=5, events_dir=events_dir)
         assert (result.seen, result.changed, result.skipped_unchanged) == (3, 0, 3)
         assert len(read_events("10.5281/zenodo.0", events_dir)) == 1
 
     def test_a_changed_source_key_appends(self, events_dir: Path) -> None:
-        run_adapter(FakeAdapter(records(1)), max_records=5, events_dir=events_dir)
+        run_adapter(FakeAdapter(records(1)), max_changes=5, events_dir=events_dir)
         moved = records(1)
         moved[0]["rev"] = "rev-99"
-        run_adapter(FakeAdapter(moved), max_records=5, events_dir=events_dir)
+        run_adapter(FakeAdapter(moved), max_changes=5, events_dir=events_dir)
         assert len(read_events("10.5281/zenodo.0", events_dir)) == 2
 
     def test_dry_run_writes_no_events(self, events_dir: Path) -> None:
-        result = run_adapter(FakeAdapter(records(3)), max_records=5, events_dir=events_dir,
+        result = run_adapter(FakeAdapter(records(3)), max_changes=5, events_dir=events_dir,
                              dry_run=True)
         assert result.changed == 3
         assert read_events("10.5281/zenodo.0", events_dir) == []
@@ -176,19 +213,19 @@ class TestDegradation:
 
     def test_source_unreachable_is_reported_not_raised(self, events_dir: Path) -> None:
         adapter = FakeAdapter([], fail=SourceUnreachable("listing endpoint needs a token"))
-        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
         assert result.reachable is False
         assert "token" in result.errors[0]
 
     def test_an_unexpected_exception_is_also_contained(self, events_dir: Path) -> None:
         adapter = FakeAdapter([], fail=RuntimeError("upstream changed its schema"))
-        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
         assert result.reachable is False
         assert "RuntimeError" in result.errors[0]
 
     def test_a_stub_is_reported_as_not_implemented(self, events_dir: Path) -> None:
         adapter = FakeAdapter([], fail=NotImplementedError("owner: Track Z"))
-        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
         assert result.implemented is False and result.reachable is True
 
     def test_one_bad_record_does_not_stop_the_others(self, events_dir: Path) -> None:
@@ -198,13 +235,13 @@ class TestDegradation:
                     raise ValueError("unexpected payload shape")
                 return super().map(raw)
 
-        result = run_adapter(HalfBroken(records(3)), max_records=5, events_dir=events_dir)
+        result = run_adapter(HalfBroken(records(3)), max_changes=5, events_dir=events_dir)
         assert result.seen == 3 and result.changed == 2 and len(result.errors) == 1
         assert result.reachable is True
 
     def test_a_disabled_source_is_skipped_entirely(self, events_dir: Path) -> None:
         adapter = FakeAdapter(records(3), config=SourceConfig(name="fake", enabled=False))
-        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
         assert (result.enabled, result.seen, result.changed) == (False, 0, 0)
 
     def test_a_slug_collision_costs_no_record_at_all(self, events_dir: Path) -> None:
@@ -225,7 +262,7 @@ class TestDegradation:
         colliding = [{"id": "0", "rev": "r", "doi": newcomer, "title": "x"},
                      {"id": "1", "rev": "r", "doi": "10.5281/zenodo.1", "title": "y"}]
 
-        result = run_adapter(FakeAdapter(colliding), max_records=5, events_dir=events_dir)
+        result = run_adapter(FakeAdapter(colliding), max_changes=5, events_dir=events_dir)
 
         assert result.reachable is True
         assert result.changed == 2
@@ -235,7 +272,7 @@ class TestDegradation:
 
     def test_close_is_always_called(self, events_dir: Path) -> None:
         adapter = FakeAdapter([], fail=RuntimeError("boom"))
-        run_adapter(adapter, max_records=5, events_dir=events_dir)
+        run_adapter(adapter, max_changes=5, events_dir=events_dir)
         assert adapter.closed is True
 
 

@@ -27,7 +27,7 @@ make harvest
 which is exactly:
 
 ```sh
-uv run python -m harvest run --max-records 5
+uv run python -m harvest run
 ```
 
 That performs the whole pipeline in one pass: harvest every enabled source →
@@ -39,26 +39,37 @@ the gate failed, and every violation is printed to stderr. An unreachable source
 does **not** fail the run — it is reported. That is deliberate
 ([[adr-0031-the-harvest-never-fails-on-llm-unavailability]]).
 
-## 2. The record cap
+## 2. The cap on writes
 
-There is one knob: `max_records`, the most records any one source harvests in
-a run. `harvest.DEFAULT_MAX_RECORDS == 50` is its default; `harvest run
---max-records N` overrides it for that run, and the GitHub Actions workflow
-passes its `max_records` dispatch input straight through. `sources.yaml`
-carries no per-source cap. `_iter_capped` truncates and logs a warning if an
-adapter yields more anyway — so a forgetful adapter is a warning, not three
-thousand records.
+Every source is read in full on every run. There is one knob, `max_changes`:
+the most new or changed records any one source may **write** in a run.
+`harvest.DEFAULT_MAX_CHANGES == 50` is its default; `harvest run
+--max-changes N` overrides it for that run, and the GitHub Actions workflow
+passes its `max_changes` dispatch input straight through. `sources.yaml`
+carries no per-source cap.
+
+An unchanged record never counts against it. Changed records over the cap are
+read, counted as `deferred` in that source's entry in `last-run.json`, and
+named in a `changes_deferred` notice; they are still changed on the next run,
+which writes them. So the cap only ever spreads a large batch over several
+weekly runs, and nothing has to remember where a run stopped (fixture `x-26`).
+
+Until December 2026 this knob was `max_records` and capped what a source
+*read*, before change detection. The same first rows of every listing used it
+up every week, and nothing past them was read again: iea-wind.org stopped at
+Task 49 and Zenodo at its second community.
 
 ### Overriding it — per run
 
 ```sh
-uv run python -m harvest run --max-records 200   # one run
-make harvest MAX_RECORDS=200                     # identical
+uv run python -m harvest run --max-changes 500   # one run
+make harvest MAX_CHANGES=500                     # identical
 ```
 
-The `MAX_RECORDS` variable is declared at the top of the `Makefile` for exactly
+The `MAX_CHANGES` variable is declared at the top of the `Makefile` for exactly
 this. Blank means the default. In CI, run the workflow by hand and fill in
-`max_records`; the scheduled run uses the default.
+`max_changes` to write a backlog or a `MAPPING_VERSION` bump in one go; the
+scheduled run uses the default.
 
 ## 3. Narrowing a run
 
@@ -88,7 +99,8 @@ Prints `data/state/last-run.json`. What to look at, in order:
 | `ok` | did the CKAN gate pass |
 | `sources.<name>.implemented` | `false` = the adapter is still a stub. **All seven are now built, so this should never be `false`** — if it is, an adapter module has regressed to carrying its `_TODO` marker |
 | `sources.<name>.reachable` | `false` = network, auth wall, robots, or an exception; see `errors` |
-| `sources.<name>.seen` / `changed` / `skipped_unchanged` | change detection working as designed |
+| `sources.<name>.seen` / `changed` / `skipped_unchanged` | change detection working as designed: `seen` is everything the source lists |
+| `sources.<name>.deferred` | changed records over `max_changes`, read but not written; the next run writes them (§2) |
 | `unreachable_sources` | rendered on the site as an honest degradation notice |
 | `notices` | displacement and pin notices — **this is the monthly curator read** |
 | `dropped_dois` | DOIs that failed resolve-or-drop. Never silent |
@@ -180,7 +192,9 @@ would receive on promotion day.
 
 ---
 
-**Last executed:** 2026-09-01 — the first coherent harvest. `uv run python -m
+**Last executed:** 2026-09-01 — the first coherent harvest. (`--max-records`
+was the knob then, and it capped what each source *read*; §2 explains why it is
+now `--max-changes`.) `uv run python -m
 harvest run --max-records 5` exited 0 against the live upstreams: all seven adapters
 `implemented: true`, six reachable and five records each (30 events, 30
 records), `wdh` correctly `reachable: false` behind its auth wall,

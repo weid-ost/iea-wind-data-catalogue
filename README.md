@@ -17,7 +17,7 @@ you do not need Python 3.12 installed.
 ```sh
 make sync        # install the pinned environment (uv sync --frozen --dev)
 make test        # run the test suite
-make harvest     # harvest every enabled source (MAX_RECORDS=N to override the cap) → events → records → validate → report
+make harvest     # harvest every enabled source (MAX_CHANGES=N to override the cap on writes) → events → records → validate → report
 make materialize # replay data/annotations/ + data/events/ into data/records/ (derived; delete it freely)
 make validate    # the CKAN-compat gate
 make site        # build the static site + Pagefind index

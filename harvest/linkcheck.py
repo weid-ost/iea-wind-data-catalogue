@@ -290,9 +290,10 @@ def check_records(
 ) -> LinkCheckReport:
     """Check every URL on every materialised record.
 
-    ``limit`` caps the number of *records* examined, mirroring the prototype cap
-    on the harvest itself: a link check that hammers seven upstreams is no more
-    welcome than a harvest that does.
+    ``limit`` caps the number of *records* examined (``harvest linkcheck
+    --limit N``) for a quick check: a link check that hammers seven upstreams is
+    no more welcome than a harvest that does. It is not the harvest's change
+    cap, which limits writes and has nothing to say about links.
     """
     report = LinkCheckReport()
     if records is None:

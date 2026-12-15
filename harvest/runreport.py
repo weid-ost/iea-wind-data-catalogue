@@ -37,7 +37,7 @@ class RunReport:
     started_at: str = field(default_factory=utcnow)
     finished_at: str | None = None
     harvest_version: str = __version__
-    max_records: int | None = None
+    max_changes: int | None = None
     sources: dict[str, dict[str, Any]] = field(default_factory=dict)
     unreachable_sources: list[str] = field(default_factory=list)
     records_total: int = 0
@@ -62,6 +62,20 @@ class RunReport:
         payload = result.as_dict() if hasattr(result, "as_dict") else dict(result)
         self.sources[name] = payload
         self.events_appended += int(payload.get("changed", 0) or 0)
+        deferred = int(payload.get("deferred", 0) or 0)
+        if deferred:
+            # x-26: changes over the cap wait for the next run. Said where the
+            # curator reads, so a backlog draining over weeks is not a mystery.
+            self.notices.append({
+                "type": "changes_deferred",
+                "source": name,
+                "detail": (
+                    f"{deferred} changed record(s) over this run's cap of "
+                    f"{self.max_changes} were read but not written; the next run "
+                    "writes them"
+                ),
+                "deferred": deferred,
+            })
         if payload.get("enabled", True) and not payload.get("reachable", True):
             if name not in self.unreachable_sources:
                 self.unreachable_sources.append(name)
@@ -80,7 +94,7 @@ class RunReport:
             "started_at": self.started_at,
             "finished_at": self.finished_at or utcnow(),
             "harvest_version": self.harvest_version,
-            "max_records": self.max_records,
+            "max_changes": self.max_changes,
             "ok": self.ok,
             "sources": {name: self.sources[name] for name in sorted(self.sources)},
             "unreachable_sources": sorted(self.unreachable_sources),
