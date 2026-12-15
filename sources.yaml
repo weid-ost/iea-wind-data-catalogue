@@ -374,7 +374,7 @@ sources:
         iea_task: ["task-37"]
       # Task 43's org was `IEA-Task-43`, which answers 404 since 2026-12: it was
       # renamed, and its profile now reads "IEA Wind Task 66 Digitalisation"
-      # (10 public repos on 2026-12-15). Task 66 is Task 43's follow-up, so what
+      # (8 public repos on 2026-12-15, by the live measurement). Task 66 is Task 43's follow-up, so what
       # the org publishes now is attributed to Task 66 (#31). A repository the
       # catalogue first saw under IEA-Task-43 keeps its first-seen identity
       # (fixture gh-07) and, through `renamed_from`, its Task 43 attribution:
