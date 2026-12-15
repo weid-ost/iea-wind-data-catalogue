@@ -604,3 +604,21 @@ hosts:
   - name: sage
     label: SAGE
     hostnames: [sagepub.com]
+  - name: mdpi
+    label: MDPI
+    hostnames: [mdpi.com]
+  - name: aip
+    label: AIP Publishing
+    hostnames: [aip.org]
+  - name: ieee
+    label: IEEE
+    hostnames: [ieee.org]
+  - name: springer
+    label: Springer
+    hostnames: [springer.com]
+  - name: asme
+    label: ASME
+    hostnames: [asme.org]
+  - name: nlr
+    label: National Laboratory of the Rockies
+    hostnames: [nlr.gov]
