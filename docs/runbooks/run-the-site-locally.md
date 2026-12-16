@@ -81,8 +81,9 @@ started it, which is the wrong lifecycle for the a11y gate to drive.
 | URL | Why |
 |---|---|
 | `/` | the status card from `data/state/last-run.json`: `finished_at`, the pending backlog, each source a run had read and the latest could not, with the date it was last read, and each read in part. Past 45 days the card says how many, by your browser's clock. Below it, the catalogue itself: the search box, the filters and every listed record, newest first (filtering and pagination need JavaScript; without it the whole list shows) |
-| `/record/<slug>/` | a canonical record: what it is, why it's here, where it is, an origin note on every value, JSON-LD |
-| `/about/` | the five steps of how it works, the Definitions from `vocabulary.yaml`, and the status table the card links to (`#status`) |
+| `/record/<slug>/` | a canonical record: its values, each citing the numbered notes that name its sources, how to cite it, how the catalogue found it, its history, JSON-LD |
+| `/about/` | what the catalogue is, how records are added, the criteria for inclusion, and the status table the card links to (`#status`) |
+| `/definitions/` | every term from `vocabulary.yaml`, in tables: the types by kind, availability, other record metadata, and the catalogue's own terms |
 | `/not-included/` | every record the harvest found and does not list, how it was found and why it is not listed, with a yield table per route (#39) |
 | `/dev/components` | **the gallery** — every component in every fixture state |
 | `/catalog.jsonld`, `/sitemap.xml` | the machine-readable exports |
@@ -116,22 +117,23 @@ of the system.
 
 **Per-record rendering**
 
-- `extras.provenance` → an **origin** for every value: once beside each
-  section's heading, and beside each value whose origin differs; violet
-  "AI-inferred" on every `llm` field ([[adr-0028-provenance-is-displayed]],
-  fixture `x-05`).
+- `extras.provenance` → the numbered notes every value cites: each source
+  the catalogue read, linked once, and how each other value was inferred; a
+  value's citation is coloured, and its row marked, by its integrity, violet
+  for every `llm` field ([[adr-0028-provenance-is-displayed]], fixture
+  `x-05`).
 - `extras.lifecycle_state == "withdrawn"` → the withdrawal banner,
   `role="status"`, at the top of `<main>`. **Keep the page and the URL.**
-- `extras.curator_notes` → rendered *beside* the value they annotate, with the
+- `extras.curator_notes` → a note the value they annotate cites, with the
   upstream value still shown verbatim. Both truths on the page (`x-10`).
 - `extras.access_status` → the Availability row, labelled from
   `vocabulary.yaml` (`unknown` reads "Not stated"), with `extras.access_basis`
-  as its origin note, and the availability badge on a card (#55). Never imply a
+  as its note, and the availability badge on a card (#55). Never imply a
   download that requires an account or is embargoed.
-- `extras.published_at` → the "Published at" row that opens "Where it is":
-  each host that holds the work, by name, linked to it there (#61).
-- `extras.iea_task` → "Why it's here": one chip per Task, display names
-  resolved from `groups.yaml`, each followed by its claims as links (#10).
+- `extras.published_at` → the "Open at …" button beside the title, where the
+  work lives, and an "Also at" row naming its other hosts (#61).
+- `extras.iea_task` → the Task row: each Task, display names resolved from
+  `groups.yaml`, citing the notes of the claims that put the work in it (#10).
 - Record URLs are `/record/<slug>/` where `<slug>` is `package.name` — stable
   across a retitle.
 - schema.org JSON-LD on every record page, present in the **built HTML**, not

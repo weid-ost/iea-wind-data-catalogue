@@ -20,7 +20,7 @@ interface Props {
   /** The section's id, and its link: `record-history` on a record page. The
    *  gallery renders several on one page, so it gives each its own. */
   id?: string;
-  /** h3 inside the record page's "Technical details". */
+  /** h2 on a record page; h3 in the gallery, where the record's title is an h2. */
   headingLevel?: 'h2' | 'h3';
 }
 const { events, firstSeen, lastSeen, id = 'record-history', headingLevel = 'h2' } = Astro.props;

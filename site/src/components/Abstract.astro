@@ -4,11 +4,11 @@
  * Without JavaScript the whole description shows and the button does not:
  * the cut only happens once the custom element is defined.
  */
-import Button from '../../../components/Button.astro';
-import { plainText, truncate } from '../../../lib/record';
-import { safeHtml } from '../../../safety.mjs';
-import Refs from './Refs.astro';
-import type { Ref } from './notes';
+import Button from './Button.astro';
+import NoteRefs from './NoteRefs.astro';
+import { plainText, truncate } from '../lib/record';
+import type { Ref } from '../lib/footnotes';
+import { safeHtml } from '../safety.mjs';
 
 interface Props {
   /** The description as the record holds it: sanitised HTML. */
@@ -28,15 +28,15 @@ const id = `${uid}-description`;
 
 {cut ? (
   <see-more class="rec__abstract">
-    <p class="rec__abstract-opening" data-opening>{opening} <Refs refs={refs} uid={uid} textOf={textOf} /></p>
+    <p class="rec__abstract-opening" data-opening>{opening} <NoteRefs refs={refs} uid={uid} textOf={textOf} /></p>
     <div class="rec__abstract-full" data-full id={id}>
-      <div class="rec__abstract-html prose" set:html={safeHtml(html)} /> <Refs refs={refs} uid={uid} textOf={textOf} />
+      <div class="rec__abstract-html prose" set:html={safeHtml(html)} /> <NoteRefs refs={refs} uid={uid} textOf={textOf} />
     </div>
     <Button variant="link" class="rec__abstract-toggle" data-toggle aria-expanded="false" aria-controls={id}>See more</Button>
   </see-more>
 ) : (
   <div class="rec__abstract">
-    <div><div class="rec__abstract-html prose" set:html={safeHtml(html)} /> <Refs refs={refs} uid={uid} textOf={textOf} /></div>
+    <div><div class="rec__abstract-html prose" set:html={safeHtml(html)} /> <NoteRefs refs={refs} uid={uid} textOf={textOf} /></div>
   </div>
 )}
 

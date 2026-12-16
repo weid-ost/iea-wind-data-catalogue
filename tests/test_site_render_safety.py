@@ -287,29 +287,31 @@ class TestTheSinksAreGuarded:
         )
 
     def test_rendered_links_go_through_the_scheme_allow_list(self) -> None:
-        detail = self._read("src", "components", "RecordDetail.astro")
-        assert "safeLinks(localLinksOf(pkg))" in detail
-        assert "safeLinks(filesOf(pkg))" in detail
-        for component in ("Origin.astro", "MetadataList.astro", "WithdrawnBanner.astro", "RetractionFlag.astro"):
+        provenance = self._read("src", "lib", "provenance.ts")
+        assert "safeLinks(localLinksOf(pkg))" in provenance
+        assert "safeLinks(filesOf(pkg))" in provenance
+        for component in ("MetadataList.astro", "WithdrawnBanner.astro", "RetractionFlag.astro"):
             assert "safeHref(" in self._read("src", "components", component), component
 
     def test_a_withdrawn_record_offers_no_downloads(self) -> None:
         """docs/runbooks/handle-a-withdrawn-record.md §3: never imply it is downloadable."""
-        detail = self._read("src", "components", "RecordDetail.astro")
-        assert "resources.length > 0 && !withdrawn" in detail
-        assert "Files as last seen" in detail
+        provenance = self._read("src", "lib", "provenance.ts")
+        assert "url: withdrawn ? undefined : file.url" in provenance
+        assert "Files as last seen" in provenance
 
     def test_violet_stays_reserved_for_machine_inference(self) -> None:
         """ADR-0028 §5 / ADR-0039 §4: violet means a model guessed, nothing else.
 
         A pin is a human overruling a model, so painting it violet inverted the
-        signal the whole provenance display rests on (compliance-12).
+        signal the whole provenance display rests on (compliance-12). A pinned
+        value's note is blue, as a curator's is; only a model's is violet.
         """
-        detail = self._read("src", "components", "RecordDetail.astro")
-        for block in detail.split("{pinned &&")[1:]:
-            head = block[:400]
-            assert 'tone="violet"' not in head, "the pinned badge/panel is violet again"
-            assert 'tone="llm"' not in head, "the pinned badge uses the machine-inference tone"
+        notes = self._read("src", "lib", "footnotes.ts")
+        assert "aiNote('secondary', label, places, `${percent(confidence)}, then pinned by a curator.`)" in notes
+        tokens = json.loads((config.repo_root() / "design" / "design-tokens.json").read_text(encoding="utf-8"))
+        integrity = {name: value["light"]["$value"] for name, value in tokens["component"]["integrity"].items() if not name.startswith("$")}
+        assert integrity["ai"] == "{component.badge.provenance-llm.light}"
+        assert [name for name, value in integrity.items() if "provenance-llm" in value] == ["ai"]
 
 
 class TestTheGateExistsAndIsWired:

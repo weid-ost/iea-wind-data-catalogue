@@ -144,13 +144,12 @@ gate and the manual passes audit it directly.
 - an `<h1>` title; metadata as `<dl>` definition lists; badges carry **text**,
   with `aria-hidden` icons; the withdrawn banner is `role="status"` at the top
   of `<main>`; the event-history list is a real list with meaningful text, not
-  icon soup; every origin note is a native `<details>` whose summary is
-  announced as "Origin:" and the origin, beside a value or beside a heading
-  alike (where it stands says what it covers), and "Correct it at …" is a link
-  that says where it goes; each "Published at"
-  link is named for where it goes. "Technical details" is an `<h2>` in the
-  outline, with its rows behind a native disclosure after it, never inside the
-  `<summary>`, whose children are presentational.
+  icon soup; a value's citation is a link to its note, whose text the
+  tooltip gives on hover and focus; each row's mark is a shape with its words
+  visually hidden ("Stated by its source"), so neither colour nor shape is
+  the only signal; the notes are an ordered list under a heading in the
+  outline; every section heading ("Cite this", "Catalogue entry", "Record
+  history") is a link to its own section.
 
 **Cards and lists**
 
@@ -174,8 +173,8 @@ release, not optional extras ([[release-checklist]]):
    always visible, focus order matching reading order.
 2. **Screen-reader smoke test** — VoiceOver or NVDA, following search → result →
    record. Listen specifically for: the live result count, the zero-results
-   announcement, the withdrawn banner, and whether each origin note is announced
-   as a collapsed or expanded disclosure named by its origin.
+   announcement, the withdrawn banner, and whether a value's citation is
+   announced with its note, and each row's mark in words.
 3. **200% zoom / 320px reflow** — no horizontal scrolling (the gate measures
    it at 390 px and 1280 px, below, but not at 320 px or under zoom), no clipped content,
    the 300-character title (`r-01`) still wrapping with dignity, task chips

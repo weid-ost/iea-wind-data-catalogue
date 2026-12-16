@@ -1,26 +1,29 @@
 /**
- * Provenance concepts, for /dev/provenance only: nothing the catalogue builds
- * imports this. It reads a record exactly as the record page does and puts it
- * in one shape every concept can draw:
+ * Where each value on a record page comes from (#60, #10; ADR-0028 as amended).
+ * It reads a record and its event log into one shape the page draws:
  *
  * - `places`: each place the catalogue read about the work, once — the record
  *   that describes it, a community or a Task page that lists it, the
  *   catalogue's own rules, a model, a curator — with its one link.
- * - `rows`: each value the excerpt shows, with how it is known (stated, worked
- *   out, AI-inferred, curator) and the places it rests on.
+ * - `rows`: each value the page shows, with how it is known (stated, inferred
+ *   by rule, inferred by AI, curator) and the places it rests on.
  * - `placements`: each Task, with the evidence that puts the work in it.
+ *
+ * `footnotes.ts` turns this into the page's numbered notes. Each label is
+ * defined in `vocabulary.yaml` (ADR-0040).
  */
 import {
   ACCESS_LABELS,
   aliasDoisOf,
   authorityLabel,
-  authorsOf,
   bareDoi,
   claimsOf,
+  curatorNotesOf,
   extra,
   jsonExtra,
   filesOf,
   isWithdrawn,
+  localLinksOf,
   otherRelatedIdentifiersOf,
   formatDate,
   licenseTitleOf,
@@ -29,22 +32,92 @@ import {
   publishedAtOf,
   resourceKindOf,
   resourceTypeOf,
-  RESOURCE_KIND_LABELS,
+  retractionOf,
   statedAt,
   systemOfUrl,
   tasksOf,
-  truncate,
   CATALOGUE_REPOSITORY,
   type Claim,
   type CkanPackage,
+  type CuratorNote,
   type Host,
   type Provenance,
-} from '../../lib/record';
-import { readDatesOf, underChip } from '../../lib/origin';
-import { organizationTitle, taskShort } from '../../lib/registers';
-import { typeLabel } from '../../lib/vocabulary';
-import { recordPath } from '../../lib/url';
-import { safeLinks } from '../../safety.mjs';
+} from './record';
+import { organizationTitle, taskShort } from './registers';
+import { classificationLabel } from './vocabulary';
+import { recordPath, withBase } from './url';
+import { safeLinks } from '../safety.mjs';
+
+/**
+ * The fields the record page shows, each of which must have an entry in
+ * `extras.provenance` on every committed record (tests/test_origins.py).
+ */
+export const ORIGIN_FIELDS = [
+  'title',
+  'authors',
+  'notes',
+  'doi',
+  'alias_dois',
+  'resource_type',
+  'published_date',
+  'publisher',
+  'container',
+  'report_number',
+  'version',
+  'license_id',
+  'license_raw',
+  'access_status',
+  'embargo_date',
+  'owner_org',
+  'related_identifiers',
+  'resources',
+] as const;
+
+/** The latest scrape by each system, from the record's event log: `{system: ISO time}`. */
+export function readDatesOf(events: { event_type: string; source_system?: string; observed_at: string }[]): Record<string, string> {
+  const dates: Record<string, string> = {};
+  for (const event of events) {
+    if (event.event_type !== 'scraped' || !event.source_system) continue;
+    if (!dates[event.source_system] || event.observed_at > dates[event.source_system]) {
+      dates[event.source_system] = event.observed_at;
+    }
+  }
+  return dates;
+}
+
+/**
+ * A claim as it reads beside its Task, which already names the Task: "In its
+ * Zenodo community", "Named in its title". Anywhere else, the claim's own
+ * label stands, Task and all.
+ */
+export function underChip(label: string, task: string): string {
+  const name = `Task ${task.startsWith('task-') ? task.slice(5) : task}`.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const rules: [RegExp, string][] = [
+    [new RegExp(`^(In|On) the ${name} `), '$1 its '],
+    [new RegExp(`^In a ${name} Zenodo community$`), 'In one of its Zenodo communities'],
+    [new RegExp(`^Its (.+?) names? ${name}$`), 'Named in its $1'],
+    [new RegExp(`^Stated as ${name} by (.+)$`), 'Stated by $1'],
+    [new RegExp(`^A curator attributes it to ${name}$`), 'Attributed by a curator'],
+  ];
+  const rule = rules.find(([pattern]) => pattern.test(label));
+  return rule ? label.replace(rule[0], rule[1]) : label;
+}
+
+/** The DOI a citation claim names. */
+export const citedDoi = (claim: Claim): string | undefined => {
+  if (claim.basis !== 'cites' && claim.basis !== 'cited-by') return undefined;
+  const doi = bareDoi(claim.url ?? claim.label.replace(/^(?:Cites|Cited by) /, ''));
+  return doi.startsWith('10.') ? doi : undefined;
+};
+
+/** "a, b and c". */
+export const english = (values: string[]): string =>
+  values.length <= 1 ? values.join('') : `${values.slice(0, -1).join(', ')} and ${values.at(-1)}`;
+
+/** A place's name in running prose, with its article: "the Crossref DOI record",
+ *  "Task 43's Zenodo community", "a curator's annotation". */
+export const prose = (label: string): string =>
+  /^(A|The) /.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : /'s /.test(label) ? label : `the ${label}`;
 
 /** A relation in a reader's words: "IsSupplementTo" → "is supplement to". */
 const relationWords = (relation: string): string => relation.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
@@ -61,8 +134,6 @@ export interface Place {
   what: string;
   /** Its name in a sentence: "Zenodo record 18424146", "Task 43's Zenodo community". */
   label: string;
-  /** Its name on a tag: "Zenodo", "IEA Wind", "catalogue". */
-  short: string;
   role: Role;
   url?: string;
   /** When the catalogue last read this system's account of the work. */
@@ -70,10 +141,6 @@ export interface Place {
   /** What it gave, as nouns ("title", "licence", "Task 43"): only what it stated, for a
    *  record or a listing; what it worked out, read or set, for the catalogue, a model or a curator. */
   gave: string[];
-  /** A shape, for the concept that marks values by place. */
-  mark: string;
-  /** Its number, for the concept that footnotes values. */
-  n: number;
 }
 
 export interface Row {
@@ -98,6 +165,8 @@ export interface Row {
 
 export interface Evidence {
   text: string;
+  /** Where the evidence itself can be opened: a cited work's record here, say. */
+  url?: string;
   place?: string;
   how: How;
   confidence?: number;
@@ -114,7 +183,7 @@ export interface Model {
   title: string;
   titleHow: How;
   titlePlaces: string[];
-  authors: string;
+  /** The description, as plain text, when there is one. */
   summary?: string;
   summaryHow: How;
   summaryPlaces: string[];
@@ -127,6 +196,8 @@ export interface Model {
   placements: Placement[];
   /** Grounds that place it in IEA Wind work but in no one Task. */
   grounds: Evidence[];
+  /** A curator's notes, each on the value it annotates or on the record. */
+  curatorNotes: CuratorNote[];
   hosts: Host[];
   /** How the catalogue found the work: each route that led to it. */
   found: Evidence[];
@@ -136,12 +207,19 @@ export interface Model {
   summaryConfidence?: number;
   /** Where a reader reports what the catalogue inferred wrongly. */
   report: string;
-  /** Today's record page, to compare. */
-  today: string;
+  /** The file a curator's annotations of this record are in. */
+  annotation: string;
 }
 
-const SHAPES = ['●', '■', '▲', '◆', '⬟', '⬢', '★'];
-const MARKS: Record<string, string> = { catalogue: '○', model: '✦', curator: '✎' };
+/** What else the page knows that the record alone does not say. */
+export interface Context {
+  /** The record this one was merged into, when it was merged away (ADR-0042). */
+  target?: CkanPackage;
+  /** The records merged into this one. */
+  mergedIn?: CkanPackage[];
+  /** The record here that holds a DOI, for a citation to link to. */
+  pageOf?: (doi: string) => string | undefined;
+}
 
 const clean = (url: string) => url.replace(/[?#].*$/, '').replace(/\/+$/, '');
 const sameUrl = (a?: string, b?: string) => Boolean(a && b && clean(a) === clean(b));
@@ -216,21 +294,27 @@ function accessEvidence(basis?: string): string | undefined {
   return basis;
 }
 
-export function buildModel(pkg: CkanPackage, events: { event_type: string; source_system?: string; observed_at: string }[] = []): Model {
+export function buildModel(
+  pkg: CkanPackage,
+  events: { event_type: string; source_system?: string; observed_at: string }[] = [],
+  context: Context = {}
+): Model {
+  const { target, mergedIn = [], pageOf = () => undefined } = context;
+  const annotation = `${CATALOGUE_REPOSITORY}/blob/main/data/annotations/${pkg.name}.yaml`;
   const provenance = provenanceOf(pkg);
   const dates = readDatesOf(events);
   const doi = extra(pkg, 'doi');
   const readOf = (system?: string) => (system && dates[system] ? formatDate(dates[system].slice(0, 10)) : undefined);
   const places: Place[] = [];
 
-  const add = (place: Omit<Place, 'gave' | 'mark' | 'n' | 'label' | 'short'>): string => {
+  const add = (place: Omit<Place, 'gave' | 'label'>): string => {
     const found = places.find((other) => (place.url && sameUrl(other.url, place.url)) || other.id === place.id);
     if (found) {
       // One page that both lists the work and describes it: it describes it.
       if (place.role === 'describes') found.role = 'describes';
       return found.id;
     }
-    places.push({ ...place, gave: [], mark: '', n: 0, label: '', short: '' });
+    places.push({ ...place, gave: [], label: '' });
     return place.id;
   };
 
@@ -265,7 +349,7 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
       const model = add({ id: 'model', name: p.model ?? 'A model', what: 'reading the page', role: 'model' });
       const confidence = p.confidence !== undefined ? `, ${Math.round(p.confidence * 100)}% confident` : '';
       if (p.pinned) {
-        const curator = add({ id: 'curator', name: 'A curator', what: 'annotation', role: 'curator', url: `${CATALOGUE_REPOSITORY}/blob/main/data/annotations/${pkg.name}.yaml` });
+        const curator = add({ id: 'curator', name: 'A curator', what: 'annotation', role: 'curator', url: annotation });
         return { how: 'curator', places: [page, model, curator], reason: `read from the page${confidence}, then pinned by a curator`, confidence: p.confidence };
       }
       return { how: 'ai', places: [page, model], reason: `read from the page${confidence}`, confidence: p.confidence };
@@ -273,7 +357,7 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
     if (p.extraction_method === 'curator') {
       return {
         how: 'curator',
-        places: [add({ id: 'curator', name: 'A curator', what: 'annotation', role: 'curator', url: `${CATALOGUE_REPOSITORY}/blob/main/data/annotations/${pkg.name}.yaml` })],
+        places: [add({ id: 'curator', name: 'A curator', what: 'annotation', role: 'curator', url: annotation })],
       };
     }
     const stated = systems.map(describing).filter((id): id is string => Boolean(id));
@@ -317,7 +401,32 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
   if (aliases.length) {
     row('alias_dois', aliases.length === 1 ? 'Version DOI' : 'Version DOIs', aliases.join(', '), { how: 'rule', places: [catalogue()] }, {
       mono: true,
-      reason: 'because they are versions of this work, kept as one record',
+      reason: aliases.length === 1 ? 'because it is a version of this work, kept as one record' : 'because they are versions of this work, kept as one record',
+      items: aliases.map((alias) => ({ text: alias })),
+    });
+  }
+
+  // Either side of a merge (ADR-0042): the record a merged-away one is listed
+  // as, or the records merged into this one, each by its DOI, linked to its page here.
+  const pageItem = (other: CkanPackage) => ({ text: extra(other, 'doi') ?? other.title, url: recordPath(other.name) });
+  if (mergedIn.length) {
+    row('also_catalogued', 'Also catalogued as', mergedIn.map((other) => pageItem(other).text).join(', '), { how: 'rule', places: [catalogue()] }, {
+      mono: mergedIn.every((other) => extra(other, 'doi')),
+      reason: mergedIn.length === 1 ? 'because it describes the same work, and is not listed' : 'because they describe the same work, and are not listed',
+      items: mergedIn.map(pageItem),
+    });
+  }
+  if (target) {
+    row('listed_as', 'Listed as', pageItem(target).text, { how: 'rule', places: [catalogue()] }, {
+      mono: Boolean(extra(target, 'doi')),
+      reason: 'because it describes the same work',
+      items: [pageItem(target)],
+    });
+  } else if (extra(pkg, 'merged_into')) {
+    // Merged into a record the catalogue holds no page for: still not listed.
+    row('listed_as', 'Listed as', 'Not listed', { how: 'rule', places: [catalogue()] }, {
+      reason: 'because it describes the same work as a record the catalogue does not hold',
+      items: [{ text: 'Not listed', url: withBase('/not-included/?reason=merged-record') }],
     });
   }
 
@@ -328,14 +437,14 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
   const kindProv = provenance.resource_kind;
   if (!typeName && kindName) {
     // A record with a kind and no finer type: the kind is the classification.
-    row('resource_type', 'Type', RESOURCE_KIND_LABELS[kindName] ?? kindName, recorded(kindProv));
+    row('resource_type', 'Type', classificationLabel(undefined, kindName), recorded(kindProv));
   }
   if (typeName && (typeProv || kindProv)) {
     if (typeProv?.listing) {
       const listing = add({ id: typeProv.listing, system: 'ieawind', name: 'IEA Wind', what: ieaWindPage(typeProv.listing), role: 'lists', url: typeProv.listing, read: readOf('ieawind') });
-      row('resource_type', 'Type', typeLabel(typeName), { how: 'stated', places: [listing] }, { detail: `listed as “${typeProv.listed_as}”` });
+      row('resource_type', 'Type', classificationLabel(typeName, kindName), { how: 'stated', places: [listing] }, { detail: typeProv.listed_as ? `IEA Wind lists it as “${typeProv.listed_as}”` : undefined });
     } else if (typeProv?.extraction_method === 'llm' || (!typeProv && kindProv?.extraction_method === 'llm')) {
-      row('resource_type', 'Type', typeLabel(typeName), knownBy(typeProv ?? kindProv));
+      row('resource_type', 'Type', classificationLabel(typeName, kindName), knownBy(typeProv ?? kindProv));
     } else {
       const kindSystem = systemsOf(kindProv)[0];
       const software = typeName === 'research-software' || typeName === 'other-software';
@@ -351,7 +460,7 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
         : kindSystem
           ? `from the type ${authorityLabel(kindSystem)} gives`
           : "from its title and its sources' types";
-      row('resource_type', 'Type', typeLabel(typeName), { how: 'rule', places: [...(kindSystem ? [describing(kindSystem)!] : []), catalogue()] }, { reason });
+      row('resource_type', 'Type', classificationLabel(typeName, kindName), { how: 'rule', places: [...(kindSystem ? [describing(kindSystem)!] : []), catalogue()] }, { reason });
     }
   }
 
@@ -365,10 +474,16 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
   if (pkg.license_id && pkg.license_id !== 'notspecified' && provenance.license_id) {
     const p = provenance.license_id;
     const known = knownBy(p);
+    // Its wording, where the system that stated the licence wrote it otherwise.
     const written = extra(pkg, 'license_raw');
+    const wroteIt = systemsOf(provenance.license_raw ?? p)[0];
+    const quoted = written && written !== licenseTitleOf(pkg) && wroteIt && systemsOf(p).includes(wroteIt);
     row('license_id', 'Licence', licenseTitleOf(pkg), { ...known, how: known.how === 'rule' && systemsOf(p).length ? 'stated' : known.how, places: known.places.filter((id) => id !== 'catalogue' || !systemsOf(p).length) }, {
-      detail: written && written !== licenseTitleOf(pkg) ? `written “${written}”` : undefined,
+      detail: quoted ? `${authorityLabel(wroteIt)} writes it “${written}”` : undefined,
     });
+  } else if (extra(pkg, 'license_mapped') === 'false' && extra(pkg, 'license_raw')) {
+    // Not in the catalogue's register: its wording as stated, never assumed open.
+    row('license_id', 'Licence', extra(pkg, 'license_raw'), knownBy(provenance.license_raw ?? provenance.license_id));
   }
 
   // Access: the statement `harvest/access.py` read, or what it worked out.
@@ -377,7 +492,10 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
     const p = provenance.access_status;
     const evidence = accessEvidence(extra(pkg, 'access_basis'));
     const known = p ? knownBy(p) : { how: 'rule' as How, places: [catalogue()] };
-    row('access_status', 'Availability', ACCESS_LABELS[access] ?? access, known, known.how === 'stated' ? { detail: evidence } : { reason: evidence });
+    // A statement says more than its citation only where it says what the
+    // repository serves, or quotes the registry's words.
+    const more = evidence && !/ states it$/.test(evidence) ? evidence : undefined;
+    row('access_status', 'Availability', ACCESS_LABELS[access] ?? access, known, known.how === 'stated' ? { detail: more } : { reason: evidence });
   }
   const embargo = extra(pkg, 'embargo_date');
   if (embargo && access === 'embargoed') row('embargo_date', 'Embargoed until', formatDate(embargo), recorded(provenance.access_status));
@@ -396,11 +514,13 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
     }
   }
 
-  // The work's own files, its other homes and the works it relates to.
+  // The work's own files, its other homes and the works it relates to. A
+  // withdrawn work's files are history: named, never offered as downloads.
   const files = safeLinks(filesOf(pkg)) as { url: string; name?: string; format?: string }[];
-  if (files.length && !isWithdrawn(pkg)) {
-    row('resources', files.length === 1 ? 'File' : 'Files', files.map((file) => file.name ?? file.url).join(', '), recorded(provenance.resources), {
-      items: files.map((file) => ({ text: file.name ?? file.url, url: file.url })),
+  if (files.length) {
+    const withdrawn = isWithdrawn(pkg);
+    row('resources', withdrawn ? 'Files as last seen' : files.length === 1 ? 'File' : 'Files', files.map((file) => file.name ?? file.url).join(', '), recorded(provenance.resources), {
+      items: files.map((file) => ({ text: file.name ?? file.url, url: withdrawn ? undefined : file.url })),
     });
   }
   const hosts = publishedAtOf(pkg);
@@ -409,13 +529,34 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
       items: hosts.slice(1).map((host) => ({ text: host.label, url: host.url })),
     });
   }
+  // A curator's links, less the cross-links a merge wrote: the rows above name those records.
+  const mergeLinks = new Set([
+    ...(target ? [`Catalogued as ${extra(pkg, 'merged_into')}`] : []),
+    ...mergedIn.map((other) => `Also catalogued as ${extra(other, 'identity_key')}`),
+  ]);
+  const links = (safeLinks(localLinksOf(pkg)) as { url: string; label?: string }[]).filter((link) => !mergeLinks.has(link.label ?? ''));
+  if (links.length) {
+    row('local_links', links.length === 1 ? 'Link' : 'Links', links.map((link) => link.label ?? link.url).join(', '), knownBy({ extraction_method: 'curator' } as Provenance), {
+      items: links.map((link) => ({ text: link.label ?? link.url, url: link.url })),
+    });
+  }
   const pages = [...hosts.map((host) => host.url), ...jsonExtra<string[]>(pkg, 'source_urls', []), extra(pkg, 'source_url') ?? '']
     .filter(Boolean)
     .map((url) => url.replace(/\/+$/, ''));
   const ownIdentifier = (identifier: string) =>
     identifier === extra(pkg, 'report_number') ||
     pages.some((url) => url === identifier.replace(/\/+$/, '') || url.endsWith(`/${identifier}`));
-  const related = otherRelatedIdentifiersOf(pkg).filter((item) => !ownIdentifier(item.identifier));
+  // Not the other side of a merge, which its own row names; not the retraction,
+  // which has its flag; not a citation that places the work, which its row gives.
+  const otherSide = [target, ...mergedIn].map((other) => (other && extra(other, 'doi')) || '');
+  const retraction = retractionOf(pkg);
+  const cited = new Set(claimsOf(pkg).map(citedDoi).filter(Boolean));
+  const related = otherRelatedIdentifiersOf(pkg, otherSide).filter(
+    (item) =>
+      !ownIdentifier(item.identifier) &&
+      !(retraction && item.relation === retraction.relation && item.identifier === retraction.identifier) &&
+      !cited.has(bareDoi(item.identifier))
+  );
   const relatedKnown = recorded(provenance.related_identifiers);
   if (relatedKnown?.how === 'rule' && systemsOf(provenance.related_identifiers).includes('github')) relatedKnown.reason = 'from a DOI in its README';
   if (related.length) {
@@ -428,7 +569,11 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
   const claims = claimsOf(pkg);
   const evidenceOf = (claim: Claim, label: string): Evidence => {
     const how: How = claim.provenance === 'curator' ? 'curator' : claim.provenance === 'pattern' ? 'rule' : 'stated';
-    if (claim.basis === 'cites' || claim.basis === 'cited-by') return { text: label, how: 'rule' };
+    if (claim.basis === 'cites' || claim.basis === 'cited-by') {
+      const doi = citedDoi(claim);
+      const here = doi ? pageOf(doi) : undefined;
+      return { text: label, how: 'rule', url: here ? recordPath(here) : claim.url };
+    }
     if (LISTING_ROUTE.test(claim.route ?? '') && claim.url) {
       const system = claim.system ?? systemOfUrl(claim.url);
       return { text: label, how, place: add({ id: claim.url, system, name: system ? authorityLabel(system) : 'A listing', what: listingName(claim), role: 'lists', url: claim.url, read: readOf(system) }) };
@@ -454,7 +599,7 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
   const counting = leads.filter((claim) => claim.basis !== 'none');
   const found = (counting.length ? counting : leads).map((claim) => ({ ...evidenceOf(claim, claim.label), text: claim.label }));
 
-  // What each place gave, for the concepts that list places: a record or a
+  // What each place gave, for the catalogue entry: a record or a
   // listing what it stated; the catalogue, a model or a curator what they supplied.
   const giver = (how: How, ids: string[]): string[] =>
     how === 'stated' ? ids : how === 'rule' ? ['catalogue'] : how === 'ai' ? ['model'] : places.some((p) => p.id === 'curator') ? ['curator'] : ['catalogue'];
@@ -473,12 +618,8 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
   const order: Role[] = ['describes', 'lists', 'curator', 'model', 'catalogue'];
   const primary = title.places[0];
   places.sort((a, b) => (a.id === primary ? -1 : b.id === primary ? 1 : order.indexOf(a.role) - order.indexOf(b.role)));
-  let shape = 0;
-  places.forEach((place, index) => {
-    place.n = index + 1;
+  places.forEach((place) => {
     place.label = labelOf(place);
-    place.short = place.role === 'catalogue' ? 'catalogue' : place.role === 'model' ? 'AI' : place.role === 'curator' ? 'curator' : place.name;
-    place.mark = MARKS[place.role] ?? SHAPES[shape++ % SHAPES.length];
     place.gave = [...new Set(place.gave)];
   });
 
@@ -499,8 +640,7 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
     title: pkg.title,
     titleHow: title.how,
     titlePlaces: title.places,
-    authors: authorsOf(pkg).map((author) => author.name).join('; '),
-    summary: notes ? truncate(notes, 170) : undefined,
+    summary: notes || undefined,
     summaryHow: summaryKnown.how,
     summaryPlaces: summaryKnown.places,
     summaryReason: summaryKnown.reason,
@@ -510,13 +650,14 @@ export function buildModel(pkg: CkanPackage, events: { event_type: string; sourc
     rows,
     placements,
     grounds,
+    curatorNotes: curatorNotesOf(pkg),
     hosts,
     found,
     home,
     titleConfidence: title.confidence,
     summaryConfidence: summaryKnown.confidence,
     report: `${CATALOGUE_REPOSITORY}/issues/new?${query}`,
-    today: recordPath(pkg.name),
+    annotation,
   };
 }
 
@@ -531,11 +672,3 @@ function labelOf(place: Place): string {
   if (place.system === 'ieawind') return `IEA Wind ${place.what}`;
   return `${place.name} ${place.what}`;
 }
-
-/** The places a reader can open, each once. */
-export const linkedPlaces = (model: Model): Place[] => model.places.filter((place) => place.url);
-
-/** Is this value worth marking when the excerpt names its primary place once? */
-export const isException = (model: Model, how: How, places: string[]): boolean =>
-  how !== 'stated' || places.length !== 1 || places[0] !== model.primary;
-

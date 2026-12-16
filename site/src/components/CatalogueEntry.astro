@@ -5,27 +5,38 @@
  * their notes rather than link out again: each source is linked once, in the
  * notes. An ordered list, so a screen reader hears the sequence.
  */
-import Section from '../../../components/Section.astro';
-import type { Model } from '../model';
-import { english } from '../words';
-import Refs from './Refs.astro';
-import type { Ref } from './notes';
+import NoteRefs from './NoteRefs.astro';
+import Section from './Section.astro';
+import type { Ref } from '../lib/footnotes';
+import { english, type Model } from '../lib/provenance';
 
 interface Props {
   model: Model;
   uid: string;
   ofPlace: (id: string) => Ref | undefined;
   textOf: (n: number) => string;
+  /** The section's id, which its heading links to. */
+  id?: string;
+  /** h2 on a record page; h3 in the gallery, where the record's title is an h2. */
+  level?: 'h2' | 'h3';
 }
-const { model, uid, ofPlace, textOf } = Astro.props;
+const { model, uid, ofPlace, textOf, id = 'catalogue-entry', level = 'h2' } = Astro.props;
+const Step = level === 'h2' ? 'h3' : 'h4';
 
 const refsFor = (id?: string): Ref[] => {
   const ref = id ? ofPlace(id) : undefined;
   return ref ? [ref] : [];
 };
 
-// Found: every route that led to the work, each once.
-const found = [...new Map(model.found.map((route) => [route.text, route])).values()].map((route) => ({ text: route.text, refs: refsFor(route.place) }));
+// Found: every route that led to the work, each once. A citation links the
+// cited work's record when the values' "Included because" row does not, which
+// is when the work is in a Task: each place is linked once on a page.
+const linkCitations = model.placements.length > 0;
+const found = [...new Map(model.found.map((route) => [route.text, route])).values()].map((route) => ({
+  text: route.text,
+  url: linkCitations && !route.place ? route.url : undefined,
+  refs: refsFor(route.place),
+}));
 // Described: each record that describes it.
 const described = model.places
   .filter((place) => place.role === 'describes')
@@ -46,16 +57,19 @@ const steps = [
 ];
 ---
 
-<Section id="catalogue-entry" title="Catalogue entry" class="rec__section">
+<Section id={id} title="Catalogue entry" level={level} class="rec__section">
   <ol class="entry" role="list">
     {steps.map((step) => (
       <li class="entry__step">
-        <h3 class="entry__name">{step.name}</h3>
+        <Step class="entry__name">{step.name}</Step>
         {step.nodes.length ? (
           <ul class="entry__nodes" role="list">
             {step.nodes.map((node) => (
               <li class="entry__node">
-                <span>{node.text}{'refs' in node && node.refs.length > 0 && <> <Refs refs={node.refs} uid={uid} textOf={textOf} /></>}</span>
+                <span>
+                  {'url' in node && node.url ? <a href={node.url}>{node.text}</a> : node.text}
+                  {'refs' in node && node.refs.length > 0 && <> <NoteRefs refs={node.refs} uid={uid} textOf={textOf} /></>}
+                </span>
                 {'meta' in node && node.meta && <span class="entry__meta">{node.meta}</span>}
               </li>
             ))}

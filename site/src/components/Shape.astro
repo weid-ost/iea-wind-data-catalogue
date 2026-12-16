@@ -1,0 +1,27 @@
+---
+/**
+ * An integrity mark's shape, drawn rather than typed: a font draws ● and ■ at
+ * different sizes, and a checker cannot measure the contrast of a symbol
+ * character. Decorative: the mark's meaning is given beside it in words.
+ */
+interface Props {
+  /** ■ stated, ● secondary or by rule, ◆ AI, ▲ low certainty, ✕ sources disagree. */
+  glyph: string;
+}
+const { glyph } = Astro.props;
+
+const PATHS: Record<string, string> = {
+  '■': 'M2 2h8v8H2z',
+  '▲': 'M6 1.5 11 10.5H1z',
+  '◆': 'M6 1 11 6 6 11 1 6z',
+  '✕': 'M2.6 1.2 6 4.6l3.4-3.4 1.4 1.4L7.4 6l3.4 3.4-1.4 1.4L6 7.4l-3.4 3.4-1.4-1.4L4.6 6 1.2 2.6z',
+};
+---
+
+<svg class="shape" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+  {PATHS[glyph] ? (
+    <path d={PATHS[glyph]} />
+  ) : (
+    <circle cx="6" cy="6" r="4.5" />
+  )}
+</svg>

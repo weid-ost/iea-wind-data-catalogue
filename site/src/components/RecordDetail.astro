@@ -1,68 +1,52 @@
 ---
 /**
- * The whole record page body, as one component so the gallery can render it
- * against a pathological fixture and see exactly what a visitor sees.
+ * A record, as its page shows it (#60, #10; ADR-0028 as amended):
+ *
+ *   Title [notes]                    Open at <where the work lives>
+ *   Authors (a name with an ORCID links to it; the iD on hover)
+ *   The description's opening, with See more
+ *   The values, each citing its notes, its row marked with its integrity
+ *   The notes: each source the catalogue read, once, linked; then how each
+ *   other value was inferred, and what a curator noted
+ *   Cite this
+ *   Catalogue entry: how it was found, what describes it, what was inferred
+ *   Record history
+ *
+ * Each source is linked once, in the notes; a value cites the note it rests
+ * on, and its number is coloured by that value's integrity.
  */
-import Badge from './Badge.astro';
+import Abstract from './Abstract.astro';
+import AuthorList from './AuthorList.astro';
+import Button from './Button.astro';
+import CatalogueEntry from './CatalogueEntry.astro';
 import CitationBlock from './CitationBlock.astro';
 import EventHistory from './EventHistory.astro';
 import LinkRotNote from './LinkRotNote.astro';
-import OutOfScopeBanner from './OutOfScopeBanner.astro';
 import MetadataList, { type Row } from './MetadataList.astro';
-import Origin from './Origin.astro';
+import NoteRefs from './NoteRefs.astro';
+import OutOfScopeBanner from './OutOfScopeBanner.astro';
 import Panel from './Panel.astro';
 import RetractionFlag from './RetractionFlag.astro';
-import WithdrawnBanner from './WithdrawnBanner.astro';
+import Shape from './Shape.astro';
 import SuppressedBanner from './SuppressedBanner.astro';
+import WithdrawnBanner from './WithdrawnBanner.astro';
+import { mergedSources, mergedTarget, pageOfDoi, type EventLine } from '../lib/catalogue';
+import { buildNotes, markOf } from '../lib/footnotes';
+import { buildModel } from '../lib/provenance';
 import {
   authorsOf,
-  boolExtra,
-  curatorNotesOf,
   extra,
   formatDate,
   inclusionEvidenceOf,
-  isOutOfScope,
   isCuratorSuppressed,
   isMergedAway,
+  isOutOfScope,
   isWithdrawn,
-  licenseTitleOf,
-  identifierRows,
-  localLinksOf,
-  otherRelatedIdentifiersOf,
   retractionOf,
-  publishedAtRow,
-  resourceKindOf,
-  resourceTypeOf,
-  sourceLabel,
-  sourceSystemsOf,
-  availabilityOf,
-  bareDoi,
-  claimsOf,
-  filesOf,
   type CkanPackage,
 } from '../lib/record';
-import {
-  citedDoi,
-  curatorOrigin,
-  headerOrigin,
-  mergeOrigin,
-  notCountedRow,
-  originOf,
-  publishedAtOrigin,
-  readDatesOf,
-  sameOrigin,
-  sectionOrigin,
-  underHeader,
-  whyRows,
-  type OriginField,
-} from '../lib/origin';
-import { mergedSources, mergedTarget, pageOfDoi, type EventLine } from '../lib/catalogue';
 import { deadLinksFor, readLinkCheck, type DeadLink } from '../lib/state';
-import { organization, organizationTitle } from '../lib/registers';
-import { filterHref, withBase } from '../lib/url';
-import { withdrawnTip, pinnedTip, termTip } from '../lib/tooltips';
-import { classificationLabel, statusLabel, termLabel } from '../lib/vocabulary';
-import { safeHtml, safeLinks } from '../safety.mjs';
+import '../styles/record.css';
 
 interface Props {
   pkg: CkanPackage;
@@ -75,470 +59,131 @@ interface Props {
   /** When that check ran. */
   linkCheckedAt?: string;
 }
-const {
-  pkg,
-  events = [],
-  headingLevel = 'h1',
-  deadLinks,
-  linkCheckedAt,
-} = Astro.props;
+const { pkg, events = [], headingLevel = 'h1', deadLinks, linkCheckedAt } = Astro.props;
+const Heading = headingLevel;
+const sub = headingLevel === 'h1' ? 'h2' : 'h3';
+const Sub = sub;
+const uid = pkg.name;
+// On its own page a section's link is short, `#cite-this`; the gallery renders
+// many records on one page, so there each is the record's own.
+const sectionId = (name: string) => (headingLevel === 'h1' ? name : `${uid}-${name}`);
+
+// Merged away into another record — a preprint into its published version, say
+// (ADR-0042): kept and citable, not listed. Its "Listed as" row names the
+// record that is, and that record's "Also catalogued as" row names it back.
+const target = isMergedAway(pkg) ? await mergedTarget(pkg) : undefined;
+const mergedIn = await mergedSources(pkg);
+const model = buildModel(pkg, events as { event_type: string; source_system?: string; observed_at: string }[], {
+  target: target?.pkg,
+  mergedIn: mergedIn.map((entry) => entry.pkg),
+  pageOf: await pageOfDoi(),
+});
+const notes = buildNotes(model);
+const { textOf } = notes;
+
 const linkCheck = readLinkCheck();
 const dead = deadLinks ?? deadLinksFor(pkg.name, linkCheck);
-const deadCheckedAt = linkCheckedAt ?? linkCheck?.finished_at;
-const Heading = headingLevel;
-
-const notes = curatorNotesOf(pkg);
-const authors = authorsOf(pkg);
-const kind = resourceKindOf(pkg);
-const resourceType = resourceTypeOf(pkg);
-const access = extra(pkg, 'access_status');
-const embargo = extra(pkg, 'embargo_date');
+const checkedAt = linkCheckedAt ?? linkCheck?.finished_at;
 const retraction = retractionOf(pkg);
 const withdrawn = isWithdrawn(pkg);
-// Merged away into another record — a preprint into its published version, say
-// (ADR-0042). Kept and citable, but not listed; the "Listed as" row names the
-// record that is, as a page in this catalogue, and that record's "Also
-// catalogued as" row names this one.
-const merged = isMergedAway(pkg);
-// Removed from the listings by a curator, who had to say why: the page quotes it.
-const curatorSuppressed = isCuratorSuppressed(pkg);
-const target = merged ? await mergedTarget(pkg) : undefined;
-const mergedIn = await mergedSources(pkg);
-// Out of scope: meets none of the three inclusion tests (ADR-0043). Kept and
-// citable, not listed — and the page has to say which, and why.
-const outOfScope = isOutOfScope(pkg);
-// The other side of a merge stands in a row of its own, by its DOI.
-const otherSide = [target, ...mergedIn].map((entry) => (entry && extra(entry.pkg, 'doi')) || '');
-// A citation that earns the record its place stands under "Why it's here",
-// so not under Related as well (ux-07).
-const cited = new Set(claimsOf(pkg).map(citedDoi).filter(Boolean));
-// The retraction has its own flag. Compared by value: each accessor parses the
-// extra afresh, so the same relation is never the same object twice.
-const related = otherRelatedIdentifiersOf(pkg, otherSide).filter(
-  (r) =>
-    !(retraction && r.relation === retraction.relation && r.identifier === retraction.identifier) &&
-    !cited.has(bareDoi(r.identifier))
-);
-// Curator links and source resources are both strings somebody else chose, and
-// escaping an `href` does not disarm `javascript:`. The harvest filters them on
-// the way in; the renderer filters them again, because the renderer is what
-// makes them clickable (site-01). The cross-links a merge wrote
-// (harvest/dedupe.py) name the records the two rows above already link to here.
-const mergeLinks = new Set([
-  ...(target ? [`Catalogued as ${extra(pkg, 'merged_into')}`] : []),
-  ...mergedIn.map((entry) => `Also catalogued as ${extra(entry.pkg, 'identity_key')}`),
-]);
-const links = safeLinks(localLinksOf(pkg)).filter((link) => !mergeLinks.has(link.label ?? ''));
-// Files are the work's own files: not a host "Published at" links, nor the
-// DOI's resolver (ux-05).
-const resources = safeLinks(filesOf(pkg));
-const institution = organizationTitle(pkg.owner_org);
-// The institution is *inferred* from publisher, affiliation or research
-// organisation (harvest/institutions.py) — nobody registers anything here — so
-// the row links out to the ROR record that identifies the organisation rather
-// than asserting more than `organizations.yaml` knows.
-const institutionRor = organization(pkg.owner_org)?.ror;
-
-// Section heading ids are scoped to the record, because the gallery renders
-// fourteen record bodies on one page and duplicate ids break every
-// aria-labelledby on it. The slug is already unique and already CKAN-safe.
-const uid = pkg.name;
-
-// How stable this record's identity is. `fragile` is documented as fragile in
-// harvest/CONTRACT.md §4 — a corrected upstream title produces a different key
-// and therefore a second record — so the page says so rather than presenting
-// all three kinds as equally solid.
-const IDENTITY_KIND: Record<string, string> = {
-  doi: 'derived from the DOI, and stable across a retitle',
-  source: 'derived from its id at the system that describes it',
-  fragile: 'hashed from title, first author and year — fragile, and liable to split if the title is corrected',
-};
-const identityKind = extra(pkg, 'identity_kind');
 const licenseUnmapped = extra(pkg, 'license_mapped') === 'false';
-const pinned = boolExtra(pkg, 'pinned');
+// The DOI is where a work with no landing page opens: "via", not "at".
+const openText = model.home ? (model.home.label === 'its DOI' ? 'Open via its DOI' : `Open at ${model.home.label}`) : undefined;
 
-// Who said each value, and when the catalogue read it (#60).
-const dates = readDatesOf(events);
-const origin = (field: OriginField) => originOf(pkg, field, dates);
-// A row names its field, and its origin follows from it; a merge row is the
-// catalogue's own doing.
-const withOrigin = (row: Row): Row => ({
-  ...row,
-  origin: row.origin ?? (row.field ? originOf(pkg, row.field as OriginField, dates) : mergeOrigin(pkg)),
-});
-
-// What it is.
+const external = (url?: string) => Boolean(url && /^https?:/.test(url));
 const rows: Row[] = [
-  // A merged-away record has no banner: its "Listed as" row carries the term,
-  // linked to every record merged away, on the Not included page (#39). Where
-  // the catalogue holds no page for the record it was merged into, the row
-  // is the term alone, so the page still says it is not listed.
-  ...identifierRows(pkg, {
-    listedAs: target?.pkg,
-    alsoCatalogued: mergedIn.map((entry) => entry.pkg),
-    listedAsTag: {
-      label: termLabel('merged-record'),
-      tip: termTip('merged-record'),
-      href: withBase('/not-included/?reason=merged-record'),
-    },
-    mergedAway: merged,
-  }),
-  // One classification (#57), shown once: "Journal article (Publication)",
-  // linked to everything else of its type. The record keeps both fields for
-  // CKAN; the reader sees one row.
-  {
-    field: 'resource_type',
-    label: 'Type',
-    value: classificationLabel(resourceType, kind),
-    href: resourceType ? filterHref('type', resourceType) : kind && filterHref('kind', kind),
-  },
-  { field: 'published_date', label: 'Publication date', value: formatDate(extra(pkg, 'published_date')) },
-  { field: 'publisher', label: 'Publisher', value: extra(pkg, 'publisher') },
-  { field: 'container', label: 'Published in', value: extra(pkg, 'container') },
-  // Grey literature — an OSTI report, a laboratory technical note — often has
-  // no DOI at all, and then the issuing laboratory's number is the only stable
-  // human-facing identifier there is (fixture osti-05).
-  { field: 'report_number', label: 'Report number', value: extra(pkg, 'report_number'), mono: true },
-  { field: 'version', label: 'Version', value: pkg.version, mono: true },
-  { field: 'license_id', label: 'Licence', value: licenseTitleOf(pkg) },
-  // The licence as stated, when the register could not map it: the
-  // warning above points here. A mapped licence quotes it in its origin note.
-  {
-    field: 'license_raw',
-    label: 'Licence as stated',
-    value: licenseUnmapped ? extra(pkg, 'license_raw') : undefined,
-    mono: true,
-  },
-  {
-    field: 'access_status',
-    label: 'Availability',
-    value: statusLabel(access ?? 'unknown') + (access === 'embargoed' && embargo ? ` until ${formatDate(embargo)}` : ''),
-    href: filterHref('availability', availabilityOf(pkg)),
-  },
-  { field: 'embargo_date', label: 'Embargoed until', value: access === 'embargoed' ? undefined : formatDate(embargo) },
-  {
-    field: 'owner_org',
-    label: 'Institution',
-    value: institution,
-    link: institutionRor ? { href: institutionRor, label: institutionRor.replace(/^https?:\/\//, '') } : undefined,
-  },
-  {
-    field: 'related_identifiers',
-    label: 'Related',
-    items: related.map((item) => `${item.relation ?? 'related'} ${item.identifier}`),
-    mono: true,
-  },
-]
-  .filter((row) => row.value || row.items?.length)
-  .map(withOrigin);
-// The title's origin is said once, beside it, as the header's (ux-03): the
-// authors and the values below inherit it where theirs is the same. "What it
-// is" names its own beside its heading only where most of it shares another;
-// the description and each row name theirs only where it differs.
-const titleOrigin = origin('title');
-const header = headerOrigin(titleOrigin);
-const authorsOrigin = header && sameOrigin(origin('authors'), header) ? undefined : origin('authors');
-const what = underHeader(header, [...(pkg.notes ? [{ origin: origin('notes') }] : []), ...rows]);
-const descriptionOrigin = pkg.notes ? what.rows[0].origin : undefined;
-const whatRows = (pkg.notes ? what.rows.slice(1) : what.rows) as Row[];
-const whatInherits = Boolean(what.origin || header);
-
-// Why it's here (ADR-0043 §3 as amended): each Task with the claims behind it,
-// as links to where each was made (#10), then the other grounds.
-const why = sectionOrigin(whyRows(pkg, await pageOfDoi()));
-// A record written before claims (#59) says why in one sentence. An
-// out-of-scope record's banner is its why: the section would repeat it (ux-02).
-const whySentence = why.rows.length || outOfScope ? undefined : inclusionEvidenceOf(pkg);
-const showWhy = why.rows.length > 0 || Boolean(whySentence);
-const notCounted = notCountedRow(pkg);
-
-// Where it is published (#61): each host that holds the work or a copy, the
-// landing page's first. The harvest derives them from every system's links.
-const where: Row[] = [{ ...publishedAtRow(pkg), origin: publishedAtOrigin(pkg) }];
-
-// The catalogue's own bookkeeping, for whoever needs it: how it keys the record,
-// which system's account it shows (#61), and which it has read. The system's
-// own id is left out where it is the DOI, already shown above.
-const describedBy = extra(pkg, 'source_system') && sourceLabel(extra(pkg, 'source_system') as string);
-const sourceId = extra(pkg, 'source_id');
-const technical: Row[] = [
-  { label: 'Identity key', value: extra(pkg, 'identity_key'), mono: true },
-  { label: 'Identity', value: identityKind && IDENTITY_KIND[identityKind] },
-  { label: termLabel('described-by'), value: describedBy },
-  {
-    label: `Id at ${describedBy || 'that system'}`,
-    value: sourceId !== extra(pkg, 'doi') ? sourceId : undefined,
-    mono: true,
-  },
-  { label: termLabel('change-token'), value: extra(pkg, 'source_key'), mono: true },
-  { label: termLabel('read-from'), items: sourceSystemsOf(pkg).map(sourceLabel) },
-  { label: 'First seen', value: formatDate(extra(pkg, 'first_seen')) },
-  { label: 'Last confirmed', value: formatDate(extra(pkg, 'last_seen')) },
-  ...(notCounted ? [notCounted] : []),
+  ...notes.rows.map((row) => ({
+    key: row.key,
+    label: row.label,
+    value: row.value,
+    mono: row.mono,
+    items: row.items?.map((item) => ({ value: item.text, href: item.url, external: external(item.url) })),
+    refs: row.refs,
+    mark: markOf(row.refs),
+  })),
+  ...(notes.tasks.length
+    ? [{
+        key: 'tasks',
+        label: notes.tasks.length === 1 ? 'Task' : 'Tasks',
+        items: notes.tasks.map((task) => ({ value: task.label, refs: task.refs })),
+        mark: markOf(notes.tasks.flatMap((task) => task.refs)),
+      }]
+    : []),
+  ...(notes.grounds.length
+    ? [{
+        key: 'grounds',
+        label: 'Included because',
+        items: notes.grounds.map((ground) => ({ value: ground.text, href: ground.url, external: external(ground.url), refs: ground.refs })),
+        mark: markOf(notes.grounds.flatMap((ground) => ground.refs)),
+      }]
+    : []),
 ];
 ---
 
-<article class="record">
-  {outOfScope && <OutOfScopeBanner evidence={inclusionEvidenceOf(pkg)} />}
-  {curatorSuppressed && <SuppressedBanner reason={extra(pkg, 'suppressed_reason')} />}
-  {withdrawn && (
-    <WithdrawnBanner withdrawnAt={extra(pkg, 'withdrawn_at')} sourceUrl={extra(pkg, 'source_url')} />
-  )}
-  {retraction && (
-    <RetractionFlag identifier={retraction.identifier} identifierType={retraction.identifier_type} />
-  )}
+<article class="rec">
+  {isOutOfScope(pkg) && <OutOfScopeBanner evidence={inclusionEvidenceOf(pkg)} />}
+  {isCuratorSuppressed(pkg) && <SuppressedBanner reason={extra(pkg, 'suppressed_reason')} />}
+  {withdrawn && <WithdrawnBanner withdrawnAt={extra(pkg, 'withdrawn_at')} sourceUrl={extra(pkg, 'source_url')} />}
+  {retraction && <RetractionFlag identifier={retraction.identifier} identifierType={retraction.identifier_type} />}
+  <LinkRotNote links={dead} checkedAt={checkedAt} headingLevel={sub} />
 
-  <LinkRotNote links={dead} checkedAt={deadCheckedAt} headingLevel={headingLevel === 'h1' ? 'h2' : 'h3'} />
+  <header class="rec__head">
+    <Heading class="rec__title">{pkg.title} <NoteRefs refs={notes.title} uid={uid} textOf={textOf} /></Heading>
+    {model.home && !withdrawn && (
+      <Button variant="primary" href={model.home.url} class="rec__open" rel="noopener external">{openText}</Button>
+    )}
+  </header>
 
-  <Origin origin={titleOrigin} section={Boolean(header)}>
-    <Heading class="record__title">{pkg.title}</Heading>
-  </Origin>
-
-  {authors.length > 0 && (
-    <Origin origin={authorsOrigin} inherited={Boolean(header)}>
-      <p class="record__authors">
-        {authors.map((author, index) => (
-          <>
-            {index > 0 && <span class="icon" aria-hidden="true" data-icon="; "></span>}
-            <span class="record__author">
-              {author.name}
-              {author.orcid && (
-                <a class="record__orcid meta" href={`https://orcid.org/${author.orcid}`} rel="noopener external">
-                  <span class="visually-hidden">ORCID for {author.name}: </span>{author.orcid}
-                </a>
-              )}
-            </span>
-          </>
-        ))}
-      </p>
-    </Origin>
-  )}
-
-  {(withdrawn || pinned) && (
-    <div class="row record__badges">
-      {withdrawn && <Badge tone="withdrawn" icon="⊘" tip={withdrawnTip}>Withdrawn</Badge>}
-      {/* Not violet: violet is reserved site-wide for machine inference
-          (ADR-0028 §5, ADR-0039 §4), and a pin is the opposite — a human
-          overruling the model. Painting it violet inverted the signal
-          (compliance-12). It reads as curation, like the curator-note panel. */}
-      {pinned && <Badge icon="⌾" tip={pinnedTip}>Pinned by a curator</Badge>}
-    </div>
-  )}
+  <AuthorList authors={authorsOf(pkg)} />
 
   {licenseUnmapped && (
-    <Panel tone="warning" icon="⚠" heading="The stated licence was not recognised" headingLevel="h2">
+    <Panel tone="warning" icon="⚠" heading="The stated licence was not recognised" headingLevel={sub}>
       <p>
-        The licence stated for this work is not in the catalogue's register, so
-        it is recorded as “not specified”. <strong>It has not been assumed to be
-        open.</strong> The exact wording is below; check it before reusing
-        anything here.
+        It is not in the catalogue's register, so it is recorded as “not
+        specified” and <strong>has not been assumed to be open</strong>. Check
+        its wording, below, before reusing anything here.
       </p>
     </Panel>
   )}
 
-  <section aria-labelledby={`${uid}-what-heading`}>
-    <Origin origin={what.origin} section>
-      <h2 id={`${uid}-what-heading`}>What it is</h2>
-    </Origin>
-    {/* `set:html` because a description is real markup — paragraphs, lists and
-        links — but through the allow-list, not raw. The adapters sanitise on the
-        way in; this is the boundary refusing to depend on that (site-02). */}
-    {pkg.notes && (
-      <Origin origin={descriptionOrigin} inherited={whatInherits}>
-        <div class="record__notes prose" set:html={safeHtml(pkg.notes)} />
-      </Origin>
-    )}
-    <MetadataList rows={whatRows} notes={notes} noteOrigin={curatorOrigin(pkg)} inheritOrigin={whatInherits} />
-    {notes
-      .filter((note) => !note.field)
-      .map((note) => (
-        <Panel tone="info" icon="✎" class="record__note">
-          <Origin origin={curatorOrigin(pkg)}>
-            <p>{note.note}</p>
-            {note.added_at && <p class="meta secondary">{formatDate(note.added_at)}</p>}
-          </Origin>
-        </Panel>
+  {/* `set:html` inside, through the allow-list: a description is real markup,
+      paragraphs, lists and links, never raw (site-02). */}
+  {pkg.notes && <Abstract html={pkg.notes} uid={uid} refs={notes.summary} textOf={textOf} />}
+
+  <MetadataList rows={rows} uid={uid} textOf={textOf} />
+
+  {notes.curatorNotes.map((note) => (
+    <Panel tone="info" icon="✎" class="rec__curator-note">
+      <p>{note.note}</p>
+      <p class="meta secondary">
+        <a href={model.annotation} rel="noopener external">A curator's note</a>{note.added_at && `, ${formatDate(note.added_at)}`}
+      </p>
+    </Panel>
+  ))}
+
+  <section class="rec__notes" aria-labelledby={`${uid}-notes-heading`}>
+    <Sub class="visually-hidden" id={`${uid}-notes-heading`}>Sources and notes</Sub>
+    <ol class="rec__footnotes">
+      {notes.notes.map((note) => (
+        <li id={`${uid}-note-${note.n}`} value={note.n} data-integrity={note.integrity}>
+          {note.parts.map((part) =>
+            'ref' in part ? <NoteRefs refs={[part.ref]} uid={uid} textOf={textOf} /> : 'link' in part ? <a href={part.link} rel="noopener external">{part.text}</a> : part.text
+          )}
+        </li>
       ))}
-  </section>
-
-  {showWhy && (
-    <section aria-labelledby={`${uid}-why-heading`}>
-      <Origin origin={why.origin} section>
-        <h2 id={`${uid}-why-heading`}>Why it's here</h2>
-      </Origin>
-      {why.rows.length > 0 ? <MetadataList rows={why.rows} inheritOrigin={Boolean(why.origin)} /> : <p>{whySentence}</p>}
-    </section>
-  )}
-
-  <section aria-labelledby={`${uid}-where-heading`}>
-    <h2 id={`${uid}-where-heading`}>Where it is</h2>
-
-    {/* Published at (#61): where the work itself is, one link per host. */}
-    <MetadataList rows={where} />
-
-    {/* Withdrawn records keep their files section *off*. The runbook is
-        explicit — "never imply the artifact is downloadable" — and a live
-        download list under a withdrawal banner says exactly that
-        (product-e2e-04). The links are not lost: the banner points at where
-        it was published, and the event history records what was seen and when. */}
-    {resources.length > 0 && !withdrawn && (
-      <>
-        <h3 id={`${uid}-files-heading`}>Files</h3>
-        <Origin origin={origin('resources')}>
-          <ul class="record__files">
-            {resources.map((resource) => (
-              <li>
-                <a href={resource.url} rel="noopener external">{resource.name ?? resource.url}</a>
-                {resource.format && <span class="meta secondary"> · {resource.format}</span>}
-              </li>
-            ))}
-          </ul>
-        </Origin>
-      </>
-    )}
-
-    {resources.length > 0 && withdrawn && (
-      <>
-        <h3 id={`${uid}-files-withdrawn-heading`}>Files as last seen</h3>
-        <p class="secondary">
-          {resources.length === 1 ? 'One file was' : `${resources.length} files were`}
-          {' '}listed where it was published when this record was last confirmed. The record
-          has since been withdrawn upstream, so they are recorded here as history —
-          not offered as downloads, and not expected to resolve.
-        </p>
-        <ul class="record__files">
-          {resources.map((resource) => (
-            <li>
-              <span class="meta">{resource.name ?? resource.url}</span>
-              {resource.format && <span class="meta secondary"> · {resource.format}</span>}
-            </li>
-          ))}
-        </ul>
-      </>
-    )}
-
-    {links.length > 0 && (
-      <Origin origin={curatorOrigin(pkg)}>
-        <ul class="record__links">
-          {links.map((link) => (
-            <li><a href={link.url} rel="noopener external">{link.label ?? link.url}</a></li>
-          ))}
-        </ul>
-      </Origin>
+    </ol>
+    {notes.key.length > 0 && (
+      <ul class="rec__key" role="list" aria-label="What the marks and the colours of the note numbers mean">
+        {notes.key.map((line) => (
+          <li data-integrity={line.integrity}><Shape glyph={line.glyph} /> {line.words}</li>
+        ))}
+      </ul>
     )}
   </section>
 
-  <CitationBlock pkg={pkg} />
+  <CitationBlock pkg={pkg} id={sectionId('cite-this')} level={sub} />
 
-  {/* The catalogue's own bookkeeping: its heading in the outline, where a
-      screen reader's heading list reaches it, and the rows behind one
-      disclosure, closed until asked for (ux-04). */}
-  <section aria-labelledby={`${uid}-technical-heading`}>
-    <h2 id={`${uid}-technical-heading`}>Technical details</h2>
-    <details class="record__technical">
-      <summary class="record__technical-summary">
-        Identity, sources and history<span class="icon record__technical-icon" aria-hidden="true" data-icon="▸"></span>
-      </summary>
-      <MetadataList rows={technical} />
-      <EventHistory
-        events={events}
-        id={`${uid}-history`}
-        firstSeen={extra(pkg, 'first_seen')}
-        lastSeen={extra(pkg, 'last_seen')}
-        headingLevel="h3"
-      />
-    </details>
-  </section>
+  <CatalogueEntry model={model} uid={uid} ofPlace={notes.refOfPlace} textOf={textOf} id={sectionId('catalogue-entry')} level={sub} />
+
+  <EventHistory events={events as Record<string, any>[]} id={sectionId('record-history')} firstSeen={extra(pkg, 'first_seen')} lastSeen={extra(pkg, 'last_seen')} headingLevel={sub} />
 </article>
-
-<style>
-  .record > :global(* + *) {
-    margin-block-start: var(--space-6);
-  }
-
-  .record__title {
-    margin-bottom: var(--space-2);
-  }
-
-  .record__authors {
-    margin-block-start: 0;
-    max-width: var(--font-measure-prose);
-  }
-
-  /* A name stays on one line where it fits, and wraps within itself where it
-     is longer than the line (a laboratory's full name), never widening the
-     page (WCAG 1.4.10). */
-  .record__author {
-    display: inline-block;
-    max-width: 100%;
-  }
-
-  .record__orcid {
-    margin-inline-start: var(--space-1);
-    font-size: var(--font-size-caption);
-  }
-
-  .record__badges {
-    gap: var(--space-2);
-  }
-
-  .record__note {
-    margin-block-start: var(--space-3);
-  }
-
-  /* A description may hold a bare URL longer than a phone's line. */
-  .record__notes {
-    overflow-wrap: anywhere;
-    margin-block-start: var(--space-3);
-    margin-block-end: var(--space-4);
-  }
-
-  /* A file's name is often one long word: it wraps rather than widen the page. */
-  .record__files,
-  .record__links {
-    margin: var(--space-3) 0 0;
-    padding: 0 0 0 var(--space-4);
-    overflow-wrap: anywhere;
-  }
-
-  /* The catalogue's own bookkeeping: closed until asked for. The control reads
-     like every in-place action on the site — a facet's "Show all", a long
-     list's fold: text in the link colour, the glyph after it, an aria-hidden
-     span as Origin's is, turning over when open, at the --space-6 target
-     height (WCAG 2.2). */
-  .record__technical {
-    margin-block-start: var(--space-2);
-  }
-
-  .record__technical-summary {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    min-height: var(--space-6);
-    color: var(--text-link);
-    list-style: none;
-    cursor: pointer;
-  }
-
-  .record__technical-summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .record__technical-summary:hover {
-    color: var(--action-hover);
-    text-decoration: underline;
-  }
-
-  .record__technical-icon {
-    display: inline-block;
-    transition: transform var(--duration-fast) var(--easing-standard);
-  }
-
-  .record__technical[open] .record__technical-icon {
-    transform: rotate(90deg);
-  }
-
-  .record__technical > :global(* + *) {
-    margin-block-start: var(--space-4);
-  }
-</style>

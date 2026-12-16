@@ -152,52 +152,6 @@ export const otherRelatedIdentifiersOf = (pkg: CkanPackage, shown: string[] = []
   );
 };
 
-/** Another record, as a value that links to its page here: its DOI, or its title when it has none. */
-const pageOf = (other: CkanPackage) => ({
-  value: extra(other, 'doi') ?? other.title,
-  href: recordPath(other.name),
-});
-
-/**
- * The rows that say which record this is: its DOI, its version DOIs (#52), and
- * either side of a merge (ADR-0042) — the record a merged-away one is listed
- * as, or the records merged into this one. Another record is named by its DOI,
- * because two descriptions of one artifact share a title and differ in that.
- * `listedAsTag` marks the record listed in a merged-away one's place: a badge
- * linking to the records merged away, which are not listed (#39). A
- * merged-away record (`mergedAway`) whose record the catalogue holds no page
- * for still has the row: "Not listed", with the badge.
- */
-export function identifierRows(
-  pkg: CkanPackage,
-  merge: {
-    listedAs?: CkanPackage;
-    alsoCatalogued?: CkanPackage[];
-    listedAsTag?: { label: string; tip?: { title: string; body: string }; href?: string };
-    mergedAway?: boolean;
-  } = {}
-) {
-  const { listedAs, alsoCatalogued = [], listedAsTag, mergedAway = false } = merge;
-  return [
-    { field: 'doi', label: 'DOI', value: extra(pkg, 'doi'), mono: true },
-    { field: 'alias_dois', label: 'Version DOIs', items: aliasDoisOf(pkg), mono: true },
-    {
-      label: 'Also catalogued as',
-      items: alsoCatalogued.map(pageOf),
-      mono: alsoCatalogued.every((other) => extra(other, 'doi')),
-    },
-    {
-      label: 'Listed as',
-      ...(listedAs
-        ? { ...pageOf(listedAs), tag: listedAsTag }
-        : mergedAway && listedAsTag
-          ? { value: 'Not listed', tag: listedAsTag }
-          : {}),
-      mono: Boolean(listedAs && extra(listedAs, 'doi')),
-    },
-  ];
-}
-
 export const isWithdrawn = (pkg: CkanPackage): boolean =>
   extra(pkg, 'lifecycle_state') === 'withdrawn' || boolExtra(pkg, 'withdrawn');
 
@@ -429,58 +383,6 @@ export function statedAt(pkg: CkanPackage, system: string): string | undefined {
   return system === 'zenodo' && doi ? `https://doi.org/${doi}` : undefined;
 }
 
-/** What is wrong, which decides where a fix sticks. */
-export type Problem =
-  /** A value a system states about the work: its title, its date, its licence. */
-  | { kind: 'description'; system: string }
-  /** That the work is in a community, an organisation or on a Task page. */
-  | { kind: 'listing'; url?: string; label: string }
-  /** Something the catalogue worked out: a type, an access status, a Task it matched. */
-  | { kind: 'classification'; field: string };
-
-/**
- * Where a reader goes to correct something, so that the fix sticks (#60,
- * ADR-0038). The catalogue shows what its sources state, so a description is
- * corrected in the repository's record of the work: the Zenodo deposit, the
- * GitHub repository, the report's OSTI record, or the publisher's page for a DOI
- * with no repository record here. A listing is corrected on the community or
- * Task page that made it. Only what the catalogue itself worked out is reported
- * to the catalogue, through its issue form.
- */
-export function reportIssueUrl(pkg: CkanPackage, problem: Problem): { href: string; label: string } | undefined {
-  if (problem.kind === 'listing') {
-    return problem.url ? { href: problem.url, label: problem.label } : undefined;
-  }
-  if (problem.kind === 'classification') {
-    const query = new URLSearchParams({
-      template: 'classification.yml',
-      title: `Classification: ${pkg.title}`.slice(0, 200),
-      record: pkg.name,
-      field: problem.field,
-    });
-    return { href: `${CATALOGUE_REPOSITORY}/issues/new?${query}`, label: 'this catalogue' };
-  }
-  const { system } = problem;
-  const doi = extra(pkg, 'doi');
-  if (system === 'github') {
-    const repository = statedAt(pkg, 'github');
-    return repository ? { href: `${repository.replace(/\/$/, '')}/issues`, label: 'GitHub' } : undefined;
-  }
-  if (system === 'datacite' || system === 'zenodo') {
-    const deposit = statedAt(pkg, 'zenodo');
-    if (deposit && (system === 'zenodo' || urlsOf(pkg).some((url) => SYSTEM_HOSTS.zenodo.test(url)))) {
-      return { href: deposit, label: 'Zenodo' };
-    }
-  }
-  if (system === 'datacite' || system === 'crossref' || system === 'zenodo') {
-    // A DOI is corrected by whoever registered it, at its landing page.
-    const landing = pkg.url ?? (doi ? `https://doi.org/${doi}` : undefined);
-    return landing ? { href: landing, label: extra(pkg, 'publisher') ?? 'its publisher' } : undefined;
-  }
-  const page = statedAt(pkg, system);
-  return page ? { href: page, label: authorityLabel(system) } : undefined;
-}
-
 /**
  * Where the work is published (`extras.published_at`, #61): each host that
  * holds it or a copy, named and linked, the landing page's first. The harvest
@@ -517,17 +419,6 @@ export function filesOf(pkg: CkanPackage) {
     return !(RESOLVERS.includes(hostname) && doi && bareDoi(resource.url) === bareDoi(doi));
   });
 }
-
-/**
- * The record page's "Published at" row: each host by name, linked to the work
- * there. With no host it has no values, so the row is left out, as every
- * empty row is.
- */
-export const publishedAtRow = (pkg: CkanPackage) => ({
-  field: 'published_at',
-  label: termLabel('published-at'),
-  items: publishedAtOf(pkg).map((host) => ({ value: host.label, href: host.url, external: true })),
-});
 
 /**
  * The availability value a filter uses (the shared `availability=` facet). It

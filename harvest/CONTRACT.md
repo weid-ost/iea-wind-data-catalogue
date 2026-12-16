@@ -1152,8 +1152,10 @@ states nothing and is never displaced. Fixture `x-42`.
 
 `extras.access_basis` is always written beside it: one sentence for a reader
 saying which rung answered, naming the source and, for rung 3, the licence; for
-rungs 4 and 5, what was looked at. The record page shows it as the
-availability's origin note. Its terms ("repository", "DOI registry",
+rungs 4 and 5, what was looked at. The record page shows it in the
+availability's note: a note of its own, citing the source, where a statement
+says what the repository serves or quotes the registry's words ("OSTI serves
+its full text"), and the rule's reason otherwise. Its terms ("repository", "DOI registry",
 "curator", "open licence") are defined in `vocabulary.yaml`. Fixture `x-40`.
 
 ### Claims — what places the work (ADR-0043 §3 as amended, #59)
@@ -1269,9 +1271,9 @@ by"): the one whose title it shows, and `extras.source_id` and
 `extras.source_key` are that system's own id and change token (§5), so the
 three name one system's account, which a CKAN harvester can fetch again.
 `extras.source_systems` lists every system that has read it ("Read from").
-The record page folds these under "Technical details", names the id "Id at
-<system>" and leaves it out where it is the DOI; the change token is shown
-there, not under every event. None
+The record page shows none of them: its notes name and link the record each
+system holds, and its Record history says when each was read and why it was
+read again. None
 of them says where the work is: that is `extras.published_at` (below, #61).
 
 ### Published at (#61, ADR-0040 §6 as amended)
@@ -1626,60 +1628,65 @@ other's landing page ("Catalogued as …", "Also catalogued as …" in
 
 Per-record rendering notes:
 
-* `extras.provenance` → an **origin** for every value the page shows
-  (`site/src/components/Origin.astro`, #60): the authority that stated it, or
-  "derived", "AI-inferred" (violet) or "curator". The title's origin stands
-  once beside it, as the header's, and the authors and the values below
-  inherit it where theirs is the same; "What it is" names its own beside its
-  heading only where most of it shares another, as does each section
-  (`headerOrigin`, `underHeader`, `sectionOrigin`). A value names its own only
-  where it differs from the nearest one above it. Opened, a note gives the read
-  date or what a derived value was worked out from, where to see it and where
-  to correct it. A mapped licence's note quotes `license_raw` only when the
-  system that stated the shown licence stated that wording. A software type's
+* `extras.provenance` → the **notes** every value cites (ADR-0028 as amended,
+  #60; `site/src/lib/provenance.ts` builds the page's model,
+  `site/src/lib/footnotes.ts` its notes). Each place the catalogue read about
+  the work is one numbered note, linked once, with the date it was read: the
+  record that describes it, a secondary source, each listing. How every other
+  value was inferred is a note of its own with its evidence, and a curator's
+  note on a value is a note too. A value cites the notes it rests on; the
+  number's colour and a mark at the right of its row give its integrity
+  (stated; a secondary source or a rule; AI; AI under 50% confidence; a red
+  cross reserved for sources that disagree). A statement that says more than
+  who made it is a note citing its source: a mapped licence's wording ("Zenodo
+  writes it “BSD-3-Clause”"), quoted only when the system that stated the
+  shown licence wrote it; the type IEA Wind lists it as. A software type's
   note gives the research-software rule's reason (a DOI, a Task, an IEA Wind
-  route, a research repository), never the title. `site/src/lib/origin.ts`
+  route, a research repository), never the title. `site/src/lib/provenance.ts`
   lists the fields (`ORIGIN_FIELDS`).
-* `extras.claims` → "Why it's here": one Task chip per Task, each followed by
-  its claims as links worded beside the chip ("In its Zenodo community"), then
-  the other grounds (#10). Claims with `basis: none` stand in Technical
-  details, as "Not counted".
-* Correction links go where a fix sticks (`reportIssueUrl`,
-  `site/src/lib/record.ts`): a value a system stated → the repository's
-  record of the work (the Zenodo deposit, the GitHub repository's issues, the
-  OSTI record, else the DOI's landing page); a listing (a claim whose route is
-  `community:`, `org:`, `task-page:` or `topic:`) → the community, organisation
-  or Task page at its `url`; what the catalogue derived or a model inferred →
-  the catalogue's issue form (`.github/ISSUE_TEMPLATE/classification.yml`). A
-  Task whose claims several systems made has a correction link for each.
-* Internals (identity key, source id and key, the systems harvested from, the
-  event history) sit under a "Technical details" heading at the page's end,
-  behind one closed disclosure.
-* `resources` → "Files", under "Published at": each resource that is a file of
-  the work's own. One whose URL a `published_at` host already links, or that is
-  the DOI resolver (`harvest/published.py` `RESOLVERS`) for the record's own
-  DOI, is left out, and with none left there is no "Files" heading.
+* `extras.claims` → the Task row: each Task, citing the notes of the claims
+  that put the work in it (its community, its Task's page, its own metadata),
+  and for a work in no Task the "Included because" row, its other grounds
+  (#10). "Catalogue entry" names the routes that found the work, each once:
+  those that count, or all of them when none does. Claims with `basis: none`
+  are not on the record page; the Not included page names them.
+* Corrections go where a fix sticks: a value a system stated, at the record
+  its note links (the Zenodo deposit, the GitHub repository, the OSTI record,
+  the DOI's landing page); a listing, at the community, organisation or Task
+  page its note links; what the catalogue inferred or a model guessed, through
+  the catalogue's issue form ("Report a value the catalogue inferred wrongly",
+  `.github/ISSUE_TEMPLATE/classification.yml`).
+* The identity key and each system's id and change token are not on the page
+  (`tests/test_site_registers_match.py` `NOT_SHOWN` says why). The Record
+  history names each read of a source in words: the first, a read again after
+  a catalogue update (the source key's `~mN` changed), the source's own
+  update, a route that found it again.
+* `resources` → "Files": each resource that is a file of the work's own. One
+  whose URL a `published_at` host already links, or that is the DOI resolver
+  (`harvest/published.py` `RESOLVERS`) for the record's own DOI, is left out,
+  and with none left there is no "Files" row.
 * `inclusion_basis: none` → the out-of-scope banner: the term, linked to the
   Not included page under that reason, the `inclusion_evidence` once, and a
-  link to the rule on About; such a record has no "Why it's here" section. A
+  link to the rule on About; such a record has no "Included because" row. A
   curator's suppression → the banner headed by its term, linked likewise, with
   the curator's `suppressed_reason`. A merged-away record whose `merged_into`
-  names no record here still has its "Listed as" row: "Not listed", tagged
-  with the merged-record term (fixture `r-19`).
+  names no record here still has its "Listed as" row: "Not listed", linked to
+  the Not included page under the merged-record reason (fixture `r-19`).
 * A `cites` or `cited-by` claim naming a DOI a record here holds links to that
   record's page, and its DOI is not repeated under "Related".
 * `extras.lifecycle_state == "withdrawn"` → the withdrawal banner,
   `role="status"`, at the top of `<main>`. **Keep the page and the URL.**
-* `extras.curator_notes` → rendered *beside* the value it annotates, with the
-  upstream value still shown verbatim. Both truths on the page (`x-10`).
+* `extras.curator_notes` → a note on a value is a note that value cites, with
+  the upstream value still shown verbatim; a note on the record stands below
+  the values, linked to its annotation file. Both truths on the page (`x-10`).
 * `extras.access_status` → the Availability row, labelled from
   `vocabulary.yaml` (`unknown` reads "Not stated"), with `extras.access_basis`
-  as its origin note and in the availability badge's tooltip on a card. Never
-  imply a download that requires an account or is embargoed.
+  in its note and in the availability badge's tooltip on a card. Never imply a
+  download that requires an account or is embargoed.
 * `extras.published_at` → the catalogue's "Published at" facet, which counts a
-  record under each of its hosts, the "Published at" row that opens the record
-  page's "Where it is", and the host a card's link names when the record has
-  no DOI.
+  record under each of its hosts, the record page's "Open at …" button (its
+  first host, where the work lives) and "Also at" row (the others), and the
+  host a card's link names when the record has no DOI.
 * `extras.iea_task` → task chips; resolve display names from `groups.yaml`.
 * `extras.alias_dois` → the record's Version DOIs, under its DOI, once: in
   full up to ten, folded behind "Show all N" past that, searchable, and not

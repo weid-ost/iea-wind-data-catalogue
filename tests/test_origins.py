@@ -3,9 +3,9 @@
 The page names who said each value: the system that stated it, "derived" for a
 catalogue rule, "AI-inferred" for a model, "curator" for a person. It reads that
 from ``extras.provenance``, so every field the page shows must have an entry
-there on every committed record. ``site/src/lib/origin.ts`` lists the fields
-(``ORIGIN_FIELDS``); this file reads the list from there, so the two cannot
-drift apart.
+there on every committed record. ``site/src/lib/provenance.ts`` lists the
+fields (``ORIGIN_FIELDS``); this file reads the list from there, so the two
+cannot drift apart.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tests"))
 
 import test_crosscutting as cross  # noqa: E402
-ORIGIN_TS = REPO / "site" / "src" / "lib" / "origin.ts"
+ORIGIN_TS = REPO / "site" / "src" / "lib" / "provenance.ts"
 
 #: Fields held on the package itself rather than in its extras.
 TOP_LEVEL = {"title", "notes", "version", "license_id", "owner_org", "resources"}
@@ -33,7 +33,7 @@ TOP_LEVEL = {"title", "notes", "version", "license_id", "owner_org", "resources"
 def origin_fields() -> list[str]:
     source = ORIGIN_TS.read_text(encoding="utf-8")
     block = re.search(r"ORIGIN_FIELDS = \[(.*?)\] as const", source, re.S)
-    assert block, "site/src/lib/origin.ts no longer declares ORIGIN_FIELDS"
+    assert block, "site/src/lib/provenance.ts no longer declares ORIGIN_FIELDS"
     return re.findall(r"'([a-z_]+)'", block.group(1))
 
 

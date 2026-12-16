@@ -1,8 +1,8 @@
 /**
- * The footnotes of the record page concept: each source the catalogue read,
- * once, numbered, then a note for each value a rule, a model or a curator
- * supplied. Every value cites its notes, and each citation carries the
- * integrity of the value it stands beside:
+ * A record page's notes: each source the catalogue read, once, numbered, then
+ * a note for each value a rule, a model or a curator supplied, and for each
+ * value a curator annotated. Every value cites its notes, and each citation
+ * carries the integrity of the value it stands beside:
  *
  * - `stated`: the record that describes the work states it, or a listing
  *   places the work in a Task (green);
@@ -13,8 +13,8 @@
  * - `conflict`: sources disagree (red). The catalogue does not record
  *   disagreements yet, so nothing produces it.
  */
-import { placeOf, type Evidence, type How, type Model, type Place } from '../model';
-import { prose } from '../words';
+import { formatDate, type CuratorNote } from './record';
+import { placeOf, prose, type Evidence, type How, type Model, type Place } from './provenance';
 
 export type Integrity = 'stated' | 'secondary' | 'rule' | 'ai' | 'uncertain' | 'conflict';
 
@@ -78,7 +78,7 @@ export function buildNotes(model: Model) {
   const ofPlace = (place: Place): Integrity => (place.id === model.primary || place.role === 'lists' ? 'stated' : 'secondary');
   const numberOf = new Map(sources.map((place, index) => [place.id, index + 1]));
   const refOf = (place: Place): Ref => ({ n: numberOf.get(place.id)!, integrity: ofPlace(place) });
-  const annotation = model.places.find((place) => place.role === 'curator')?.url;
+  const annotation = model.annotation;
 
   const notes: Note[] = sources.map((place, index) => {
     const read = place.read ? `, read ${place.read}.` : '.';
@@ -158,11 +158,37 @@ export function buildNotes(model: Model) {
       });
       return { ...row, items, refs: cited.length ? dedupe(cited) : refsOf(row.label, row.how, row.places, row.reason, row.confidence) };
     }
-    return { ...row, refs: refsOf(row.label, row.how, row.places, row.reason, row.confidence) };
+    const refs = refsOf(row.label, row.how, row.places, row.reason, row.confidence);
+    // A statement that says more than who made it ("OSTI serves its full
+    // text", "Zenodo writes it “BSD-3-Clause”") is a note of its own, citing
+    // the source that made it.
+    const source = row.places.map((id) => placeOf(model, id)).find((place): place is Place => Boolean(place && numberOf.has(place.id)));
+    if (row.how === 'stated' && row.detail && source) {
+      const lead = `${row.label}: ${row.detail}`;
+      refs.push(note(ofPlace(source), `${lead}.`, [{ text: `${lead} ` }, { ref: refOf(source) }, { text: '.' }]));
+    }
+    return { ...row, refs };
   });
   const tasks = model.placements.map((placement) => ({ ...placement, refs: evidenceRefs(placement.label, placement.evidence) }));
   // A work in no Task is here for another reason, which its row gives.
   const grounds = tasks.length ? [] : model.grounds.map((ground) => ({ ...ground, refs: evidenceRefs('Included because', [ground]) }));
+
+  // A curator's note on a value is a note of its own, cited beside the value;
+  // a note on the record as a whole, or on a value the page does not show,
+  // stands on its own under the values.
+  const onRecord: CuratorNote[] = [];
+  for (const entry of model.curatorNotes) {
+    const row = rows.find((candidate) => candidate.key === entry.field);
+    const refs = entry.field === 'title' ? title : entry.field === 'notes' ? summary : row?.refs;
+    if (!refs) {
+      onRecord.push(entry);
+      continue;
+    }
+    const label = entry.field === 'title' ? 'Title' : entry.field === 'notes' ? 'Summary' : row!.label;
+    const date = entry.added_at ? `, ${formatDate(entry.added_at)}` : '';
+    const text = `${label}: a curator notes “${entry.note}”${date}.`;
+    refs.push(note('secondary', text, withCurator(text)));
+  }
 
   const used = new Set(notes.map((entry) => keyOf(entry.integrity)));
   return {
@@ -172,6 +198,8 @@ export function buildNotes(model: Model) {
     rows,
     tasks,
     grounds,
+    /** A curator's notes on the record as a whole. */
+    curatorNotes: onRecord,
     /** The key's lines: only the integrities this record shows. */
     key: INTEGRITY.filter((line) => used.has(line.integrity)),
     /** A note's words, for its citation's tooltip. */

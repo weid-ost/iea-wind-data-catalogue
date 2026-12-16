@@ -1,17 +1,11 @@
 /*
- * The record page concept (/dev/provenance/<record>/). Tokens only: no hex,
- * no raw px (scripts/check-tokens.mjs). Colour is text and icons, never a
- * surface. The integrity colours are aliases of tokens the catalogue already
- * has; a real page would give them tokens of their own in design-tokens.json.
+ * The record page (RecordDetail and the components it composes). Tokens only:
+ * no hex, no raw px (scripts/check-tokens.mjs). Colour is text and icons,
+ * never a surface; the integrity colours are `--integrity-*`
+ * (design-tokens.json, component.integrity). The values' rows are
+ * MetadataList's.
  */
 .rec {
-  --integrity-stated: var(--badge-provenance-api);
-  --integrity-secondary: var(--badge-provenance-pattern);
-  --integrity-rule: var(--badge-provenance-pattern);
-  --integrity-ai: var(--badge-provenance-llm);
-  --integrity-uncertain: var(--badge-availability-restricted);
-  --integrity-conflict: var(--badge-lifecycle-withdrawn);
-
   display: grid;
   gap: var(--space-6);
   min-width: 0;
@@ -20,17 +14,6 @@
 .rec > * {
   min-width: 0;
   margin: 0;
-}
-
-/* The concept's own bar: what this page is, and the pages to compare it with. */
-.rec-dev {
-  margin-block-end: var(--space-6);
-  color: var(--text-secondary);
-  font-size: var(--font-size-small);
-}
-
-.rec-dev a {
-  text-decoration-line: underline;
 }
 
 /* Title, with the work's home beside it; under it on a narrow screen. */
@@ -108,59 +91,10 @@ see-more[expanded] [data-opening] {
   display: inline;
 }
 
-/* The values. */
-.rec__rows {
-  display: grid;
-}
-
-.rec__row {
-  display: grid;
-  gap: var(--space-1);
-  padding-block: var(--space-2);
-  border-block-start: var(--border-width-hairline) solid var(--border-subtle);
-}
-
-.rec__row:last-child {
-  border-block-end: var(--border-width-hairline) solid var(--border-subtle);
-}
-
-@media (min-width: 40rem) {
-  .rec__row {
-    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-}
-
-.rec__row dt {
-  color: var(--text-secondary);
-  font-size: var(--font-size-small);
-}
-
-/* The value, and its mark at the right of the row. */
-.rec__row dd {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  column-gap: var(--space-4);
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.rec__value {
-  min-width: 0;
-}
-
+/* A value's mark, at the right of its row. */
 .rec__mark {
   display: flex;
   padding-block-start: var(--space-1);
-}
-
-.rec__items {
-  display: grid;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 /* A value's citations: "[1, 3]", each number in the colour of its integrity.
@@ -207,7 +141,7 @@ see-more[expanded] [data-opening] {
 
 .refs__ref[data-integrity='stated'] { color: var(--integrity-stated); }
 .refs__ref[data-integrity='secondary'] { color: var(--integrity-secondary); }
-.refs__ref[data-integrity='rule'] { color: var(--integrity-rule); }
+.refs__ref[data-integrity='rule'] { color: var(--integrity-secondary); }
 .refs__ref[data-integrity='ai'] { color: var(--integrity-ai); }
 .refs__ref[data-integrity='uncertain'] { color: var(--integrity-uncertain); }
 .refs__ref[data-integrity='conflict'] { color: var(--integrity-conflict); }
@@ -239,7 +173,7 @@ see-more[expanded] [data-opening] {
 
 .rec__footnotes li[data-integrity='stated']::marker { color: var(--integrity-stated); }
 .rec__footnotes li[data-integrity='secondary']::marker { color: var(--integrity-secondary); }
-.rec__footnotes li[data-integrity='rule']::marker { color: var(--integrity-rule); }
+.rec__footnotes li[data-integrity='rule']::marker { color: var(--integrity-secondary); }
 .rec__footnotes li[data-integrity='ai']::marker { color: var(--integrity-ai); }
 .rec__footnotes li[data-integrity='uncertain']::marker { color: var(--integrity-uncertain); }
 .rec__footnotes li[data-integrity='conflict']::marker { color: var(--integrity-conflict); }

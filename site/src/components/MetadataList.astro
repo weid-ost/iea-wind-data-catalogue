@@ -3,9 +3,10 @@
  * Metadata as a `<dl>` — the semantically correct structure for label/value
  * pairs, and the one screen readers navigate well (design §6).
  *
- * Each row carries its value's origin (#60), or has its section's, and any curator note attached to
- * that field. The upstream value is always rendered verbatim, with the note
- * *beside* it: both truths on the page (ADR-0038, fixture x-10).
+ * On a record page each value cites its notes ("[1, 3]") and carries its
+ * integrity mark at the right of its row: the same shape and colour as the
+ * notes' key. The upstream value is always rendered verbatim; a curator's note
+ * on it is one of its notes (ADR-0038, fixture x-10).
  *
  * A row may hold several values — a record's version DOIs (#52), or the records
  * merged into it. They stand one per line, so tabular figures line them up
@@ -13,11 +14,9 @@
  * native disclosure that needs no script and opens for find-in-page.
  */
 import Badge from './Badge.astro';
-import Origin from './Origin.astro';
-import Panel from './Panel.astro';
-import TaskChip from './TaskChip.astro';
-import type { CuratorNote } from '../lib/record';
-import type { Origin as OriginNote } from '../lib/origin';
+import IntegrityMark from './IntegrityMark.astro';
+import NoteRefs from './NoteRefs.astro';
+import type { Mark, Ref } from '../lib/footnotes';
 import type { Tip } from '../lib/tooltips';
 import { safeHref, safeHtml } from '../safety.mjs';
 
@@ -31,6 +30,8 @@ export interface Item {
   tag?: Tag;
   /** Plain text after the value: when a route first found the record. */
   detail?: string;
+  /** The notes this one value cites: a Task's, say, each with its own evidence. */
+  refs?: Ref[];
 }
 
 /** A defined term beside a value, as a `Badge`; with an `href`, a filter link. */
@@ -41,11 +42,9 @@ export interface Tag {
 }
 
 export interface Row {
-  /** The field name, used to look up curator notes. */
-  field?: string;
+  /** What the row holds, for a reader that looks it up: `data-row`. */
+  key?: string;
   label: string;
-  /** A Task's chip stands as the label, for a row of that Task's evidence (#10). */
-  task?: string;
   value?: string;
   /** Rendered in the mono face — DOIs, identifiers, versions, source keys. */
   mono?: boolean;
@@ -57,24 +56,24 @@ export interface Row {
   /** An outbound link shown beside the value — a ROR record, say. The href is
    *  scheme-checked here, so a caller cannot make an unlinkable one. */
   link?: { href: string; label: string };
-  /** Who said the value, and where to check and correct it (#60). */
-  origin?: OriginNote;
   /** A badge after the value, as on an item. */
   tag?: Tag;
   /** One sentence under the value: a curator's reason, quoted (#39). Plain
    *  text, never HTML. */
   detail?: string;
+  /** The notes the value cites, after it or after its last item. */
+  refs?: Ref[];
+  /** The value's integrity, at the right of the row. */
+  mark?: Mark;
 }
 
 interface Props {
   rows: Row[];
-  notes?: CuratorNote[];
-  /** The origin of a curator's note: a curator's, on this record. */
-  noteOrigin?: OriginNote;
-  /** A row with no origin of its own has its section's (`sectionOrigin`). */
-  inheritOrigin?: boolean;
+  /** The record whose notes the rows cite, and a note's words for its tooltip. */
+  uid?: string;
+  textOf?: (n: number) => string;
 }
-const { rows, notes = [], noteOrigin, inheritOrigin = false } = Astro.props;
+const { rows, uid = '', textOf = () => '' } = Astro.props;
 const visible = rows.filter((row) => row.value || row.html || row.items?.length);
 // Ten lines is as long as a list gets before it pushes the rows below it out of
 // view. No record the catalogue holds has more than four version DOIs, so every
@@ -89,74 +88,68 @@ const itemOf = (item: string | Item): Item =>
         href: item.href && safeHref(item.href, { allowRelative: !item.external }),
       };
 const rel = (item: Item) => (item.external ? { rel: 'noopener external' } : {});
+const cites = (refs?: Ref[]) => Boolean(refs?.length);
 ---
 
 {visible.length > 0 && (
   <dl class="dl">
     {visible.map((row) => {
-      const fieldNotes = notes.filter((note) => note.field === row.field);
       const items = (row.items ?? []).map(itemOf);
+      const list = (shown: Item[]) => (
+        <ul class="dl__items">
+          {shown.map((item, index) => (
+            <li class:list={[row.mono && 'meta']}>
+              {item.href ? <a href={item.href} {...rel(item)}>{item.value}{item.external && <span class="icon" aria-hidden="true" data-icon=" ↗"></span>}</a> : item.value}
+              {item.tag && <Badge class="dl__item-tag" href={item.tag.href} tip={item.tag.tip}>{item.tag.label}</Badge>}
+              {item.detail && <span class="dl__item-detail secondary">{item.detail}</span>}
+              {cites(item.refs) && <> <NoteRefs refs={item.refs!} uid={uid} textOf={textOf} /></>}
+              {index === items.length - 1 && cites(row.refs) && <> <NoteRefs refs={row.refs!} uid={uid} textOf={textOf} /></>}
+            </li>
+          ))}
+        </ul>
+      );
       return (
-        <div class="dl__row">
-          <dt class="dl__label">{row.task ? <TaskChip task={row.task} /> : row.label}</dt>
+        <div class="dl__row" data-row={row.key}>
+          <dt class="dl__label">{row.label}</dt>
           <dd class="dl__value">
-            <Origin origin={row.origin} inherited={inheritOrigin}>
-            <div class="dl__value-line">
-              {items.length ? (
-                items.length > FOLD_AFTER ? (
-                  <details class="dl__fold">
-                    <summary class="dl__summary">
-                      <span class="dl__show">Show all {items.length}</span>
-                      <span class="dl__hide">Hide</span>
-                      <span class="icon dl__icon" aria-hidden="true" data-icon="▾"></span>
-                    </summary>
-                    <ul class="dl__items">
-                      {items.map((item) => (
-                        <li class:list={[row.mono && 'meta']}>
-                          {item.href ? <a href={item.href} {...rel(item)}>{item.value}{item.external && <span class="icon" aria-hidden="true" data-icon=" ↗"></span>}</a> : item.value}
-                          {item.tag && <Badge class="dl__item-tag" href={item.tag.href} tip={item.tag.tip}>{item.tag.label}</Badge>}
-                          {item.detail && <span class="dl__item-detail secondary">{item.detail}</span>}
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
+            <div class="dl__value-main">
+              <div class="dl__value-line">
+                {items.length ? (
+                  items.length > FOLD_AFTER ? (
+                    <details class="dl__fold">
+                      <summary class="dl__summary">
+                        <span class="dl__show">Show all {items.length}</span>
+                        <span class="dl__hide">Hide</span>
+                        <span class="icon dl__icon" aria-hidden="true" data-icon="▾"></span>
+                      </summary>
+                      {list(items)}
+                    </details>
+                  ) : (
+                    list(items)
+                  )
+                ) : row.html ? (
+                  /* Through the allow-list even though callers build this
+                     themselves: a `set:html` nobody checks is how the next one
+                     gets missed (site-02). */
+                  <span set:html={safeHtml(row.html)} />
+                ) : row.href && safeHref(row.href, { allowRelative: true }) ? (
+                  <a class:list={[row.mono && 'meta']} href={safeHref(row.href, { allowRelative: true })}>
+                    {row.value}
+                  </a>
                 ) : (
-                  <ul class="dl__items">
-                    {items.map((item) => (
-                      <li class:list={[row.mono && 'meta']}>
-                          {item.href ? <a href={item.href} {...rel(item)}>{item.value}{item.external && <span class="icon" aria-hidden="true" data-icon=" ↗"></span>}</a> : item.value}
-                          {item.tag && <Badge class="dl__item-tag" href={item.tag.href} tip={item.tag.tip}>{item.tag.label}</Badge>}
-                          {item.detail && <span class="dl__item-detail secondary">{item.detail}</span>}
-                        </li>
-                    ))}
-                  </ul>
-                )
-              ) : row.html ? (
-                /* Through the allow-list even though callers build this
-                   themselves: a `set:html` nobody checks is how the next one
-                   gets missed (site-02). */
-                <span set:html={safeHtml(row.html)} />
-              ) : row.href && safeHref(row.href, { allowRelative: true }) ? (
-                <a class:list={[row.mono && 'meta']} href={safeHref(row.href, { allowRelative: true })}>
-                  {row.value}
-                </a>
-              ) : (
-                <span class:list={[row.mono && 'meta']}>{row.value}</span>
-              )}
-              {row.link && safeHref(row.link.href) && (
-                <a class="meta" href={safeHref(row.link.href)} rel="noopener external">
-                  {row.link.label}
-                </a>
-              )}
-              {row.tag && <Badge href={row.tag.href} tip={row.tag.tip}>{row.tag.label}</Badge>}
+                  <span class:list={[row.mono && 'meta']}>{row.value}</span>
+                )}
+                {!items.length && cites(row.refs) && <NoteRefs refs={row.refs!} uid={uid} textOf={textOf} />}
+                {row.link && safeHref(row.link.href) && (
+                  <a class="meta" href={safeHref(row.link.href)} rel="noopener external">
+                    {row.link.label}
+                  </a>
+                )}
+                {row.tag && <Badge href={row.tag.href} tip={row.tag.tip}>{row.tag.label}</Badge>}
+              </div>
+              {row.detail && <p class="dl__detail secondary">{row.detail}</p>}
             </div>
-            {row.detail && <p class="dl__detail secondary">{row.detail}</p>}
-            </Origin>
-            {fieldNotes.map((note) => (
-              <Panel tone="info" icon="✎" class="dl__note">
-                <Origin origin={noteOrigin}><p>{note.note}</p></Origin>
-              </Panel>
-            ))}
+            <IntegrityMark mark={row.mark} />
           </dd>
         </div>
       );
@@ -190,10 +183,19 @@ const rel = (item: Item) => (item.external ? { rel: 'noopener external' } : {});
     font-size: var(--font-size-small);
   }
 
+  /* The value, and its integrity mark at the right of the row. */
   .dl__value {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: var(--space-4);
     margin: 0;
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+
+  .dl__value-main {
+    min-width: 0;
   }
 
   .dl__value-line {
@@ -215,10 +217,6 @@ const rel = (item: Item) => (item.external ? { rel: 'noopener external' } : {});
 
   .dl__items :global(.dl__item-tag) {
     margin-inline-start: var(--space-2);
-  }
-
-  .dl__note {
-    margin-block-start: var(--space-2);
   }
 
   .dl__items {

@@ -21,7 +21,6 @@ import FacetGroup from '../../components/FacetGroup.astro';
 import FreshnessBanner from '../../components/FreshnessBanner.astro';
 import LinkRotNote from '../../components/LinkRotNote.astro';
 import MetadataList from '../../components/MetadataList.astro';
-import Origin from '../../components/Origin.astro';
 import Pagination from '../../components/Pagination.astro';
 import Panel from '../../components/Panel.astro';
 import OutOfScopeBanner from '../../components/OutOfScopeBanner.astro';
@@ -33,6 +32,7 @@ import RecordCard from '../../components/RecordCard.astro';
 import ReadState from '../../components/ReadState.astro';
 import RecordDetail from '../../components/RecordDetail.astro';
 import RetractionFlag from '../../components/RetractionFlag.astro';
+import Shape from '../../components/Shape.astro';
 import SearchIsland from '../../components/SearchIsland.astro';
 import StepDiagram from '../../components/StepDiagram.astro';
 import TaskChip from '../../components/TaskChip.astro';
@@ -41,7 +41,8 @@ import ThemeToggle from '../../components/ThemeToggle.astro';
 import WithdrawnBanner from '../../components/WithdrawnBanner.astro';
 import Swatches from '../../components/Swatches.astro';
 
-import { allEntries, catalogue, fixtures, mergedSources, mergedTarget } from '../../lib/catalogue';
+import { allEntries, catalogue, fixtures } from '../../lib/catalogue';
+import { INTEGRITY, markOf, type Ref } from '../../lib/footnotes';
 import { facetsFor } from '../../lib/facets';
 import { HOW_IT_WORKS } from '../../lib/how-it-works';
 import { withBase } from '../../lib/url';
@@ -56,33 +57,8 @@ import {
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { repoRoot } from '../../repo-root.mjs';
-import {
-  aliasDoisOf,
-  curatorNotesOf,
-  extra,
-  identifierRows,
-  isMergedAway,
-  provenanceOf,
-  publishedAtOf,
-  publishedAtRow,
-  resourceTypeOf,
-  retractionOf,
-  type CkanPackage,
-} from '../../lib/record';
+import { aliasDoisOf, extra, resourceTypeOf, retractionOf, type CkanPackage } from '../../lib/record';
 import { resourceKinds, statusLabel, typesOfKind } from '../../lib/vocabulary';
-import {
-  notCountedRow,
-  sectionOrigin,
-  whyRows,
-  curatorOrigin,
-  fromProvenance,
-  originOf,
-  publishedAtOrigin,
-  readDatesOf,
-  unknownOrigin,
-} from '../../lib/origin';
-import { AUTHORITY_LABELS, claimsOf } from '../../lib/record';
-
 // The gallery renders real records from `data/records/` when they exist, plus the
 // pathological fixtures always. Storybook stories use synthetic args; this
 // exercises the actual data shape, which is where the bugs will be.
@@ -90,36 +66,16 @@ const fixtureEntries = await fixtures();
 const real = (await catalogue()).filter((entry) => entry.origin === 'records');
 const byId = new Map(fixtureEntries.map((entry) => [entry.fixtureId!, entry]));
 const pick = (id: string) => byId.get(id)!;
-// A record's version DOIs under its DOI (#52): the real record with the most, in
-// full, and r-14's forty-eight, folded. The first one's history names them too.
+// The real record with the most version DOIs (#52): its history names them.
+// r-14's forty-eight, folded, are in its record below.
 const mostVersions = real
   .filter((entry) => aliasDoisOf(entry.pkg).length > 0)
   .sort((a, b) => aliasDoisOf(b.pkg).length - aliasDoisOf(a.pkg).length)[0];
-const manyVersions = pick('r-14-many-versions');
 const versionHistory = mostVersions ? readEvents(mostVersions.pkg.name) : [];
-// The two sides of a merge: a real one when the build has one, else fixtures
-// r-17 and r-18, the preprint and the published version it was folded into.
-const mergedAway =
-  (await allEntries()).find((entry) => isMergedAway(entry.pkg) && entry.origin === 'records') ?? pick('r-17-merged-away');
-const listedAs = (await mergedTarget(mergedAway.pkg)) ?? pick('r-18-merge-target');
-const alsoCatalogued = await mergedSources(listedAs.pkg);
-
 const facets = facetsFor(fixtureEntries);
 // The Type facet over the real records too, at the catalogue's own limit: the
 // fixtures alone carry five types, too few to show it collapse to its kinds.
 const realTypes = real.length ? facetsFor(real).find((facet) => facet.name === 'type') : undefined;
-// Published at (#61): the real record at the most hosts, then the fixtures at
-// two hosts, at a host the register does not name, and at none.
-const mostHosts = real
-  .filter((entry) => publishedAtOf(entry.pkg).length > 0)
-  .sort((a, b) => publishedAtOf(b.pkg).length - publishedAtOf(a.pkg).length)[0];
-const publishedCases = [
-  ...(mostHosts ? [mostHosts] : []),
-  pick('rep-03-github-software'),
-  pick('rep-04-restricted-access'),
-  pick('r-02-no-description'),
-];
-
 // The status card in every state: the live report, whose age the reader's clock
 // counts, then each fixture at the moment it names, so its age does not drift
 // with the build date. check-render reads each card by its `data-fixture`.
@@ -184,58 +140,22 @@ const unlistedByReason = REASONS.flatMap((reason) => {
   const entry = everyEntry.find((candidate) => candidate.origin === 'records' && reasonsOf(candidate.pkg).includes(reason));
   return entry ? [entry] : [];
 });
-const llm = pick('rep-05-llm-inferred');
-const llmProvenance = provenanceOf(llm.pkg);
-const curated = pick('rep-07-curator-note');
-
-// Every kind of origin (#60): each authority, on a real record whose title it
-// stated where the build has one, and on fixture rep-01 where it has none; then
-// derived, AI-inferred, a curator's, a pinned extraction and the fallback.
-const stand = pick('rep-01-lidar-dataset');
-const authorityOrigins = Object.entries(AUTHORITY_LABELS).map(([system, label]) => {
-  const record = real.find((entry) => provenanceOf(entry.pkg).title?.source_system === system);
-  const pkg = record?.pkg ?? stand.pkg;
-  const dates = record ? readDatesOf(readEvents(pkg.name)) : {};
-  return {
-    label,
-    value: pkg.title,
-    origin: fromProvenance(pkg, 'title', { extraction_method: 'api', source_system: system }, dates),
-  };
-});
-// A type from IEA Wind's listing (#56): a real record when the build holds
-// one, otherwise rep-01 as fixture iea-18's Task table lists a poster.
-const iea18 = JSON.parse(
-  readFileSync(join(repoRoot, 'data', 'fixtures', 'ieawind', 'iea-18-task-table-coverage.json'), 'utf8')
-) as { page_url: string };
-const listedProvenance = {
-  ...provenanceOf(stand.pkg),
-  resource_type: { extraction_method: 'api', source_system: 'ieawind', listing: iea18.page_url, listed_as: 'Poster' },
-};
-const withType =
-  real.find((entry) => provenanceOf(entry.pkg).resource_type?.listing)?.pkg ?? {
-    ...stand.pkg,
-    extras: [
-      ...(stand.pkg.extras ?? []).filter((entry) => entry.key !== 'provenance' && entry.key !== 'resource_type'),
-      { key: 'provenance', value: JSON.stringify(listedProvenance) },
-      { key: 'resource_type', value: 'poster' },
-    ],
-  };
-const derivedType = real.find((entry) => !provenanceOf(entry.pkg).resource_type?.listing)?.pkg ?? stand.pkg;
-const otherOrigins = [
-  { label: 'Type, from IEA Wind’s listing', value: resourceTypeOf(withType), origin: originOf(withType, 'resource_type') },
-  { label: 'Type, derived', value: resourceTypeOf(derivedType), origin: originOf(derivedType, 'resource_type') },
-  { label: 'Institution, derived', value: derivedType.owner_org, origin: originOf(derivedType, 'owner_org') },
-  { label: 'AI-inferred (rep-05)', value: 'Description', origin: originOf(llm.pkg, 'notes') },
-  { label: 'Pinned (rep-05)', value: 'IEA Wind Task', origin: fromProvenance(llm.pkg, 'iea_task', llmProvenance.iea_task) },
-  { label: 'Curator (rep-07)', value: 'A note', origin: curatorOrigin(curated.pkg) },
-  { label: 'Not recorded', value: 'A value with no provenance', origin: unknownOrigin(stand.pkg, 'publisher') },
+// Every integrity a value can have (#60), each row citing a note and marked
+// as the record page marks it: "sources disagree" and "low certainty" are
+// reserved or rare, so the key is drawn here whether or not a record shows them.
+const INTEGRITY_EXAMPLES: { label: string; value: string; note: string; integrity: Ref['integrity'] }[] = [
+  { label: 'Stated', value: 'CC BY 4.0', note: 'Zenodo record 4549875, read 8 September 2026.', integrity: 'stated' },
+  { label: 'Secondary source', value: 'Journal of Physics: Conference Series', note: 'OSTI record 2345678, read 14 December 2026.', integrity: 'secondary' },
+  { label: 'Inferred by rule', value: 'Research software', note: 'Type: inferred by rule because it is software with a DOI.', integrity: 'rule' },
+  { label: 'Inferred by AI', value: 'Task 43', note: 'Task: inferred by AI from the IEA Wind Task 43 page, 92% confident.', integrity: 'ai' },
+  { label: 'Low certainty', value: 'Dataset', note: 'Type: inferred by AI from the IEA Wind Task 43 page, 41% confident.', integrity: 'uncertain' },
+  { label: 'Sources disagree', value: '2023', note: 'Publication date: Zenodo and DataCite give different years.', integrity: 'conflict' },
 ];
-
-// "Why it's here": OpenOA's Task 43 and its two listings (#10), when the build
-// holds it; the real record with the most claims; and r-03's five Tasks.
-const openoa = real.find((entry) => entry.pkg.name === 'doi-10-5281-zenodo-4549875');
-const mostClaims = [...real].sort((a, b) => claimsOf(b.pkg).length - claimsOf(a.pkg).length)[0];
-const whyCases = [openoa, mostClaims].filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+const integrityRows = INTEGRITY_EXAMPLES.map((example, index) => {
+  const refs = [{ n: index + 1, integrity: example.integrity }];
+  return { key: example.integrity, label: example.label, value: example.value, refs, mark: markOf(refs) };
+});
+const integrityText = (n: number) => INTEGRITY_EXAMPLES[n - 1]?.note ?? '';
 // The whole vocabulary, straight from the register, so a value added to
 // vocabulary.yaml appears in the gallery without anyone remembering to add it.
 const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(kind.name) }));
@@ -258,9 +178,6 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       <p class="prose secondary">
         Add <code>?theme=light</code> or <code>?theme=dark</code> to force a
         theme — that is what the a11y gate does when it runs the URL list twice.
-      </p>
-      <p class="prose">
-        <a href={withBase('/dev/provenance/')}>Provenance concepts</a>: ten ways to show where a record’s values come from, for choosing one.
       </p>
     </header>
 
@@ -383,28 +300,20 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       <h2 id="g-catalogue">3 · Catalogue components</h2>
 
       <div class="case">
-        <h3>Origin — every authority, derived, AI-inferred, curator, pinned, and none</h3>
-        <MetadataList rows={[...authorityOrigins, ...otherOrigins]} />
-        <Origin origin={originOf(stand.pkg, 'title')}>
-          <p>A value outside a list: rep-01's title.</p>
-        </Origin>
-      </div>
-
-      <div class="case">
-        <h3>Why it's here — each Task with its evidence, linked (#10)</h3>
-        {whyCases.map((entry) => {
-          const why = sectionOrigin(whyRows(entry.pkg));
-          const notCounted = notCountedRow(entry.pkg);
-          return (
-            <>
-              <Origin origin={why.origin} section>
-                <p class="secondary">Rendered for <code>{entry.pkg.name}</code>.</p>
-              </Origin>
-              <MetadataList rows={why.rows} inheritOrigin={Boolean(why.origin)} />
-              {notCounted && <MetadataList rows={[notCounted]} />}
-            </>
-          );
-        })}
+        <h3>Integrity — every mark, the note each value cites, and the key</h3>
+        <div class="rec">
+          <MetadataList rows={integrityRows} uid="gallery-integrity" textOf={integrityText} />
+          <ol class="rec__footnotes" aria-label="Notes">
+            {INTEGRITY_EXAMPLES.map((example, index) => (
+              <li id={`gallery-integrity-note-${index + 1}`} value={index + 1} data-integrity={example.integrity}>{example.note}</li>
+            ))}
+          </ol>
+          <ul class="rec__key" role="list" aria-label="What the marks and the colours of the note numbers mean">
+            {INTEGRITY.map((line) => (
+              <li data-integrity={line.integrity}><Shape glyph={line.glyph} /> {line.words}</li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div class="case">
@@ -430,20 +339,6 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       </div>
 
       <div class="case">
-        <h3>Published at — the Metadata row</h3>
-        <div class="stack">
-          {publishedCases.map((entry) => (
-            <div>
-              <p class="secondary"><code>{entry.fixtureId ?? entry.pkg.name}</code></p>
-              {publishedAtOf(entry.pkg).length > 0
-                ? <MetadataList rows={[{ ...publishedAtRow(entry.pkg), origin: publishedAtOrigin(entry.pkg) }]} />
-                : <p class="secondary">No host is known, so the record page has no row.</p>}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div class="case">
         <h3>Step diagram — About, “How this works”</h3>
         <StepDiagram steps={HOW_IT_WORKS} label="How the catalogue works" />
       </div>
@@ -464,11 +359,11 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       <div class="case">
         <h3>Availability with its basis — what the record page shows (#55)</h3>
         <p class="secondary">
-          Every record says what its availability rests on, in its origin note
-          and in the badge's tooltip: the repository or DOI registry
-          that states it, the curator who set it, or the open licence the
-          catalogue derived it from. "Not stated" says what was looked at. The
-          rows are the bases <code>x-40-access-evidence</code> materialises.
+          Every record says what its availability rests on, in its note and
+          in the badge's tooltip: the repository or DOI registry that states
+          it, the curator who set it, or the open licence the catalogue
+          inferred it from. "Not stated" says what was looked at. The bases
+          are the ones <code>x-40-access-evidence</code> materialises.
         </p>
         <div class="row">
           <AvailabilityBadge
@@ -480,13 +375,6 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
             basis={accessExample('github-iea-task-43-campaign-notebooks').basis}
           />
         </div>
-        <MetadataList
-          rows={accessExamples.map((example) => ({
-            label: example.label,
-            value: example.value,
-            origin: originOf(accessFixture.expected_records[example.name], 'access_status'),
-          }))}
-        />
       </div>
 
       <div class="case">
@@ -577,52 +465,6 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
             identifierType="DOI"
           />
         </div>
-      </div>
-
-      <div class="case">
-        <h3>Metadata list, with a curator note beside the value it annotates</h3>
-        <MetadataList
-          rows={[
-            { field: 'doi', label: 'DOI', value: extra(curated.pkg, 'doi'), mono: true, origin: originOf(curated.pkg, 'doi') },
-            { field: 'license_id', label: 'Licence', value: 'Creative Commons Non-Commercial (Any)', origin: originOf(curated.pkg, 'license_id') },
-            { field: 'publisher', label: 'Publisher', value: extra(curated.pkg, 'publisher'), origin: originOf(curated.pkg, 'publisher') },
-            { label: 'Absent field', value: undefined },
-          ]}
-          notes={curatorNotesOf(curated.pkg)}
-          noteOrigin={curatorOrigin(curated.pkg)}
-        />
-        <p class="secondary">
-          Fixture <code>x-10</code>: the upstream value is shown verbatim; the
-          note sits beside it. Rows with no value are omitted entirely — an
-          absent field and an empty one say different things.
-        </p>
-      </div>
-
-      <div class="case">
-        <h3>Metadata list — a record's version DOIs under its DOI</h3>
-        <p class="secondary">
-          Version DOIs under the concept DOI (#52):
-          {mostVersions && <>in full (<code>{mostVersions.pkg.name}</code>, the real record with the most), or</>}
-          folded behind their count (<code>r-14-many-versions</code>, 48).
-        </p>
-        <div class="stack">
-          {mostVersions && <MetadataList rows={identifierRows(mostVersions.pkg)} />}
-          <MetadataList rows={identifierRows(manyVersions.pkg)} />
-        </div>
-      </div>
-
-      <div class="case">
-        <h3>Metadata list — “Listed as”, on a merged-away record</h3>
-        <p class="secondary">Rendered for <code>{mergedAway.fixtureId ?? mergedAway.pkg.name}</code>.</p>
-        <MetadataList rows={identifierRows(mergedAway.pkg, { listedAs: listedAs.pkg })} />
-      </div>
-
-      <div class="case">
-        <h3>Metadata list — “Also catalogued as”, on the record listed</h3>
-        <p class="secondary">Rendered for <code>{listedAs.fixtureId ?? listedAs.pkg.name}</code>.</p>
-        <MetadataList
-          rows={identifierRows(listedAs.pkg, { alsoCatalogued: alsoCatalogued.map((entry) => entry.pkg) })}
-        />
       </div>
 
       <div class="case">

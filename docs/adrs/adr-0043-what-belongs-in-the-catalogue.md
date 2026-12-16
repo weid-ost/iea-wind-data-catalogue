@@ -53,7 +53,10 @@ tags: [scope, inclusion, provenance, harvest]
 > chip beside them (OpenOA: "In its Zenodo community ↗", "On its publications
 > page ↗"; the record keeps the full label, "In the Task 43 Zenodo
 > community"), then the other grounds. The routes that do not count are not a
-> reason the work is here, so they stand in Technical details. A claim no
+> reason the work is here, so they stand in Technical details (since
+> 2026-12-16, ADR-0028 as amended: they are not on the record page, whose
+> "Catalogue entry" names the routes that count, and the Not included page
+> names every route that found an unlisted record). A claim no
 > longer names a route by its code or query string ("Found by the DataCite
 > search creators.affiliation.name:…"): `sources.yaml` gives each query and
 > retired route a `route_labels` entry ("Its DataCite record names IEA

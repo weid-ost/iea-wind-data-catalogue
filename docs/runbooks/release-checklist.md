@@ -93,10 +93,10 @@ was last done.
       *Last done: ________*
 - [ ] **Screen-reader smoke test.** VoiceOver or NVDA, following search → result
       → record. Listen for the live result count, the zero-results announcement
-      (`r-07`), the withdrawn banner (`r-04`, `role="status"`), whether each
-      origin note reads as "Origin: DataCite, collapsed", a section's and the
-      title's alike, and opens from the keyboard (`x-05`, #60), and whether
-      print shows every note open.
+      (`r-07`), the withdrawn banner (`r-04`, `role="status"`), whether a
+      value's citation is announced by its number and its note on focus, and
+      reaches the note from the keyboard (`x-05`, #60), and whether each
+      row's mark is announced in words ("Stated by its source").
       *Last done: ________*
 - [ ] **200% zoom / 320px reflow.** No horizontal scrolling, nothing clipped,
       the 300-character title (`r-01`) wrapping with dignity, five task chips

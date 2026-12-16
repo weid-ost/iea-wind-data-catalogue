@@ -160,8 +160,8 @@ for (const path of htmlFiles) {
   const text = read(path);
   for (const [pattern, what] of [
     [/href\s*=\s*["']?\s*(javascript|data|vbscript|file)\s*:/i, 'a non-linkable URL scheme in an href (site-01)'],
-    [/<div class="record__notes[^"]*"[^>]*>(?:(?!<\/div>)[\s\S])*?<script/i, 'a <script> inside a record description (site-02)'],
-    [/<div class="record__notes[^"]*"[^>]*>(?:(?!<\/div>)[\s\S])*?\son(?:error|load|click|mouseover)\s*=/i, 'an event handler inside a record description (site-02)'],
+    [/<div class="rec__abstract-html[^"]*"[^>]*>(?:(?!<\/div>)[\s\S])*?<script/i, 'a <script> inside a record description (site-02)'],
+    [/<div class="rec__abstract-html[^"]*"[^>]*>(?:(?!<\/div>)[\s\S])*?\son(?:error|load|click|mouseover)\s*=/i, 'an event handler inside a record description (site-02)'],
   ]) {
     if (pattern.test(text)) fail(`${rel(path)}: ${what}`);
   }
@@ -552,50 +552,47 @@ checkMerges(
 );
 if (!mergesChecked) fail('no merge was checked: neither the corpus nor a rendering fixture holds one (r-17, r-18)');
 
-// B.11 — each origin is said once (#60). A section names the origin most of
-// its values share beside its heading; a value whose origin is that one shows
-// no label of its own, and an AI-inferred value is always marked where it
-// stands (ADR-0028). "Why it's here" holds the reasons only: the routes that
-// do not count stand in Technical details, and a claim under a Task's chip
-// does not name that Task again (ADR-0043 §3 as amended).
-// A scope's note: the one in the Origin marked `data-origin-scope` — beside a
-// section's heading, or beside the title, as the header's.
-const scopeNote = (html) =>
-  html.match(/data-origin-scope="section"[^>]*>\s*<div class="origin__value"[^>]*>[\s\S]*?<\/div>\s*<details class="origin__note"[^>]*>([\s\S]*?)<\/details>/)?.[1];
-const noteText = (note) =>
-  note
-    .replace(/<span class="visually-hidden">[^<]*<\/span>/g, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-let sectionsChecked = 0;
-for (const path of htmlFiles.filter((file) => /(^|\/)record\/[^/]+\/index\.html$/.test(rel(file)))) {
-  const page = read(path);
-  const titleAt = page.indexOf('class="record__title"');
-  const header = scopeNote(page.slice(page.lastIndexOf('<div class="origin"', titleAt)));
-  for (const [, id, section] of page.matchAll(/<section aria-labelledby="[^"]*-(what|why)-heading"[^>]*>([\s\S]*?)<\/section>/g)) {
-    const notes = [...section.matchAll(/<details class="origin__note"[^>]*>([\s\S]*?)<\/details>/g)].map((match) => match[1]);
-    // "What it is" inherits the header's origin where it states none of its own.
-    const own = scopeNote(section) ?? (id === 'what' ? header : undefined);
-    if (!own) continue;
-    sectionsChecked += 1;
-    if (/>inferred by AI</i.test(own.split('</summary>')[0])) {
-      fail(`${rel(path)}: a section's origin is AI-inferred — each inferred value must carry its own label (ADR-0028)`);
-    }
-    const repeated = notes.filter((note) => note !== own && noteText(note) === noteText(own));
-    if (repeated.length) {
-      fail(`${rel(path)}: ${repeated.length} value(s) repeat their section's origin, "${noteText(own).slice(0, 60)}…" (#60)`);
-    }
+// B.11 — each source is said once (#60). A record's notes link each place the
+// catalogue read about the work once (a curator's annotation file excepted:
+// each note a curator made links it); every number a value cites is a note
+// that is there; and a value a model inferred cites a note of its own, marked
+// as AI or low certainty, never only a source's (ADR-0028).
+const notesOf = (html) => html.match(/<ol class="rec__footnotes"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+const SHOWN_FIELDS = ['title', 'notes', 'resource_type', 'published_date', 'publisher', 'container', 'version', 'license_id', 'access_status', 'owner_org'];
+let notesChecked = 0;
+const checkNotes = (html, pkg, where) => {
+  const list = notesOf(html);
+  if (list === undefined) {
+    fail(`${where}: no notes — every value cites one (#60)`);
+    return;
   }
-  const why = page.match(/<section aria-labelledby="[^"]*-why-heading"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
-  if (/<dt class="dl__label"[^>]*>Not counted<\/dt>/.test(why)) {
-    fail(`${rel(path)}: "Not counted" stands under "Why it's here" — a route that does not count is not a reason`);
+  notesChecked += 1;
+  const ids = new Set([...list.matchAll(/<li id="([^"]+)"/g)].map((match) => match[1]));
+  const links = [...list.matchAll(/<a href="([^"]+)"/g)].map((match) => match[1]).filter((href) => !href.includes('/data/annotations/'));
+  const twice = [...new Set(links.filter((href, index) => links.indexOf(href) !== index))];
+  if (twice.length) fail(`${where}: the notes link ${twice[0]} more than once (#60)`);
+  for (const [, target] of html.matchAll(/class="refs__ref"[^>]*href="#([^"]+)"/g)) {
+    if (!ids.has(target)) fail(`${where}: a value cites #${target}, which is no note`);
   }
-  if (/>(?:In|On) the Task [\d/]+ |>Its [^<]+ names? Task [\d/]+</.test(why)) {
-    fail(`${rel(path)}: a claim under a Task's chip names that Task again`);
+  const provenance = JSON.parse(extraOf(pkg, 'provenance') ?? '{}');
+  const inferred = SHOWN_FIELDS.filter((field) => provenance[field]?.extraction_method === 'llm' && !provenance[field]?.pinned);
+  if (inferred.length && !/data-integrity="(?:ai|uncertain)"/.test(list)) {
+    fail(`${where}: ${inferred.join(', ')} inferred by AI, and no note says so (ADR-0028)`);
   }
+};
+for (const pkg of allRecords) {
+  const path = join(dist, 'record', pkg.name, 'index.html');
+  if (existsSync(path)) checkNotes(read(path), pkg, `record/${pkg.name}/`);
 }
-if (!sectionsChecked) fail('no record page states a section origin — the origins are repeated on every value (#60)');
+for (const fixture of recordFixtures) {
+  const html = galleryCases.get(fixture.fixture_id);
+  if (html !== undefined) checkNotes(html, fixture.record, `/dev/components/ (${fixture.fixture_id})`);
+}
+if (!notesChecked) fail('no record page has notes — the sources are named nowhere (#60)');
+const aiFixture = recordFixtures.find((fixture) => fixture.fixture_id === 'rep-05-llm-inferred');
+if (!aiFixture || !/data-integrity="(?:ai|uncertain)"/.test(notesOf(galleryCases.get(aiFixture.fixture_id) ?? '') ?? '')) {
+  fail('the gallery shows no value inferred by AI with a note of its own (rep-05)');
+}
 
 // B.12 — Not included (#39). The page lists every record the catalogue does
 //         not, and no other: each out-of-scope record (inclusion_basis `none`)
@@ -659,12 +656,13 @@ if (recordFiles.length && !existsSync(notIncludedPath)) {
 }
 
 // B.13 — what a record page says is true, and said once (the final review of
-//         #62). Each origin note names the system that said the value, and a
-//         correction goes where the fix sticks (#60, CONTRACT §11); the header's
-//         origin is said once; an out-of-scope record states its evidence once;
-//         every section heading is in the outline; "Files" lists files, not the
-//         hosts above it or the DOI's resolver; a citation that earns the record
-//         its place is not repeated under Related and links to its record here.
+//         #62). Each note names the system that said the value, and a listing
+//         is corrected where the fix sticks, so its note links it (#60,
+//         CONTRACT §11); an out-of-scope record states its evidence once; every
+//         section heading is in the outline; "Files" lists files, not the
+//         other hosts, the work's home or the DOI's resolver; a citation that
+//         earns the record its place is not repeated under Related and links to
+//         its record here.
 const AUTHORITY = {
   zenodo: 'Zenodo', datacite: 'DataCite', crossref: 'Crossref', github: 'GitHub',
   osti: 'OSTI', arxiv: 'arXiv', wdh: 'Wind Data Hub', ieawind: 'IEA Wind',
@@ -681,10 +679,10 @@ const decode = (html) =>
     .replace(/\s+/g, ' ')
     .trim();
 const attr = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-const sectionHtml = (page, id) =>
-  page.match(new RegExp(`<section aria-labelledby="[^"]*-${id}-heading"[^>]*>([\\s\\S]*?)</section>`))?.[1] ?? '';
-const rowHtml = (html, label) =>
-  html.match(new RegExp(`<dt class="dl__label"[^>]*>${literally(label)}</dt>\\s*<dd[^>]*>([\\s\\S]*?)</dd>`))?.[1] ?? '';
+// A value's row on a record page, by what it holds (MetadataList's `data-row`).
+const rowOf = (page, key) =>
+  page.match(new RegExp(`<div class="dl__row" data-row="${key}"[^>]*>([\\s\\S]*?)</dd>`))?.[1] ?? '';
+const cleanUrl = (url) => url.replace(/&amp;/g, '&').replace(/[?#].*$/, '').replace(/\/+$/, '');
 const bare = (doi) => doi.trim().toLowerCase().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)/, '');
 const pageOfDoi = new Map();
 for (const pkg of allRecords) {
@@ -704,7 +702,7 @@ for (const pkg of allRecords) {
   if (extraOf(pkg, 'license_raw') && rawSystem) {
     truth.licence += 1;
     for (const [system, label] of Object.entries(AUTHORITY)) {
-      if (system !== rawSystem && new RegExp(`\\b${literally(label)} states it as`).test(page)) {
+      if (system !== rawSystem && new RegExp(`Licence: ${literally(label)} writes it`).test(page)) {
         fail(`record/${pkg.name}/: the licence's note says ${label} states it, but ${AUTHORITY[rawSystem] ?? rawSystem} did`);
       }
     }
@@ -720,13 +718,13 @@ for (const pkg of allRecords) {
   }
 
   // A listing is corrected on the community, organisation or Task page that made it.
-  const why = sectionHtml(page, 'why');
+  const noted = new Set([...(notesOf(page) ?? '').matchAll(/<a href="([^"]+)"/g)].map((match) => cleanUrl(match[1])));
   const claims = JSON.parse(extraOf(pkg, 'claims') ?? '[]');
   for (const claim of claims) {
     if (claim.provenance !== 'api' || !claim.task || !claim.url || !LISTING_ROUTE.test(claim.route ?? '')) continue;
     truth.listings += 1;
-    if (!why.includes(`class="origin__link" href="${attr(claim.url)}"`)) {
-      fail(`record/${pkg.name}/: the listing "${claim.label}" has no correction link to ${claim.url} (CONTRACT §11)`);
+    if (!noted.has(cleanUrl(claim.url))) {
+      fail(`record/${pkg.name}/: the listing "${claim.label}" has no note linking ${claim.url} (CONTRACT §11)`);
     }
   }
 
@@ -738,50 +736,40 @@ for (const pkg of allRecords) {
     if (times > 1) fail(`record/${pkg.name}/: its inclusion evidence is stated ${times} times`);
   }
 
-  // "Files" lists files: not a host "Published at" already links, nor the DOI's resolver.
-  const where = sectionHtml(page, 'where');
-  const hosts = new Set([...rowHtml(where, 'Published at').matchAll(/href="([^"]*)"/g)].map((match) => match[1]));
-  const files = [...(where.match(/<ul class="record__files"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? '').matchAll(/href="([^"]*)"/g)].map((match) => match[1]);
+  // "Files" lists files: not another host "Also at" links, nor the work's home, nor the DOI's resolver.
+  const home = page.match(/<a[^>]*class="[^"]*rec__open[^"]*"[^>]*href="([^"]*)"|<a[^>]*href="([^"]*)"[^>]*class="[^"]*rec__open/);
+  // A value's citations are links within the page, `#…-note-N`: not hosts, not files.
+  const outward = (html) => [...html.matchAll(/href="([^"#][^"]*)"/g)].map((match) => match[1]);
+  const hosts = new Set(outward(rowOf(page, 'published_at')));
+  if (home) hosts.add(home[1] ?? home[2]);
+  const files = outward(rowOf(page, 'resources'));
   truth.files += files.length;
   for (const href of files) {
-    if (hosts.has(href)) fail(`record/${pkg.name}/: "Files" repeats ${href}, which "Published at" links`);
+    if (hosts.has(href)) fail(`record/${pkg.name}/: "Files" repeats ${href}, which the page already links as a host`);
     if (/^https?:\/\/(?:dx\.)?doi\.org\//.test(href)) fail(`record/${pkg.name}/: "Files" lists the DOI resolver, ${href}`);
   }
 
-  // A citation that places the work stands once, linked to its record here when it has one.
-  const related = decode(rowHtml(sectionHtml(page, 'what'), 'Related')).toLowerCase();
+  // A citation that places the work stands once, linked to its record here when
+  // it has one. A work in a Task is placed by the Task; its citations do not stand.
+  const related = decode(rowOf(page, 'related_identifiers')).toLowerCase();
+  const grounds = rowOf(page, 'grounds');
   for (const claim of claims.filter((c) => c.basis === 'cites' || c.basis === 'cited-by')) {
     const doi = bare(claim.url ?? claim.label.replace(/^(?:Cites|Cited by) /, ''));
     if (!doi.startsWith('10.')) continue;
     truth.citations += 1;
     if (related.includes(doi)) fail(`record/${pkg.name}/: "${claim.label}" stands again under Related`);
     const here = pageOfDoi.get(doi);
-    if (here && !new RegExp(`href="[^"]*/record/${literally(here)}/"`).test(why)) {
+    if (here && grounds && !new RegExp(`href="[^"]*/record/${literally(here)}/"`).test(grounds)) {
       fail(`record/${pkg.name}/: "${claim.label}" does not link to record/${here}/, which holds that DOI`);
     }
   }
 
   // Every section heading is in the outline: none inside a <summary>.
   if (/<summary[^>]*>\s*<h[1-6]/.test(page)) fail(`record/${pkg.name}/: a heading stands inside a <summary>, out of the outline`);
-  if (!/<h2[^>]*>Technical details<\/h2>/.test(page)) fail(`record/${pkg.name}/: no "Technical details" heading`);
 }
 if (!truth.licence || !truth.type || !truth.listings || !truth.evidence) {
   fail(`B.13 checked nothing of one kind: ${JSON.stringify(truth)} — the corpus lost the case, so add a fixture`);
 }
-
-// The header's origin is said once (ADR-0028 as amended): the title, the
-// authors and "What it is" do not each carry the same note.
-let headersChecked = 0;
-for (const path of htmlFiles.filter((file) => /(^|\/)record\/[^/]+\/index\.html$/.test(rel(file)))) {
-  const page = read(path);
-  const start = page.indexOf('class="record__title"');
-  const end = page.indexOf('</h2>', page.search(/<h2 id="[^"]*-what-heading"/));
-  if (start < 0 || end < 0) continue;
-  headersChecked += 1;
-  const notes = [...page.slice(start, end).matchAll(/<details class="origin__note"[^>]*>([\s\S]*?)<\/details>/g)].map((match) => noteText(match[1]));
-  if (new Set(notes).size !== notes.length) fail(`${rel(path)}: the title, the authors and "What it is" repeat one origin`);
-}
-if (!headersChecked) fail('no record page has a title and a "What it is" heading');
 
 // Words for the content, not the interface (ux-10), and none twice (ux-08, ux-09).
 for (const path of htmlFiles) {
@@ -821,9 +809,8 @@ console.log(
     `${unreadNamed} source(s) not read in full named on /, ` +
     `${versionsChecked} version DOI(s) shown once on their record's page, ` +
     `${mergesChecked} merge(s) named once from each side, ` +
-    `${sectionsChecked} section origin(s) said once, ` +
-    `${headersChecked} header origin(s) said once, ` +
-    `origin notes true on ${truth.licence} licence(s), ${truth.type} software type(s), ${truth.listings} listing(s), ` +
+    `${notesChecked} record(s) whose notes name each source once and hold every citation, ` +
+    `notes true on ${truth.licence} licence(s), ${truth.type} software type(s), ${truth.listings} listing(s), ` +
     `${truth.evidence} out-of-scope record(s) stating their evidence once, ${truth.files} file(s) that are files, ${truth.citations} citation(s) once, ` +
     `${unlistedChecked} record(s) not listed each on not-included/ with route and reason, no unlinkable href`
 );

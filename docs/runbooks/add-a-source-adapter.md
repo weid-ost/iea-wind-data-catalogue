@@ -306,8 +306,8 @@ three depend on what the source is:
   name a reader sees in the access basis and in every claim (a name of several
   words takes "the" there: "Listed by the Wind Data Hub"), which
   `tests/test_site_registers_match.py` keeps equal;
-- `AUTHORITY_LABELS` and `SYSTEM_HOSTS` in `site/src/lib/record.ts`, which an
-  origin note uses to name the source and link "See it at …" (#60);
+- `AUTHORITY_LABELS` and `SYSTEM_HOSTS` in `site/src/lib/record.ts`, which a
+  record's notes use to name the source and link it (#60);
 - `vocabulary.yaml` → `hosts`, if the source holds works, so that "Published
   at" names it rather than showing its hostname (#61);
 - `REPOSITORIES` in `harvest/access.py`, only if the source holds works and

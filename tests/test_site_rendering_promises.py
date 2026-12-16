@@ -113,10 +113,9 @@ class TestOneClassification:
         assert "facet === 'kind' || facet === 'type'" in island
 
     def test_the_record_page_shows_one_type_row(self) -> None:
-        detail = read("src", "components", "RecordDetail.astro")
-        assert "label: 'Kind'" not in detail
-        assert detail.count("label: 'Type'") == 1
-        assert "classificationLabel(resourceType, kind)" in detail
+        provenance = read("src", "lib", "provenance.ts")
+        assert "'Kind'" not in provenance and "typeLabel(" not in provenance
+        assert "row('resource_type', 'Type', classificationLabel(typeName, kindName)" in provenance
 
     def test_the_chip_is_one_chip(self) -> None:
         badge = read("src", "components", "ResourceTypeBadge.astro")
@@ -467,11 +466,6 @@ class TestAZenodoDepositIsOneRecord:
     FIXTURE = config.fixtures_dir() / "rendering" / "r-14-many-versions.json"
 
     @staticmethod
-    def identifier_rows() -> str:
-        record = read("src", "lib", "record.ts")
-        return record[record.index("export function identifierRows") :]
-
-    @staticmethod
     def fold_after() -> int:
         found = re.search(r"const FOLD_AFTER = (\d+);", read("src", "components", "MetadataList.astro"))
         assert found, "MetadataList.astro no longer says where a list folds"
@@ -483,14 +477,12 @@ class TestAZenodoDepositIsOneRecord:
         assert "MergedBanner" not in read("src", "pages", "dev", "components.astro")
 
     def test_the_version_dois_stand_under_the_doi(self) -> None:
-        """Labelled apart from the record's Version, which is a version number."""
-        rows = self.identifier_rows()
-        assert rows.index("label: 'DOI'") < rows.index("label: 'Version DOIs'")
-        assert "items: aliasDoisOf(pkg)" in rows
-        detail = read("src", "components", "RecordDetail.astro")
-        assert detail.index("...identifierRows(pkg") < detail.index("label: 'Type'"), (
-            "the versions are the record's other DOIs, so they sit with its DOI"
-        )
+        """Labelled apart from the record's Version, which is a version number,
+        each its own value, and with the DOI: they are the record's other DOIs."""
+        provenance = read("src", "lib", "provenance.ts")
+        assert "'Version DOIs'" in provenance
+        assert "items: aliases.map((alias) => ({ text: alias }))" in provenance
+        assert provenance.index("row('doi', 'DOI'") < provenance.index("row('alias_dois'") < provenance.index("row('resource_type', 'Type'")
 
     def test_a_real_list_stands_in_full_and_only_a_long_one_folds(self) -> None:
         """No record the catalogue holds has more than four version DOIs."""
@@ -503,28 +495,24 @@ class TestAZenodoDepositIsOneRecord:
     def test_a_version_relation_is_not_shown_twice(self) -> None:
         record = read("src", "lib", "record.ts")
         assert "'HasVersion'" in record and "'IsVersionOf'" in record
-        assert "otherRelatedIdentifiersOf(pkg, otherSide)" in read(
-            "src", "components", "RecordDetail.astro"
-        )
+        assert "otherRelatedIdentifiersOf(pkg, otherSide)" in read("src", "lib", "provenance.ts")
 
     def test_each_side_of_a_merge_names_the_other_by_its_doi(self) -> None:
         """The two share a title; the DOI is what tells them apart (ADR-0042)."""
-        rows = self.identifier_rows()
-        assert "label: 'Also catalogued as'" in rows and "label: 'Listed as'" in rows
-        record = read("src", "lib", "record.ts")
-        assert "value: extra(other, 'doi') ?? other.title" in record
-        assert "href: recordPath(other.name)" in record
+        provenance = read("src", "lib", "provenance.ts")
+        assert "'Also catalogued as'" in provenance and "'Listed as'" in provenance
+        assert "text: extra(other, 'doi') ?? other.title, url: recordPath(other.name)" in provenance
         assert "export async function mergedSources" in read("src", "lib", "catalogue.ts")
         detail = read("src", "components", "RecordDetail.astro")
         assert "await mergedSources(pkg)" in detail
-        assert "listedAs: target?.pkg" in detail and "alsoCatalogued: mergedIn" in detail
+        assert "target: target?.pkg" in detail and "mergedIn: mergedIn.map((entry) => entry.pkg)" in detail
 
     def test_neither_side_of_a_merge_is_named_again(self) -> None:
         """Not as a related identifier, and not as the link the merge wrote."""
         assert "'IsIdenticalTo'" in read("src", "lib", "record.ts")
-        detail = read("src", "components", "RecordDetail.astro")
-        assert "`Catalogued as ${extra(pkg, 'merged_into')}`" in detail
-        assert "`Also catalogued as ${extra(entry.pkg, 'identity_key')}`" in detail
+        provenance = read("src", "lib", "provenance.ts")
+        assert "`Catalogued as ${extra(pkg, 'merged_into')}`" in provenance
+        assert "`Also catalogued as ${extra(other, 'identity_key')}`" in provenance
         # The labels the page drops are the ones the merge writes.
         dedupe = (config.repo_root() / "harvest" / "dedupe.py").read_text(encoding="utf-8")
         assert 'f"Catalogued as {candidate.primary}"' in dedupe
@@ -556,7 +544,12 @@ class TestAZenodoDepositIsOneRecord:
         assert {r["identifier"] for r in related if r["relation"] == "HasVersion"} == set(versions), (
             "the fixture must hold its versions twice over, or it cannot show them shown once"
         )
-        assert "r-14-many-versions" in read("src", "pages", "dev", "components.astro")
+        # The gallery renders every rendering fixture's whole record, r-14 among
+        # them; check-render's B.9 counts its forty-eight DOIs in the build.
+        assert self.FIXTURE.parent.name == "rendering"
+        gallery = read("src", "pages", "dev", "components.astro")
+        assert "{fixtureEntries.map((entry) => (" in gallery
+        assert "<RecordDetail pkg={entry.pkg} events={entry.events}" in gallery
 
     def test_the_gate_checks_every_built_record_page(self) -> None:
         gate = read("scripts", "check-render.mjs")
@@ -578,12 +571,14 @@ class TestPublishedAt:
         island = read("src", "components", "SearchIsland.astro")
         assert "data-host={row.host}" in island and "data-source" not in island
 
-    def test_the_record_page_shows_published_at_and_no_source_badge(self) -> None:
+    def test_the_record_page_opens_where_it_is_published_and_has_no_source_badge(self) -> None:
+        # The work's home is the page's one button; its other hosts, "Also at".
         assert not (SITE / "src" / "components" / "SourceBadge.astro").exists()
+        provenance = read("src", "lib", "provenance.ts")
+        assert "const hosts = publishedAtOf(pkg);" in provenance
+        assert "row('published_at', 'Also at'" in provenance and "home = hosts[0]" in provenance
         detail = read("src", "components", "RecordDetail.astro")
-        assert "publishedAtRow(pkg)" in detail
-        assert "Harvested from" not in detail
-        assert "label: 'Source id'" not in detail and "label: 'Source key'" not in detail
+        assert "Harvested from" not in detail and "Source id" not in detail and "Source key" not in detail
 
     def test_no_host_is_guessed_from_a_url_in_the_site(self) -> None:
         record = read("src", "lib", "record.ts")
@@ -609,31 +604,32 @@ class TestTheRecordPageSaysItOnce:
     """The verbosity review of #61: one row instead of a section, bookkeeping
     folded, badges that name the system, and no "the source" left undefined."""
 
-    def test_published_at_is_a_metadata_row_that_opens_where_it_is(self) -> None:
-        # #60 gave the record page a "Where it is" section; the merge put #61's
-        # row at its head, as one MetadataList row like every other value.
+    def test_the_values_are_one_metadata_list(self) -> None:
+        # Every value, the work's other hosts and files included, is a row of
+        # the one list; there is no "Where it is" section and no PublishedAt.
         detail = read("src", "components", "RecordDetail.astro")
-        assert "publishedAtRow(pkg)" in detail
-        heading = detail.index("Where it is</h2>")
-        assert heading < detail.index("<MetadataList rows={where} />") < detail.index("Files</h3>")
+        assert detail.count("<MetadataList ") == 1
+        assert "Where it is" not in detail
         assert not (SITE / "src" / "components" / "PublishedAt.astro").exists()
 
-    def test_the_catalogue_record_is_folded_with_defined_labels(self) -> None:
+    def test_the_catalogue_bookkeeping_is_gone(self) -> None:
+        # The identity key, source ids and change tokens repeated what the notes
+        # and the history say; the record page no longer shows them.
         detail = read("src", "components", "RecordDetail.astro")
-        assert "Technical details</h2>" in detail and "<details class=\"record__technical\">" in detail
-        assert "Its id there" not in detail
-        for term in ("read-from", "described-by", "change-token"):
-            assert f"termLabel('{term}')" in detail
+        assert "Technical details" not in detail and "Its id there" not in detail
         assert "change token" not in read("src", "components", "EventHistory.astro")
 
     def test_the_files_section_has_no_explainer(self) -> None:
         assert "never mirrors" not in read("src", "components", "RecordDetail.astro")
 
-    def test_an_api_origin_names_its_system(self) -> None:
-        # #60 replaced the provenance badge with an origin note, whose label is
-        # the authority's name.
+    def test_a_stated_value_names_its_system(self) -> None:
+        # A stated value cites the note of the record that states it, named for
+        # its system: "Zenodo record 18424146".
         assert not (SITE / "src" / "components" / "ProvenanceBadge.astro").exists()
-        assert "const names = systems.map(authorityLabel);" in read("src", "lib", "origin.ts")
+        assert not (SITE / "src" / "components" / "Origin.astro").exists()
+        provenance = read("src", "lib", "provenance.ts")
+        assert "name: authorityLabel(system)" in provenance
+        assert "return `${place.name} ${place.what}`;" in provenance
 
     def test_a_card_link_does_not_repeat_its_host(self) -> None:
         link = read("src", "components", "SourceLink.astro")
@@ -683,7 +679,7 @@ class TestNotIncluded:
         assert "withBase('/not-included/')" in read("src", "pages", "about.astro")
         assert "/not-included/" in read("src", "components", "OutOfScopeBanner.astro")
         assert "/not-included/" in read("src", "components", "SuppressedBanner.astro")
-        assert "/not-included/?reason=merged-record" in read("src", "components", "RecordDetail.astro")
+        assert "/not-included/?reason=merged-record" in read("src", "lib", "provenance.ts")
         assert "/not-included/?reason=suppressed-record" in read("src", "components", "SuppressedBanner.astro")
 
     def test_the_island_filters_on_whatever_facets_a_page_gives_it(self) -> None:
