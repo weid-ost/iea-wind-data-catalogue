@@ -1,0 +1,140 @@
+---
+/**
+ * A5 — Grouped by who said it. The values sit under the place that stated
+ * them, so each source is a heading, named and linked once. What the catalogue
+ * worked out, what a model read and what a curator set are groups of their
+ * own, each value with its reason. A Task two sources state appears under both.
+ */
+import Sheet from './Sheet.astro';
+import { type Model } from './model';
+import { clause, prose, sentence } from './words';
+
+interface Props {
+  model: Model;
+}
+const { model } = Astro.props;
+
+const groups = model.places
+  .filter((place) => place.role === 'describes' || place.role === 'lists')
+  .map((place) => ({
+    place,
+    rows: model.rows.filter((row) => row.how === 'stated' && row.places[0] === place.id),
+    tasks: model.placements.filter((placement) => placement.evidence.some((e) => e.place === place.id && e.how === 'stated')),
+    primary: place.id === model.primary,
+  }))
+  .filter((group) => group.primary || group.rows.length || group.tasks.length);
+
+const page = model.places.find((place) => place.id === model.rows.find((row) => row.how === 'ai')?.places[0] || place.id === model.summaryPlaces[0] && model.summaryHow === 'ai');
+const annotation = model.places.find((place) => place.role === 'curator');
+const workedOut = model.rows.filter((row) => row.how === 'worked-out');
+const workedTasks = model.placements
+  .map((placement) => ({ ...placement, evidence: placement.evidence.filter((e) => e.how === 'worked-out') }))
+  .filter((placement) => placement.evidence.length);
+const inferred = [
+  ...(model.summary && model.summaryHow === 'ai' ? [{ label: 'Summary', value: 'The summary under the authors', reason: model.summaryReason }] : []),
+  ...model.rows.filter((row) => row.how === 'ai'),
+];
+const curated = [
+  ...model.rows.filter((row) => row.how === 'curator'),
+  ...model.placements
+    .filter((placement) => placement.evidence.some((e) => e.how === 'curator'))
+    .map((placement) => ({ label: 'Task', value: placement.label, reason: placement.evidence.find((e) => e.how === 'curator')?.text })),
+];
+---
+
+<Sheet model={model}>
+  {groups.map((group) => (
+    <section class="group">
+      <h5 class="group__heading">
+        {group.place.url ? <a href={group.place.url} rel="noopener external">{group.place.label}</a> : group.place.label}
+      </h5>
+      <p class="group__meta">
+        {group.primary ? (group.rows.length || group.tasks.length ? 'The title, the authors and the values below.' : 'The title and the authors.') : null}
+        {group.place.read && ` Read ${group.place.read}.`}
+      </p>
+      {(group.rows.length > 0 || group.tasks.length > 0) && (
+        <dl class="rows">
+          {group.rows.map((row) => (
+            <div class="rows__row">
+              <dt>{row.label}</dt>
+              <dd class="rows__value">
+                <span class:list={[row.mono && 'mono']}>{row.value}</span>
+                {row.detail && <span class="note" data-tone="stated">{sentence(row.detail)}</span>}
+              </dd>
+            </div>
+          ))}
+          {group.tasks.map((placement) => (
+            <div class="rows__row">
+              <dt>Task</dt>
+              <dd class="rows__value">{placement.label}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
+  ))}
+
+  {(workedOut.length > 0 || workedTasks.length > 0) && (
+    <section class="group">
+      <h5 class="group__heading">Worked out by the catalogue</h5>
+      <dl class="rows">
+        {workedOut.map((row) => (
+          <div class="rows__row">
+            <dt>{row.label}</dt>
+            <dd class="rows__value">
+              <span class:list={[row.mono && 'mono']}>{row.value}</span>
+              {row.reason && <span class="note" data-tone="worked-out">{sentence(row.reason)}</span>}
+            </dd>
+          </div>
+        ))}
+        {workedTasks.map((placement) => (
+          <div class="rows__row">
+            <dt>Task</dt>
+            <dd class="rows__value">
+              <span>{placement.label}</span>
+              <span class="note" data-tone="worked-out">{clause(placement.evidence.map((e) => e.text))}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  {inferred.length > 0 && (
+    <section class="group">
+      <h5 class="group__heading group__heading--ai">
+        Inferred by AI{page?.url && <>, reading <a href={page.url} rel="noopener external">{prose(page.label)}</a></>}
+      </h5>
+      <dl class="rows">
+        {inferred.map((row) => (
+          <div class="rows__row">
+            <dt>{row.label}</dt>
+            <dd class="rows__value">
+              <span>{row.value}</span>
+              {row.reason && <span class="note" data-tone="ai">{sentence(row.reason)}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  {curated.length > 0 && (
+    <section class="group">
+      <h5 class="group__heading">
+        Set by a curator{annotation?.url && <>, in <a href={annotation.url} rel="noopener external">an annotation</a></>}
+      </h5>
+      <dl class="rows">
+        {curated.map((row) => (
+          <div class="rows__row">
+            <dt>{row.label}</dt>
+            <dd class="rows__value">
+              <span>{row.value}</span>
+              {row.reason && <span class="note" data-tone="curator">{sentence(row.reason)}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+</Sheet>

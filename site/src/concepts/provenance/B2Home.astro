@@ -1,0 +1,55 @@
+---
+/**
+ * B2 — One home, then the rest. Under the title, one button to where the work
+ * lives; then one line for every other place, each linked once; then one line
+ * on where a mistake is fixed. The values link nowhere.
+ */
+import Button from '../../components/Button.astro';
+import PlainRows from './PlainRows.astro';
+import Sheet from './Sheet.astro';
+import { placeOf, type Model, type Place } from './model';
+import { prose } from './words';
+
+interface Props {
+  model: Model;
+}
+const { model } = Astro.props;
+
+const clean = (url?: string) => (url ?? '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+const primary = placeOf(model, model.primary);
+// The work's home: its landing page, else the record that describes it, else its DOI.
+const landing = model.hosts[0];
+const home = landing
+  ? { url: landing.url, label: landing.label }
+  : primary?.url && primary.role === 'describes' && !['datacite', 'crossref'].includes(primary.system ?? '')
+    ? { url: primary.url, label: primary.name }
+    : model.doi
+      ? { url: `https://doi.org/${model.doi}`, label: 'its DOI' }
+      : primary?.url
+        ? { url: primary.url, label: primary.name }
+        : undefined;
+const shown = new Set([clean(home?.url)]);
+const fresh = <T extends { url?: string }>(items: T[]): T[] =>
+  items.filter((item) => item.url && !shown.has(clean(item.url)) && (shown.add(clean(item.url)), true));
+const alsoAt = fresh(model.hosts.slice(1));
+const listedBy = fresh(model.places.filter((place) => place.role === 'lists'));
+const describedBy = fresh(model.places.filter((place) => place.role === 'describes'));
+const homeSystem = landing?.label ?? primary?.name;
+---
+
+<Sheet model={model}>
+  <div slot="below" class="home">
+    {home && <Button variant="primary" href={home.url}>Open at {home.label}</Button>}
+    {(alsoAt.length > 0 || listedBy.length > 0 || describedBy.length > 0) && (
+      <p class="home__also">
+        {alsoAt.length > 0 && <>Also at {alsoAt.map((host, index) => <>{index > 0 && (index === alsoAt.length - 1 ? ' and ' : ', ')}<a href={host.url} rel="noopener external">{host.label}</a></>)}. </>}
+        {listedBy.length > 0 && <>Listed by {listedBy.map((place: Place, index) => <>{index > 0 && (index === listedBy.length - 1 ? ' and ' : ', ')}<a href={place.url} rel="noopener external">{prose(place.label)}</a></>)}. </>}
+        {describedBy.length > 0 && <>Described by {describedBy.map((place: Place, index) => <>{index > 0 && (index === describedBy.length - 1 ? ' and ' : ', ')}<a href={place.url} rel="noopener external">{prose(place.label)}</a></>)}.</>}
+      </p>
+    )}
+    <p class="home__fix">
+      A wrong title, author or date is fixed at {homeSystem ?? 'its source'}; for anything else, <a href={model.report} rel="noopener external">tell the catalogue</a>.
+    </p>
+  </div>
+  <PlainRows model={model} />
+</Sheet>

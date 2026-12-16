@@ -44,6 +44,7 @@ import Swatches from '../../components/Swatches.astro';
 import { allEntries, catalogue, fixtures, mergedSources, mergedTarget } from '../../lib/catalogue';
 import { facetsFor } from '../../lib/facets';
 import { HOW_IT_WORKS } from '../../lib/how-it-works';
+import { withBase } from '../../lib/url';
 import {
   freshness,
   readEvents,
@@ -257,6 +258,9 @@ const vocabularyKinds = resourceKinds.map((kind) => ({ kind, types: typesOfKind(
       <p class="prose secondary">
         Add <code>?theme=light</code> or <code>?theme=dark</code> to force a
         theme — that is what the a11y gate does when it runs the URL list twice.
+      </p>
+      <p class="prose">
+        <a href={withBase('/dev/provenance/')}>Provenance concepts</a>: ten ways to show where a record’s values come from, for choosing one.
       </p>
     </header>
 

@@ -1,0 +1,666 @@
+/* Provenance concepts (/dev/provenance) only. Tokens only, as everywhere. */
+
+.concepts {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.concepts__intro {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--font-measure-prose);
+}
+
+.concepts__intro p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* The record picker: one record at a time across every concept. */
+.picker {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  margin: 0;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-block-end: var(--border-width-hairline) solid var(--border-subtle);
+  background: var(--surface-page);
+}
+
+.picker__legend {
+  float: left;
+  margin-inline-end: var(--space-4);
+  padding: var(--space-1) 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.picker__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.picker__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-6);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.picker__option input {
+  margin: 0;
+  accent-color: var(--action-primary);
+}
+
+
+.concepts:has(#pick-r1:checked) [data-record]:not([data-record='r1']),
+.concepts:has(#pick-r2:checked) [data-record]:not([data-record='r2']),
+.concepts:has(#pick-r3:checked) [data-record]:not([data-record='r3']),
+.concepts:has(#pick-r4:checked) [data-record]:not([data-record='r4']) {
+  display: none;
+}
+
+.part {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.part__heading {
+  margin: 0;
+}
+
+.part__lead {
+  margin: calc(-1 * var(--space-6)) 0 0;
+  max-width: var(--font-measure-prose);
+  color: var(--text-secondary);
+}
+
+/* A concept: what it is beside it, on a wide screen. */
+.concept {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block-start: var(--space-6);
+  border-block-start: var(--border-width-hairline) solid var(--border-subtle);
+}
+
+/* A grid item may shrink below its longest word, which then breaks: a summary can hold a long URL. */
+.concept > *,
+[data-record] {
+  min-width: 0;
+}
+
+.sheet {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 60rem) {
+  .concept {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+.concept__about {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.concept__about h3 {
+  margin: 0;
+  font-size: var(--font-size-h3);
+}
+
+.concept__code {
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-regular);
+}
+
+.concept__about p {
+  margin: 0;
+  font-size: var(--font-size-small);
+}
+
+.concept__tradeoffs {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-small);
+}
+
+.concept__tradeoffs div {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.concept__tradeoffs dt {
+  flex: none;
+  width: var(--space-12);
+  color: var(--text-secondary);
+}
+
+.concept__tradeoffs dd {
+  margin: 0;
+}
+
+.concept__demo {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.concept__count {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+/* The excerpt of a record page every concept draws in. */
+.sheet {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-6);
+  border: var(--border-width-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.sheet__header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sheet__title {
+  margin: 0;
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-tight);
+}
+
+.sheet__authors {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.sheet__summary {
+  margin: 0;
+  max-width: var(--font-measure-prose);
+  font-size: var(--font-size-small);
+}
+
+.sheet__foot {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+}
+
+.rows__row {
+  display: grid;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-2) 0;
+  border-block-start: var(--border-width-hairline) solid var(--border-subtle);
+}
+
+@media (min-width: 34rem) {
+  .rows__row {
+    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  }
+}
+
+.rows dt {
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.rows dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.rows__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+
+.rows__value--marked {
+  justify-content: space-between;
+}
+
+.mono {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+}
+
+/* A line of evidence under a value. */
+.note {
+  flex-basis: 100%;
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.sheet__summary .note {
+  display: block;
+  margin-block-start: var(--space-1);
+}
+
+.note[data-tone='worked-out'] {
+  color: var(--badge-provenance-pattern);
+}
+
+.note[data-tone='ai'] {
+  color: var(--badge-provenance-llm);
+}
+
+.described {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--text-secondary);
+}
+
+/* A1: marks, and their key. */
+.marks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.marks--inline {
+  margin-inline-start: var(--space-1);
+  vertical-align: baseline;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-6);
+  min-height: var(--space-6);
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  cursor: default;
+}
+
+/* A drawn mark, sized to the text it sits in. */
+.shape {
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  fill: currentColor;
+}
+
+.shape__ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.mark[data-how='worked-out'] {
+  color: var(--badge-provenance-pattern);
+}
+
+.mark[data-how='ai'] {
+  color: var(--badge-provenance-llm);
+}
+
+.mark--key {
+  min-width: var(--space-4);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-small);
+}
+
+.key__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* A3: footnotes. */
+.fn {
+  margin-inline-start: var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The notes are numbered as the references cite them: [1], [2]. */
+.footnotes li::marker {
+  content: '[' counter(list-item) ']  ';
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.footnotes {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}
+
+/* A4: the lens. */
+.lens__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  min-height: var(--space-6);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.lens__input {
+  margin: 0;
+  accent-color: var(--action-primary);
+}
+
+.lens .lens__tags,
+.lens .lens__why,
+.lens .lens__legend {
+  display: none;
+}
+
+.lens:has(.lens__input:checked) .lens__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-inline-start: var(--space-1);
+  vertical-align: middle;
+}
+
+.lens:has(.lens__input:checked) .lens__why,
+.lens:has(.lens__input:checked) .lens__legend {
+  display: block;
+}
+
+.tag {
+  display: inline-flex;
+  padding: 0 var(--space-2);
+  border: var(--border-width-hairline) solid var(--text-secondary);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-body);
+  white-space: nowrap;
+}
+
+.tag[data-how='worked-out'] {
+  border-color: var(--badge-provenance-pattern);
+  color: var(--badge-provenance-pattern);
+}
+
+.tag[data-how='ai'] {
+  border-color: var(--badge-provenance-llm);
+  color: var(--badge-provenance-llm);
+}
+
+/* A5: groups by source. */
+.group {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.group__heading {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.group__heading--ai {
+  color: var(--badge-provenance-llm);
+}
+
+.group__meta {
+  margin: 0 0 var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.group__meta:empty {
+  display: none;
+}
+
+/* B1: one list of sources. */
+.sources {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sources__heading,
+.fix__heading {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.sources__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sources__item {
+  display: grid;
+  font-size: var(--font-size-small);
+}
+
+.sources__what {
+  color: var(--text-secondary);
+}
+
+.sources__what--ai {
+  color: var(--badge-provenance-llm);
+}
+
+
+/* B2: one home, then the rest. */
+.home {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  margin-block-start: var(--space-2);
+}
+
+.home__also,
+.home__fix {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--text-secondary);
+}
+
+/* B3: how the record was put together. */
+.assembly {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+@media (min-width: 46rem) {
+  .assembly {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+.assembly__step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-block-start: var(--space-3);
+  border-block-start: var(--border-width-hairline) solid var(--border-strong);
+  counter-increment: step;
+}
+
+.assembly__name {
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.assembly__name::before {
+  content: counter(step) ' ';
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 46rem) {
+  .assembly__step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    inset-block-start: calc(-1 * var(--space-3));
+    inset-inline-end: calc(-1 * var(--space-4));
+    padding: 0 var(--space-1);
+    background: var(--surface-raised);
+    color: var(--text-secondary);
+  }
+}
+
+.assembly__nodes {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assembly__node {
+  display: grid;
+  gap: 0;
+  font-size: var(--font-size-small);
+}
+
+.assembly__meta,
+.assembly__node--empty {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+/* B4: where to fix each thing. */
+.fix {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.fix__table {
+  border-collapse: collapse;
+  font-size: var(--font-size-small);
+}
+
+.fix__table td {
+  padding: var(--space-1) var(--space-4) var(--space-1) 0;
+  border-block-start: var(--border-width-hairline) solid var(--border-subtle);
+  vertical-align: baseline;
+}
+
+.fix__table td:first-child {
+  color: var(--text-secondary);
+}
+
+/* On a narrow screen each row stacks: what is wrong, then where to fix it. */
+@media (max-width: 34rem) {
+  .fix__table,
+  .fix__table tbody,
+  .fix__table tr,
+  .fix__table td {
+    display: block;
+  }
+
+  .fix__table tr {
+    padding-block: var(--space-1);
+    border-block-start: var(--border-width-hairline) solid var(--border-subtle);
+  }
+
+  .fix__table td {
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* B5: identifiers as the links. */
+.ids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ids__chip {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: var(--space-6);
+  border: var(--border-width-hairline) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-small);
+}
+
+.ids__scheme {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  border-inline-end: var(--border-width-hairline) solid var(--border-strong);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.ids__id {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+}
+
+@media print {
+  .picker {
+    position: static;
+  }
+
+  .lens .lens__tags,
+  .lens .lens__why,
+  .lens .lens__legend {
+    display: revert;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concepts * {
+    transition: none;
+  }
+}
+
+/* A link inside a sentence is underlined: next to grey text, its colour alone
+   does not set it apart (WCAG 1.4.1). The button is not a link in a sentence. */
+.sheet a:not(.button) {
+  text-decoration-line: underline;
+}

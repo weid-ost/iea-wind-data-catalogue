@@ -1,0 +1,29 @@
+---
+/**
+ * The record's values with no origin shown and no links: what the B concepts
+ * sit beside, so all that links out is the concept itself. Concepts only.
+ */
+import type { Model } from './model';
+
+interface Props {
+  model: Model;
+}
+const { model } = Astro.props;
+const SHOWN = new Set(['resource_type', 'published_date', 'container', 'license_id', 'access_status', 'owner_org']);
+const rows = model.rows.filter((row) => SHOWN.has(row.key));
+---
+
+<dl class="rows">
+  {rows.map((row) => (
+    <div class="rows__row">
+      <dt>{row.label}</dt>
+      <dd class="rows__value">{row.value}</dd>
+    </div>
+  ))}
+  {model.placements.length > 0 && (
+    <div class="rows__row">
+      <dt>{model.placements.length === 1 ? 'Task' : 'Tasks'}</dt>
+      <dd class="rows__value">{model.placements.map((placement) => placement.label).join(', ')}</dd>
+    </div>
+  )}
+</dl>

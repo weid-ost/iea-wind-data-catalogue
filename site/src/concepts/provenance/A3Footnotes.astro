@@ -1,0 +1,85 @@
+---
+/**
+ * A3 — Footnotes. Every value cites where it came from with a small number,
+ * as a paper cites its sources. One list under the record names each source
+ * once, with its link, and says how each worked-out value was worked out.
+ * The numbers are not links: the list is right below.
+ */
+import Sheet from './Sheet.astro';
+import { type How, type Model } from './model';
+import { lower } from './words';
+
+interface Props {
+  model: Model;
+}
+const { model } = Astro.props;
+
+// Sources first, numbered in the order the record names them; then a note for
+// each value the catalogue, a model or a curator supplied.
+const sources = model.places.filter((place) => place.role === 'describes' || place.role === 'lists');
+const numberOf = new Map(sources.map((place, index) => [place.id, index + 1]));
+const notes: { n: number; text: string }[] = [];
+const note = (label: string, how: How, reason?: string): number => {
+  const n = sources.length + notes.length + 1;
+  // A model's or a curator's reason already says who: "read from the page by a model, 41% confident".
+  const text = how === 'worked-out' ? `worked out ${reason ?? 'by the catalogue'}` : reason ?? (how === 'ai' ? 'inferred by AI' : 'set by a curator');
+  notes.push({ n, text: `${label}: ${text}.` });
+  return n;
+};
+const refs = (how: How, places: string[], label: string, reason?: string): number[] =>
+  how === 'stated'
+    ? [...new Set(places.map((id) => numberOf.get(id)).filter((n): n is number => Boolean(n)))]
+    : [note(label, how, reason)];
+
+const titleRefs = refs(model.titleHow, model.titlePlaces, 'Title');
+const summaryRefs = model.summary ? refs(model.summaryHow, model.summaryPlaces, 'Summary', model.summaryReason) : [];
+const rows = model.rows.map((row) => ({ ...row, refs: refs(row.how, row.places, row.label, row.reason) }));
+const tasks = model.placements.map((placement) => {
+  const placed = placement.evidence.filter((e) => e.place && numberOf.has(e.place));
+  const others = placement.evidence.filter((e) => !e.place || !numberOf.has(e.place));
+  return {
+    ...placement,
+    refs: [
+      ...new Set([
+        ...placed.map((e) => numberOf.get(e.place!)!),
+        ...others.map((e) => note(placement.label, e.how, lower(e.text))),
+      ]),
+    ].sort((a, b) => a - b),
+  };
+});
+---
+
+<Sheet model={model}>
+  <span slot="title-mark" class="fn"><span class="visually-hidden">Sources </span>[{titleRefs.join(', ')}]</span>
+  {model.summary && <span slot="summary-mark" class="fn"><span class="visually-hidden">Sources </span>[{summaryRefs.join(', ')}]</span>}
+
+  <dl class="rows">
+    {rows.map((row) => (
+      <div class="rows__row">
+        <dt>{row.label}</dt>
+        <dd class="rows__value">
+          <span class:list={[row.mono && 'mono']}>{row.value}</span><span class="fn"><span class="visually-hidden">Sources </span>[{row.refs.join(', ')}]</span>
+        </dd>
+      </div>
+    ))}
+    {tasks.map((task) => (
+      <div class="rows__row">
+        <dt>Task</dt>
+        <dd class="rows__value">
+          <span>{task.label}</span><span class="fn"><span class="visually-hidden">Sources </span>[{task.refs.join(', ')}]</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+
+  <ol class="footnotes" aria-label="Sources and notes">
+    {sources.map((place) => (
+      <li value={numberOf.get(place.id)}>
+        {place.url ? <a href={place.url} rel="noopener external">{place.label}</a> : place.label}{place.read && `, read ${place.read}`}.
+      </li>
+    ))}
+    {notes.map((entry) => (
+      <li value={entry.n}>{entry.text}</li>
+    ))}
+  </ol>
+</Sheet>

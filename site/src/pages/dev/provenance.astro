@@ -1,0 +1,218 @@
+---
+/**
+ * `/dev/provenance` — concepts for showing where a record's values come from,
+ * and for linking a record back to its sources, drawn on real records so they
+ * can be compared. A playground page: nothing in the catalogue uses these
+ * components, and `noindex` keeps it out of search (ADR-0036).
+ */
+import Base from '../../layouts/Base.astro';
+import { allEntries, fixtures } from '../../lib/catalogue';
+import { readEvents } from '../../lib/state';
+import { buildModel } from '../../concepts/provenance/model';
+import A1Marks from '../../concepts/provenance/A1Marks.astro';
+import A2Exceptions from '../../concepts/provenance/A2Exceptions.astro';
+import A3Footnotes from '../../concepts/provenance/A3Footnotes.astro';
+import A4Lens from '../../concepts/provenance/A4Lens.astro';
+import A5BySource from '../../concepts/provenance/A5BySource.astro';
+import B1Sources from '../../concepts/provenance/B1Sources.astro';
+import B2Home from '../../concepts/provenance/B2Home.astro';
+import B3Assembly from '../../concepts/provenance/B3Assembly.astro';
+import B4Fix from '../../concepts/provenance/B4Fix.astro';
+import B5Identifiers from '../../concepts/provenance/B5Identifiers.astro';
+import '../../concepts/provenance/concepts.css';
+
+const PICKS = [
+  { id: 'r1', name: 'doi-10-5281-zenodo-4549875', label: 'OpenOA', note: 'software that Zenodo alone describes' },
+  { id: 'r2', name: 'doi-10-1088-1742-6596-2875-1-012009', label: 'Task 49 article', note: 'which Crossref, OSTI and IEA Wind each describe or list' },
+  { id: 'r3', name: 'github-ieawindsystems-iea-wind-2200-22-rowp', label: 'GitHub repository', note: 'whose access comes from its licence' },
+  { id: 'r4', fixture: 'rep-05-llm-inferred', label: 'Test record', note: 'with values a model inferred' },
+];
+
+const entries = await allEntries();
+const fixtureEntries = await fixtures();
+const records = PICKS.flatMap((pick) => {
+  const entry = pick.fixture
+    ? fixtureEntries.find((candidate) => candidate.fixtureId === pick.fixture)
+    : entries.find((candidate) => candidate.pkg.name === pick.name);
+  if (!entry) return [];
+  const logged = readEvents(entry.pkg.name) as { event_type: string; source_system?: string; observed_at: string }[];
+  const events = logged.length ? logged : entry.events;
+  return [{ ...pick, model: buildModel(entry.pkg, events) }];
+});
+
+const VALUES = [
+  {
+    code: 'A1',
+    title: 'Marks and a key',
+    idea: 'Every value carries a small mark for the place that stated it. A key under the title names each place once, with its link. Hover or focus a mark for the detail.',
+    gives: 'One glance shows that one source gave nearly everything.',
+    costs: 'A code to learn; the detail needs a hover or a focus.',
+    Component: A1Marks,
+  },
+  {
+    code: 'A2',
+    title: 'Only the exceptions',
+    idea: 'The record names the place that describes it once. A value says where it came from only when that is somewhere else, or when the catalogue worked it out, in words, under the value.',
+    gives: 'A quiet page, where every note is evidence.',
+    costs: 'A value stated by the main source carries no mark of its own.',
+    Component: A2Exceptions,
+  },
+  {
+    code: 'A3',
+    title: 'Footnotes',
+    idea: 'Every value cites its source with a small number, as a paper does. One list below names each source once and says how each worked-out value was worked out.',
+    gives: 'Familiar to researchers, complete, and it prints.',
+    costs: 'A number on every value; checking one means going to the list.',
+    Component: A3Footnotes,
+  },
+  {
+    code: 'A4',
+    title: 'A lens to switch on',
+    idea: 'The record shows values only. One switch shows who stated each value, why the catalogue worked out the others, and the sources, each linked once.',
+    gives: 'The cleanest page, with everything one switch away.',
+    costs: 'Hidden until asked: a reader has to know the switch is there.',
+    Component: A4Lens,
+  },
+  {
+    code: 'A5',
+    title: 'Grouped by who said it',
+    idea: 'The values sit under the place that stated them, so the source is a heading, named and linked once. What the catalogue worked out is a group of its own.',
+    gives: 'Provenance is the structure; a Task two sources state appears under both.',
+    costs: 'Values leave reading order, and one can appear twice.',
+    Component: A5BySource,
+  },
+];
+
+const SOURCES = [
+  {
+    code: 'B1',
+    title: 'One list of sources',
+    idea: 'One list under the values names every place the catalogue read, what each gave and when, each linked once. The catalogue’s own working comes last, with one place to report it.',
+    gives: 'Complete and easy to scan.',
+    costs: 'One more section on every page.',
+    Component: B1Sources,
+  },
+  {
+    code: 'B2',
+    title: 'One home, then the rest',
+    idea: 'One button to where the work lives, one line for every other place, and one line on where a mistake is fixed.',
+    gives: 'The most common need, getting the work, comes first.',
+    costs: 'It doesn’t say which source gave which value.',
+    Component: B2Home,
+  },
+  {
+    code: 'B3',
+    title: 'How the record was put together',
+    idea: 'Three steps: where the catalogue found the work, which records describe it, and what the catalogue worked out. Each place is linked once.',
+    gives: 'It shows how the catalogue works on every record.',
+    costs: 'It takes room, and repeats a process the About page explains.',
+    Component: B3Assembly,
+  },
+  {
+    code: 'B4',
+    title: 'Where to fix each thing',
+    idea: 'One table groups the values by where a correction sticks, so each destination appears once, however many values it covers.',
+    gives: 'Provenance becomes something a reader can act on.',
+    costs: 'It speaks only to corrections.',
+    Component: B4Fix,
+  },
+  {
+    code: 'B5',
+    title: 'Identifiers as the links',
+    idea: 'One row of identifiers under the title, each a link: the DOI, the records that describe the work, the listings that place it. Nothing else links out.',
+    gives: 'Compact, and it reads the way researchers cite.',
+    costs: 'An identifier alone doesn’t say what that place gave.',
+    Component: B5Identifiers,
+  },
+];
+---
+
+<Base title="Provenance concepts — IEA Wind Data Catalogue" description="Concepts for showing where a record's values come from." noindex>
+  <div class="concepts">
+    <div class="concepts__intro">
+      <h1>Provenance concepts</h1>
+      <p>
+        Ten ways to show where a record’s values come from and to link it back to its sources, drawn on four
+        records: {records.map((record, index) => <>{index > 0 && (index === records.length - 1 ? '; and ' : '; ')}{index === 0 ? '' : 'a '}{record.label} ({record.note})</>)}.
+        Nothing here is live in the catalogue.
+      </p>
+      {records.map((record) => (
+        <p data-record={record.id}><a href={record.model.today}>Today’s page for {record.label}</a>, to compare.</p>
+      ))}
+    </div>
+
+    <fieldset class="picker">
+      <legend class="picker__legend">Show</legend>
+      <div class="picker__options">
+        {records.map((record, index) => (
+          <label class="picker__option" for={`pick-${record.id}`}>
+            <input type="radio" name="pick" id={`pick-${record.id}`} value={record.id} checked={index === 0} />
+            <span>{record.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <section class="part" aria-labelledby="part-values">
+      <h2 id="part-values" class="part__heading">Where a value comes from</h2>
+      {VALUES.map(({ code, title, idea, gives, costs, Component }) => (
+        <article class="concept" aria-labelledby={`concept-${code}`}>
+          <div class="concept__about">
+            <h3 id={`concept-${code}`}><span class="concept__code">{code}</span> {title}</h3>
+            <p>{idea}</p>
+            <dl class="concept__tradeoffs">
+              <div><dt>Gives</dt><dd>{gives}</dd></div>
+              <div><dt>Costs</dt><dd>{costs}</dd></div>
+            </dl>
+          </div>
+          <div class="concept__demo">
+            {records.map((record) => (
+              <div data-record={record.id} data-links>
+                <Component model={record.model} uid={`${code}-${record.id}`} />
+                <p class="concept__count" aria-live="off"></p>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="part" aria-labelledby="part-sources">
+      <h2 id="part-sources" class="part__heading">Getting back to the sources</h2>
+      {SOURCES.map(({ code, title, idea, gives, costs, Component }) => (
+        <article class="concept" aria-labelledby={`concept-${code}`}>
+          <div class="concept__about">
+            <h3 id={`concept-${code}`}><span class="concept__code">{code}</span> {title}</h3>
+            <p>{idea}</p>
+            <dl class="concept__tradeoffs">
+              <div><dt>Gives</dt><dd>{gives}</dd></div>
+              <div><dt>Costs</dt><dd>{costs}</dd></div>
+            </dl>
+          </div>
+          <div class="concept__demo">
+            {records.map((record) => (
+              <div data-record={record.id} data-links>
+                <Component model={record.model} uid={`${code}-${record.id}`} />
+                <p class="concept__count" aria-live="off"></p>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Under each excerpt, how many links it has to places outside the catalogue,
+  // and whether any two go to the same place: the measure these concepts answer.
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-links]')) {
+    const links = [...demo.querySelectorAll<HTMLAnchorElement>('a[href^="http"]')].map((link) => link.href.replace(/[?#].*$/, ''));
+    const distinct = new Set(links).size;
+    const count = demo.querySelector('.concept__count');
+    if (!count) continue;
+    count.textContent = links.length === 0
+      ? 'No links out.'
+      : `${links.length} ${links.length === 1 ? 'link' : 'links'} out, ${distinct === links.length ? 'none to the same place' : `${links.length - distinct} repeated`}.`;
+  }
+</script>
