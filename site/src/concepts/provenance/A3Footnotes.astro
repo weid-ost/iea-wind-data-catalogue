@@ -22,7 +22,7 @@ const notes: { n: number; text: string }[] = [];
 const note = (label: string, how: How, reason?: string): number => {
   const n = sources.length + notes.length + 1;
   // A model's or a curator's reason already says who: "read from the page by a model, 41% confident".
-  const text = how === 'worked-out' ? `worked out ${reason ?? 'by the catalogue'}` : reason ?? (how === 'ai' ? 'inferred by AI' : 'set by a curator');
+  const text = how === 'rule' ? `inferred by rule ${reason ?? ""}` : reason ?? (how === 'ai' ? 'inferred by AI' : 'set by a curator');
   notes.push({ n, text: `${label}: ${text}.` });
   return n;
 };

@@ -1,0 +1,38 @@
+---
+/**
+ * `/dev/provenance/<record>/` — the record page concept chosen from
+ * /dev/provenance (footnotes, A3), drawn on every record, so any record can be
+ * compared with today's page. A playground page: `noindex`, and nothing in the
+ * catalogue links here but the concepts page.
+ */
+import Base from '../../../layouts/Base.astro';
+import { allEntries, fixtures } from '../../../lib/catalogue';
+import { readEvents } from '../../../lib/state';
+import { recordPath, withBase } from '../../../lib/url';
+import RecordConcept from '../../../concepts/provenance/record/RecordConcept.astro';
+import '../../../concepts/provenance/record/record.css';
+
+export async function getStaticPaths() {
+  // The fixtures worth a page of their own: values a model inferred and a curator pinned.
+  const FIXTURES = ['rep-05-llm-inferred'];
+  const entries = await allEntries();
+  const tests = (await fixtures()).filter((entry) => FIXTURES.includes(entry.fixtureId));
+  return [
+    ...entries.map((entry) => ({ params: { name: entry.pkg.name }, props: { entry, test: false } })),
+    ...tests.map((entry) => ({ params: { name: `fixture-${entry.fixtureId}` }, props: { entry, test: true } })),
+  ];
+}
+
+const { entry, test } = Astro.props;
+const logged = readEvents(entry.pkg.name) as Record<string, any>[];
+const events = logged.length ? logged : (entry.events as Record<string, any>[]);
+---
+
+<Base title={`${entry.pkg.title} — record page concept`} description="The record page concept, for comparison with today's page." noindex>
+  <p class="rec-dev">
+    Record page concept{test ? ', on a test record' : ''}.
+    {!test && <><a href={recordPath(entry.pkg.name)}>Today’s page</a>, to compare. </>}
+    <a href={withBase('/dev/provenance/')}>All concepts</a>.
+  </p>
+  <RecordConcept pkg={entry.pkg} events={events} />
+</Base>

@@ -258,7 +258,7 @@
   margin-block-start: var(--space-1);
 }
 
-.note[data-tone='worked-out'] {
+.note[data-tone='rule'] {
   color: var(--badge-provenance-pattern);
 }
 
@@ -310,7 +310,7 @@
   stroke-width: 1.5;
 }
 
-.mark[data-how='worked-out'] {
+.mark[data-how='rule'] {
   color: var(--badge-provenance-pattern);
 }
 
@@ -410,7 +410,7 @@
   white-space: nowrap;
 }
 
-.tag[data-how='worked-out'] {
+.tag[data-how='rule'] {
   border-color: var(--badge-provenance-pattern);
   color: var(--badge-provenance-pattern);
 }
@@ -662,5 +662,10 @@
 /* A link inside a sentence is underlined: next to grey text, its colour alone
    does not set it apart (WCAG 1.4.1). The button is not a link in a sentence. */
 .sheet a:not(.button) {
+  text-decoration-line: underline;
+}
+
+/* The intro's links sit in secondary text: underlined, as colour alone would not set them apart. */
+.concepts__intro a {
   text-decoration-line: underline;
 }

@@ -31,8 +31,8 @@ function marksFor(how: How, places: string[], reason?: string, detail?: string):
       return [{ glyph: place.mark, how, title: place.label, body: body || undefined }];
     });
   }
-  const id = how === 'worked-out' ? 'catalogue' : how === 'ai' ? 'model' : 'curator';
-  const title = how === 'worked-out' ? 'Worked out by the catalogue' : how === 'ai' ? 'AI-inferred' : 'Set by a curator';
+  const id = how === 'rule' ? 'catalogue' : how === 'ai' ? 'model' : 'curator';
+  const title = how === 'rule' ? 'Inferred by rule' : how === 'ai' ? 'Inferred by AI' : 'Set by a curator';
   return [{ glyph: placeOf(model, id)?.mark ?? '○', how, title, body: sentence(reason) }];
 }
 
@@ -81,7 +81,7 @@ const tasks = model.placements.map((placement) => ({
   <ul slot="below" class="key" aria-label="Key">
     {model.places.map((place) => (
       <li class="key__item">
-        <span class="mark mark--key" data-how={place.role === 'catalogue' ? 'worked-out' : place.role === 'model' ? 'ai' : place.role === 'curator' ? 'curator' : 'stated'} aria-hidden="true"><Shape glyph={place.mark} /></span>
+        <span class="mark mark--key" data-how={place.role === 'catalogue' ? 'rule' : place.role === 'model' ? 'ai' : place.role === 'curator' ? 'curator' : 'stated'} aria-hidden="true"><Shape glyph={place.mark} /></span>
         {place.url ? <a href={place.url} rel="noopener external">{place.label}</a> : <span>{place.label}</span>}
       </li>
     ))}

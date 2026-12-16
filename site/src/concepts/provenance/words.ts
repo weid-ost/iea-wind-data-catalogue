@@ -16,7 +16,7 @@ export const clause = (texts: string[]): string =>
 
 /** How a value is known, as a tag reads it. */
 export const howWord = (how: How): string =>
-  how === 'worked-out' ? 'worked out' : how === 'ai' ? 'AI-inferred' : how === 'curator' ? 'curator' : 'stated';
+  how === 'rule' ? 'inferred by rule' : how === 'ai' ? 'inferred by AI' : how === 'curator' ? 'curator' : 'stated';
 
 /** What a place gave, as a phrase: "the title, authors, DOI and licence". */
 export const gaveText = (place: Place): string => `the ${english(place.gave)}`;

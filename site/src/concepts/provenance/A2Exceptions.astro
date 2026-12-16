@@ -18,8 +18,8 @@ const others = otherLinked(model);
 
 function noteFor(how: How, places: string[], reason?: string, detail?: string) {
   if (!isException(model, how, places)) return undefined;
-  if (how === 'worked-out') return { tone: 'worked-out', text: `Worked out ${reason ?? 'by the catalogue'}` };
-  if (how === 'ai') return { tone: 'ai', text: `AI-inferred: ${reason ?? 'read from a page by a model'}` };
+  if (how === 'rule') return { tone: 'rule', text: `Inferred by rule ${reason ?? ""}` };
+  if (how === 'ai') return { tone: 'ai', text: `Inferred by AI: ${reason ?? 'read from a page by a model'}` };
   if (how === 'curator') return { tone: 'curator', text: sentence(reason) ?? 'Set by a curator' };
   const place = placeOf(model, places[0]);
   return { tone: 'stated', text: detail ? sentence(detail)! : `From ${place?.label ?? 'another source'}` };

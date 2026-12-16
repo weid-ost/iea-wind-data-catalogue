@@ -26,9 +26,9 @@ const groups = model.places
 
 const page = model.places.find((place) => place.id === model.rows.find((row) => row.how === 'ai')?.places[0] || place.id === model.summaryPlaces[0] && model.summaryHow === 'ai');
 const annotation = model.places.find((place) => place.role === 'curator');
-const workedOut = model.rows.filter((row) => row.how === 'worked-out');
+const workedOut = model.rows.filter((row) => row.how === 'rule');
 const workedTasks = model.placements
-  .map((placement) => ({ ...placement, evidence: placement.evidence.filter((e) => e.how === 'worked-out') }))
+  .map((placement) => ({ ...placement, evidence: placement.evidence.filter((e) => e.how === 'rule') }))
   .filter((placement) => placement.evidence.length);
 const inferred = [
   ...(model.summary && model.summaryHow === 'ai' ? [{ label: 'Summary', value: 'The summary under the authors', reason: model.summaryReason }] : []),
@@ -76,14 +76,14 @@ const curated = [
 
   {(workedOut.length > 0 || workedTasks.length > 0) && (
     <section class="group">
-      <h5 class="group__heading">Worked out by the catalogue</h5>
+      <h5 class="group__heading">Inferred by rule</h5>
       <dl class="rows">
         {workedOut.map((row) => (
           <div class="rows__row">
             <dt>{row.label}</dt>
             <dd class="rows__value">
               <span class:list={[row.mono && 'mono']}>{row.value}</span>
-              {row.reason && <span class="note" data-tone="worked-out">{sentence(row.reason)}</span>}
+              {row.reason && <span class="note" data-tone="rule">{sentence(row.reason)}</span>}
             </dd>
           </div>
         ))}
@@ -92,7 +92,7 @@ const curated = [
             <dt>Task</dt>
             <dd class="rows__value">
               <span>{placement.label}</span>
-              <span class="note" data-tone="worked-out">{clause(placement.evidence.map((e) => e.text))}</span>
+              <span class="note" data-tone="rule">{clause(placement.evidence.map((e) => e.text))}</span>
             </dd>
           </div>
         ))}

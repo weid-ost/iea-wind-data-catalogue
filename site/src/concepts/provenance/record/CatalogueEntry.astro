@@ -1,0 +1,72 @@
+---
+/**
+ * How the catalogue entry was made, in three steps: how the catalogue found
+ * the work, which records describe it, and what was inferred. Places cite
+ * their notes rather than link out again: each source is linked once, in the
+ * notes. An ordered list, so a screen reader hears the sequence.
+ */
+import type { Model } from '../model';
+import { english } from '../words';
+import Refs from './Refs.astro';
+import type { Ref } from './notes';
+
+interface Props {
+  model: Model;
+  uid: string;
+  ofPlace: (id: string) => Ref | undefined;
+  textOf: (n: number) => string;
+}
+const { model, uid, ofPlace, textOf } = Astro.props;
+
+const refsFor = (id?: string): Ref[] => {
+  const ref = id ? ofPlace(id) : undefined;
+  return ref ? [ref] : [];
+};
+
+// Found: every route that led to the work, each once.
+const found = [...new Map(model.found.map((route) => [route.text, route])).values()].map((route) => ({ text: route.text, refs: refsFor(route.place) }));
+// Described: each record that describes it.
+const described = model.places
+  .filter((place) => place.role === 'describes')
+  .map((place) => ({ text: place.label, meta: place.read ? `read ${place.read}` : undefined, refs: refsFor(place.id) }));
+// Inferred: what a rule, a model and a curator supplied.
+const byRule = model.places.find((place) => place.role === 'catalogue')?.gave ?? [];
+const byAi = model.places.find((place) => place.role === 'model')?.gave ?? [];
+const byCurator = model.places.find((place) => place.role === 'curator')?.gave ?? [];
+const inferred = [
+  ...(byRule.length ? [{ text: 'By rule', meta: english(byRule) }] : []),
+  ...(byAi.length ? [{ text: 'By AI', meta: english(byAi) }] : []),
+  ...(byCurator.length ? [{ text: 'Pinned by a curator', meta: english(byCurator) }] : []),
+];
+const steps = [
+  { name: 'Found', nodes: found, empty: 'By no route the catalogue still reads' },
+  { name: 'Described', nodes: described, empty: 'By no record the catalogue reads' },
+  { name: 'Inferred', nodes: inferred, empty: 'Nothing' },
+];
+---
+
+<section class="rec__section" aria-labelledby={`${uid}-entry-heading`}>
+  <h2 id={`${uid}-entry-heading`}>Catalogue entry</h2>
+  <ol class="entry" role="list">
+    {steps.map((step) => (
+      <li class="entry__step">
+        <h3 class="entry__name">{step.name}</h3>
+        {step.nodes.length ? (
+          <ul class="entry__nodes" role="list">
+            {step.nodes.map((node) => (
+              <li class="entry__node">
+                <span>{node.text}{'refs' in node && node.refs.length > 0 && <> <Refs refs={node.refs} uid={uid} textOf={textOf} /></>}</span>
+                {'meta' in node && node.meta && <span class="entry__meta">{node.meta}</span>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="entry__meta">{step.empty}</p>
+        )}
+      </li>
+    ))}
+  </ol>
+  {(byRule.length > 0 || byAi.length > 0) && (
+    <p class="entry__report"><a href={model.report} rel="noopener external">Report a value the catalogue inferred wrongly</a></p>
+  )}
+</section>

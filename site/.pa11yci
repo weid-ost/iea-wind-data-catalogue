@@ -19,7 +19,9 @@
     "/record/doi-10-2314-kxp-1790028361/",
     "/record/doi-10-5281-zenodo-20847799/",
     "/dev/components/",
-    "/dev/provenance/"
+    "/dev/provenance/",
+    "/dev/provenance/doi-10-1088-1742-6596-2875-1-012009/",
+    "/dev/provenance/fixture-rep-05-llm-inferred/"
   ],
   "why": {
     "/": "the catalogue — search box, filter sidebar and the whole server-rendered, paginated record set on one page; the page a screen-reader user lives on and the no-JavaScript path both",
@@ -30,6 +32,8 @@
     "/record/doi-10-2314-kxp-1790028361/": "the sparse one (DataCite): no abstract, no resources, no group, no task attribution — and its stated licence, 'Open Access', is not in the licence table, so it also renders the unrecognised-licence warning panel",
     "/record/doi-10-5281-zenodo-20847799/": "the task-attributed one (Zenodo): a task chip, a group, a resource and a related identifier together. No record in this harvest is withdrawn or retracted, so this stands in as the record carrying the most task and source attribution; the withdrawn banner and retraction flag are audited on fixtures r-04 and rep-06 in /dev/components/",
     "/dev/components/": "the gallery — every component in every fixture state, plus the token swatches, so one URL audits the whole inventory AND the palette",
-    "/dev/provenance/": "the provenance concepts: ten ways to show where values come from and to link a record back to its sources, on four records, with the CSS-only record picker and lens switch"
+    "/dev/provenance/": "the provenance concepts: ten ways to show where values come from and to link a record back to its sources, on four records, with the CSS-only record picker and lens switch",
+    "/dev/provenance/doi-10-1088-1742-6596-2875-1-012009/": "the chosen concept, footnotes, as a whole record page on the richest real record: three sources, one of them secondary, adjacent citations, a long author list and a description cut to its opening",
+    "/dev/provenance/fixture-rep-05-llm-inferred/": "the chosen concept on the test record whose values a model inferred: every citation colour but conflict, and a note that cites another"
   }
 }

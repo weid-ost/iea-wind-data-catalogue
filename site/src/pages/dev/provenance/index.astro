@@ -5,27 +5,28 @@
  * can be compared. A playground page: nothing in the catalogue uses these
  * components, and `noindex` keeps it out of search (ADR-0036).
  */
-import Base from '../../layouts/Base.astro';
-import { allEntries, fixtures } from '../../lib/catalogue';
-import { readEvents } from '../../lib/state';
-import { buildModel } from '../../concepts/provenance/model';
-import A1Marks from '../../concepts/provenance/A1Marks.astro';
-import A2Exceptions from '../../concepts/provenance/A2Exceptions.astro';
-import A3Footnotes from '../../concepts/provenance/A3Footnotes.astro';
-import A4Lens from '../../concepts/provenance/A4Lens.astro';
-import A5BySource from '../../concepts/provenance/A5BySource.astro';
-import B1Sources from '../../concepts/provenance/B1Sources.astro';
-import B2Home from '../../concepts/provenance/B2Home.astro';
-import B3Assembly from '../../concepts/provenance/B3Assembly.astro';
-import B4Fix from '../../concepts/provenance/B4Fix.astro';
-import B5Identifiers from '../../concepts/provenance/B5Identifiers.astro';
-import '../../concepts/provenance/concepts.css';
+import Base from '../../../layouts/Base.astro';
+import { allEntries, fixtures } from '../../../lib/catalogue';
+import { readEvents } from '../../../lib/state';
+import { withBase } from '../../../lib/url';
+import { buildModel } from '../../../concepts/provenance/model';
+import A1Marks from '../../../concepts/provenance/A1Marks.astro';
+import A2Exceptions from '../../../concepts/provenance/A2Exceptions.astro';
+import A3Footnotes from '../../../concepts/provenance/A3Footnotes.astro';
+import A4Lens from '../../../concepts/provenance/A4Lens.astro';
+import A5BySource from '../../../concepts/provenance/A5BySource.astro';
+import B1Sources from '../../../concepts/provenance/B1Sources.astro';
+import B2Home from '../../../concepts/provenance/B2Home.astro';
+import B3Assembly from '../../../concepts/provenance/B3Assembly.astro';
+import B4Fix from '../../../concepts/provenance/B4Fix.astro';
+import B5Identifiers from '../../../concepts/provenance/B5Identifiers.astro';
+import '../../../concepts/provenance/concepts.css';
 
 const PICKS = [
-  { id: 'r1', name: 'doi-10-5281-zenodo-4549875', label: 'OpenOA', note: 'software that Zenodo alone describes' },
-  { id: 'r2', name: 'doi-10-1088-1742-6596-2875-1-012009', label: 'Task 49 article', note: 'which Crossref, OSTI and IEA Wind each describe or list' },
-  { id: 'r3', name: 'github-ieawindsystems-iea-wind-2200-22-rowp', label: 'GitHub repository', note: 'whose access comes from its licence' },
-  { id: 'r4', fixture: 'rep-05-llm-inferred', label: 'Test record', note: 'with values a model inferred' },
+  { id: 'r1', name: 'doi-10-5281-zenodo-4549875', label: 'OpenOA', link: 'OpenOA', note: 'software that Zenodo alone describes' },
+  { id: 'r2', name: 'doi-10-1088-1742-6596-2875-1-012009', label: 'Task 49 article', link: 'the Task 49 article', note: 'which Crossref, OSTI and IEA Wind each describe or list' },
+  { id: 'r3', name: 'github-ieawindsystems-iea-wind-2200-22-rowp', label: 'GitHub repository', link: 'the GitHub repository', note: 'whose access comes from its licence' },
+  { id: 'r4', fixture: 'rep-05-llm-inferred', label: 'Test record', link: 'the test record', note: 'with values a model inferred' },
 ];
 
 const entries = await allEntries();
@@ -37,7 +38,7 @@ const records = PICKS.flatMap((pick) => {
   if (!entry) return [];
   const logged = readEvents(entry.pkg.name) as { event_type: string; source_system?: string; observed_at: string }[];
   const events = logged.length ? logged : entry.events;
-  return [{ ...pick, model: buildModel(entry.pkg, events) }];
+  return [{ ...pick, model: buildModel(entry.pkg, events), page: withBase(`/dev/provenance/${pick.fixture ? `fixture-${pick.fixture}` : pick.name}/`) }];
 });
 
 const VALUES = [
@@ -135,6 +136,10 @@ const SOURCES = [
         Ten ways to show where a record’s values come from and to link it back to its sources, drawn on four
         records: {records.map((record, index) => <>{index > 0 && (index === records.length - 1 ? '; and ' : '; ')}{index === 0 ? '' : 'a '}{record.label} ({record.note})</>)}.
         Nothing here is live in the catalogue.
+      </p>
+      <p>
+        Chosen: footnotes (A3), as a whole record page, on any record. For example,
+        {records.map((record, index) => <>{index > 0 && (index === records.length - 1 ? ' and ' : ', ')}<a href={record.page}>{record.link}</a></>)}.
       </p>
       {records.map((record) => (
         <p data-record={record.id}><a href={record.model.today}>Today’s page for {record.label}</a>, to compare.</p>

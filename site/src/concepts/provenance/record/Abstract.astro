@@ -1,0 +1,56 @@
+---
+/**
+ * The description, cut to its opening, with "See more" to read all of it.
+ * Without JavaScript the whole description shows and the button does not:
+ * the cut only happens once the custom element is defined.
+ */
+import Button from '../../../components/Button.astro';
+import { plainText, truncate } from '../../../lib/record';
+import { safeHtml } from '../../../safety.mjs';
+import Refs from './Refs.astro';
+import type { Ref } from './notes';
+
+interface Props {
+  /** The description as the record holds it: sanitised HTML. */
+  html: string;
+  uid: string;
+  refs: Ref[];
+  textOf: (n: number) => string;
+}
+const { html, uid, refs, textOf } = Astro.props;
+const text = plainText(html);
+// Short enough to read whole: no cut, no button.
+const CUT = 280;
+const cut = text.length > CUT + 60;
+const opening = cut ? truncate(text, CUT) : undefined;
+const id = `${uid}-description`;
+---
+
+{cut ? (
+  <see-more class="rec__abstract">
+    <p class="rec__abstract-opening" data-opening>{opening} <Refs refs={refs} uid={uid} textOf={textOf} /></p>
+    <div class="rec__abstract-full" data-full id={id}>
+      <div class="rec__abstract-html prose" set:html={safeHtml(html)} /> <Refs refs={refs} uid={uid} textOf={textOf} />
+    </div>
+    <Button variant="link" class="rec__abstract-toggle" data-toggle aria-expanded="false" aria-controls={id}>See more</Button>
+  </see-more>
+) : (
+  <div class="rec__abstract">
+    <div><div class="rec__abstract-html prose" set:html={safeHtml(html)} /> <Refs refs={refs} uid={uid} textOf={textOf} /></div>
+  </div>
+)}
+
+<script>
+  class SeeMore extends HTMLElement {
+    connectedCallback() {
+      const toggle = this.querySelector<HTMLButtonElement>('[data-toggle]');
+      toggle?.addEventListener('click', () => {
+        const open = !this.hasAttribute('expanded');
+        this.toggleAttribute('expanded', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'See less' : 'See more';
+      });
+    }
+  }
+  if (!customElements.get('see-more')) customElements.define('see-more', SeeMore);
+</script>

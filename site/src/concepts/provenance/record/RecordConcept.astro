@@ -1,0 +1,151 @@
+---
+/**
+ * The record page concept chosen from /dev/provenance (A3, footnotes):
+ *
+ *   Title [refs]                    Open at <home>
+ *   Authors (a name with an ORCID links to it; the iD on hover)
+ *   The description's opening, with See more
+ *   The values, each citing its notes
+ *   The notes: each source once, linked, then how each other value was inferred
+ *   Cite this
+ *   Catalogue entry: found, described, inferred
+ *   Record history
+ *
+ * Concepts only: the catalogue's record page is unchanged.
+ */
+import Button from '../../../components/Button.astro';
+import CitationBlock from '../../../components/CitationBlock.astro';
+import EventHistory from '../../../components/EventHistory.astro';
+import LinkRotNote from '../../../components/LinkRotNote.astro';
+import OutOfScopeBanner from '../../../components/OutOfScopeBanner.astro';
+import RetractionFlag from '../../../components/RetractionFlag.astro';
+import SuppressedBanner from '../../../components/SuppressedBanner.astro';
+import WithdrawnBanner from '../../../components/WithdrawnBanner.astro';
+import {
+  authorsOf,
+  extra,
+  inclusionEvidenceOf,
+  isCuratorSuppressed,
+  isOutOfScope,
+  isWithdrawn,
+  retractionOf,
+  type CkanPackage,
+} from '../../../lib/record';
+import { deadLinksFor, readLinkCheck } from '../../../lib/state';
+import Shape from '../Shape.astro';
+import { buildModel } from '../model';
+import Abstract from './Abstract.astro';
+import Authors from './Authors.astro';
+import CatalogueEntry from './CatalogueEntry.astro';
+import Refs from './Refs.astro';
+import { buildNotes } from './notes';
+
+interface Props {
+  pkg: CkanPackage;
+  events: Record<string, any>[];
+}
+const { pkg, events } = Astro.props;
+const model = buildModel(pkg, events as { event_type: string; source_system?: string; observed_at: string }[]);
+const notes = buildNotes(model);
+const uid = pkg.name;
+const { textOf } = notes;
+
+const linkCheck = readLinkCheck();
+const dead = deadLinksFor(pkg.name, linkCheck);
+const retraction = retractionOf(pkg);
+const withdrawn = isWithdrawn(pkg);
+
+// The DOI is where a work with no landing page opens: "via", not "at".
+const openText = model.home ? (model.home.label === 'its DOI' ? 'Open via its DOI' : `Open at ${model.home.label}`) : undefined;
+---
+
+<article class="rec">
+  {isOutOfScope(pkg) && <OutOfScopeBanner evidence={inclusionEvidenceOf(pkg)} />}
+  {isCuratorSuppressed(pkg) && <SuppressedBanner reason={extra(pkg, 'suppressed_reason')} />}
+  {withdrawn && <WithdrawnBanner withdrawnAt={extra(pkg, 'withdrawn_at')} sourceUrl={extra(pkg, 'source_url')} />}
+  {retraction && <RetractionFlag identifier={retraction.identifier} identifierType={retraction.identifier_type} />}
+  <LinkRotNote links={dead} checkedAt={linkCheck?.finished_at} headingLevel="h2" />
+
+  <header class="rec__head">
+    <h1 class="rec__title">{pkg.title} <Refs refs={notes.title} uid={uid} textOf={textOf} /></h1>
+    {model.home && !withdrawn && (
+      <Button variant="primary" href={model.home.url} class="rec__open" rel="noopener external">{openText}</Button>
+    )}
+  </header>
+
+  <Authors authors={authorsOf(pkg)} />
+
+  {pkg.notes && <Abstract html={pkg.notes} uid={uid} refs={notes.summary} textOf={textOf} />}
+
+  <dl class="rec__rows">
+    {notes.rows.map((row) => (
+      <div class="rec__row">
+        <dt>{row.label}</dt>
+        <dd>
+          {row.items ? (
+            <ul class="rec__items" role="list">
+              {row.items.map((item, index) => (
+                <li>
+                  {item.url ? <a href={item.url} rel="noopener external">{item.text}</a> : item.text}
+                  {index === row.items!.length - 1 && <> <Refs refs={row.refs} uid={uid} textOf={textOf} /></>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <><span class:list={[row.mono && 'mono']}>{row.value}</span> <Refs refs={row.refs} uid={uid} textOf={textOf} /></>
+          )}
+        </dd>
+      </div>
+    ))}
+    {notes.tasks.length > 0 && (
+      <div class="rec__row">
+        <dt>{notes.tasks.length === 1 ? 'Task' : 'Tasks'}</dt>
+        <dd>
+          <ul class="rec__items" role="list">
+            {notes.tasks.map((task) => (
+              <li>{task.label} <Refs refs={task.refs} uid={uid} textOf={textOf} /></li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    )}
+    {notes.grounds.length > 0 && (
+      <div class="rec__row">
+        <dt>Included because</dt>
+        <dd>
+          <ul class="rec__items" role="list">
+            {notes.grounds.map((ground) => (
+              <li>{ground.text} <Refs refs={ground.refs} uid={uid} textOf={textOf} /></li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    )}
+  </dl>
+
+  <section class="rec__notes" aria-labelledby={`${uid}-notes-heading`}>
+    <h2 class="visually-hidden" id={`${uid}-notes-heading`}>Sources and notes</h2>
+    <ol class="rec__footnotes">
+      {notes.notes.map((note) => (
+        <li id={`${uid}-note-${note.n}`} value={note.n} data-integrity={note.integrity}>
+          {note.parts.map((part) =>
+            'ref' in part ? <Refs refs={[part.ref]} uid={uid} textOf={textOf} /> : 'link' in part ? <a href={part.link} rel="noopener external">{part.text}</a> : part.text
+          )}
+        </li>
+      ))}
+    </ol>
+    {notes.key.length > 0 && (
+      <ul class="rec__key" role="list" aria-label="What the colours of the note numbers mean">
+        {notes.key.map((line) => (
+          <li data-integrity={line.integrity}><Shape glyph="■" /> {line.words}</li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  <CitationBlock pkg={pkg} />
+
+  <CatalogueEntry model={model} uid={uid} ofPlace={notes.refOfPlace} textOf={textOf} />
+
+  <EventHistory events={events} id={`${uid}-history`} firstSeen={extra(pkg, 'first_seen')} lastSeen={extra(pkg, 'last_seen')} headingLevel="h2" />
+</article>

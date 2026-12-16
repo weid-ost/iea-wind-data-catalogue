@@ -32,7 +32,7 @@ const steps = [
     empty: 'by no record the catalogue reads',
   },
   {
-    name: 'Worked out',
+    name: 'Inferred',
     nodes: [
       ...(catalogue && catalogue.gave.length ? [{ label: 'The catalogue', url: undefined, meta: english(catalogue.gave) }] : []),
       ...(ai && ai.gave.length ? [{ label: ai.label, url: undefined, meta: `read ${english(ai.gave)}` }] : []),

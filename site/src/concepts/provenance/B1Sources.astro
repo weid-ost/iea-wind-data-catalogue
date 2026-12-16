@@ -44,7 +44,7 @@ const listed = (gave: string[]) => gave.filter((label) => label.startsWith('Task
       {catalogue && catalogue.gave.length > 0 && (
         <li class="sources__item">
           <span>The catalogue</span>
-          <span class="sources__what">Worked out {gaveText(catalogue)}. <a href={model.report} rel="noopener external">Report a mistake</a></span>
+          <span class="sources__what">Inferred by rule: {gaveText(catalogue)}. <a href={model.report} rel="noopener external">Report a mistake</a></span>
         </li>
       )}
     </ul>
