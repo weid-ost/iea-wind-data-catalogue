@@ -10,113 +10,20 @@
   "expected_record_names": [
     "github-api-evangelist-sunedison"
   ],
-  "record": {
-    "extras": [
-      {
-        "key": "access_status",
-        "value": "open"
-      },
-      {
-        "key": "first_seen",
-        "value": "2026-09-08T06:00:00Z"
-      },
-      {
-        "key": "identity_key",
-        "value": "github|api-evangelist/sunedison"
-      },
-      {
-        "key": "identity_kind",
-        "value": "source"
-      },
-      {
-        "key": "inclusion_basis",
-        "value": "none"
-      },
-      {
-        "key": "inclusion_evidence",
-        "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
-      },
-      {
-        "key": "last_seen",
-        "value": "2026-09-08T06:00:00Z"
-      },
-      {
-        "key": "lifecycle_state",
-        "value": "active"
-      },
-      {
-        "key": "provenance",
-        "value": "{\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
-      },
-      {
-        "key": "publisher",
-        "value": "GitHub"
-      },
-      {
-        "key": "resource_kind",
-        "value": "software"
-      },
-      {
-        "key": "resource_type",
-        "value": "other-software"
-      },
-      {
-        "key": "source_id",
-        "value": "api-evangelist/sunedison"
-      },
-      {
-        "key": "source_key",
-        "value": "abc123:: 3f1c2d4e5a6b7c8d~m2"
-      },
-      {
-        "key": "source_system",
-        "value": "github"
-      },
-      {
-        "key": "source_systems",
-        "value": "[\"github\"]"
-      },
-      {
-        "key": "source_url",
-        "value": "https://github.com/api-evangelist/sunedison"
-      },
-      {
-        "key": "source_urls",
-        "value": "[\"https://github.com/api-evangelist/sunedison\"]"
-      },
-      {
-        "key": "withdrawn",
-        "value": "false"
-      }
-    ],
-    "groups": [],
-    "license_id": "notspecified",
-    "name": "github-api-evangelist-sunedison",
-    "notes": "SunEdison — independent third-party profile of a public API surface, by API Evangelist.",
-    "owner_org": "unattributed",
-    "private": false,
-    "resources": [],
-    "state": "active",
-    "tags": [
-      {
-        "name": "apis-json"
-      },
-      {
-        "name": "renewable-energy"
-      },
-      {
-        "name": "wind-energy"
-      }
-    ],
-    "title": "api-evangelist/sunedison",
-    "url": "https://github.com/api-evangelist/sunedison"
-  },
   "expected_records": {
     "github-api-evangelist-sunedison": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-09-08T06:00:00Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
         },
         {
           "key": "first_seen",
@@ -136,7 +43,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "No IEA Wind attribution, and no citation link to anything in the catalogue."
+          "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
         },
         {
           "key": "last_seen",
@@ -148,7 +55,11 @@
         },
         {
           "key": "provenance",
-          "value": "{\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+          "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/api-evangelist/sunedison\"}]"
         },
         {
           "key": "publisher",

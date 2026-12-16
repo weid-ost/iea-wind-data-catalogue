@@ -1,12 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by DataCite, the DOI registry: its record for this DOI gives the access as “info:eu-repo/semantics/openAccess”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
       "key": "authors",
       "value": "[{\"name\":\"Schlipf, David\"},{\"name\":\"Hille, Nikolai\"},{\"name\":\"Raach, Steffen\"},{\"name\":\"Scholbrock, Andrew\"},{\"name\":\"Simley, Eric\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.18419/opus-19150\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.18419/opus-19150\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 32; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -54,7 +62,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"stuttgart-opus\",\"label\":\"OPUS, University of Stuttgart\",\"url\":\"https://elib.uni-stuttgart.de/handle/11682/19169\"}]"
     },
     {
       "key": "published_date",

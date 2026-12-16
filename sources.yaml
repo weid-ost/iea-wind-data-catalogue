@@ -35,17 +35,45 @@ defaults:
 # refusals and give-ups, and the limit the host advertised: if `refused` is not
 # 0, lengthen the interval; if it stays 0 for a few runs, it may be shortened.
 hosts:
-  # Crossref's polite pool (requests that carry a mailto, as ours do) allows 3
-  # requests a second for searches and filtered lists, and 10 for single DOI
-  # lookups (crossref.org/documentation/retrieve-metadata/rest-api/
-  # access-and-authentication, checked 2026-12-15; the x-api-pool and
-  # x-rate-limit-* headers on every answer say the same). Three sources reach
-  # it: the crossref adapter, the DOI resolver and the iea-wind.org title
-  # search. One request every 0.5 s is two a second, under the tighter limit
-  # with room to spare. Unpaced, the title search was refused 72 times in 83 on
-  # 2026-12-14.
+  # Crossref's documentation gives its polite pool (requests that carry a
+  # mailto) 3 requests a second for searches and filtered lists, and 10 for
+  # single DOI lookups (crossref.org/documentation/retrieve-metadata/rest-api/
+  # access-and-authentication, checked 2026-12-15). Its answers say which pool
+  # served each request and that pool's limit (x-api-pool, x-rate-limit-*), and
+  # on 2026-12-15 they named its public pool too, at 1 request a second for
+  # lists and 5 for single DOIs. Three sources reach it: the crossref adapter,
+  # the DOI resolver and the iea-wind.org title search. At one request every
+  # 0.5 s it refused about 8% of them (each retried); one a second keeps every
+  # limit it advertised. Unpaced, the title search was refused 72 times in 83
+  # on 2026-12-14.
   api.crossref.org:
-    min_request_interval_seconds: 0.5
+    min_request_interval_seconds: 1.0
+  # GitHub is not paced (its limit is the token's hour, which the adapter
+  # watches), but a full read needs more than the default 300 s of request
+  # time. On 2026-12-15, with the five Task orgs and the renamed Task 66 org
+  # added (#31), the routes listed 425 repositories; a read from a laptop spent
+  # its 300 s on 742 requests (0.40 s each) and stopped after 374 of them.
+  # A full read is about 850 requests: about 250 s at the 0.29 s a request
+  # Actions measured (#44), 340 s from a laptop. Since #67 a full read with no
+  # fetch state is 941 requests (336 s from a laptop) and one with it 841, 812
+  # of them 304s (264 s): a 304 saves the rate limit, not time. 480 s leaves
+  # room for a slow day and still bounds a bad one to 8 of the job's 50
+  # minutes (x-28).
+  # Named here, a 429 from it is also waited out as above, as GitHub's
+  # Retry-After asks, before the adapter's clean stop (gh-13) sees it.
+  api.github.com:
+    max_seconds_per_run: 480
+  # arXiv's API terms ask for no more than one request every 3 seconds
+  # (info.arxiv.org/help/api/tou.html). The arxiv adapter asks about up to 50
+  # ids a request, so the catalogue's few arXiv DOIs take one or two (#65).
+  # A cold read on 2026-12-15 spent 0.5 s of request time here, and OSTI's
+  # metadata search (three pages) 1.4 s, so a minute each is ample and keeps
+  # the hosts' budgets together at 30 minutes of the job's 50 (x-28).
+  export.arxiv.org:
+    min_request_interval_seconds: 3.0
+    max_seconds_per_run: 60
+  www.osti.gov:
+    max_seconds_per_run: 60
 
 sources:
 
@@ -79,9 +107,21 @@ sources:
       - '"IEA Wind TCP"'                                                           # 85 (65)
       - 'subjects.subject:"IEA Wind Task"'                                         # 31 (10)
       - 'creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"'  # 391 (334)
-    # Newest metadata push first, so pages read in a stable order.
-    sort: "-updated"
+    # DOI order, because it is total: the same request returns the same page.
+    # Sorted "-updated", DataCite returns records updated in the same second (a
+    # Zenodo concept DOI and its version DOI) in a different order on each
+    # request, so a record could fall between two pages, and an unchanged page
+    # never answered 304 (#29; three requests, three ETags, 2026-12-15).
+    sort: "name"
     page_size: 100
+    # What each route says to a reader, on the record it found (#60): a query
+    # string is not a reason anyone can read. Every query and retired route in
+    # this file has one (tests/test_claims.py).
+    route_labels:
+      'query:"IEA Wind Task"': "Its DataCite record mentions “IEA Wind Task”"
+      'query:"IEA Wind TCP"': "Its DataCite record mentions “IEA Wind TCP”"
+      'query:subjects.subject:"IEA Wind Task"': "Its DataCite subjects mention “IEA Wind Task”"
+      'query:creators.affiliation.name:"IEA Wind" OR descriptions.description:"IEA Wind"': "Its DataCite record names IEA Wind"
 
   # -------------------------------------------------------------------------
   crossref:
@@ -138,6 +178,9 @@ sources:
     # catalogue stay listed on that ground.
     retired_routes:
       - "query:wind-energy-science-iea-wind"
+    route_labels:
+      "query:iea-wind-task-by-title": "Its Crossref title names IEA Wind"
+      "query:wind-energy-science-iea-wind": "In Wind Energy Science, found by a Crossref search"
 
   # -------------------------------------------------------------------------
   zenodo:
@@ -190,16 +233,31 @@ sources:
       - slug: "ieawind-digitalisation"
         title: "IEA Wind Task 66 Digitalisation"
         iea_task: ["task-66"]
-    queries:
-      - '"IEA Wind Task"'
-    # `backfill:doi` is what the backfill records when it asks Zenodo about a
-    # Zenodo DOI the catalogue already holds, for the access conditions DataCite
-    # does not carry (fixture zen-13). It says nothing about the work: the
-    # record is held for whatever route found it first, so it is not an
-    # attribution. Until #28 it counted as one, and a repository found only
-    # through the generic `wind-energy` topic was listed as soon as its Zenodo
-    # DOI was backfilled (fixture x-33).
+      # Verified live 2026-12-15: 2 records. A Task 49 project's community.
+      - slug: "idea-irl"
+        title: "IDEA-IRL Project (IEA Wind Task 49)"
+        iea_task: ["task-49"]
+    # Searches of the subjects (keywords) field, never the full text, read to
+    # their last page every run (#31). The IEA Wind FAIR publishing
+    # recommendations (https://zenodo.org/records/23691369) ask a Task to give
+    # each deposit the keywords "IEA Wind TCP" and "IEA Wind Task xx". Zenodo
+    # matches the phrase within a keyword, so "IEA Wind" reaches both (16
+    # records on 2026-12-15, against 7 for "IEA Wind TCP" and 14 for "IEA Wind
+    # Task"), and the adapter keeps a hit only if one of its own keywords names
+    # the phrase: the route is a filter (ADR-0043 §2). The route is
+    # `subject:<phrase>`.
+    subjects:
+      - "IEA Wind"
+    # `describe:doi` is what the describe step records when it asks a registry,
+    # or Zenodo, about a DOI the catalogue already holds (#53, fixture x-37).
+    # DataCite, Crossref and Zenodo all record it. It says nothing about the
+    # work: the record is held for whatever route found it, so it is not an
+    # attribution. `backfill:doi` is its name before #53, when only Zenodo asked,
+    # and stays on the records it reached. Until #28 it counted as one, and a
+    # repository found only through the generic `wind-energy` topic was listed
+    # as soon as its Zenodo DOI was backfilled (fixture x-33).
     generic_routes:
+      - "describe:doi"
       - "backfill:doi"
 
   # -------------------------------------------------------------------------
@@ -245,6 +303,33 @@ sources:
     retired_routes:
       - 'query:"IEA Wind"'
       - 'query:"IEA Wind Task"'
+    route_labels:
+      'query:(title:"IEA Wind" OR description:"IEA Wind" OR subject:"IEA Wind")': "Its OSTI record names IEA Wind"
+      'query:"IEA Wind"': "Its OSTI full text mentions IEA Wind"
+      'query:"IEA Wind Task"': "Its OSTI full text mentions “IEA Wind Task”"
+
+  # -------------------------------------------------------------------------
+  # arXiv holds the arXiv works DataCite registers (10.48550/arXiv.<id>), and
+  # only it says whether it serves their files: DataCite's record names the
+  # licence and the landing page, never a file. It has no route of its own and
+  # only describes the arXiv DOIs the catalogue holds (#53, #65), so what it
+  # records is the generic `describe:doi`. Verified live 2026-12-15:
+  # export.arxiv.org/robots.txt disallows every path, and arxiv.org/api
+  # redirects there. The host exists to serve the API, which arXiv documents
+  # for programmatic use under its terms (info.arxiv.org/help/api/tou.html), so
+  # as with Zenodo's API we opt out of robots, identify ourselves and keep to
+  # the 3 s pace those terms ask (`hosts` above). Set this back to `true` and
+  # every request is skipped, and the source is reported unreachable.
+  arxiv:
+    enabled: true
+    tier: 1
+    precedence: 45
+    source_key: "the entry's <id> (the arXiv id with its version) and <updated>"
+    api: "https://export.arxiv.org/api/query"
+    respect_robots: false
+    min_request_interval_seconds: 3.0
+    # Ids asked in one request.
+    batch: 50
 
   # -------------------------------------------------------------------------
   wdh:
@@ -267,21 +352,42 @@ sources:
     enabled: true
     tier: 1
     precedence: 60
-    source_key: "default-branch SHA + latest release tag + hash(description, topics, licence)"
+    # What the record shows, so a push that changes none of it writes no event
+    # (ADR-0026 as amended, #30; fixture gh-11).
+    source_key: "latest release tag + README blob SHA + hash(description, topics, licence, name, archived)"
     api: "https://api.github.com"
-    # Authenticate with the Actions GITHUB_TOKEN: 5,000/hr vs 60/hr.
+    # Authenticate with the Actions GITHUB_TOKEN: 1,000 requests an hour per
+    # repository, against 60 unauthenticated. A full read of every route costs
+    # a few dozen when the fetch state holds, since READMEs and release lists
+    # are asked conditionally (#67), and about 935 when it does not
+    # (harvest/CONTRACT.md §1, "Reading GitHub within its limits").
     token_env: "GITHUB_TOKEN"
-    # Re-verified live on 2026-08-31 against GET /orgs/<login>: every login
-    # below returned 200. `IEAWindTask43` and `IEAWindTask32` do NOT exist —
-    # Task 43's org is `IEA-Task-43`. Never guess an org name from a task
+    # Requests the harvest leaves unspent from that hour: the deploy job that
+    # follows it spends from the same allowance. At the reserve the read stops
+    # cleanly and the next run picks up (fixture gh-13).
+    rate_limit_reserve: 100
+    # Re-verified live on 2026-12-15 against GET /orgs/<login>: every login
+    # below returned 200. `IEAWindTask43` and `IEAWindTask32` do NOT exist, and
+    # Task 19's org is `IEAWind-Task19`. Never guess an org name from a task
     # number, exactly as with the iea-wind.org task slugs.
     orgs:
       - login: "IEAWindSystems"                  # verified: 12 public repos
         title: "IEA Wind Systems"
         iea_task: ["task-37"]
-      - login: "IEA-Task-43"                     # verified: 7 public repos
-        title: "IEA Wind Digitalization (Task 43)"
-        iea_task: ["task-43"]
+      # Task 43's org was `IEA-Task-43`, which answers 404 since 2026-12: it was
+      # renamed, and its profile now reads "IEA Wind Task 66 Digitalisation"
+      # (8 public repos on 2026-12-15, by the live measurement). Task 66 is Task 43's follow-up, so what
+      # the org publishes now is attributed to Task 66 (#31). A repository the
+      # catalogue first saw under IEA-Task-43 keeps its first-seen identity
+      # (fixture gh-07) and, through `renamed_from`, its Task 43 attribution:
+      # each scrape replaces the source block, so the org's Task alone would
+      # take Task 43 off it at the next read.
+      - login: "iea-wind-digitalisation"
+        title: "IEA Wind Task 66 Digitalisation"
+        iea_task: ["task-66"]
+        renamed_from:
+          login: "IEA-Task-43"
+          iea_task: ["task-43"]
       - login: "IEAWindTask37"                   # verified: 1 public repo
         title: "IEA Wind Task 37"
         iea_task: ["task-37"]
@@ -291,13 +397,32 @@ sources:
       - login: "IEA-Wind-Task-32"                # verified: 13 public repos
         title: "IEA Wind Task 32 - Wind Lidar"
         iea_task: ["task-32"]
+      # Added 2026-12-15 (#31), from the Task software inventory and GitHub's
+      # own search for IEA Wind organisations. Each one's profile, or a README
+      # in it, names the Task, checked live that day.
+      - login: "IEAWindTask49"                   # profile "IEA Wind Task 49": 6 public repos
+        title: "IEA Wind Task 49"
+        iea_task: ["task-49"]
+      - login: "IEAWind-Task19"                  # profile "IEA Wind Task 19": 1 public repo
+        title: "IEA Wind Task 19"
+        # Task 19, Wind Energy in Cold Climates, became Task 54 (groups.yaml).
+        iea_task: ["task-54"]
+      - login: "IEAWindTask50"                   # README "benchmarking efforts for IEA Wind Task 50": 2 public repos
+        title: "IEA Wind Task 50"
+        iea_task: ["task-50"]
+      - login: "IEAWindTask44"                   # README "Website for IEA Wind Task 44": 2 public repos, one a fork
+        title: "IEA Wind Task 44"
+        iea_task: ["task-44"]
+      - login: "IEAWindTask48"                   # profile "IEA Wind Task 48": 2 public repos, both forks today
+        title: "IEA Wind Task 48"
+        iea_task: ["task-48"]
     # Repositories named by path. Fetched through GET /repos/<owner>/<name>,
     # which follows GitHub's rename/transfer 301 (fixture gh-07), and the home
     # for task code living in an individual's account (fixture gh-08).
     repos: []
     # Code also lives in individuals' accounts (fixture gh-08); topic search
     # is the other way to reach it. Read after the orgs and named repos, every
-    # run.
+    # page, every run (fixture gh-12). The search serves 1,000 results a query.
     topics:
       - "iea-wind"
       - "iea-task-43"
@@ -357,8 +482,34 @@ sources:
       - { iea_task: "task-62", url: "https://iea-wind.org/task-62/", title: "Task 62 – Social Science" }
       - { iea_task: "task-65", url: "https://iea-wind.org/task11/", title: "Task 65 – Wind SCOUT (served from /task11/ — do not assume URL == task number)" }
       - { iea_task: "task-66", url: "https://iea-wind.org/task66/", title: "Task 66 – Digitalisation" }
+      # Completed Tasks whose pages list publications (#68), measured live on
+      # 2026-12-15: 21 DOIs, 15 new records, each that Task's own benchmark,
+      # case study or roadmap. Where the publications sit on a subpage that the
+      # Task page only links, the subpage is configured itself: a configured
+      # page is read deterministically, while a followed one with no
+      # citation-table markers waits for the model (Task 31's 10 DOIs, Task
+      # 40's 3, which /task40/ never reaches). Tasks 26 to 30 are left out:
+      # their pages list no publications, only annual reports the library
+      # already holds (Task 27's are inside PDFs, iea-11).
+      - { iea_task: "task-31", url: "https://iea-wind.org/task31/t31-publications/", title: "Task 31 – Wakebench publications" }
+      - { iea_task: "task-32", url: "https://iea-wind.org/task32/", title: "Task 32 – Wind Lidar" }
+      - { iea_task: "task-36", url: "https://iea-wind.org/task36/", title: "Task 36 – Forecasting for Wind Energy" }
+      - { iea_task: "task-37", url: "https://iea-wind.org/task37/", title: "Task 37 – Wind Energy Systems Engineering" }
+      - { iea_task: "task-39", url: "https://iea-wind.org/task39/t39-publications/", title: "Task 39 – Quiet Wind Turbine Technology publications" }
+      - { iea_task: "task-40", url: "https://iea-wind.org/task40/t40-publications/", title: "Task 40 – Downwind Turbine Technology publications" }
     directory_url: "https://iea-wind.org/task-directory/"
     # Tier-3 pages are read with trafilatura, sanitised, DOI-swept, and only
     # then — if anything is left unidentified — sent to a model.
     extract_main_content: true
     pdf_publication_lists: false   # fixture iea-11: out of scope for v1, recorded
+    # IEA Wind's own publications, most of them PDFs with no DOI (#38, F13), read
+    # as JSON from the site's WordPress API: the iea-wind.org/publications
+    # document library (/dlp_document, with its sections /doc_categories and
+    # its tags /doc_tags) and every PDF the site holds (/media), for the ones a
+    # Task page links without listing them. Verified live 2026-12-15: 483
+    # library entries in six sections, 1,345 PDFs; about twenty requests a run,
+    # inside the 300 s iea-wind.org shares with the Task pages. Each entry is
+    # routed as publications:<section>, an IEA Wind attribution (ADR-0043).
+    wordpress:
+      api: "https://iea-wind.org/wp-json/wp/v2"
+      listing_url: "https://iea-wind.org/publications/"

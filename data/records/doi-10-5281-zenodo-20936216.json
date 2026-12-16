@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “Accelerating the adoption of KGs Poster - Final.pdf”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.20936217\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"family\":\"Kwakye\",\"given\":\"Daniel\",\"name\":\"Kwakye, Daniel\",\"orcid\":\"0009-0001-9300-1365\"},{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20936216\"}]"
     },
     {
       "key": "container",
@@ -29,16 +41,12 @@
       "value": "doi"
     },
     {
-      "key": "iea_task",
-      "value": "[\"task-43\"]"
-    },
-    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -57,12 +65,12 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.20936217\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.20936217\"}]"
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
-      "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.20936216\"}]"
     },
     {
       "key": "published_date",
@@ -102,22 +110,18 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/20936217"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.20936216"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/20936217\",\"https://zenodo.org/doi/10.5281/zenodo.20936216\",\"https://zenodo.org/doi/10.5281/zenodo.20936217\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.20936216\",\"https://zenodo.org/records/20936217\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [
-    {
-      "name": "task-43"
-    }
-  ],
+  "groups": [],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-20936216",
   "notes": "This poster presents a systematic review and architectural recommendations for accelerating the adoption of Knowledge Graphs (KGs) in the wind energy sector. Based on an analysis of 16 KG implementations in wind energy literature (2020–2025), the work identifies dominant application areas including fault diagnosis, condition monitoring, and digital twins and highlights key barriers to broader adoption, such as the lack of standardised ontologies, fragmented data silos, and limited semantic interoperability.\n\nThe poster introduces a proposed hybrid KG architecture that combines the query performance of Labelled Property Graphs (LPG/Neo4j) with the semantic interoperability of RDF/OWL through Ontology-Based Data Access (OBDA via Ontop) and RDF-star. It situates this architecture within a layered framework spanning physical data storage, semantic integration, and shared ontology layers — referencing standards such as SSN/SOSA, PROV-O, OWL-Time, and QUDT.\n\nRecommendations include the development of modular, community-driven ontologies through IEA Wind Task 43, stronger data governance frameworks, and dedicated conference tracks to address skill gaps in semantic technologies and FAIR data principles.\n\nPresented at the TORQUE 2026 conference. This work is part of the TWEED project, supported by Swiss SERI and co-funded by EU Horizon Europe.",

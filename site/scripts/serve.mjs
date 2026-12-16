@@ -19,7 +19,6 @@ const TYPES = {
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
   '.wasm': 'application/wasm',
-  '.pagefind': 'application/octet-stream',
 };
 
 export function serve({ root, base = '/', port = 4321 }) {

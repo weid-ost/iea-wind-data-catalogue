@@ -11,9 +11,11 @@
 
 ``run`` does the whole pipeline: harvest every enabled source, append events on
 change only, replay ``data/annotations/`` into ``annotated`` events, replay
-everything into ``data/records/``, validate, and write ``data/state/last-run.json`` —
-**always**, including when a source failed, because that file is the cron
-keepalive (ADR-0029).
+everything into ``data/records/``, validate, reconcile the iea-wind.org Task
+tables against the records, keep the conditional-GET state beside the events
+(``data/state/fetch-state.json``, after a run that passed the gate), and write
+``data/state/last-run.json`` — **always**, including when a source failed,
+because that file is the cron keepalive (ADR-0029).
 
 ``materialize`` and ``run`` both replay ``data/annotations/`` first, idempotently, so
 a curator writes one YAML file and runs one command
@@ -39,7 +41,7 @@ from harvest.adapters.base import (
 )
 from harvest.ckan_compat import format_violations, validate_records
 from harvest.materialize import materialize_all
-from harvest.runreport import RunReport
+from harvest.runreport import RunReport, actions_run_url, carried_last_read, read_run_report
 
 __all__ = ["main", "build_parser"]
 
@@ -130,9 +132,22 @@ def cmd_run(args: argparse.Namespace) -> int:
     banner, so a crash anywhere in the pipeline must still leave a report
     behind saying the run happened and what broke — a frozen heartbeat with a
     live cron committing beside it is the one failure nobody would notice.
+
+    The report it replaces is read first, for the date each source was last
+    read: a source this run cannot read keeps that date (#40).
     """
     root: Path | None = args.root
-    report = RunReport(max_changes=args.max_changes)
+    try:
+        previous = read_run_report(root=root)
+    except (OSError, ValueError):
+        log.warning("the previous run report is unreadable; no source carries a last-read date")
+        previous = {}
+    report = RunReport(
+        max_changes=args.max_changes,
+        run_url=actions_run_url(),
+        last_read=carried_last_read(previous),
+        dry_run=args.dry_run,
+    )
     from harvest import events as event_log
 
     event_log.reset_log_problems()
@@ -155,18 +170,45 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 1
 
 
+def run_order(sources: dict, asked: list[str] | None = None) -> list[str]:
+    """The sources a run reads, in the order it reads them.
+
+    ``sources.yaml`` order, except that the sources that describe DOIs (an
+    adapter with a ``describes`` rule: DataCite, Crossref, Zenodo) read after
+    every other, so a DOI a non-describing source found this run is described
+    this run (#53); one a describing source's own routes found (a Zenodo
+    listing) waits one run for the describing sources read before it.
+    Among them DataCite reads before Crossref, which describes only what
+    DataCite did not. ``asked`` (``--source``) narrows the run, never reorders it.
+    """
+    names = [name for name in sources if not asked or name in asked]
+    names += [name for name in asked or [] if name not in sources]
+    return sorted(names, key=lambda name: hasattr(ADAPTERS.get(name), "describes"))
+
+
 def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
     root: Path | None = args.root
     sources = config.load_sources(root)
     if not sources:
         log.warning("sources.yaml declares no sources; nothing to harvest")
 
-    wanted = args.source or list(sources)
     load_adapters(list(sources), root)
+    wanted = run_order(sources, args.source)
     # x-27: an API's limit is per harvester, not per source, so the pace is
     # set once for the whole run, before any source asks.
     http.PACER.configure(config.load_hosts(root))
+    # #29: what the last committed run kept, so an unchanged page answers 304,
+    # if the event log is still the one it was saved beside.
+    from harvest import events as event_log
 
+    fetch_states = http.load_fetch_states(
+        config.fetch_state_path(root), beside=event_log.fingerprint(config.events_dir(root))
+    )
+
+    # Task publication tables read this run, and the records the cap held back,
+    # for the reconciliation once the run's records are materialised (#41).
+    tables: list[dict] = []
+    deferred: list[str] = []
     for name in wanted:
         source_config = SourceConfig.from_mapping(name, sources.get(name))
         try:
@@ -183,6 +225,7 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
             max_changes=args.max_changes,
             events_dir=config.events_dir(root),
             dry_run=args.dry_run,
+            fetch_states=fetch_states,
         )
         report.add_source(name, result)
         # Optional adapter reporting surfaces (Tier 3 uses both): a DOI drop log
@@ -192,6 +235,8 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
         if drop_log is not None and len(drop_log):
             report.dropped_dois.extend(drop_log.as_notices())
         report.add_notices(getattr(adapter, "notices", []) or [])
+        tables.extend(getattr(adapter, "tables", []) or [])
+        deferred.extend(result.deferred_keys)
 
     # Tier-3 accounting (ADR-0025, ADR-0031). Written even when no Tier-3
     # source ran, because the site renders the backlog unconditionally.
@@ -224,6 +269,14 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
         report.validation_violations = [str(v) for v in outcome.violations]
         report.ok = outcome.ok
 
+    if tables:
+        from harvest.tasktables import load_records, reconcile
+
+        report.add_task_tables(reconcile(
+            tables, load_records(config.records_dir(root)),
+            dropped=report.dropped_dois, deferred=deferred,
+        ))
+
     if args.linkcheck:
         from harvest.linkcheck import check_records, write_link_report
 
@@ -232,9 +285,16 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
         report.add_notices(link_report.as_notices())
         log.info("%s", link_report.summary())
 
-    from harvest import events as event_log
-
     report.add_notices(event_log.log_problems())
+
+    if not args.dry_run and not report.validation_violations:
+        # #29: saved beside the event log it describes, and only by a run that
+        # passed the gate. The workflow puts it back with the events when the
+        # harvest fails (catalogue.yml, "Commit the heartbeat").
+        log.info("wrote %s", http.save_fetch_states(
+            fetch_states, config.fetch_state_path(root),
+            beside=event_log.fingerprint(config.events_dir(root)),
+        ))
 
     report.finished_at = None  # stamped at write time
     path = report.write(root=root)
@@ -367,8 +427,6 @@ def cmd_extract(args: argparse.Namespace) -> int:
 
 
 def cmd_report(args: argparse.Namespace) -> int:
-    from harvest.runreport import read_run_report
-
     report = read_run_report(root=args.root)
     if not report:
         print("no run report yet — run `python -m harvest run`", file=sys.stderr)

@@ -8,23 +8,33 @@
  * a default that would make "we don't know" look like "no".
  */
 import { LICENSES } from '../licenses.mjs';
+import { recordPath } from './url';
 import {
   accessStatuses,
   asLabels,
   parentKind,
   resourceKinds,
+  termLabel,
   typeLabel,
 } from './vocabulary';
 
 export type Extras = Record<string, string>;
 
 export interface Provenance {
-  extraction_method: 'api' | 'pattern' | 'llm';
+  extraction_method: 'api' | 'pattern' | 'llm' | 'curator';
+  /** A single-valued field: the system whose value the record shows (#54). */
   source_system?: string;
+  /** A set-valued field: every system that contributed to it, best ranked first (#54). */
+  source_systems?: string[];
   model?: string;
   prompt_version?: string;
   confidence?: number;
   pinned?: boolean;
+  /** `resource_type` only: the iea-wind.org listing that stated the type, and its words (#56). */
+  listing?: string;
+  listed_as?: string;
+  /** `owner_org` only: what the institution was matched from (`harvest/institutions.py`, #60). */
+  basis?: string;
 }
 
 export interface Author {
@@ -104,12 +114,55 @@ export const relatedIdentifiersOf = (
 ): { relation?: string; identifier: string; identifier_type?: string }[] =>
   jsonExtra(pkg, 'related_identifiers', []);
 
+/**
+ * The record's other DOIs: every version DOI observed for it or declared by it
+ * (#52, #63). A deposit is keyed on its concept DOI, and these are the version
+ * DOIs a reader may have cited instead — so they are shown, and searchable, but
+ * never a record of their own.
+ */
+export const aliasDoisOf = (pkg: CkanPackage): string[] => jsonExtra<string[]>(pkg, 'alias_dois', []);
+
+/** A DOI as written anywhere — `https://doi.org/…`, `doi:…`, any case — bare and lower-cased. */
+export const bareDoi = (value: string): string =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)/, '');
+
+/** DataCite's relations between two DOIs for one work: its versions, or the same thing twice. */
+const SAME_WORK_RELATIONS = new Set([
+  'HasVersion',
+  'IsVersionOf',
+  'IsNewVersionOf',
+  'IsPreviousVersionOf',
+  'IsIdenticalTo',
+]);
+
+/**
+ * The related identifiers worth a line of their own. A same-work relation that
+ * names a DOI the page already shows — the record's own, one of its version
+ * DOIs, or `shown`, the other side of a merge — would show it twice.
+ */
+export const otherRelatedIdentifiersOf = (pkg: CkanPackage, shown: string[] = []) => {
+  const own = new Set(
+    [extra(pkg, 'doi') ?? '', ...aliasDoisOf(pkg), ...shown].filter(Boolean).map(bareDoi)
+  );
+  return relatedIdentifiersOf(pkg).filter(
+    (r) => !(SAME_WORK_RELATIONS.has(r.relation ?? '') && own.has(bareDoi(r.identifier)))
+  );
+};
+
 export const isWithdrawn = (pkg: CkanPackage): boolean =>
   extra(pkg, 'lifecycle_state') === 'withdrawn' || boolExtra(pkg, 'withdrawn');
 
 export const isSuppressed = (pkg: CkanPackage): boolean => boolExtra(pkg, 'suppressed');
 
-/** Suppressed by the reconciler: the losing half of a merge (ADR-0041). */
+/**
+ * Suppressed by the reconciler: the losing half of a merge (ADR-0042) — a
+ * preprint under its published version, say. A version DOI whose registry names
+ * its concept is never one of these: it is one of its concept's `alias_dois`
+ * (#52, #63).
+ */
 export const isMergedAway = (pkg: CkanPackage): boolean =>
   isSuppressed(pkg) && Boolean(extra(pkg, 'merged_into'));
 
@@ -129,6 +182,26 @@ export const inclusionEvidenceOf = (pkg: CkanPackage): string | undefined =>
   extra(pkg, 'inclusion_evidence');
 
 /**
+ * One piece of evidence that places the work (ADR-0043 §3 as amended, #59): a
+ * route that found it, a Task its own metadata names, a curator's annotation or
+ * a citation, with the link a reader can open to check it. `basis` is the
+ * inclusion limb it counts towards, or `none`.
+ */
+export interface Claim {
+  label: string;
+  url?: string;
+  task?: string;
+  /** The discovery route that made it (`community:…`, `org:…`, `task-page:…`, `query:…`), when one did. */
+  route?: string;
+  /** The system whose route or record made it. */
+  system?: string;
+  provenance: 'api' | 'pattern' | 'curator';
+  basis: 'direct' | 'cites' | 'cited-by' | 'none';
+}
+
+export const claimsOf = (pkg: CkanPackage): Claim[] => jsonExtra<Claim[]>(pkg, 'claims', []);
+
+/**
  * Out of scope: it meets none of the three inclusion tests, so it is not
  * listed. It is **not** deleted — the page and the URL stay, and the decision
  * is re-made on every rebuild, so a repository that later gets cited by a Task
@@ -140,6 +213,12 @@ export const inclusionEvidenceOf = (pkg: CkanPackage): string | undefined =>
  */
 export const isOutOfScope = (pkg: CkanPackage): boolean =>
   inclusionBasisOf(pkg) === 'none';
+
+/**
+ * Listed: neither suppressed nor out of scope. The one rule `catalogue()` and
+ * the Not included page share, so every record is on exactly one of the two.
+ */
+export const isListed = (pkg: CkanPackage): boolean => !isSuppressed(pkg) && !isOutOfScope(pkg);
 
 /**
  * A retraction is a fact the *source* states, via an `IsRetractedBy` /
@@ -234,107 +313,111 @@ export function citationFor(pkg: CkanPackage): string {
     .trim();
 }
 
-/** Human label for a source system, used by the source badge and the facet. */
+/** The reader's name for each system the catalogue reads ("Read from", "Described by"). */
 export const SOURCE_LABELS: Record<string, string> = {
   zenodo: 'Zenodo',
   datacite: 'DataCite',
   crossref: 'Crossref',
   github: 'GitHub',
   osti: 'OSTI',
+  arxiv: 'arXiv',
   wdh: 'Wind Data Hub',
   ieawind: 'iea-wind.org',
 };
 
 export const sourceLabel = (system: string): string => SOURCE_LABELS[system] ?? system;
 
-/**
- * Hostnames the catalogue can name, for the "Published at" line.
- *
- * `SOURCE_LABELS` above answers a different question — which of our seven
- * adapters read this record — and conflating the two is what made a Zenodo
- * deposit found by reading a Task publication list say "Source: iea-wind.org"
- * with no mention of Zenodo anywhere (issue #2). One is provenance, the other
- * is where the files are; a record page owes the reader both.
- */
-const HOST_LABELS: Record<string, string> = {
-  'zenodo.org': 'Zenodo',
-  'sandbox.zenodo.org': 'Zenodo (sandbox)',
-  'github.com': 'GitHub',
-  'osti.gov': 'OSTI',
-  'www.osti.gov': 'OSTI',
-  'wdh.energy.gov': 'Wind Data Hub',
-  'a2e.energy.gov': 'Wind Data Hub',
-  'iea-wind.org': 'iea-wind.org',
-  'doi.org': 'doi.org',
-  'dx.doi.org': 'doi.org',
-};
-
+/** One place the work is published: a host from the `hosts` register, or a bare hostname. */
 export interface Host {
-  /** "Zenodo", or the bare hostname when the catalogue has no name for it. */
+  host: string;
   label: string;
   url: string;
-  hostname: string;
 }
 
-const hostnameOf = (url: string): string => {
-  try {
-    return new URL(url).hostname.toLowerCase();
-  } catch {
-    return '';
-  }
+/** The catalogue's own repository: its code, its annotations and its issue forms. */
+export const CATALOGUE_REPOSITORY = 'https://github.com/weid-ost/iea-wind-data-catalogue';
+
+/**
+ * How the reader knows each system that states something about a work: the
+ * same names as `SOURCE_LABELS`, but one. A source the catalogue reads is a
+ * website, iea-wind.org, and is named so where the page lists what it read
+ * ("Described by", "Read from") and where an access basis cites it; the
+ * authority that states a value there is the organisation, IEA Wind, and is
+ * named so in each origin note.
+ */
+export const AUTHORITY_LABELS: Record<string, string> = { ...SOURCE_LABELS, ieawind: 'IEA Wind' };
+
+export const authorityLabel = (system: string): string => AUTHORITY_LABELS[system] ?? system;
+
+/** The one rule from a URL to the system it is at. */
+const SYSTEM_HOSTS: Record<string, RegExp> = {
+  zenodo: /^https?:\/\/(?:sandbox\.)?zenodo\.org\//,
+  github: /^https?:\/\/github\.com\//,
+  osti: /^https?:\/\/(?:www\.)?osti\.gov\//,
+  arxiv: /^https?:\/\/(?:export\.)?arxiv\.org\//,
+  wdh: /^https?:\/\/(?:wdh|a2e)\.energy\.gov\//,
+  ieawind: /^https?:\/\/(?:www\.)?iea-wind\.org\//,
+  datacite: /^https?:\/\/(?:commons|api|search)\.datacite\.org\//,
+  crossref: /^https?:\/\/(?:api|search)\.crossref\.org\//,
 };
 
+/** The system a URL is at, if it is one the catalogue reads. */
+export const systemOfUrl = (url?: string): string | undefined =>
+  url ? Object.entries(SYSTEM_HOSTS).find(([, pattern]) => pattern.test(url))?.[0] : undefined;
+
+/** Every URL the record names for the work, its own landing page first. */
+const urlsOf = (pkg: CkanPackage): string[] =>
+  [pkg.url, extra(pkg, 'source_url'), ...sourceUrlsOf(pkg)].filter((url): url is string => Boolean(url));
+
 /**
- * Every distinct place this artifact actually lives, in the order the record
- * lists them, de-duplicated by hostname.
- *
- * This is the link a reader wants: the DOI first when there is one, because it
- * is the citable, persistent route, then each landing page the sources gave us.
- * A record with a Zenodo DOI now says "Published at Zenodo" even when the only
- * system that ever saw it was iea-wind.org.
+ * Where a reader can see what `system` states about the work: the DOI's record
+ * at its registry, or the work's page at the system that holds or lists it.
  */
-export function hostsOf(pkg: CkanPackage): Host[] {
+export function statedAt(pkg: CkanPackage, system: string): string | undefined {
   const doi = extra(pkg, 'doi');
-  const candidates = [
-    ...(doi ? [`https://doi.org/${doi}`] : []),
-    ...(pkg.url ? [pkg.url] : []),
-    ...(extra(pkg, 'source_url') ? [extra(pkg, 'source_url') as string] : []),
-    ...sourceUrlsOf(pkg),
-  ];
-  const seen = new Set<string>();
-  const hosts: Host[] = [];
-  for (const url of candidates) {
-    const hostname = hostnameOf(url);
-    if (!hostname || seen.has(hostname)) continue;
-    seen.add(hostname);
-    hosts.push({ label: HOST_LABELS[hostname] ?? hostname.replace(/^www\./, ''), url, hostname });
-  }
-  return hosts;
+  if (system === 'datacite' && doi) return `https://commons.datacite.org/doi.org/${doi}`;
+  if (system === 'crossref' && doi) return `https://search.crossref.org/search/works?q=${encodeURIComponent(doi)}&from_ui=yes`;
+  const pattern = SYSTEM_HOSTS[system];
+  const url = pattern && urlsOf(pkg).find((candidate) => pattern.test(candidate));
+  if (url) return url;
+  return system === 'zenodo' && doi ? `https://doi.org/${doi}` : undefined;
 }
 
 /**
- * Where a reader should go to report a metadata problem. Corrections belong at
- * the source, where the author can actually make them and every other consumer
- * benefits (ADR-0038).
+ * Where the work is published (`extras.published_at`, #61): each host that
+ * holds it or a copy, named and linked, the landing page's first. The harvest
+ * derives and names them (harvest/published.py); the site only reads them.
  */
-export function reportIssueUrl(system: string, pkg: CkanPackage): string | undefined {
-  const url = sourceUrlsOf(pkg).find((u) => matchesSystem(u, system)) ?? extra(pkg, 'source_url');
-  if (!url) return undefined;
-  if (system === 'github') return `${url.replace(/\/$/, '')}/issues`;
-  return url;
-}
+export const publishedAtOf = (pkg: CkanPackage): Host[] => jsonExtra<Host[]>(pkg, 'published_at', []);
 
-function matchesSystem(url: string, system: string): boolean {
-  const host: Record<string, RegExp> = {
-    zenodo: /zenodo\.org/,
-    github: /github\.com/,
-    osti: /osti\.gov/,
-    wdh: /(wdh|a2e)\.energy\.gov/,
-    ieawind: /iea-wind\.org/,
-    crossref: /doi\.org|crossref/,
-    datacite: /doi\.org|datacite/,
-  };
-  return (host[system] ?? /$^/).test(url);
+/**
+ * Hostnames that resolve an identifier to a host rather than hold anything:
+ * `harvest/published.py` `RESOLVERS`, which `tests/test_site_registers_match.py`
+ * keeps equal to this.
+ */
+export const RESOLVERS = ['doi.org', 'dx.doi.org'];
+
+const sameUrl = (a: string, b: string): boolean => a.replace(/\/+$/, '') === b.replace(/\/+$/, '');
+
+/**
+ * The work's files: its resources, less any that is not a file of its own. A
+ * host's page is "Published at", above it, and the DOI's resolver forwards to
+ * that host and is the DOI row (harvest/published.py), so neither stands
+ * under "Files" as well (ux-05).
+ */
+export function filesOf(pkg: CkanPackage) {
+  const hosts = publishedAtOf(pkg).map((host) => host.url);
+  const doi = extra(pkg, 'doi');
+  return (pkg.resources ?? []).filter((resource) => {
+    if (hosts.some((url) => sameUrl(url, resource.url))) return false;
+    let hostname = '';
+    try {
+      hostname = new URL(resource.url).hostname.toLowerCase();
+    } catch {
+      return true;
+    }
+    return !(RESOLVERS.includes(hostname) && doi && bareDoi(resource.url) === bareDoi(doi));
+  });
 }
 
 /**
@@ -361,8 +444,8 @@ const AVAILABILITY_FACET: Record<string, string> = {
 };
 
 /**
- * Labels come from `vocabulary.yaml` (ADR-0040), which is also what the About
- * page's Definitions section renders. Hardcoding them here is what let a chip
+ * Labels come from `vocabulary.yaml` (ADR-0040), which is also what the
+ * Definitions page renders. Hardcoding them here is what let a chip
  * say one thing and the page explaining it say another.
  */
 export const ACCESS_LABELS: Record<string, string> = asLabels(accessStatuses);

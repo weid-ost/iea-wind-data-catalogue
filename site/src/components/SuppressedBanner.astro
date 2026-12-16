@@ -3,8 +3,8 @@
  * A curator took this record out of the listings, and the page says why.
  *
  * Suppression has two authors. The reconciler suppresses the losing half of a
- * merge, and that page gets MergedBanner, which points at the record that is
- * listed instead. A curator suppresses a record that should never have been
+ * merge, and that page names the record listed instead in its "Listed as" row,
+ * with no banner (#52). A curator suppresses a record that should never have been
  * catalogued — most often a DOI that a source cited against the wrong work, so
  * the record is real but is not IEA Wind's. This banner is that case.
  *
@@ -17,7 +17,8 @@
  * it keep working, and the suppression is reversed by a later annotation.
  */
 import Panel from './Panel.astro';
-import { termDefinition } from '../lib/vocabulary';
+import { termLabel } from '../lib/vocabulary';
+import { withBase } from '../lib/url';
 
 interface Props {
   /** The curator's stated reason, verbatim. */
@@ -26,17 +27,17 @@ interface Props {
 const { reason } = Astro.props;
 ---
 
-<Panel tone="warning" icon="⊖" role="status" heading="Removed from the listings" headingLevel="p">
+{/* The heading is the term, linked to every record a curator removed; the body
+    is the curator's reason. The term's definition is on About (ux-08). */}
+<Panel
+  tone="warning"
+  icon="⊖"
+  role="status"
+  heading={termLabel('suppressed-record')}
+  headingHref={withBase('/not-included/?reason=suppressed-record')}
+  headingLevel="p"
+>
   <p>
-    A curator removed this record from the catalogue's listings.
-    {reason ? (
-      <> <strong>Reason:</strong> {reason}</>
-    ) : (
-      <> No reason was recorded.</>
-    )}
-  </p>
-  <p>
-    This page is kept, and this URL keeps resolving, so any citation already
-    made to it still works. {termDefinition('suppressed-record')}
+    {reason ? <><strong>Reason:</strong> {reason}</> : <>No reason was recorded.</>}
   </p>
 </Panel>

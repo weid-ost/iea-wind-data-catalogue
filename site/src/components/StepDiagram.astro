@@ -1,0 +1,106 @@
+---
+/**
+ * A process as numbered steps on one rail: each step a name and one line, in
+ * order (About, "How this works"). HTML and CSS only — an ordered list, so a
+ * screen reader hears the sequence and its length, and print keeps it.
+ *
+ * A line is text and links; a link names the definition the step relies on.
+ * Neutral surfaces only: the rail is a hairline, the numbers sit in outlined
+ * rings in the action colour (design §1). Wide, the names form a column of
+ * their own; narrow, each line sits under its name.
+ */
+import type { Step, StepPart } from '../lib/how-it-works';
+
+interface Props {
+  steps: Step[];
+  /** The accessible name of the list. */
+  label: string;
+}
+const { steps, label } = Astro.props;
+const partOf = (part: string | StepPart): StepPart => (typeof part === 'string' ? { text: part } : part);
+---
+
+<ol class="steps" role="list" aria-label={label}>
+  {steps.map((step, index) => (
+    <li class="steps__step">
+      <span class="steps__number" aria-hidden="true">{index + 1}</span>
+      <span class="steps__name">{step.name}</span>
+      <span class="steps__line">
+        {step.line.map(partOf).map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}
+      </span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .steps {
+    margin: var(--space-6) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--space-8) minmax(0, 7rem) minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-items: baseline;
+    padding-block-end: var(--space-6);
+  }
+
+  .steps__step:last-child {
+    padding-block-end: 0;
+  }
+
+  /* The rail: a hairline from each ring down to the next. */
+  .steps__step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block: var(--space-8) 0;
+    inset-inline-start: calc(var(--space-8) / 2);
+    border-inline-start: var(--border-width-hairline) solid var(--border-strong);
+  }
+
+  .steps__number {
+    display: inline-grid;
+    place-items: center;
+    width: var(--space-8);
+    height: var(--space-8);
+    border: var(--border-width-hairline) solid var(--action-primary);
+    border-radius: var(--radius-pill);
+    color: var(--action-primary);
+    font-size: var(--font-size-small);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    align-self: start;
+  }
+
+  .steps__name {
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--font-line-height-tight);
+  }
+
+  .steps__line {
+    max-width: var(--font-measure-prose);
+    color: var(--text-secondary);
+  }
+
+  /* As in the Definitions below: in secondary text, colour alone does not
+     mark a link (axe link-in-text-block), so it is underlined at rest. */
+  .steps__line a {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 34rem) {
+    .steps__step {
+      grid-template-columns: var(--space-8) minmax(0, 1fr);
+      row-gap: var(--space-1);
+    }
+
+    .steps__line {
+      grid-column: 2;
+    }
+  }
+</style>

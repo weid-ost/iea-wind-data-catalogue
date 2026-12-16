@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “YADDUM_IEA_GM.pdf”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.3551577\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Vasiljevic, Nikola\",\"orcid\":\"0000-0002-9381-9693\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:54Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through community:ieawindtask32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community."
     },
     {
       "key": "last_seen",
@@ -54,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/3551577\"}]"
     },
     {
       "key": "published_date",

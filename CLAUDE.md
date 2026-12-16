@@ -22,7 +22,7 @@ Branch names, issues, pull requests and other git conventions: `docs/git.md`. In
 ## Non-negotiable invariants
 
 - **Records are CKAN `package` dicts.** `data/records/*.json` must always pass the CKAN-compat validation gate (slugs, tags, licence ids, string extras). CKAN promotion must stay a one-day job.
-- **Every term shown to a reader is defined in `vocabulary.yaml`** (ADR-0040) — the harvest validates against it, every chip's tooltip quotes it, and the About page's Definitions section is rendered from it. A value the code can produce and the register cannot define fails the suite. `resource_kind` stays the coarse six-value CKAN facet; `resource_type` is the specific value derived beside it.
+- **Every term shown to a reader is defined in `vocabulary.yaml`** (ADR-0040) — the harvest validates against it, every chip's tooltip quotes it, and the Definitions page is rendered from it. A value the code can produce and the register cannot define fails the suite. `resource_kind` stays the coarse six-value CKAN facet; `resource_type` is the specific value derived beside it.
 - **Classification is derived at materialise time, never re-harvested** (ADR-0040). Change detection is by source key, so an adapter mapping change reaches nothing already harvested unless its `MAPPING_VERSION` is bumped (ADR-0041).
 - **`data/events/` is the source of truth; `data/records/` is derived** and regenerable by replay. Append-only, append-on-change, ordered by observation time.
 - **Source metadata is never edited, only annotated** (ADR-0038). `source.*` verbatim from upstream; `local.*` additive (tasks, notes, links, suppression, Tier-3 pins). Scalar collisions: source displaces + notice. Set-valued (`iea_task`): union.
@@ -35,11 +35,12 @@ Branch names, issues, pull requests and other git conventions: `docs/git.md`. In
 - **Astro renders; it doesn't own the data.** Records load via glob; no framework fields in the record format. Astro components for content; vanilla custom elements only for interactivity; `/dev/components` gallery (real records + pathological fixtures) instead of Storybook.
 - **Design: colour never fills a surface.** Neutral backgrounds only; semantic colour appears as text, icons, outline badges, focus, and 3px square-cornered left accent bars. Components consume tokens with zero hardcoded values (CI grep enforces). WCAG 2.2 AA is a build gate: pa11y-ci over the gallery and key pages, both themes.
 - **A record must earn its place** (ADR-0043): directly attributed to IEA Wind, or citing/cited by something in the catalogue. `inclusion_basis` and `inclusion_evidence` say which, on every record; `none` means retained but not listed. Adapters record `discovered_via`; `sources.yaml` `generic_routes` names the routes that are not attributions.
-- **Withdrawn records are kept, never deleted.** So are merged-away duplicates: a Zenodo version DOI folded into its concept DOI is suppressed from the listings but keeps its page, its URL and its citation (ADR-0042). `catalogue()` lists; `allEntries()` builds.
+- **Withdrawn records are kept, never deleted.** So are merged-away duplicates — the losing half of a merge dedupe applied is suppressed from the listings but keeps its page, its URL and its citation, and names the record it is listed as (ADR-0042); which half loses is one rule's, `harvest.dedupe.direction` (#63). `catalogue()` lists; `allEntries()` builds. **A version DOI whose registry names its concept is never a record** (ADR-0042 as amended, #52 for Zenodo, #63 for every other repository): `harvest.identity.canonical_doi` keys it on its concept DOI before `identity_key()`, from what the registry states, and it is one of the record's `alias_dois`, which inclusion, search, the Task tables and the record page's Versions row all read.
 
 ## Working conventions
 
 - One adapter per source in `harvest/`; adapters own their source-key semantics and must degrade cleanly (fixture `wdh-07`).
 - Robots.txt respected; descriptive User-Agent with contact address; conditional GETs; metadata and links only, never mirrored files.
 - Every harvest change ships with its fixture; every component appears in the gallery.
+- Runbooks always reflect reality: a change that alters what a runbook in `docs/runbooks/` describes updates that runbook in the same change, and drift that is found is fixed, not noted.
 - The human manages human interactions; keep advice to the technical.

@@ -1,0 +1,222 @@
+{
+  "note": "INVENTED, on the reserved 10.5072 prefix and invented hosts: where each work is published (#61).",
+  "events": [
+    {
+      "actor": "harvest/ieawind",
+      "discovered_via": [
+        "task-page:task-43"
+      ],
+      "event_type": "scraped",
+      "identity_key": "10.5072/wes.6100001",
+      "local": {},
+      "observed_at": "2026-12-15T06:00:00Z",
+      "provenance": {
+        "doi": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "iea_task": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        }
+      },
+      "source": {
+        "doi": "10.5072/wes.6100001",
+        "url": "https://doi.org/10.5072/wes.6100001",
+        "source_urls": [
+          "https://doi.org/10.5072/wes.6100001",
+          "https://iea-wind.org/task43/t43-publications/"
+        ],
+        "iea_task": [
+          "task-43"
+        ],
+        "extra": {
+          "cited_on": [
+            "https://iea-wind.org/task43/t43-publications/"
+          ],
+          "identifier_source": "page-doi-sweep"
+        }
+      },
+      "source_id": "10.5072/wes.6100001",
+      "source_key": "2026-12-15T06:00:00Z~m2",
+      "source_system": "ieawind"
+    },
+    {
+      "actor": "harvest/crossref",
+      "discovered_via": [
+        "describe:doi"
+      ],
+      "event_type": "scraped",
+      "identity_key": "10.5072/wes.6100001",
+      "local": {},
+      "observed_at": "2026-12-15T06:01:00Z",
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "doi": "10.5072/wes.6100001",
+        "title": "Wake steering in complex terrain",
+        "publisher": "Copernicus GmbH",
+        "resource_kind": "publication",
+        "url": "https://doi.org/10.5072/wes.6100001",
+        "source_urls": [
+          "https://doi.org/10.5072/wes.6100001",
+          "https://wes.copernicus.org/articles/11/61/2026/"
+        ]
+      },
+      "source_id": "10.5072/wes.6100001",
+      "source_key": "2026-12-15T06:01:00Z~m2",
+      "source_system": "crossref"
+    },
+    {
+      "actor": "harvest/osti",
+      "discovered_via": [
+        "query:\"IEA Wind\""
+      ],
+      "event_type": "scraped",
+      "identity_key": "10.5072/wes.6100001",
+      "local": {},
+      "observed_at": "2026-12-15T06:02:00Z",
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "doi": "10.5072/wes.6100001",
+        "title": "Wake steering in complex terrain",
+        "resource_kind": "publication",
+        "url": "https://www.osti.gov/biblio/6100001",
+        "source_urls": [
+          "https://www.osti.gov/biblio/6100001"
+        ]
+      },
+      "source_id": "10.5072/wes.6100001",
+      "source_key": "2026-12-15T06:02:00Z~m2",
+      "source_system": "osti"
+    },
+    {
+      "actor": "harvest/datacite",
+      "discovered_via": [
+        "query:\"IEA Wind Task\""
+      ],
+      "event_type": "scraped",
+      "identity_key": "10.5072/uni.6100002",
+      "local": {},
+      "observed_at": "2026-12-15T06:03:00Z",
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "doi": "10.5072/uni.6100002",
+        "title": "Lidar-assisted control of floating wind turbines (IEA Wind Task 32)",
+        "publisher": "Example University",
+        "resource_kind": "publication",
+        "url": "https://repository.example-university.edu/handle/6100002",
+        "source_urls": [
+          "https://repository.example-university.edu/handle/6100002"
+        ]
+      },
+      "source_id": "10.5072/uni.6100002",
+      "source_key": "2026-12-15T06:03:00Z~m2",
+      "source_system": "datacite"
+    },
+    {
+      "actor": "harvest/ieawind",
+      "discovered_via": [
+        "ieawind-publications:annual-reports"
+      ],
+      "event_type": "scraped",
+      "identity_key": "ieawind|wp-6100003",
+      "local": {},
+      "observed_at": "2026-12-15T06:04:00Z",
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "title": "IEA Wind TCP Annual Report 2025",
+        "publisher": "IEA Wind TCP",
+        "resource_kind": "report",
+        "url": "https://iea-wind.org/publications/annual-report-2025/",
+        "source_urls": [
+          "https://iea-wind.org/publications/annual-report-2025/",
+          "https://iea-wind.org/wp-content/uploads/2026/06/Annual-Report-2025.pdf",
+          "https://iea-wind.org/publications/"
+        ],
+        "extra": {
+          "wordpress_id": "6100003",
+          "listed_on": [
+            "https://iea-wind.org/publications/"
+          ]
+        }
+      },
+      "source_id": "wp-6100003",
+      "source_key": "2026-12-15T06:04:00Z~m2",
+      "source_system": "ieawind"
+    },
+    {
+      "actor": "harvest/ieawind",
+      "discovered_via": [
+        "task-page:task-43"
+      ],
+      "event_type": "scraped",
+      "identity_key": "10.5072/zenodo.6100004",
+      "local": {},
+      "observed_at": "2026-10-01T06:00:00Z",
+      "provenance": {
+        "doi": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        }
+      },
+      "source": {
+        "doi": "10.5072/zenodo.6100004",
+        "url": "https://iea-wind.org/task43/t43-publications/",
+        "source_urls": [
+          "https://iea-wind.org/task43/t43-publications/"
+        ],
+        "iea_task": [
+          "task-43"
+        ]
+      },
+      "source_id": "10.5072/zenodo.6100004",
+      "source_key": "2026-10-01T06:00:00Z~m2",
+      "source_system": "ieawind"
+    },
+    {
+      "actor": "harvest/zenodo",
+      "discovered_via": [
+        "community:iea_wind_task_43"
+      ],
+      "event_type": "scraped",
+      "identity_key": "10.5072/zenodo.6100004",
+      "local": {},
+      "observed_at": "2026-12-15T06:05:00Z",
+      "provenance": {
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "doi": "10.5072/zenodo.6100004",
+        "title": "Met-mast data, Høvsøre 2025",
+        "publisher": "Zenodo",
+        "resource_kind": "dataset",
+        "access_status": "open",
+        "url": "https://zenodo.org/records/6100004",
+        "source_urls": [
+          "https://zenodo.org/records/6100004"
+        ]
+      },
+      "source_id": "10.5072/zenodo.6100004",
+      "source_key": "1@10.5072/zenodo.6100004~m3",
+      "source_system": "zenodo"
+    }
+  ]
+}

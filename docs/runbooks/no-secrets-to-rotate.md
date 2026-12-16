@@ -10,8 +10,8 @@ last_executed: 2026-09-01
 
 # Runbook — no secrets to rotate
 
-**Goal:** confirm, annually, that the catalogue still has zero credentials — and
-know what to do if that ever stops being true.
+**Goal:** confirm, annually, that the catalogue still stores no credentials —
+and know what to do if that ever stops being true.
 **Governed by:** [[adr-0022-hosting-and-automation]],
 [[adr-0030-llm-access-via-github-models]].
 
@@ -19,13 +19,18 @@ know what to do if that ever stops being true.
 
 ## 0. The claim
 
-**This project has no secrets, no API keys, no service accounts, no billing
-account and nothing to rotate.** That is a design property, not an oversight,
-and it is the single most important continuity feature the catalogue has.
+**This project has no secrets, no API keys and nothing to rotate.** It has one
+account with billing, the Claude Console organization, funded with prepaid
+credit, and one service account in it, which the harvest becomes for ten
+minutes a run without holding a credential ([[set-up-claude-federation]]).
+That is a design property, not an oversight, and it is the single most
+important continuity feature the catalogue has.
 
-Why it matters more than the money: a system with no billing account cannot be
-switched off by an unpaid invoice or an expired card, and a system with no
-credentials cannot be locked out when the person who created them leaves. For a
+Why it matters more than the money: a system that stores no credentials cannot
+be locked out when the person who created them leaves, and nothing it needs in
+order to run can be switched off by an unpaid invoice or an expired card. If
+the Console's credit runs out, Tier-3 pages queue and the catalogue carries on
+([[drain-the-pending-extraction-queue]]). For a
 project with no budget holder, sitting dormant inside a poorly-administered
 federation, that is the property that determines whether it exists in three
 years.
@@ -39,12 +44,13 @@ years.
 | database | there is none |
 | object storage | there is none — `data/records/` and `data/cache/` are in the repo |
 | LLM inference in CI | Claude via **Workload Identity Federation**: the harvest job's GitHub identity token (`permissions: id-token: write`) is exchanged per run for a ten-minute Claude token. **No PAT, no API key, no repo secret.** The four federation IDs are repository *variables*, not secrets. There **is** one account: the Claude Console organization, funded with prepaid credit ([[set-up-claude-federation]], [[adr-0030-llm-access-via-github-models]] as amended) |
-| GitHub API rate limit for the harvest | the same built-in `GITHUB_TOKEN` (5,000/hr rather than 60/hr) |
+| GitHub API rate limit for the harvest | the same built-in `GITHUB_TOKEN`: 1,000 requests an hour for the repository, rather than 60 |
 | LLM inference for a local backfill or queue drain | **the operator's own sign-in** (`ant auth login`), a short-lived token in their own shell, never in the repo |
 | monitoring | optional, and a free ping URL is not a credential worth protecting |
 
 The only place a token ever exists is an individual's shell during a manual
-extraction run (`$HARVEST_LLM_TOKEN`, from `ant auth print-credentials`), or a
+extraction run (`$HARVEST_LLM_TOKEN`, from
+`ant auth print-credentials --access-token`), or a
 CI run's memory for ten minutes. Neither is ever committed or stored as a
 repository secret. The extraction cache, the output, is committed instead, so
 the dependency ends the moment the run does.
@@ -73,16 +79,21 @@ gh secret list --repo <owner>/iea-wind-data-catalogue     # expect: no output
 Grep the workflows:
 
 ```sh
-grep -n "permissions:" -A4 .github/workflows/*.yml
+grep -nE "^\s*permissions:|^\s+[a-z-]+: (read|write|none)\b" .github/workflows/*.yml
 grep -n "ubuntu-latest\|lts/\*" .github/workflows/*.yml   # expect: no matches
 ```
 
-Expected shape:
+The first prints every grant and no comment lines. Expected shape:
 
-- harvest job: `contents: write` (to commit the heartbeat), plus `id-token: write`
-  (to exchange its GitHub identity for a Claude token; no secret);
-- deploy job: `pages: write`, `id-token: write`;
-- **nothing runs on `pull_request`.**
+- `catalogue.yml`: `permissions: {}` at the top, then per job:
+  - harvest job: `contents: write` (to commit the heartbeat), plus
+    `id-token: write` (to exchange its GitHub identity for a Claude token; no
+    secret);
+  - build job: `contents: read`;
+  - deploy job: `pages: write`, `id-token: write`;
+- `ci.yml`: `contents: read`, and nothing else;
+- **`catalogue.yml` never runs on `pull_request`**; only `ci.yml` does, with
+  that read-only grant.
 
 ### 2.3 Confirm ownership has not become a single point of failure
 
@@ -149,10 +160,13 @@ Preferences, in order:
 
 ## 4. If the catalogue moves to another owner
 
-There is nothing to transfer but the repository. No secrets, no state, no
-projects to move between billing accounts, no Workload Identity Federation trust
-relationships to repoint. Fork or transfer the repo, enable Actions and Pages,
-and it runs. That is the entire handover.
+There is nothing to transfer but the repository and one trust relationship.
+No secrets, no state, no projects to move between billing accounts. Fork or
+transfer the repo, enable Actions and Pages, and it runs. For Tier-3
+extraction, repoint the Console's federation rule at the new owner and
+repository, and set the four `ANTHROPIC_*` repository variables
+([[set-up-claude-federation]] §§1–2 and *Moving or removing it*). Until then Tier-3 pages queue and the
+harvest still succeeds. That is the entire handover.
 
 ---
 

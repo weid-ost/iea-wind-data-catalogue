@@ -2,14 +2,14 @@
   "fixture_id": "gh-07-renamed",
   "fixture_kind": "source_namespace",
   "case": "Repo renamed since the last harvest: the redirect is followed and the identity survives",
-  "note": "INVENTED, marked: gh-01's payload with the repository renamed. GET /repos/<old path> 301s to the new one, and the adapter looks the immutable repository id 225719306 up in the event log and yields the observation under its FIRST-SEEN path, so identity_key, slug, record filename and citable URL all survive. source.url and source.extra.github_full_name show the new name.",
+  "note": "INVENTED, marked: gh-01's payload with the repository renamed. The org listing gives the new name (GET /repos/<old path> 301s to it), and the adapter looks the immutable repository id 225719306 up in the event log and yields the observation under its FIRST-SEEN path, so identity_key, slug, record filename and citable URL all survive. source.url and source.extra.github_full_name show the new name.",
   "invented": true,
   "raw": "raw/gh-07-renamed.json",
   "identity_key": "github|IEA-Task-43/digital_wra_data_standard",
   "expected_slug": "github-iea-task-43-digital_wra_data_standard",
   "source_system": "github",
   "source_id": "IEA-Task-43/digital_wra_data_standard",
-  "source_key": "14841ca8e8799149177e5591a8ee71ee649bb783:v1.4.0-2025.06:1841dd919bada8bd~m2",
+  "source_key": "v1.4.0-2025.06:94775e0ebc365326673d90a01ac16aa522b8b648:5549846f5ff1c341~m5",
   "expected_included": true,
   "source": {
     "title": "IEA-Task-43/wra-data-standard",
@@ -25,7 +25,6 @@
     "license_raw": "BSD-3-Clause",
     "license_id": "bsd-3-clause",
     "resource_kind": "software",
-    "access_status": "open",
     "keywords": [],
     "resources": [
       {
@@ -40,16 +39,14 @@
       }
     ],
     "related_identifiers": [],
-    "iea_task": [
-      "task-43"
-    ],
+    "iea_task": [],
     "withdrawn": false,
     "extra": {
       "github_repo_id": 225719306,
       "github_full_name": "IEA-Task-43/wra-data-standard",
       "github_owner": "IEA-Task-43",
       "github_default_branch": "master",
-      "github_head_sha": "14841ca8e8799149177e5591a8ee71ee649bb783",
+      "github_readme_sha": "94775e0ebc365326673d90a01ac16aa522b8b648",
       "github_archived": false,
       "github_fork": false,
       "github_size_kb": 5486,
@@ -57,9 +54,6 @@
     }
   },
   "provenance": {
-    "iea_task": {
-      "extraction_method": "pattern"
-    },
     "license_id": {
       "extraction_method": "pattern"
     },

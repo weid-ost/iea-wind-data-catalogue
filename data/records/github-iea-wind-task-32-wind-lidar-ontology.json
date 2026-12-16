@@ -1,0 +1,146 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub finds a licence file it cannot identify, so the catalogue cannot tell whether it is open, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:32:12Z\",\"label\":\"In the Task 32 GitHub organisation IEA-Wind-Task-32\",\"provenance\":\"api\",\"route\":\"org:IEA-Wind-Task-32\",\"system\":\"github\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://github.com/IEA-Wind-Task-32/wind-lidar-ontology\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.3414196\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.3414196\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-09-03T10:00:03Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|IEA-Wind-Task-32/wind-lidar-ontology"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-32\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 32 GitHub organisation IEA-Wind-Task-32; its title names Task 32."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-15T11:40:40Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "NOASSERTION"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"github\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"github-owner\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"related_identifiers\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"github\"]},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/IEA-Wind-Task-32/wind-lidar-ontology\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-10-07"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.3414196\",\"identifier_type\":\"DOI\",\"relation\":\"Cites\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "IEA-Wind-Task-32/wind-lidar-ontology"
+    },
+    {
+      "key": "source_key",
+      "value": "5582afb0213cacd68d59a8ca5ee01d9be44038bd::e8e996a39f87edd4~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/IEA-Wind-Task-32/wind-lidar-ontology"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/IEA-Wind-Task-32/wind-lidar-ontology\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-32"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "github-iea-wind-task-32-wind-lidar-ontology",
+  "notes": "A glossary of terms for wind lidar",
+  "owner_org": "iea-wind",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/IEA-Wind-Task-32/wind-lidar-ontology"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "glossary"
+    },
+    {
+      "name": "ontology"
+    },
+    {
+      "name": "taxonomy"
+    },
+    {
+      "name": "wind-lidar"
+    }
+  ],
+  "title": "IEA-Wind-Task-32/wind-lidar-ontology",
+  "url": "https://github.com/IEA-Wind-Task-32/wind-lidar-ontology"
+}

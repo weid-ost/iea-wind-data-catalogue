@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “oc6.phase3.zip”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.22746850\",\"10.5281/zenodo.23572116\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Bergua\",\"given\":\"Roger\",\"name\":\"Bergua, Roger\",\"orcid\":\"0000-0003-4703-4729\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 30\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22746849\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-21T09:57:32Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22746849\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-15T07:51:57Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/23572116\"}]"
     },
     {
       "key": "doi",
@@ -25,12 +37,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-30\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its keywords name Task 30; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -50,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.22746849\"}]"
     },
     {
       "key": "published_date",
@@ -74,15 +94,15 @@
     },
     {
       "key": "source_id",
-      "value": "23572116"
+      "value": "10.5281/zenodo.22746849"
     },
     {
       "key": "source_key",
-      "value": "6@10.5281/zenodo.23572116~m3"
+      "value": "2026-10-27T13:26:01Z~m2"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
@@ -90,18 +110,22 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/23572116"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.22746849"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/23572116\",\"https://zenodo.org/doi/10.5281/zenodo.22746849\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.22746849\",\"https://zenodo.org/records/23572116\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-30"
+    }
+  ],
   "license_id": "cc-zero",
   "name": "doi-10-5281-zenodo-22746849",
   "notes": "The objective of Phase III of the Offshore Code Comparison Collaboration, Continued, with Correlation and unCertainty (OC6) project was to validate the accuracy of aerodynamic load predictions by offshore wind modeling tools for a floating offshore wind turbine as it experiences large surge-translational and pitch-rotational motion, as would occur during normal operation. The test data considered were generated at Politecnico di Milano – a wind tunnel with a robotic excitation system to emulate wave loading on the wind turbine. Testing was performed using a scaled version of the DTU 10-MW reference model, and motion was prescribed as harmonic oscillations in the surge and pitch directions, independently. A variety of models were examined in the project, performing a three-way validation between engineering-level tools, higher-fidelity tools, and measurement data from two wind tunnel experimental campaigns. The Load Cases (LC) considered in this testing are as follows: LC 1.X - Steady Wind LC 2.X - Unsteady Wind - Surge Motion LC 3.X - Unsteady Wind - Pitch Motion Details on the results of the OC6 Phase III campaign can be found in the following reference: Bergua R., et al. OC6 project Phase III: validation of the aerodynamic loading on a wind turbine rotor undergoing large motion caused by a floating support structure, Wind Energ. Sci., 8, 465–485, https://doi.org/10.5194/wes-8-465-2023, 2023.",

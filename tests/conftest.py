@@ -18,8 +18,8 @@ import pytest
 
 REAL_ROOT = Path(__file__).resolve().parent.parent
 
-#: The seven sources in ``sources.yaml``, in track order.
-SEVEN_SOURCES = ("zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh")
+#: The sources in ``sources.yaml``: the seven tracks, then arXiv (#65).
+EVERY_SOURCE = ("zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh", "arxiv")
 
 
 def stub_sources() -> list[str]:
@@ -37,7 +37,7 @@ def stub_sources() -> list[str]:
     test in this suite accidentally calls a live API.
     """
     stubs = []
-    for name in SEVEN_SOURCES:
+    for name in EVERY_SOURCE:
         module = importlib.import_module(f"harvest.adapters.{name}")
         if hasattr(module, "_TODO") or "STUB" in (module.__doc__ or ""):
             stubs.append(name)

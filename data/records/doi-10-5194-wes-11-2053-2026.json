@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Technical University of Denmark (Kongens Lyngby, Denmark); Cowi (Kongens Lyngby, Denmark)\",\"family\":\"Pedersen\",\"given\":\"Mads Greve\",\"name\":\"Pedersen, Mads Greve\",\"orcid\":\"0000-0003-1061-8923\"},{\"family\":\"Rinker\",\"given\":\"Jennifer Marie\",\"name\":\"Rinker, Jennifer Marie\"},{\"family\":\"Alcover\",\"given\":\"Isaac Farreras\",\"name\":\"Alcover, Isaac Farreras\"},{\"family\":\"Høgsberg\",\"given\":\"Jan\",\"name\":\"Høgsberg, Jan\",\"orcid\":\"0000-0002-1098-3245\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"In Wind Energy Science, found by a Crossref search, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:wind-energy-science-iea-wind\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-2053-2026\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/1618/5/052052\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1618/5/052052\"}]"
     },
     {
       "key": "container",
@@ -50,7 +62,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/11/2053/2026/\"}]"
     },
     {
       "key": "published_date",

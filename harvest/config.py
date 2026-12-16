@@ -36,6 +36,7 @@ __all__ = [
     "scheming_path",
     "last_run_path",
     "pending_extraction_path",
+    "fetch_state_path",
     "load_yaml",
     "load_sources",
     "load_organizations",
@@ -82,7 +83,7 @@ def cache_dir(root: Path | None = None) -> Path:
 
 
 def state_dir(root: Path | None = None) -> Path:
-    """``data/state/`` — run report and the pending-extraction queue."""
+    """``data/state/`` — run report, the pending-extraction queue, the fetch state."""
     return data_dir(root) / "state"
 
 
@@ -122,6 +123,15 @@ def last_run_path(root: Path | None = None) -> Path:
 
 def pending_extraction_path(root: Path | None = None) -> Path:
     return state_dir(root) / "pending-extraction.json"
+
+
+def fetch_state_path(root: Path | None = None) -> Path:
+    """``data/state/fetch-state.json`` — the conditional-GET state between runs (#29).
+
+    It must only ever be committed with the events it was written beside: the
+    heartbeat step puts it back with ``data/events/`` when a harvest fails.
+    """
+    return state_dir(root) / "fetch-state.json"
 
 
 def load_yaml(path: Path) -> Any:
@@ -175,7 +185,7 @@ def load_vocabulary(root: Path | None = None) -> dict[str, Any]:
 
     The one place a term is defined (ADR-0040). The harvest reads it to know
     which values are legal; the site reads the same file to label a chip and to
-    render the About page's Definitions section, so a value can never be shown
+    render the Definitions page, so a value can never be shown
     without a definition behind it.
     """
     return dict(_load_register(vocabulary_path(root)))

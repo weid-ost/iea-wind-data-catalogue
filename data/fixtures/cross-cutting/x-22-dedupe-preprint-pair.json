@@ -12,135 +12,24 @@
     "doi-10-5194-egusphere-2023-1234",
     "doi-10-5194-wes-9-101-2024"
   ],
-  "record": {
-    "extras": [
-      {
-        "key": "access_status",
-        "value": "open"
-      },
-      {
-        "key": "authors",
-        "value": "[{\"name\":\"Okafor, Chidi\"}]"
-      },
-      {
-        "key": "container",
-        "value": "EGUsphere"
-      },
-      {
-        "key": "doi",
-        "value": "10.5194/egusphere-2023-1234"
-      },
-      {
-        "key": "first_seen",
-        "value": "2026-08-24T03:12:00Z"
-      },
-      {
-        "key": "identity_key",
-        "value": "10.5194/egusphere-2023-1234"
-      },
-      {
-        "key": "identity_kind",
-        "value": "doi"
-      },
-      {
-        "key": "inclusion_basis",
-        "value": "direct"
-      },
-      {
-        "key": "inclusion_evidence",
-        "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
-      },
-      {
-        "key": "last_seen",
-        "value": "2026-08-24T03:12:00Z"
-      },
-      {
-        "key": "license_mapped",
-        "value": "true"
-      },
-      {
-        "key": "license_raw",
-        "value": "cc-by-4.0"
-      },
-      {
-        "key": "lifecycle_state",
-        "value": "active"
-      },
-      {
-        "key": "provenance",
-        "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
-      },
-      {
-        "key": "published_date",
-        "value": "2023-06-01"
-      },
-      {
-        "key": "publisher",
-        "value": "Copernicus GmbH"
-      },
-      {
-        "key": "related_identifiers",
-        "value": "[{\"identifier\":\"10.5194/wes-9-101-2024\",\"identifier_type\":\"DOI\",\"relation\":\"IsPreprintOf\"}]"
-      },
-      {
-        "key": "resource_kind",
-        "value": "publication"
-      },
-      {
-        "key": "resource_type",
-        "value": "publication"
-      },
-      {
-        "key": "source_id",
-        "value": "10.5194/egusphere-2023-1234"
-      },
-      {
-        "key": "source_key",
-        "value": "2023-06-01T00:00:00Z"
-      },
-      {
-        "key": "source_system",
-        "value": "crossref"
-      },
-      {
-        "key": "source_systems",
-        "value": "[\"crossref\"]"
-      },
-      {
-        "key": "source_url",
-        "value": "https://doi.org/10.5194/egusphere-2023-1234"
-      },
-      {
-        "key": "source_urls",
-        "value": "[\"https://doi.org/10.5194/egusphere-2023-1234\"]"
-      },
-      {
-        "key": "withdrawn",
-        "value": "false"
-      }
-    ],
-    "groups": [],
-    "license_id": "cc-by",
-    "name": "doi-10-5194-egusphere-2023-1234",
-    "notes": "",
-    "owner_org": "unattributed",
-    "private": false,
-    "resources": [],
-    "state": "active",
-    "tags": [],
-    "title": "Turbulence intensity in the wake of a floating offshore turbine",
-    "url": "https://doi.org/10.5194/egusphere-2023-1234"
-  },
   "expected_records": {
     "doi-10-5194-egusphere-2023-1234": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
         },
         {
           "key": "authors",
           "value": "[{\"name\":\"Okafor, Chidi\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:12:00Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-2023-1234\"}]"
         },
         {
           "key": "container",
@@ -168,7 +57,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+          "value": "Its Crossref title names IEA Wind."
         },
         {
           "key": "last_seen",
@@ -188,7 +77,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
         },
         {
           "key": "published_date",
@@ -254,12 +143,20 @@
     "doi-10-5194-wes-9-101-2024": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
         },
         {
           "key": "authors",
           "value": "[{\"name\":\"Okafor, Chidi\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:12:30Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-9-101-2024\"}]"
         },
         {
           "key": "container",
@@ -287,7 +184,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+          "value": "Its Crossref title names IEA Wind."
         },
         {
           "key": "last_seen",
@@ -307,7 +204,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
         },
         {
           "key": "published_date",
@@ -395,12 +292,20 @@
     "doi-10-5194-egusphere-2023-1234": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
         },
         {
           "key": "authors",
           "value": "[{\"name\":\"Okafor, Chidi\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:12:00Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-2023-1234\"}]"
         },
         {
           "key": "container",
@@ -428,7 +333,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+          "value": "Its Crossref title names IEA Wind."
         },
         {
           "key": "last_seen",
@@ -456,7 +361,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"links\":{\"extraction_method\":\"pattern\"},\"merged_into\":{\"extraction_method\":\"pattern\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"suppressed\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
         },
         {
           "key": "published_date",
@@ -526,12 +431,20 @@
     "doi-10-5194-wes-9-101-2024": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
         },
         {
           "key": "authors",
           "value": "[{\"name\":\"Okafor, Chidi\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:12:30Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-9-101-2024\"}]"
         },
         {
           "key": "container",
@@ -559,7 +472,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+          "value": "Its Crossref title names IEA Wind."
         },
         {
           "key": "last_seen",
@@ -583,7 +496,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"links\":{\"extraction_method\":\"pattern\"},\"merged_from\":{\"extraction_method\":\"pattern\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
         },
         {
           "key": "published_date",

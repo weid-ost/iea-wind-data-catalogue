@@ -1,8 +1,20 @@
 """Zenodo adapter — **owner: Track A (zenodo)**.
 
 Source
-    Zenodo's REST API at ``https://zenodo.org/api/records``, filtered by the
-    IEA Wind communities listed under ``sources.yaml -> sources.zenodo.communities``.
+    Zenodo's REST API at ``https://zenodo.org/api/records``, read two ways,
+    every page of each (#28):
+
+    1. the IEA Wind communities listed under ``sources.yaml ->
+       sources.zenodo.communities`` (route ``community:<slug>``);
+    2. a search of the subjects field for each phrase under ``subjects``
+       (route ``subject:<phrase>``, #31). The IEA Wind FAIR publishing
+       recommendations (``zenodo.org/records/23691369``) ask a Task to give its
+       deposits the keywords "IEA Wind TCP" and "IEA Wind Task xx", and a
+       deposit outside every Task community is found this way. A hit is kept
+       only if one of its own keywords names the phrase
+       (:func:`names_subject`), so the route is a filter (ADR-0043 §2).
+
+    A record two listings give is yielded once, under the first route.
     Public metadata needs no authentication.
 
 Source key (ADR-0026) — **VERIFIED LIVE 2026-08-31**
@@ -35,9 +47,9 @@ Identity
     out of the event log: ``source.*`` is replaced wholesale per scrape and
     ``first_seen`` comes from the first event.
 
-    The version DOI is not thrown away — it is carried in
-    ``source.extra.zenodo_version_doi`` and as an ``IsVersionOf`` entry in
-    ``source.related_identifiers``.
+    The version DOI is not thrown away: it is one of the record's
+    ``alias_dois`` (:func:`harvest.identity.canonical_doi`, ADR-0042 as amended
+    by #52), which is how a search or a citation by it finds the record.
 
 robots.txt
     ``https://zenodo.org/robots.txt`` carries ``Disallow: /api``. That directive
@@ -75,14 +87,16 @@ from __future__ import annotations
 import logging
 import re
 from pathlib import Path
-from typing import Any, Iterable, Iterator
+from typing import Any, Callable, Generator, Iterable, Iterator
 from urllib.parse import quote
 
 from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
+from harvest.describe import ZENODO_DOI, describe
+from harvest.adapters.crossref import title_pattern
 from harvest.doi import normalise_doi
 from harvest.http import HarvestClient
-from harvest.identity import identity_key
+from harvest.identity import canonical_doi, identity_key
 from harvest.licenses import map_license
 from harvest.models import (
     Author,
@@ -94,7 +108,10 @@ from harvest.models import (
 )
 from harvest.sanitize import sanitize_html
 
-__all__ = ["ZenodoAdapter", "ZENODO_API", "resource_kind_for", "access_status_for", "tasks_for_community"]
+__all__ = [
+    "ZenodoAdapter", "ZENODO_API", "resource_kind_for", "access_status_for",
+    "tasks_for_community", "names_subject",
+]
 
 log = logging.getLogger(__name__)
 
@@ -107,11 +124,11 @@ log = logging.getLogger(__name__)
 #:
 #: 2 — preserve ``metadata.resource_type`` as ``extra.zenodo_resource_type``.
 #: 3 — record the discovery route as ``discovered_via`` (ADR-0043).
-MAPPING_VERSION = 3
-
-#: A Zenodo DOI. The numeric suffix IS the record id, so a DOI another source
-#: gave us is enough to ask Zenodo about the record — no search, one GET.
-_ZENODO_DOI = re.compile(r"^10\.5281/zenodo\.(\d+)$")
+#: 4 — the version DOI is one of the record's ``alias_dois`` (#52), not an
+#:     ``IsVersionOf`` entry naming the record's own DOI, nor ``extra.zenodo_version_doi``.
+#: 5 — record the communities Zenodo states (``extra.zenodo_communities``),
+#:     not the Tasks ``sources.yaml`` gave them at harvest time (H4).
+MAPPING_VERSION = 5
 
 ZENODO_API = "https://zenodo.org/api/records"
 
@@ -248,6 +265,21 @@ def tasks_for_community(
     return kept
 
 
+def names_subject(hit: dict[str, Any], pattern: re.Pattern[str]) -> bool:
+    """Does one of the record's own keywords or subjects name the phrase?
+
+    The filter on a subject search (ADR-0043 §2): Zenodo matches the phrase
+    within any subject, so this is the record's metadata saying so itself.
+    """
+    metadata = hit.get("metadata") if isinstance(hit.get("metadata"), dict) else {}
+    terms = [str(word) for word in metadata.get("keywords") or []]
+    for subject in metadata.get("subjects") or []:
+        term = subject.get("subject") or subject.get("term") if isinstance(subject, dict) else subject
+        if term:
+            terms.append(str(term))
+    return any(pattern.search(term) for term in terms)
+
+
 def _file_format(entry: dict[str, Any]) -> str | None:
     """The resource format: the stated type, else the file extension."""
     stated = entry.get("type")
@@ -276,14 +308,9 @@ def _authors(creators: Any) -> list[Author]:
     return authors
 
 
-def _related_identifiers(metadata: dict[str, Any], concept_doi: str | None,
-                         version_doi: str | None) -> list[dict[str, Any]]:
-    """``IsVersionOf`` the concept, then whatever the source states, verbatim."""
+def _related_identifiers(metadata: dict[str, Any]) -> list[dict[str, Any]]:
+    """What the source states, verbatim. The version DOI is an alias, not a relation (#52)."""
     related: list[dict[str, Any]] = []
-    if concept_doi and version_doi and concept_doi != version_doi:
-        related.append(
-            {"relation": "IsVersionOf", "identifier": concept_doi, "identifier_type": "DOI"}
-        )
     for entry in metadata.get("related_identifiers") or []:
         if not isinstance(entry, dict) or not entry.get("identifier"):
             continue
@@ -331,6 +358,8 @@ class ZenodoAdapter(Adapter):
         super().__init__(*args, **kwargs)
         self._client: HarvestClient | None = None
         self._owns_client = False
+        #: The concept DOIs the communities listed this run.
+        self._read: set[str] = set()
 
     # -- configuration -----------------------------------------------------
     @property
@@ -491,153 +520,167 @@ class ZenodoAdapter(Adapter):
             + (f"&page={page}" if page > 1 else "")
         )
 
-    def harvest(self) -> Iterable[RawObservation]:
-        """Yield every record the configured communities list, then the backfill.
+    def subjects(self) -> list[str]:
+        """The subject phrases ``sources.yaml`` asks Zenodo about, in order."""
+        return [str(s).strip() for s in self.config.get("subjects") or [] if str(s).strip()]
 
-        Only the latest version of each concept is listed (``all_versions=false``)
-        — that is the record whose metadata the concept identity displays.
-        A community that cannot be fetched is logged and skipped; the source is
-        only reported unreachable when **no** community could be read at all,
-        so one dead community never costs the others.
+    def _subject_url(self, subject: str, size: int, page: int = 1) -> str:
+        """A search of the subjects (keywords) field only, never the full text."""
+        query = quote(f'metadata.subjects.subject:"{subject}"', safe="")
+        return (
+            f"{self.api}?q={query}&size={size}&sort=mostrecent&all_versions=false"
+            + (f"&page={page}" if page > 1 else "")
+        )
+
+    def harvest(self) -> Iterable[RawObservation]:
+        """Yield every record the communities and subject searches list, then describe the rest (#53).
+
+        Communities first, then the subject searches (``subject:<phrase>``),
+        each read to its last page (#28). Only the latest version of each
+        concept is listed (``all_versions=false``): that is the record whose
+        metadata the concept identity displays. A listing that cannot be
+        fetched is logged and skipped; the source is only reported unreachable
+        when **no** listing could be read at all, so one dead community never
+        costs the others. Each page that failed is in :attr:`unread`, so the
+        run report says the source was read in part.
         """
         client = self._ensure_client()
         seen_ids: set[str] = set()
-        failures: list[str] = []
         reached = False
 
         for community in self.communities():
             slug = str(community.get("slug") or "").strip()
-            if not slug:
-                continue
-            # Every page, every run (#28): a community lists 25 records a page,
-            # and the Task 43 community alone held 55 in December 2026.
-            listed: set[str] = set()
-            for page in range(1, MAX_PAGES + 1):
-                url = self._listing_url(slug, MAX_PAGE_SIZE, page)
-                result = client.get(url)
-                if not result.ok:
-                    failures.append(f"{slug}: {result.error or f'HTTP {result.status_code}'}")
-                    log.warning("zenodo community %s unreachable: %s", slug, failures[-1])
-                    break
-                if result.status_code == 304 or not result.text:
-                    reached = True
-                    break
-                try:
-                    found = result.json()["hits"]
-                    hits = found["hits"]
-                except (ValueError, KeyError, TypeError) as exc:
-                    failures.append(f"{slug}: unexpected response shape ({exc})")
-                    log.warning("zenodo community %s returned an unreadable body: %s", slug, exc)
-                    break
-                reached = True
-                ids = {str(hit.get("id")) for hit in hits if isinstance(hit, dict)}
-                yield from self._observations(hits, seen_ids, f"community:{slug}")
-                total = found.get("total") if isinstance(found, dict) else None
-                if (
-                    len(hits) < MAX_PAGE_SIZE
-                    or ids <= listed  # a page this community already listed: stop, never loop
-                    or (isinstance(total, int) and page * MAX_PAGE_SIZE >= total)
-                ):
-                    break
-                listed |= ids
+            if slug:
+                reached = (yield from self._read_listing(
+                    f"community:{slug}", lambda page, s=slug: self._listing_url(s, MAX_PAGE_SIZE, page),
+                    client, seen_ids,
+                )) or reached
 
-        # `events_dir is None` means nobody told this adapter what the catalogue
-        # holds (a map() unit test, a fixture replay), so there is nothing to
-        # backfill and no business reading the live event log.
-        if (
-            reached
-            and self.events_dir is not None
-            and self.config.get("backfill_dois", True) is not False
-        ):
-            yield from self._backfill_observations(seen_ids, self.events_dir)
+        # The keywords the IEA Wind FAIR publishing recommendations ask Tasks
+        # to give a deposit (zenodo.org/records/23691369). Zenodo's subject
+        # search matches the phrase within a keyword, so each hit is checked
+        # against the phrase as well, and only one whose own keywords name it
+        # is kept: the route is a filter, not a ranking (ADR-0043 §2, #28).
+        for subject in self.subjects():
+            pattern = title_pattern(subject)
+            reached = (yield from self._read_listing(
+                f"subject:{subject}", lambda page, s=subject: self._subject_url(s, MAX_PAGE_SIZE, page),
+                client, seen_ids, keep=lambda hit, p=pattern: names_subject(hit, p),
+            )) or reached
 
         if not reached:
             raise SourceUnreachable(
-                "; ".join(failures) or "no Zenodo community listing could be fetched"
+                "; ".join(self.unread) or "no Zenodo listing could be fetched"
             )
+        # #53: every Zenodo DOI the catalogue holds that the communities did not
+        # list this run (fixture zen-13).
+        yield from describe(self, self.describes, self._read,
+                            lambda doi: f"{self.api}/{ZENODO_DOI.match(doi).group(1)}",
+                            self._record)
 
-    # -- backfill ----------------------------------------------------------
-    def zenodo_dois_to_backfill(self, events_dir: Path | None = None) -> list[tuple[str, str]]:
-        """``[(identity the catalogue holds, Zenodo record id)]``, oldest first.
+    def _read_listing(
+        self,
+        route: str,
+        url_of_page: Callable[[int], str],
+        client: HarvestClient,
+        seen_ids: set[str],
+        keep: Callable[[dict[str, Any]], bool] | None = None,
+    ) -> Generator[RawObservation, None, bool]:
+        """Every page of one listing, 25 records a page; returns whether any page was read.
+
+        Ends at a short page, at the stated total, or at a page of records the
+        listing already gave, so a server that ignores the page number cannot
+        loop the run. ``keep``, when given, is the filter a hit must pass.
+        """
+        reached = False
+        listed: set[str] = set()
+        for page in range(1, MAX_PAGES + 1):
+            result = client.get(url_of_page(page))
+            if not result.ok:
+                self.unread.append(
+                    f"{route} page {page}: {result.error or f'HTTP {result.status_code}'}"
+                )
+                log.warning("zenodo %s unreachable: %s", route, self.unread[-1])
+                break
+            if not result.text:
+                reached = True
+                break
+            try:
+                found = result.json()["hits"]
+                hits = found["hits"]
+            except (ValueError, KeyError, TypeError) as exc:
+                self.unread.append(f"{route} page {page}: unexpected response shape ({exc})")
+                log.warning("zenodo %s returned an unreadable body: %s", route, exc)
+                break
+            reached = True
+            ids = {str(hit.get("id")) for hit in hits if isinstance(hit, dict)}
+            kept = hits if keep is None else [
+                hit for hit in hits if isinstance(hit, dict) and keep(hit)
+            ]
+            if len(kept) < len(hits):
+                log.info("zenodo %s page %d: %d of %d hits do not name it in their keywords",
+                         route, page, len(hits) - len(kept), len(hits))
+            yield from self._observations(kept, seen_ids, route)
+            total = found.get("total") if isinstance(found, dict) else None
+            if (
+                len(hits) < MAX_PAGE_SIZE
+                or ids <= listed  # a page this listing already gave: stop, never loop
+                or (isinstance(total, int) and page * MAX_PAGE_SIZE >= total)
+            ):
+                break
+            listed |= ids
+        return reached
+
+    # -- the describe step (#53) -------------------------------------------
+    @staticmethod
+    def describes(doi: str, described_by: frozenset[str]) -> bool:
+        """Zenodo describes every Zenodo DOI the catalogue holds.
 
         The gap this closes: **DataCite does not carry access conditions for
-        Zenodo deposits.** DataCite's copy of a Zenodo record has the licence and
-        the title but no ``info:eu-repo/semantics/openAccess`` term, and the
-        DataCite adapter refuses — correctly — to infer access from a licence.
-        So a Zenodo record that DataCite or an iea-wind.org citation found first,
-        and that sits outside the communities the sweep reads, showed as
-        "Access unknown" while Zenodo's own API said ``access_right: open``. That
-        was 92 of the 151 unknowns, and it is issue #3 on the repository.
-
-        Zenodo states it, so the catalogue goes and asks Zenodo. One record id
-        per identity, and only for identities no Zenodo scrape has ever touched,
-        so the queue empties as it is worked and never re-fetches.
+        Zenodo deposits.** DataCite's copy of a Zenodo record has the licence
+        and the title but no ``info:eu-repo/semantics/openAccess`` term. So a
+        deposit outside the communities showed "Access unknown" while Zenodo's
+        own API said ``access_right: open`` (#3, ADR-0041). Since #55 an open
+        licence in DataCite's copy makes the record open, but only as an
+        inference; Zenodo, the repository that holds the work, is the stronger
+        evidence (``harvest.access``), and the only one that can say restricted
+        or embargoed.
         """
-        from harvest.events import iter_identity_keys, read_events
+        return bool(ZENODO_DOI.match(doi))
 
-        pending: list[tuple[str, str]] = []
-        for identity in iter_identity_keys(events_dir):
-            doi = None
-            scraped_by_zenodo = False
-            for event in read_events(identity, events_dir):
-                if event.event_type != "scraped":
-                    continue
-                if event.source_system == self.source_name:
-                    scraped_by_zenodo = True
-                    break
-                doi = event.source.get("doi") or doi
-            if scraped_by_zenodo:
-                continue
-            match = _ZENODO_DOI.match(normalise_doi(doi) or "")
-            if match:
-                pending.append((identity, match.group(1)))
-        return pending
+    def _record(self, doi: str, url: str) -> RawObservation | None:
+        """Zenodo's record of one DOI, one GET: the DOI's suffix is the record id.
 
-    def _backfill_observations(
-        self, seen_ids: set[str], events_dir: Path | None = None
-    ) -> Iterator[RawObservation]:
-        """Fetch known-but-unscraped Zenodo records, one request each.
-
-        Each observation carries ``identity_override``: the artifact is enriched
-        under the identity the catalogue already lists it by. Re-keying it to
-        Zenodo's concept DOI would mint a *second* record for one artifact,
-        because DataCite hands out version DOIs (ADR-0041). Collapsing a version
-        DOI onto its concept is a merge, and merges belong to the reconciler,
-        which now joins on ``IsVersionOf`` and records its evidence.
+        A concept's id answers with its latest version. A record Zenodo does not
+        serve (404, 410) is an answer, and a tombstone is a withdrawal, never a
+        scrape (``zen-12``). Any other failure is a DOI the run asked about and
+        did not read, so it goes in ``self.unread`` and the run reports Zenodo
+        read in part (#40, H3).
         """
-        client = self._ensure_client()
-        for identity, record_id in self.zenodo_dois_to_backfill(events_dir):
-            if record_id in seen_ids:
-                continue
-            result = client.get(f"{self.api}/{quote(record_id)}")
-            if not result.ok or not result.text:
-                # A backfill miss is not a source failure: the community sweep
-                # already reported the source reachable, and a 404 here just
-                # means this DOI is not a Zenodo record after all.
-                log.info("zenodo backfill: %s unavailable (%s)", record_id, result.status_code)
-                continue
-            try:
-                payload = result.json()
-            except ValueError:
-                log.info("zenodo backfill: %s returned an unreadable body", record_id)
-                continue
-            if not isinstance(payload, dict) or payload.get("id") is None:
-                continue
-            if self.is_tombstone(payload):
-                continue      # zen-12: withdrawal is an event, never a scrape
-            seen_ids.add(record_id)
-            yield RawObservation(
-                source_system=self.source_name,
-                source_id=str(payload["id"]),
-                source_key=self.source_key_for(payload),
-                url=(payload.get("links") or {}).get("self_html"),
-                payload=payload,
-                identity_override=identity,
-                # The backfill is not a discovery: another source found this
-                # record and this run only enriched it. The route that put it in
-                # the catalogue is on that source's own event (ADR-0043).
-                discovered_via=["backfill:doi"],
-            )
+        result = self._ensure_client().get(url)
+        if result.status_code in (404, 410):
+            log.info("zenodo describe: %s is not a record Zenodo serves (%s)", doi, result.status_code)
+            return None
+        where = f"describe: the Zenodo record of {doi}"
+        if not result.ok or not result.text:
+            self.unread.append(f"{where}: {result.error or f'HTTP {result.status_code}'}")
+            log.warning("zenodo %s", self.unread[-1])
+            return None
+        try:
+            payload = result.json()
+        except ValueError:
+            self.unread.append(f"{where}: an unreadable body")
+            log.warning("zenodo %s", self.unread[-1])
+            return None
+        if not isinstance(payload, dict) or payload.get("id") is None or self.is_tombstone(payload):
+            return None
+        return RawObservation(
+            source_system=self.source_name,
+            source_id=str(payload["id"]),
+            source_key=self.source_key_for(payload),
+            url=(payload.get("links") or {}).get("self_html"),
+            payload=payload,
+        )
 
     def _observations(
         self, hits: Iterable[dict[str, Any]], seen_ids: set[str], route: str
@@ -649,6 +692,8 @@ class ZenodoAdapter(Adapter):
             if source_id in seen_ids:
                 continue          # zen-11: two communities, one record, one event
             seen_ids.add(source_id)
+            # What the describe step need not ask about again this run (#53).
+            self._read.add(canonical_doi(hit.get("doi"), hit).doi or "")
             if self.is_tombstone(hit):
                 log.info("zenodo record %s is tombstoned; not scraping it", source_id)
                 continue          # zen-12: withdrawal is an event, never a scrape
@@ -668,9 +713,9 @@ class ZenodoAdapter(Adapter):
         metadata = payload.get("metadata") or {}
         withdrawn = self.is_tombstone(payload)
 
-        version_doi = normalise_doi(payload.get("doi") or metadata.get("doi"))
-        concept_doi = normalise_doi(payload.get("conceptdoi"))
-        doi = concept_doi or version_doi
+        # zen-02: the concept DOI, and the version this payload is, as its alias.
+        canonical = canonical_doi(payload.get("doi") or metadata.get("doi"), payload)
+        doi = canonical.doi
 
         landing = (payload.get("links") or {}).get("self_html") or raw.url
         title = metadata.get("title") or payload.get("title")
@@ -682,13 +727,14 @@ class ZenodoAdapter(Adapter):
             "metadata-only" if withdrawn else access_status_for(metadata.get("access_right"))
         )
 
-        declared_tasks = self.community_tasks()
-        tasks: list[str] = []
+        # The communities the record is in, as Zenodo states them. Which Task
+        # a community stands for is sources.yaml's word, read at materialise
+        # time (harvest.claims, H4), so editing it needs no re-harvest.
+        communities: list[str] = []
         for community in metadata.get("communities") or []:
             slug = community.get("id") if isinstance(community, dict) else community
-            for task in tasks_for_community(str(slug or ""), declared_tasks):
-                if task not in tasks:
-                    tasks.append(task)
+            if slug and str(slug) not in communities:
+                communities.append(str(slug))
 
         resources: list[dict[str, Any]] = []
         for entry in payload.get("files") or []:
@@ -705,13 +751,11 @@ class ZenodoAdapter(Adapter):
                 resource["format"] = file_format
             resources.append(resource)
 
-        extra: dict[str, Any] = {}
+        extra: dict[str, Any] = {"zenodo_communities": communities}
         if payload.get("id") is not None:
             extra["zenodo_record_id"] = payload["id"]
         if payload.get("conceptrecid") is not None:
             extra["zenodo_concept_recid"] = payload["conceptrecid"]
-        if version_doi:
-            extra["zenodo_version_doi"] = version_doi
         resource_type = metadata.get("resource_type")
         if isinstance(resource_type, dict) and resource_type:
             # VERBATIM, and the most specific classification signal any source
@@ -750,8 +794,8 @@ class ZenodoAdapter(Adapter):
             container=_container(metadata),
             keywords=[str(word) for word in metadata.get("keywords") or []],
             resources=resources,
-            related_identifiers=_related_identifiers(metadata, concept_doi, version_doi),
-            iea_task=tasks,
+            related_identifiers=_related_identifiers(metadata),
+            alias_dois=list(canonical.aliases) or None,
             withdrawn=withdrawn,
             extra=extra,
         )
@@ -762,13 +806,9 @@ class ZenodoAdapter(Adapter):
         for field in ("title", "notes", "doi", "authors", "resource_kind"):
             if getattr(source, field):
                 provenance[field] = FieldProvenance(extraction_method="api")
-        if tasks:
-            # Derived from the community slug, not stated as a task by Zenodo.
-            provenance["iea_task"] = FieldProvenance(extraction_method="pattern")
 
         return MappedObservation(
-            identity_key=raw.identity_override
-            or identity_key(doi=doi, source_system=self.source_name, source_id=raw.source_id),
+            identity_key=identity_key(doi=doi, source_system=self.source_name, source_id=raw.source_id),
             source_system=self.source_name,
             source_id=raw.source_id,
             source_key=raw.source_key,

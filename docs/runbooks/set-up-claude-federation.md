@@ -95,7 +95,7 @@ Run the workflow by hand (Actions → catalogue → *Run workflow* on `main`), o
 wait for Monday's run. Then:
 
 - the run log shows no `Claude token exchange refused` warning;
-- `data/state/last-run.json` reports `cache_misses` turning into new files
+- `data/state/last-run.json` reports `cache.misses` turning into new files
   under `data/cache/` with `"model": "claude-haiku-5-5"`;
 - the Console's **authentication history** for the rule shows the exchange.
 

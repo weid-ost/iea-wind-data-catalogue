@@ -1,70 +1,123 @@
 ---
 /**
- * "Last updated", from `data/state/last-run.json` (ADR-0029).
+ * The catalogue's status, from `data/state/last-run.json` (ADR-0029): when it
+ * was last updated, each source a harvest had read and the latest could not,
+ * with the date it was last read, and each source read in part (#40). The home
+ * page places it beside the title; `/dev/components` shows every state.
  *
- * Past 45 days it becomes a warning (fixture r-08). This is deliberately on the
- * front page rather than in the Actions tab: nobody checks a CI dashboard for a
- * dormant project, and a stale banner is seen by whoever next visits —
- * including the person who could restart the cron. It doubles as honest
- * provenance: this is when the catalogue last looked.
+ * It used to be two things. The home page drew a status card of its own, and
+ * this banner, the only one that named an unreadable source, was left in the
+ * gallery. So from September 2026 no page said iea-wind.org could not be read,
+ * for the seven weeks it could not (F7). One component now, wherever it goes.
  *
- * The pending-extraction backlog sits beside it, because "some Tier-3 records
- * are waiting for someone to run `make extract`" is the same kind of fact.
+ * A source no harvest has read is not named (`unreadSources`): the Wind Data
+ * Hub has never answered without a credential, and a line that is always there
+ * is one nobody reads. The About page says so, and its status table says
+ * "never". Each phrase links to its definition there (ADR-0040).
+ *
+ * The bar colour is the state (design §1): warning past 45 days (fixture r-08)
+ * or when a source a harvest had read could not be read this time. The site is
+ * rebuilt only after a harvest, so a count made at build time could never reach
+ * 45 days while the harvest is stopped, which is the case the warning is for.
+ * So `<freshness-age>` counts again with the reader's clock, from the date
+ * already in the HTML (ADR-0029, ADR-0036 as amended). Until 45 days have
+ * passed, the date is the whole line.
+ *
+ * The backlog line is ADR-0031's: pages waiting for the model are a number on
+ * the home page, not a line in a log.
  */
 import Panel from './Panel.astro';
-import { formatDate } from '../lib/record';
-import { sourceLabel } from '../lib/record';
-import type { Freshness } from '../lib/state';
+import ReadState from './ReadState.astro';
+import { formatDate, sourceLabel } from '../lib/record';
+import { withBase } from '../lib/url';
+import { STALE_AFTER_DAYS, type Freshness } from '../lib/state';
 
 interface Props {
   freshness: Freshness;
 }
 const { freshness } = Astro.props;
-const { stale, ageDays, finishedAt, pending, unreachable, neverRun } = freshness;
-const tone = neverRun ? 'info' : stale ? 'warning' : 'success';
-const icon = neverRun ? 'ℹ' : stale ? '⚠' : '✓';
+const { stale, live, ageDays, finishedAt, pending, unread, lapsed, neverRun } = freshness;
+const tone = neverRun ? 'info' : stale || lapsed ? 'warning' : 'success';
+const statusHref = withBase('/about/#status');
 ---
 
-<Panel tone={tone} icon={icon} class="freshness">
-  {neverRun ? (
-    <p>
-      No harvest has run in this checkout yet. Run <code>make harvest</code> to
-      populate <code>data/records/</code>.
-    </p>
-  ) : (
-    <p>
-      <strong>Last updated {formatDate(finishedAt)}</strong>
-      <span class="secondary">
-        {' '}— {ageDays === 0 ? 'today' : `${ageDays} day${ageDays === 1 ? '' : 's'} ago`}.
-      </span>
-      {stale && (
-        <>
-          {' '}The catalogue has not been refreshed for more than 45 days, so
-          some entries may be out of date. The harvest runs weekly; a gap this
-          long usually means the scheduled workflow needs restarting.
-        </>
-      )}
-    </p>
+<Panel tone={tone}>
+  <p class="freshness__updated">
+    {neverRun ? (
+      <a href={statusHref}>Not harvested yet</a>
+    ) : (
+      <a href={statusHref}>Last updated <time datetime={finishedAt}>{formatDate(finishedAt)}</time></a>
+    )}
+  </p>
+  {!neverRun && (live || stale) && (
+    <freshness-age data-since={live ? finishedAt : undefined} data-stale-after={STALE_AFTER_DAYS}>
+      <p class="freshness__age secondary" hidden={!stale}>
+        {stale && `${ageDays} days ago · refresh due`}
+      </p>
+    </freshness-age>
+  )}
+
+  {unread.length > 0 && (
+    <ul class="freshness__unread">
+      {unread.map((status) => (
+        <li data-unread={status.source}>
+          {sourceLabel(status.source)} <ReadState status={status} href={withBase(`/definitions/#def-${status.read}`)} />
+        </li>
+      ))}
+    </ul>
   )}
 
   {pending > 0 && (
-    <p class="secondary">
-      {pending} page{pending === 1 ? '' : 's'} waiting on Tier-3 extraction — Tier-1
-      sources are unaffected.
-    </p>
-  )}
-
-  {unreachable.length > 0 && (
-    <p class="secondary">
-      Unreachable at the last run: {unreachable.map(sourceLabel).join(', ')}. Existing
-      records from {unreachable.length === 1 ? 'that source' : 'those sources'} are
-      retained unchanged.
+    <p class="freshness__pending secondary">
+      {pending} page{pending === 1 ? '' : 's'} waiting for the language model
     </p>
   )}
 </Panel>
 
+<script>
+  // Vanilla custom element (ADR-0036 as amended): progressive enhancement over
+  // the date already in the HTML. Without it the card says what it said when it
+  // was built. It counts UTC calendar days, the date the card prints.
+  class FreshnessAge extends HTMLElement {
+    connectedCallback() {
+      const since = Date.parse(this.dataset.since ?? '');
+      const staleAfter = Number(this.dataset.staleAfter);
+      const line = this.querySelector('p');
+      if (!line || Number.isNaN(since) || Number.isNaN(staleAfter)) return;
+      const days = Math.floor(Date.now() / 86_400_000) - Math.floor(since / 86_400_000);
+      if (days < staleAfter) return;
+      line.textContent = `${days} days ago · refresh due`;
+      line.hidden = false;
+      // The panel draws its bar from --panel-bar: this is its warning tone.
+      this.closest<HTMLElement>('.panel')?.style.setProperty('--panel-bar', 'var(--panel-warning-bar)');
+    }
+  }
+  if (!customElements.get('freshness-age')) customElements.define('freshness-age', FreshnessAge);
+</script>
+
 <style>
-  .freshness :global(p) {
-    margin-bottom: var(--space-1);
+  .freshness__updated {
+    margin: 0;
+    font-size: var(--font-size-small);
+  }
+
+  freshness-age {
+    display: block;
+  }
+
+  .freshness__age,
+  .freshness__pending {
+    margin: var(--space-1) 0 0;
+    font-size: var(--font-size-caption);
+  }
+
+  /* One line per source, the source first: a reader scans for the name. */
+  .freshness__unread {
+    display: grid;
+    gap: var(--space-1);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-size-small);
   }
 </style>

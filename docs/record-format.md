@@ -146,7 +146,6 @@ Written as one line; shown pretty here. This is the shape
   "provenance": {                         // per field, not per record
     "authors":       { "extraction_method": "api" },
     "doi":           { "extraction_method": "api" },
-    "iea_task":      { "extraction_method": "pattern" },   // inferred from the community slug
     "license_id":    { "extraction_method": "pattern" },   // mapped through the licence table
     "notes":         { "extraction_method": "api" },
     "resource_kind": { "extraction_method": "api" },
@@ -160,23 +159,21 @@ Written as one line; shown pretty here. This is the shape
       { "affiliation": "National Renewable Energy Laboratory",
         "name": "Okafor, Chidi", "orcid": "0000-0001-5109-3700" }
     ],
+    "alias_dois": ["10.5072/zenodo.1234567"],  // SET-VALUED, and accumulates across scrapes:
+                                          // the version DOIs (#52) — the concept is the record
     "doi": "10.5072/zenodo.1234566",
     "extra": {                            // anything the mapping has no field for; never rendered
+      "zenodo_communities": ["iea_wind_task_43"],  // as Zenodo states them; each one's Task is
+                                          // sources.yaml's, read at materialise (H4)
       "zenodo_concept_recid": "1234566",
-      "zenodo_record_id": 1234567,
-      "zenodo_version_doi": "10.5072/zenodo.1234567"
+      "zenodo_record_id": 1234567
     },
-    "iea_task": ["task-43"],              // SET-VALUED: unions on collision
     "keywords": ["lidar", "wind energy", "Østerild", "remote sensing"],
     "license_id": "cc-by",                // mapped
     "license_raw": "cc-by-4.0",           // exactly what the source said
     "notes": "<p>Ten-minute statistics from a scanning lidar …</p>",  // sanitize_html'd
     "published_date": "2024-06-01",       // may be year-only; NEVER fabricate a month (cr-02)
     "publisher": "Zenodo",
-    "related_identifiers": [
-      { "identifier": "10.5072/zenodo.1234566",
-        "identifier_type": "DOI", "relation": "IsVersionOf" }
-    ],
     "resource_kind": "dataset",
     "resources": [                        // LINKS, never mirrors
       { "format": "csv", "name": "osterild-lidar-2021.csv",
@@ -226,25 +223,40 @@ Verbatim in content; mapped only in field *names*.
 | `license_raw` | `str` | exactly what the source said |
 | `license_id` | `str` | mapped through `harvest.licenses.map_license` |
 | `resource_kind` | `str` | `dataset` `publication` `software` `report` `model` `other`. The **coarse** facet, fixed by the CKAN promotion contract |
-| `access_status` | `str` | `open` `restricted` `embargoed` `registration-required` `metadata-only` `unknown` |
+| `access_status` | `str` | `open` `restricted` `embargoed` `registration-required` `metadata-only` `unknown`. Stated only by a repository that holds the work (Zenodo, OSTI, the Wind Data Hub; arXiv states none, its files being its statement); the record's access is derived from every block (§4.6) |
 | `embargo_date` | `str` | |
 | `container` | `str` | journal / series / community title |
 | `keywords` | `list[str]` | **set-valued**; become CKAN tags via `tagify` |
 | `resources` | `list[dict]` | CKAN resource dicts. **Links, never mirrors** |
 | `related_identifiers` | `list[dict]` | **set-valued**; `{relation, identifier, identifier_type}` |
-| `iea_task` | `list[str]` | **set-valued**; group names, when the source states one |
+| `iea_task` | `list[str]` | **set-valued**; group names, when the source itself names the Task (an iea-wind.org Task page). A Task named in free text, and the Task `sources.yaml` says a Zenodo community or a GitHub organisation stands for, are claims, read at materialise time (#59, H4) |
+| `alias_dois` | `list[str]` | **set-valued**; the record's version DOIs (#52, #63): every one observed for it or declared by it (`HasVersion`, or any version relation to its DOI with a suffix, `.v1` or `.1`), whichever repository minted it |
 | `withdrawn` | `bool` | |
-| `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in |
+| `extra` | `dict` | anything else, verbatim; never rendered unless a curator opts in. Some keys feed a derivation: the registries' types (`datacite_types`, `crossref_type`, `zenodo_resource_type`, `osti_product_type`) and IEA Wind's own listing, `iea_listing: [{type, listing}]` (#56), are what `resource_type` is derived from (ADR-0040); an iea-wind.org publication with no DOI carries `wordpress_id`, `wordpress_type`, `filename` and `listed_on` (#38) |
 
 **Replaced wholesale** on a source-key change. There is no field-level merge of
 successive scrapes: a field the source stops sending disappears from the
-record, because that is what the source now says.
+record, because that is what the source now says. **Except `alias_dois`**, which
+accumulates from every scrape: an older version stays a version of the record
+after its repository names a newer one. Each system's accumulated version DOIs
+then compose like any other set-valued field, so their provenance names every
+system that named one, even one whose latest scrape did not.
 
 When several systems describe one identity (fixture `x-01`), each system's
 block is replaced independently and the blocks compose by the `precedence`
 declared in `sources.yaml` — **lower wins** for scalars, set-valued fields
 union across all of them. Current register: DataCite 10, Crossref 20,
-Zenodo 30, OSTI 40, WDH 50, GitHub 60, `ieawind` 90.
+Zenodo 30, OSTI 40, arXiv 45, WDH 50, GitHub 60, `ieawind` 90. A licence is one
+statement: `license_id` and `license_raw` come together from the best-placed
+system that states one, so a `notspecified` (the system said nothing) never
+hides another system's licence.
+
+**Provenance follows the value** (#54, fixture `x-36`): the same composition
+says which systems supplied each value, and a field's provenance comes from
+those systems' own entries, never from whichever system scraped last. A
+scalar's names its one winner; a set-valued field's names every system that
+contributed to the union (§4.4). The order in which systems happen to scrape
+changes nothing.
 
 ### 3.2 `local.*` — what we add
 
@@ -254,7 +266,7 @@ Zenodo 30, OSTI 40, WDH 50, GitHub 60, `ieawind` 90.
 |---|---|---|
 | `iea_task` | `list[str]` | **set-valued** — the one ADR-0038 names explicitly |
 | `resource_kind` | `str` | where the source does not type it |
-| `access_status` | `str` | |
+| `access_status` | `str` | shown only where no source says anything: the repository's statement, the DOI registry's or an open licence published for the work displaces it, with a notice (§4.6) |
 | `curator_notes` | `list[dict]` | `{field?, note, added_at?}` — rendered beside the value |
 | `links` | `list[dict]` | `{url, label}` |
 | `source_urls` | `list[str]` | |
@@ -262,13 +274,14 @@ Zenodo 30, OSTI 40, WDH 50, GitHub 60, `ieawind` 90.
 | `suppressed_reason` | `str` | why, shown on the record page; a curator's `suppressed: true` is refused without one |
 | `pinned` | `bool` | a pinned Tier-3 extraction |
 | `pin_source_key` | `str` | the content hash the pin was made against |
+| `alias_dois` | `list[str]` | **set-valued**; version DOIs that were records until the migration folded them, written by it: Zenodo's for #52, every other repository's for #63 |
 
 **Latest local event wins, per field** — except set-valued fields, which union
 across every annotation.
 
 The set-valued fields are declared once, in
 `harvest.models.SET_VALUED_FIELDS`: `iea_task`, `source_urls`, `keywords`,
-`related_identifiers`, `curator_notes`, `links`.
+`related_identifiers`, `curator_notes`, `links`, `alias_dois`.
 
 ### 3.3 Resolution, in one table
 
@@ -278,6 +291,9 @@ The set-valued fields are declared once, in
 | only `local` has the field | local value |
 | both, **scalar** | **source displaces local**; local retained in the log; a `displacement` notice appears in `resolved.notices` and the run report (`x-03`) |
 | both, **set-valued** | **union** — a Zenodo community adding Task 43 never erases a hand-added Task 49 (`x-04`) |
+| `local.access_status` | weighed, not composed (§4.6): the evidence a record shows displaces it, and the `displacement` notice names the value shown, the system that gave it (`source_system`) and the record's `access_basis`. An `access_status` no rung reads displaces nothing (`x-42`) |
+| provenance of a source value | the entry the supplying system recorded: the winner's for a scalar, naming it; every contributor's, named best ranked first, for a union. `api` from the winner if it recorded none (#60, `x-60`, §4.4) |
+| provenance of a local value | the annotation's entry, only where no source's entry attributes the field: a displaced local scalar is not shown, so neither is its entry |
 | a `withdrawn` event exists | `withdrawn: true`, metadata retained, record still materialised (`zen-12`) |
 
 `resolve()` raises implicit displacement notices itself, so the behaviour is
@@ -307,14 +323,17 @@ is [[correct-a-record]].
 ```jsonc
 {
   "extras": [                                   // ALL VALUES ARE STRINGS. Sorted by key.
-    { "key": "access_status", "value": "open" },
+    { "key": "access_basis", "value": "Stated by Zenodo, the repository that holds the work, which serves its file “osterild-lidar-2021.csv”." },  // why (§4.6)
+    { "key": "access_status", "value": "open" },                // derived, strongest evidence first (§4.6)
+    { "key": "alias_dois", "value": "[\"10.5072/zenodo.1234567\"]" },   // the version DOIs; the page's Version DOIs
     { "key": "authors", "value": "[{\"affiliation\":\"Technical University of Denmark\",…}]" },
+    { "key": "claims", "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-01T23:28:59Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 49\",…}]" },   // what places it, each with a link (#59)
     { "key": "curator_notes", "value": "[{\"added_at\":\"2026-08-28T09:00:00Z\",\"field\":\"license_id\",…}]" },
     { "key": "doi", "value": "10.5072/zenodo.1234566" },
     { "key": "first_seen", "value": "2026-08-24T03:11:07Z" },   // our clock, first event
     { "key": "identity_key", "value": "10.5072/zenodo.1234566" },
     { "key": "identity_kind", "value": "doi" },                 // doi | source | fragile
-    { "key": "iea_task", "value": "[\"task-43\",\"task-49\"]" },  // UNION: 43 from Zenodo, 49 by hand
+    { "key": "iea_task", "value": "[\"task-43\",\"task-49\"]" },  // the Tasks the claims support: 43 from Zenodo, 49 by hand
     { "key": "last_seen", "value": "2026-08-28T09:00:00Z" },
     { "key": "license_mapped", "value": "true" },               // false ⇒ flagged in the run report
     { "key": "license_raw", "value": "cc-by-4.0" },
@@ -322,15 +341,15 @@ is [[correct-a-record]].
     { "key": "provenance", "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},…}" },
     { "key": "published_date", "value": "2024-06-01" },
     { "key": "publisher", "value": "Zenodo" },
-    { "key": "related_identifiers", "value": "[{\"identifier\":\"10.5072/zenodo.1234566\",…}]" },
     { "key": "resource_kind", "value": "dataset" },              // the coarse facet
     { "key": "resource_type", "value": "dataset" },              // the specific type (ADR-0040)
+    { "key": "published_at", "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://sandbox.zenodo.org/records/1234567\"}]" },  // Published at (#61)
     { "key": "inclusion_basis", "value": "direct" },             // why it is here (ADR-0043)
-    { "key": "inclusion_evidence", "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution." },
-    { "key": "source_id", "value": "1234567" },
-    { "key": "source_key", "value": "3" },
-    { "key": "source_system", "value": "zenodo" },              // the last system to scrape
-    { "key": "source_systems", "value": "[\"zenodo\"]" },        // every system that has (x-01)
+    { "key": "inclusion_evidence", "value": "In the Task 43 Zenodo community; a curator attributes it to Task 49." },  // the claims, as a sentence
+    { "key": "source_id", "value": "1234567" },                 // the describing system's own id
+    { "key": "source_key", "value": "3" },                      // … and its change token (ADR-0026)
+    { "key": "source_system", "value": "zenodo" },              // Described by: the title's system (#54)
+    { "key": "source_systems", "value": "[\"zenodo\"]" },        // Read from: every system that has (x-01)
     { "key": "source_url", "value": "https://sandbox.zenodo.org/records/1234567" },
     { "key": "source_urls", "value": "[\"https://sandbox.zenodo.org/records/1234567\"]" },
     { "key": "withdrawn", "value": "false" }
@@ -385,25 +404,83 @@ promotion day; the URL and the citation survive. Procedure:
 
 ```jsonc
 {
-  "title":         { "extraction_method": "api",     "source_system": "zenodo" },
+  "title":         { "extraction_method": "api",     "source_system": "datacite" },
   "doi":           { "extraction_method": "pattern", "source_system": "ieawind" },
   "resource_kind": { "extraction_method": "llm",     "source_system": "ieawind",
                      "model": "claude-haiku-5-5",
                      "prompt_version": "v1",
-                     "confidence": 0.72 }
+                     "confidence": 0.72 },
+  "iea_task":      { "extraction_method": "pattern", "source_systems": ["zenodo", "ieawind"] }
 }
 ```
 
-- `extraction_method` is `api` | `pattern` | `llm`.
+- **Each entry describes the value the record shows** (§3.1, #54). The title
+  above is DataCite's, so its entry is the one DataCite recorded, and says so,
+  however recently iea-wind.org scraped the same work.
+- A **scalar's** entry names the one system whose value won, in
+  `source_system`. If that system recorded no entry for the field, the entry
+  is `api` from that system (#60), never another system's, which would
+  describe a value that is not shown. Zenodo states `published_date` and
+  `publisher` without an entry, so a record whose date is Zenodo's carries
+  `{"extraction_method": "api", "source_system": "zenodo"}` for it. Only
+  `extra`, `withdrawn` and `archived` keep just the entries their systems
+  recorded.
+- A **set-valued field's** entry names, in `source_systems`, every system that
+  contributed to the union, best ranked first, and has no `source_system`.
+  Every one of them put members there; none supplied the whole value. Its
+  method is the weakest any contributor recorded (`llm`, then `curator`,
+  `pattern`, `api`) with that entry's model, prompt and confidence, so one
+  Task a model inferred still badges the field. A contributor that recorded
+  no entry is still named.
+- A value only an annotation supplies carries the annotation's entry
+  (`curator`); a local scalar a source displaced has none, because it is not
+  shown.
+- `extraction_method` is `api` | `pattern` | `llm` | `curator`. `curator` is a
+  value a curator set where no source states one, such as an access status
+  (§4.6); it renders neutral, never violet.
 - `llm` **requires** `model` and `prompt_version` — `FieldProvenance` raises
   otherwise — and should carry `confidence`.
-- Absent keys are omitted, so an ordinary field is exactly
-  `{"extraction_method": "api"}`.
+- Absent keys are omitted, so an adapter's entry is exactly
+  `{"extraction_method": "api"}`; `resolve()` adds the system.
 - `pinned: true` appears only on a pinned Tier-3 extraction.
 
+A value a system stated with no entry of its own is `api` from that system,
+and an annotation with none is `pattern` (the catalogue's own rule) or
+`curator`, so every value a record shows has an origin (#60). `owner_org`'s
+entry is `pattern` with a `basis` naming what the institution was matched
+from. The record page names the title's origin once beside it, as the
+header's, each section's common origin beside its heading where it differs,
+and any other beside its value ([[adr-0028-provenance-is-displayed]] as
+amended).
+
 Every field whose `extraction_method` is `llm` **must render with a visible
-machine-inferred badge** ([[adr-0028-provenance-is-displayed]], fixture
+"AI-inferred" origin of its own**, never a section's ([[adr-0028-provenance-is-displayed]], fixture
 `x-05`). The design system reserves violet for exactly this.
+
+**`extras.source_system`** is "Described by": the system whose description
+the record shows, the one whose title it shows, or, if no system states a
+title, the best-ranked system that scraped it. `extras.source_id` and
+`extras.source_key` are that system's own id and change token, so the three
+name one system's account, which a CKAN harvester can fetch again. Until #54
+all three named the last system to scrape, which a reader had no use for: on
+the record behind 10.5281/zenodo.13225353 they said iea-wind.org while the page
+showed DataCite's description. `extras.source_systems` is "Read from": every
+system that has read the record, in name order. Neither says where the work
+is; that is `extras.published_at`.
+
+**`extras.published_at`** is "Published at" (#61): a JSON list of `{host,
+label, url}`, one per place that holds the work or a copy of it, the landing
+page's first. `host` is a `vocabulary.yaml` → `hosts` name (or the bare
+hostname of a host the register does not name), `label` the name a reader sees,
+and `url` the work's page there. Derived at materialise time by
+`harvest/published.py` from what each system states; a page that lists the work
+(a Task page) and doi.org are never hosts. The site's Published at facet counts
+a record under each of its hosts (`harvest/CONTRACT.md` §7, fixture `x-61`).
+So a DOI that only an iea-wind.org page has named has no Published at, and is
+described by iea-wind.org, until its registry's description arrives: the
+describe step asks DataCite and Crossref about every held DOI neither has
+described, newest gaps first, but each run writes at most its `max_changes`
+per source, so a backlog takes a few weekly runs to clear (`harvest/CONTRACT.md` §1).
 
 ### 4.5 The CKAN-compat gate
 
@@ -430,6 +507,47 @@ Licences map through `harvest.licenses.map_license(raw) -> (license_id, mapped)`
 `mapped=True` — nothing went wrong, the source simply said nothing.
 **Never infer an open licence.**
 
+### 4.6 Access, and what it rests on
+
+`extras.access_status` is derived when the record is materialised
+(`harvest/access.py`, #55; [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]]
+§3 as amended), from what each system stated, strongest evidence first:
+
+1. stated by the repository that holds the work — Zenodo, then OSTI, then
+   arXiv, then the Wind Data Hub (provenance `api`). **A repository that serves
+   the work's files states it open** (#65): Zenodo's files, OSTI's full text
+   and arXiv's PDF, each listed with its link in the repository's own record
+   (`resources`), and the basis names them ("Stated by arXiv, the repository
+   that holds the work, which serves its full text as a PDF."). One that
+   serves no file of the work states nothing by it: a withdrawn arXiv paper,
+   or a journal article OSTI indexes without a copy, whose `metadata-only` is
+   not read. A restriction, an embargo or a closed deposit a repository states
+   stands;
+2. stated by the DOI registry — an `info:eu-repo` or COAR access term, or the
+   words ("Open Access"), in DataCite's rights list (`api`);
+3. `open`, from an open licence: DataCite's, Crossref's for the version of
+   record from publication (`delay-in-days` 0), or a GitHub repository's
+   (`pattern`), as `harvest/licenses.py` marks it;
+4. `open`, served by IEA Wind's own library: a publication in iea-wind.org's
+   publications or media library whose file the site's public WordPress API
+   lists at iea-wind.org (`api`, `ieawind`). Last of the sources, because
+   iea-wind.org is a web page, and a link a Task page makes is not one;
+5. set by a curator, `local.access_status` (`curator`), shown only where none
+   of the above answers;
+6. otherwise `unknown`, which reads "Not stated", with no provenance.
+
+Restricted is never inferred, and a GitHub repository is never open for being
+public. `extras.access_basis` is always written beside the status: one sentence
+naming the source, and the licence where one decided it, or saying what was
+looked at. The record page shows it under the value and in the availability
+badge's tooltip. Fixtures `x-40`, `arx-01`, `arx-02`.
+
+Rungs 1 to 3 are the sources' evidence, and each displaces a curator's value
+that it differs from (ADR-0038), with a `displacement` notice in
+`resolved.notices` and the run report (#64, fixture `x-42`). A curator who
+thinks a source wrong adds a `curator_notes` entry with `field: access_status`,
+rendered beside the value, which stays as the source gave it.
+
 ---
 
 ## 5. What the site is allowed to read
@@ -440,10 +558,11 @@ field ever enters the record format
 
 | what | where | for |
 |---|---|---|
-| records | `data/records/*.json` via glob | list, record pages, JSON-LD, Pagefind index |
-| freshness | `data/state/last-run.json` → `finished_at` | "last updated" banner; warning past 45 days (`r-08`) |
-| backlog | `data/state/last-run.json` → `pending_extraction` | shown next to the freshness banner |
-| unreachable sources | `data/state/last-run.json` → `unreachable_sources` | honest degradation notice |
+| records | `data/records/*.json` via glob | list, record pages, JSON-LD, the search island's embedded listing |
+| freshness | `data/state/last-run.json` → `finished_at` | the home page's status card ("last updated"); warning past 45 days (`r-08`), counted by the reader's browser |
+| backlog | `data/state/last-run.json` → `pending_extraction` | the same card |
+| sources not read in full | `data/state/last-run.json` → `sources.*.read`, `last_read`, `run_url` | the same card names each source a run had read and the latest could not, with the date it was last read, and each read in part, linked to the term's definition (`r-10` … `r-13`). The About page links the run |
 | notices | `data/state/last-run.json` → `notices` | the curator's short monthly read |
 | tasks | `groups.yaml` | task chips, task pages, facet labels |
 | institutions | `organizations.yaml` | institution facet |
+| hosts | `extras.published_at` (named in the harvest by `vocabulary.yaml` → `hosts`) | the Published at facet and row |

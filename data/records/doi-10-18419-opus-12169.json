@@ -1,12 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by DataCite, the DOI registry: its record for this DOI gives the access as “info:eu-repo/semantics/openAccess”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
       "key": "authors",
       "value": "[{\"family\":\"Würth\",\"given\":\"Ines\",\"name\":\"Würth, Ines\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.18419/opus-12169\"}]"
     },
     {
       "key": "doi",
@@ -30,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -50,7 +58,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"stuttgart-opus\",\"label\":\"OPUS, University of Stuttgart\",\"url\":\"http://elib.uni-stuttgart.de/handle/11682/12186\"}]"
     },
     {
       "key": "published_date",

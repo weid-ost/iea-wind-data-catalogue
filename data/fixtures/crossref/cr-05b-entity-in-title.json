@@ -7,7 +7,7 @@
   "identity_key": "10.1088/1742-6596/753/3/032042",
   "source_system": "crossref",
   "source_id": "10.1088/1742-6596/753/3/032042",
-  "source_key": "2020-04-11T07:08:17Z~m2",
+  "source_key": "2020-04-11T07:08:17Z~m3",
   "source": {
     "title": "Wind power forecasting: IEA Wind Task 36 & future research issues",
     "doi": "10.1088/1742-6596/753/3/032042",
@@ -84,6 +84,40 @@
         "1742-6588",
         "1742-6596"
       ],
+      "crossref_license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2016,
+                9,
+                1
+              ]
+            ],
+            "date-time": "2016-09-01T00:00:00Z",
+            "timestamp": 1472688000000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "http://iopscience.iop.org/info/page/text-and-data-mining"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2016,
+                9,
+                1
+              ]
+            ],
+            "date-time": "2016-09-01T00:00:00Z",
+            "timestamp": 1472688000000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "http://creativecommons.org/licenses/by/3.0/"
+        }
+      ],
       "crossref_links": [
         {
           "URL": "http://stacks.iop.org/1742-6596/753/i=3/a=032042/pdf",
@@ -97,9 +131,6 @@
           "content-version": "vor",
           "intended-application": "text-mining"
         }
-      ],
-      "iea_task_candidates": [
-        "task-36"
       ]
     }
   },

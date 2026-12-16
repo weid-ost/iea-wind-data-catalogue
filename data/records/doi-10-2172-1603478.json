@@ -1,12 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
       "key": "authors",
       "value": "[{\"name\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Gaertner\",\"given\":\"Evan\",\"name\":\"Gaertner, Evan\",\"orcid\":\"0000-0001-6033-2654\"},{\"name\":\"USDOE Office of Energy Efficiency and Renewable Energy (EERE), Renewable Power Office. Wind Energy Technologies Office\"},{\"affiliation\":\"Technical University of Denmark, Lyngby (Denmark)\",\"family\":\"Rinker\",\"given\":\"Jennifer\",\"name\":\"Rinker, Jennifer\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Sethuraman\",\"given\":\"Latha\",\"name\":\"Sethuraman, Latha\",\"orcid\":\"0000-0001-6270-0430\"},{\"affiliation\":\"Technical University of Denmark, Lyngby (Denmark)\",\"family\":\"Zahle\",\"given\":\"Frederik\",\"name\":\"Zahle, Frederik\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Anderson\",\"given\":\"Benjamin\",\"name\":\"Anderson, Benjamin\",\"orcid\":\"0000-0003-3619-9042\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Barter\",\"given\":\"Garrett\",\"name\":\"Barter, Garrett\",\"orcid\":\"0000-0001-7757-8853\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Abbas\",\"given\":\"Nikhar\",\"name\":\"Abbas, Nikhar\"},{\"affiliation\":\"Technical University of Denmark, Lyngby (Denmark)\",\"family\":\"Meng\",\"given\":\"Fanzhong\",\"name\":\"Meng, Fanzhong\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Bortolotti\",\"given\":\"Pietro\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"Technical University of Denmark, Lyngby (Denmark)\",\"family\":\"Skrzypinski\",\"given\":\"Witold\",\"name\":\"Skrzypinski, Witold\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Scott\",\"given\":\"George\",\"name\":\"Scott, George\",\"orcid\":\"0000-0002-7983-3050\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Feil\",\"given\":\"Roland\",\"name\":\"Feil, Roland\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Bredmose\",\"given\":\"Henrik\",\"name\":\"Bredmose, Henrik\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Dykes\",\"given\":\"Katherine\",\"name\":\"Dykes, Katherine\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Shields\",\"given\":\"Matthew\",\"name\":\"Shields, Matthew\",\"orcid\":\"0000-0002-0698-3816\"},{\"affiliation\":\"University of Maine\",\"family\":\"Allen\",\"given\":\"Christopher\",\"name\":\"Allen, Christopher\"},{\"affiliation\":\"University of Maine\",\"family\":\"Viselli\",\"given\":\"Anthony\",\"name\":\"Viselli, Anthony\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://api.crossref.org/works/10.2172/1603478\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1603478\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:37Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1603478\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+      "value": "Its title names Task 37; its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -46,7 +54,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"osti\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1603478\"}]"
     },
     {
       "key": "published_date",
@@ -74,15 +86,15 @@
     },
     {
       "key": "source_id",
-      "value": "1603478"
+      "value": "10.2172/1603478"
     },
     {
       "key": "source_key",
-      "value": "2026-08-21T12:08:11Z~m2"
+      "value": "2026-08-21T17:19:27Z~m2"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
@@ -90,11 +102,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1603478"
+      "value": "https://doi.org/10.2172/1603478"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1603478\",\"https://doi.org/10.2172/1603478\"]"
+      "value": "[\"https://doi.org/10.2172/1603478\",\"https://www.osti.gov/biblio/1603478\"]"
     },
     {
       "key": "withdrawn",

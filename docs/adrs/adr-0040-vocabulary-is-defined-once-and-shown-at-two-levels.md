@@ -13,7 +13,108 @@ tags: [vocabulary, classification, record-format, site, definitions]
 
 ## Status
 
-**Accepted.**
+> **Amended 2026-12-15 (HM-6, final review of #62): the gate covers every
+> term a harvest value is shown by.** `check_vocabulary()` checked the kinds,
+> the types and the access statuses only, so deleting `inclusion-basis`,
+> `ai-inferred`, `iea-task`, `origin` or `not-recorded` passed the suite. It
+> now also requires the term each value outside those registers is shown by
+> (`harvest.resource_types.harvest_terms`): the inclusion bases, each
+> extraction method's origin label, a value with no provenance, the read
+> states, and the fields a reader sees labelled (`iea_task`, `access_basis`,
+> `published_at`, `source_system`, `institution`).
+>
+> **Amended 2026-12-15 (#60): §6's "Harvested from" moves into "Technical
+> details", and each value says who stated it.** §6 kept the source badges and
+> report-an-issue links under "Harvested from", with a sentence explaining
+> that it meant where the description came from. A reader's question is about
+> one value, not the record: who said this, and where is it fixed? So every
+> value now carries its own origin note naming the system that stated it and
+> linking to where a correction sticks (ADR-0028 as amended), the record page
+> answers what the work is, why it is here and where it is, and the systems
+> harvested from sit with the other internals in a collapsed "Technical
+> details". "Published at" stands as §6 describes it, in "Where it is". The
+> origin labels ("derived", "AI-inferred", "curator", "not recorded") and
+> "origin" itself are defined in `vocabulary.yaml`, which no longer defines
+> "provenance": the API/pattern/model words it explained are no longer shown.
+>
+> **Amended 2026-12-15 (#56): IEA Wind's own listing type comes first.** §3's
+> evidence order put an IEA Wind type in the title first, because the title was
+> the only place an IEA Wind type appeared. It is not: iea-wind.org lists its
+> publications under Annual Reports, Recommended Practices, Technical Reports
+> and Topical Expert Meeting proceedings, and Task 43's publication table has a
+> "Publication Type" column. What IEA Wind calls a work where it lists it is
+> better evidence than a phrase in its title, so the order is now: (1) IEA
+> Wind's listing type, `api`, with the provenance naming the listing (§2's
+> `resource_type` provenance gains `listing` and `listed_as`); (2) the
+> registry's vocabulary; (3) the title regex, which refines a generic registry
+> type but never a specific one, as before; (4) Tier 3, for publications
+> without a DOI only, and for those a document's title and file name before
+> it; (5) the generic type. The listings' words are mapped onto the existing
+> vocabulary; none needed a new type. The vocabulary itself is still to be
+> signed off by the board (#1, #9). Fixtures `iea-20`, `iea-21`.
+>
+> **Amended 2026-12-15 (#57): one visible classification.** Kind is derived
+> from type, so showing both as separate facets and separate rows showed one
+> decision twice. The data keeps both fields — `resource_kind` the coarse CKAN
+> field, `resource_type` the specific one — but a reader sees one:
+>
+> - **§2, as amended:** one **Type** facet, grouped. Each kind is a heading
+>   checkbox with its types nested under it; checking the kind checks them
+>   all, and checking some leaves it mixed. A record matches when its kind or
+>   its type is checked, and a kind fully checked is written to the URL as
+>   `kind=` alone, so every `?kind=` link already published still works. The
+>   facet groups whatever types the records carry, so a type added to
+>   `vocabulary.yaml` needs no site change. Collapsed, it shows the kinds. A
+>   record shows one chip (the type) and one row, "Type: Journal article
+>   (Publication)"; a kind's generic type ("Dataset", "Report (unspecified)")
+>   stands alone. The facets are task, type, year, licence, source,
+>   institution and availability (they were ADR-0023 §3's, now superseded).
+> - **§3, as amended:** #57 leaves the order of evidence as #56 set it
+>   above, and it leaves
+>   "where the specific value implies a different parent, the derived parent
+>   wins": the kind a reader sees is always the type's declared parent, which
+>   is what lets the facet nest types under kinds without a type ever
+>   appearing under two. A type the site's vocabulary does not define (a
+>   record harvested against a newer one) is shown raw under its stored kind
+>   (fixture `r-15`).
+>
+> The About page's Definitions explain kind and type in one place, rendered
+> from this file.
+>
+> **Amended 2026-12-15 (#61): §6 named — "Published at", "Described by",
+> "Listed by"; "Source" leaves the UI.** §6 kept "Source" (the adapter that
+> read a record) beside "Published at", with a sentence saying the two
+> differ. Readers still read "Source" as where the work is (#2), and the
+> hosts were guessed from URLs in a component. Now:
+>
+> - **Published at is data.** `extras.published_at` lists each host that
+>   holds the work or a copy, `{host, label, url}`, derived at materialise
+>   time (§3) by `harvest/published.py` from what each system states: the
+>   landing page's first, a Task page that lists the work and doi.org never.
+>   Hosts are named by one register, `vocabulary.yaml` → `hosts`; a host it
+>   does not name is named by the publisher its DOI registry states, else by
+>   its hostname. No component guesses a host.
+> - **The words.** "Published at" (where the work is), "Described by" (the
+>   system whose description the record shows: `extras.source_system`) and
+>   "Listed by" (a page, community, organisation or search that names it as
+>   IEA Wind's, the claims of ADR-0043 §3) are defined in `vocabulary.yaml`.
+>   The `source` term is gone.
+> - **§2, as amended again:** the Source facet is now **Published at**
+>   (`host=`), counting a record under each of its hosts. The facets are
+>   task, type, year, licence, Published at, institution and availability.
+> - The record page's "Harvested from" section and source badges are gone;
+>   its "Published at" row, at the head of the "Where it is" section #60
+>   gave the page, says where the work is.
+>   "Read from" (`extras.source_systems`) is defined too. The About page's run
+>   table names each adapter under "System", and About opens with the five steps
+>   (find, describe, decide, classify, show) that `docs/architecture.md` §2.1
+>   draws against the code.
+>
+> `extras.source_system`, `source_id` and `source_key` stay: one system's
+> account of the record, which a CKAN harvester can fetch again. Fixture
+> `x-61`.
+
+**Accepted 2026-09-08.**
 
 ## Context
 
@@ -83,7 +184,9 @@ The tooltip on a chip and the paragraph on the About page are now *the same
 sentence from the same file*. They used to be two hardcoded copies, which is
 exactly how a chip and the page explaining it drift apart. `check_vocabulary()`
 fails the test suite if the code can produce a value the register does not
-define: **a term that cannot be defined has no business on a chip.**
+define, a kind, a type, an access status, or a value shown by a term
+(`harvest_terms()`, as amended): **a term that cannot be defined has no
+business on a chip.**
 
 Where a definition is quoted, it is quoted:
 
@@ -102,7 +205,7 @@ existing facet. A new **derived** extra, `resource_type`, carries the specific
 value — `journal-article`, `recommended-practice`, `research-software`,
 `presentation`. Twenty-five values, each with a declared parent kind.
 
-Both are filterable, as separate Pagefind facets, because "show me the reports"
+Both are filterable, as separate facets, because "show me the reports"
 and "show me the Recommended Practices" are both things a reader asks. On a
 record page the pair renders together — **Report › IEA Wind Recommended
 Practice** — so a reader can widen from the specific value to its parent in one
@@ -123,7 +226,9 @@ already work exactly this way. **Deleting `data/records/` and running
 and no new events — which is the only reason this could be applied to a corpus
 whose sources have not changed.
 
-Order of evidence, most specific first:
+Order of evidence, most specific first (*amended by #56: IEA Wind's own
+listing type now comes before all of these, and the title regex after the
+registry's vocabulary; see Status*):
 
 1. **An IEA Wind publication type in the title.** No upstream vocabulary can
    express one; they are IEA Wind's own types and the title is the only place

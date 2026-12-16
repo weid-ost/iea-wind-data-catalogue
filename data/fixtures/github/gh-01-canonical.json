@@ -2,13 +2,13 @@
   "fixture_id": "gh-01-canonical",
   "fixture_kind": "source_namespace",
   "case": "Active repo in a task org: description, BSD-3-Clause licence, tagged release",
-  "note": "Captured live 2026-08-31. resource_kind is software; the source key is the default-branch head SHA, the latest release tag and a hash of description, topics and licence — nothing that churns.",
+  "note": "Captured live 2026-08-31. resource_kind is software; the source key is the latest release tag, the README blob SHA and a hash of description, topics, licence, name and archived flag — what the record shows, and nothing that churns (ADR-0026 as amended, #30).",
   "raw": "raw/gh-01-canonical.json",
   "identity_key": "github|IEA-Task-43/digital_wra_data_standard",
   "expected_slug": "github-iea-task-43-digital_wra_data_standard",
   "source_system": "github",
   "source_id": "IEA-Task-43/digital_wra_data_standard",
-  "source_key": "14841ca8e8799149177e5591a8ee71ee649bb783:v1.4.0-2025.06:1841dd919bada8bd~m2",
+  "source_key": "v1.4.0-2025.06:94775e0ebc365326673d90a01ac16aa522b8b648:4837be8f5e1dbcbc~m5",
   "expected_included": true,
   "source": {
     "title": "IEA-Task-43/digital_wra_data_standard",
@@ -24,7 +24,6 @@
     "license_raw": "BSD-3-Clause",
     "license_id": "bsd-3-clause",
     "resource_kind": "software",
-    "access_status": "open",
     "keywords": [],
     "resources": [
       {
@@ -39,16 +38,14 @@
       }
     ],
     "related_identifiers": [],
-    "iea_task": [
-      "task-43"
-    ],
+    "iea_task": [],
     "withdrawn": false,
     "extra": {
       "github_repo_id": 225719306,
       "github_full_name": "IEA-Task-43/digital_wra_data_standard",
       "github_owner": "IEA-Task-43",
       "github_default_branch": "master",
-      "github_head_sha": "14841ca8e8799149177e5591a8ee71ee649bb783",
+      "github_readme_sha": "94775e0ebc365326673d90a01ac16aa522b8b648",
       "github_archived": false,
       "github_fork": false,
       "github_size_kb": 5486,
@@ -56,9 +53,6 @@
     }
   },
   "provenance": {
-    "iea_task": {
-      "extraction_method": "pattern"
-    },
     "license_id": {
       "extraction_method": "pattern"
     },

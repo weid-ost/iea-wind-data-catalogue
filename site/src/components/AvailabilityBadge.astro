@@ -9,6 +9,10 @@
  * badge is a filter link to the catalogue's availability facet (item 14b): the
  * six access statuses collapse to the four facet values the shared contract
  * names (open · restricted · embargoed · unknown).
+ *
+ * `basis` is the record's one-sentence reason for its status
+ * (`extras.access_basis`, #55): who stated it, or what the catalogue derived it
+ * from. The tooltip gives it after the status's definition.
  */
 import Badge from './Badge.astro';
 import { ACCESS_LABELS, formatDate } from '../lib/record';
@@ -18,8 +22,9 @@ import { availabilityTip } from '../lib/tooltips';
 interface Props {
   status?: string;
   embargoDate?: string;
+  basis?: string;
 }
-const { status, embargoDate } = Astro.props;
+const { status, embargoDate, basis } = Astro.props;
 const known = status && ACCESS_LABELS[status] ? status : 'unknown';
 
 const TONE: Record<string, 'api' | 'restricted' | 'embargoed'> = {
@@ -54,7 +59,7 @@ const FACET: Record<string, 'open' | 'restricted' | 'embargoed' | 'unknown'> = {
   tone={TONE[known]}
   icon={ICON[known]}
   href={filterHref('availability', FACET[known])}
-  tip={availabilityTip(known)}
+  tip={availabilityTip(known, basis)}
 >
   {ACCESS_LABELS[known]}{
     known === 'embargoed' && embargoDate ? ` until ${formatDate(embargoDate)}` : ''

@@ -13,6 +13,84 @@ tags: [scope, inclusion, provenance, harvest]
 
 ## Status
 
+> **Amended 2026-12-15 (#17, #39): a citation places a work only when the
+> other end is attributed.** §3 had a record `cites` when it cites "an
+> identity the catalogue holds", and the catalogue holds what it does not
+> list. So two records nothing attributes could each be listed because the
+> other cites it. The live harvest of 15 December listed 32 such records,
+> most of them a repository found only by `topic:wind-energy` paired with its
+> own Zenodo deposit or paper, which the describe step fetched from its README
+> badge (`kwwaleszczynski-del/res-asset-kpi` with `zenodo.23742958`, among
+> them): the generic route that this ADR keeps out of the listings was letting
+> them in by the back door. The owner's words are "cited by work which is in
+> the catalogue, or cite things which are in the catalogue", and a record is
+> in the catalogue by an attribution. So a citation edge counts only where its
+> other end has a `direct` claim (`harvest.inclusion.placing_edges`), decided
+> first and alone, one citation away, never by a chain. A record's claims show
+> the same edges. On the committed corpus 2 records left the listings (that
+> pair) and 14 direct records lost a citation claim to a record nothing
+> attributes.
+
+> **Amended 2026-12-15 (#66): a description that says where the work was done
+> is a claim, and the completed Tasks are known.** §3 as amended by #59 read a
+> Task only from a work's title, keywords and publisher, because a description
+> names the Tasks whose results a work uses as often as the Task it came from.
+> That left works whose description alone says so ("developed in the context of
+> the IEA TCP Wind Task 53") with no Task. A description now counts where the
+> words right before the Task's name say the work was done in or for it ("a
+> contribution to", "as part of", "within", "in the framework of", "carried out
+> in" and close variants); a bare mention ("uses the IEA Wind Task 37 reference
+> turbine") still does not. The matcher reads Roman numerals ("Task XXIII"), and
+> `groups.yaml` holds every completed Task iea-wind.org lists, so a claim for
+> Task 14, 18, 23 or 24 is no longer dropped as unknown. On 15 December 2026, 57
+> of 371 listed records have no Task, against 63 before. See §3.
+
+> **Amended 2026-12-15 (#60, #10): the claims are shown, linked, under each
+> Task, and every route is named in the reader's words.** §3's claims reached
+> the page as one sentence and one "Check it" link. The record page's "Why
+> it's here" now shows one chip per Task, each followed by the claims that
+> support it as links to where each was made, worded so as not to repeat the
+> chip beside them (OpenOA: "In its Zenodo community ↗", "On its publications
+> page ↗"; the record keeps the full label, "In the Task 43 Zenodo
+> community"), then the other grounds. The routes that do not count are not a
+> reason the work is here, so they stand in Technical details (since
+> 2026-12-16, ADR-0028 as amended: they are not on the record page, whose
+> "Catalogue entry" names the routes that count, and the Not included page
+> names every route that found an unlisted record). A claim no
+> longer names a route by its code or query string ("Found by the DataCite
+> search creators.affiliation.name:…"): `sources.yaml` gives each query and
+> retired route a `route_labels` entry ("Its DataCite record names IEA
+> Wind"), a test holds every query to having one, and the iea-wind.org
+> library, Zenodo keyword and describe routes have labels of their own. A citation of a record with no DOI names it ("Cited by
+> the GitHub repository o/r").
+>
+> **Amended 2026-12-15 (#53): `describe:doi` is a generic route, and a README
+> badge is a citation.** The describe step asks each DOI's authority about every
+> DOI the catalogue holds and records `describe:doi`, which `sources.yaml`
+> declares generic (the list is a union across sources): being asked about says
+> nothing about why a work is IEA Wind's. A GitHub repository's record now
+> `Cites` the DOI its README badge names instead of taking it as its own
+> identity, so the deposit is in scope by the citation limb (§2) when the
+> repository is, and is otherwise kept but not listed.
+>
+> **Amended 2026-12-15 (#59): the grounds are recorded as claims, and a Task
+> named in the work's own metadata is one.** §3 recorded the grounds as one
+> sentence that named routes by their codes ("Found through
+> community:iea_wind_task_43, which is an IEA Wind attribution") and named no
+> Task's evidence at all, so OpenOA's Task 43 chip could not say why it was there
+> (#10). Each record now carries a `claims` extra: one entry per route, per Task
+> its own title, keywords or publisher names, per annotation and per citation,
+> each with a label in the reader's words, a link to check it, the Task it
+> supports and its provenance (`api` stated, `pattern` matched, `curator`).
+> `inclusion_evidence` is rendered from the claims that count towards the basis,
+> `inclusion_basis` keeps its meaning, and `iea_task` is the Tasks the claims
+> support, so every Task on a record has evidence. The Task-name matching that
+> DataCite, Crossref and OSTI each did their own way, and that a reconciler
+> pass promoted into the log, is one matcher run at materialise time for every
+> source. On 15 December 2026 it gave 10 listed records a Task their own
+> metadata named, and listed an eleventh for the Task 47 its subjects name; 60
+> of 360 listed records have no Task, against 70 of 359. See §3.
+
 > **Amended 2026-12-15 (#28): a route can be retired, per source, and a query
 > route must be a filter.** Reading every listing to its end showed that three
 > query routes were not filters. OSTI's `"IEA Wind"` and `"IEA Wind Task"` were
@@ -115,17 +193,37 @@ ranking, is retired rather than kept.
 | `inclusion_basis` | Meaning |
 |---|---|
 | `direct` | an attributing discovery route, or an IEA Wind Task attribution |
-| `cites` | it cites an identity the catalogue holds |
-| `cited-by` | an identity the catalogue holds cites it |
+| `cites` | it cites an identity the catalogue holds directly (amended, see Status) |
+| `cited-by` | an identity the catalogue holds directly cites it |
 | `unassessed` | no route was ever recorded, so nothing is established either way. **Must be zero**; see §5 |
 | `none` | out of scope |
 
 …and `inclusion_evidence`, one sentence naming the *specific* grounds
-("Found through community:iea_wind_task_43, which is an IEA Wind attribution",
-"Cites 10.5281/zenodo.…, which the catalogue holds"). That is the "record which
-of those is the case" half of the request, and it is rendered on the record page
+("In the Task 43 Zenodo community; on the Task 43 publications page", "Cites
+10.5281/zenodo.…, which the catalogue holds"). That is the "record which of
+those is the case" half of the request, and it is rendered on the record page
 for every record, not only the excluded ones. **A catalogue that can say why it
 holds something is a different proposition from one that cannot.**
+
+**The grounds are claims (amended, #59).** The sentence is rendered from a
+third extra, `claims`, which `harvest/claims.py` derives at materialise time
+from what the log already holds. Each claim is `{label, url, task?, provenance,
+basis}`: a label in the reader's words ("In the Task 43 Zenodo community", "Its
+keywords name Task 43"), a link a reader can open (the community, the Task page,
+the record at its registry), the Task it supports, how it is known (`api` when a
+source stated it, `pattern` when the catalogue matched it in the work's own
+metadata, `curator`), and the limb it counts towards (`none` for a generic or
+retired route). There is one claim per route, judged per source; one per Task
+the work's own title, keywords or publisher names, whichever source described
+it, read by one matcher and checked against `groups.yaml`; one for a Task a
+source stated with no route to explain it; one per annotation that adds a Task;
+and one per citation. `direct` now reads "an attributing route, or a claim for
+an IEA Wind Task". `iea_task` and the groups are the Tasks with a claim, so a
+Task chip can always show its evidence. A Task named in a description is a
+claim only where the description says the work was done in or for it ("a
+contribution to", "as part of", "within", "in the framework of" IEA Wind Task
+N, amended by #66): descriptions name the Tasks whose results a work uses as
+often as the Task it came from, so a bare mention is not one.
 
 Citation edges come from Crossref reference lists — `reference` is now in
 `SELECT_FIELDS`, having been deliberately excluded as bulky and useless right up

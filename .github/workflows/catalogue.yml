@@ -93,7 +93,13 @@ jobs:
     # inputs context is empty and the whole clause is false, so the heartbeat
     # path is untouched.
     if: github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.skip_harvest == true)
-    timeout-minutes: 30
+    # The hosts' request-time budgets (sources.yaml -> hosts) add up to 30
+    # minutes; pacing and 429 waits add about 7 more on a bad day, and the run's
+    # deadline (harvest.http.MAX_SECONDS_PER_RUN, 40 minutes) stops all asking
+    # before that can run on. The 10 left cover setup, materialise, the gate and
+    # the commit. A cold read measured 13 minutes from a laptop on 2026-12-15.
+    # tests/test_http.py holds the deadline to this number.
+    timeout-minutes: 50
     permissions:
       contents: write # the heartbeat commit, and only here
       # Workload Identity Federation to Claude's API (ADR-0030 as amended): the
@@ -191,9 +197,16 @@ jobs:
         # were, and only data/state/ and data/cache/ are committed: the run's
         # state and the paid-for extraction cache, which is keyed by content
         # and holds no record. Upstream still has what was put back, so the
-        # next run finds the same changes and writes them. Anything that is
-        # added to data/state/ and assumes the events were kept (a stored
-        # conditional-GET cache, #29) has to be put back here too.
+        # next run finds the same changes and writes them.
+        #
+        # The fetch state (data/state/fetch-state.json, #29) goes back with
+        # them. Its validators stand for pages whose changes are in the events,
+        # so beside events that were put back they would answer 304 for changes
+        # the log no longer holds, and the next run would never write them. It
+        # also names the event log it was saved beside, and is ignored beside
+        # any other, so a mistake here costs a full read, not a record. Anything
+        # else added to data/state/ that assumes the events were kept has to be
+        # put back here too.
         if: always()
         env:
           HARVEST_OUTCOME: ${{ steps.harvest.outcome }}
@@ -204,9 +217,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if [ "${HARVEST_OUTCOME}" != "success" ]; then
-            echo "::warning::the Harvest step ended '${HARVEST_OUTCOME}', so its events and records are not committed (#48)"
+            echo "::warning::the Harvest step ended '${HARVEST_OUTCOME}', so its events, records and fetch state are not committed (#48, #29)"
             git checkout HEAD -- data/events data/records
             git clean -fdq -- data/events data/records
+            # Not in HEAD before the first successful run: then remove it.
+            git checkout HEAD -- data/state/fetch-state.json 2>/dev/null || rm -f data/state/fetch-state.json
           fi
 
           # Everything the harvest touches lives under data/, so one path
@@ -219,7 +234,7 @@ jobs:
 
           stamp="$(date -u +'%Y-%m-%dT%H:%MZ')"
           if [ "${HARVEST_OUTCOME}" != "success" ]; then
-            git commit --allow-empty -m "chore(harvest): heartbeat ${stamp} (harvest ${HARVEST_OUTCOME}; events and records not committed)"
+            git commit --allow-empty -m "chore(harvest): heartbeat ${stamp} (harvest ${HARVEST_OUTCOME}; events, records and fetch state not committed)"
           elif git diff --cached --quiet; then
             # Belt and braces: if the harvest died before RunReport.write could
             # produce a diff, still make a commit, because a run that produces
@@ -337,7 +352,7 @@ jobs:
             exit 1
           fi
 
-      - name: Build (astro build, then Pagefind over dist/)
+      - name: Build (astro build, then the render gates over dist/)
         if: steps.detect.outputs.present == 'true'
         working-directory: site
         # A malformed record fails this build — the Zod collection schema is the
@@ -349,8 +364,8 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site/dist
-          # Pagefind and Astro both emit dot-prefixed assets in some
-          # configurations; excluding hidden files silently breaks search.
+          # Kept in case the build emits a dot-prefixed asset: excluding hidden
+          # files would drop it silently.
           include-hidden-files: true
 
   # ---------------------------------------------------------------------------

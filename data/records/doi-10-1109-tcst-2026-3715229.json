@@ -1,12 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
       "key": "authors",
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"name\":\"Frederik, Joeri A.\",\"orcid\":\"0000-0002-4455-2777\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:06Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/3484706\"}]"
     },
     {
       "key": "container",
@@ -34,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:\"IEA Wind\", which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Its OSTI full text mentions IEA Wind, which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",
@@ -46,7 +54,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/3484706\"}]"
     },
     {
       "key": "published_date",

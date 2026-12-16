@@ -12,120 +12,13 @@
     "doi-10-11583-dtu-6000007",
     "doi-10-5281-zenodo-6000006"
   ],
-  "record": {
-    "extras": [
-      {
-        "key": "access_status",
-        "value": "open"
-      },
-      {
-        "key": "authors",
-        "value": "[{\"name\":\"Nowak, Piotr\"},{\"name\":\"Andersson, Karin\"}]"
-      },
-      {
-        "key": "doi",
-        "value": "10.11583/dtu.6000007"
-      },
-      {
-        "key": "first_seen",
-        "value": "2026-08-24T03:12:00Z"
-      },
-      {
-        "key": "identity_key",
-        "value": "10.11583/dtu.6000007"
-      },
-      {
-        "key": "identity_kind",
-        "value": "doi"
-      },
-      {
-        "key": "inclusion_basis",
-        "value": "direct"
-      },
-      {
-        "key": "inclusion_evidence",
-        "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
-      },
-      {
-        "key": "last_seen",
-        "value": "2026-08-24T03:12:00Z"
-      },
-      {
-        "key": "license_mapped",
-        "value": "true"
-      },
-      {
-        "key": "license_raw",
-        "value": "CC-BY-4.0"
-      },
-      {
-        "key": "lifecycle_state",
-        "value": "active"
-      },
-      {
-        "key": "provenance",
-        "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
-      },
-      {
-        "key": "published_date",
-        "value": "2024-09-02"
-      },
-      {
-        "key": "publisher",
-        "value": "Technical University of Denmark"
-      },
-      {
-        "key": "resource_kind",
-        "value": "publication"
-      },
-      {
-        "key": "resource_type",
-        "value": "publication"
-      },
-      {
-        "key": "source_id",
-        "value": "10.11583/dtu.6000007"
-      },
-      {
-        "key": "source_key",
-        "value": "2026-07-04T11:00:00Z"
-      },
-      {
-        "key": "source_system",
-        "value": "datacite"
-      },
-      {
-        "key": "source_systems",
-        "value": "[\"datacite\"]"
-      },
-      {
-        "key": "source_url",
-        "value": "https://doi.org/10.11583/dtu.6000007"
-      },
-      {
-        "key": "source_urls",
-        "value": "[\"https://doi.org/10.11583/dtu.6000007\"]"
-      },
-      {
-        "key": "withdrawn",
-        "value": "false"
-      }
-    ],
-    "groups": [],
-    "license_id": "cc-by",
-    "name": "doi-10-11583-dtu-6000007",
-    "notes": "",
-    "owner_org": "dtu",
-    "private": false,
-    "resources": [],
-    "state": "active",
-    "tags": [],
-    "title": "Probabilistic wake-loss estimation for large offshore arrays",
-    "url": "https://doi.org/10.11583/dtu.6000007"
-  },
   "expected_records": {
     "doi-10-11583-dtu-6000007": {
       "extras": [
+        {
+          "key": "access_basis",
+          "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+        },
         {
           "key": "access_status",
           "value": "open"
@@ -133,6 +26,10 @@
         {
           "key": "authors",
           "value": "[{\"name\":\"Nowak, Piotr\"},{\"name\":\"Andersson, Karin\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:12:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.11583/dtu.6000007\"}]"
         },
         {
           "key": "doi",
@@ -156,7 +53,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "Its DataCite record mentions “IEA Wind Task”."
         },
         {
           "key": "last_seen",
@@ -176,7 +73,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
         },
         {
           "key": "published_date",
@@ -238,12 +135,20 @@
     "doi-10-5281-zenodo-6000006": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Stated by Zenodo, the repository that holds the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
         {
           "key": "authors",
           "value": "[{\"name\":\"Nowak, Piotr\"},{\"name\":\"Andersson, Karin\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:11:07Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
         },
         {
           "key": "doi",
@@ -262,12 +167,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-43\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community."
         },
         {
           "key": "last_seen",
@@ -287,7 +196,11 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/6000006\"}]"
         },
         {
           "key": "published_date",
@@ -334,7 +247,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-43"
+        }
+      ],
       "license_id": "cc-by",
       "name": "doi-10-5281-zenodo-6000006",
       "notes": "",
@@ -366,12 +283,20 @@
     "doi-10-11583-dtu-6000007": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
         {
           "key": "authors",
           "value": "[{\"name\":\"Nowak, Piotr\"},{\"name\":\"Andersson, Karin\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:12:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.11583/dtu.6000007\"}]"
         },
         {
           "key": "doi",
@@ -395,7 +320,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+          "value": "Its DataCite record mentions “IEA Wind Task”."
         },
         {
           "key": "last_seen",
@@ -415,7 +340,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
         },
         {
           "key": "published_date",
@@ -477,12 +402,20 @@
     "doi-10-5281-zenodo-6000006": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "Stated by Zenodo, the repository that holds the work."
+        },
+        {
           "key": "access_status",
           "value": "open"
         },
         {
           "key": "authors",
           "value": "[{\"name\":\"Nowak, Piotr\"},{\"name\":\"Andersson, Karin\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:11:07Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
         },
         {
           "key": "doi",
@@ -501,12 +434,16 @@
           "value": "doi"
         },
         {
+          "key": "iea_task",
+          "value": "[\"task-43\"]"
+        },
+        {
           "key": "inclusion_basis",
           "value": "direct"
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through community:iea_wind_task_43, which is an IEA Wind attribution."
+          "value": "In the Task 43 Zenodo community."
         },
         {
           "key": "last_seen",
@@ -526,7 +463,11 @@
         },
         {
           "key": "provenance",
-          "value": "{\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/6000006\"}]"
         },
         {
           "key": "published_date",
@@ -573,7 +514,11 @@
           "value": "false"
         }
       ],
-      "groups": [],
+      "groups": [
+        {
+          "name": "task-43"
+        }
+      ],
       "license_id": "cc-by",
       "name": "doi-10-5281-zenodo-6000006",
       "notes": "",

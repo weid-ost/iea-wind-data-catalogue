@@ -13,8 +13,13 @@
  *    restores it.
  *  - **Described, not just titled.** The custom element wires the trigger's
  *    `aria-describedby` to the bubble, whose text stays in the accessibility
- *    tree (hidden with opacity, never `display:none`) so a screen reader hears
- *    the description when the chip is focused.
+ *    tree (closed, it is visually hidden as `.visually-hidden` hides text,
+ *    never `display:none`) so a screen reader hears the description when the
+ *    chip is focused.
+ *  - **Inside the viewport.** A closed bubble takes no room, so it never makes
+ *    the page scroll sideways (WCAG 1.4.10); an open one is never wider than
+ *    the viewport, and the custom element slides it left, as far as it must
+ *    and no further, when it would run past the right edge (ux-01).
  *
  * The bubble is the one place the single popover shadow token is allowed.
  */
@@ -37,9 +42,9 @@ const uid = `tt-${(globalThis as any).__ttSeq = ((globalThis as any).__ttSeq ?? 
 {tip ? (
   <catalogue-tooltip class:list={['tooltip', className]} data-tip-id={uid}>
     <slot />
-    <span class="tooltip__bubble" role="tooltip" id={uid} data-pagefind-ignore>
+    <span class="tooltip__bubble" role="tooltip" id={uid}>
       <span class="tooltip__title">{tip.title}</span>
-      <span class="tooltip__body">{tip.body}</span>
+      {tip.body && <span class="tooltip__body">{tip.body}</span>}
     </span>
   </catalogue-tooltip>
 ) : (
@@ -58,6 +63,21 @@ const uid = `tt-${(globalThis as any).__ttSeq = ((globalThis as any).__ttSeq ?? 
       if (bubble && trigger && !trigger.getAttribute('aria-describedby')) {
         trigger.setAttribute('aria-describedby', bubble.id);
       }
+      // Open, the bubble stands over its trigger, left-aligned; where that runs
+      // past the viewport's right edge it slides left until it fits, keeping
+      // the same inset from the edge that its max-width leaves.
+      const place = () => {
+        if (!(bubble instanceof HTMLElement)) return;
+        bubble.style.setProperty('--tooltip-shift', '0');
+        const rect = bubble.getBoundingClientRect();
+        const inset = parseFloat(getComputedStyle(bubble).getPropertyValue('--tooltip-inset')) *
+          parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const viewport = document.documentElement.clientWidth;
+        const shift = Math.max(Math.min(0, viewport - inset - rect.right), inset - rect.left);
+        if (shift < 0) bubble.style.setProperty('--tooltip-shift', `${shift}px`);
+      };
+      this.addEventListener('mouseenter', place);
+      this.addEventListener('focusin', place);
       this.addEventListener('keydown', (event) => {
         if ((event as KeyboardEvent).key === 'Escape') this.setAttribute('data-dismissed', '');
       });
@@ -80,35 +100,53 @@ const uid = `tt-${(globalThis as any).__ttSeq = ((globalThis as any).__ttSeq ?? 
     vertical-align: middle;
   }
 
+  /* Closed, the bubble is visually hidden the way `.visually-hidden` hides
+     text: it keeps its text in the accessibility tree for aria-describedby,
+     takes no room, and so never widens the page, wherever its trigger sits
+     (ux-01). pointer-events off, so a closed bubble never blocks a chip. */
   .tooltip__bubble {
+    --tooltip-inset: var(--space-4);
     position: absolute;
     bottom: calc(100% + var(--space-2));
-    left: 0;
+    left: var(--tooltip-shift, 0);
     z-index: 20;
     display: block;
+    width: var(--border-width-hairline);
+    height: var(--border-width-hairline);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Open: never wider than the viewport, less an inset each side. */
+  .tooltip:hover .tooltip__bubble,
+  .tooltip:focus-within .tooltip__bubble {
     width: max-content;
-    max-width: var(--font-measure-prose);
+    max-width: min(var(--font-measure-prose), calc(100vw - 2 * var(--tooltip-inset)));
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
     padding: var(--space-2) var(--space-3);
     border: var(--border-width-hairline) solid var(--border-strong);
     border-radius: var(--radius-sm);
     background: var(--surface-raised);
     box-shadow: var(--shadow-overlay);
-    /* Hidden with opacity, not visibility/display, so the description stays in
-       the accessibility tree for aria-describedby. pointer-events off when
-       hidden so an invisible bubble never blocks the chips beneath it. */
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--duration-fast) var(--easing-standard);
-  }
-
-  .tooltip:hover .tooltip__bubble,
-  .tooltip:focus-within .tooltip__bubble {
     opacity: 1;
     pointer-events: auto;
+    transition: opacity var(--duration-fast) var(--easing-standard);
   }
 
   /* Escape wins over hover/focus: same specificity, so it must come last. */
   .tooltip[data-dismissed] .tooltip__bubble {
+    width: var(--border-width-hairline);
+    height: var(--border-width-hairline);
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
     opacity: 0;
     pointer-events: none;
   }

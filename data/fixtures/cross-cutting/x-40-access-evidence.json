@@ -1,0 +1,1284 @@
+{
+  "fixture_id": "x-40-access-evidence",
+  "fixture_kind": "record",
+  "case": "INVENTED — one record per rung of the access evidence (#55): stated by the repository, stated by the DOI registry (in words, and as a COAR URI), derived from an open licence (DataCite, Crossref from publication, GitHub), set by a curator where no source says anything, and not stated (a licence that is not open, a Crossref licence that starts a year late, a public GitHub repository with no licence)",
+  "raw": "raw/x-40-access-evidence.json",
+  "identity_keys": [
+    "10.5072/zenodo.4000401",
+    "10.5072/tib.4000402",
+    "10.5072/repo.4000403",
+    "10.5072/repo.4000404",
+    "10.5072/repo.4000405",
+    "10.5072/wes.4000406",
+    "10.5072/journal.4000407",
+    "10.5072/journal.4000408",
+    "github|IEA-Task-43/wra-converter",
+    "github|IEA-Task-43/campaign-notebooks"
+  ],
+  "expected_record_names": [
+    "doi-10-5072-journal-4000407",
+    "doi-10-5072-journal-4000408",
+    "doi-10-5072-repo-4000403",
+    "doi-10-5072-repo-4000404",
+    "doi-10-5072-repo-4000405",
+    "doi-10-5072-tib-4000402",
+    "doi-10-5072-wes-4000406",
+    "doi-10-5072-zenodo-4000401",
+    "github-iea-task-43-campaign-notebooks",
+    "github-iea-task-43-wra-converter"
+  ],
+  "expected_records": {
+    "doi-10-5072-journal-4000407": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 46\",\"provenance\":\"pattern\",\"task\":\"task-46\",\"url\":\"https://api.crossref.org/works/10.5072/journal.4000407\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-01T06:07:00Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5072/journal.4000407\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/journal.4000407"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T06:07:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/journal.4000407"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-46\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its title names Task 46; its Crossref title names IEA Wind."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T06:07:00Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Example Publisher"
+        },
+        {
+          "key": "resource_kind",
+          "value": "publication"
+        },
+        {
+          "key": "resource_type",
+          "value": "journal-article"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/journal.4000407"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-09-02T00:00:00Z~m3"
+        },
+        {
+          "key": "source_system",
+          "value": "crossref"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"crossref\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.5072/journal.4000407"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.5072/journal.4000407\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-46"
+        }
+      ],
+      "license_id": "cc-by",
+      "name": "doi-10-5072-journal-4000407",
+      "notes": "",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "Blade erosion in IEA Wind Task 46: a review",
+      "url": "https://doi.org/10.5072/journal.4000407"
+    },
+    "doi-10-5072-journal-4000408": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Set by a curator of this catalogue, as no repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "registration-required"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 25\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://api.crossref.org/works/10.5072/journal.4000408\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-01T06:08:00Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5072/journal.4000408\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/journal.4000408"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T06:08:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/journal.4000408"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-25\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its title names Task 25; its Crossref title names IEA Wind."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T06:08:00Z"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"curator\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Example Society"
+        },
+        {
+          "key": "resource_kind",
+          "value": "publication"
+        },
+        {
+          "key": "resource_type",
+          "value": "journal-article"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/journal.4000408"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-09-03T00:00:00Z~m3"
+        },
+        {
+          "key": "source_system",
+          "value": "crossref"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"crossref\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.5072/journal.4000408"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.5072/journal.4000408\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-25"
+        }
+      ],
+      "license_id": "notspecified",
+      "name": "doi-10-5072-journal-4000408",
+      "notes": "",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA Wind Task 25 grid integration recommendations",
+      "url": "https://doi.org/10.5072/journal.4000408"
+    },
+    "doi-10-5072-repo-4000403": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Stated by DataCite, the DOI registry: its record for this DOI gives the access as “http://purl.org/coar/access_right/c_abf2”."
+        },
+        {
+          "key": "access_status",
+          "value": "open"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000403\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-01T06:03:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000403\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/repo.4000403"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T06:03:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/repo.4000403"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-52\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its title names Task 52; its DataCite record mentions “IEA Wind Task”."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T06:03:00Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "cc-by-nc-nd-4.0"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Example University Repository"
+        },
+        {
+          "key": "resource_kind",
+          "value": "dataset"
+        },
+        {
+          "key": "resource_type",
+          "value": "dataset"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/repo.4000403"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-10-15T08:00:00Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.5072/repo.4000403"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.5072/repo.4000403\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-52"
+        }
+      ],
+      "license_id": "cc-nc-nd",
+      "name": "doi-10-5072-repo-4000403",
+      "notes": "",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA Wind Task 52 lidar scan geometry, thesis data",
+      "url": "https://doi.org/10.5072/repo.4000403"
+    },
+    "doi-10-5072-repo-4000404": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+        },
+        {
+          "key": "access_status",
+          "value": "open"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000404\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-01T06:04:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000404\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/repo.4000404"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T06:04:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/repo.4000404"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-37\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its title names Task 37; its DataCite record mentions “IEA Wind Task”."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T06:04:00Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "cc-by-4.0"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Example University Repository"
+        },
+        {
+          "key": "resource_kind",
+          "value": "dataset"
+        },
+        {
+          "key": "resource_type",
+          "value": "dataset"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/repo.4000404"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-10-16T08:00:00Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.5072/repo.4000404"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.5072/repo.4000404\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-37"
+        }
+      ],
+      "license_id": "cc-by",
+      "name": "doi-10-5072-repo-4000404",
+      "notes": "",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA Wind Task 37 reference turbine ontology",
+      "url": "https://doi.org/10.5072/repo.4000404"
+    },
+    "doi-10-5072-repo-4000405": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000405\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-01T06:05:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/repo.4000405\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/repo.4000405"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T06:05:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/repo.4000405"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-36\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its title names Task 36; its DataCite record mentions “IEA Wind Task”."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T06:05:00Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "cc-by-nc-nd-4.0"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Example University Repository"
+        },
+        {
+          "key": "resource_kind",
+          "value": "dataset"
+        },
+        {
+          "key": "resource_type",
+          "value": "dataset"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/repo.4000405"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-10-17T08:00:00Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.5072/repo.4000405"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.5072/repo.4000405\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-36"
+        }
+      ],
+      "license_id": "cc-nc-nd",
+      "name": "doi-10-5072-repo-4000405",
+      "notes": "",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA Wind Task 36 forecast trial, verification set",
+      "url": "https://doi.org/10.5072/repo.4000405"
+    },
+    "doi-10-5072-tib-4000402": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Stated by DataCite, the DOI registry: its record for this DOI gives the access as “Open Access”."
+        },
+        {
+          "key": "access_status",
+          "value": "open"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 54\",\"provenance\":\"pattern\",\"task\":\"task-54\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/tib.4000402\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-01T06:02:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/tib.4000402\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/tib.4000402"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T06:02:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/tib.4000402"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-54\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its title names Task 54; its DataCite record mentions “IEA Wind Task”."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T06:02:00Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "false"
+        },
+        {
+          "key": "license_raw",
+          "value": "Open Access"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Technische Informationsbibliothek (TIB)"
+        },
+        {
+          "key": "resource_kind",
+          "value": "report"
+        },
+        {
+          "key": "resource_type",
+          "value": "report"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/tib.4000402"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-11-02T08:00:00Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.5072/tib.4000402"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.5072/tib.4000402\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-54"
+        }
+      ],
+      "license_id": "notspecified",
+      "name": "doi-10-5072-tib-4000402",
+      "notes": "",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "Icing losses at Nordic wind farms: IEA Wind Task 54 report",
+      "url": "https://doi.org/10.5072/tib.4000402"
+    },
+    "doi-10-5072-wes-4000406": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+        },
+        {
+          "key": "access_status",
+          "value": "open"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 44\",\"provenance\":\"pattern\",\"task\":\"task-44\",\"url\":\"https://api.crossref.org/works/10.5072/wes.4000406\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-01T06:06:00Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5072/wes.4000406\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/wes.4000406"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T06:06:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/wes.4000406"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-44\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its title names Task 44; its Crossref title names IEA Wind."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T06:06:00Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Copernicus GmbH"
+        },
+        {
+          "key": "resource_kind",
+          "value": "publication"
+        },
+        {
+          "key": "resource_type",
+          "value": "journal-article"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/wes.4000406"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-09-01T00:00:00Z~m3"
+        },
+        {
+          "key": "source_system",
+          "value": "crossref"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"crossref\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.5072/wes.4000406"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.5072/wes.4000406\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-44"
+        }
+      ],
+      "license_id": "cc-by",
+      "name": "doi-10-5072-wes-4000406",
+      "notes": "",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "Wake steering in IEA Wind Task 44: a field campaign",
+      "url": "https://doi.org/10.5072/wes.4000406"
+    },
+    "doi-10-5072-zenodo-4000401": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Stated by Zenodo, the repository that holds the work."
+        },
+        {
+          "key": "access_status",
+          "value": "restricted"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"name\":\"Lindqvist, Maren\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-01T06:01:00Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/zenodo.4000401\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-01T06:00:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/zenodo.4000401\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/zenodo.4000401"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T06:00:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/zenodo.4000401"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-43\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "In the Task 43 Zenodo community; its title names Task 43; its DataCite record mentions “IEA Wind Task”."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T06:01:00Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "cc-by-4.0"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/4000401\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-06-01"
+        },
+        {
+          "key": "publisher",
+          "value": "Zenodo"
+        },
+        {
+          "key": "resource_kind",
+          "value": "dataset"
+        },
+        {
+          "key": "resource_type",
+          "value": "dataset"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/zenodo.4000401"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-11-30T10:00:00Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\",\"zenodo\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.5072/zenodo.4000401"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.5072/zenodo.4000401\",\"https://zenodo.org/records/4000401\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-43"
+        }
+      ],
+      "license_id": "cc-by",
+      "name": "doi-10-5072-zenodo-4000401",
+      "notes": "",
+      "owner_org": "zenodo-community",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA Wind Task 43 met-mast measurements, campaign 2",
+      "url": "https://doi.org/10.5072/zenodo.4000401"
+    },
+    "github-iea-task-43-campaign-notebooks": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-01T06:10:00Z\",\"label\":\"In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation)\",\"provenance\":\"api\",\"route\":\"org:IEA-Task-43\",\"system\":\"github\",\"task\":\"task-43\",\"url\":\"https://github.com/iea-wind-digitalisation\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://github.com/IEA-Task-43/campaign-notebooks\"}]"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T06:10:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "github|IEA-Task-43/campaign-notebooks"
+        },
+        {
+          "key": "identity_kind",
+          "value": "source"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-43\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation); its title names Task 43."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T06:10:00Z"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/IEA-Task-43/campaign-notebooks\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2024-11-12"
+        },
+        {
+          "key": "publisher",
+          "value": "GitHub"
+        },
+        {
+          "key": "resource_kind",
+          "value": "software"
+        },
+        {
+          "key": "resource_type",
+          "value": "research-software"
+        },
+        {
+          "key": "source_id",
+          "value": "IEA-Task-43/campaign-notebooks"
+        },
+        {
+          "key": "source_key",
+          "value": ":9a8b7c:0f1e2d3c4b5a6978~m3"
+        },
+        {
+          "key": "source_system",
+          "value": "github"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"github\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://github.com/IEA-Task-43/campaign-notebooks"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://github.com/IEA-Task-43/campaign-notebooks\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-43"
+        }
+      ],
+      "license_id": "notspecified",
+      "name": "github-iea-task-43-campaign-notebooks",
+      "notes": "Notebooks from the Task 43 measurement campaigns.",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA-Task-43/campaign-notebooks",
+      "url": "https://github.com/IEA-Task-43/campaign-notebooks"
+    },
+    "github-iea-task-43-wra-converter": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as MIT License, which is an open licence, so anyone may read the work."
+        },
+        {
+          "key": "access_status",
+          "value": "open"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-01T06:09:00Z\",\"label\":\"In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation)\",\"provenance\":\"api\",\"route\":\"org:IEA-Task-43\",\"system\":\"github\",\"task\":\"task-43\",\"url\":\"https://github.com/iea-wind-digitalisation\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://github.com/IEA-Task-43/wra-converter\"}]"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-01T06:09:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "github|IEA-Task-43/wra-converter"
+        },
+        {
+          "key": "identity_kind",
+          "value": "source"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-43\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation); its title names Task 43."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-01T06:09:00Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "MIT"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/IEA-Task-43/wra-converter\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2025-03-01"
+        },
+        {
+          "key": "publisher",
+          "value": "GitHub"
+        },
+        {
+          "key": "resource_kind",
+          "value": "software"
+        },
+        {
+          "key": "resource_type",
+          "value": "research-software"
+        },
+        {
+          "key": "source_id",
+          "value": "IEA-Task-43/wra-converter"
+        },
+        {
+          "key": "source_key",
+          "value": "v1.2.0:3f2e1d:4c5b6a7d8e9f0a1b~m3"
+        },
+        {
+          "key": "source_system",
+          "value": "github"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"github\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://github.com/IEA-Task-43/wra-converter"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://github.com/IEA-Task-43/wra-converter\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-43"
+        }
+      ],
+      "license_id": "mit",
+      "name": "github-iea-task-43-wra-converter",
+      "notes": "Converts met-mast logger files to the WRA data model.",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA-Task-43/wra-converter",
+      "url": "https://github.com/IEA-Task-43/wra-converter",
+      "version": "v1.2.0"
+    }
+  },
+  "expected_notices": []
+}

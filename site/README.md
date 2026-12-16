@@ -12,8 +12,8 @@ gate](../docs/runbooks/run-the-a11y-gate.md). This file is the map.
 
 ```sh
 npm ci            # never `npm install` — the lockfile is the environment (ADR-0034)
-npm run dev       # tokens + astro dev. No Pagefind index: search is inert here.
-npm run build     # tokens + astro build + pagefind + token grep + CKAN-gate proof + URL and render gates
+npm run dev       # tokens + astro dev
+npm run build     # tokens + astro build + token grep + CKAN-gate proof + URL and render gates
 npm run preview   # serve dist/ exactly as Pages will, base path and all
 npm run gates     # the four gate scripts + pa11y-ci, both themes
 ```
@@ -93,8 +93,6 @@ They stay discoverable through the sitemap and `/catalog.jsonld`.
 
 - **`data/records/` empty?** The site falls back to `data/fixtures/rendering/` and says so
   on the homepage. One real record and the fixtures disappear.
-- **Search does nothing under `npm run dev`.** Pagefind indexes `dist/`, so the
-  index is a build artifact. Use `npm run build && npm run preview`.
 - **`astro preview` is a daemon** in Astro 7 and survives the process that
   started it; `npm run preview` therefore uses `scripts/serve.mjs` instead, which
   a gate can start and stop.

@@ -91,9 +91,16 @@
       "extras": true
     },
     {
+      "field_name": "alias_dois",
+      "label": "Versions",
+      "help_text": "JSON string: list of the record's other DOIs, oldest first. For a record keyed on a Zenodo concept DOI, these are its version DOIs: no version is a record of its own, and a search or a citation by one finds this record (ADR-0042 as amended by #52).",
+      "json_type": "list[string]",
+      "extras": true
+    },
+    {
       "field_name": "source_system",
-      "label": "Source system",
-      "help_text": "The adapter that most recently scraped this record.",
+      "label": "Described by",
+      "help_text": "The system whose description this record shows: the one whose title it shows, or, with no title anywhere, the best-ranked system that has described it (#54). source_id and source_key are that system's id and change token, so the three name one system's account, which a CKAN harvester can fetch again. Not where the work is published (see published_at), and not the last system to scrape.",
       "choices": [
         {
           "value": "zenodo",
@@ -116,6 +123,10 @@
           "label": "OSTI"
         },
         {
+          "value": "arxiv",
+          "label": "arXiv"
+        },
+        {
           "value": "wdh",
           "label": "Wind Data Hub"
         },
@@ -136,13 +147,13 @@
     {
       "field_name": "source_id",
       "label": "Source identifier",
-      "help_text": "The upstream system's own identifier, as a string.",
+      "help_text": "The describing system's own identifier for the record (see source_system), as a string.",
       "extras": true
     },
     {
       "field_name": "source_key",
       "label": "Source key",
-      "help_text": "The record-level change token (ADR-0026). Semantics are owned by the adapter. Displayed in the mono face as provenance, not as a user-facing identifier.",
+      "help_text": "The describing system's record-level change token (ADR-0026; see source_system). Semantics are owned by the adapter. Displayed in the mono face as provenance, not as a user-facing identifier.",
       "extras": true
     },
     {
@@ -157,6 +168,13 @@
       "label": "Source URLs",
       "help_text": "JSON string: every upstream landing page for this identity. SET-VALUED — unions across sources, never displaces.",
       "json_type": "list[str]",
+      "extras": true
+    },
+    {
+      "field_name": "published_at",
+      "label": "Published at",
+      "help_text": "JSON string: list of {host, label, url}, one per place that holds the work or a copy of it: the repository, or the journal's site for an article. host is the hosts register's name in vocabulary.yaml, or the bare hostname of a host it does not name; label is the name a reader sees (the register's, else the publisher the DOI registry states for its landing page, else the hostname); url is the work's own page there. The work's landing page (source_url) first. Pages that list the work (a Task page) and the DOI resolver are not hosts. Derived at materialise time (ADR-0040 \u00a76 as amended by #61).",
+      "json_type": "list[object]",
       "extras": true
     },
     {
@@ -337,7 +355,14 @@
     {
       "field_name": "inclusion_evidence",
       "label": "Inclusion evidence",
-      "help_text": "One sentence naming the specific grounds — the community, organisation, Task or cited record. Written for a reader, not for a machine.",
+      "help_text": "One sentence naming the specific grounds — the community, organisation, Task or cited record. Written for a reader, not for a machine. Rendered from the claims that count towards inclusion_basis.",
+      "extras": true
+    },
+    {
+      "field_name": "claims",
+      "label": "Claims",
+      "help_text": "JSON string: list of {label, url, task?, provenance, basis}. Each piece of evidence that places the work: a route that found it (community, organisation, Task page, search, topic), a Task its own title, keywords or publisher names, a curator's annotation, a citation. label is in the reader's words; url is where to check it; task is the Task it supports; provenance is api (a source stated it), pattern (the catalogue matched it in the work's own metadata) or curator; basis is the inclusion limb it counts towards (direct, cites, cited-by), or none for a route that is not an IEA Wind attribution. Every Task in iea_task has at least one claim. Derived at materialise time (ADR-0043 §3 as amended by #59).",
+      "json_type": "list[object]",
       "extras": true
     },
     {
@@ -346,7 +371,7 @@
       "choices": [
         {
           "value": "open",
-          "label": "Open"
+          "label": "Open access"
         },
         {
           "value": "restricted",
@@ -366,10 +391,16 @@
         },
         {
           "value": "unknown",
-          "label": "Unknown"
+          "label": "Not stated"
         }
       ],
-      "help_text": "Availability honesty (fixtures zen-05, zen-06, osti-04, wdh-06). Never imply a file is downloadable when it is not.",
+      "help_text": "Availability honesty (fixtures zen-05, zen-06, osti-04, wdh-06, x-40, x-42). Derived at materialise time from the strongest evidence the record carries (harvest/access.py, #55): the repository's statement, then the DOI registry's, then an open licence stated for the work, then a curator's, which any of the three displaces (#64). 'unknown' reads 'Not stated': nothing states it. Never inferred to be restricted, and never implies a file is downloadable when it is not.",
+      "extras": true
+    },
+    {
+      "field_name": "access_basis",
+      "label": "Access basis",
+      "help_text": "One sentence for a reader: what stated the access status, or what the catalogue derived it from, or why nothing states it (#55). Always present beside access_status.",
       "extras": true
     },
     {
@@ -430,7 +461,7 @@
     {
       "field_name": "provenance",
       "label": "Field provenance",
-      "help_text": "JSON string: {field: {extraction_method: api|pattern|llm, model?, prompt_version?, confidence?, source_system?, pinned?}}. Fields with extraction_method 'llm' render with a visible machine-inferred badge (ADR-0028, fixture x-05). This is the field that makes the catalogue credible to a FAIR-literate audience; do not omit it.",
+      "help_text": "JSON string: {field: {extraction_method: api|pattern|llm|curator, model?, prompt_version?, confidence?, source_system?, source_systems?, pinned?}}. Each entry describes the value the record shows (#54): a single-valued field names the system whose value won in source_system; a set-valued field names every system that contributed to it, best ranked first, in source_systems, with the weakest method any of them recorded. Fields with extraction_method 'llm' render with a visible machine-inferred badge (ADR-0028, fixture x-05). This is the field that makes the catalogue credible to a FAIR-literate audience; do not omit it.",
       "json_type": "object",
       "extras": true
     },

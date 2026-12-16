@@ -1,0 +1,24 @@
+---
+/**
+ * A value's citations: "[1, 3]". Each number goes to its note at the foot of
+ * the record, shows the note on hover or focus, and is coloured by the
+ * integrity of the value it stands beside. The group is a flex box, so the
+ * space the tooltip leaves after itself never lands inside the brackets.
+ */
+import Tooltip from './Tooltip.astro';
+import type { Ref } from '../lib/footnotes';
+
+interface Props {
+  refs: Ref[];
+  /** The record's id, which scopes the notes' anchors. */
+  uid: string;
+  textOf: (n: number) => string;
+}
+const { refs, uid, textOf } = Astro.props;
+---
+
+{refs.length > 0 && (
+  <span class="refs"><span>[</span>{refs.map((ref, index) => (
+    <>{index > 0 && <span class="refs__sep">,</span>}<Tooltip tip={{ title: textOf(ref.n) }}><a class="refs__ref" data-integrity={ref.integrity} href={`#${uid}-note-${ref.n}`}><span class="visually-hidden">Note </span>{ref.n}</a></Tooltip></>
+  ))}<span>]</span></span>
+)}

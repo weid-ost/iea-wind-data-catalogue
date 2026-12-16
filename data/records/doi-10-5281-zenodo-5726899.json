@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “LIKE-PosterSessionGeneralMeeting-ESR1-15.pdf”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.5726900\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"DTU Wind Energy, Denmark\",\"family\":\"Pathan\",\"given\":\"Shahbaz\",\"name\":\"Pathan, Shahbaz\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"name\":\"Liqin Jin\"},{\"affiliation\":\"Stuttgart Wind Energy, University of Stuttgart\",\"family\":\"Costa\",\"given\":\"Francisco\",\"name\":\"Costa, Francisco\"},{\"affiliation\":\"Fraunhofer Institute for Wind Energy Systems, University of Oldenburg\",\"family\":\"Rubio\",\"given\":\"Hugo\",\"name\":\"Rubio, Hugo\"},{\"affiliation\":\"University of Porto, Faculty of Engineering\",\"name\":\"Isadora Coimbra\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"name\":\"Haichen Zuo\"},{\"affiliation\":\"Geophysical Institute, University of Bergen, Norway\",\"family\":\"Diezel\",\"given\":\"Jan Markus\",\"name\":\"Diezel, Jan Markus\"},{\"affiliation\":\"UL International GmbH\",\"family\":\"Orozco\",\"given\":\"Priscila\",\"name\":\"Orozco, Priscila\"},{\"affiliation\":\"Center for Wind energy research, University of Oldenburg\",\"family\":\"Anantharaman\",\"given\":\"Arjun\",\"name\":\"Anantharaman, Arjun\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"family\":\"Sebastiani\",\"given\":\"Alessandro\",\"name\":\"Sebastiani, Alessandro\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Guo\",\"given\":\"Feng\",\"name\":\"Guo, Feng\"},{\"affiliation\":\"DTU Wind Energy, Denmark\",\"family\":\"Fu\",\"given\":\"Wei\",\"name\":\"Fu, Wei\"},{\"affiliation\":\"Department of Mechanical and Structural Engineering and Material Science, University of Stavanger\",\"family\":\"Nafisifard\",\"given\":\"Mohammad\",\"name\":\"Nafisifard, Mohammad\"},{\"affiliation\":\"Department of Mechanical Engineering, Politecnico di Milano\",\"name\":\"Zhaoyu Zhang\"},{\"affiliation\":\"University of Bergen, Norway\",\"family\":\"Wang\",\"given\":\"Sai\",\"name\":\"Wang, Sai\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.5726899\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.5726899\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-09-08T15:30:11Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/5726900\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 32; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -53,12 +65,12 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.5726900\",\"url\":\"https://zenodo.org/record/5726900\"}]"
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
-      "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/5726899\"}]"
     },
     {
       "key": "published_date",
@@ -82,15 +94,15 @@
     },
     {
       "key": "source_id",
-      "value": "5726900"
+      "value": "10.5281/zenodo.5726899"
     },
     {
       "key": "source_key",
-      "value": "6@10.5281/zenodo.5726900~m3"
+      "value": "2021-11-25T16:47:08Z~m2"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
@@ -98,11 +110,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/5726900"
+      "value": "https://zenodo.org/record/5726899"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/5726900\",\"https://zenodo.org/record/5726899\",\"https://zenodo.org/record/5726900\"]"
+      "value": "[\"https://zenodo.org/record/5726899\",\"https://zenodo.org/records/5726900\"]"
     },
     {
       "key": "withdrawn",

@@ -1,0 +1,211 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its 12 files, “NO66_SoerligeNordsjoe_4subsea.7z” among them."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.11073986\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"DHI\",\"name\":\"Santos, Pedro\",\"orcid\":\"0000-0003-2962-1364\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"name\":\"Creane, Shauna\",\"orcid\":\"0000-0002-9637-1636\"},{\"affiliation\":\"SINTEF\",\"name\":\"Kölle, Konstanze\",\"orcid\":\"0000-0002-6680-5392\"},{\"affiliation\":\"Ricerca sul Sistema Energetico (Italy)\",\"name\":\"Airoldi, Davide\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Biglu, Michael\"},{\"affiliation\":\"University of Bergen\",\"name\":\"Cheynet, Etienne\",\"orcid\":\"0000-0002-4854-1469\"},{\"affiliation\":\"4Subsea (Norway)\",\"name\":\"Frøyd, Lars\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Hall, Matthew\",\"orcid\":\"0000-0002-0398-8320\"},{\"affiliation\":\"Institute for Advanced Engineering\",\"name\":\"Kim, Yong-Yook\"},{\"affiliation\":\"Ricerca sul Sistema Energetico (Italy)\",\"name\":\"Lanni, Francesco\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Larsén, Xiaoli Guo\"},{\"affiliation\":\"University of Stavanger\",\"name\":\"Li, Lin\",\"orcid\":\"0000-0001-9654-8318\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Lozon, Ericka\"},{\"affiliation\":\"University of Bergen\",\"name\":\"Paskyabi, Mostafa Bakhoday\"},{\"affiliation\":\"Ashikaga University\",\"name\":\"Yamagushi, Atsushi\"},{\"affiliation\":\"University of Ulsan\",\"name\":\"You, Young-Jae\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-49\",\"system\":\"ieawind\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/2875/1/012009\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/2875/1/012009\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.8375735"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-09-01T23:28:59Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.8375735"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-49\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 49 page at iea-wind.org."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/11073986\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-04-26"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.10048048\",\"identifier_type\":\"DOI\",\"relation\":\"Requires\"},{\"identifier\":\"10.5281/zenodo.7057407\",\"identifier_type\":\"DOI\",\"relation\":\"Requires\"},{\"identifier\":\"10.5281/zenodo.8375735\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.10048048\",\"identifier_type\":\"DOI\",\"relation\":\"requires\"},{\"identifier\":\"10.5281/zenodo.7057407\",\"identifier_type\":\"DOI\",\"relation\":\"requires\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "dataset"
+    },
+    {
+      "key": "resource_type",
+      "value": "dataset"
+    },
+    {
+      "key": "source_id",
+      "value": "11073986"
+    },
+    {
+      "key": "source_key",
+      "value": "8@10.5281/zenodo.11073986~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\",\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/11073986"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/11073986\",\"https://zenodo.org/doi/10.5281/zenodo.11073986\",\"https://iea-wind.org/task49/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-49"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-8375735",
+  "notes": "IEA Task 49: Integrated Design of Floating Wind Arrays\n<h3>This dataset contains atmospheric and oceanographic data of 11 locations around the globe of future floating offshore wind farms.<br />Each dataset was used to perform a metocean analysis for preliminary design, published in the Work Package 1 Report of IEA Task 49.</h3>\n\n\n<a></a>\n\n\n<table>\n<tbody>\n<tr>\n<td><strong>4COffshore ID</strong></td>\n<td><strong>Name</strong></td>\n<td><strong>Latitude [deg]</strong></td>\n<td><strong>Longitude [deg]</strong></td>\n<td><strong>Water Depth [m] (GEBCO)</strong></td>\n<td><strong>Distance from shore [m]</strong></td>\n<td><strong>Country</strong></td>\n<td><strong>Dataset curated by</strong></td>\n</tr>\n<tr>\n<td>IT95                </td>\n<td>Hannibal            </td>\n<td>\n37.842\n</td>\n<td>\n12.0722\n</td>\n<td>\n -353\n</td>\n<td>\n 35\n</td>\n<td>Italy            </td>\n<td>RSE</td>\n</tr>\n<tr>\n<td>US0W            </td>\n<td> Humboldt</td>\n<td>\n 40.928\n</td>\n<td>\n-124.708\n</td>\n<td>\n -707\n</td>\n<td>\n 43.8\n</td>\n<td>USA</td>\n<td>NREL</td>\n</tr>\n<tr>\n<td>KR0R          </td>\n<td>Ulsan           </td>\n<td>\n 35.449\n</td>\n<td>\n 129.949\n</td>\n<td>\n -188\n</td>\n<td>\n 32\n</td>\n<td>South Korea </td>\n<td>UOU</td>\n</tr>\n<tr>\n<td>IE34               </td>\n<td>Moneypoint One</td>\n<td>\n 52.519\n</td>\n<td>\n-10.276\n</td>\n<td>\n -1<a>02</a> \n</td>\n<td>\n 23.4\n</td>\n<td>Ireland      </td>\n<td>GDG</td>\n</tr>\n<tr>\n<td>UK6L             </td>\n<td>Havbredey       </td>\n<td>\n58.862\n</td>\n<td>\n\n\n<p>-5.54</p>\n\n\n</td>\n<td>\n\n\n<p> -91</p>\n\n\n</td>\n<td>\n\n\n<p> 41.6</p>\n\n\n</td>\n<td>Scotland    </td>\n<td>DHI</td>\n</tr>\n<tr>\n<td>JP06              </td>\n<td>Fukushima</td>\n<td>\n37.311\n</td>\n<td>\n141.251\n</td>\n<td>\n -90\n</td>\n<td>\n 19.4\n</td>\n<td>Japan            </td>\n<td>AIT</td>\n</tr>\n<tr>\n<td>NO44         </td>\n<td>Utsira nord<strong>*</strong></td>\n<td>\n59.276\n</td>\n<td>\n4.541\n</td>\n<td>\n -273\n</td>\n<td>\n 42.4\n</td>\n<td>Norway            </td>\n<td>4subsea / UiS,UiB*</td>\n</tr>\n<tr>\n<td>USZ3                </td>\n<td>Gulf of Maine</td>\n<td>\n43.25\n</td>\n<td>\n-69.5\n</td>\n<td>\n -148\n</td>\n<td>\n 138\n</td>\n<td>USA                </td>\n<td>NREL</td>\n</tr>\n<tr>\n<td>KR88                 </td>\n<td>Geomundo<strong>**</strong></td>\n<td>\n34.039\n</td>\n<td>\n126.901\n</td>\n<td>\n -70\n</td>\n<td>\n 47\n</td>\n<td>South Korea </td>\n<td>IAE**</td>\n</tr>\n<tr>\n<td>FR87                </td>\n<td>Sud de la Bretagne II</td>\n<td>\n47.325\n</td>\n<td>\n-3.659\n</td>\n<td>\n -94\n</td>\n<td>\n 30.7\n</td>\n<td>France            </td>\n<td>UiB</td>\n</tr>\n<tr>\n<td>NO66</td>\n<td>Sørlige Nordsjø II<strong>***</strong></td>\n<td>\n 56.78 \n</td>\n<td>\n 4.92 \n</td>\n<td>\n -60\n</td>\n<td>\n 180\n</td>\n<td>Norway</td>\n<td>4subsea / UiS,UiB***</td>\n</tr>\n</tbody>\n</table>\n<p>* Suplementary dataset published at: https://doi.org/10.5281/zenodo.10048048</p>\n<p>** Dataset is confidential, for details of usage reach out to the contact person.</p>\n<p>*** Suplementary dataset published at: https://doi.org/10.5281/zenodo.7057407</p>",
+  "owner_org": "dtu",
+  "private": false,
+  "resources": [
+    {
+      "format": "7z",
+      "name": "NO66_SoerligeNordsjoe_4subsea.7z",
+      "url": "https://zenodo.org/records/11073986/files/NO66_SoerligeNordsjoe_4subsea.7z"
+    },
+    {
+      "format": "7z",
+      "name": "FR87_SudDeLaBretagne_UiB.7z",
+      "url": "https://zenodo.org/records/11073986/files/FR87_SudDeLaBretagne_UiB.7z"
+    },
+    {
+      "format": "7z",
+      "name": "IT95_Hannibal_dataset_RSE.7z",
+      "url": "https://zenodo.org/records/11073986/files/IT95_Hannibal_dataset_RSE.7z"
+    },
+    {
+      "format": "7z",
+      "name": "IE34_MoneyPoint_dataset_GDG.7z",
+      "url": "https://zenodo.org/records/11073986/files/IE34_MoneyPoint_dataset_GDG.7z"
+    },
+    {
+      "format": "7z",
+      "name": "UK6L_Havbredey_dataset_DHI.7z",
+      "url": "https://zenodo.org/records/11073986/files/UK6L_Havbredey_dataset_DHI.7z"
+    },
+    {
+      "format": "7z",
+      "name": "KR0R_Ulsan_dataset_UOU.7z",
+      "url": "https://zenodo.org/records/11073986/files/KR0R_Ulsan_dataset_UOU.7z"
+    },
+    {
+      "format": "7z",
+      "name": "US0W_Humbolt_dataset_NREL.7z",
+      "url": "https://zenodo.org/records/11073986/files/US0W_Humbolt_dataset_NREL.7z"
+    },
+    {
+      "format": "7z",
+      "name": "TI_all_sites_dataset_DTU.7z",
+      "url": "https://zenodo.org/records/11073986/files/TI_all_sites_dataset_DTU.7z"
+    },
+    {
+      "format": "7z",
+      "name": "KR88_Geomundo_IAE.7z",
+      "url": "https://zenodo.org/records/11073986/files/KR88_Geomundo_IAE.7z"
+    },
+    {
+      "format": "7z",
+      "name": "JP06_Fukushima_dataset_AIT.7z",
+      "url": "https://zenodo.org/records/11073986/files/JP06_Fukushima_dataset_AIT.7z"
+    },
+    {
+      "format": "7z",
+      "name": "USZ3_GulfOfMaine_NREL.7z",
+      "url": "https://zenodo.org/records/11073986/files/USZ3_GulfOfMaine_NREL.7z"
+    },
+    {
+      "format": "7z",
+      "name": "NO44_Utsira_Nord_dataset_4subsea.7z",
+      "url": "https://zenodo.org/records/11073986/files/NO44_Utsira_Nord_dataset_4subsea.7z"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "metocean"
+    },
+    {
+      "name": "offshore-wind"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "Reference site conditions for floating wind arrays: dataset of reference sites",
+  "url": "https://zenodo.org/records/11073986",
+  "version": "1.0.0"
+}

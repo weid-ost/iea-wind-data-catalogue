@@ -110,7 +110,8 @@ function licenseUrl(id: string): string | undefined {
 
 function conditionsOfAccess(pkg: CkanPackage): string | undefined {
   const status = extra(pkg, 'access_status');
-  if (!status || status === 'open') return undefined;
+  // "Not stated" (`unknown`) is the absence of a condition, not one to publish.
+  if (!status || status === 'open' || status === 'unknown') return undefined;
   const embargo = extra(pkg, 'embargo_date');
   if (status === 'embargoed' && embargo) return `Embargoed until ${embargo}`;
   return status.replace(/-/g, ' ');

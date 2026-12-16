@@ -1,0 +1,77 @@
+{
+  "case": "INVENTED pages, real DataCite resolutions: the Task 43 page cites OpenOA's concept DOI 10.5281/zenodo.4549875 and the Task 49 page cites its version 10.5281/zenodo.11289823. Two DOIs, one work (#52): ONE observation in one run, keyed on the concept and described by the concept's own record, with both tasks and both pages; every version the concept declares (HasVersion) and every version cited is one of its alias_dois.",
+  "expected_slug": "doi-10-5281-zenodo-4549875",
+  "fixture_id": "iea-19-concept-and-version",
+  "fixture_kind": "source_namespace",
+  "identity_key": "10.5281/zenodo.4549875",
+  "pages": [
+    "raw/iea-19-concept-and-version-task43.html",
+    "raw/iea-06-multi-task-task49.html"
+  ],
+  "provenance": {
+    "doi": {
+      "extraction_method": "pattern",
+      "source_system": "ieawind"
+    },
+    "iea_task": {
+      "extraction_method": "pattern",
+      "source_system": "ieawind"
+    }
+  },
+  "raw": "raw/iea-19-concept-and-version.json",
+  "source": {
+    "doi": "10.5281/zenodo.4549875",
+    "url": "https://doi.org/10.5281/zenodo.4549875",
+    "source_urls": [
+      "https://iea-wind.org/task43/t43-publications/",
+      "https://iea-wind.org/task49/publications/"
+    ],
+    "authors": [],
+    "keywords": [],
+    "resources": [],
+    "related_identifiers": [],
+    "alias_dois": [
+      "10.5281/zenodo.4549876",
+      "10.5281/zenodo.4851223",
+      "10.5281/zenodo.5874901",
+      "10.5281/zenodo.7199975",
+      "10.5281/zenodo.7552700",
+      "10.5281/zenodo.8393881",
+      "10.5281/zenodo.10823081",
+      "10.5281/zenodo.10934319",
+      "10.5281/zenodo.11286729",
+      "10.5281/zenodo.11289823",
+      "10.5281/zenodo.14782401",
+      "10.5281/zenodo.18421933",
+      "10.5281/zenodo.18424146"
+    ],
+    "iea_task": [
+      "task-43",
+      "task-49"
+    ],
+    "extra": {
+      "cited_on": [
+        "https://iea-wind.org/task43/t43-publications/",
+        "https://iea-wind.org/task49/publications/"
+      ],
+      "identifier_source": "page-doi-sweep",
+      "page_classification": [
+        {
+          "url": "https://iea-wind.org/task43/t43-publications/",
+          "classified_as": "publication-list",
+          "method": "pattern",
+          "evidence": "citation-table headings present"
+        },
+        {
+          "url": "https://iea-wind.org/task49/publications/",
+          "classified_as": "publication-list",
+          "method": "pattern",
+          "evidence": "citation-table headings present"
+        }
+      ],
+      "llm_influenced": false
+    }
+  },
+  "source_id": "10.5281/zenodo.4549875",
+  "source_key": "44e76f69fe202abe~m5"
+}

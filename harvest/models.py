@@ -48,6 +48,7 @@ from harvest.urls import (
 
 __all__ = [
     "normalise_task",
+    "normalise_dois",
     "sanitise_payload",
     "truncate_text",
     "MAX_TEXT_LENGTH",
@@ -96,8 +97,18 @@ ExtractionMethod = Literal["api", "pattern", "llm", "curator"]
 #: Fields whose values are sets. Collisions on these UNION rather than displace.
 #: ``iea_task`` is the one ADR-0038 names explicitly; the rest follow the same
 #: logic (an artifact reached from four sources has four source URLs, x-01).
+#: ``alias_dois`` is the record's other DOIs, a concept's versions (ADR-0042 as
+#: amended by #52 and #63): every source that observed one adds it.
 SET_VALUED_FIELDS: frozenset[str] = frozenset(
-    {"iea_task", "source_urls", "keywords", "related_identifiers", "curator_notes", "links"}
+    {
+        "iea_task",
+        "source_urls",
+        "keywords",
+        "related_identifiers",
+        "curator_notes",
+        "links",
+        "alias_dois",
+    }
 )
 
 RESOURCE_KINDS = ("dataset", "publication", "software", "report", "model", "other")
@@ -146,7 +157,7 @@ def normalise_task(value: Any) -> str:
 #: collection may hold. Nothing in this catalogue enforced either, so one
 #: pathological upstream description wrote a 10 MB ``data/events/*.jsonl`` line and
 #: a 10 MB ``data/records/*.json`` file — both committed to git on every source-key
-#: change, then rendered as a 10 MB HTML page and indexed by Pagefind
+#: change, then rendered as a 10 MB HTML page
 #: (scrape-07). 64 KiB is far more than any real abstract and far less than a
 #: problem; 500 items is more keywords or files than any real deposit has.
 MAX_TEXT_LENGTH = 64 * 1024
@@ -156,6 +167,18 @@ MAX_COLLECTION_ITEMS = 500
 #: description simply ended there. Truncation is a fact about the record and is
 #: shown as one — the untruncated value stays in the event log.
 TRUNCATION_MARKER = " […truncated]"
+
+
+def normalise_dois(values: Any) -> list[str]:
+    """A list of DOIs, each normalised, unparseable ones dropped, order kept, no repeats."""
+    from harvest.doi import normalise_doi
+
+    out: list[str] = []
+    for value in values if isinstance(values, (list, tuple)) else []:
+        doi = normalise_doi(value)
+        if doi and doi not in out:
+            out.append(doi)
+    return out
 
 
 def truncate_text(value: Any, limit: int = MAX_TEXT_LENGTH) -> Any:
@@ -172,7 +195,10 @@ _URL_FIELDS = ("url",)
 _URL_LIST_FIELDS = ("source_urls",)
 _LINK_LIST_FIELDS = ("resources", "links")
 _TASK_FIELDS = ("iea_task",)
-_CAPPED_LIST_FIELDS = ("keywords", "resources", "source_urls", "related_identifiers", "links")
+_DOI_LIST_FIELDS = ("alias_dois",)
+_CAPPED_LIST_FIELDS = (
+    "keywords", "resources", "source_urls", "related_identifiers", "links", "alias_dois",
+)
 
 
 def sanitise_payload(payload: Any) -> dict[str, Any]:
@@ -215,6 +241,9 @@ def sanitise_payload(payload: Any) -> dict[str, Any]:
                 if normalised and normalised not in seen:
                     seen.append(normalised)
             out[key] = seen
+    for key in _DOI_LIST_FIELDS:
+        if key in out:
+            out[key] = normalise_dois(out[key])
     for key in _CAPPED_LIST_FIELDS:
         value = out.get(key)
         if isinstance(value, list) and len(value) > MAX_COLLECTION_ITEMS:
@@ -258,6 +287,10 @@ class FieldProvenance(BaseModel):
                   No source stated it, so the record must not imply one did
                   (eventlog-04). Deliberately *not* violet: violet stays
                   exclusive to machine inference (ADR-0039 §4).
+
+    On a record, provenance follows the value shown (#54): a scalar's names the
+    one system whose value won (``source_system``); a set-valued field's names
+    every system that contributed to the union (``source_systems``).
     """
 
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
@@ -267,6 +300,9 @@ class FieldProvenance(BaseModel):
     prompt_version: str | None = None
     confidence: float | None = Field(default=None, ge=0.0, le=1.0)
     source_system: str | None = None
+    #: Set-valued fields only: every system whose members the union shows, best
+    #: ranked first. Written by ``resolve()``, never by an adapter.
+    source_systems: list[str] | None = None
     #: Optional-and-None-by-default so that an ordinary field's provenance
     #: serialises as exactly ``{"extraction_method": "api"}`` — the encoded
     #: provenance blob is on every record and terseness is worth having.
@@ -334,6 +370,13 @@ class SourceNamespace(BaseModel):
     keywords: list[str] = Field(default_factory=list)
     resources: list[dict] = Field(default_factory=list)  # links only, never mirrors
     related_identifiers: list[dict] = Field(default_factory=list)
+    #: The record's other DOIs: the version DOIs this observation names for a
+    #: record keyed on their concept DOI (harvest.identity.canonical_doi).
+    #: Set-valued, and accumulated from every scrape, because a version DOI does
+    #: not stop being one when a newer version is released. Absent, not empty,
+    #: when the observation names none, so a scrape that says nothing about
+    #: versions stores nothing about them.
+    alias_dois: list[str] | None = None
     iea_task: list[str] = Field(default_factory=list)    # when the source states it
     #: Tri-state, and the third state matters. ``None`` — the normal case — is
     #: "this scrape says nothing about withdrawal", and serialises away
@@ -376,6 +419,11 @@ class SourceNamespace(BaseModel):
     def _related_schemes(cls, value: list[dict]) -> list[dict]:
         return safe_related_identifiers(value)
 
+    @field_validator("alias_dois")
+    @classmethod
+    def _alias_dois(cls, value: list[str] | None) -> list[str] | None:
+        return normalise_dois(value)[:MAX_COLLECTION_ITEMS] or None
+
     @field_validator("iea_task")
     @classmethod
     def _tasks(cls, value: list[str]) -> list[str]:
@@ -407,6 +455,10 @@ class LocalNamespace(BaseModel):
     pinned: bool = False                # Tier-3 pinned extraction (§4.3)
     pin_source_key: str | None = None   # the content hash the pin was made against
     owner_org: str | None = None        # institution slug, when the harvest cannot infer it
+    #: Version DOIs a one-off migration (#52) gave this record: those that were
+    #: records of their own, and those its logs named without being one, so a
+    #: search or a citation by one finds it. SET-VALUED.
+    alias_dois: list[str] = Field(default_factory=list)
 
     @field_validator("links")
     @classmethod
@@ -428,6 +480,11 @@ class LocalNamespace(BaseModel):
     @classmethod
     def _local_url_schemes(cls, value: list[str]) -> list[str]:
         return safe_urls(value)
+
+    @field_validator("alias_dois")
+    @classmethod
+    def _local_alias_dois(cls, value: list[str]) -> list[str]:
+        return normalise_dois(value)[:MAX_COLLECTION_ITEMS]
 
     @field_validator("iea_task")
     @classmethod
@@ -464,9 +521,11 @@ LOCAL_CURATOR_FIELDS: frozenset[str] = frozenset(
     }
 )
 
-#: Fields the reconciler writes into ``local.*`` on a merge. Not curator-settable
-#: by hand: a merge is a decision the reconciler records, with its evidence.
-LOCAL_RECONCILER_FIELDS: frozenset[str] = frozenset({"merged_into", "merged_from"})
+#: Fields the reconciler writes into ``local.*`` on a merge, and ``alias_dois``,
+#: which the migration wrote (#52, #63): the version DOIs it folded into their
+#: concepts, and those the logs already named. Not curator-settable by hand: a
+#: merge is a decision the reconciler records, with its evidence.
+LOCAL_RECONCILER_FIELDS: frozenset[str] = frozenset({"merged_into", "merged_from", "alias_dois"})
 
 
 # ---------------------------------------------------------------------------
@@ -490,19 +549,10 @@ class RawObservation(BaseModel):
     fetched_at: str = Field(default_factory=utcnow)
     url: str | None = None      # landing page, if the adapter knows it cheaply
     payload: dict[str, Any] = Field(default_factory=dict)
-    #: The identity this observation ENRICHES, when it is not the one ``map()``
-    #: would derive. Set only by a backfill that was handed an identity the
-    #: catalogue already holds (ADR-0041): the Zenodo adapter fetching a record
-    #: another source found first knows the artifact's concept DOI, but the
-    #: catalogue may be listing it under the version DOI DataCite supplied.
-    #: Re-keying it to the concept would mint a second record for one artifact
-    #: instead of enriching the one that exists, so the caller's identity wins.
-    #: An ordinary harvest never sets this, and ``map()`` is still pure.
-    identity_override: str | None = None
     #: **Why this record was fetched** — the discovery route, as
     #: ``"<kind>:<value>"``: ``community:iea_wind_task_43``,
     #: ``org:IEAWindSystems``, ``topic:wind-energy``, ``query:iea-wind-task-by-title``,
-    #: ``task-page:task-43``, ``backfill:doi``.
+    #: ``task-page:task-43``, ``describe:doi``.
     #:
     #: The catalogue's scope rule (ADR-0043) turns on this. Most routes ARE an
     #: IEA Wind attribution — an IEA Wind Zenodo community, an IEA Wind GitHub
@@ -515,6 +565,13 @@ class RawObservation(BaseModel):
     #: Throwing this away is what left 56 records with no recoverable reason for
     #: being in an IEA Wind catalogue, including several that plainly belonged.
     discovered_via: list[str] = Field(default_factory=list)
+    #: The registry records of the other DOIs ``harvest()`` folded into this
+    #: observation, by DOI, each verbatim: the versions a listing named beside
+    #: the record (#63). ``map()`` reads them with ``payload``, through
+    #: :func:`harvest.identity.canonical_doi`, so a version only its own record
+    #: ties to the record is still one of the record's ``alias_dois``: Mendeley
+    #: Data's and DTU Data's concepts name no version. Only DataCite folds.
+    folded: dict[str, dict[str, Any]] = Field(default_factory=dict)
 
 
 class MappedObservation(BaseModel):
@@ -684,11 +741,14 @@ class ResolvedRecord(BaseModel):
     source: dict[str, Any] = Field(default_factory=dict)
     local: dict[str, Any] = Field(default_factory=dict)
     effective: dict[str, Any] = Field(default_factory=dict)
+    #: Per field, from the system(s) whose value ``effective`` shows (#54).
     provenance: dict[str, FieldProvenance] = Field(default_factory=dict)
+    #: The system that describes the record — the one whose title it shows,
+    #: else the best-ranked system that scraped it — and that system's own id
+    #: and change token. Not the last system to scrape (#54).
     source_key: str | None = None
     source_system: str | None = None
     source_id: str | None = None
-    source_systems: list[str] = Field(default_factory=list)
     first_seen: str | None = None
     last_seen: str | None = None
     withdrawn: bool = False
@@ -705,3 +765,31 @@ class ResolvedRecord(BaseModel):
     #: and a source can retire a route the other still runs, so the scope rule
     #: judges a retired route per source (``sources.yaml -> retired_routes``).
     routes_by_source: dict[str, list[str]] = Field(default_factory=dict)
+    #: When each source first reported each route, ``{system: {route:
+    #: observed_at}}``: a route's claim carries the date, and the Not included
+    #: page shows it and credits each record to the route that found it first (#39).
+    route_first_seen: dict[str, dict[str, str]] = Field(default_factory=dict)
+    #: Each system's latest account of the work, ``{system: {"source": …,
+    #: "source_id": …}}``: what the claims are read from, since a claim says
+    #: which system stated it and where to check it (ADR-0043 §3 as amended, #59).
+    #: The one copy: :attr:`by_system` and :attr:`source_systems` read it.
+    systems: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    #: Every annotation that added a Task, ``{"actor", "iea_task", "method"}``,
+    #: in log order: a Task a curator or the reconciler added is a claim too.
+    task_annotations: list[dict[str, Any]] = Field(default_factory=list)
+
+    @property
+    def by_system(self) -> dict[str, dict[str, Any]]:
+        """Each system's own block, as its latest scrape stated it, before composition.
+
+        Precedence decides one value per field for ``source``; some decisions
+        weigh what each system said instead. Access does: the repository's
+        statement comes before the registry's, whatever their precedence
+        (``harvest.access``, #55).
+        """
+        return {system: dict(block.get("source") or {}) for system, block in sorted(self.systems.items())}
+
+    @property
+    def source_systems(self) -> list[str]:
+        """Every system that has described the record, in name order."""
+        return sorted(self.systems)

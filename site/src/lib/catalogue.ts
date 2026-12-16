@@ -11,7 +11,7 @@
  * The fallback is all-or-nothing: one real record and the fixtures disappear.
  */
 import { getCollection } from 'astro:content';
-import { isOutOfScope, isSuppressed, type CkanPackage } from './record';
+import { aliasDoisOf, bareDoi, extra, isListed, isMergedAway, type CkanPackage } from './record';
 
 export interface CatalogueEntry {
   pkg: CkanPackage;
@@ -42,8 +42,12 @@ let cache: CatalogueEntry[] | undefined;
  *
  * Use this to *build* pages. A record merged away into another still has a
  * page, a URL and a citation — it is retained, never deleted (ADR-0027,
- * ADR-0041) — so the page generator, the sitemap and `byName` all work from
- * here. Use `catalogue()` for anything that *lists* records.
+ * ADR-0042) — so the page generator, `byName` and the Not included page work
+ * from here. Use `catalogue()` for anything that *lists* records: the listing,
+ * the search, the DCAT export and the sitemap, which offers search engines the
+ * listed records only, as the listing does. A version DOI
+ * whose registry names its concept is not a record at all: it is one of its
+ * concept's `alias_dois` (#52, #63).
  */
 export async function allEntries(): Promise<CatalogueEntry[]> {
   if (cache) return cache;
@@ -65,12 +69,12 @@ export async function allEntries(): Promise<CatalogueEntry[]> {
  * The records the catalogue *lists*, sorted by publication date, newest first.
  *
  * Suppressed records are excluded. A suppressed record is one the reconciler
- * merged into another — a Zenodo version DOI folded into its concept DOI, a
- * GitHub repository into the Zenodo deposit that releases it. Listing both put
- * the same artifact in the results twice under two DOIs, which is what an IEA
- * Wind board member reported seeing. The merge always intended this ("retained,
- * citable, and out of the listings" — harvest/dedupe.py); the site was the half
- * that never honoured it.
+ * merged into another — a preprint into its published version, say — or one a
+ * curator took out, for a stated reason. Listing both halves of a merge put the
+ * same artifact in the results twice under two DOIs, which is what an IEA Wind
+ * board member reported seeing. (A version DOI whose registry names its concept
+ * no longer gets that far: it is keyed on its concept DOI on the way in, #52,
+ * #63.)
  *
  * Out-of-scope records are excluded too. The catalogue's scope rule (ADR-0043)
  * is that a record must be directly attributed to IEA Wind, cite something in
@@ -82,9 +86,21 @@ export async function allEntries(): Promise<CatalogueEntry[]> {
  * citation, and that page says why it is not listed.
  */
 export async function catalogue(): Promise<CatalogueEntry[]> {
-  return (await allEntries()).filter(
-    (entry) => !isSuppressed(entry.pkg) && !isOutOfScope(entry.pkg)
-  );
+  return (await allEntries()).filter((entry) => isListed(entry.pkg));
+}
+
+let doiPages: Map<string, string> | undefined;
+
+/** The record page here of each DOI a record holds, its own or a version's. */
+export async function pageOfDoi(): Promise<(doi: string) => string | undefined> {
+  if (!doiPages) {
+    doiPages = new Map();
+    for (const { pkg } of await allEntries()) {
+      for (const doi of [extra(pkg, 'doi'), ...aliasDoisOf(pkg)]) if (doi) doiPages.set(bareDoi(doi), pkg.name);
+    }
+  }
+  const pages = doiPages;
+  return (doi) => pages.get(bareDoi(doi));
 }
 
 /** The gallery's own data: always the fixtures, whether or not records exist. */
@@ -116,12 +132,15 @@ export async function byName(name: string): Promise<CatalogueEntry | undefined> 
  *
  * Follows a chain (A merged into B, B later merged into C) to the record that
  * is actually listed, and stops at a cycle or a missing key rather than
- * looping. `undefined` means the catalogue holds no page for it, and the banner
- * falls back to the link the merge stored.
+ * looping. `undefined` means the catalogue holds no page for it, and the page
+ * shows no "Listed as" row: the link the merge stored is still in its links.
  */
 export async function mergedTarget(pkg: CkanPackage): Promise<CatalogueEntry | undefined> {
   const index = new Map<string, CatalogueEntry>();
-  for (const entry of await allEntries()) {
+  // The fixtures too, so the gallery renders r-17 and r-18 as the two sides of
+  // a merge (check-render B.10). Their keys sit on the reserved 10.5072
+  // prefix, so no real record ever resolves to one.
+  for (const entry of [...(await fixtures()), ...(await allEntries())]) {
     const key = extraValue(entry, 'identity_key');
     if (key) index.set(key, entry);
   }
@@ -136,6 +155,27 @@ export async function mergedTarget(pkg: CkanPackage): Promise<CatalogueEntry | u
     key = extraValue(next, 'merged_into') || undefined;
   }
   return current;
+}
+
+let listedAsIndex: Map<string, CatalogueEntry[]> | undefined;
+
+/**
+ * The other side of `mergedTarget`: every merged-away record this one is
+ * listed as, so its page can name them, as theirs names it.
+ */
+export async function mergedSources(pkg: CkanPackage): Promise<CatalogueEntry[]> {
+  if (!listedAsIndex) {
+    const index = new Map<string, CatalogueEntry[]>();
+    const seen = new Set<string>();
+    for (const entry of [...(await allEntries()), ...(await fixtures())]) {
+      if (!isMergedAway(entry.pkg) || seen.has(entry.pkg.name)) continue;
+      seen.add(entry.pkg.name);
+      const target = await mergedTarget(entry.pkg);
+      if (target) index.set(target.pkg.name, [...(index.get(target.pkg.name) ?? []), entry]);
+    }
+    listedAsIndex = index;
+  }
+  return listedAsIndex.get(pkg.name) ?? [];
 }
 
 function extraValue(entry: CatalogueEntry, key: string): string {

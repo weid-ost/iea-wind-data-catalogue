@@ -1,0 +1,146 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “IEAWindTask37/IEA-15-240-RWT-v1.1.zip”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.6330754\",\"10.5281/zenodo.17449604\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Garrett Barter\",\"name\":\"Garrett Barter\"},{\"affiliation\":\"NWTC\",\"family\":\"Pietro Bortolotti\",\"name\":\"Pietro Bortolotti\"},{\"family\":\"Evan Gaertner\",\"name\":\"Evan Gaertner\"},{\"affiliation\":\"DTU Wind and Energy Systems\",\"family\":\"Jenni Rinker\",\"name\":\"Jenni Rinker\"},{\"family\":\"Nikhar J. Abbas\",\"name\":\"Nikhar J. Abbas\"},{\"family\":\"dzalkind\",\"name\":\"dzalkind\"},{\"family\":\"Frederik Zahle\",\"name\":\"Frederik Zahle\"},{\"affiliation\":\"Zenotech LTD\",\"family\":\"Tom Wainwright\",\"name\":\"Tom Wainwright\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Lu Wang\",\"name\":\"Lu Wang\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Mayank Chetan\",\"name\":\"Mayank Chetan\"},{\"family\":\"E. Branlard\",\"name\":\"E. Branlard\"},{\"family\":\"Oisin\",\"name\":\"Oisin\"},{\"affiliation\":\"Universidad de Las Palmas de Gran Canaria\",\"family\":\"Luis A. Padrón\",\"name\":\"Luis A. Padrón\"},{\"family\":\"Matt Hall\",\"name\":\"Matt Hall\"},{\"family\":\"lssraman\",\"name\":\"lssraman\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://zenodo.org/records/6330754\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.6330753\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.6330753\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-09-08T15:28:56Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/6330754\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.6330753"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-09-08T15:27:56Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.6330753"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-37\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its title names Task 37; its DataCite record mentions “IEA Wind Task”; its DataCite record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-09-08T15:30:16Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "apache-2.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.17449604\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2025-10-26"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.6330753\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://github.com/IEAWindTask37/IEA-15-240-RWT/tree/v1.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"},{\"identifier\":\"https://github.com/IEAWindSystems/IEA-15-240-RWT/tree/v1.1.16\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.6330753"
+    },
+    {
+      "key": "source_key",
+      "value": "2025-10-26T16:58:26Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\",\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.17449604"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.17449604\",\"https://zenodo.org/records/6330754\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-37"
+    }
+  ],
+  "license_id": "apache",
+  "name": "doi-10-5281-zenodo-6330753",
+  "notes": "15MW reference wind turbine repository developed in conjunction with IEA Wind",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "format": "zip",
+      "name": "IEAWindTask37/IEA-15-240-RWT-v1.1.zip",
+      "url": "https://zenodo.org/records/6330754/files/IEAWindTask37/IEA-15-240-RWT-v1.1.zip"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "IEAWindSystems/IEA-15-240-RWT: Update to v2.10 of ROSCO for OpenFAST files",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.17449604",
+  "version": "v1.1.16"
+}

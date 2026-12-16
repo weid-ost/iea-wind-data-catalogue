@@ -1,0 +1,119 @@
+---
+/**
+ * `/not-included/` — what the harvest found but the catalogue does not list,
+ * how each was found, and why (#39).
+ *
+ * `allEntries()` builds and `catalogue()` lists: this page reads the first and
+ * leaves out what the second lists. The yield table counts every record, so
+ * its last row is the catalogue's own total; the list below it is filtered by
+ * the catalogue's own search island, on this page's facets (reason and route).
+ */
+import Base from '../layouts/Base.astro';
+import Badge from '../components/Badge.astro';
+import SearchIsland from '../components/SearchIsland.astro';
+import NotListedNote from '../components/NotListedNote.astro';
+import { allEntries } from '../lib/catalogue';
+import { CATALOGUE_PAGE_SIZE } from '../lib/paginate';
+import { DISCOUNT_TERMS, isListed, notIncludedFacets, notIncludedFields, reasonsOf, routeYield, type Reason } from '../lib/notIncluded';
+import { termTip } from '../lib/tooltips';
+import { termLabel } from '../lib/vocabulary';
+import { safeHref } from '../safety.mjs';
+
+const entries = await allEntries();
+const unlisted = entries.filter((entry) => !isListed(entry.pkg));
+const { rows, unrouted, total } = routeYield(entries);
+const share = (listed: number, found: number) => `${Math.round((100 * listed) / Math.max(found, 1))}%`;
+const filtered = (route: string) => `?route=${encodeURIComponent(route)}#records`;
+// The intro names the reasons the records here have, and no other; the yield
+// table's last row gives the counts (ux-09).
+const WHY: Record<Reason, string> = {
+  'out-of-scope': 'nothing attributes them to IEA Wind and no citation links them to the catalogue',
+  'suppressed-record': 'a curator removed them',
+  'merged-record': 'they were merged into another record',
+};
+const present = (Object.keys(WHY) as Reason[]).filter((reason) => unlisted.some((entry) => reasonsOf(entry.pkg).includes(reason)));
+const why = present.map((reason) => WHY[reason]);
+const because = why.length > 1 ? `${why.slice(0, -1).join(', ')}, or ${why.at(-1)}` : why[0];
+---
+
+<Base
+  title="Not included — IEA Wind Data Catalogue"
+  description="Records the harvest found but the catalogue does not list: how each was found, and why it is not listed."
+>
+  <div class="not-included stack-8">
+    <header class="stack">
+      <h1>Not included</h1>
+      <p class="prose">
+        Records the harvest found that are kept at their own URLs but not listed{because ? `: ${because}.` : '.'}
+      </p>
+    </header>
+
+    <section class="stack" aria-labelledby="yield">
+      <h2 id="yield">Yield by route</h2>
+      <div class="scroll-x">
+        <table class="data-table">
+          <caption class="visually-hidden">Records each route found, listed and not listed</caption>
+          <thead>
+            <tr>
+              <th scope="col">Route</th>
+              <th scope="col" class="data-table__count">Found</th>
+              <th scope="col" class="data-table__count">Listed</th>
+              <th scope="col" class="data-table__count">Not listed</th>
+              <th scope="col" class="data-table__count">Share listed</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ route, found, listed, notListed }) => {
+              const href = route.url && safeHref(route.url);
+              const term = route.discounted && DISCOUNT_TERMS[route.discounted];
+              return (
+                <tr>
+                  <th scope="row">
+                    {href ? <a href={href}>{route.label}</a> : route.label}
+                    {term && <Badge tip={termTip(term)}>{termLabel(term)}</Badge>}
+                  </th>
+                  <td class="data-table__count">{found}</td>
+                  <td class="data-table__count">{listed}</td>
+                  <td class="data-table__count">
+                    {notListed > 0 ? <a href={filtered(route.id)}>{notListed}</a> : notListed}
+                  </td>
+                  <td class="data-table__count">{share(listed, found)}</td>
+                </tr>
+              );
+            })}
+            {unrouted.found > 0 && (
+              <tr>
+                <th scope="row">No route recorded</th>
+                <td class="data-table__count">{unrouted.found}</td>
+                <td class="data-table__count">{unrouted.listed}</td>
+                <td class="data-table__count">{unrouted.notListed}</td>
+                <td class="data-table__count">{share(unrouted.listed, unrouted.found)}</td>
+              </tr>
+            )}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Every record, once</th>
+              <td class="data-table__count" data-yield-total="found">{total.found}</td>
+              <td class="data-table__count" data-yield-total="listed">{total.listed}</td>
+              <td class="data-table__count" data-yield-total="not-listed">{total.notListed}</td>
+              <td class="data-table__count">{share(total.listed, total.found)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="secondary prose">A record found by several routes counts under each.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="records">
+      <h2 id="records">Records</h2>
+      <SearchIsland
+        facets={notIncludedFacets(unlisted)}
+        initial={unlisted.map((entry) => entry.pkg)}
+        pageSize={CATALOGUE_PAGE_SIZE}
+        fields={notIncludedFields}
+        note={NotListedNote}
+      />
+    </section>
+  </div>
+</Base>

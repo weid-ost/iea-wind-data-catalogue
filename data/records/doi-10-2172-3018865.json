@@ -1,12 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
       "key": "authors",
       "value": "[{\"affiliation\":\"Sandia National Laboratories (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Maniaci, David Charles\",\"orcid\":\"0000-0002-6888-8005\"},{\"affiliation\":\"Sandia National Laboratories (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Hsieh, Alan Sean Ker\",\"orcid\":\"0009-0005-2898-1693\"},{\"affiliation\":\"Sandia National Laboratories (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"deVelder, Nathaniel\",\"orcid\":\"0000-0003-2916-9793\"},{\"affiliation\":\"Sandia National Laboratories (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Paquette, Joshua\",\"orcid\":\"0009-0008-8455-9480\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:12Z\",\"label\":\"Its OSTI full text mentions “IEA Wind Task”, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/3018865\"}]"
     },
     {
       "key": "doi",
@@ -30,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found only through query:\"IEA Wind Task\", which the catalogue no longer counts as an IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Its OSTI full text mentions “IEA Wind Task”, which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",
@@ -42,7 +50,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/3018865\"}]"
     },
     {
       "key": "published_date",

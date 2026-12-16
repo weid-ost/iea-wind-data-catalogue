@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “Recommendation_document_on_aerodynamic_measurements.pdf”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.19068333\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Netherlands Organisation for Applied Scientific Research\",\"family\":\"Schepers\",\"given\":\"J.G.\",\"name\":\"Schepers, J.G.\"},{\"affiliation\":\"Netherlands Organisation for Applied Scientific Research\",\"family\":\"Boorsma\",\"given\":\"K.\",\"name\":\"Boorsma, K.\"},{\"affiliation\":\"Fachhochscule OST\",\"family\":\"Deparday\",\"given\":\"J.\",\"name\":\"Deparday, J.\"},{\"affiliation\":\"Sandia National Laboratories California\",\"family\":\"Kelley\",\"given\":\"C\",\"name\":\"Kelley, C\"},{\"affiliation\":\"Ecole de Nantes\",\"family\":\"Braud\",\"given\":\"C.\",\"name\":\"Braud, C.\"},{\"affiliation\":\"Fachhochschule Kiel\",\"family\":\"Schaffarczyk,\",\"given\":\"A.P.\",\"name\":\"Schaffarczyk,, A.P.\"},{\"affiliation\":\"SGRE\",\"family\":\"Gomez Gonzales\",\"given\":\"A\",\"name\":\"Gomez Gonzales, A\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Madsen\",\"given\":\"H.A.\",\"name\":\"Madsen, H.A.\"},{\"affiliation\":\"Netherlands Organisation for Applied Scientific Research\",\"family\":\"Fritz\",\"given\":\"E.\",\"name\":\"Fritz, E.\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.19068332\"}]"
     },
     {
       "key": "doi",
@@ -25,16 +37,12 @@
       "value": "doi"
     },
     {
-      "key": "iea_task",
-      "value": "[\"task-47\"]"
-    },
-    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -53,12 +61,12 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.19068333\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.19068333\"}]"
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
-      "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.19068332\"}]"
     },
     {
       "key": "published_date",
@@ -98,22 +106,18 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/19068333"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.19068332"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/19068333\",\"https://zenodo.org/doi/10.5281/zenodo.19068332\",\"https://zenodo.org/doi/10.5281/zenodo.19068333\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.19068332\",\"https://zenodo.org/records/19068333\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [
-    {
-      "name": "task-47"
-    }
-  ],
+  "groups": [],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-19068332",
   "notes": "This report describes D1.7 from the IEA Wind Task 47 'TURBINIA'. It addresses various recommendations and guidelines for  doing aerodynamic field measurements on wind turbines",

@@ -1,0 +1,88 @@
+{
+  "fixture_id": "gh-11-push-only",
+  "fixture_kind": "source_namespace",
+  "case": "A push that changes nothing the record shows writes no event",
+  "note": "Captured live 2026-12-15. Since gh-02 was captured on 2026-08-31, windIO was pushed to (pushed_at 2026-08-06 -> 2026-09-23, default-branch head 4a61df86 -> 63dcad63, size 5615 -> 5399 KiB) and starred, and nothing the record shows changed: description, topics, licence, name, archived flag, README and latest release are as they were. Its source key is gh-02's, so a run that reads it after gh-02 writes no event (ADR-0026 as amended, #30). Before #30 the key carried the head SHA and this push wrote one. github_size_kb, which no page shows, keeps gh-02's value until something shown changes.",
+  "raw": "raw/gh-11-push-only.json",
+  "before": "gh-02-zenodo-badge",
+  "head_sha_before": "4a61df862d56a12b328e76be1261eaa5d622eb84",
+  "head_sha_after": "63dcad638a9ac41d24f7a68172e24bde378c23e6",
+  "identity_key": "github|IEAWindSystems/windIO",
+  "expected_slug": "github-ieawindsystems-windio",
+  "source_system": "github",
+  "source_id": "IEAWindSystems/windIO",
+  "source_key": "2.1.1:0df51146cf8562b57388c9a38ebf86396600aee5:65371336f7b9ae88~m5",
+  "expected_included": true,
+  "source": {
+    "title": "IEAWindSystems/windIO",
+    "notes": "windIO is a data format for inputs and outputs to wind energy system computational models.",
+    "url": "https://github.com/IEAWindSystems/windIO",
+    "source_urls": [
+      "https://github.com/IEAWindSystems/windIO"
+    ],
+    "authors": [],
+    "publisher": "GitHub",
+    "published_date": "2026-02-25",
+    "version": "2.1.1",
+    "license_raw": "Apache-2.0",
+    "license_id": "apache",
+    "resource_kind": "software",
+    "keywords": [],
+    "resources": [
+      {
+        "url": "https://github.com/IEAWindSystems/windIO",
+        "name": "Source repository",
+        "format": "git"
+      },
+      {
+        "url": "https://github.com/IEAWindSystems/windIO/releases/tag/2.1.1",
+        "name": "Release 2.1.1",
+        "format": "release"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "relation": "Cites",
+        "identifier": "10.5281/zenodo.15191296",
+        "identifier_type": "DOI"
+      }
+    ],
+    "iea_task": [],
+    "withdrawn": false,
+    "extra": {
+      "github_repo_id": 263153228,
+      "github_full_name": "IEAWindSystems/windIO",
+      "github_owner": "IEAWindSystems",
+      "github_default_branch": "main",
+      "github_readme_sha": "0df51146cf8562b57388c9a38ebf86396600aee5",
+      "github_archived": false,
+      "github_fork": false,
+      "github_size_kb": 5399,
+      "github_language": "Jupyter Notebook",
+      "github_homepage": "https://ieawindsystems.github.io/windIO/"
+    }
+  },
+  "provenance": {
+    "license_id": {
+      "extraction_method": "pattern"
+    },
+    "notes": {
+      "extraction_method": "api"
+    },
+    "published_date": {
+      "extraction_method": "api"
+    },
+    "related_identifiers": {
+      "extraction_method": "pattern"
+    },
+    "resource_kind": {
+      "extraction_method": "pattern"
+    },
+    "title": {
+      "extraction_method": "api"
+    },
+    "version": {
+      "extraction_method": "api"
+    }
+  }
+}

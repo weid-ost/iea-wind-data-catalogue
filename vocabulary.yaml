@@ -11,14 +11,19 @@
 #
 # Adding a value in one place and defining it in another is how a catalogue ends
 # up with an "Other" bucket nobody can explain. Define it here or not at all;
-# `make test` fails if the code knows a value this file does not.
+# `make test` fails if the code knows a value this file does not: a kind, a
+# type, an access status, or a value the harvest shows a reader by a term
+# (harvest.resource_types.harvest_terms: inclusion bases, origin labels, read
+# states, the labelled fields).
 #
 # WHY TWO LEVELS (ADR-0040). `resource_kind` is the coarse facet and it is a
 # CKAN field, so its six values are fixed by the promotion contract (ADR-0021)
 # and by every /catalogue?kind= URL already in the wild. `resource_type` is the
 # specific one — "Journal article", "IEA Wind Recommended Practice", "Research
-# software" — derived from what the upstream source already told us. Both are
-# filterable; the specific one is what a reader sees on the record.
+# software" — derived from what the upstream source already told us. The data
+# keeps both; a reader sees one classification, the type under its kind: one
+# Type facet with the kinds as its headings, and one row, "Journal article
+# (Publication)" (#57).
 #
 # `authority` names who defines a term when it is not ours to define. The IEA
 # Wind publication types are IEA Wind's own; the research-software definition is
@@ -32,7 +37,7 @@ authorities:
     url: "https://iea-wind.org/publications/"
   iea-wind-rp:
     title: "IEA Wind TCP — Recommended Practices"
-    url: "https://iea-wind.org/publications/rp/"
+    url: "https://iea-wind.org/publications/"
   fair4rs:
     title: "FAIR Principles for Research Software (FAIR4RS Principles), v1.0"
     url: "https://doi.org/10.15497/RDA00068"
@@ -90,7 +95,9 @@ resource_kinds:
       presentations, posters and meeting records from IEA Wind Task events.
 
 # ---------------------------------------------------------------------------
-# The specific vocabulary. Every value names its parent kind.
+# The specific vocabulary. Every value names its parent kind. A kind's generic
+# type carries a `short_label`, its name under the kind's heading in the Type
+# facet, where the kind is already given.
 # ---------------------------------------------------------------------------
 resource_types:
 
@@ -99,7 +106,7 @@ resource_types:
     kind: dataset
     label: Dataset
     definition: >-
-      A published data collection. The source states no narrower type.
+      A published data collection, with no narrower type stated.
 
   # -- publication ----------------------------------------------------------
   - name: journal-article
@@ -142,9 +149,9 @@ resource_types:
   - name: publication
     kind: publication
     label: Publication (unspecified)
+    short_label: Unspecified
     definition: >-
-      The source says this is a publication but does not say which kind. The
-      catalogue does not guess.
+      A publication whose type is not stated. The catalogue does not guess.
 
   # -- report ---------------------------------------------------------------
   - name: recommended-practice
@@ -212,6 +219,7 @@ resource_types:
   - name: report
     kind: report
     label: Report (unspecified)
+    short_label: Unspecified
     definition: >-
       A report whose publisher states no narrower type.
 
@@ -276,74 +284,118 @@ resource_types:
     definition: >-
       A recording of a talk, a demonstration or an experiment.
 
+  # Many of these means the vocabulary needs a new value: add it here.
   - name: other
     kind: other
     label: Other (unspecified)
+    short_label: Unspecified
     definition: >-
-      The source states a type the catalogue has no narrower term for. If you
-      see many of these, the vocabulary needs a new value — add it here.
+      A stated type the catalogue has no narrower term for.
 
 # ---------------------------------------------------------------------------
 # Availability. What stands between a reader and the files.
+#
+# Derived when a record is materialised, from the strongest evidence it carries
+# (harvest/access.py, ADR-0041 §3 as amended by #55 and #64): the repository
+# that holds the work, then the DOI registry, then an open licence stated for
+# the work, then a curator, whose value is shown only where nothing else says
+# anything. Every record says which, in one sentence beside the value, and
+# the sentences use the terms "repository", "DOI registry", "curator" and "open
+# licence" defined under `terms` below. Nothing is ever inferred to be
+# restricted.
 # ---------------------------------------------------------------------------
 access_statuses:
   - name: open
     label: Open access
     definition: >-
-      Freely accessible — no account, request or embargo stands between you and
-      the files.
+      Anyone can read it: no account, request or embargo stands between you and
+      the files. The repository that holds the work or its DOI registry says
+      so, or the work carries an open licence, from which the catalogue derives
+      it, or, where nothing else says anything, a curator does. The record says
+      which.
 
   - name: restricted
     label: Restricted
     definition: >-
-      Access is limited: it may need a request, an approval, or membership at
-      the source.
+      Access is limited: it may need a request, an approval, or membership
+      where it is published. Only a repository, a DOI registry or a curator saying so makes
+      a record restricted; the catalogue never infers it.
 
   - name: registration-required
     label: Registration required
     definition: >-
-      You must create an account or sign in at the source before you can access
-      it.
+      You must create an account or sign in where it is published before you
+      can access it.
 
   - name: embargoed
     label: Embargoed
     definition: >-
-      Under embargo now; the source states a date on which access opens.
+      Under embargo now; a date is stated on which access opens.
 
   - name: metadata-only
     label: Metadata only
     definition: >-
       Only the metadata is published. The files themselves are not available,
-      here or at the source.
+      here or where it is published.
 
+  # The value stays `unknown`, so the facet's links keep working; what a reader
+  # sees is "Not stated" (#3 asked what "Access unknown" meant).
   - name: unknown
-    label: Access unknown
+    label: Not stated
     definition: >-
-      The source does not state the access conditions, so the catalogue does not
-      assume them. It does not mean the record is closed — only that nobody has
-      said. Where a source states access elsewhere (Zenodo does; DataCite's copy
-      of the same record does not) the catalogue goes and asks, so this bucket
-      should keep shrinking.
+      No repository or DOI registry states the access conditions, and the
+      catalogue cannot derive them from an open licence. It does not mean the
+      work is closed, only that nothing says; the catalogue never assumes access
+      nothing has stated. A public GitHub repository with no open licence
+      is "Not stated" too: anyone can see it, but being public is not a licence
+      to use it.
 
 # ---------------------------------------------------------------------------
-# The rest of the vocabulary a reader meets on a record page.
+# The rest of the vocabulary a reader meets. A term with `group: catalogue` is
+# a word for how the catalogue works: where a value came from, how a record was
+# found, and how a harvest read a source (read-in-full, read-in-part and
+# not-read are the values data/state/last-run.json gives each source, #40).
+# The Definitions page lists those under "Catalogue terminology", and the rest
+# under "Other record metadata".
 # ---------------------------------------------------------------------------
 terms:
-  - name: source
-    label: Source
-    definition: >-
-      The system the catalogue harvested this record's metadata FROM — Zenodo,
-      DataCite, Crossref, OSTI, GitHub, iea-wind.org. It is a statement about
-      where the description came from, not about where the artifact is
-      published. A record found by reading a Task publication list on
-      iea-wind.org, but deposited on Zenodo, has iea-wind.org as its source and
-      Zenodo as its host. The record page names both.
-
-  - name: host
+  - name: published-at
     label: Published at
     definition: >-
-      Where the artifact itself lives, taken from its own landing page URL.
-      This is the link to follow to get the files.
+      Where the work is: each repository or journal site that holds it or a
+      copy of it, such as Zenodo, GitHub, OSTI or a journal's own site, with a
+      link to the work there.
+
+  - name: described-by
+    label: Described by
+    definition: >-
+      The system whose description of the work the record shows: its DOI
+      registry (DataCite or Crossref), the repository that holds it, or, for
+      IEA Wind's own documents, iea-wind.org. Where several describe a work,
+      the DOI registry and the repository come before a web page. The record
+      gives the work's id at that system.
+
+  - name: change-token
+    label: Change token
+    definition: >-
+      A value the describing system changes whenever its description of the
+      work changes, such as a version number or a modification time. A new
+      token is how the catalogue knows to record the work again.
+
+  - name: read-from
+    label: Read from
+    definition: >-
+      Every system the catalogue has read the work from: its DOI registry, the
+      repositories that hold it, and the pages that list it.
+
+  - name: listed-by
+    label: Listed by
+    definition: >-
+      A page, community, organisation or search that names the work as IEA
+      Wind's: a Task's publications page, a Task's Zenodo community or GitHub
+      organisation, or a search for IEA Wind at DataCite, Crossref or OSTI. A
+      listing is why a work is in the catalogue and which Task it belongs to,
+      not where it is published.
 
   - name: iea-task
     label: IEA Wind Task
@@ -359,34 +411,144 @@ terms:
       organizations.yaml. It is the depositing or publishing organisation, not
       necessarily every author's affiliation.
 
-  - name: provenance
-    label: Provenance
+  - name: origin
+    label: Origin
+    group: catalogue
     definition: >-
-      How the catalogue came to know a field's value, recorded per field. "API"
-      means a structured API stated it. "Pattern" means a deterministic rule
-      derived it from what the source stated. "Model" means a language model
-      extracted it from a web page — those are marked on the record, and no
-      identifier is ever accepted from a model without resolving it against
-      DataCite or Crossref first.
+      Who said a value: the system that stated it (DataCite, Crossref,
+      Zenodo, GitHub, OSTI, arXiv, the Wind Data Hub or IEA Wind), or
+      "inferred by rule", "inferred by AI" or "curator". It names when the
+      catalogue read the value, where to check it and where to correct it.
+
+  - name: source
+    label: Source
+    group: catalogue
+    definition: >-
+      Where a value on a record came from: the repository or DOI registry that
+      describes the work, a page, community or organisation that lists it, or
+      a curator. A record names the source of each value.
+
+  - name: stated
+    label: Stated
+    group: catalogue
+    definition: >-
+      Given by its source and shown as the source gives it: the repository
+      that holds the work, its DOI registry, or an IEA Wind listing of it.
+
+  - name: secondary-source
+    label: Secondary source
+    group: catalogue
+    definition: >-
+      A source that describes the work besides the one whose description the
+      record shows: OSTI's record of a journal article, for example. A value
+      only a secondary source gives fills a gap, and the record names that
+      source.
+
+  - name: derived
+    label: Inferred by rule
+    group: catalogue
+    definition: >-
+      Worked out by one of the catalogue's own rules from what its sources
+      state, rather than stated by any of them: a licence mapped onto the
+      catalogue's register, a type in the catalogue's vocabulary, access from
+      an open licence, an institution matched against its register, a Task the
+      work's own title names, a citation between two records it holds.
+
+  - name: ai-inferred
+    label: Inferred by AI
+    group: catalogue
+    definition: >-
+      Read from a web page by a language model, because no system states the
+      value in a form the catalogue can read. The note names the model and its
+      confidence, and links the page it read. Only
+      pages on iea-wind.org are read this way, and no identifier is ever
+      accepted from a model.
+
+  - name: low-certainty
+    label: Low certainty
+    group: catalogue
+    definition: >-
+      Inferred by AI with less than 50% confidence. Check it before relying on
+      it.
+
+  - name: not-recorded
+    label: Not recorded
+    group: catalogue
+    definition: >-
+      The catalogue kept no record of who stated the value. No record the
+      catalogue publishes should show it; one that does is a fault to report.
+
+  - name: access-basis
+    label: Access basis
+    definition: >-
+      The sentence beside a record's availability that says what it rests on:
+      the repository or DOI registry that states it, the curator who set it,
+      the open licence the catalogue derived it from, or what was looked at
+      when nothing states it.
+
+  - name: repository
+    label: Repository
+    definition: >-
+      The service that holds a work and serves its files: Zenodo, OSTI, arXiv
+      or the Wind Data Hub. When it states the access conditions, that is the
+      strongest evidence of access the catalogue has, and it comes first. A
+      repository that serves the work's files, with a link to each, states that
+      anyone can read it, and the record names the file; one that serves none,
+      such as arXiv for a withdrawn paper, states nothing. GitHub holds code,
+      but a repository being public there is not a statement of access; its
+      licence is.
+
+  - name: doi-registry
+    label: DOI registry
+    definition: >-
+      The agency that registered a DOI and keeps its metadata: DataCite for most
+      data and software, Crossref for most published articles. A registry
+      describes the work but does not hold it, so its statement of access comes
+      after the repository's.
+
+  - name: curator
+    label: Curator
+    group: catalogue
+    definition: >-
+      A person who looks after this catalogue. A curator can add to a record (a
+      Task, a note, a link, or an access status where nothing states one) but
+      never edits a stated value: where a value is stated, that value is shown,
+      and a curator who thinks it wrong adds a note beside it.
+
+  - name: open-licence
+    label: Open licence
+    definition: >-
+      A licence that lets anyone read, use and share the work, such as Creative
+      Commons Attribution, CC0, MIT or Apache 2.0; the catalogue's licence
+      register marks which licences are open. A licence that forbids commercial
+      use or derivatives is not open. When no repository or DOI registry states
+      the access conditions, an open licence stated for the work makes it open
+      access, and the record says the catalogue derived it. A Crossref licence
+      counts only if it covers the published version from the day of
+      publication.
 
   - name: concept-doi
     label: Concept DOI
     definition: >-
-      Zenodo mints one DOI per deposited version and one "concept" DOI that
-      always resolves to the latest version. The catalogue lists the concept
-      DOI, because that is the one worth citing. Version DOIs found separately
-      are merged into it and kept — see "Merged record".
+      Repositories such as Zenodo mint one DOI per deposited version, and one
+      "concept" DOI that always resolves to the latest. The catalogue lists a
+      deposit once, under its concept DOI (the one worth citing), with every
+      version DOI it has seen as the record's Version DOIs. Searching for a
+      version DOI finds the record.
 
   - name: merged-record
     label: Merged record
     definition: >-
-      Two records the catalogue determined are the same artifact. The evidence
-      is always recorded: what was merged, into what, and on what grounds. The
-      merged-away record is retained and stays citable at its own URL — it is
-      hidden from the listings, never deleted.
+      Two records the catalogue found to be the same artifact, such as a
+      preprint and its published version. The one listed is the concept rather
+      than a version, the published work rather than a preprint, and the
+      original rather than a copy or listing of it. The evidence is recorded:
+      what was merged, into what, and why. The merged-away record keeps its
+      page, which names the record listed in its place; it is hidden from the
+      listings, never deleted.
 
   - name: suppressed-record
-    label: Removed from the listings
+    label: Removed by a curator
     definition: >-
       A record a curator took out of the catalogue's listings, with the reason
       stated on its page — most often because it was picked up by mistake and is
@@ -398,9 +560,11 @@ terms:
     definition: >-
       The grounds on which a record qualifies for the catalogue, recorded per
       record. "Direct" means it was found through an IEA Wind community,
-      organisation, Task page or a source query naming IEA Wind, or it carries a
-      Task attribution. "Cites" means it cites something the catalogue already
-      holds. "Cited by" means something the catalogue holds cites it. A record
+      organisation, Task page or a search naming IEA Wind, or it carries a
+      Task attribution, which may be a Task its own title, keywords or publisher
+      names. "Cites" means it cites something the catalogue holds directly.
+      "Cited by" means something the catalogue holds directly cites it. Two
+      works that only cite each other do not place each other. A record
       that meets none of the three is out of scope: kept and still citable at
       its own URL, but not listed. "Unassessed" is a fifth state, and a
       different thing from "out of scope": it means the record was harvested
@@ -410,15 +574,175 @@ terms:
 
   - name: out-of-scope
     label: Out of scope
+    group: catalogue
     definition: >-
       A record that meets none of the three inclusion tests. It is not deleted —
       nothing here ever is — but it is not listed either. The decision is made
       afresh every time the catalogue is rebuilt, so a repository that later
       gets cited by a Task report comes back on its own.
 
+  - name: not-included
+    label: Not included
+    group: catalogue
+    definition: >-
+      A record the harvest found and keeps, at its own URL, but does not list:
+      out of scope under the inclusion rule, removed by a curator, or merged
+      into another record. The Not included page lists every one, with the
+      routes that found it and the reason it is not listed.
+
+  - name: discovery-route
+    label: Route
+    group: catalogue
+    definition: >-
+      Where the harvest found a record: a Zenodo community, a GitHub
+      organisation or topic, an iea-wind.org Task page, or a search the
+      catalogue runs at a DOI registry or repository. A route that is an IEA Wind community, organisation or page,
+      or a search naming IEA Wind, attributes the record to IEA Wind. A record
+      can be found by several routes; one harvested before routes were recorded
+      has none.
+
+  - name: generic-route
+    label: Generic route
+    group: catalogue
+    definition: >-
+      A route anyone can put a work on, such as the GitHub topic wind-energy,
+      or a lookup the catalogue makes itself. Being found there says nothing
+      about IEA Wind, so a record found only by generic routes is listed only
+      if it cites something the catalogue holds directly, or something the
+      catalogue holds directly cites it.
+
+  - name: retired-route
+    label: Retired search
+    group: catalogue
+    definition: >-
+      A search the catalogue no longer runs, because it found works that are not
+      IEA Wind's. The records it found keep it as their route, but it no longer
+      attributes them to IEA Wind.
+
   - name: withdrawn
     label: Withdrawn
     definition: >-
-      The source has removed or retracted the artifact. The catalogue keeps the
+      Removed or retracted where it was published. The catalogue keeps the
       record and stops offering the files. Link rot is the thing a catalogue
       exists to resist, so nothing is ever deleted.
+
+  - name: read-in-full
+    label: Read in full
+    group: catalogue
+    definition: >-
+      The latest harvest read everything the catalogue asks this system for:
+      every page of every listing it follows there.
+
+  - name: read-in-part
+    label: Read in part
+    group: catalogue
+    definition: >-
+      The latest harvest reached this system but could not read all of it. What
+      it read is in the catalogue; the rest stays as it was.
+
+  - name: not-read
+    label: Not read
+    group: catalogue
+    definition: >-
+      The latest harvest could not read this system: it could not reach it, or
+      was refused. The catalogue's records from it stay as they were when a
+      harvest last read it. A system no harvest has read is "never read".
+
+# ---------------------------------------------------------------------------
+# Where works are published: the hosts a record's "Published at" names (#61).
+# A hostname matches an entry when it is one of its `hostnames` or a subdomain
+# of one; the longest match wins. A host not named here is named by the
+# publisher its DOI registry states (a journal's site), else by its hostname
+# (harvest/published.py). Name a host here when a record shows its hostname.
+# ---------------------------------------------------------------------------
+hosts:
+  - name: zenodo
+    label: Zenodo
+    hostnames: [zenodo.org]
+  - name: github
+    label: GitHub
+    hostnames: [github.com]
+  - name: osti
+    label: OSTI
+    hostnames: [osti.gov]
+  - name: wdh
+    label: Wind Data Hub
+    hostnames: [wdh.energy.gov, a2e.energy.gov]
+  - name: iea-wind
+    label: IEA Wind
+    hostnames: [iea-wind.org]
+  - name: dtu-data
+    label: DTU Data
+    hostnames: [data.dtu.dk]
+  - name: dtu-orbit
+    label: DTU Orbit
+    hostnames: [orbit.dtu.dk]
+  - name: 4tu
+    label: 4TU.ResearchData
+    hostnames: [data.4tu.nl]
+  - name: mendeley-data
+    label: Mendeley Data
+    hostnames: [data.mendeley.com]
+  - name: arxiv
+    label: arXiv
+    hostnames: [arxiv.org]
+  - name: researchgate
+    label: ResearchGate
+    hostnames: [researchgate.net]
+  - name: tib
+    label: TIB
+    hostnames: [tib.eu]
+  - name: fraunhofer
+    label: Fraunhofer-Publica
+    hostnames: [publica.fraunhofer.de]
+  - name: stuttgart-opus
+    label: OPUS, University of Stuttgart
+    hostnames: [elib.uni-stuttgart.de]
+  - name: zhaw
+    label: ZHAW digitalcollection
+    hostnames: [digitalcollection.zhaw.ch]
+  - name: edinburgh-era
+    label: Edinburgh Research Archive
+    hostnames: [era.ed.ac.uk]
+  - name: most-wiedzy
+    label: MOST Wiedzy
+    hostnames: [mostwiedzy.pl]
+  - name: copernicus
+    label: Copernicus Publications
+    hostnames: [copernicus.org]
+  - name: iop
+    label: IOP Publishing
+    hostnames: [iop.org]
+  - name: wiley
+    label: Wiley
+    hostnames: [wiley.com]
+  - name: elsevier
+    label: Elsevier
+    hostnames: [elsevier.com, sciencedirect.com]
+  - name: aiaa
+    label: AIAA
+    hostnames: [aiaa.org]
+  - name: iet
+    label: IET
+    hostnames: [theiet.org]
+  - name: sage
+    label: SAGE
+    hostnames: [sagepub.com]
+  - name: mdpi
+    label: MDPI
+    hostnames: [mdpi.com]
+  - name: aip
+    label: AIP Publishing
+    hostnames: [aip.org]
+  - name: ieee
+    label: IEEE
+    hostnames: [ieee.org]
+  - name: springer
+    label: Springer
+    hostnames: [springer.com]
+  - name: asme
+    label: ASME
+    hostnames: [asme.org]
+  - name: nlr
+    label: National Laboratory of the Rockies
+    hostnames: [nlr.gov]

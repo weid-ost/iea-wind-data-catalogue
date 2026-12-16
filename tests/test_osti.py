@@ -21,9 +21,7 @@ from harvest.adapters.osti import (
     MAPPING_VERSION,
     OSTI_DOI_PREFIXES,
     PRODUCT_TYPES,
-    TASK_GROUPS,
     OstiAdapter,
-    iea_tasks,
 )
 from harvest.events import read_events
 from harvest.http import FetchResult
@@ -372,63 +370,6 @@ class TestOsti05ReportNumber:
 
 
 # ---------------------------------------------------------------------------
-# Task attribution
-# ---------------------------------------------------------------------------
-
-
-class TestTaskAttribution:
-    def test_every_task_group_exists_in_groups_yaml(self) -> None:
-        """The literal map and groups.yaml are one contract stated twice."""
-        known = config.group_names()
-        missing = {group for group in TASK_GROUPS.values() if group not in known}
-        assert not missing, f"TASK_GROUPS points at groups that do not exist: {sorted(missing)}"
-
-    @pytest.mark.parametrize(
-        "text, expected",
-        [
-            ("IEA Wind TCP Task 49: Reference Site Conditions", ["task-49"]),
-            ("run under the International Energy Agency (IEA) Wind Task 30", ["task-30"]),
-            ("activities in the IEA Wind TCT Task 25", ["task-25"]),
-            ("IEA-Wind Task 43 digitalisation", ["task-43"]),
-            ("IEA Wind Task 25/63 reporting", ["task-25"]),
-            ("the former IEA Wind Task 36 Forecasting", ["task-36"]),
-            ("IEA Wind Technology Collaboration Programme Task 11", ["task-11"]),
-        ],
-    )
-    def test_the_task_pattern_reads_what_the_source_wrote(
-        self, text: str, expected: list[str]
-    ) -> None:
-        assert iea_tasks(text) == expected
-
-    @pytest.mark.parametrize(
-        "text",
-        [
-            "the IEA-Wind 15MW Reference Wind Turbine",
-            "the IEA Wind 15 MW Reference Wind Turbine",
-            "a new IEA Wind Task with a much broader scope",
-            "Task 49 without the programme name",
-            "17 WIND ENERGY",
-        ],
-    )
-    def test_a_reference_turbine_is_never_read_as_a_task(self, text: str) -> None:
-        assert iea_tasks(text) == []
-
-    def test_renumbered_tasks_resolve_to_the_current_group(self) -> None:
-        assert iea_tasks("IEA Wind Task 19 cold climates") == ["task-54"]
-        assert iea_tasks("IEA Wind Task 34 WREN") == ["task-59"]
-        assert iea_tasks("IEA Wind Task 63") == ["task-25"]
-
-    def test_an_unknown_task_number_is_ignored_not_guessed(self) -> None:
-        """groups[].name must exist in groups.yaml or the CKAN gate fails."""
-        assert iea_tasks("IEA Wind Task 99") == []
-
-    def test_first_mention_order_is_preserved_and_deduplicated(self) -> None:
-        assert iea_tasks("IEA Wind Task 43 and IEA Wind Task 25 and IEA Wind Task 43") == [
-            "task-43", "task-25"
-        ]
-
-
-# ---------------------------------------------------------------------------
 # The source key (ADR-0026)
 # ---------------------------------------------------------------------------
 
@@ -641,6 +582,11 @@ class TestEndToEnd:
     def test_a_metadata_only_record_offers_no_download(
         self, repo: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
+        """OSTI links no full text, so it serves no file: it states nothing (#65).
+
+        Its "metadata-only" says OSTI holds no copy, not that the work has none
+        anywhere, so the record reads "Not stated", and offers no download.
+        """
         from harvest.materialize import materialize_all
 
         monkeypatch.setenv("HARVEST_ROOT", str(repo))
@@ -648,8 +594,29 @@ class TestEndToEnd:
         materialize_all(root=repo)
         record = json.loads((repo / "data" / "records" / "osti-2323276.json").read_text("utf-8"))
         extras = {extra["key"]: extra["value"] for extra in record["extras"]}
-        assert extras["access_status"] == "metadata-only"
+        assert extras["access_status"] == "unknown"
+        assert not extras["access_basis"].startswith("Stated by OSTI")
         assert record["resources"] == []
+
+    def test_a_record_with_full_text_reads_open_and_names_it(
+        self, repo: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from harvest.materialize import materialize_all
+
+        monkeypatch.setenv("HARVEST_ROOT", str(repo))
+        run_adapter(adapter_with(self._client()), max_changes=5, events_dir=repo / "data" / "events")
+        materialize_all(root=repo)
+        opened = []
+        for path in (repo / "data" / "records").glob("*.json"):
+            record = json.loads(path.read_text("utf-8"))
+            extras = {extra["key"]: extra["value"] for extra in record["extras"]}
+            if record["resources"]:
+                assert extras["access_status"] == "open"
+                assert extras["access_basis"] == (
+                    "Stated by OSTI, the repository that holds the work, which serves its full text."
+                )
+                opened.append(path.stem)
+        assert opened
 
 
 # ---------------------------------------------------------------------------
@@ -724,6 +691,14 @@ class TestEveryPage:
         client = Flaky(records=[synthetic("1"), synthetic("2")])
         result = run_adapter(adapter_with(client, rows=2), max_changes=10, events_dir=events_dir)
         assert result.reachable is True and result.changed == 2
+        # #40: the source was read in part, and the run report says where.
+        [unread] = result.unread
+        assert " page 2: OSTI returned a body that is not JSON" in unread
+
+    def test_a_query_read_to_its_last_page_leaves_nothing_unread(self, events_dir: Path) -> None:
+        client = FakeOstiClient(records=[synthetic("1")])
+        result = run_adapter(adapter_with(client, rows=2), max_changes=10, events_dir=events_dir)
+        assert result.reachable is True and result.unread == []
 
 
 class TestTheMetadataSearch:

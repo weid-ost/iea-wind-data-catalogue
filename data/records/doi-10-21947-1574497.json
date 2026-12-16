@@ -1,12 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
       "key": "authors",
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Robertson\",\"given\":\"Amy\",\"name\":\"Robertson, Amy\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “under the International Energy Agency (IEA) Wind Task 30”\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://commons.datacite.org/doi.org/10.21947/1574497\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.21947/1574497\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:01Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1574497\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:27Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1574497\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+      "value": "Its description says “under the International Energy Agency (IEA) Wind Task 30”; its DataCite record mentions “IEA Wind Task”; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -46,7 +54,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"osti\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/servlets/purl/1574497\"}]"
     },
     {
       "key": "published_date",
@@ -70,15 +82,15 @@
     },
     {
       "key": "source_id",
-      "value": "1574497"
+      "value": "10.21947/1574497"
     },
     {
       "key": "source_key",
-      "value": "2026-08-13T10:14:48Z~m2"
+      "value": "2026-08-13T14:14:49Z~m2"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
@@ -86,11 +98,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1574497"
+      "value": "https://www.osti.gov/servlets/purl/1574497"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1574497\",\"https://www.osti.gov/dataexplorer/biblio/dataset/1574497\",\"https://www.osti.gov/servlets/purl/1574497\"]"
+      "value": "[\"https://www.osti.gov/servlets/purl/1574497\",\"https://www.osti.gov/biblio/1574497\",\"https://www.osti.gov/dataexplorer/biblio/dataset/1574497\"]"
     },
     {
       "key": "withdrawn",

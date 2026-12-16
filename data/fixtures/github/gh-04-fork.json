@@ -8,7 +8,7 @@
   "expected_slug": "github-ieawindsystems-iea37-wflo-casestudies",
   "source_system": "github",
   "source_id": "IEAWindSystems/iea37-wflo-casestudies",
-  "source_key": "267f6e5d2906400b2ee0a8ff533da7ebcc4bb47a::3ef6249373f408c9~m2",
+  "source_key": "::0a83faa661cca243~m5",
   "expected_included": false,
   "expected_exclusion_reason": "fork",
   "source": {
@@ -23,7 +23,6 @@
     "published_date": "2020-07-31",
     "license_id": "notspecified",
     "resource_kind": "software",
-    "access_status": "open",
     "keywords": [],
     "resources": [
       {
@@ -33,16 +32,13 @@
       }
     ],
     "related_identifiers": [],
-    "iea_task": [
-      "task-37"
-    ],
+    "iea_task": [],
     "withdrawn": false,
     "extra": {
       "github_repo_id": 283947278,
       "github_full_name": "IEAWindSystems/iea37-wflo-casestudies",
       "github_owner": "IEAWindSystems",
       "github_default_branch": "master",
-      "github_head_sha": "267f6e5d2906400b2ee0a8ff533da7ebcc4bb47a",
       "github_archived": false,
       "github_fork": true,
       "github_size_kb": 10032,
@@ -50,9 +46,6 @@
     }
   },
   "provenance": {
-    "iea_task": {
-      "extraction_method": "pattern"
-    },
     "license_id": {
       "extraction_method": "pattern"
     },

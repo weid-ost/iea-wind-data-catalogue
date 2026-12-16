@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Giebel\",\"given\":\"G\",\"name\":\"Giebel, G\"},{\"family\":\"Cline\",\"given\":\"J\",\"name\":\"Cline, J\"},{\"family\":\"Frank\",\"given\":\"H\",\"name\":\"Frank, H\"},{\"family\":\"Shaw\",\"given\":\"W\",\"name\":\"Shaw, W\"},{\"family\":\"Pinson\",\"given\":\"P\",\"name\":\"Pinson, P\"},{\"family\":\"Hodge\",\"given\":\"B-M\",\"name\":\"Hodge, B-M\"},{\"family\":\"Kariniotakis\",\"given\":\"G\",\"name\":\"Kariniotakis, G\"},{\"family\":\"Madsen\",\"given\":\"J\",\"name\":\"Madsen, J\"},{\"family\":\"Möhrlen\",\"given\":\"C\",\"name\":\"Möhrlen, C\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 51 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-51\",\"system\":\"ieawind\",\"task\":\"task-51\",\"url\":\"https://iea-wind.org/task51/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"}]"
     },
     {
       "key": "container",
@@ -34,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title and task-page:task-51, which is an IEA Wind attribution."
+      "value": "On the Task 51 page at iea-wind.org; its title names Task 36; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -54,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/753/3/032042\"}]"
     },
     {
       "key": "published_date",
@@ -78,11 +94,11 @@
     },
     {
       "key": "source_key",
-      "value": "b2ce34ee96daf82e~m2"
+      "value": "2020-04-11T07:08:17Z~m2"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",

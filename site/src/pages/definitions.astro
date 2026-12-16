@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { accessStatuses, authorityOf, resourceKinds, terms, typesOfKind } from '../lib/vocabulary';
+
+// Every term the catalogue shows, rendered from `vocabulary.yaml` (ADR-0040):
+// the file each chip's tooltip reads too, so this page and a chip cannot say
+// different things. A type named as its kind ("Dataset") is defined by the
+// kind's own entry, so it is not listed again under it.
+const kinds = resourceKinds.map((kind) => ({
+  kind,
+  types: typesOfKind(kind.name).filter((type) => type.name !== kind.name),
+}));
+const recordTerms = terms.filter((term) => term.group !== 'catalogue');
+const catalogueTerms = terms.filter((term) => term.group === 'catalogue');
+---
+
+<Base
+  title="Definitions — IEA Wind Data Catalogue"
+  description="What each term the IEA Wind Data Catalogue shows means: types, availability, a record's metadata and the catalogue's own terms."
+>
+  <div class="prose stack-6">
+    <h1>Definitions</h1>
+
+    <Section id="type" title="Type">
+      <p>
+        Each type belongs to one kind. Both come from what a work's sources
+        state, and IEA Wind's own publication types come first.
+      </p>
+      {kinds.map(({ kind, types }) => (
+        <Section id={`def-kind-${kind.name}`} title={kind.label} level="h3">
+          <p>{kind.definition}</p>
+          {types.length > 0 && (
+            <table class="data-table defs">
+              <caption class="visually-hidden">Types of {kind.plural ?? kind.label}</caption>
+              <thead>
+                <tr><th scope="col">Type</th><th scope="col">Definition</th></tr>
+              </thead>
+              <tbody>
+                {types.map((type) => (
+                  <tr id={`def-type-${type.name}`}>
+                    <th scope="row">{type.label}</th>
+                    <td>
+                      {type.definition}
+                      {authorityOf(type) && (
+                        <>
+                          {' '}Defined by{' '}
+                          {authorityOf(type)?.url ? (
+                            <a href={authorityOf(type)?.url} rel="noopener external">{authorityOf(type)?.title}</a>
+                          ) : (
+                            authorityOf(type)?.title
+                          )}.
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </Section>
+      ))}
+    </Section>
+
+    <Section id="availability" title="Availability">
+      <p>
+        Taken from the strongest evidence a record carries: what the repository
+        holding the work states, then its DOI registry, then an open licence,
+        then a curator where nothing else says anything. The catalogue never
+        infers that a work is restricted.
+      </p>
+      <table class="data-table defs">
+        <caption class="visually-hidden">Availability</caption>
+        <thead>
+          <tr><th scope="col">Availability</th><th scope="col">Definition</th></tr>
+        </thead>
+        <tbody>
+          {accessStatuses.map((status) => (
+            <tr id={`def-access-${status.name}`}>
+              <th scope="row">{status.label}</th>
+              <td>{status.definition}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Section>
+
+    <Section id="other-record-metadata" title="Other record metadata">
+      <table class="data-table defs">
+        <caption class="visually-hidden">Other record metadata</caption>
+        <thead>
+          <tr><th scope="col">Term</th><th scope="col">Definition</th></tr>
+        </thead>
+        <tbody>
+          {recordTerms.map((term) => (
+            <tr id={`def-${term.name}`}>
+              <th scope="row">{term.label}</th>
+              <td>{term.definition}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Section>
+
+    <Section id="catalogue-terminology" title="Catalogue terminology">
+      <table class="data-table defs">
+        <caption class="visually-hidden">Catalogue terminology</caption>
+        <thead>
+          <tr><th scope="col">Term</th><th scope="col">Definition</th></tr>
+        </thead>
+        <tbody>
+          {catalogueTerms.map((term) => (
+            <tr id={`def-${term.name}`}>
+              <th scope="row">{term.label}</th>
+              <td>{term.definition}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Section>
+  </div>
+</Base>
+
+<style>
+  /* The site's one table (global.css .data-table), laid out for a term and its
+     definition: the term column a fixed share, so every table on the page
+     lines up, and the definition wraps. */
+  .defs {
+    display: table;
+    table-layout: fixed;
+  }
+
+  .defs th[scope='col']:first-child {
+    width: 32%;
+  }
+
+  .defs th,
+  .defs td {
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  .defs tr {
+    scroll-margin-block-start: var(--space-6);
+  }
+
+  /* The term a link went to: an accent bar beside it, not a fill. */
+  .defs tr:target > th {
+    box-shadow: inset var(--panel-bar-width) 0 0 var(--border-focus);
+  }
+
+  /* Underlined at rest: beside a definition's text, colour alone would not
+     set a link apart (link-in-text-block). */
+  .defs td a {
+    text-decoration-line: underline;
+  }
+</style>

@@ -322,7 +322,7 @@
         "primary": {
           "$type": "color",
           "$value": "#5B9070",
-          "$description": "Rev 3: re-solved against surface.raised, which is the lightest surface a link actually lands on (cards, the header, source badges) — 4.56:1 there, 4.96:1 on page, 4.75:1 on the panel background, and 5.11:1 under the near-black label. The Rev 2 value (#558A6A) was solved against surface.page only and failed at 4.27:1 inside a card."
+          "$description": "Rev 3: re-solved against surface.raised, which is the lightest surface a link actually lands on (cards, the header, source badges) \u2014 4.56:1 there, 4.96:1 on page, 4.75:1 on the panel background, and 5.11:1 under the near-black label. The Rev 2 value (#558A6A) was solved against surface.page only and failed at 4.27:1 inside a card."
         },
         "hover": {
           "$type": "color",
@@ -503,6 +503,59 @@
         "bar-dark": {
           "$type": "color",
           "$value": "{color.violet.dark-text}"
+        }
+      }
+    },
+    "integrity": {
+      "$description": "The integrity of a value on a record page: the colour of the numbers that cite its notes and of its row's mark. Text and icons only, never a surface; the mark's shape says the same without the colour.",
+      "stated": {
+        "light": {
+          "$type": "color",
+          "$value": "{component.badge.provenance-api.light}"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{component.badge.provenance-api.dark}"
+        }
+      },
+      "secondary": {
+        "light": {
+          "$type": "color",
+          "$value": "{component.badge.provenance-pattern.light}"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{component.badge.provenance-pattern.dark}"
+        }
+      },
+      "ai": {
+        "light": {
+          "$type": "color",
+          "$value": "{component.badge.provenance-llm.light}"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{component.badge.provenance-llm.dark}"
+        }
+      },
+      "uncertain": {
+        "light": {
+          "$type": "color",
+          "$value": "{component.badge.availability-restricted.light}"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{component.badge.availability-restricted.dark}"
+        }
+      },
+      "conflict": {
+        "light": {
+          "$type": "color",
+          "$value": "{component.badge.lifecycle-withdrawn.light}"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{component.badge.lifecycle-withdrawn.dark}"
         }
       }
     }

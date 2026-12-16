@@ -21,7 +21,7 @@ from harvest.ckan_compat import validate_package
 from harvest.models import FieldProvenance, SourceNamespace
 
 FIXTURES = config.fixtures_dir()
-SOURCE_DIRS = ("zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh",
+SOURCE_DIRS = ("zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh", "arxiv",
                "cross-cutting", "rendering")
 
 
@@ -78,7 +78,8 @@ class TestEveryFixture:
         fixture = load(path)
         assert fixture["fixture_id"] == path.stem
         assert fixture["fixture_kind"] in (
-            "source_namespace", "record", "page", "degradation", "ui_state"
+            "source_namespace", "record", "page", "degradation", "ui_state",
+            "api_capture",  # a source API's own responses, trimmed (iea-21)
         )
         assert fixture.get("case"), "say what the fixture is for"
 
@@ -133,9 +134,14 @@ class TestEveryFixture:
         fixture = load(path)
         if fixture["fixture_kind"] != "record":
             pytest.skip("not a record fixture")
-        violations = validate_package(
-            fixture["record"], config.organization_names(), config.group_names()
-        )
+        # A cross-cutting fixture's records are what replay produces, and a
+        # test compares them; one with no events states its record directly.
+        packages = list((fixture.get("expected_records") or {}).values()) or [fixture["record"]]
+        violations = [
+            violation
+            for package in packages
+            for violation in validate_package(package, config.organization_names(), config.group_names())
+        ]
         if fixture.get("expect_violations"):
             assert violations, "this fixture exists to FAIL the CKAN gate"
         else:
@@ -245,6 +251,21 @@ def test_rendering_fixtures_only_cite_reserved_identifiers(path: Path) -> None:
     assert "https://zenodo.org/" not in text, (
         f"{path.name} points at zenodo.org; an invented record links to the sandbox host"
     )
+
+
+
+def test_no_two_rendering_fixtures_share_a_record_name() -> None:
+    """The gallery renders every fixture's record body on one page, and each
+    body's section ids are its record name: two fixtures on one slug give the
+    page duplicate ids, which the a11y gate refuses (r-14 first reused rep-08's)."""
+    names: dict[str, str] = {}
+    for path in rendering_files():
+        fixture = json.loads(path.read_text(encoding="utf-8"))
+        if fixture.get("fixture_kind") != "record":
+            continue
+        name = fixture["record"]["name"]
+        assert name not in names, f"{path.name} and {names[name]} are both {name}"
+        names[name] = path.name
 
 
 CATALOGUE = FIXTURES / "fixtures-catalogue.md"

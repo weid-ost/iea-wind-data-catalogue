@@ -3,18 +3,18 @@ type: runbook
 id: RUN-run-the-site-locally
 status: current
 date: 2026-08-31
-related: [adr-0032-site-framework-astro, adr-0023-search-via-pagefind, adr-0036-component-architecture-and-the-gallery, adr-0034-toolchain-pinning-and-no-auto-updates, run-the-a11y-gate]
+related: [adr-0032-site-framework-astro, adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels, adr-0036-component-architecture-and-the-gallery, adr-0034-toolchain-pinning-and-no-auto-updates, run-the-a11y-gate]
 tags: [runbook, site, astro]
-last_executed: 2026-09-01
+last_executed: 2026-12-15
 ---
 
 # Runbook — run the site locally
 
-**Goal:** build and preview the catalogue site, including the Pagefind index and
-the `/dev/components` gallery.
+**Goal:** build and preview the catalogue site, including the `/dev/components`
+gallery.
 **Governed by:** [[adr-0032-site-framework-astro]],
-[[adr-0023-search-via-pagefind]],
-[[adr-0036-component-architecture-and-the-gallery]].
+[[adr-0036-component-architecture-and-the-gallery]],
+[[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]].
 
 ---
 
@@ -42,21 +42,21 @@ cd site && npm ci && npm run build
 pinned; check `site/.nvmrc` or the `engines` field and match it.
 
 `npm run build` runs, in order: the token compile
-(`design/build-css.mjs` + the font sync), `astro build`, **Pagefind over
-`dist/`**, the token-discipline grep, the proof that the Zod gate still
-refuses fixture `x-08-ckan-invalid`, and the URL check
-(`scripts/check-urls.mjs`). One command produces a complete, searchable,
-checked site.
+(`design/build-css.mjs` + the font sync), `astro build`, the token-discipline
+grep, the proof that the Zod gate still refuses fixture `x-08-ckan-invalid`,
+the URL check (`scripts/check-urls.mjs`) and the render-safety check
+(`scripts/check-render.mjs`). One command produces a complete, checked site.
 
 The URL check exists because the base path is the one thing on a project-site
 deployment that nothing else notices when it is wrong: `Astro.site` already
 contains `/iea-wind-data-catalogue`, so resolving a pathname against it with the
 leading slash stripped emits the prefix **twice**. That shipped once — every
-`<link rel="canonical">` pointed at a 404 — and neither the a11y gate, nor
-Pagefind, nor the test suite caught it, because nothing on the site follows its
-own canonical link. The check now asserts that no built URL repeats the base
-segment and that every page's canonical is absolute and matches that page's own
-path.
+`<link rel="canonical">` pointed at a 404 — and neither the a11y gate nor the
+test suite caught it, because nothing on the site follows its
+own canonical link. The check now asserts four things: that every record's
+`name` is unique and equals its filename stem, that no `<loc>` appears twice in
+`sitemap.xml`, that no built URL repeats the base segment, and that every page's
+canonical is absolute and matches that page's own path.
 
 Output: `site/dist/`.
 
@@ -68,9 +68,9 @@ npm run dev        # Astro dev server, hot reload
 npm run preview    # serve the built dist/ exactly as Pages will
 ```
 
-Use `preview` whenever search matters: the Pagefind index is a **build**
-artifact, so it does not exist under `dev`. The island degrades to the
-server-rendered list there rather than erroring.
+Search and filters behave the same under `dev` and `preview`: the island
+filters the record set embedded in the page, with no index. Use `preview` to
+see `dist/` exactly as Pages will serve it.
 
 `npm run preview` is `scripts/serve.mjs`, a twenty-line static server, **not**
 `astro preview` — Astro 7's preview is a daemon that outlives the process that
@@ -80,10 +80,11 @@ started it, which is the wrong lifecycle for the a11y gate to drive.
 
 | URL | Why |
 |---|---|
-| `/` | the freshness banner from `data/state/last-run.json` → `finished_at`; the pending backlog beside it |
-| `/record/<slug>/` | a canonical record: provenance badges, task chips, source links, JSON-LD |
-| `/search/` (or the home search island) | Pagefind, and its six filters |
-| `/browse/` | the static, paginated, no-JavaScript path |
+| `/` | the status card from `data/state/last-run.json`: `finished_at`, the pending backlog, each source a run had read and the latest could not, with the date it was last read, and each read in part. Past 45 days the card says how many, by your browser's clock. Below it, the catalogue itself: the search box, the filters and every listed record, newest first (filtering and pagination need JavaScript; without it the whole list shows) |
+| `/record/<slug>/` | a canonical record: its values, each citing the numbered notes that name its sources, how to cite it, how the catalogue found it, its history, JSON-LD |
+| `/about/` | what the catalogue is, how records are added, the criteria for inclusion, and the status table the card links to (`#status`) |
+| `/definitions/` | every term from `vocabulary.yaml`, in tables: the types by kind, availability, other record metadata, and the catalogue's own terms |
+| `/not-included/` | every record the harvest found and does not list, how it was found and why it is not listed, with a yield table per route (#39) |
 | `/dev/components` | **the gallery** — every component in every fixture state |
 | `/catalog.jsonld`, `/sitemap.xml` | the machine-readable exports |
 
@@ -91,8 +92,9 @@ Note the base path: the site deploys to a GitHub Pages *project* site, so the
 local URLs are `http://localhost:4321/iea-wind-data-catalogue/…`. A custom
 domain is `SITE_BASE=/ SITE_URL=https://your.domain/ npm run build`.
 
-Records are loaded by **glob from `../records/*.json`**, so if the site shows
-nothing, run `make materialize` first ([[materialize-and-validate]]).
+Records are loaded by **glob from `../data/records/*.json`**, so if the home
+page says *Showing sample records*, run `make materialize` first
+([[materialize-and-validate]]).
 
 **Before the first harvest** `data/records/` is empty, and rather than build an empty
 site the catalogue falls back to `data/fixtures/rendering/` and says so on the
@@ -105,7 +107,7 @@ of the system.
 
 **The record boundary**
 
-- Records load via `glob({ pattern: '*.json', base: '../records' })` in
+- Records load via `glob({ pattern: '*.json', base: '../data/records' })` in
   `site/src/content.config.ts`.
 - **The Zod collection schema *is* the `validate-ckan-compat` gate**: slug
   rules, tag charset, licence register. A malformed record **fails the build**.
@@ -115,32 +117,47 @@ of the system.
 
 **Per-record rendering**
 
-- `extras.provenance` → a **violet machine-inferred badge** on every `llm` field
-  ([[adr-0028-provenance-is-displayed]], fixture `x-05`).
+- `extras.provenance` → the numbered notes every value cites: each source
+  the catalogue read, linked once, and how each other value was inferred; a
+  value's citation is coloured, and its row marked, by its integrity, violet
+  for every `llm` field ([[adr-0028-provenance-is-displayed]], fixture
+  `x-05`).
 - `extras.lifecycle_state == "withdrawn"` → the withdrawal banner,
   `role="status"`, at the top of `<main>`. **Keep the page and the URL.**
-- `extras.curator_notes` → rendered *beside* the value they annotate, with the
+- `extras.curator_notes` → a note the value they annotate cites, with the
   upstream value still shown verbatim. Both truths on the page (`x-10`).
-- `extras.access_status` → availability badge. Never imply a download that
-  requires an account or is embargoed.
-- `extras.source_urls` → "view at source" links, one per contributing system.
-- `extras.iea_task` → task chips, display names resolved from `groups.yaml`.
+- `extras.access_status` → the Availability row, labelled from
+  `vocabulary.yaml` (`unknown` reads "Not stated"), with `extras.access_basis`
+  as its note, and the availability badge on a card (#55). Never imply a
+  download that requires an account or is embargoed.
+- `extras.published_at` → the "Open at …" button beside the title, where the
+  work lives, and an "Also at" row naming its other hosts (#61).
+- `extras.iea_task` → the Task row: each Task, display names resolved from
+  `groups.yaml`, citing the notes of the claims that put the work in it (#10).
 - Record URLs are `/record/<slug>/` where `<slug>` is `package.name` — stable
   across a retitle.
-- schema.org `Dataset` JSON-LD on every record page, present in the **built
-  HTML**, not injected by script.
+- schema.org JSON-LD on every record page, present in the **built HTML**, not
+  injected by script: `Dataset` for `dataset` and `model` records (the build
+  fails otherwise), the precise type for the rest (`src/schema-types.mjs`).
 
 **Search**
 
-- Pagefind runs after `astro build`, over `dist/`.
-- Filters come from `data-pagefind-filter` attributes on the record page:
-  **task, resource kind, year, licence, source system, institution**.
+- The filters on `/` are built by `src/lib/facets.ts`: **task, type (grouped
+  by kind), year, licence, Published at (`host=`), institution, availability**
+  ([[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]] as amended by
+  #57). `<search-island>` applies them in the browser to the record set
+  embedded in the page, from `data-*` attributes on each listed record; there
+  is no index. A facet with no values is not rendered. A record shows one Type
+  chip and one Type row.
+- `/not-included/` uses the same island with facets of its own, "Why not
+  listed" (`reason=`) and "Route" (`route=`), which the page passes in
+  (`data-facets`, `data-multi`; #39).
 
 **The gallery**
 
 - `/dev/components` imports every component and renders it against **real
   records from `data/records/` plus the pathological `data/fixtures/` set**.
-- It is `data-pagefind-ignore` **and** `noindex`.
+- It is `noindex`.
 - Every component appears in it. A component that does not is not finished.
 
 **Zero JS by default**
@@ -164,44 +181,27 @@ make gates
 
 which runs `make test`, `make validate`, `make build-tokens`, and then
 `cd site && npm run gates`. `npm run gates` is the token-discipline grep, the
-`x-08` gate proof, the URL check, and `pa11y-ci` over the URL list in both
-themes ([[adr-0039-design-system]] §§7–8). It audits `dist/`, so **build
-first**.
+`x-08` gate proof, the URL check, the render-safety check, and `pa11y-ci` over
+the URL list in both themes ([[adr-0039-design-system]], *Accessibility is a
+gate, not advice* and *Token discipline and build order*). It audits `dist/`,
+so **build first**.
 
 ---
 
-**Last executed:** 2026-09-01 — `make site` from a clean tree (`node_modules/`,
-`dist/`, `.astro/` and the generated `tokens.css` all deleted first):
-`npm ci` + `npm run build` green: **36 page(s) built**, Pagefind **indexed 30
-pages** and **6 filters**. `npm run gates` green: 14/14 URLs, both themes,
-0 errors.
+**Last executed:** 2026-12-15 (#57, #58) — `npm ci` + `npm run build` green:
+**569 page(s) built** (566 record pages, the home page, About and the gallery),
+and every build gate OK: `check-tokens`, `check-ckan-gate`, `check-urls`
+(566 unique record slugs, canonicals correct) and `check-render` (6 facets
+rendered, the Type facet grouped by kind, no Kind facet or Kind row on any
+page, `r-15` shown as "board-briefing (Report)"). `npm run gates` green:
+12/12 URLs, both themes, 0 errors.
+
+Verified in a headless browser against the built site: `?kind=report` checks
+the Report heading and its types and lists 72 records; unchecking one type
+leaves the heading mixed and writes the remaining types to the URL; checking
+the heading again writes `kind=report` alone; a type and a Task filter
+together recount every kind under the Task; the Type facet collapses to its
+kinds and "Show all" lists their types.
 
 Those numbers move with `data/records/`, so read them as a shape rather than a
-constant: 30 indexed pages is one per record, 36 built pages is those plus the
-home, search, browse, about and gallery pages. The sixth filter is
-`institution`, which `src/lib/facets.ts` derives from `pkg.owner_org`; it was
-dormant for a while because no record carried one, and the facet list drops any
-facet with no values rather than rendering an empty control. All 30 records now
-carry an `owner_org`, so it is back.
-
-Verified in a headless browser against the built index, not merely built:
-search returns hits and narrows, the facets are real checkboxes and filter,
-filter state round-trips through the query string, a result links to a real
-page, the zero-results state (`r-07`) is announced through the polite live
-region, `?theme=` forces both themes and they render differently, the toggle
-cycles auto → light → dark with `aria-pressed` and `localStorage`, the stored
-choice is applied before first paint, and `prefers-reduced-motion` leaves zero
-animated elements.
-
-Two things this run changed. The canonical-URL doubling described in §1 was
-found and fixed, and `scripts/check-urls.mjs` now guards it. And the gallery
-had been hand-reproducing the search island's empty state instead of rendering
-the island; it now renders the **real** `<SearchIsland>`, so `r-07` comes out of
-the component's own template and cannot drift from it.
-
-**Known limitation:** the copy-citation button's success path cannot be
-exercised headlessly — Chrome denies `navigator.clipboard.writeText` outright
-(`NotAllowedError`, even with permissions overridden and the page focused), so
-what the smoke test verifies is the *fallback*: the button stays a real button
-and announces "Could not copy — select the text and copy it manually" through
-its live region. The success path is one of the manual passes.
+constant.

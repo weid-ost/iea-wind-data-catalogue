@@ -24,10 +24,64 @@ tags: [harvest, reconciliation, events]
 > retiring a query (ADR-0043 §2, as amended) would take the grounds away from
 > every record it once reached, however many current routes find them now.
 > Fixture `x-30`.
+>
+> **Amended 2026-12-15 (#29): a page that has not changed is not read again.**
+> A listing page the last committed run read is asked conditionally, and a 304
+> is served from what that run kept with the page's validator: its records
+> count as seen and unchanged without their keys being compared, because the
+> page is the one whose changes were all written. Validators are kept only by
+> a run that wrote every change it found, and only beside the event log they
+> stand for; any change to the code the adapter runs (a `MAPPING_VERSION` bump,
+> [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]], included:
+> its module and every harvest module it imports, since the final review of
+> #62, not the materialiser's)
+> or to the source's `sources.yaml` entry discards them. So no change can hide
+> behind a 304. The run report counts these records as `not_modified`, and a
+> no-op run now also changes `data/state/fetch-state.json` wherever a page
+> moved. Fixture `x-34`.
+>
+> **Amended 2026-12-15 (#30): GitHub's key is what the record shows.** The
+> default-branch head SHA moved on every push, so every push wrote an event
+> although the record shows nothing a push changes unless the README changes:
+> by December, 150 of the log's 453 GitHub events had been written because the
+> branch head moved and nothing else had. The key is now the latest release
+> tag, the README blob SHA and a hash of description, topics, licence, name and
+> archived flag, and the branch head is no longer requested. Name and archived
+> flag are new to the key: the record shows both, and an archived repository
+> never pushes again, so archiving used to reach the record only with some
+> later, unrelated change. The adapter's mapping version went to 3
+> ([[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]]), so each
+> GitHub record is re-keyed once. Fixture `gh-11`. Two Task 32 repositories
+> whose README badges name the same Zenodo DOI share one identity, and each
+> still writes an event every run (34 so far, unchanged keys): an identity
+> collision, which no key can fix (#18).
+>
+> **Amended 2026-12-15 (#67): a repository that has not changed is not read
+> again.** The #29 amendment above covered listing pages; GitHub's per-repository
+> requests are now asked conditionally too, the README and the one-item release
+> list, each kept with a memo that stands in for its body (the README's blob
+> SHA and what its badge resolved to; the latest release's tag, date and page).
+> A repository whose requests all answer 304 is built from its memos, and its
+> key and routes are compared as #29 requires: only if it would write nothing
+> is it counted `not_modified` instead of yielded. So the memos change what is
+> asked, never what is written. A `404` carries no validator, which is why the
+> release *list* is asked: `/releases/latest` answers most repositories, those
+> with no release, with a 404. Fixture `gh-15`.
+>
+> **Amended 2026-12-15 (H1, final review of #62): GitHub's key holds the
+> badge's resolved DOI.** The record cites the deposit its README's badge
+> resolves to, but the key held only the README's blob SHA, so a badge that
+> failed to resolve on the first read never reached the record, and one that
+> later stopped resolving stayed cited, for as long as the README did not
+> change. The resolved DOI is now hashed with what the record shows, only
+> where there is one, so a repository with no resolved badge keeps its key
+> and no mapping-version bump is needed. A read on which no registry answered
+> at all (`resolver-unreachable`, `rate-limited`) keeps the DOI the last scrape
+> cited: an outage is not a DOI that stopped resolving. Fixture `gh-03`.
 
-**Accepted (revision 2), then amended (above).** Revision 1 — a value-comparison
-event stream, agreed in turn 11 — was superseded in turn 12 by the author's
-better model.
+**Accepted (revision 2), then amended five times (above).** Revision 1 — a
+value-comparison event stream, agreed in turn 11 — was superseded in turn 12 by
+the author's better model.
 
 ## Context
 
@@ -62,7 +116,7 @@ whose semantics it owns.**
 | `zenodo` | record revision id (with the version DOI) | InvenioRDM bumps it on metadata edits — **verify the field name against a live payload** |
 | `datacite` | `attributes.updated` | reflects client metadata pushes |
 | `crossref` | `deposited` | **not** `indexed`, which churns without content change |
-| `github` | default-branch SHA + latest release tag + `hash(description, topics, licence)` | no single trustworthy field exists |
+| `github` | latest release tag + README blob SHA + `hash(description, topics, licence, name, archived, badge DOI where resolved)` | no single trustworthy field exists; what the record shows, never the branch head (amended, #30) |
 | `osti` | metadata-updated field if provided, else fallback | |
 | `wdh` | dataset-updated field if provided, else fallback | |
 | `ieawind` | normalised main-content hash | **the same value as the LLM cache-key input** |

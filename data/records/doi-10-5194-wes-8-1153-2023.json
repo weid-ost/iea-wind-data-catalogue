@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Sommerfeld\",\"given\":\"Markus\",\"name\":\"Sommerfeld, Markus\",\"orcid\":\"0000-0003-1116-5858\"},{\"family\":\"Dörenkämper\",\"given\":\"Martin\",\"name\":\"Dörenkämper, Martin\",\"orcid\":\"0000-0002-0210-5733\"},{\"family\":\"De Schutter\",\"given\":\"Jochem\",\"name\":\"De Schutter, Jochem\"},{\"family\":\"Crawford\",\"given\":\"Curran\",\"name\":\"Crawford, Curran\",\"orcid\":\"0000-0001-6047-728X\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-21T09:57:35Z\",\"label\":\"In Wind Energy Science, found by a Crossref search, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:wind-energy-science-iea-wind\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-8-1153-2023\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/1618/3/032020\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1618/3/032020\"},{\"basis\":\"cites\",\"label\":\"Cites 10.3390/en16041750\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/en16041750\"}]"
     },
     {
       "key": "container",
@@ -34,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through task-page:task-48, which is an IEA Wind attribution."
+      "value": "On the Task 48 publications page."
     },
     {
       "key": "last_seen",
@@ -54,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/8/1153/2023/\"}]"
     },
     {
       "key": "published_date",
@@ -82,11 +98,11 @@
     },
     {
       "key": "source_key",
-      "value": "ed00081fd3bc2c6d~m2"
+      "value": "2026-09-15T08:53:35Z~m2"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",

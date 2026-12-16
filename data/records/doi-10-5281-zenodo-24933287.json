@@ -1,8 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.24933288\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Millnex Oy\",\"family\":\"Alpila\",\"given\":\"Pia\",\"name\":\"Alpila, Pia\",\"orcid\":\"0009-0000-1457-7714\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-07T15:24:44Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.22057575\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.22057575\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.23807316\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.23807316\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.24471749\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.24471749\"}]"
     },
     {
       "key": "doi",
@@ -21,12 +37,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-57\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 57; its keywords name Task 57; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -46,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.24933287\"}]"
     },
     {
       "key": "published_date",
@@ -97,7 +121,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-57"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-24933287",
   "notes": "Blind prediction of the WiValdi benchmark, Phase 1 (IEA Wind Task 57, Joint Assessment of Models), with the Alpila|WIND engine 0.9.1: turbine power, thrust and torque, and the mean wake flow (three velocity components) on the benchmark's 28 wake planes, for the average case and the six measured periods. The predictions were frozen by SHA-256 checksum before the wake measurements were available to participants. Files restricted until after the benchmark's submission date.",

@@ -1,8 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.11583/dtu.31889632.v1\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Kitzing\",\"given\":\"Lena\",\"name\":\"Kitzing, Lena\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Ioannou\",\"given\":\"Anastasia\",\"name\":\"Ioannou, Anastasia\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “in the context … IEA TCP Wind Task 53”\",\"provenance\":\"pattern\",\"task\":\"task-53\",\"url\":\"https://commons.datacite.org/doi.org/10.11583/dtu.31889632\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.11583/dtu.31889632\"}]"
     },
     {
       "key": "doi",
@@ -21,12 +37,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-53\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its description says “in the context … IEA TCP Wind Task 53”; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -45,12 +65,12 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.11583/dtu.31889632.v1\",\"url\":\"https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632/1\"}]"
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
-      "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "key": "published_at",
+      "value": "[{\"host\":\"dtu-data\",\"label\":\"DTU Data\",\"url\":\"https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632\"}]"
     },
     {
       "key": "published_date",
@@ -94,14 +114,18 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632\",\"https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632/1\"]"
+      "value": "[\"https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-53"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-11583-dtu-31889632",
   "notes": "This is the accompanying Excel file of the report \"Common Fallacies in Calculating Levelised Cost of Energy (LCOE)\" developed in the context of the IEA TCP Wind Task 53 Wind Energy Economics project.",

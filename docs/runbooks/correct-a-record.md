@@ -3,9 +3,9 @@ type: runbook
 id: RUN-correct-a-record
 status: current
 date: 2026-08-31
-related: [adr-0038-source-metadata-is-never-updated-only-annotated, adr-0037-events-are-the-source-of-truth, adr-0028-provenance-is-displayed, materialize-and-validate, handle-a-withdrawn-record, record-format, adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels, adr-0042-the-concept-doi-is-the-record, adr-0043-what-belongs-in-the-catalogue]
+related: [adr-0038-source-metadata-is-never-updated-only-annotated, adr-0037-events-are-the-source-of-truth, adr-0028-provenance-is-displayed, materialize-and-validate, handle-a-withdrawn-record, record-format, adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels, adr-0041-a-mapping-improvement-must-reach-the-existing-corpus, adr-0042-the-concept-doi-is-the-record, adr-0043-what-belongs-in-the-catalogue]
 tags: [runbook, curation, annotations]
-last_executed: 2026-08-31
+last_executed: 2026-12-15
 ---
 
 # Runbook — correct a record
@@ -23,8 +23,9 @@ said.
 **You cannot correct a source value. You can only add to `local.*`.**
 
 If a Zenodo record has a typo'd title, then "a typo'd title" is *what Zenodo
-says*, and the fix belongs at Zenodo. Report it there; the record page carries a
-"report an issue at the source" link for exactly this. What you can do here is
+says*, and the fix belongs at Zenodo. Report it there; every value's origin
+note on the record page links to where it can be corrected ("Correct it at
+Zenodo"). What you can do here is
 add a **curator note** so both truths appear on the page.
 
 Three things follow, and they are the whole runbook:
@@ -41,10 +42,10 @@ Three things follow, and they are the whole runbook:
 | attribute a record to another task | `local.iea_task` | set-valued | **union** — a later Zenodo community adding Task 43 never erases your Task 49 |
 | say the upstream licence is wrong | `local.curator_notes` | set-valued | union; the wrong upstream value is still displayed verbatim, note beside it |
 | type a record the source did not type | `local.resource_kind` | scalar | **the source displaces you** if it ever starts providing it, with a notice |
-| state availability the source did not | `local.access_status` | scalar | as above |
+| state availability no source states | `local.access_status` | scalar | **every source's evidence displaces you**, with a notice: the repository's statement, the DOI registry's, or an open licence published for the work. Your value is shown, and the record page says a curator set it, only where no source says anything. If you think the source is wrong, add a curator note beside its value (§3.2, §3.3) |
 | add a related link | `local.links` | set-valued | union |
 | add a discovery URL | `local.source_urls` | set-valued | union |
-| hide a noise record from listings | `local.suppressed` | scalar | latest local event wins; the record is **retained** |
+| hide a noise record from listings | `local.suppressed` + `local.suppressed_reason` | scalar | latest local event wins; the record is **retained**, and its page shows the reason |
 | hold a corrected Tier-3 extraction | `local.pinned` + `local.pin_source_key` | scalar | the pin holds; a `pin_notice` fires when the page moves |
 | mark something gone upstream | a `withdrawn` **event**, not an annotation | — | [[handle-a-withdrawn-record]] |
 
@@ -87,16 +88,27 @@ uv run python -m harvest annotations --dry-run   # say what would be appended
 make materialize                                 # replay, then rebuild data/records/
 ```
 
-Three rules the replay enforces, so a typo fails here rather than three steps
-downstream:
+The rules the replay enforces, so a typo fails here rather than three steps
+downstream (`harvest/annotations.py`):
 
 - a file containing a `source:` key is **refused** — source metadata is never
   edited, only annotated;
+- an entry may set only the curator's fields (`harvest.models.LOCAL_CURATOR_FIELDS`:
+  `iea_task`, `resource_kind`, `access_status`, `curator_notes`, `links`,
+  `source_urls`, `suppressed`, `suppressed_reason`, `pinned`, `pin_source_key`,
+  `owner_org`); `license_id: cc-by` is refused, because a correction to a
+  source value is a curator note (§3.2);
 - the `local:` block is validated against `LocalNamespace`, so
   `iea_task: task-49` (a string where a list belongs) is an error;
+- `suppressed: true` is refused without a `suppressed_reason` in the same
+  entry, because the record page shows the reason (§3.5);
+- an `owner_org` that is not in `organizations.yaml` is refused;
 - an `iea_task` that does not resolve through `harvest.config.canonical_group`
   to a group in `groups.yaml` is refused, because the CKAN gate would otherwise
   fail the whole run for one invented task name.
+
+Each annotation the replay applies carries `curator` provenance for every field
+it sets, so the record page says a curator set the value.
 
 **An annotation for an identity nothing has harvested yet waits.** Applying it
 would materialise a record whose title is its own identity key and whose every
@@ -111,7 +123,8 @@ existing entry appends a *new* event rather than editing the old one, which is
 what an append-only log means.
 
 The worked examples live in **`docs/examples/annotations/`** — three files, one
-per identity kind, covering every row of the matrix above. They are *templates*,
+per identity kind, covering every annotation in the matrix above but
+`source_urls`. They are *templates*,
 not residents: they sit outside `data/annotations/` because the identities they name
 have never been harvested, and a permanently-pending sample makes a genuinely
 pending curator annotation invisible in the noise (compliance-11). Copy one in
@@ -120,20 +133,23 @@ reference.
 
 ## 3. Append the annotation
 
-The working path is `harvest.events.annotate`. Each call appends exactly one
-`annotated` event.
+The YAML file in §2 is the usual path. Underneath it is
+`harvest.events.annotate`, which you can call directly; each call appends
+exactly one `annotated` event.
 
-> **Use a key that exists.** `annotate()` is the low-level write path and it does
-> **not** carry the `allow_new` guard the YAML replay in §2 does: given an
-> identity nothing has harvested, it creates the event log anyway, and the next
-> `make materialize` produces a contentless record — title equal to the key,
-> empty notes, no tags, no resources (compliance-02). Copy the key out of
-> `data/records/<slug>.json` → `extras.identity_key`, or route through
-> `data/annotations/` and let the replay refuse it for you. The `KEY` below is the
+> **`annotate()` checks only that the record exists.** Given an identity nothing
+> has harvested, it refuses, as the replay does: `ValueError: no harvested
+> record for '…'; pass allow_new=True to create a local-only record
+> deliberately` (compliance-02). It checks nothing else the replay checks (§2):
+> not the field list, not `suppressed_reason`, not `groups.yaml`. And it adds
+> the `curator` provenance the replay adds only if you pass it, as below; the
+> snippets after this one leave it out for brevity. Copy the key out of
+> `data/records/<slug>.json` → `extras.identity_key`. The `KEY` below is the
 > **invented** zen-01 fixture identity; substitute a real one before running it.
 
 ```sh
 uv run python - <<'PY'
+from harvest.annotations import curator_provenance
 from harvest.events import annotate
 from harvest.models import utcnow
 
@@ -141,11 +157,13 @@ KEY = "10.5072/zenodo.1234566"      # the IDENTITY KEY, not the slug
                                     # (this one is the zen-01 FIXTURE identity —
                                     #  substitute a real key from data/records/)
 
+local = {"iea_task": ["task-49"]}
 annotate(
     KEY,
-    {"iea_task": ["task-49"]},
+    local,
     actor="curator:tom",
     note="Task 49 attribution from the IDEA workshop participant list",
+    provenance=curator_provenance(local),
 )
 PY
 ```
@@ -209,21 +227,73 @@ annotate(KEY, {"resource_kind": "dataset"},
 ```
 
 If the source later starts providing `resource_kind`, **the source wins**, your
-value stays in the log forever, and a notice appears. **Verified** — a scrape
-with `resource_kind: "software"` after the annotation above yields:
+value stays in the log forever, and a notice appears. **Verified** — a Zenodo
+scrape with `resource_kind: "software"` after the annotation above yields, from
+`resolve(KEY)`:
 
 ```
 effective resource_kind: software
 local still: {'resource_kind': 'dataset'}
-NOTICE: {'type': 'displacement', 'identity_key': 'zenodo|999',
+NOTICE: {'type': 'displacement', 'identity_key': '10.5072/zenodo.1234566',
          'field': 'resource_kind', 'displaced_local_value': 'dataset',
          'source_value': 'software', 'implicit': True}
 ```
 
-The notice reaches `data/state/last-run.json` → `notices`, which is the short list a
-curator reads monthly. **This is why a noisy source key is a nuisance rather
-than a disaster**: it can never clobber a human edit, only outrank a human
-scalar and say so.
+The notice reaches `data/state/last-run.json` → `notices` on the next
+`python -m harvest run` (§4), which is the short list a curator reads monthly.
+**This is why a noisy source key is a nuisance rather than a disaster**: it can
+never clobber a human edit, only outrank a human scalar and say so.
+
+#### An access status
+
+```python
+annotate(KEY, {"access_status": "registration-required"},
+         actor="curator:tom", note="the deposit page asks readers to sign in")
+```
+
+Use one of the statuses in `vocabulary.yaml` (`open`, `restricted`,
+`embargoed`, `registration-required`, `metadata-only`). `unknown`, or any other
+value, states nothing: it is never shown and nothing displaces it.
+
+Access is not composed like other fields. It is weighed when the record is
+materialised, strongest evidence first (`harvest/access.py`;
+[[record-format]] §4.6), and every piece of evidence a source gives displaces
+your value, with a notice (ADR-0038; ADR-0041 §3 as amended by #64):
+
+| the record also carries | it shows | notice |
+|---|---|---|
+| the repository's statement: Zenodo's, OSTI's, arXiv's or the Wind Data Hub's: `open` where it serves the work's files, otherwise its access status, anything but `unknown` and OSTI's `metadata-only` (OSTI indexing a work without its full text says nothing about access) | the repository's value, "Stated by …" | yes |
+| the DOI registry's statement: an `info:eu-repo` or COAR access term, or the words ("Open Access"), in DataCite's rights list | the registry's value, "Stated by DataCite …" | yes |
+| an open licence published for the work: DataCite's, Crossref's for the version of record from publication, or a GitHub repository's | `open`, "Derived by the catalogue from the licence: …" | yes |
+| IEA Wind's own library serving the work's file: an iea-wind.org publication whose file the site's WordPress API lists at iea-wind.org | `open`, "Stated by iea-wind.org, where IEA Wind publishes the work: …" | yes |
+| none of these | yours, "Set by a curator of this catalogue, as …" and what was looked at | no |
+
+There is no notice when the evidence agrees with you. An `access_status` that no
+rung reads is not evidence, so it never displaces you: GitHub's "open" for being
+public, in events written before #55; the one DataCite's adapter wrote before
+#55; iea-wind.org's; a repository's `unknown`. Fixture `x-42` replays each case.
+**Verified** — the annotation above on a record nothing else states access for
+reads `registration-required`, "Set by a curator of this catalogue, as no
+repository or DOI registry states the access conditions, and none states an open
+licence for the work." A Zenodo scrape with `access_status: "open"` then yields:
+
+```
+effective access: open — Stated by Zenodo, the repository that holds the work.
+NOTICE: {'type': 'displacement', 'identity_key': '10.5072/zenodo.1234566',
+         'field': 'access_status', 'displaced_local_value': 'registration-required',
+         'source_value': 'open', 'source_system': 'zenodo',
+         'basis': 'Stated by Zenodo, the repository that holds the work.',
+         'implicit': True}
+```
+
+An access notice names the system that gave the value shown, in `source_system`,
+and the sentence the record page shows beside it, in `basis`. For a licence,
+that sentence names the licence.
+
+If you think the source is wrong, a second annotation will not help: it is
+displaced in turn. Report it at the source, and add a curator note beside the
+value (§3.2, with `"field": "access_status"`). The source's value stays shown,
+as it stated it, with your note beside it (fixture `x-42`).
 
 ### 3.4 A related link
 
@@ -241,10 +311,13 @@ anything a source supplied.)
 ### 3.5 Suppress a noise record
 
 Suppression **retains** the record and its URL; it removes it from listings.
+The record page says why, so give the reason in the same annotation: the YAML
+replay refuses a `suppressed: true` without one, and `annotate()` does not check.
 
 ```python
-annotate(KEY, {"suppressed": True},
-         actor="curator:tom", note="superseded by the concept-DOI record")
+annotate(KEY, {"suppressed": True,
+               "suppressed_reason": "superseded by the concept-DOI record"},
+         actor="curator:tom", note="noise")
 ```
 
 To reverse it, append the opposite — do not delete the event:
@@ -254,15 +327,17 @@ annotate(KEY, {"suppressed": False},
          actor="curator:tom", note="un-suppress: it was not a duplicate")
 ```
 
-**Verified**: after the second annotation the `suppressed` extra is omitted
-entirely, because an empty value is never written as `""`.
+**Verified**: after the second annotation the `suppressed` and
+`suppressed_reason` extras are omitted entirely, because an empty value is
+never written as `""` and a reason is written only while the record is
+suppressed.
 
 Suppression is not deletion and never becomes deletion
 ([[adr-0027-withdrawn-records-are-retained]]).
 
 ### 3.6 Pin a Tier-3 extraction (fixture `x-09`)
 
-The carve-out in ADR-0038 §4.3: for a Tier-3 record, the "original" is our own
+ADR-0038's first carve-out: for a Tier-3 record, the "original" is our own
 inference, so a human correcting it is outranking a model's guess about our own
 output rather than overriding an authority.
 
@@ -318,17 +393,26 @@ raise_notice(KEY, "pin_notice",
              note="page redesigned 2026-09-14")
 ```
 
-Only `displacement_notice` and `pin_notice` are legal event types here.
+`raise_notice` accepts the three event types in
+`harvest.events.NOTICE_EVENT_TYPES`: `displacement_notice`, `pin_notice` and
+`merge_proposal`, which is the reconciler's (§6). Anything else is a
+`ValueError`. The event's actor is always `reconcile`.
 
 ## 4. Verify, then commit
 
 ```sh
 make materialize
 make validate
-uv run python -m harvest report | python3 -m json.tool | grep -A5 '"notices"'
-git add annotations events records
+uv run python -c 'from harvest.events import resolve; print(resolve("10.5072/zenodo.1234566").notices)'
+git add data/annotations data/events data/records
 git commit -m "annotate: Task 49 attribution and licence note on 10.5072/zenodo.1234566"
 ```
+
+`make materialize` does not write the run report, so
+`python -m harvest report` still shows the last run's notices. The third line
+shows what your annotation displaced now, with the key you annotated. The next
+`python -m harvest run` puts the same notices in `data/state/last-run.json` →
+`notices`.
 
 Rehearse anything you are unsure about under a scratch root first:
 
@@ -356,10 +440,14 @@ PY
 ## 6. Two records that are one artifact
 
 Most of this solves itself: four sources describing one DOI derive one identity
-key and compose into one record with four `source_url`s (fixture `x-01`). What
-needs a decision is a pair whose identity **keys differ** — a Zenodo software
-record and its GitHub repository, an OSTI deposit of an already-published
-article, a preprint and its published version.
+key and compose into one record with four `source_url`s (fixture `x-01`). So do
+a deposit's DOIs, whichever repository minted them: a version DOI is keyed on
+its concept on the way in wherever the registry names the concept, and is one of
+the record's `alias_dois` (#52 and #63, fixtures `x-35` and `dc-11`), so there
+is no version record to merge. What needs a decision is a pair whose identity
+**keys differ** — an OSTI deposit of an already-published article, a preprint and its published version,
+a version whose own record names no concept and whose concept's record the
+harvest did not read beside it (fixture `x-41`).
 
 ```sh
 uv run python -m harvest dedupe            # propose; writes data/state/merge-proposals.json
@@ -367,21 +455,47 @@ uv run python -m harvest dedupe --apply    # record the automatic ones as annota
 make materialize
 ```
 
-**Automatic** merges need an explicit join key — a shared DOI, a DOI badge
-carried as a related identifier, or an `IsPreprintOf` relation. `--apply`
-records each as two `annotated` events with `actor: reconcile`:
+**Automatic** merges need an explicit join key: a shared DOI; a sameness
+relation (`IsIdenticalTo`, `IsVariantFormOf`, `IsOriginalFormOf`); a version
+relation (`IsVersionOf`, `HasVersion`) the canonicaliser could not fold
+(fixtures `x-12`, `x-41`); or a preprint relation (`IsPreprintOf`,
+`IsPreviousVersionOf`). A repository and the deposit its README badge names
+are two records, joined by `Cites`, and never merged (#53). `--apply` records each merge as two
+`annotated` events with `actor: reconcile`:
 
 - the **primary** gains the other's `source_urls` and a `local.links` entry, so
   one record carries every way in;
-- the **secondary** gains `local.suppressed: true` — **retained, citable, out of
-  the listings.** A merge is a suppression, never a deletion (ADR-0027).
+- the **secondary** gains `local.suppressed: true` and `local.merged_into` —
+  **retained, citable, out of the listings.** A merge is a suppression, never a
+  deletion (ADR-0027). Its
+  page names the record it is listed as, by DOI, in a "Listed as" row, and the
+  primary's page names it in an "Also catalogued as" row; those rows replace
+  the two `local.links` entries on the page.
+
+**Which record is the primary** is one rule's, the same for every merge and
+proposal, whichever side declared the relation (`harvest.dedupe.direction`,
+#63). The first test that tells the two apart decides: the concept beats a
+version (its DOI with a `.v1` or `.1` suffix, then the concept's `alias_dois`,
+then a `HasVersion` / `IsVersionOf` nothing contradicts); the published version
+beats its preprint; a record with a DOI of its own beats a listing of it (a
+source's id, a title hash); the original beats a copy (the record declaring
+itself `IsIdenticalTo` or `IsVariantFormOf` the other; a work derived from or
+compiled by another is its own record, and never merged).
+Otherwise the keys in order, which is no judgement: a pair whose direction
+only the keys decided is yours to turn round when you confirm it. Which source
+describes a record best (`sources.yaml` precedence) never decides it.
 
 Re-running `--apply` changes nothing; the merge is already in the log. To
 reverse one, append the opposite annotation — never delete the events.
+`dedupe` reports a merge recorded the other way round from the rule's as a
+`dedupe_error` ("already merged the other way round") and leaves it as it is:
+applying the rule's merge on top of it would suppress both records. Whether
+to reverse it is a person's decision; none is in the log today.
 
 **Fuzzy** matches (title + first-author surname + year, no shared DOI, fixture
-`dc-08`) are **proposals only**. They appear in `data/state/merge-proposals.json` and
-in the run report's `notices`; `--apply` will not touch them. A wrong automatic
+`dc-08`) are **proposals only**. They appear in `data/state/merge-proposals.json`;
+`--apply` records each in the log as a `merge_proposal` event, never a merge,
+and from there it reaches the run report's `notices`. A wrong automatic
 merge hides a real record behind a suppression flag, which is worse than two
 records a human can see. Confirm one by writing the merge annotation by hand;
 reject one by leaving it alone.
@@ -411,7 +525,8 @@ should not add a few hundred requests to seven upstreams without being asked.
 
 ---
 
-**Last executed:** 2026-08-31 — every snippet in §3 was run under
-`$HARVEST_ROOT` against a scratch repository, materialised and validated
-(`validate-ckan-compat: OK — 1 record(s)`). The displacement transcript in §3.3
-is real output.
+**Last executed:** 2026-12-15 — every snippet in §3, and §4's `resolve()`
+line, was run under `$HARVEST_ROOT` against a scratch repository set up as §4
+describes, on one Zenodo record, then materialised and validated
+(`validate-ckan-compat: OK — 1 record(s)`). The two transcripts in §3.3 are
+real output. First executed 2026-08-31.

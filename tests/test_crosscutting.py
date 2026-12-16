@@ -99,6 +99,14 @@ def replay(raw: dict, root: Path) -> Path:
     return events_dir
 
 
+def the_record(fixture: dict) -> dict:
+    """A one-record fixture's record, as replay produces it (``expected_records``)."""
+    if "expected_records" not in fixture:
+        return fixture["record"]
+    [record] = fixture["expected_records"].values()
+    return record
+
+
 def materialised(root: Path) -> dict[str, dict]:
     result = materialize_all(root / "data" / "events", root / "data" / "records", root=root)
     assert not result.violations, [str(v) for v in result.violations]
@@ -195,7 +203,7 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
     def test_x01_is_one_record_with_four_source_urls(self) -> None:
         fixture, _ = load("x-01-four-way-merge")
         assert fixture["expected_record_names"] == ["doi-10-5072-zenodo-1234566"]
-        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        extras = {e["key"]: e["value"] for e in the_record(fixture)["extras"]}
         assert len(json.loads(extras["source_urls"])) == 4
         assert json.loads(extras["source_systems"]) == [
             "datacite", "github", "ieawind", "zenodo"
@@ -203,16 +211,18 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
 
     def test_x02_keeps_local_and_replaces_source_wholesale(self) -> None:
         fixture, raw = load("x-02-annotation-survives")
-        record = fixture["record"]
+        record = the_record(fixture)
         extras = {e["key"]: e["value"] for e in record["extras"]}
         assert record["title"] == raw["events"][1]["source"]["title"]
         assert "version" not in record, "the source stopped sending it, so the record loses it"
-        assert json.loads(extras["iea_task"]) == ["task-31"]
+        # Task 31 from the curator, and Task 43 from the community the record
+        # is in: a route that names a Task is a claim for it (#59).
+        assert json.loads(extras["iea_task"]) == ["task-31", "task-43"]
         assert "curator_notes" in extras
 
     def test_x03_records_the_displacement(self) -> None:
         fixture, _ = load("x-03-scalar-displacement")
-        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        extras = {e["key"]: e["value"] for e in the_record(fixture)["extras"]}
         assert extras["resource_kind"] == "software"
         [notice] = fixture["expected_notices"]
         assert notice["type"] == "displacement"
@@ -220,9 +230,9 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
 
     def test_x04_unions_the_tasks(self) -> None:
         fixture, _ = load("x-04-set-union")
-        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        extras = {e["key"]: e["value"] for e in the_record(fixture)["extras"]}
         assert json.loads(extras["iea_task"]) == ["task-43", "task-49"]
-        assert fixture["record"]["groups"] == [{"name": "task-43"}, {"name": "task-49"}]
+        assert the_record(fixture)["groups"] == [{"name": "task-43"}, {"name": "task-49"}]
 
     def test_x05_badges_exactly_the_machine_inferred_fields(self) -> None:
         """The catalogue's Expected handling for x-05, asserted rather than promised.
@@ -235,7 +245,7 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
         suppressed.
         """
         fixture, _ = load("x-05-low-confidence")
-        record = fixture["record"]
+        record = the_record(fixture)
         extras = {e["key"]: e["value"] for e in record["extras"]}
         provenance = json.loads(extras["provenance"])
 
@@ -272,7 +282,7 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
 
     def test_x09_the_pin_holds_and_the_notice_fires(self) -> None:
         fixture, _ = load("x-09-pinned-extraction")
-        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        extras = {e["key"]: e["value"] for e in the_record(fixture)["extras"]}
         assert extras["pinned"] == "true"
         assert extras["resource_kind"] == "software", "the pin holds"
         [notice] = fixture["expected_notices"]
@@ -281,15 +291,55 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
 
     def test_x10_shows_the_wrong_value_verbatim_with_the_note_beside_it(self) -> None:
         fixture, _ = load("x-10-curator-note")
-        record = fixture["record"]
+        record = the_record(fixture)
         assert record["license_id"] == "cc-by", "exactly what the source said"
         extras = {e["key"]: e["value"] for e in record["extras"]}
         note = json.loads(extras["curator_notes"])[0]
         assert note["field"] == "license_id" and "CC-BY-NC" in note["note"]
 
+    def test_x35_each_field_names_the_system_whose_value_it_shows(self) -> None:
+        """#54, on the shape of the record behind 10.5281/zenodo.13225353.
+
+        iea-wind.org scraped both records last. The first shows DataCite's
+        title, and its provenance says so; the second shows Zenodo's.
+        """
+        fixture, raw = load("x-36-provenance-follows-the-value")
+        records = fixture["expected_records"]
+
+        described = records["doi-10-5072-zenodo-3500353"]
+        extras = {e["key"]: e["value"] for e in described["extras"]}
+        provenance = json.loads(extras["provenance"])
+        datacite = next(e for e in raw["events"] if e["source_system"] == "datacite")
+        assert described["title"] == datacite["source"]["title"]
+        assert provenance["title"] == {"extraction_method": "api", "source_system": "datacite"}
+        # Every value DataCite stated names DataCite, whoever else stated it too (#60).
+        for field, value in datacite["source"].items():
+            if value and field in provenance and "source_system" in provenance[field]:
+                assert provenance[field]["source_system"] == "datacite", field
+        assert provenance["iea_task"]["source_systems"] == ["ieawind"]
+        assert (extras["source_system"], extras["source_id"], extras["source_key"]) == (
+            "datacite", datacite["source_id"], datacite["source_key"]
+        )
+
+        zenodo_ieawind = records["doi-10-5072-zenodo-3500411"]
+        extras = {e["key"]: e["value"] for e in zenodo_ieawind["extras"]}
+        provenance = json.loads(extras["provenance"])
+        assert provenance["title"]["source_system"] == "zenodo"
+        assert extras["published_date"] == "2024-08-06", "Zenodo's date, not the page's year"
+        # Zenodo stated the date and publisher it shows, with no entry of its
+        # own: the origin is Zenodo's, never the page's (#60).
+        assert provenance["published_date"] == {"extraction_method": "api", "source_system": "zenodo"}
+        assert provenance["publisher"] == {"extraction_method": "api", "source_system": "zenodo"}
+        assert provenance["iea_task"]["source_systems"] == ["zenodo", "ieawind"]
+        assert json.loads(extras["iea_task"]) == ["task-43", "task-49"]
+        assert extras["source_system"] == "zenodo"
+        assert zenodo_ieawind["owner_org"] == "zenodo-community", (
+            "Zenodo describes it; who scraped last does not decide the fallback"
+        )
+
     def test_x25_a_curator_suppression_carries_its_reason_and_is_not_a_merge(self) -> None:
         fixture, _ = load("x-25-curator-suppression")
-        extras = {e["key"]: e["value"] for e in fixture["record"]["extras"]}
+        extras = {e["key"]: e["value"] for e in the_record(fixture)["extras"]}
         assert extras["suppressed"] == "true"
         assert extras["suppressed_reason"].startswith("Not IEA Wind work.")
         assert "merged_into" not in extras, "that is what tells the page it is not a merge"
@@ -350,7 +400,7 @@ class TestX08EndToEnd:
         # The filename stem must be legal even though the record's name is not,
         # or the file could never have been written by materialize in the first place.
         (repo / "data" / "records" / "x-08-ckan-invalid.json").write_text(
-            json.dumps(fixture["record"], indent=2), encoding="utf-8"
+            json.dumps(the_record(fixture), indent=2), encoding="utf-8"
         )
 
         violations = validate_records(repo / "data" / "records", root=repo)
@@ -376,9 +426,9 @@ class TestDefensiveLimits:
     """scrape-07 / scrape-11: nothing upstream may inflate this repository.
 
     ``data/events/*.jsonl`` and ``data/records/*.json`` are committed on every change and
-    then rendered as HTML and indexed by Pagefind. With no cap anywhere, one
-    upstream description of ten million characters produced a 10 MB event line,
-    a 10 MB record, a 10 MB page and a Pagefind entry to match — and the CKAN
+    then rendered as HTML. With no cap anywhere, one upstream description of
+    ten million characters produced a 10 MB event line, a 10 MB record and a
+    10 MB page to match — and the CKAN
     gate reported zero violations.
     """
 

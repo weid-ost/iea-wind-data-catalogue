@@ -1,12 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
       "key": "authors",
       "value": "[{\"affiliation\":\"Lancaster University (Lancaster, United Kingdom)\",\"family\":\"Campobasso\",\"given\":\"M. Sergio\",\"name\":\"Campobasso, M. Sergio\",\"orcid\":\"0000-0001-8885-0517\"},{\"family\":\"Castorrini\",\"given\":\"Alessio\",\"name\":\"Castorrini, Alessio\"},{\"family\":\"Bretos\",\"given\":\"David\",\"name\":\"Bretos, David\"},{\"family\":\"Mendez\",\"given\":\"Beatriz\",\"name\":\"Mendez, Beatriz\"},{\"family\":\"Maniaci\",\"given\":\"David C.\",\"name\":\"Maniaci, David C.\"},{\"family\":\"Theron\",\"given\":\"Johannes N.\",\"name\":\"Theron, Johannes N.\",\"orcid\":\"0000-0002-2867-8919\"},{\"family\":\"Meyer Forsting\",\"given\":\"Alexander\",\"name\":\"Meyer Forsting, Alexander\",\"orcid\":\"0000-0002-3133-1860\"},{\"family\":\"Sørensen\",\"given\":\"Niels N.\",\"name\":\"Sørensen, Niels N.\"},{\"family\":\"Vimalakanthan\",\"given\":\"Kisorthman\",\"name\":\"Vimalakanthan, Kisorthman\"},{\"family\":\"Caboni\",\"given\":\"Marco\",\"name\":\"Caboni, Marco\",\"orcid\":\"0009-0006-9383-8057\"},{\"family\":\"Gutierrez\",\"given\":\"Ruben\",\"name\":\"Gutierrez, Ruben\",\"orcid\":\"0000-0003-1471-9668\"},{\"family\":\"Gorbachova\",\"given\":\"Yana\",\"name\":\"Gorbachova, Yana\"},{\"family\":\"Aihara\",\"given\":\"Aya\",\"name\":\"Aihara, Aya\",\"orcid\":\"0000-0001-8181-8119\"},{\"family\":\"Grasso\",\"given\":\"Francesco\",\"name\":\"Grasso, Francesco\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 46\",\"provenance\":\"pattern\",\"task\":\"task-46\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-4521-2026\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-12-14T22:43:21Z\",\"label\":\"In Wind Energy Science, found by a Crossref search, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:wind-energy-science-iea-wind\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-4521-2026\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-4521-2026\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-12-14T20:56:09Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17432395\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:30Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17432395\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.22810000\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.22810000\"}]"
     },
     {
       "key": "container",
@@ -38,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+      "value": "Its title names Task 46; its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -58,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/11/4521/2026/\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/17432395\"}]"
     },
     {
       "key": "published_date",
@@ -86,15 +98,15 @@
     },
     {
       "key": "source_id",
-      "value": "17432395"
+      "value": "10.5194/wes-11-4521-2026"
     },
     {
       "key": "source_key",
-      "value": "2026-12-12T01:30:23Z~m2"
+      "value": "2026-12-08T05:17:28Z~m2"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
@@ -102,11 +114,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/17432395"
+      "value": "https://doi.org/10.5194/wes-11-4521-2026"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/17432395\",\"https://www.osti.gov/pages/biblio/17432395\",\"https://doi.org/10.5194/wes-11-4521-2026\",\"https://wes.copernicus.org/articles/11/4521/2026/\"]"
+      "value": "[\"https://doi.org/10.5194/wes-11-4521-2026\",\"https://www.osti.gov/biblio/17432395\",\"https://www.osti.gov/pages/biblio/17432395\",\"https://wes.copernicus.org/articles/11/4521/2026/\"]"
     },
     {
       "key": "withdrawn",

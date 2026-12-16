@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its 2 files, “IEAWindTask52_NML-X_SimplePlusWhitepaper_v1.0.pdf” among them."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.19195803\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Vaisala (United States)\",\"family\":\"Black\",\"given\":\"Andrew\",\"name\":\"Black, Andrew\",\"orcid\":\"0000-0002-2319-4384\"},{\"family\":\"Keefe-Reitzel\",\"given\":\"Dylan\",\"name\":\"Keefe-Reitzel, Dylan\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Letizia\",\"given\":\"Stefano\",\"name\":\"Letizia, Stefano\",\"orcid\":\"0000-0001-5999-0131\"},{\"affiliation\":\"Enel Green Power\",\"family\":\"Valldecabres Sanmartin\",\"given\":\"Laura\",\"name\":\"Valldecabres Sanmartin, Laura\",\"orcid\":\"0000-0002-6943-2018\"},{\"affiliation\":\"DNV\",\"family\":\"Dexter\",\"given\":\"Reesa\",\"name\":\"Dexter, Reesa\"},{\"affiliation\":\"ZX Lidars\",\"family\":\"Medley\",\"given\":\"John\",\"name\":\"Medley, John\"},{\"affiliation\":\"Enel Green Power\",\"family\":\"Pedrayes\",\"given\":\"Maria Jose\",\"name\":\"Pedrayes, Maria Jose\"},{\"affiliation\":\"Bureau Veritas\",\"family\":\"Chang\",\"given\":\"Andy\",\"name\":\"Chang, Andy\"},{\"affiliation\":\"Bureau Veritas\",\"family\":\"Bernadett\",\"given\":\"Dan\",\"name\":\"Bernadett, Dan\"},{\"affiliation\":\"Nordex (Germany)\",\"family\":\"Giyanani\",\"given\":\"Ashim\",\"name\":\"Giyanani, Ashim\"},{\"affiliation\":\"Siemens Gamesa Renewable Energy (Spain)\",\"family\":\"Termignoni\",\"given\":\"Luiza\",\"name\":\"Termignoni, Luiza\"},{\"affiliation\":\"Energie Baden-Württemberg (Germany)\",\"family\":\"Reichert\",\"given\":\"Jens\",\"name\":\"Reichert, Jens\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:08Z\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask52\",\"system\":\"zenodo\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.19195802\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.19195802\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.19195802\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\" and community:ieawindtask52, which is an IEA Wind attribution."
+      "value": "In the Task 52 Zenodo community; its title names Task 52; its keywords name Task 52; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -53,12 +65,12 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.19195803\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.19195803\"}]"
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
-      "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.19195802\"}]"
     },
     {
       "key": "published_date",
@@ -98,11 +110,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/19195803"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.19195802"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/19195803\",\"https://zenodo.org/doi/10.5281/zenodo.19195802\",\"https://zenodo.org/doi/10.5281/zenodo.19195803\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.19195802\",\"https://zenodo.org/records/19195803\"]"
     },
     {
       "key": "withdrawn",

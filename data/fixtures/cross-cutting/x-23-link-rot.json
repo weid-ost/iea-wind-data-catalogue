@@ -10,137 +10,24 @@
   "expected_record_names": [
     "doi-10-5281-zenodo-8000008"
   ],
-  "record": {
-    "extras": [
-      {
-        "key": "access_status",
-        "value": "open"
-      },
-      {
-        "key": "authors",
-        "value": "[{\"name\":\"Nowak, Piotr\"}]"
-      },
-      {
-        "key": "doi",
-        "value": "10.5281/zenodo.8000008"
-      },
-      {
-        "key": "first_seen",
-        "value": "2026-08-24T03:14:00Z"
-      },
-      {
-        "key": "identity_key",
-        "value": "10.5281/zenodo.8000008"
-      },
-      {
-        "key": "identity_kind",
-        "value": "doi"
-      },
-      {
-        "key": "iea_task",
-        "value": "[\"task-11\"]"
-      },
-      {
-        "key": "inclusion_basis",
-        "value": "direct"
-      },
-      {
-        "key": "inclusion_evidence",
-        "value": "Found through task-page:task-43, which is an IEA Wind attribution."
-      },
-      {
-        "key": "last_seen",
-        "value": "2026-08-24T03:14:00Z"
-      },
-      {
-        "key": "license_mapped",
-        "value": "true"
-      },
-      {
-        "key": "license_raw",
-        "value": "cc-by-4.0"
-      },
-      {
-        "key": "lifecycle_state",
-        "value": "active"
-      },
-      {
-        "key": "provenance",
-        "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"}}"
-      },
-      {
-        "key": "published_date",
-        "value": "2019"
-      },
-      {
-        "key": "resource_kind",
-        "value": "report"
-      },
-      {
-        "key": "resource_type",
-        "value": "report"
-      },
-      {
-        "key": "source_id",
-        "value": "task11/publications#7"
-      },
-      {
-        "key": "source_key",
-        "value": "9a8b7c6d5e4f3021"
-      },
-      {
-        "key": "source_system",
-        "value": "ieawind"
-      },
-      {
-        "key": "source_systems",
-        "value": "[\"ieawind\"]"
-      },
-      {
-        "key": "source_url",
-        "value": "https://iea-wind.org/task11/publications/"
-      },
-      {
-        "key": "source_urls",
-        "value": "[\"https://iea-wind.org/task11/publications/\",\"https://zenodo.org/records/8000009\"]"
-      },
-      {
-        "key": "withdrawn",
-        "value": "false"
-      }
-    ],
-    "groups": [
-      {
-        "name": "task-11"
-      }
-    ],
-    "license_id": "cc-by",
-    "name": "doi-10-5281-zenodo-8000008",
-    "notes": "",
-    "owner_org": "unattributed",
-    "private": false,
-    "resources": [
-      {
-        "format": "pdf",
-        "name": "task11-final.pdf",
-        "url": "https://iea-wind.org/wp-content/uploads/task11-final.pdf"
-      }
-    ],
-    "state": "active",
-    "tags": [],
-    "title": "Task 11 final technical report",
-    "url": "https://iea-wind.org/task11/publications/"
-  },
   "expected_records": {
     "doi-10-5281-zenodo-8000008": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and the licence shown, Creative Commons Attribution, was read by way of iea-wind.org, not from the DOI registry."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
         },
         {
           "key": "authors",
           "value": "[{\"name\":\"Nowak, Piotr\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T03:14:00Z\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 11 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-11\"}]"
         },
         {
           "key": "doi",
@@ -160,7 +47,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-11\"]"
+          "value": "[\"task-11\",\"task-43\"]"
         },
         {
           "key": "inclusion_basis",
@@ -168,7 +55,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+          "value": "On the Task 43 page at iea-wind.org; on the Task 11 page at iea-wind.org."
         },
         {
           "key": "last_seen",
@@ -188,7 +75,7 @@
         },
         {
           "key": "provenance",
-          "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"}}"
+          "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
         },
         {
           "key": "published_date",
@@ -234,6 +121,9 @@
       "groups": [
         {
           "name": "task-11"
+        },
+        {
+          "name": "task-43"
         }
       ],
       "license_id": "cc-by",

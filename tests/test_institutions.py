@@ -60,6 +60,25 @@ class TestMatchingAgainstTheRegister:
         assert match_organization("National Renewable Energy Laboratory (NREL)") == "nrel"
 
 
+class TestATaskOrganisationIsIEAWind:
+    """#66: the Task GitHub organisations' logins have no separator an alias finds."""
+
+    @pytest.mark.parametrize(
+        "login",
+        ["IEAWindTask37", "IEAWindTask44", "IEAWindTask48", "IEAWindTask49", "IEAWindTask50",
+         "IEAWindTask52", "IEAWind-Task19", "IEA-Task-43", "IEA-Wind-Task-32", "IEAWindSystems"],
+    )
+    def test_every_task_login_is_iea_wind(self, login: str) -> None:
+        assert match_organization(login) == "iea-wind"
+
+    @pytest.mark.parametrize("login", ["IEA-PVPS-Task13", "IEAWindTask37-fork", "notIEAWindTask37"])
+    def test_the_rule_matches_the_whole_login(self, login: str) -> None:
+        assert match_organization(login) is None
+
+    def test_the_github_owner_signal_uses_the_rule(self) -> None:
+        assert infer_owner_org({"extra": {"github_owner": "IEAWindTask50"}}) == ("iea-wind", "github-owner")
+
+
 class TestTheSignalOrder:
     def test_a_stated_owner_org_is_taken_as_stated(self) -> None:
         assert infer_owner_org({"owner_org": "dtu"}) == ("dtu", "stated")
@@ -110,8 +129,19 @@ class TestWhatItRefusesToGuess:
 
     def test_a_zenodo_deposit_that_states_no_affiliation_says_so_specifically(self) -> None:
         """`zenodo-community` is a truer statement than `unattributed`."""
-        owner, _ = infer_owner_org({"title": "T"}, source_system="zenodo")
+        owner, _ = infer_owner_org({"title": "T"}, source_systems=["zenodo"])
         assert owner == "zenodo-community"
+
+    def test_any_system_that_describes_it_on_zenodo_says_so(self) -> None:
+        """Which systems describe a record decides, not which scraped last (#54).
+
+        Four records DataCite and Zenodo both describe carry "DHI Technical
+        Report" as publisher, which names no register entry; they fell back to
+        `zenodo-community` only while Zenodo happened to be the last to scrape.
+        """
+        effective = {"title": "T", "publisher": "DHI Technical Report"}
+        assert infer_owner_org(effective, ["datacite", "zenodo"])[0] == "zenodo-community"
+        assert infer_owner_org(effective, ["datacite", "ieawind"])[0] == DEFAULT_OWNER_ORG
 
     def test_a_copublished_dataset_is_attributed_to_one_of_its_institutions(self) -> None:
         """Stated plainly: this is attribution, not ownership, and it picks one."""

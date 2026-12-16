@@ -1,0 +1,56 @@
+---
+/**
+ * How a record that is not listed was found, and why it is not listed (#39).
+ *
+ * Each route that found it, linked to the evidence its claim gives (the topic,
+ * the community, the record at the registry a search returned), with the date
+ * it first found it and, when the route does not count, a tag saying why
+ * (generic, or retired). Then the reason: out of scope under the inclusion rule
+ * (ADR-0043), defined once on About and on the page; a curator's removal, in the
+ * curator's words; or the merge, naming the record listed in its place. #16's
+ * relevance verdict will be one more reason.
+ */
+import MetadataList, { type Row } from './MetadataList.astro';
+import { extra, formatDate, isMergedAway, type CkanPackage } from '../lib/record';
+import { mergedTarget } from '../lib/catalogue';
+import { DISCOUNT_TERMS, curatorReasonOf, reasonLabel, reasonsOf, routesOf } from '../lib/notIncluded';
+import { termTip } from '../lib/tooltips';
+import { termLabel } from '../lib/vocabulary';
+import { recordPath } from '../lib/url';
+
+interface Props {
+  pkg: CkanPackage;
+}
+const { pkg } = Astro.props;
+
+const target = isMergedAway(pkg) ? await mergedTarget(pkg) : undefined;
+// A merge names the record listed in its place, in the one row.
+const reasons = reasonsOf(pkg).filter((reason) => !(target && reason === 'merged-record'));
+
+const rows: Row[] = [
+  {
+    label: termLabel('discovery-route'),
+    items: routesOf(pkg).map((route) => {
+      const term = route.discounted && DISCOUNT_TERMS[route.discounted];
+      return {
+        value: route.label,
+        href: route.url,
+        tag: term ? { label: termLabel(term), tip: termTip(term) } : undefined,
+        detail: route.firstSeen ? `first seen ${formatDate(route.firstSeen)}` : undefined,
+      };
+    }),
+  },
+  {
+    label: 'Reason',
+    items: [
+      ...reasons.map(reasonLabel),
+      ...(target
+        ? [{ value: `Merged into ${extra(target.pkg, 'doi') ?? target.pkg.title}`, href: recordPath(target.pkg.name) }]
+        : []),
+    ],
+    detail: curatorReasonOf(pkg),
+  },
+];
+---
+
+<MetadataList rows={rows} />

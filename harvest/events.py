@@ -19,24 +19,41 @@ URL — and every line carries the unabbreviated ``identity_key`` inside it.
 1. ``scraped`` replaces that *source system's* contribution wholesale. When
    several systems describe one identity (fixture ``x-01``), each system's
    block is replaced independently and the blocks are composed in the
-   precedence order declared in ``sources.yaml``.
+   precedence order declared in ``sources.yaml``. Two things accumulate from
+   every scrape instead: the discovery routes (ADR-0043) and the record's
+   ``alias_dois`` (#52), because neither stops being true when a later scrape
+   does not repeat it. Each system's accumulated ``alias_dois`` then compose
+   like any other union, so the order the systems scraped in changes nothing.
 2. ``annotated`` sets ``local`` fields, latest event wins per field — except
    for :data:`~harvest.models.SET_VALUED_FIELDS`, which union.
 3. Effective value = source if the source provides one, else local; set-valued
    fields union both. A scalar the source has taken over is a **displacement**:
-   the local value is still in the log, and a notice is raised.
+   the local value is still in the log, and a notice is raised. Access is
+   weighed rather than composed (:mod:`harvest.access`), so a curator's
+   ``access_status`` is displaced, with the notice, exactly when the
+   repository's statement, the DOI registry's or an open licence published
+   for the work gives a different one (#64).
 4. ``withdrawn`` marks the record withdrawn. It is never deleted (ADR-0027).
+5. **Provenance follows the value shown** (#54). A scalar's provenance is the
+   entry the winning system recorded for it, naming that system; a
+   set-valued field's names every system that contributed to the union. The
+   composition that picks the value is the one that picks its provenance, so
+   the two cannot disagree. A value a system's block states with no entry of
+   its own was stated by that system: ``api``, naming it (#60).
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Sequence
 
 from harvest import config
+from harvest.access import displacing_evidence
 from harvest.identity import disambiguated_slug, slug_for_identity
+from harvest.licenses import UNMAPPED_LICENSE_ID
 from harvest.models import (
     SET_VALUED_FIELDS,
     sanitise_payload,
@@ -52,6 +69,7 @@ __all__ = [
     "append_event",
     "read_events",
     "read_all_events",
+    "fingerprint",
     "iter_identity_keys",
     "last_event",
     "last_source_key",
@@ -76,6 +94,7 @@ DEFAULT_SOURCE_PRECEDENCE: dict[str, int] = {
     "crossref": 20,
     "zenodo": 30,
     "osti": 40,
+    "arxiv": 45,
     "wdh": 50,
     "github": 60,
     "ieawind": 90,
@@ -285,6 +304,21 @@ def iter_identity_keys(events_dir: Path | None = None) -> Iterator[str]:
 def read_all_events(events_dir: Path | None = None) -> dict[str, list[Event]]:
     """``{identity_key: [Event, ...]}`` for the whole log."""
     return {key: read_events(key, events_dir) for key in iter_identity_keys(events_dir)}
+
+
+def fingerprint(events_dir: Path | None = None) -> str:
+    """A hash of every event file, names and bytes: which log this is.
+
+    The fetch state is saved with it and used only beside the same log (#29),
+    so putting events back, deleting them or editing one by hand makes the
+    next run read every page in full rather than answer 304 for changes the
+    log no longer holds.
+    """
+    directory = events_dir or config.events_dir()
+    digest = hashlib.sha256()
+    for path in sorted(directory.glob("*.jsonl")) if directory.exists() else []:
+        digest.update(path.name.encode("utf-8") + b"\0" + path.read_bytes() + b"\0")
+    return digest.hexdigest()[:16]
 
 
 def last_event(
@@ -509,10 +543,15 @@ def _load_precedence(precedence: dict[str, int] | None) -> dict[str, int]:
     return declared or DEFAULT_SOURCE_PRECEDENCE
 
 
+def _ranked(systems: Iterable[str], precedence: dict[str, int]) -> list[str]:
+    """Systems best first: the lowest precedence number, then by name."""
+    return sorted(systems, key=lambda system: (precedence.get(system, 500), system))
+
+
 def _compose_source(
     by_system: dict[str, dict[str, Any]],
     precedence: dict[str, int],
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], dict[str, list[str]]]:
     """Compose several systems' source blocks into one ``source`` view.
 
     Higher-precedence systems (lower number) win scalars; set-valued fields
@@ -527,27 +566,132 @@ def _compose_source(
     Zenodo's resource type — the single most specific classification signal in
     the catalogue (ADR-0040, fixture ``x-11``). It is therefore merged key by
     key, with precedence deciding only where two systems use the *same* key.
+
+    Returns ``(composed, supplied_by)``. ``supplied_by[field]`` names the
+    systems whose value the composed field shows, best first: the one winner of
+    a scalar, and every system that put something in a set-valued field or in
+    ``extra``. A field no system states a value for has no entry. Provenance is
+    read from this (#54), so it follows the value by construction.
     """
-    order = sorted(
-        by_system,
-        key=lambda system: (precedence.get(system, 500), system),
-        reverse=True,  # apply worst first so the best overwrites last
-    )
     composed: dict[str, Any] = {}
-    for system in order:
+    supplied_by: dict[str, list[str]] = {}
+    # Apply worst first so the best overwrites last.
+    for system in reversed(_ranked(by_system, precedence)):
         block = by_system[system]["source"]
         for key, value in block.items():
             if key in SET_VALUED_FIELDS:
                 composed[key] = _union(composed.get(key), value)
+                if not _is_empty(value):
+                    supplied_by.setdefault(key, []).insert(0, system)
             elif key == "extra" and isinstance(value, dict):
                 merged = dict(composed.get("extra") or {})
-                merged.update({k: v for k, v in value.items() if not _is_empty(v)})
+                stated = {k: v for k, v in value.items() if not _is_empty(v)}
+                merged.update(stated)
                 composed["extra"] = merged
+                if stated:
+                    supplied_by.setdefault(key, []).insert(0, system)
             elif not _is_empty(value):
                 composed[key] = value
+                supplied_by[key] = [system]
             else:
                 composed.setdefault(key, value)
-    return composed
+    _compose_licence(composed, supplied_by, by_system, precedence)
+    return composed, supplied_by
+
+
+def _states_a_licence(block: dict[str, Any]) -> bool:
+    """A licence the system stated: an id other than ``notspecified``, or any raw text."""
+    license_id = block.get("license_id")
+    return not _is_empty(block.get("license_raw")) or (
+        not _is_empty(license_id) and license_id != UNMAPPED_LICENSE_ID
+    )
+
+
+def _compose_licence(
+    composed: dict[str, Any],
+    supplied_by: dict[str, list[str]],
+    by_system: dict[str, dict[str, Any]],
+    precedence: dict[str, int],
+) -> None:
+    """``license_id`` and ``license_raw`` from one system: the best placed that states one.
+
+    An adapter writes ``notspecified`` where its system states no licence, and
+    that is not a statement to rank: DataCite's ``notspecified`` displaced
+    OSTI's ``bsd-3-clause`` while OSTI's raw text stayed beside it
+    (doi-10-11578-dc-20260708-1). The pair is one statement, so the raw text
+    always describes the licence shown.
+    """
+    stating = [system for system in _ranked(by_system, precedence)
+               if _states_a_licence(by_system[system]["source"])]
+    if not stating:
+        return
+    winner = stating[0]
+    block = by_system[winner]["source"]
+    for key in ("license_id", "license_raw"):
+        if _is_empty(block.get(key)):
+            composed.pop(key, None)
+            supplied_by.pop(key, None)
+        else:
+            composed[key] = block[key]
+            supplied_by[key] = [winner]
+
+
+#: Source fields given no ``api`` entry by default: ``extra`` is each source's
+#: own keys, and the lifecycle flags are stated by the record itself.
+_UNATTRIBUTED_FIELDS = frozenset({"extra", "withdrawn", "archived"})
+
+#: Strongest first: stated by an API, derived by a rule, asserted by a person,
+#: inferred by a model. A union is only as certain as its least certain member.
+METHOD_STRENGTH = ("api", "pattern", "curator", "llm")
+
+
+def _attribute(
+    supplied_by: dict[str, list[str]],
+    by_system: dict[str, dict[str, Any]],
+) -> dict[str, FieldProvenance]:
+    """Each composed field's provenance, taken from the systems that supplied it (#54).
+
+    * **A scalar** shows one system's value, so its provenance is the entry that
+      system recorded for the field, with ``source_system`` naming it.
+    * **A set-valued field** shows every contributor's members, so its
+      provenance names them all in ``source_systems``, best first, and has no
+      single ``source_system``. Its method is the weakest any contributor
+      recorded, with that entry's model, prompt and confidence: one member a
+      model inferred keeps the field's machine-inferred badge (ADR-0028).
+
+    **A value stated with no entry is ``api`` from the system that stated it**
+    (#60). An adapter records an entry where it pattern-matched or a model
+    read the value; a field it copied from the structured response it was
+    given (Zenodo's publication date, publisher and version) often has none,
+    and the record page must still say who said it. Another system's entry is
+    never borrowed: it describes a value that is not shown. ``extra`` is a bag
+    of each source's own keys, not a value anyone reads, and the lifecycle
+    flags are stated by the record in other words: they keep only the entries
+    their systems recorded.
+
+    The label is stamped here rather than trusted from the event: ``resolve()``
+    knows which system supplied the value, and that is what the label claims.
+    """
+    attributed: dict[str, FieldProvenance] = {}
+    for field_name, systems in supplied_by.items():
+        stated = FieldProvenance(extraction_method="api")
+        recorded = [
+            by_system[system]["provenance"].get(field_name)
+            or (None if field_name in _UNATTRIBUTED_FIELDS else stated)
+            for system in systems
+        ]
+        recorded = [entry for entry in recorded if entry is not None]
+        if not recorded:
+            continue
+        if field_name in SET_VALUED_FIELDS or field_name == "extra":
+            weakest = max(recorded, key=lambda entry: METHOD_STRENGTH.index(entry.extraction_method))
+            attributed[field_name] = weakest.model_copy(
+                update={"source_system": None, "source_systems": list(systems)}
+            )
+        else:
+            [winner] = systems
+            attributed[field_name] = recorded[0].model_copy(update={"source_system": winner})
+    return attributed
 
 
 def resolve(
@@ -563,7 +707,6 @@ def resolve(
     by_system: dict[str, dict[str, Any]] = {}
     local: dict[str, Any] = {}
     local_provenance: dict[str, FieldProvenance] = {}
-    source_provenance: dict[str, FieldProvenance] = {}
     notices: list[dict] = []
     # Withdrawal is a *positive assertion by one source system*, and only that
     # system can take it back (ADR-0027, eventlog-01). ``{system: observed_at}``
@@ -572,12 +715,19 @@ def resolve(
     withdrawn_by: dict[str, str] = {}
     first_seen: str | None = None
     last_seen: str | None = None
-    last_scrape: Event | None = None
     # Union across every scrape: a record reachable through an IEA Wind org AND
     # a generic topic search was, in fact, reachable both ways, and the scope
     # rule should see the strongest claim available (ADR-0043).
     discovered_via: list[str] = []
     routes_by_source: dict[str, list[str]] = {}
+    route_first_seen: dict[str, dict[str, str]] = {}
+    # Every version DOI any scrape named for this record, not only the latest
+    # scrape's: Zenodo names the latest version, and the one before it does not
+    # stop being a version of this record when a newer one is released (#52).
+    # Kept per system, so the record's union composes in precedence order and
+    # names every system that named one, as any other union does (#54).
+    alias_dois_by_system: dict[str, list[str]] = {}
+    task_annotations: list[dict[str, Any]] = []
 
     for event in log_events:
         # "Seen" means seen UPSTREAM. A scrape is an observation of the
@@ -599,23 +749,18 @@ def resolve(
                 reported = routes_by_source.setdefault(system, [])
                 if route not in reported:
                     reported.append(route)
+                    route_first_seen.setdefault(system, {})[route] = event.observed_at
+            alias_dois_by_system[system] = _union(
+                alias_dois_by_system.get(system), event.source.get("alias_dois")
+            )
+            # A scrape replaces that system's block wholesale, provenance and all.
             by_system[system] = {
                 "source": dict(event.source),
+                "provenance": dict(event.provenance),
                 "source_key": event.source_key,
                 "source_id": event.source_id,
                 "observed_at": event.observed_at,
             }
-            # A scrape replaces that system's provenance wholesale too.
-            source_provenance = {
-                key: value
-                for key, value in source_provenance.items()
-                if value.source_system and value.source_system != system
-            }
-            for key, value in event.provenance.items():
-                source_provenance[key] = value.model_copy(
-                    update={"source_system": value.source_system or system}
-                )
-            last_scrape = event
             claim = event.source.get("withdrawn")
             if claim is True:
                 withdrawn_by[system] = event.observed_at
@@ -627,12 +772,28 @@ def resolve(
                 withdrawn_by.pop(system, None)
 
         elif event.event_type == "annotated":
+            if event.local.get("iea_task"):
+                method = event.provenance.get("iea_task")
+                task_annotations.append(
+                    {
+                        "actor": event.actor or "",
+                        "iea_task": list(event.local["iea_task"]),
+                        "method": method.extraction_method if method else None,
+                    }
+                )
             for key, value in event.local.items():
                 if key in SET_VALUED_FIELDS:
                     local[key] = _union(local.get(key), value)
                 else:
                     local[key] = value
             local_provenance.update(event.provenance)
+            # An annotation with no entry of its own is a curator's when a
+            # curator wrote it, and otherwise the catalogue's own rule at work:
+            # the reconciler's merge, a migration's version DOIs (#60).
+            unstated = "curator" if (event.actor or "").startswith("curator") else "pattern"
+            for key in event.local:
+                if key not in event.provenance:
+                    local_provenance[key] = FieldProvenance(extraction_method=unstated)
 
         elif event.event_type == "withdrawn":
             withdrawn_by[event.source_system or ""] = event.observed_at
@@ -652,7 +813,18 @@ def resolve(
     #: available, not when the last system noticed.
     withdrawn_at = min(withdrawn_by.values()) if withdrawn_by else None
 
-    source = _compose_source(by_system, ranks)
+    source, supplied_by = _compose_source(by_system, ranks)
+    # The latest blocks hold only each system's latest version DOIs. The record
+    # shows every one any scrape named, composed by the same rule from what each
+    # system named across all its scrapes: in precedence order, whatever order
+    # they scraped in, and naming each system that named one (#52, #54).
+    aliases, aliases_from = _compose_source(
+        {system: {"source": {"alias_dois": dois}} for system, dois in alias_dois_by_system.items()},
+        ranks,
+    )
+    if aliases.get("alias_dois"):
+        source["alias_dois"] = aliases["alias_dois"]
+        supplied_by["alias_dois"] = aliases_from["alias_dois"]
 
     # --- effective view, and the displacement notices it implies -----------
     effective: dict[str, Any] = {}
@@ -662,9 +834,33 @@ def resolve(
         if key in SET_VALUED_FIELDS:
             effective[key] = _union(source_value, local_value)
             continue
+        if key == "access_status":
+            # Access is weighed when the record is materialised, not composed
+            # here (harvest.access, #55), so the composed source value is not
+            # what displaces a curator. The evidence the record shows does: the
+            # repository's statement, the DOI registry's, or an open licence
+            # published for the work, whichever system gave it. An
+            # access_status no rung reads is not evidence, so it leaves the
+            # curator's value standing and raises nothing (ADR-0038, #64).
+            displacing = displacing_evidence(
+                {system: block["source"] for system, block in by_system.items()}, local_value
+            )
+            if displacing is not None and displacing.provenance is not None:
+                notices.append(
+                    {
+                        "type": "displacement",
+                        "identity_key": identity_key,
+                        "field": key,
+                        "displaced_local_value": local_value,
+                        "source_value": displacing.status,
+                        "source_system": displacing.provenance.source_system,
+                        "basis": displacing.basis,
+                        "implicit": True,
+                    }
+                )
         if not _is_empty(source_value):
             effective[key] = source_value
-            if not _is_empty(local_value) and local_value != source_value:
+            if key != "access_status" and not _is_empty(local_value) and local_value != source_value:
                 notices.append(
                     {
                         "type": "displacement",
@@ -684,11 +880,19 @@ def resolve(
     # slug contributed ``task-43`` and a curator added ``task-49``, stamping
     # the whole field ``curator`` would erase the fact that a source stated
     # part of it — the exact inversion of the honesty this provenance exists
-    # for. The source's claim is the stronger one and stays.
-    provenance = {**source_provenance}
+    # for. The source's claim is the stronger one and stays. A local scalar a
+    # source displaced is not shown, so its entry describes nothing shown.
+    provenance = _attribute(supplied_by, by_system)
     for key, value in local_provenance.items():
-        if key not in source_provenance:
+        displaced = key in supplied_by and key not in SET_VALUED_FIELDS
+        if key not in provenance and not displaced:
             provenance[key] = value
+
+    # The system that describes the record: the one whose title it shows,
+    # else the best-ranked system that scraped it. Its id and change token go
+    # with it, so the three extras name one system's account (#54).
+    described_by = (supplied_by.get("title") or _ranked(by_system, ranks) or [None])[0]
+    describing = by_system.get(described_by, {}) if described_by else {}
 
     return ResolvedRecord(
         identity_key=identity_key,
@@ -700,10 +904,9 @@ def resolve(
         local=local,
         effective=effective,
         provenance=provenance,
-        source_key=last_scrape.source_key if last_scrape else None,
-        source_system=last_scrape.source_system if last_scrape else None,
-        source_id=last_scrape.source_id if last_scrape else None,
-        source_systems=sorted(by_system),
+        source_key=describing.get("source_key"),
+        source_system=described_by,
+        source_id=describing.get("source_id"),
         first_seen=first_seen,
         last_seen=last_seen,
         withdrawn=withdrawn,
@@ -712,6 +915,12 @@ def resolve(
         event_count=len(log_events),
         discovered_via=discovered_via,
         routes_by_source=routes_by_source,
+        route_first_seen=route_first_seen,
+        systems={
+            system: {"source": block["source"], "source_id": block["source_id"]}
+            for system, block in sorted(by_system.items())
+        },
+        task_annotations=task_annotations,
     )
 
 

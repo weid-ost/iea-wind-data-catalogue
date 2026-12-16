@@ -29,8 +29,8 @@ from harvest.adapters.ieawind import (
     MAPPING_VERSION,
     IeaWindAdapter,
     classify_page,
-    map_crossref,
-    map_datacite,
+
+
     page_tasks,
 )
 from harvest.doi import extract_dois
@@ -357,17 +357,36 @@ class TestIea01Canonical:
         content = main_text((FIXTURES / "raw" / "iea-01-canonical.html").read_text(encoding="utf-8"))
         assert stamp(content_hash(content), MAPPING_VERSION) == self.fixture["source_key"]
 
-    def test_the_page_supplies_the_task_and_a_url_and_nothing_else(self) -> None:
+    def test_the_page_supplies_only_what_it_states(self) -> None:
+        """#53: the Task, the page's link, and its table row's title and year."""
         source = self.fixture["source"]
         assert source["iea_task"] == ["task-43"]
-        assert self.fixture["page_url"] in source["source_urls"]
-        assert source["title"] == "Knowledge engineering for wind energy"
-        assert source["publisher"] == "Copernicus GmbH", "publisher comes from Crossref"
-        assert source["extra"]["resolved_by"] == "crossref"
+        assert source["source_urls"] == [self.fixture["page_url"]]
+        assert (source["title"], source["published_date"]) == (
+            "Knowledge Engineering for Wind Energy", "2024"
+        ), "as the Task 43 table's row gives them"
+        for registry_field in ("authors", "publisher", "resource_kind", "notes",
+                               "license_id", "container", "resources", "related_identifiers"):
+            assert not source.get(registry_field), f"{registry_field} is the registry's to state"
+
+    def test_its_registry_describes_it_as_a_journal_article(self) -> None:
+        """#8: the Crossref adapter maps the registry's payload, and keeps its type."""
+        from harvest.adapters.crossref import CrossrefAdapter, source_key_for
+        from harvest.resource_types import derive
+
+        message = json.loads((FIXTURES / "raw" / "iea-01-canonical-crossref.json")
+                             .read_text(encoding="utf-8"))["message"]
+        mapped = CrossrefAdapter().map(RawObservation(
+            source_system="crossref", source_id=message["DOI"],
+            source_key=source_key_for(message), payload=message,
+        ))
+        assert mapped.identity_key == self.fixture["identity_key"]
+        effective = mapped.source.model_dump(mode="json", exclude_none=True)
+        assert derive(effective, ["crossref"])[1] == "journal-article"
 
     def test_no_field_is_attributed_to_a_model(self) -> None:
         methods = {p["extraction_method"] for p in self.fixture["provenance"].values()}
-        assert methods == {"api", "pattern"}, "a deterministic page never spends a model call"
+        assert methods == {"pattern"}, "a deterministic page never spends a model call"
 
     def test_the_real_page_sweeps_thirty_dois(self) -> None:
         content = main_text((FIXTURES / "raw" / "iea-01-canonical.html").read_text(encoding="utf-8"))
@@ -474,8 +493,8 @@ class TestIea06MultiTask:
         )
 
     def test_harvest_unions_within_one_run(self) -> None:
-        doi = self.fixture["identity_key"]
         payload = json.loads((FIXTURES / self.fixture["raw"]).read_text(encoding="utf-8"))
+        doi = payload["doi"]  # the version the pages cite (#52)
         pages = {
             page["url"]: (FIXTURES / "raw" / f"iea-06-multi-task-{task}.html").read_text(
                 encoding="utf-8"
@@ -497,6 +516,112 @@ class TestIea06MultiTask:
         assert observations[0].payload["iea_task"] == ["task-43", "task-49"]
         assert len(observations[0].payload["pages"]) == 2
         assert observations[0].source_key == self.fixture["source_key"]
+        assert observations[0].source_id == self.fixture["identity_key"]
+        assert (observations[0].payload["doi"], observations[0].payload["cited_dois"]) == (
+            doi, [doi]
+        )
+
+
+# ---------------------------------------------------------------------------
+# iea-19 (#52) — a concept DOI on one page, its version on another: one record
+# ---------------------------------------------------------------------------
+
+
+class TestIea19ConceptAndVersion:
+    fixture = load("iea-19-concept-and-version")
+    CONCEPT, VERSION = "10.5281/zenodo.4549875", "10.5281/zenodo.11289823"
+    T43, T49 = "https://iea-wind.org/task43/t43-publications/", "https://iea-wind.org/task49/publications/"
+
+    def harvest(self, concept_resolves: bool = True) -> list[RawObservation]:
+        version = json.loads((FIXTURES / "raw" / "iea-06-multi-task.json").read_text("utf-8"))
+        records = {self.VERSION: version["resolution"]}
+        if concept_resolves:
+            records[self.CONCEPT] = json.loads(
+                (FIXTURES / "raw" / "iea-19-concept-and-version-datacite.json").read_text("utf-8")
+            )
+        pages = {self.T43: (FIXTURES / self.fixture["pages"][0]).read_text("utf-8"),
+                 self.T49: (FIXTURES / self.fixture["pages"][1]).read_text("utf-8")}
+        adapter = adapter_for(
+            PageServer(pages), Resolver(datacite=records),
+            task_pages=[{"iea_task": "task-43", "url": self.T43},
+                        {"iea_task": "task-49", "url": self.T49}],
+        )
+        return list(adapter.harvest())
+
+    def test_two_dois_for_one_work_are_one_observation(self) -> None:
+        (raw,) = self.harvest()
+        expected = json.loads((FIXTURES / self.fixture["raw"]).read_text("utf-8"))
+        expected.pop("_invented")
+        assert raw.payload == expected
+        assert (raw.source_id, raw.source_key) == (self.CONCEPT, self.fixture["source_key"])
+        assert raw.discovered_via == ["task-page:task-43", "task-page:task-49"]
+
+    def test_the_record_is_the_concept_and_every_version_is_an_alias(self) -> None:
+        mapped = IeaWindAdapter().map(self.harvest()[0])
+        assert mapped.identity_key == self.fixture["identity_key"] == self.CONCEPT
+        assert mapped.source.model_dump(exclude_none=True) == self.fixture["source"]
+        assert mapped.source.doi == self.CONCEPT
+        assert self.VERSION in mapped.source.alias_dois
+        assert self.CONCEPT not in mapped.source.alias_dois
+
+    def test_the_version_alone_is_keyed_on_the_same_record(self) -> None:
+        """iea-06 cites only the version; it is the same record as this one."""
+        assert load("iea-06-multi-task")["identity_key"] == self.fixture["identity_key"]
+
+    def test_a_concept_that_does_not_resolve_is_still_the_record(self) -> None:
+        """The version's own record names its concept: no second resolution needed.
+
+        The concept DOI cited on the Task 43 page is dropped (iea-05), but the
+        version cited on the Task 49 page is still keyed on it.
+        """
+        (raw,) = self.harvest(concept_resolves=False)
+        mapped = IeaWindAdapter().map(raw)
+        assert (raw.source_id, mapped.identity_key) == (self.CONCEPT, self.CONCEPT)
+        assert mapped.source.alias_dois == [self.VERSION]
+        assert raw.payload["iea_task"] == ["task-49"]
+
+
+class TestAnotherRepositorysVersionPair:
+    """#63, iea-19's pages citing 4TU.ResearchData's dataset and its .v1 (dc-11).
+
+    The dataset's record states ``IsVersionOf`` its own .v1, and the .v1's
+    record states nothing: the .v1 is folded into the dataset because the
+    dataset's record, cited beside it, names it.
+    """
+
+    T43, T49 = TestIea19ConceptAndVersion.T43, TestIea19ConceptAndVersion.T49
+    DATASET = "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1"
+    VERSION = f"{DATASET}.v1"
+
+    def harvest(self) -> list[RawObservation]:
+        datacite_raw = config.fixtures_dir() / "datacite" / "raw"
+        records = {
+            self.DATASET: {"data": json.loads(
+                (datacite_raw / "dc-11-version-named-by-its-concept.json").read_text("utf-8"))},
+            self.VERSION: {"data": json.loads(
+                (datacite_raw / "dc-11-version-named-by-its-concept-v1.json").read_text("utf-8"))},
+        }
+        fixture = TestIea19ConceptAndVersion.fixture
+        pages = {
+            self.T43: (FIXTURES / fixture["pages"][0]).read_text("utf-8").replace(
+                TestIea19ConceptAndVersion.CONCEPT, self.DATASET),
+            self.T49: (FIXTURES / fixture["pages"][1]).read_text("utf-8").replace(
+                TestIea19ConceptAndVersion.VERSION, self.VERSION),
+        }
+        adapter = adapter_for(
+            PageServer(pages), Resolver(datacite=records),
+            task_pages=[{"iea_task": "task-43", "url": self.T43},
+                        {"iea_task": "task-49", "url": self.T49}],
+        )
+        return list(adapter.harvest())
+
+    def test_the_dataset_and_its_version_are_one_record_on_the_dataset(self) -> None:
+        (raw,) = self.harvest()
+        assert (raw.source_id, raw.payload["doi"]) == (self.DATASET, self.DATASET)
+        assert raw.payload["cited_dois"] == [self.DATASET, self.VERSION]
+        mapped = IeaWindAdapter().map(raw)
+        assert (mapped.identity_key, mapped.source.alias_dois) == (self.DATASET, [self.VERSION])
+        assert sorted(raw.payload["iea_task"]) == ["task-43", "task-49"]
 
 
 # ---------------------------------------------------------------------------
@@ -985,6 +1110,31 @@ class TestIea12DeadPage:
         assert [o.source_id for o in observations] == [good]
         assert [n["type"] for n in adapter.notices][0] == "page_unreachable"
 
+    def test_a_dead_task_page_is_named_as_unread(self) -> None:
+        """#40: a configured Task page is one of the source's routes, so the
+        source was read in part, and the run report says which page."""
+        live = load("iea-05-invalid-doi")
+        dead_url, live_url = self.fixture["page_url"], live["page_url"]
+        good = live["expected_resolved"][0]
+        adapter = adapter_for(
+            PageServer({dead_url: 404, live_url: html(live)}),
+            Resolver(crossref={good: {"message": {"DOI": good}}}),
+            task_pages=[
+                {"iea_task": self.fixture["iea_task"], "url": dead_url},
+                {"iea_task": live["iea_task"], "url": live_url},
+            ],
+        )
+        list(adapter.harvest())
+        assert adapter.unread == [f"{dead_url}: HTTP 404"]
+
+    def test_a_dead_followed_link_is_link_rot_not_a_page_unread(self) -> None:
+        """A link a Task page points at is content, not one of the source's
+        routes: it stays a ``page_unreachable`` notice."""
+        adapter = adapter_for(PageServer({}))
+        assert adapter._read("https://iea-wind.org/task43/gone/", "task-43", trusted=False) is None
+        assert adapter.unread == []
+        assert [n["type"] for n in adapter.notices] == ["page_unreachable"]
+
     def test_only_a_total_failure_declares_the_source_unreachable(self) -> None:
         adapter = adapter_for(
             PageServer({}),
@@ -1018,6 +1168,70 @@ class TestIea12DeadPage:
         adapter = adapter_for(PageServer({}), task_pages=[])
         with pytest.raises(SourceUnreachable):
             list(adapter.harvest())
+
+
+# ---------------------------------------------------------------------------
+# iea-18 — a Task's publication table, reconciled in the run report (#41)
+# ---------------------------------------------------------------------------
+
+
+class TestIea18TheTaskTableIsReconciled:
+    fixture = load("iea-18-task-table-coverage")
+    LIDAR, KNOWLEDGE = "10.5072/iea-18.101", "10.5072/iea-18.1000"
+
+    def adapter(self, **options) -> IeaWindAdapter:
+        url = self.fixture["page_url"]
+        resolver = Resolver(crossref={
+            self.LIDAR: {"message": {"DOI": self.LIDAR, "title": ["Lidar Data Standard Gap Analysis"]}},
+            self.KNOWLEDGE: {"message": {"DOI": self.KNOWLEDGE,
+                                         "title": ["Knowledge Engineering for Wind Energy"]}},
+        })
+        return adapter_for(
+            PageServer({url: html(self.fixture), **options.pop("pages", {})}),
+            resolver,
+            task_pages=[{"iea_task": self.fixture["iea_task"], "url": url}, *options.pop("more", [])],
+        )
+
+    def test_the_adapter_keeps_the_table_it_swept(self) -> None:
+        adapter = self.adapter()
+        list(adapter.harvest())
+        assert adapter.tables == [{
+            "url": self.fixture["page_url"],
+            "iea_task": self.fixture["expected_iea_task"],
+            "rows": self.fixture["expected_rows"],
+        }]
+
+    def test_a_page_without_a_citation_table_adds_none(self) -> None:
+        prose = load("iea-14-doi-markdown-link")
+        adapter = self.adapter(
+            pages={prose["page_url"]: html(prose)},
+            more=[{"iea_task": prose["iea_task"], "url": prose["page_url"]}],
+        )
+        list(adapter.harvest())
+        assert [table["url"] for table in adapter.tables] == [self.fixture["page_url"]]
+
+    def test_the_run_report_lists_the_tables_coverage(self, repo: Path, monkeypatch) -> None:
+        """End to end: the run reads the table, writes what it may, and says what it holds."""
+        from harvest.cli import main
+        from harvest.runreport import read_run_report
+
+        monkeypatch.setattr("harvest.cli.get_adapter", lambda name: lambda config: self.adapter())
+
+        assert main(["--root", str(repo), "run", "--source", "ieawind", "--max-changes", "1"]) == 0
+
+        report = read_run_report(root=repo)
+        [table] = report["task_tables"]
+        assert (table["url"], table["iea_task"]) == (self.fixture["page_url"], ["task-43"])
+        assert (table["rows"], table["rows_with_doi"], table["rows_with_doi_held"], table["held"]) == (
+            10, 8, 1, 1
+        )
+        causes = {row["doi"]: row["cause"] for row in table["missing"]}
+        assert causes[self.KNOWLEDGE] == (
+            "deferred: over this run's cap on writes, so the next run writes it"
+        )
+        assert causes["10.5072/iea-18.501"] == "dropped this run: did-not-resolve"
+        assert [row.get("doi") for row in table["unmatched"]] == [self.LIDAR, None, None]
+        assert [n["type"] for n in report["notices"]].count("task_table_rows_not_held") == 1
 
 
 # ---------------------------------------------------------------------------
@@ -1064,14 +1278,6 @@ class TestTheContract:
         assert first.model_dump(mode="json") == second.model_dump(mode="json")
         assert first.fetched_at == "2026-08-31T00:00:00Z", "'now' is raw.fetched_at"
 
-    def test_map_refuses_an_unknown_resolver_agency(self) -> None:
-        raw = RawObservation(
-            source_system="ieawind", source_id="10.1/x", source_key="k",
-            payload={"doi": "10.1/x", "agency": "vibes", "resolution": {}},
-        )
-        with pytest.raises(ValueError, match="unknown resolver agency"):
-            IeaWindAdapter().map(raw)
-
     def test_unchanged_content_writes_no_event(self, events_dir: Path) -> None:
         fixture = load("iea-05-invalid-doi")
         url = fixture["page_url"]
@@ -1103,27 +1309,48 @@ class TestTheContract:
 
 
 # ---------------------------------------------------------------------------
-# The resolver mappers
+# #53 — a Task table row's title, only when it names the work the DOI is
 # ---------------------------------------------------------------------------
 
 
-class TestTheResolverMappers:
-    def test_datacite_never_fabricates_a_month(self) -> None:
-        fields = map_datacite({"data": {"attributes": {"publicationYear": 2024, "titles": [{"title": "T"}]}}})
-        assert fields["published_date"] == "2024"
+class TestTheTableRow:
+    """iea-01's table gives each DOI a title and a year; iea-18's gives some a
+    DOI belonging to another work, whose title is not this record's."""
 
-    def test_crossref_keeps_a_year_only_date_year_only(self) -> None:
-        fields = map_crossref({"message": {"issued": {"date-parts": [[2024]]}, "title": ["T"]}})
-        assert fields["published_date"] == "2024"
+    URL = "https://iea-wind.org/task43/t43-publications/"
+    DOI = "10.5194/wes-9-883-2024"
 
-    def test_crossref_zero_pads_a_full_date(self) -> None:
-        fields = map_crossref({"message": {"issued": {"date-parts": [[2024, 4, 12]]}, "title": ["T"]}})
-        assert fields["published_date"] == "2024-04-12"
+    def harvest(self, registered: str) -> RawObservation:
+        page = (FIXTURES / "raw" / "iea-01-canonical.html").read_text(encoding="utf-8")
+        resolver = Resolver(crossref={self.DOI: {"message": {"DOI": self.DOI, "title": [registered]}}})
+        adapter = adapter_for(PageServer({self.URL: page}), resolver,
+                              task_pages=[{"iea_task": "task-43", "url": self.URL}])
+        (raw,) = list(adapter.harvest())
+        return raw
 
-    def test_an_absent_licence_is_never_inferred_open(self) -> None:
-        fields = map_crossref({"message": {"title": ["T"]}})
-        assert fields["license_raw"] is None
+    def test_the_row_beside_the_doi_gives_the_title_and_year(self) -> None:
+        raw = self.harvest("Knowledge engineering for wind energy")
+        assert raw.payload["row"] == {
+            "url": self.URL, "title": "Knowledge Engineering for Wind Energy", "year": "2024",
+        }
+        source = IeaWindAdapter().map(raw).source
+        assert (source.title, source.published_date) == (
+            "Knowledge Engineering for Wind Energy", "2024"
+        )
 
-    def test_an_empty_payload_does_not_explode(self) -> None:
-        assert map_datacite({})["title"] is None
-        assert map_crossref({})["title"] is None
+    def test_a_row_naming_another_work_gives_nothing(self) -> None:
+        """The row's DOI resolves to a work with another title: not this record's title."""
+        raw = self.harvest("Wake steering field campaign at a commercial wind farm")
+        assert "row" not in raw.payload
+        source = IeaWindAdapter().map(raw).source
+        assert source.title is None and source.published_date is None
+        assert source.iea_task == ["task-43"], "the page's Task still counts"
+
+    def test_the_page_is_the_lowest_precedence(self) -> None:
+        precedence = {name: entry["precedence"] for name, entry in config.load_sources().items()}
+        assert precedence["ieawind"] == max(precedence.values())
+
+    def test_the_private_mappers_are_gone(self) -> None:
+        import harvest.adapters.ieawind as module
+
+        assert not hasattr(module, "map_datacite") and not hasattr(module, "map_crossref")

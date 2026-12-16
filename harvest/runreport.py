@@ -4,9 +4,11 @@ It does two jobs at once, and the second is the reason it is non-negotiable:
 
 1. It is the **freshness banner** the site renders. "Last updated: *date*",
    styled as a warning past 45 days (fixture ``r-08``), plus the pending
-   extraction backlog and any unreachable sources. Nobody checks a CI
-   dashboard for a dormant project; a stale banner on the front page is seen
-   by whoever next visits.
+   extraction backlog and each source the run did not read in full, with the
+   date it was last read (#40). Nobody checks a CI dashboard for a dormant
+   project; a stale banner on the front page is seen by whoever next visits.
+   iea-wind.org went unread for seven weeks in 2026 while the only place that
+   said so was this file.
 
 2. It is written **on every run, even a complete no-op**, so every run
    produces a commit. GitHub disables scheduled workflows after 60 days with
@@ -20,6 +22,7 @@ So: write it last, write it always, write it even when the harvest failed.
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping
@@ -27,7 +30,40 @@ from typing import Any, Iterable, Mapping
 from harvest import __version__, config
 from harvest.models import utcnow
 
-__all__ = ["RunReport", "write_run_report", "read_run_report"]
+__all__ = [
+    "NOT_READ",
+    "READ_IN_FULL",
+    "READ_IN_PART",
+    "READ_STATES",
+    "RunReport",
+    "actions_run_url",
+    "carried_last_read",
+    "read_run_report",
+    "read_state",
+    "write_run_report",
+]
+
+#: How completely a run read one source, in ``sources.<name>.read``. Each is a
+#: term in ``vocabulary.yaml``, because the site names them (ADR-0040, #40).
+READ_IN_FULL = "read-in-full"
+READ_IN_PART = "read-in-part"
+NOT_READ = "not-read"
+READ_STATES = (READ_IN_FULL, READ_IN_PART, NOT_READ)
+
+
+def read_state(source: Mapping[str, Any]) -> str | None:
+    """How completely the run read one source, from its entry in the report.
+
+    A source was read when its adapter ran without finding it unreachable, and
+    read in part when it was read but lists what it could not read: a failed
+    page, or requests a host's spent time budget stopped. ``None`` for a source
+    ``sources.yaml`` disables, which the run did not ask.
+    """
+    if not source.get("enabled", True):
+        return None
+    if not source.get("implemented", True) or not source.get("reachable", True):
+        return NOT_READ
+    return READ_IN_PART if source.get("unread") else READ_IN_FULL
 
 
 @dataclass
@@ -60,12 +96,25 @@ class RunReport:
     hosts: dict[str, dict[str, Any]] = field(default_factory=dict)
     pending_extraction: int = 0
     validation_violations: list[str] = field(default_factory=list)
+    #: Each Task publication table the run read, reconciled against the
+    #: catalogue (#41): :func:`harvest.tasktables.reconcile`.
+    task_tables: list[dict[str, Any]] = field(default_factory=list)
     ok: bool = True
+    #: The GitHub Actions run that wrote this report (:func:`actions_run_url`),
+    #: so the site can link a source it names to the log that says why.
+    run_url: str | None = None
+    #: ``{source: when a run last read it}``, carried from the previous report
+    #: (:func:`carried_last_read`) because this file is rewritten every run. A
+    #: source no run has read is absent from it: never read.
+    last_read: dict[str, str] = field(default_factory=dict)
+    #: ``harvest run --dry-run``: it reads, and appends no events.
+    dry_run: bool = False
 
     # -- assembly ----------------------------------------------------------
     def add_source(self, name: str, result: Any) -> None:
         """Record one source's outcome. Accepts a ``SourceResult`` or a dict."""
         payload = result.as_dict() if hasattr(result, "as_dict") else dict(result)
+        payload["read"] = read_state(payload)
         self.sources[name] = payload
         self.events_appended += int(payload.get("changed", 0) or 0)
         deferred = int(payload.get("deferred", 0) or 0)
@@ -102,7 +151,18 @@ class RunReport:
         self.hosts = {host: dict(hosts[host]) for host in sorted(hosts)}
         for host, counts in self.hosts.items():
             skipped = int(counts.get("skipped", 0) or 0)
-            if skipped:
+            if skipped and counts.get("skipped_after_run_deadline"):
+                self.notices.append({
+                    "type": "host_time_budget_spent",
+                    "host": host,
+                    "detail": (
+                        f"the run reached its deadline for asking, so {skipped} requests to "
+                        f"{host} were not sent and wait for the next run (H8)"
+                    ),
+                    "skipped": skipped,
+                    "failed": int(counts.get("failed", 0) or 0),
+                })
+            elif skipped:
                 failed = int(counts.get("failed", 0) or 0)
                 self.notices.append({
                     "type": "host_time_budget_spent",
@@ -136,19 +196,63 @@ class RunReport:
                 "gave_up": gave_up,
             })
 
+    def add_task_tables(self, tables: Iterable[Mapping[str, Any]]) -> None:
+        """Record each Task table's coverage, and say so when a DOI row is not held.
+
+        A row without a DOI is often a video or a talk the catalogue has no
+        record of, so only the rows with a DOI raise the notice.
+        """
+        self.task_tables = [dict(table) for table in tables]
+        for table in self.task_tables:
+            held, with_doi = table["rows_with_doi_held"], table["rows_with_doi"]
+            if held == with_doi:
+                continue
+            not_held = [
+                row["doi"] for row in (*table["missing"], *table["unmatched"]) if row.get("doi")
+            ]
+            self.notices.append({
+                "type": "task_table_rows_not_held",
+                "url": table["url"],
+                "detail": (
+                    f"the catalogue holds {held} of the {with_doi} rows with a DOI in this "
+                    "table; task_tables names each of the others, and why"
+                ),
+                "dois": not_held,
+            })
+
     @property
     def cache_hit_rate(self) -> float:
         total = self.cache_hits + self.cache_misses
         return round(self.cache_hits / total, 4) if total else 0.0
 
+    def last_reads(self, finished_at: str) -> dict[str, str]:
+        """``last_read``, with this run's reads in it.
+
+        A source this run read, in full or in part, was last read when the run
+        finished. One it could not read keeps the date it had, which is how the
+        site says how long it has gone unread. A run that did not end ``ok``
+        moves no date: the workflow keeps none of its events (#48), so nothing
+        it read reached the catalogue. Nor does a dry run, which appends none.
+        """
+        dates = dict(self.last_read)
+        if self.ok and not self.dry_run:
+            for name, source in self.sources.items():
+                if source.get("read") in (READ_IN_FULL, READ_IN_PART):
+                    dates[name] = finished_at
+        return dict(sorted(dates.items()))
+
     def as_dict(self) -> dict[str, Any]:
+        finished_at = self.finished_at or utcnow()
         return {
             "started_at": self.started_at,
-            "finished_at": self.finished_at or utcnow(),
+            "finished_at": finished_at,
             "harvest_version": self.harvest_version,
             "max_changes": self.max_changes,
+            "dry_run": self.dry_run,
             "ok": self.ok,
+            "run_url": self.run_url,
             "sources": {name: self.sources[name] for name in sorted(self.sources)},
+            "last_read": self.last_reads(finished_at),
             "unreachable_sources": sorted(self.unreachable_sources),
             "records": {
                 "total": self.records_total,
@@ -168,6 +272,7 @@ class RunReport:
             },
             "hosts": self.hosts,
             "pending_extraction": self.pending_extraction,
+            "task_tables": self.task_tables,
             "validation_violations": self.validation_violations,
         }
 
@@ -202,3 +307,41 @@ def read_run_report(path: Path | None = None, root: Path | None = None) -> dict[
     if not target.exists():
         return {}
     return json.loads(target.read_text(encoding="utf-8"))
+
+
+def carried_last_read(previous: Mapping[str, Any]) -> dict[str, str]:
+    """``{source: when it was last read}`` from the previous run report.
+
+    Its ``last_read`` when it has one. A report written before that existed
+    (#40) still says which sources its run read and when the run finished, so
+    the dates start there rather than at "never". Anything else is no dates:
+    the run that reads it must still write its own report.
+    """
+    if not isinstance(previous, Mapping):
+        return {}
+    if isinstance(previous.get("last_read"), Mapping):
+        return {str(name): str(when) for name, when in previous["last_read"].items() if when}
+    finished, sources = previous.get("finished_at"), previous.get("sources")
+    if not finished or previous.get("ok") is False or not isinstance(sources, Mapping):
+        return {}
+    return {
+        str(name): str(finished)
+        for name, source in sources.items()
+        if isinstance(source, Mapping) and read_state(source) in (READ_IN_FULL, READ_IN_PART)
+    }
+
+
+def actions_run_url(environ: Mapping[str, str] | None = None) -> str | None:
+    """The GitHub Actions run this process belongs to, or ``None`` outside one.
+
+    GitHub sets ``GITHUB_SERVER_URL``, ``GITHUB_REPOSITORY`` and ``GITHUB_RUN_ID``
+    in every step, so the workflow passes nothing for the harvest to name its run.
+    """
+    env = os.environ if environ is None else environ
+    server, repository, run_id = (
+        str(env.get(name) or "").strip()
+        for name in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID")
+    )
+    if not (server and repository and run_id):
+        return None
+    return f"{server.rstrip('/')}/{repository}/actions/runs/{run_id}"

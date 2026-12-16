@@ -8,8 +8,14 @@
  * built HTML and the a11y gate audits real markup rather than something the
  * island happened to construct.
  *
- * The count beside each value is filled in at runtime from Pagefind's filter
- * counts; before that it shows the build-time count, which is honest.
+ * The count beside each value is the build-time count until the search island
+ * recounts it under the filters in force.
+ *
+ * A grouped facet (Type) lists each kind as a heading value with its types
+ * nested under it. Checking a kind checks all its types; checking some of them
+ * leaves the kind mixed (`indeterminate`). Collapsed, it shows the kinds alone.
+ * A kind whose one type selects the same records lists no type; the kind's box
+ * stands for it, so a `?type=` link to that type (a card's chip) checks it.
  */
 import type { FacetValue } from '../lib/facets';
 import Button from './Button.astro';
@@ -18,19 +24,25 @@ interface Props {
   name: string;
   legend: string;
   values: FacetValue[];
+  /** The query parameter a grouped facet's headings set (`kind`). */
+  groupName?: string;
   selected?: string[];
   /** How many values a collapsed facet ("most popular") shows. */
   limit?: number;
 }
-const { name, legend, values, selected = [], limit = 10 } = Astro.props;
+const { name, legend, values, groupName, selected = [], limit = 10 } = Astro.props;
+const grouped = Boolean(groupName);
 // A list no longer than the limit stays fully open: folding one or two values
 // behind a toggle is more friction than it saves. A longer one collapses to its
 // `limit` MOST-POPULATED values, but they stay in the facet's own order (Task 11
 // before Task 43), and expanding fills in the rest around them: ONE list, never
 // a second list under a "more" heading.
-const collapse = values.length > limit;
+//
+// A grouped facet counts its nested types too, and collapses to its kinds.
+const rows = values.length + values.reduce((n, value) => n + (value.values?.length ?? 0), 0);
+const collapse = rows > limit;
 const top = new Set(
-  collapse
+  collapse && !grouped
     ? values
         .map((value, index) => ({ value, index }))
         .sort((a, b) => b.value.count - a.value.count || a.index - b.index)
@@ -39,6 +51,8 @@ const top = new Set(
     : values.map((value) => value.value)
 );
 const listId = `facet-list-${name}`;
+// A grouped facet collapses to its kinds, which are not its most popular values.
+const fewer = grouped ? 'Show fewer' : 'Most popular';
 ---
 
 {values.length > 0 && (
@@ -55,9 +69,10 @@ const listId = `facet-list-${name}`;
         aria-controls={listId}
         aria-expanded="true"
         data-facet-toggle
+        data-facet-fewer={fewer}
         hidden
       >
-        <span data-facet-toggle-label>Most popular</span>
+        <span data-facet-toggle-label>{fewer}</span>
         <span class="visually-hidden"> {legend}</span>
         <span class="icon facet__icon" aria-hidden="true" data-icon="▴"></span>
       </Button>
@@ -67,19 +82,51 @@ const listId = `facet-list-${name}`;
       <ul class="facet__list" id={listId}>
         {values.map((value) => (
           <li data-facet-extra={top.has(value.value) ? undefined : ''}>
-            <label class="facet__label">
+            <label class:list={['facet__label', grouped && 'facet__label--group']}>
               <input
                 class="facet__input"
                 type="checkbox"
-                name={name}
+                name={groupName ?? name}
                 value={value.value}
                 checked={selected.includes(value.value)}
+                data-facet-alias={value.alias}
               />
               <span class="facet__text">{value.label}</span>
-              <span class="facet__count meta" data-facet-count={`${name}:${value.value}`}>
+              <span class="facet__count meta" data-facet-count={`${groupName ?? name}:${value.value}`}>
                 {value.count}
               </span>
             </label>
+            {(value.values?.length ?? 0) > 0 && (
+              <ul class="facet__list facet__list--nested">
+                {value.values!.map((child) => (
+                  <li data-facet-extra={collapse ? '' : undefined}>
+                    <label class="facet__label">
+                      <input
+                        class="facet__input"
+                        type="checkbox"
+                        name={name}
+                        value={child.value}
+                        checked={selected.includes(child.value)}
+                        data-facet-parent={value.value}
+                      />
+                      {child.fullLabel ? (
+                        // "Unspecified" under "Report"; a screen reader that
+                        // lands on the box alone hears "Report (unspecified)".
+                        <span class="facet__text">
+                          <span aria-hidden="true">{child.label}</span>
+                          <span class="visually-hidden">{child.fullLabel}</span>
+                        </span>
+                      ) : (
+                        <span class="facet__text">{child.label}</span>
+                      )}
+                      <span class="facet__count meta" data-facet-count={`${name}:${child.value}`}>
+                        {child.count}
+                      </span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ul>
@@ -92,19 +139,59 @@ const listId = `facet-list-${name}`;
   // the most popular, except any that are checked: a filter in force never vanishes
   // from view. The search island reveals values it checks itself (from the URL
   // or a chip), so the order the two elements upgrade in does not matter.
+  //
+  // In a grouped facet a kind and its types move together. The listener is on
+  // this element, so it runs before the search island's, which sits further up
+  // and reads the boxes once they agree.
   class FacetGroup extends HTMLElement {
     connectedCallback() {
+      const childrenOf = (head) =>
+        Array.from(this.querySelectorAll(`[data-facet-parent="${CSS.escape(head.value)}"]`));
+      const headOf = (box) =>
+        box.closest('ul')?.closest('li')?.querySelector(':scope > label .facet__input');
+      const settle = (head) => {
+        const children = childrenOf(head);
+        if (!children.length) return;
+        const on = children.filter((box) => box.checked).length;
+        head.checked = on === children.length;
+        head.indeterminate = on > 0 && on < children.length;
+      };
+      const heads = Array.from(this.querySelectorAll('.facet__input')).filter(
+        (box) => !box.dataset.facetParent && childrenOf(box).length
+      );
+      // A kind checked before this upgraded (from the URL) checks its types.
+      for (const head of heads) {
+        if (head.checked) for (const box of childrenOf(head)) box.checked = true;
+        settle(head);
+      }
+      this.addEventListener('change', (event) => {
+        const box = event.target;
+        if (!(box instanceof HTMLInputElement)) return;
+        if (box.dataset.facetParent) {
+          const head = headOf(box);
+          if (head) settle(head);
+        } else {
+          for (const child of childrenOf(box)) child.checked = box.checked;
+          box.indeterminate = false;
+        }
+      });
+
       const toggle = this.querySelector('[data-facet-toggle]');
       if (!toggle) return;
       const label = toggle.querySelector('[data-facet-toggle-label]');
       const icon = toggle.querySelector('.facet__icon');
+      const fewer = toggle.dataset.facetFewer || 'Most popular';
       const extras = Array.from(this.querySelectorAll('[data-facet-extra]'));
+      // A checked type stays in view, unless its whole kind is checked: the
+      // kind then says it.
+      const inForce = (li) => {
+        const box = li.querySelector('.facet__input');
+        return Boolean(box?.checked) && !(box.dataset.facetParent && headOf(box)?.checked);
+      };
       const set = (expanded) => {
-        for (const li of extras) {
-          li.hidden = !expanded && !li.querySelector('.facet__input')?.checked;
-        }
+        for (const li of extras) li.hidden = !expanded && !inForce(li);
         toggle.setAttribute('aria-expanded', String(expanded));
-        if (label) label.textContent = expanded ? 'Most popular' : 'Show all';
+        if (label) label.textContent = expanded ? fewer : 'Show all';
         if (icon) icon.dataset.icon = expanded ? '▴' : '▾';
       };
       toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
@@ -191,6 +278,19 @@ const listId = `facet-list-${name}`;
   .facet__text {
     flex: 1;
     min-width: 0;
+  }
+
+  .facet__label--group {
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* A kind's types hang from it on a hairline, indented so their boxes sit
+     under the kind's label: grouping shown by structure, not by fill. */
+  .facet__list--nested {
+    margin-block: 0;
+    margin-inline-start: var(--space-1);
+    padding-inline-start: var(--space-3);
+    border-inline-start: var(--border-width-hairline) solid var(--border-subtle);
   }
 
   .facet__count {

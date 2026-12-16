@@ -3,7 +3,9 @@
 An **identity key** is the catalogue's notion of "the same artifact". It is
 derived by a strict three-step preference order:
 
-1. ``10.5281/zenodo.123``      — the lowercase-normalised DOI, when one exists.
+1. ``10.5281/zenodo.123``      — the lowercase-normalised DOI, when one exists,
+                                 after :func:`canonical_doi` has put a version
+                                 DOI on its concept DOI.
 2. ``zenodo|1234567``          — ``source_system|source_id``, when the source
                                  has a stable identifier of its own.
 3. ``hash|<16 hex>``           — a deterministic hash of normalised
@@ -11,6 +13,17 @@ derived by a strict three-step preference order:
                                  changes if the upstream title is corrected, so
                                  a corrected title creates a second record.
                                  Fixture ``x-06`` exists to keep this honest.
+
+**One artifact, one key, whichever DOI it was found by** (ADR-0042 as amended
+by #52 and #63). A repository mints a DOI per deposited version and a *concept*
+DOI that resolves to the latest: Zenodo's are two record numbers, figshare's
+(DTU Data's) and 4TU.ResearchData's are ``<concept>.v1``, Mendeley Data's
+``<concept>.1``. Every adapter that holds a DOI passes it through
+:func:`canonical_doi` with the payload it came with, before it calls
+:func:`identity_key`: a version DOI is keyed on the concept its registry names,
+and becomes one of the record's ``alias_dois``. Nothing is fetched to decide
+this; a DOI whose payload says nothing about versions is its own identity
+(fixtures ``x-35``, ``dc-11``).
 
 A **slug** is the filesystem- and CKAN-safe rendering of an identity key. It is
 the CKAN ``package.name``, the record filename stem (``data/records/<slug>.json``),
@@ -27,10 +40,18 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
+from dataclasses import dataclass
+from typing import Any, Mapping
 
 __all__ = [
     "IdentityError",
     "MAX_SLUG_LENGTH",
+    "ZENODO_DOI",
+    "CanonicalDoi",
+    "canonical_doi",
+    "concepts_stated",
+    "is_suffixed_version",
+    "alias_order",
     "identity_key",
     "identity_kind",
     "slugify",
@@ -141,6 +162,268 @@ def fragile_identity_key(title: str, first_author: str = "", year: str | int = "
     )
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
     return f"hash|{digest}"
+
+
+#: A Zenodo DOI, ``10.5281/zenodo.<record id>``, or the same on ``10.5072``, the
+#: DataCite test prefix Zenodo's sandbox mints and the invented fixtures wear.
+ZENODO_DOI = re.compile(r"^10\.(?:5281|5072)/zenodo\.(\d+)$")
+
+#: What a repository appends to a concept DOI to name one of its versions:
+#: ``.v1`` (figshare and DTU Data, 4TU.ResearchData) or ``.1`` (Mendeley Data).
+_VERSION_SUFFIX = re.compile(r"v?(\d+)")
+
+#: DataCite's relations between a concept and its versions: a version
+#: ``IsVersionOf`` its concept, a concept ``HasVersion`` each version.
+IS_VERSION_OF, HAS_VERSION = "isversionof", "hasversion"
+
+#: figshare's name for the concept, which DTU Data's records use: a version DOI
+#: ``IsIdenticalTo`` the DOI that resolves to the latest version.
+IS_IDENTICAL_TO = "isidenticalto"
+
+#: The relations that make a DOI and the same DOI with a version suffix one work
+#: in two versions, whichever of the two states it and whichever way round, for
+#: the suffix says which is the version: 4TU.ResearchData's concept states
+#: ``IsVersionOf`` its own ``.v1``. ``IsNewVersionOf`` and ``IsPreviousVersionOf``
+#: relate one version to another, never a version to its concept.
+_SUFFIX_RELATIONS = frozenset({IS_VERSION_OF, HAS_VERSION, IS_IDENTICAL_TO})
+
+
+def is_suffixed_version(version: str, concept: str) -> bool:
+    """Is ``version`` the DOI ``concept`` with a version suffix, ``.v1`` or ``.1``?
+
+    Both are normalised DOIs. The shape alone proves nothing, for
+    ``10.1016/j.renene.2025.123424`` has it too: it says which of two DOIs is
+    the version once a registry has related the two.
+    """
+    head, dot, tail = version.rpartition(".")
+    return bool(dot) and head == concept and _VERSION_SUFFIX.fullmatch(tail) is not None
+
+
+@dataclass(frozen=True)
+class CanonicalDoi:
+    """The DOI a record is keyed on, and the version DOIs one observation names for it."""
+
+    #: The DOI to key the record on: the concept DOI, when the DOI given was a version.
+    doi: str | None
+    #: Version DOIs of that record the observation names: the DOI given, when it
+    #: was a version, or the versions a concept's registry record declares.
+    aliases: tuple[str, ...] = ()
+
+
+def _relations(payload: Any) -> list[tuple[str, str]]:
+    """``(relation, DOI)`` for each DOI a record relates itself to, the relation lowercased.
+
+    Read from DataCite's ``relatedIdentifiers``, in a listing item
+    (``attributes``) or a ``/dois/<doi>`` response (``data.attributes``), and
+    from the catalogue's own ``related_identifiers``, in a scraped ``source``
+    block or a resolved record, so that one rule reads what an adapter has just
+    fetched and what the event log already holds.
+    """
+    from harvest.doi import normalise_doi  # local import: avoids a cycle
+
+    if not isinstance(payload, Mapping):
+        return []
+    attributes = payload.get("attributes")
+    if not isinstance(attributes, Mapping):
+        data = payload.get("data")
+        attributes = data.get("attributes") if isinstance(data, Mapping) else None
+    stated = [
+        (item.get("relationType"), item.get("relatedIdentifier"), item.get("relatedIdentifierType"))
+        for item in _listed(attributes.get("relatedIdentifiers") if attributes else None)
+    ] + [
+        (item.get("relation"), item.get("identifier"), item.get("identifier_type"))
+        for item in _listed(payload.get("related_identifiers"))
+    ]
+    found: list[tuple[str, str]] = []
+    for relation, target, kind in stated:
+        if str(kind or "").strip().upper() != "DOI":
+            continue
+        name = re.sub(r"[\s_-]", "", str(relation or "")).lower()
+        doi = normalise_doi(target)
+        if name and doi and (name, doi) not in found:
+            found.append((name, doi))
+    return found
+
+
+def _listed(value: Any) -> list[Mapping[str, Any]]:
+    return [item for item in value if isinstance(item, Mapping)] if isinstance(value, list) else []
+
+
+def _held(others: Mapping[str, Any] | None, own: str) -> dict[str, Any]:
+    """The other records the caller holds, by normalised DOI, without ``own``."""
+    from harvest.doi import normalise_doi  # local import: avoids a cycle
+
+    held: dict[str, Any] = {}
+    for doi, payload in (others or {}).items():
+        key = normalise_doi(doi)
+        if key and key != own and isinstance(payload, Mapping):
+            held.setdefault(key, payload)
+    return held
+
+
+def _names_its_concept(
+    own: str, relation: str, target: str, held: Mapping[str, Any], is_a_concept: bool = False
+) -> bool:
+    """Does ``own``'s record, stating ``relation`` of ``target``, name ``target`` as its concept?
+
+    ``is_a_concept``: ``own``'s record declares ``HasVersion``, so it is a
+    Zenodo concept, and an ``IsVersionOf`` beside it is its depositor's,
+    pointing at a separate deposit (HM-2).
+    """
+    if relation == IS_VERSION_OF:
+        return bool(
+            # Zenodo's own convention: a version's IsVersionOf names its concept.
+            (ZENODO_DOI.match(own) and ZENODO_DOI.match(target) and not is_a_concept)
+            # The version DOI is the concept's with a version suffix (Mendeley Data).
+            or is_suffixed_version(own, target)
+            # The concept declares it back.
+            or (HAS_VERSION, own) in _relations(held.get(target))
+        )
+    # figshare's: the version is identical to the DOI that resolves to the latest.
+    return relation == IS_IDENTICAL_TO and is_suffixed_version(own, target)
+
+
+def _names_its_version(own: str, relation: str, target: str, held: Mapping[str, Any]) -> bool:
+    """Does ``own``'s record, stating ``relation`` of ``target``, name ``target`` as its version?"""
+    if relation in _SUFFIX_RELATIONS and is_suffixed_version(target, own):
+        return True
+    return relation == HAS_VERSION and bool(
+        # A Zenodo concept's record declares every version.
+        (ZENODO_DOI.match(own) and ZENODO_DOI.match(target))
+        # The version names it back.
+        or (IS_VERSION_OF, own) in _relations(held.get(target))
+    )
+
+
+def concepts_stated(
+    doi: str, payload: Any = None, others: Mapping[str, Any] | None = None
+) -> list[str]:
+    """Every concept a record's own statements name for it, in the order stated.
+
+    A statement counts only where the registry makes it a concept relation
+    (:func:`canonical_doi`). :func:`canonical_doi` keys the record on the one
+    concept when there is exactly one; two are no statement to act on.
+    """
+    from harvest.doi import normalise_doi  # local import: avoids a cycle
+
+    own = normalise_doi(doi)
+    if not own:
+        return []
+    held = _held(others, own)
+    relations = _relations(payload)
+    is_a_concept = any(relation == HAS_VERSION for relation, _ in relations)
+    found: list[str] = []
+    for relation, target in relations:
+        if target != own and target not in found and _names_its_concept(
+            own, relation, target, held, is_a_concept
+        ):
+            found.append(target)
+    return found
+
+
+def _versions_stated(own: str, payload: Any, held: Mapping[str, Any]) -> list[str]:
+    found: list[str] = []
+    for relation, target in _relations(payload):
+        if target != own and target not in found and _names_its_version(own, relation, target, held):
+            found.append(target)
+    return found
+
+
+def alias_order(doi: str) -> tuple[int, str | int, int, str]:
+    """Sort key for a record's other DOIs, oldest first.
+
+    Zenodo's by record number; another repository's by the concept they are a
+    version of and their version number, so ``.v2`` comes before ``.v10``; the
+    rest as written.
+    """
+    match = ZENODO_DOI.match(doi)
+    if match:
+        return (0, int(match.group(1)), 0, doi)
+    head, dot, tail = doi.rpartition(".")
+    number = _VERSION_SUFFIX.fullmatch(tail) if dot else None
+    return (1, head, int(number.group(1)), doi) if number else (1, doi, -1, doi)
+
+
+def canonical_doi(
+    doi: str | None,
+    payload: Mapping[str, Any] | None = None,
+    others: Mapping[str, Any] | None = None,
+) -> CanonicalDoi:
+    """The DOI to key a record on, read from what its registry states.
+
+    A **version DOI is keyed on its concept DOI** wherever the registry says so,
+    whichever repository minted it (#52 for Zenodo, #63 for the rest):
+
+    * a Zenodo record's ``conceptdoi``;
+    * a DataCite ``IsVersionOf`` naming the concept, in a listing item
+      (``attributes``), a ``/dois/<doi>`` response (``data.attributes``) or a
+      scraped ``source`` block, where the registry makes it a concept: both are
+      Zenodo DOIs (Zenodo's convention), or the version is the concept's DOI
+      with a version suffix (``.v1``, ``.1``), or the concept's own record
+      declares ``HasVersion`` back;
+    * a DataCite ``IsIdenticalTo`` naming the version's own DOI less its
+      suffix (figshare's way, which DTU Data's records use);
+    * nothing in the version's own record, when the concept's record, among
+      ``others``, relates the two and the version is the concept's DOI with a
+      version suffix: 4TU.ResearchData's concept states ``IsVersionOf`` its own
+      ``.v1``, whose record names no concept.
+
+    ``IsNewVersionOf`` and ``IsPreviousVersionOf`` relate one version to
+    another, and are never read as a concept. The version DOI comes back as
+    the concept's alias. A concept's record names its versions the same ways
+    (a Zenodo concept's ``HasVersion``; any relation to its DOI with a version
+    suffix; a ``HasVersion`` the version's record answers), and so do the
+    versions among ``others`` that name it: those come back as its aliases. A
+    DOI whose registry says nothing about versions, or names two concepts, is
+    its own identity, unless exactly one of the two is the concept whose
+    record, among ``others``, declares ``HasVersion`` back. A Zenodo record
+    that declares ``HasVersion`` is a concept, and its ``IsVersionOf`` (its
+    depositor's, of another deposit) names no concept (HM-2).
+
+    ``others`` are other registry records the caller already holds, by DOI:
+    the other items of a listing, or the versions an adapter folded into one
+    observation. Pure: nothing is fetched (fixtures ``x-35``, ``dc-11``).
+    """
+    from harvest.doi import normalise_doi  # local import: avoids a cycle
+
+    own = normalise_doi(doi)
+    if not own:
+        return CanonicalDoi(None)
+    payload = payload if isinstance(payload, Mapping) else {}
+    held = _held(others, own)
+
+    if "conceptdoi" in payload:  # a Zenodo record: every one of them is a version
+        concept = normalise_doi(payload.get("conceptdoi"))
+        if concept and concept != own:
+            return CanonicalDoi(concept, (own,))
+        return CanonicalDoi(own)
+
+    concepts = concepts_stated(own, payload, held)
+    if len(concepts) > 1:
+        # A depositor's IsVersionOf an earlier deposit beside Zenodo's own:
+        # the concept is the one whose record answers HasVersion (HM-2).
+        concepts = [c for c in concepts if (HAS_VERSION, own) in _relations(held.get(c))] or concepts
+    if len(concepts) == 1:
+        return CanonicalDoi(concepts[0], (own,))
+    if concepts:
+        return CanonicalDoi(own)  # two concepts stated: no statement to act on
+
+    # A version whose own record is silent: its concept's record names it.
+    head = own.rpartition(".")[0]
+    if is_suffixed_version(own, head) and own in _versions_stated(head, held.get(head), {own: payload}):
+        return CanonicalDoi(head, (own,))
+
+    versions = _versions_stated(own, payload, held)
+    # A version the caller holds, the record's DOI with a version suffix, that
+    # names the record as its concept: Mendeley Data's and DTU Data's concepts
+    # name no version, their versions name them. (A Zenodo concept's own record
+    # declares every version, so no other is read for one.)
+    for other, statement in held.items():
+        if other not in versions and is_suffixed_version(other, own) and concepts_stated(
+            other, statement, {own: payload}
+        ) == [own]:
+            versions.append(other)
+    return CanonicalDoi(own, tuple(sorted(versions, key=alias_order)))
 
 
 def identity_key(

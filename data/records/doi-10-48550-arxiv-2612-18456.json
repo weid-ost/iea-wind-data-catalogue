@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Risø DTU\",\"family\":\"Gregor\",\"given\":\"Giebel\",\"name\":\"Gregor, Giebel\"},{\"affiliation\":\"EPRI\",\"family\":\"Caroline\",\"given\":\"Drax\",\"name\":\"Caroline, Drax\"},{\"affiliation\":\"DWD\",\"family\":\"Corinna\",\"given\":\"M{ö}hrlen\",\"name\":\"Corinna, M{ö}hrlen\"},{\"affiliation\":\"DWD\",\"family\":\"Helmut\",\"given\":\"Frank\",\"name\":\"Helmut, Frank\"},{\"affiliation\":\"PERSEE\",\"family\":\"Kariniotakis\",\"given\":\"Georges\",\"name\":\"Kariniotakis, Georges\"},{\"affiliation\":\"INESC\",\"family\":\"Jethro\",\"given\":\"Browell\",\"name\":\"Jethro, Browell\"},{\"affiliation\":\"INESC\",\"family\":\"Jorge\",\"given\":\"Bessa Ricardo\",\"name\":\"Jorge, Bessa Ricardo\"},{\"affiliation\":\"VTT\",\"family\":\"David\",\"given\":\"Lenaghan\",\"name\":\"David, Lenaghan\"},{\"affiliation\":\"VTT\",\"family\":\"Jie\",\"given\":\"Yan\",\"name\":\"Jie, Yan\"},{\"affiliation\":\"VTT\",\"family\":\"Irene\",\"given\":\"Schicker\",\"name\":\"Irene, Schicker\"},{\"affiliation\":\"VTT\",\"family\":\"Niina\",\"given\":\"Helist{ö}\",\"name\":\"Niina, Helist{ö}\"},{\"family\":\"Hannele\",\"given\":\"Holttinen\",\"name\":\"Hannele, Holttinen\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2612.18456\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 25\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2612.18456\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T07:45:51Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2612.18456\"}]"
     },
     {
       "key": "doi",
@@ -21,12 +33,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-25\",\"task-51\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Its title names Task 51; its title names Task 25; its DataCite record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -46,7 +62,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"arxiv\",\"label\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.18456\"}]"
     },
     {
       "key": "published_date",
@@ -93,7 +113,14 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-25"
+    },
+    {
+      "name": "task-51"
+    }
+  ],
   "license_id": "notspecified",
   "name": "doi-10-48550-arxiv-2612-18456",
   "notes": "This paper reports the findings of a workshop on AI in the Energy System held in April 2026 in Paris and organised jointly by IEA Wind Tasks 51 and 25/63. Electric grid systems aiming to operate with high penetrations of weatherdriven renewable generation and other weather-related components need interdisciplinary forecasting approaches to optimise system economics and reliability. Both Tasks are anchored in the IEA Wind Technology Collaboration Programme. Task 51 'Forecasting for the Weather Driven Energy System' maximises forecasting performance and value across a wider scope that includes PV, hydro, biomass, hydrogen, storage and collaboration with other IEA Technology Collaboration Programmes and IEC standardisation. Task 25/63 focuses on large-scale integration of variable renewables into power systems. The workshop addressed topics from AI weather prediction and AI-assisted downscaling to power-system management, privacy-preserving data sharing through federated learning, and opportunities for collaboration.",

@@ -4,54 +4,113 @@ Source
     ``https://api.github.com``. Three discovery paths, in this order:
 
     1. **Org enumeration** — ``GET /orgs/{login}/repos`` for every org in
-       ``sources.yaml`` ``github.orgs``. All three configured logins were
-       re-verified live on 2026-08-31: ``IEAWindSystems`` (12 public repos),
-       ``IEA-Task-43`` (7) and ``IEAWindTask37`` (1). ``IEAWindTask52`` was
-       verified too and added.
+       ``sources.yaml`` ``github.orgs``, ten on 2026-12-15 (#31), each one's
+       profile or README naming its Task. A configured org that answers 404
+       is reported every run. ``IEA-Task-43`` did, from December 2026: it was
+       renamed ``iea-wind-digitalisation``, Task 66's org, and is configured
+       under that login with ``renamed_from`` (``gh-14``), so a repository
+       first seen under the old login keeps its Task 43 attribution.
     2. **Explicit repositories** — ``github.repos``, fetched by path. This is
        the path that follows GitHub's rename/transfer 301 redirect, and it is
        also where code living in an individual's account goes (``gh-08``).
     3. **Topic search** — ``GET /search/repositories?q=topic:...`` for every
-       topic in ``github.topics``, read after 1 and 2 on every run. It is
-       exercised offline in ``tests/test_github.py``.
+       topic in ``github.topics``, read after 1 and 2 on every run, **every
+       page** of it (``gh-12``): 100 a page, until a short page, the stated
+       ``total_count`` or a page of repositories already listed. The search API
+       serves the first 1,000 results of a query and no more; a topic that
+       outgrows that is reported, because reading past it means splitting the
+       query.
 
-    Unauthenticated the core API allows 60 requests/hour, which is not enough
-    for a full read: every repository costs four requests. ``$GITHUB_TOKEN``
-    (the Actions token, already present in the workflow) raises the limit well
-    above that and is used when set. A rate-limit
-    403/429 is **not** a crash: it raises :class:`SourceUnreachable` and the
-    source disables itself for the run.
+    A listing and a search answer with whole repository objects, which carry
+    everything the key and ``map()`` read, so a listed repository costs two
+    requests of its own: its README and its one-item release list, and a
+    third, ``/releases/latest``, when the newest release on the list has
+    moved. Only a repository named by path is fetched itself
+    (``/repos/{path}``, which follows a rename).
 
-Source key (ADR-0026)
-    A composite, because no single trustworthy field exists::
+Conditional requests (#67, ``gh-15``)
+    The README and the release list are asked with the ``ETag`` the last
+    committed run kept (#29), and GitHub does not charge a ``304`` to an
+    authenticated request. A memo kept with each stands in for the body: the
+    README's blob SHA, whether it has text, and what its badge resolved to;
+    the latest release's tag, date and page. The release *list* is asked
+    rather than ``/releases/latest`` because most repositories have no
+    release, and ``/releases/latest`` answers them with a ``404``, which
+    carries no validator and is charged every run; the list answers ``[]``
+    with an ``ETag``. A ``404`` README is charged every run for the same
+    reason, and a README whose badge did not resolve is not kept, so the
+    badge is tried again.
 
-        "<default-branch head SHA>:<latest release tag>:<hash(description, topics, licence)>"
+    A repository whose README and release list both answer 304 is built from
+    the memos. When that would write nothing (its key has not moved and this
+    run's routes are recorded, as #29 requires) it is not yielded and counts
+    as ``not_modified``; otherwise it is yielded like a full read, so a new
+    route or a new description is written all the same. The memos change what
+    is asked, never what is written.
+
+The request budget (``gh-13``)
+    The Actions ``GITHUB_TOKEN`` allows 1,000 requests an hour per repository,
+    shared with the deploy job that runs after the harvest, and every request
+    to the host spends its time budget (:data:`harvest.http.MAX_SECONDS_PER_HOST`).
+    ``harvest/CONTRACT.md`` §1 has the numbers: a full read fits both.
+    When one runs out all the same, the read **stops cleanly**: it stops
+    asking once ``X-RateLimit-Remaining`` is down to the reserve
+    (``rate_limit_reserve``), or when GitHub refuses with a primary or
+    secondary rate limit, or when the host's time is spent. A failure part way,
+    such as a 502, stops it the same way. Everything read so far is kept, and
+    the source stays reachable unless nothing at all was read. What was not
+    read is listed in :attr:`unread`, so the run report says the source was
+    read in part (#40), and a ``source_read_incomplete`` notice says how far it
+    got. Unauthenticated, GitHub allows 60 requests an hour; set
+    ``$GITHUB_TOKEN``.
+
+    The next run picks up where this one stopped. The attributed repositories
+    (orgs, named repositories, attributing topics) are read first, every run.
+    The repositories only a generic route lists (``generic_routes``,
+    ``topic:wind-energy``) follow in repository-id order, oldest first in even
+    weeks and newest first in odd ones, so a week that runs out of budget is
+    followed by one that starts with what it did not reach.
+
+Source key (ADR-0026 as amended, ``gh-11``)
+    What the record shows, and nothing that moves without it::
+
+        "<latest release tag>:<README blob SHA>:<hash(description, topics, licence, name, archived)>"
 
     ``:`` is illegal in a git ref name, so it is an unambiguous separator.
-    ``pushed_at``, ``updated_at``, star and fork counts are **deliberately
-    excluded** — including any of them would make every run a change event and
-    turn append-on-change into append-always.
-
-    *Known limitation.* ADR-0026 fixes the hashed fields at description,
-    topics and licence, so archiving a repository that receives no further
-    commits and cuts no further release does not by itself move the key. The
-    archived flag lands with the next real change. Widening the hash is an
-    ADR amendment, not an adapter decision.
+    The default-branch head SHA is **not** in it: every push moved it, so every
+    push wrote an event, although the catalogue shows nothing a push changes
+    unless it changes the README. ``pushed_at``, ``updated_at``, ``size``, star
+    and fork counts are excluded for the same reason — including any of them
+    would turn append-on-change into append-always. The name and the archived
+    flag are in it because the record shows them (title, ``lifecycle_state``)
+    and an archived repository never pushes again.
 
 Identity
-    1. The **concept DOI behind the README's Zenodo badge**, when one
-       resolves (``gh-02``). Badges usually carry a *version* DOI —
-       ``IEAWindSystems/windIO``'s badge points at ``10.5281/zenodo.15191297``,
-       which DataCite declares ``IsVersionOf 10.5281/zenodo.15191296`` — so the
-       badge DOI is resolved, its ``IsVersionOf`` relation followed once, and
-       the **concept** DOI becomes the identity. That is the same rule Zenodo
-       follows (``zen-02``), which is exactly what makes the DOI a free join
-       key between the code and the archived release.
-    2. Otherwise ``github|<owner>/<repo>``.
+    ``github|<owner>/<repo>``, always. A repository is one artifact and the
+    deposit its README's Zenodo badge names is another: the repository is
+    living code on a default branch, and the deposit is a fixed snapshot (or the
+    concept of all of them) with its own creators, licence, access and files.
+    So they are **two records**, and the repository's record cites the deposit
+    (#53). Keying the repository on its badge's DOI made the badge, not the
+    repository, the identity: two repositories whose READMEs show one badge
+    became one record that took turns between them, writing two events every
+    run, and a repository that gained a badge left its earlier history on a
+    record of its own.
+
+    The badge's DOI is resolved (``gh-02``), and the record the registry
+    returns is put through :func:`harvest.identity.canonical_doi`, the rule
+    every adapter follows (``zen-02``, #52): the repository's record states
+    ``Cites`` the **concept** DOI (``related_identifiers``). The describe step
+    then has the deposit described by its own registry, and by Zenodo
+    (:mod:`harvest.describe`). The relation is a citation because that is what a
+    badge is, "cite this as", and it is how a deposit no other route reaches
+    still earns its place: something in the catalogue cites it (ADR-0043). The
+    deposit's own registry states its side of the relation itself (Zenodo's
+    GitHub integration says ``IsSupplementTo`` the repository).
 
     **Resolve-or-drop applies to badges too** (``gh-03``): a badge pointing at
-    a DOI that no longer resolves is dropped and logged, and the repo falls
-    back to rule 2. No identifier enters a record unresolved.
+    a DOI that no longer resolves is dropped and logged, and the record cites
+    nothing.
 
     **Renames and transfers** (``gh-07``). GitHub 301-redirects the old path,
     so the artifact is never lost — but the redirect resolves to the *new*
@@ -67,6 +126,8 @@ Exclusions
     * **Below the content threshold** (``gh-10``): a template repo, a repo
       whose git size is under ``min_content_bytes``, or one with neither a
       description nor a README. ``IEAWindTask37/.github`` is the live example.
+      Everything but the README test is decided on the listing, before any
+      request of the repository's own.
     * Archived repos are **marked and retained**, never excluded (``gh-05``):
       ``source.archived`` is true and the record materialises with
       ``extras.lifecycle_state: archived``.
@@ -78,6 +139,15 @@ Licensing
     licence GitHub detected but could not name — maps to ``notspecified`` with
     ``license_mapped: false``, so the run report flags it.
 
+Access
+    **From the licence, never from being public** (#55). The adapter states no
+    ``access_status``: a public repository can be read, but being readable is
+    not a licence to use, and every repository the harvest can see is public.
+    :mod:`harvest.access` reads the licence when the record is materialised: a
+    licence ``harvest.licenses`` marks open makes the record "open", with the
+    licence as its basis, and no licence (or one that is not open) leaves it
+    "Not stated" (``gh-05``, ``gh-06``).
+
 Granularity
     **One record per repository** (``gh-09``). A monorepo holding several
     distinct artifacts becomes one record. That is a documented v1 limitation,
@@ -85,15 +155,17 @@ Granularity
     not provide.
 
 Payload envelope
-    A GitHub "record" is four endpoints, so ``RawObservation.payload`` is an
-    envelope. ``repository``, ``head_ref``, ``latest_release`` and ``readme``
-    are the verbatim responses (``null`` where the endpoint 404s). ``_resolved``
-    is the one adapter-derived block, and it exists because the contract
-    requires DOI resolution to happen in ``harvest()`` while ``map()`` must
-    stay pure — it is the only channel between the two.
+    A GitHub "record" is three endpoints, so ``RawObservation.payload`` is an
+    envelope. ``repository`` (as the listing gave it), ``latest_release`` and
+    ``readme`` are the verbatim responses (``null`` where the endpoint 404s,
+    or there is no release), or, where GitHub answered 304, what their memos
+    keep of them.
+    ``_resolved`` is the one adapter-derived block, and it exists because the
+    contract requires DOI resolution to happen in ``harvest()`` while ``map()``
+    must stay pure — it is the only channel between the two.
 
 Fixtures owned
-    ``gh-01`` .. ``gh-10``.
+    ``gh-01`` .. ``gh-15``.
 """
 
 from __future__ import annotations
@@ -103,14 +175,25 @@ import json
 import logging
 import os
 import re
+from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable, Iterator
+from typing import Any, Callable, Iterable, Iterator, NamedTuple
+from urllib.parse import urlsplit
 
+import harvest.http as http_module
 from harvest import config as _config
-from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
+from harvest.adapters.base import (
+    Adapter,
+    SourceUnreachable,
+    is_unchanged,
+    payload_hash,
+    register,
+    stamp,
+)
+from harvest.describe import BADGE_RELATION
 from harvest.doi import DoiDropLog, extract_dois, normalise_doi, resolve_or_drop
-from harvest.http import HarvestClient, build_client
-from harvest.identity import identity_key
+from harvest.http import FetchResult, HarvestClient, build_client
+from harvest.identity import canonical_doi, identity_key
 from harvest.licenses import map_license
 from harvest.models import (
     FieldProvenance,
@@ -125,12 +208,16 @@ __all__ = [
     "GITHUB_API",
     "BADGE_MARKER",
     "IMAGE_SUFFIXES",
+    "PAGE_SIZE",
+    "SEARCH_RESULT_LIMIT",
+    "DEFAULT_RATE_LIMIT_RESERVE",
+    "ReadLimitReached",
     "readme_text",
     "badge_doi_candidates",
     "source_key_for",
     "content_bytes",
+    "listing_exclusion",
     "exclusion_reason",
-    "concept_doi_of",
     "known_repository_paths",
 ]
 
@@ -156,11 +243,40 @@ IMAGE_SUFFIXES = (".svg", ".png", ".jpg", ".jpeg", ".gif")
 #: ``harvest.doi.extract_dois`` still does all the matching.
 _MARKUP_DELIMITERS = re.compile(r"[\s()\[\]<>\"'`|,]+")
 
+#: Repositories per page, for org listings and the topic search alike: the
+#: most either endpoint serves.
+PAGE_SIZE = 100
+
+#: "Only the first 1000 search results are available" (GitHub's search API).
+#: Page 11 of 100 is refused, so a topic past this has to be split to be read.
+SEARCH_RESULT_LIMIT = 1000
+
+#: A guard on an org listing, not a limit anyone should reach: 100 pages of
+#: 100. The largest configured org held 13 public repositories in December 2026.
+MAX_LISTING_PAGES = 100
+
+#: Requests left unspent from the token's hourly allowance. The Actions
+#: ``GITHUB_TOKEN``'s 1,000 an hour are per repository, and the deploy job
+#: that runs after the harvest spends from the same allowance, so the harvest
+#: stops short of it. Never more than a tenth of the allowance, so an
+#: unauthenticated run (60 an hour) still reads something.
+#: ``sources.yaml -> github.rate_limit_reserve`` sets it.
+DEFAULT_RATE_LIMIT_RESERVE = 100
+
 _ACCEPT = "application/vnd.github+json"
 _API_VERSION = "2022-11-28"
 
 #: Repository names that are GitHub machinery rather than artifacts.
 _META_REPO_NAMES = frozenset({".github", ".github-private"})
+
+
+class ReadLimitReached(SourceUnreachable):
+    """GitHub's allowance for this run is spent: the rate limit or the time budget.
+
+    Raised inside :meth:`GitHubAdapter.harvest`, which stops reading and keeps
+    what it read. It is a :class:`SourceUnreachable` so that, if nothing at all
+    could be read, it reaches the run report as exactly that.
+    """
 
 
 # ---------------------------------------------------------------------------
@@ -213,54 +329,55 @@ def badge_doi_candidates(text: str) -> list[str]:
     return candidates
 
 
-def concept_doi_of(datacite_payload: dict[str, Any] | None) -> str | None:
-    """The concept DOI a version DOI's DataCite record declares, if any.
-
-    Zenodo expresses it as ``relatedIdentifiers[].relationType == "IsVersionOf"``
-    with ``relatedIdentifierType == "DOI"``.
-    """
-    if not isinstance(datacite_payload, dict):
-        return None
-    attributes = (datacite_payload.get("data") or {}).get("attributes") or {}
-    for related in attributes.get("relatedIdentifiers") or []:
-        if not isinstance(related, dict):
-            continue
-        if str(related.get("relationType", "")).lower() != "isversionof":
-            continue
-        if str(related.get("relatedIdentifierType", "")).upper() != "DOI":
-            continue
-        concept = normalise_doi(related.get("relatedIdentifier"))
-        if concept:
-            return concept
-    return None
-
-
 #: Bumped when ``map()`` or ``harvest()`` starts recording something they did
 #: not record before, and folded into the change token so the improvement
 #: reaches records already harvested (ADR-0041). Without it a change here only
 #: ever applies to records harvested after it ships.
 #:
 #: 2 — record the discovery route as ``discovered_via`` (ADR-0043).
-MAPPING_VERSION = 2
+#: 3 — key on what the record shows (ADR-0026 as amended, #30): no head SHA,
+#:     so a push that changes nothing shown writes no event; record the README
+#:     blob SHA as ``github_readme_sha``, and no longer ``github_head_sha``.
+#: 4 — the badge's version DOI is one of the record's ``alias_dois`` (#52),
+#:     not a ``HasVersion`` related identifier.
+#: 5 — keyed on the repository whatever its README's badge says; the record
+#:     cites the badge's concept DOI instead of taking it as its own (#53).
+#: (H1 put the badge's resolved DOI in the key without a bump: a repository
+#: with no resolved badge keeps its key, and one with a badge is re-keyed by
+#: the DOI itself, so no record needs re-reading to reach the new rule.)
+MAPPING_VERSION = 5
+
+#: The drop reasons that mean no registry answered: the badge is not known
+#: not to resolve, so its last resolution stands (H1).
+_UNANSWERED = frozenset({"resolver-unreachable", "rate-limited"})
+
 
 def source_key_for(payload: dict[str, Any]) -> str:
-    """The composite change token (ADR-0026).
+    """The composite change token (ADR-0026 as amended).
 
-    ``<head SHA>:<latest release tag>:<hash(description, topics, licence)>``.
-    Pure and deterministic: the offline fixture tests recompute it from the raw
-    payload and compare it against the recorded expectation.
+    ``<latest release tag>:<README blob SHA>:<hash(description, topics,
+    licence, name, archived)>``. Pure and deterministic: the offline fixture
+    tests recompute it from the raw payload and compare it against the
+    recorded expectation.
     """
     repository = payload.get("repository") or {}
-    head_sha = ((payload.get("head_ref") or {}).get("object") or {}).get("sha") or ""
     tag = (payload.get("latest_release") or {}).get("tag_name") or ""
-    digest = payload_hash(
-        {
-            "description": repository.get("description"),
-            "topics": sorted(repository.get("topics") or []),
-            "license": (repository.get("license") or {}).get("spdx_id"),
-        }
-    )
-    return stamp(f"{head_sha}:{tag}:{digest}", MAPPING_VERSION)
+    readme_sha = (payload.get("readme") or {}).get("sha") or ""
+    shown: dict[str, Any] = {
+        "description": repository.get("description"),
+        "topics": sorted(repository.get("topics") or []),
+        "license": (repository.get("license") or {}).get("spdx_id"),
+        "full_name": repository.get("full_name"),
+        "archived": bool(repository.get("archived")),
+    }
+    # The deposit the README's badge resolved to, which the record cites: a
+    # badge that resolves later, or stops resolving, moves the key though the
+    # README has not changed (H1). Only where there is one, so a repository
+    # with no resolved badge keeps the key it had.
+    badge = normalise_doi((payload.get("_resolved") or {}).get("doi"))
+    if badge:
+        shown["badge_doi"] = badge
+    return stamp(f"{tag}:{readme_sha}:{payload_hash(shown)}", MAPPING_VERSION)
 
 
 def content_bytes(repository: dict[str, Any]) -> int:
@@ -271,17 +388,17 @@ def content_bytes(repository: dict[str, Any]) -> int:
         return 0
 
 
-def exclusion_reason(
-    payload: dict[str, Any],
+def listing_exclusion(
+    repository: dict[str, Any],
     exclude_forks: bool = True,
     min_content_bytes: int = 2048,
 ) -> str | None:
-    """Why this repository is noise, or ``None`` if it belongs in the catalogue.
+    """Why a repository is noise, from what a listing says about it alone.
 
-    Forks (``gh-04``) and sub-threshold repos (``gh-10``) are excluded.
-    Archived repos are **not** — they are marked and retained (``gh-05``).
+    Forks (``gh-04``) and sub-threshold repos (``gh-10``) are excluded before
+    the harvest asks for anything of their own. Archived repos are **not** —
+    they are marked and retained (``gh-05``).
     """
-    repository = payload.get("repository") or {}
     if exclude_forks and repository.get("fork"):
         return "fork"
     if repository.get("is_template"):
@@ -291,7 +408,22 @@ def exclusion_reason(
     size = content_bytes(repository)
     if size < min_content_bytes:
         return f"below the content threshold ({size} < {min_content_bytes} bytes)"
-    if not (repository.get("description") or "").strip() and not readme_text(payload):
+    return None
+
+
+def exclusion_reason(
+    payload: dict[str, Any],
+    exclude_forks: bool = True,
+    min_content_bytes: int = 2048,
+) -> str | None:
+    """Why this repository is noise, or ``None`` if it belongs in the catalogue."""
+    repository = payload.get("repository") or {}
+    reason = listing_exclusion(repository, exclude_forks, min_content_bytes)
+    if reason is not None:
+        return reason
+    # A README served from its memo (#67) has no content, and says whether it had text.
+    has_readme = bool(readme_text(payload)) or bool((payload.get("readme") or {}).get("has_text"))
+    if not (repository.get("description") or "").strip() and not has_readme:
         return "no description and no README"
     return None
 
@@ -330,6 +462,73 @@ def known_repository_paths(events_directory: Path | None = None) -> dict[str, st
     return paths
 
 
+def _parsed(result: FetchResult) -> Any:
+    try:
+        return result.json()
+    except Exception as exc:
+        raise SourceUnreachable(f"unparseable response from {result.url}: {exc}") from exc
+
+
+# -- memos: what stands in for a body when GitHub answers 304 (#67) ----------
+#
+# The fetch state is committed every week, so a memo holds only what the key
+# and ``map()`` read, and the ``_resolved`` block the badge became.
+
+
+def readme_memo(readme: dict[str, Any], badge: dict[str, Any]) -> dict[str, Any]:
+    """What a README's 304 is served from: its blob SHA, whether it has any
+    text (a repository with neither a description nor a README is excluded),
+    and what its badge resolved to (``gh-02``), so a README that has not
+    changed is not resolved again."""
+    return {
+        "sha": readme.get("sha"),
+        "has_text": bool(readme_text({"readme": readme})),
+        "badge": badge,
+    }
+
+
+def _is_readme_memo(memo: Any) -> bool:
+    return (
+        isinstance(memo, dict)
+        and isinstance(memo.get("sha"), (str, type(None)))
+        and isinstance(memo.get("has_text"), bool)
+        and isinstance(memo.get("badge"), dict)
+        and isinstance(memo["badge"].get("dropped_dois"), list)
+    )
+
+
+def release_summary(release: dict[str, Any] | None) -> dict[str, Any] | None:
+    """What the record shows of the latest release: its tag, its date and its page."""
+    if not release:
+        return None
+    return {key: release.get(key) for key in ("tag_name", "published_at", "html_url")}
+
+
+def _newest_marker(releases: Any) -> list[Any] | None:
+    """The newest release the release list gives, as far as which one is latest
+    turns on: a release published, deleted, retagged or taken out of
+    pre-release moves it; a download count or a reaction does not."""
+    if not isinstance(releases, list) or not releases or not isinstance(releases[0], dict):
+        return None
+    newest = releases[0]
+    return [newest.get(key) for key in ("id", "tag_name", "draft", "prerelease", "published_at")]
+
+
+def _is_release_memo(memo: Any) -> bool:
+    return (
+        isinstance(memo, dict)
+        and isinstance(memo.get("newest"), (list, type(None)))
+        and isinstance(memo.get("latest"), (dict, type(None)))
+    )
+
+
+class _Candidate(NamedTuple):
+    path: str
+    #: The repository object a listing gave, or ``None`` for a named repository.
+    listed: dict[str, Any] | None
+    routes: list[str]
+
+
 # ---------------------------------------------------------------------------
 # The adapter
 # ---------------------------------------------------------------------------
@@ -340,7 +539,7 @@ class GitHubAdapter(Adapter):
     source_name = "github"
     tier = 1
     source_key_semantics = (
-        "default-branch SHA + latest release tag + hash(description, topics, licence)"
+        "latest release tag + README blob SHA + hash(description, topics, licence, name, archived)"
     )
 
     def __init__(
@@ -358,16 +557,26 @@ class GitHubAdapter(Adapter):
         #: Populated during :meth:`harvest`; the run report reads it via the
         #: logged warnings, and the reconciler never sees an unresolved DOI.
         self.drop_log = DoiDropLog()
+        #: Run-report notices: a read the limits cut short (``gh-13``).
+        self.notices: list[dict[str, Any]] = []
+        #: ``{"core" | "search": {"remaining", "limit", "reset"}}``, from the
+        #: ``X-RateLimit-*`` headers of the last answer from each.
+        self._allowance: dict[str, dict[str, Any]] = {}
+        #: Today's date, for the order the generic routes are read in. A
+        #: function so the tests can fix the week.
+        self.today: Callable[[], date] = lambda: datetime.now(timezone.utc).date()
 
     # -- plumbing ----------------------------------------------------------
 
     def _api(self) -> str:
         return str(self.config.get("api") or GITHUB_API).rstrip("/")
 
+    def _token(self) -> str | None:
+        return os.environ.get(str(self.config.get("token_env") or "GITHUB_TOKEN")) or None
+
     def _headers(self) -> dict[str, str]:
         headers = {"Accept": _ACCEPT, "X-GitHub-Api-Version": _API_VERSION}
-        token_env = str(self.config.get("token_env") or "GITHUB_TOKEN")
-        token = os.environ.get(token_env)
+        token = self._token()
         if token:
             headers["Authorization"] = f"Bearer {token}"
         return headers
@@ -377,7 +586,8 @@ class GitHubAdapter(Adapter):
             return self.client
         if self._owned_client is None:
             self._owned_client = HarvestClient(
-                min_interval=float(self.config.get("min_request_interval_seconds", 0.2) or 0.2)
+                min_interval=float(self.config.get("min_request_interval_seconds", 0.2) or 0.2),
+                fetch_state=self.fetch_state,
             )
         return self._owned_client
 
@@ -399,37 +609,185 @@ class GitHubAdapter(Adapter):
         self._owned_client = None
         self._owned_doi_client = None
 
-    def _get(self, url: str, allow_missing: bool = False) -> Any:
-        """One GitHub GET. Rate limits and errors become ``SourceUnreachable``."""
-        result = self._http().get(url, headers=self._headers())
+    def _reserve(self, limit: int | None) -> int:
+        reserve = int(self.config.get("rate_limit_reserve", DEFAULT_RATE_LIMIT_RESERVE) or 0)
+        return min(reserve, limit // 10) if limit else reserve
+
+    def _check_allowance(self, resource: str) -> None:
+        """Stop before a request the allowance cannot spare (``gh-13``)."""
+        allowance = self._allowance.get(resource)
+        if not allowance or allowance.get("remaining") is None:
+            return
+        remaining, limit, reset = allowance["remaining"], allowance.get("limit"), allowance.get("reset")
+        if resource != "core":
+            if remaining <= 0:  # the search's own allowance, 30 a minute
+                raise ReadLimitReached(f"GitHub's {resource} allowance is spent (resets at epoch {reset})")
+            return
+        floor = self._reserve(limit)
+        if remaining == 0:
+            raise ReadLimitReached(self._exhausted(reset))
+        if remaining <= floor:
+            raise ReadLimitReached(
+                f"GitHub's hourly allowance is down to {remaining} requests, the {floor} "
+                f"kept for the deploy job (resets at epoch {reset or 'unknown'})" + self._hint()
+            )
+
+    def _exhausted(self, reset: Any) -> str:
+        return f"GitHub rate limit exhausted (resets at epoch {reset or 'unknown'})" + self._hint()
+
+    def _hint(self) -> str:
+        if self._token():
+            return ""
+        return "; unauthenticated, GitHub allows 60 requests an hour: set $GITHUB_TOKEN"
+
+    def _note_allowance(self, headers: dict[str, Any]) -> None:
+        try:
+            remaining = int(str(headers.get("x-ratelimit-remaining", "")).strip())
+        except ValueError:
+            return
+        resource = str(headers.get("x-ratelimit-resource") or "core")
+        try:
+            limit: int | None = int(str(headers.get("x-ratelimit-limit", "")).strip())
+        except ValueError:
+            limit = None
+        self._allowance[resource] = {
+            "remaining": remaining,
+            "limit": limit,
+            "reset": headers.get("x-ratelimit-reset"),
+        }
+
+    def _budget_spent(self) -> bool:
+        """Has the host spent its time for this run (``x-28``)?"""
+        return http_module.PACER.spent(self._api())
+
+    def _request(self, url: str) -> Any:
+        """One unconditional GitHub GET: the parsed body, or ``None`` for a 404."""
+        result = self._get(url, conditional=False)
+        return None if result.status_code == 404 else _parsed(result)
+
+    def _conditional(
+        self, url: str, servable: Callable[[Any], bool]
+    ) -> tuple[FetchResult | None, Any, Any]:
+        """A GET asked with the validator the last committed run kept (#67).
+
+        ``(result, body, memo)``: on a 304, ``memo`` is what was kept with the
+        validator and stands in for the body, which is ``None``. On a 200,
+        ``body`` is the parsed answer and ``memo`` is ``None``. On a 404 all
+        three are ``None``: a 404 carries no validator, so there is nothing to
+        keep. A 304 whose memo is not one ``servable`` recognises is asked
+        again in full.
+        """
+        result = self._get(url)
+        if result.status_code == 304:
+            if servable(result.memo):
+                return result, None, result.memo
+            result = self._get(url, conditional=False)
+        if result.status_code == 404:
+            return None, None, None
+        return result, _parsed(result), None
+
+    def _get(self, url: str, conditional: bool = True) -> FetchResult:
+        """One GitHub GET that answered 200, 404, or 304 to a conditional request.
+
+        Conditional only for a URL the source's fetch state kept (#29), and
+        never when ``conditional`` is false. A limit — the rate limit's
+        reserve, a primary or secondary rate-limit refusal, the host's spent
+        time — raises :class:`ReadLimitReached`. Anything else that is not an
+        answer raises :class:`SourceUnreachable`.
+        """
+        resource = "search" if "/search/" in url else "core"
+        self._check_allowance(resource)
+        if conditional:
+            result = self._http().get(url, headers=self._headers())
+        else:
+            result = self._http().get(url, conditional=False, headers=self._headers())
         headers = {str(k).lower(): v for k, v in (result.headers or {}).items()}
+        self._note_allowance(headers)
         status = result.status_code
 
+        if status is None:
+            if self._budget_spent():
+                raise ReadLimitReached(
+                    f"{urlsplit(url).hostname} has had its time budget for this run"
+                )
+            raise SourceUnreachable(result.error or f"no answer from {url}")
         if status in (403, 429):
             remaining = str(headers.get("x-ratelimit-remaining", "")).strip()
-            if remaining == "0" or status == 429:
-                reset = headers.get("x-ratelimit-reset", "unknown")
-                raise SourceUnreachable(
-                    f"GitHub rate limit exhausted (resets at epoch {reset}); "
-                    f"set $GITHUB_TOKEN for 5,000 requests/hour"
+            if remaining == "0":
+                raise ReadLimitReached(self._exhausted(headers.get("x-ratelimit-reset")))
+            text = (result.text or "").lower()
+            if status == 429 or "retry-after" in headers or "secondary rate limit" in text:
+                raise ReadLimitReached(
+                    f"GitHub's secondary rate limit refused {url} "
+                    f"(retry after {headers.get('retry-after', 'a minute')} s)"
                 )
             raise SourceUnreachable(f"HTTP {status} from {url}")
-        if status == 404 and allow_missing:
-            return None
-        if status == 304:
-            # Conditional GET says nothing changed; there is no body to map.
-            return None
-        if not result.ok:
+        if status == 404:
+            return result
+        # A 304 stands for a body only when it answers a conditional request:
+        # then the caller has the memo kept with the validator.
+        if status == 304 and conditional and result.ok:
+            return result
+        if status != 200 or not result.ok:
             raise SourceUnreachable(result.error or f"HTTP {status} from {url}")
-        try:
-            return result.json()
-        except Exception as exc:
-            raise SourceUnreachable(f"unparseable response from {url}: {exc}") from exc
+        return result
 
     # -- discovery ---------------------------------------------------------
 
-    def _candidate_paths(self) -> Iterator[tuple[str, list[str], list[str]]]:
-        """``("owner/repo", [iea tasks], [discovery route])``.
+    def _pages(self, first: str, route: str, search: bool) -> Iterator[dict]:
+        """Every repository one listing gives, page by page (``gh-12``).
+
+        Ends at a short page, at the stated ``total_count`` (the search's
+        1,000 at most), or at a page of repositories this listing already
+        gave, so a server that ignores the page number cannot loop the run. A
+        failed later page keeps the pages already read, and is listed in
+        :attr:`unread`.
+        """
+        listed: set[Any] = set()
+        last_page = MAX_LISTING_PAGES if not search else SEARCH_RESULT_LIMIT // PAGE_SIZE
+        for page in range(1, last_page + 1):
+            url = first if page == 1 else f"{first}&page={page}"
+            try:
+                body = self._request(url)
+            except ReadLimitReached:
+                raise  # the caller says where the listings stopped
+            except SourceUnreachable as exc:
+                if page == 1:
+                    raise
+                self.unread.append(f"{route} page {page} could not be read ({exc})")
+                log.warning("github: page %d of %s failed (%s); keeping the pages read",
+                            page, route, exc)
+                return
+            if body is None:
+                if page == 1:
+                    # A configured org that is gone or renamed: every run says so.
+                    self.unread.append(f"{route} answered HTTP 404, so nothing it holds was read")
+                    log.warning("github: %s lists nothing (HTTP 404)", route)
+                return
+            items = body.get("items") if search and isinstance(body, dict) else body
+            items = [item for item in (items or []) if isinstance(item, dict)]
+            total = body.get("total_count") if search and isinstance(body, dict) else None
+            if search and page == 1:
+                if body.get("incomplete_results"):
+                    log.warning("github: the search for %s timed out upstream; its results "
+                                "may be incomplete", route)
+                if isinstance(total, int) and total > SEARCH_RESULT_LIMIT:
+                    self.unread.append(
+                        f"{route} lists {total} repositories and the search serves the first "
+                        f"{SEARCH_RESULT_LIMIT}; split the query to read the rest"
+                    )
+            yield from items
+            ids = {item.get("id") or item.get("full_name") for item in items}
+            if (
+                len(items) < PAGE_SIZE
+                or ids <= listed  # a page this listing already gave: stop, never loop
+                or (isinstance(total, int) and page * PAGE_SIZE >= min(total, SEARCH_RESULT_LIMIT))
+            ):
+                return
+            listed |= ids
+
+    def _candidates(self) -> tuple[list[_Candidate], ReadLimitReached | None]:
+        """Every repository the configured routes list, and the limit that cut them short.
 
         From orgs, then explicit repos, then topics. Deduplicates by path so a
         repo reachable two ways is harvested once.
@@ -446,102 +804,280 @@ class GitHubAdapter(Adapter):
         deliberate: orgs, then named repos, then topics. The strongest claim
         wins, and a repo in an IEA Wind org that also carries the
         ``wind-energy`` topic is in scope because of the org.
-        """
-        seen: set[str] = set()
 
-        def offer(
-            path: str, tasks: Iterable[str], route: str
-        ) -> Iterator[tuple[str, list[str], list[str]]]:
+        One listing that fails costs that listing, not the others, and is
+        listed in :attr:`unread`; the source is unreachable only if none could
+        be read at all.
+        """
+        api = self._api()
+        seen: set[str] = set()
+        found: list[_Candidate] = []
+        failures: list[str] = []
+        reached = False
+
+        def offer(path: str, listed: dict | None, route: str) -> None:
             key = path.lower()
             if not path or key in seen:
                 return
             seen.add(key)
-            yield path, sorted({str(task) for task in tasks if task}), [route]
+            found.append(_Candidate(path, listed, [route]))
 
+        # (route, first page, is a search), orgs first, then the topics;
+        # the named repositories are offered between the two, needing no listing.
+        orgs: list[tuple[str, str, bool]] = []
         for org in self.config.get("orgs") or []:
             login = str(org.get("login") or "").strip()
-            if not login:
-                continue
-            listing = self._get(f"{self._api()}/orgs/{login}/repos?per_page=100&type=public"
-                                f"&sort=full_name&direction=asc", allow_missing=True)
-            if not listing:
-                log.warning("github org %s returned no repositories", login)
-                continue
-            for repository in listing:
-                yield from offer(str(repository.get("full_name") or ""),
-                                 org.get("iea_task") or [], f"org:{login}")
+            if login:
+                orgs.append((
+                    f"org:{login}",
+                    f"{api}/orgs/{login}/repos?per_page={PAGE_SIZE}&type=public"
+                    "&sort=full_name&direction=asc",
+                    False,
+                ))
+        topics = [
+            (f"topic:{topic}",
+             f"{api}/search/repositories?q=topic:{topic}&per_page={PAGE_SIZE}"
+             "&sort=updated&order=desc",
+             True)
+            for topic in (str(t).strip() for t in self.config.get("topics") or [])
+            if topic
+        ]
 
-        for entry in self.config.get("repos") or []:
-            if isinstance(entry, str):
-                yield from offer(entry, [], f"repo:{entry}")
-            else:
-                path = str(entry.get("path") or "")
-                yield from offer(path, entry.get("iea_task") or [], f"repo:{path}")
+        def read_listing(route: str, first: str, search: bool) -> None:
+            nonlocal reached
+            try:
+                for item in self._pages(first, route, search):
+                    offer(str(item.get("full_name") or ""), item, route)
+                reached = True
+            except ReadLimitReached:
+                raise
+            except SourceUnreachable as exc:
+                failures.append(f"{route}: {exc}")
+                self.unread.append(f"{route} could not be read ({exc})")
+                log.warning("github: %s could not be read: %s", route, exc)
 
-        for topic in self.config.get("topics") or []:
-            found = self._get(
-                f"{self._api()}/search/repositories?q=topic:{topic}&per_page=25"
-                f"&sort=updated&order=desc",
-                allow_missing=True,
-            )
-            for repository in (found or {}).get("items", []):
-                yield from offer(str(repository.get("full_name") or ""), [], f"topic:{topic}")
+        current = ""
+        try:
+            for route, first, search in orgs:
+                current = route
+                read_listing(route, first, search)
+            for entry in self.config.get("repos") or []:
+                path = entry if isinstance(entry, str) else str(entry.get("path") or "")
+                offer(path, None, f"repo:{path}")
+                reached = reached or bool(path)
+            for route, first, search in topics:
+                current = route
+                read_listing(route, first, search)
+        except ReadLimitReached as limit:
+            self.unread.append(f"listing stopped at {current} ({limit})")
+            return found, limit
+
+        if not reached and failures:
+            raise SourceUnreachable("; ".join(failures))
+        return found, None
+
+    def _reading_order(self, candidates: list[_Candidate]) -> list[_Candidate]:
+        """Attributed repositories first; then a generic route's, alternating ends.
+
+        A generic route (``generic_routes``) is the one a run can fail to
+        finish: it lists hundreds of repositories, none of them listed in the
+        catalogue unless a citation qualifies it. So it is read last, in
+        repository-id order, oldest first in even weeks and newest first in odd
+        ones. A run the limits stop is followed by one that starts with what it
+        did not reach (``gh-13``).
+        """
+        generic = {str(route) for route in self.config.get("generic_routes") or []}
+        attributed = [c for c in candidates if not set(c.routes) <= generic]
+        rest = [c for c in candidates if set(c.routes) <= generic]
+
+        def repository_id(candidate: _Candidate) -> tuple[int, str]:
+            try:
+                return int((candidate.listed or {}).get("id")), candidate.path.lower()
+            except (TypeError, ValueError):
+                return 0, candidate.path.lower()
+
+        week = (self.today().toordinal() - 1) // 7
+        rest.sort(key=repository_id, reverse=bool(week % 2))
+        return attributed + rest
 
     # -- the two contract methods -----------------------------------------
 
     def harvest(self) -> Iterable[RawObservation]:
-        api = self._api()
+        self.notices = []
+        self._allowance = {}
         exclude_forks = bool(self.config.get("exclude_forks", True))
         min_content = int(self.config.get("min_content_bytes", 2048) or 0)
-        known_paths = known_repository_paths(self._events_directory)
+        directory = self._events_directory or self.events_dir
+        # Nothing to look up when nobody said where the log is (ADR-0041 §2).
+        known = known_repository_paths(directory) if directory is not None else {}
 
-        for path, tasks, routes in self._candidate_paths():
-            # /repos/{owner}/{repo} follows the rename/transfer 301 (gh-07).
-            repository = self._get(f"{api}/repos/{path}", allow_missing=True)
+        # A limit met while listing still leaves what was listed to read, if the
+        # allowance it spent was the search's own.
+        candidates, listing_stop = self._candidates()
+        order = self._reading_order(candidates)
+
+        # A limit, or a failure such as a 502, stops the read; what was read is
+        # kept, and the source was unreachable only if nothing was (as #28).
+        read, stop = 0, None
+        for candidate in order:
+            try:
+                observation, keep = self._observe(candidate, known, exclude_forks, min_content)
+            except SourceUnreachable as reason:
+                stop = reason
+                break
+            read += 1
+            if observation is not None:
+                yield observation
+            # Only now: the observation has been dealt with (#29).
+            for result, memo in keep:
+                self.fetch_state.keep(result, memo)
+
+        if read == 0 and (stop or listing_stop):
+            raise stop or listing_stop  # nothing could be read at all: not reached
+        if stop is not None:
+            self.unread.insert(0, (
+                f"stopped after {read} of the {len(order)} repositories its routes listed "
+                f"({stop}); the rest wait for the next run"
+            ))
+        if not self.unread:
+            return
+        # What was not read makes the source read in part (#40); the notice is
+        # the curator's summary of the same lines, with the counts.
+        detail = "; ".join(self.unread)
+        log.warning("github: %s", detail)
+        self.notices.append({
+            "type": "source_read_incomplete",
+            "source": self.source_name,
+            "detail": detail,
+            "read": read,
+            "listed": len(order),
+        })
+
+    def _observe(
+        self,
+        candidate: _Candidate,
+        known: dict[str, str],
+        exclude_forks: bool,
+        min_content: int,
+    ) -> tuple[RawObservation | None, list[tuple[FetchResult, Any]]]:
+        """Read one repository: the listing's object, its README, its latest release.
+
+        Returns the observation, or ``None``, and the ``(response, memo)``
+        pairs to keep once it has been dealt with (#67). A repository whose
+        README and release list both answer 304 is built from their memos; if
+        that writes nothing, because the key has not moved and every route is
+        recorded, it is not yielded at all and counts as ``not_modified``.
+        """
+        api = self._api()
+        repository = candidate.listed if (candidate.listed or {}).get("id") is not None else None
+        if repository is None:
+            # A named repository: /repos/{owner}/{repo} follows the rename/transfer 301 (gh-07).
+            repository = self._request(f"{api}/repos/{candidate.path}")
             if not repository:
-                log.info("github repository %s is gone or private; skipping", path)
-                continue
+                log.info("github repository %s is gone or private; skipping", candidate.path)
+                return None, []
 
-            branch = str(repository.get("default_branch") or "")
-            full_name = str(repository.get("full_name") or path)
-            envelope: dict[str, Any] = {
-                "repository": repository,
-                "head_ref": (
-                    self._get(f"{api}/repos/{full_name}/git/ref/heads/{branch}",
-                              allow_missing=True)
-                    if branch
-                    else None
-                ),
-                "latest_release": self._get(f"{api}/repos/{full_name}/releases/latest",
-                                            allow_missing=True),
-                "readme": self._get(f"{api}/repos/{full_name}/readme", allow_missing=True),
-            }
+        full_name = str(repository.get("full_name") or candidate.path)
+        reason = listing_exclusion(repository, exclude_forks, min_content)
+        if reason is not None:
+            log.info("excluding github repository %s: %s", full_name, reason)
+            return None, []
 
-            reason = exclusion_reason(envelope, exclude_forks, min_content)
-            if reason is not None:
-                log.info("excluding github repository %s: %s", full_name, reason)
-                continue
+        # The README first: a repository with no description and no README is
+        # excluded without its release being asked for.
+        keep: list[tuple[FetchResult, Any]] = []
+        readme_result, readme, readme_kept = self._conditional(
+            f"{api}/repos/{full_name}/readme", _is_readme_memo
+        )
+        envelope: dict[str, Any] = {
+            "repository": repository,
+            "readme": (
+                {"sha": readme_kept["sha"], "has_text": readme_kept["has_text"]}
+                if readme_kept is not None else readme
+            ),
+        }
+        # A README with no text has no badge, so an excluded one asks nothing here.
+        badge = (dict(readme_kept["badge"]) if readme_kept is not None
+                 else self._resolve_badge(envelope, full_name))
+        if readme_result is not None and (readme_kept or not badge["dropped_dois"]):
+            # A badge that did not resolve may have met an outage: it is
+            # resolved again next run, so its README is not kept.
+            keep.append((readme_result, readme_kept or readme_memo(readme, dict(badge))))
+        reason = exclusion_reason(envelope, exclude_forks, min_content)
+        if reason is not None:
+            log.info("excluding github repository %s: %s", full_name, reason)
+            return None, keep
+        envelope["_resolved"] = badge
 
-            envelope["_resolved"] = self._resolve_badge(envelope, full_name)
-            envelope["_resolved"]["iea_task"] = list(tasks)
+        release_result, envelope["latest_release"], release_kept = self._latest_release(full_name)
+        if release_result is not None:
+            keep.append((release_result, release_kept))
 
-            # gh-07: the first-seen path owns the identity for this repo id.
-            repo_id = repository.get("id")
-            source_id = known_paths.get(str(repo_id), full_name) if repo_id is not None else full_name
-            if source_id != full_name:
-                log.info(
-                    "github repository %s was renamed from %s; keeping the original identity",
-                    full_name, source_id,
-                )
-
-            yield RawObservation(
-                source_system=self.source_name,
-                source_id=source_id,
-                source_key=source_key_for(envelope),
-                url=repository.get("html_url"),
-                payload=envelope,
-                discovered_via=routes,
+        # gh-07: the first-seen path owns the identity for this repo id.
+        repo_id = repository.get("id")
+        source_id = known.get(str(repo_id), full_name) if repo_id is not None else full_name
+        if source_id != full_name:
+            log.info(
+                "github repository %s was renamed from %s; keeping the original identity",
+                full_name, source_id,
             )
+        if badge.get("unanswered") and not badge.get("doi"):
+            badge["doi"] = self._badge_last_resolved(source_id)
+
+        observation = RawObservation(
+            source_system=self.source_name,
+            source_id=source_id,
+            source_key=source_key_for(envelope),
+            url=repository.get("html_url"),
+            payload=envelope,
+            discovered_via=list(candidate.routes),
+        )
+        directory = self._events_directory or self.events_dir
+        if (
+            readme_kept is not None  # the README answered 304
+            and release_result is not None and release_result.status_code == 304
+            and directory is not None
+            and is_unchanged(identity_key(source_system=self.source_name, source_id=source_id),
+                             self.source_name, observation.source_key, candidate.routes, directory)
+        ):
+            # Served from its memos: nothing GitHub said about it has moved,
+            # and this run's routes are recorded (#29), so it would write nothing.
+            self.fetch_state.not_modified += 1
+            return None, keep
+        return observation, keep
+
+    def _latest_release(
+        self, full_name: str
+    ) -> tuple[FetchResult | None, dict[str, Any] | None, dict[str, Any] | None]:
+        """The latest release, asked through the one-item release list (#67).
+
+        ``(list response, latest release, memo)``. ``/releases/latest`` answers
+        404 for a repository with no release, most of them, and a 404 has no
+        validator, so asking it every run would cost a counted request every
+        run. The release list answers ``[]`` with an ``ETag`` instead. So the
+        list is asked, conditionally, and ``/releases/latest`` only when the
+        newest release on it has moved since the memo; on a 304 the memo
+        (the latest release's tag, date and page) stands in for both. The
+        release is the verbatim answer when it was asked, and the memo's
+        summary otherwise.
+        """
+        api = self._api()
+        url = f"{api}/repos/{full_name}/releases?per_page=1"
+        result, releases, kept = self._conditional(url, _is_release_memo)
+        if kept is not None:
+            return result, kept["latest"], kept
+        newest = _newest_marker(releases)
+        if newest is None:
+            latest = None  # no release, or no such list
+        else:
+            # A list whose newest release has not moved (only a download count
+            # or a reaction did) leaves the latest release where it was.
+            before = (self.fetch_state.previous.get(url) or {}).get("memo")
+            if _is_release_memo(before) and before["newest"] == newest:
+                latest = before["latest"]
+            else:
+                latest = self._request(f"{api}/repos/{full_name}/releases/latest")
+        return result, latest, {"newest": newest, "latest": release_summary(latest)}
 
     def _resolve_badge(self, envelope: dict[str, Any], context: str) -> dict[str, Any]:
         """Resolve the README's Zenodo badge, concept DOI first (gh-02, gh-03).
@@ -551,29 +1087,43 @@ class GitHubAdapter(Adapter):
         envelope's ``_resolved`` block, which is the only channel a pure
         ``map()`` can read it from.
         """
-        outcome: dict[str, Any] = {"doi": None, "version_doi": None, "dropped_dois": []}
+        outcome: dict[str, Any] = {"doi": None, "dropped_dois": []}
         candidates = badge_doi_candidates(readme_text(envelope))
         outcome["badge_candidates"] = candidates
         if not candidates:
             return outcome
 
         resolver = self._resolver()
+        unanswered = True
         for candidate in candidates:
             resolution = resolve_or_drop(candidate, resolver, self.drop_log, context)
             if resolution is None:
                 outcome["dropped_dois"].append(candidate)
+                reason = self.drop_log.drops[-1]["reason"] if self.drop_log.drops else ""
+                unanswered = unanswered and reason in _UNANSWERED
                 continue
-            concept = concept_doi_of(resolution.payload)
-            if concept and concept != resolution.doi:
-                concept_resolution = resolve_or_drop(concept, resolver, self.drop_log, context)
-                if concept_resolution is not None:
-                    outcome["doi"] = concept_resolution.doi
-                    outcome["version_doi"] = resolution.doi
-                    return outcome
-                outcome["dropped_dois"].append(concept)
-            outcome["doi"] = resolution.doi
+            # The record the registry returned says whether the badge DOI is a
+            # version, and of which concept (#52): no second request needed.
+            outcome["doi"] = canonical_doi(resolution.doi, resolution.payload).doi
             return outcome
+        # No registry answered at all: an outage says nothing about the badge,
+        # so the caller keeps what the last read resolved (H1).
+        outcome["unanswered"] = unanswered
         return outcome
+
+    def _badge_last_resolved(self, source_id: str) -> str | None:
+        """The badge DOI the repository's last scrape cited, or ``None``."""
+        from harvest.events import last_event
+
+        directory = self._events_directory or self.events_dir
+        if directory is None:
+            return None
+        event = last_event(identity_key(source_system=self.source_name, source_id=source_id),
+                           directory, "scraped", self.source_name)
+        for related in ((event.source if event else {}) or {}).get("related_identifiers") or []:
+            if isinstance(related, dict) and related.get("relation") == BADGE_RELATION:
+                return normalise_doi(related.get("identifier"))
+        return None
 
     def map(self, raw: RawObservation) -> MappedObservation:
         payload = raw.payload
@@ -602,16 +1152,6 @@ class GitHubAdapter(Adapter):
                 }
             )
 
-        related: list[dict[str, str]] = []
-        if doi and resolved.get("version_doi"):
-            related.append(
-                {
-                    "relation": "HasVersion",
-                    "identifier": str(resolved["version_doi"]),
-                    "identifier_type": "DOI",
-                }
-            )
-
         archived = bool(repository.get("archived"))
         description = (repository.get("description") or "").strip()
         extra: dict[str, Any] = {
@@ -619,7 +1159,8 @@ class GitHubAdapter(Adapter):
             "github_full_name": repository.get("full_name"),
             "github_owner": (repository.get("owner") or {}).get("login"),
             "github_default_branch": repository.get("default_branch"),
-            "github_head_sha": ((payload.get("head_ref") or {}).get("object") or {}).get("sha"),
+            # The README this record was read from, as the source key has it (#30).
+            "github_readme_sha": (payload.get("readme") or {}).get("sha"),
             "github_archived": archived,
             "github_fork": bool(repository.get("fork")),
             "github_size_kb": repository.get("size"),
@@ -641,7 +1182,6 @@ class GitHubAdapter(Adapter):
             # An absent description stays absent: on a record page "no
             # description" and "an empty description" say different things.
             notes=sanitize_html(description) if description else None,
-            doi=doi,
             url=html_url,
             source_urls=source_urls,
             publisher="GitHub",
@@ -650,11 +1190,16 @@ class GitHubAdapter(Adapter):
             license_raw=license_raw,
             license_id=license_id,
             resource_kind="software",
-            access_status="open" if repository.get("private") is False else "unknown",
             keywords=list(repository.get("topics") or []),
             resources=resources,
-            related_identifiers=related,
-            iea_task=list(resolved.get("iea_task") or []),
+            # #53: the deposit the README's badge names is another record, cited.
+            related_identifiers=(
+                [{"relation": BADGE_RELATION, "identifier": doi, "identifier_type": "DOI"}]
+                if doi else []
+            ),
+            # No Task: which Task an org or a named repository stands for is
+            # sources.yaml's word, read from the routes at materialise time
+            # (harvest.claims, H4), so editing it needs no re-harvest.
             withdrawn=False,
             extra=extra,
             **archived_field,
@@ -673,14 +1218,9 @@ class GitHubAdapter(Adapter):
         if release.get("tag_name"):
             provenance["version"] = FieldProvenance(extraction_method="api")
         if doi:
-            provenance["doi"] = FieldProvenance(extraction_method="pattern")
-        if source.iea_task:
-            provenance["iea_task"] = FieldProvenance(extraction_method="pattern")
-
+            provenance["related_identifiers"] = FieldProvenance(extraction_method="pattern")
         return MappedObservation(
-            identity_key=identity_key(
-                doi=doi, source_system=self.source_name, source_id=raw.source_id
-            ),
+            identity_key=identity_key(source_system=self.source_name, source_id=raw.source_id),
             source_system=self.source_name,
             source_id=raw.source_id,
             source_key=raw.source_key,

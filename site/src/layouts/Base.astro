@@ -33,11 +33,12 @@ const { title, description, noindex, jsonLd, lang = 'en' } = Astro.props;
 // (base `/`). `scripts/check-urls.mjs` fails the build if this ever regresses.
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Routes after the single-page consolidation: '/' is the catalogue (search +
-// browse in one), '/about/' explains it. The old '/search/' and '/browse/'
-// pages are gone.
+// browse in one), '/about/' explains it and '/definitions/' defines its terms.
+// The old '/search/' and '/browse/' pages are gone.
 const NAV = [
   { href: withBase('/'), label: 'Catalogue' },
   { href: withBase('/about/'), label: 'About' },
+  { href: withBase('/definitions/'), label: 'Definitions' },
 ];
 const here = Astro.url.pathname.replace(/\/$/, '');
 
@@ -136,9 +137,9 @@ const REPO_URL = 'https://github.com/weid-ost/iea-wind-data-catalogue';
       <div class="shell">
         <p>
           <a href={withBase('/catalog.jsonld')}>DCAT export</a> ·
-          <a href={withBase('/about/')}>How this works</a> ·
+          <a href={withBase('/about/')}>About</a> ·
           <a href="https://github.com/weid-ost/iea-wind-data-catalogue" rel="noopener external">
-            Source on GitHub
+            Code on GitHub
           </a>
         </p>
       </div>

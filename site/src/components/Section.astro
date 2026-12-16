@@ -1,0 +1,55 @@
+---
+/**
+ * A section of a page under a heading that links to itself, so any section a
+ * reader can see can be linked to as `#id`. The record page, About and
+ * Definitions all use it, so every heading links the same way (one component
+ * per role).
+ *
+ * The heading is the link. The # after it shows on hover, on keyboard focus
+ * and on the section a link went to; a screen reader hears the heading alone.
+ */
+interface Props {
+  /** The heading's id, and so the section's link: `#id`. */
+  id: string;
+  title: string;
+  level?: 'h2' | 'h3' | 'h4';
+  class?: string;
+}
+const { id, title, level = 'h2', class: className } = Astro.props;
+const Heading = level;
+---
+
+<section class:list={['section', className]} aria-labelledby={id}>
+  <Heading id={id} class="section__heading">
+    <a class="section__anchor" href={`#${id}`}>{title}<span class="section__mark" aria-hidden="true">#</span></a>
+  </Heading>
+  <slot />
+</section>
+
+<style>
+  .section__heading {
+    scroll-margin-block-start: var(--space-6);
+  }
+
+  /* It reads as the heading it is: no link colour, no underline. */
+  .section__anchor,
+  .section__anchor:hover,
+  .section__anchor:focus-visible,
+  .section__anchor:active {
+    color: inherit;
+    text-decoration-line: none;
+  }
+
+  .section__mark {
+    margin-inline-start: var(--space-2);
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-regular);
+    visibility: hidden;
+  }
+
+  .section__anchor:hover .section__mark,
+  .section__anchor:focus-visible .section__mark,
+  .section__heading:target .section__mark {
+    visibility: visible;
+  }
+</style>

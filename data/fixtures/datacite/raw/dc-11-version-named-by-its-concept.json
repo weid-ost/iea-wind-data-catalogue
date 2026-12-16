@@ -1,0 +1,220 @@
+{
+  "id": "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1",
+  "type": "dois",
+  "attributes": {
+    "doi": "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1",
+    "prefix": "10.4121",
+    "suffix": "eb05e4b2-989c-4508-b912-8145fd40b5b1",
+    "identifiers": [],
+    "alternateIdentifiers": [],
+    "creators": [
+      {
+        "name": "Ricardo Amaral",
+        "nameType": "Personal",
+        "givenName": "Ricardo",
+        "familyName": "Amaral",
+        "nameIdentifiers": [
+          {
+            "nameIdentifier": "0000-0001-5766-6143",
+            "nameIdentifierScheme": "https://orcid.org/"
+          }
+        ],
+        "affiliation": []
+      }
+    ],
+    "titles": [
+      {
+        "title": "Data and code underlying the article: Dynamics of floating-wind-turbine wakes in a wind tunnel setup"
+      }
+    ],
+    "publisher": "4TU.ResearchData",
+    "container": {},
+    "publicationYear": 2026,
+    "subjects": [
+      {
+        "subject": "Mechanical Engineering",
+        "subjectScheme": "Australian and New Zealand Standard Research Classification (ANZSRC), 2008",
+        "classificationCode": "0913"
+      },
+      {
+        "subject": "Aerospace Engineering",
+        "subjectScheme": "Australian and New Zealand Standard Research Classification (ANZSRC), 2008",
+        "classificationCode": "0901"
+      },
+      {
+        "subject": "Engineering",
+        "subjectScheme": "Australian and New Zealand Standard Research Classification (ANZSRC), 2008",
+        "classificationCode": "09"
+      },
+      {
+        "subject": "Floating Offshore Wind Turbine"
+      },
+      {
+        "subject": "Wake Dynamics"
+      },
+      {
+        "subject": "Large-Eddy Simulation"
+      },
+      {
+        "subject": "Actuator-Line Model"
+      },
+      {
+        "subject": "Wind Tunnel Simulations"
+      }
+    ],
+    "contributors": [
+      {
+        "name": "TU Delft, Faculty of Aerospace Engineering, Flow Physics and Technology Department, Wind Energy Section, Delft, Netherlands",
+        "nameType": "Organizational",
+        "contributorType": "Other",
+        "affiliation": [],
+        "nameIdentifiers": []
+      },
+      {
+        "name": "Siemens Gamesa Renewable Energy, Rouen, France",
+        "nameType": "Organizational",
+        "contributorType": "Other",
+        "affiliation": [],
+        "nameIdentifiers": []
+      }
+    ],
+    "dates": [
+      {
+        "date": "2026-09-30",
+        "dateType": "Issued"
+      }
+    ],
+    "language": "en",
+    "types": {
+      "ris": "DATA",
+      "bibtex": "misc",
+      "citeproc": "dataset",
+      "schemaOrg": "Dataset",
+      "resourceType": "Dataset",
+      "resourceTypeGeneral": "Dataset"
+    },
+    "relatedIdentifiers": [
+      {
+        "relationType": "IsSupplementTo",
+        "relatedIdentifier": "10.5194/wes-11-3401-2026",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "References",
+        "relatedIdentifier": "https://www.coria-cfd.fr/index.php/Main_Page",
+        "relatedIdentifierType": "URL"
+      },
+      {
+        "relationType": "IsVersionOf",
+        "relatedIdentifier": "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1.v1",
+        "relatedIdentifierType": "DOI"
+      }
+    ],
+    "relatedItems": [],
+    "sizes": [],
+    "formats": [
+      "ZIP archives (.zip), Plain text (.txt), YALES2 input (.in), Fortran input (.f90), Makefile (no extension), Slurm job logs (.out), solver logs (.log), ASCII time series (.txt, restart continuations .txt_001), Python pickle (.pkl), Python 3 source (.py), Bash scripts (.sh), HDF5 (.h5), XDMF (.xmf), VTK XML multiblock (.vtm), VTK XML polydata (.vtp)."
+    ],
+    "version": "1",
+    "rightsList": [
+      {
+        "rights": "Creative Commons Attribution 4.0 International",
+        "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "schemeUri": "https://spdx.org/licenses/",
+        "rightsIdentifier": "cc-by-4.0",
+        "rightsIdentifierScheme": "SPDX"
+      }
+    ],
+    "descriptions": [
+      {
+        "description": "This dataset contains the simulation data, the post-processed results and the code underlying the paper \"Dynamics of floating-wind-turbine wakes in a wind tunnel setup\" (Amaral et al., Wind Energy Science, 11, 3401-3426, 2026) and Chapter 7 of the author's PhD thesis at Delft University of Technology. The study investigates how imposed platform motion shapes the wake of a floating wind turbine, using large-eddy simulations with the YALES2 solver coupled to an actuator-line model to reproduce the 1:75-scale DTU 10 MW rotor in the Politecnico di Milano wind tunnel, as tested in the UNAFLOW and IEA Wind Task 30 OC6 Phase III campaigns. Eleven load cases were simulated: a fixed-bottom reference case and two cases per degree of freedom (surge, sway, pitch, roll and yaw), one with a low Strouhal number and a high normalized amplitude, and one with a high Strouhal number and a low normalized amplitude. The dataset is organized as five sub-datasets, each in its own top-level folder: (1) WIND_TUNNEL_SIMULATIONS, the post-processed wake and rotor data with the YALES2 input files and job scripts; (2) POST_PROCESSING_WORKFLOW, the Python and Bash scripts used for post-processing and preparing the post-processing workflows; (3) PLOT, the scripts that turn the post-processed data into the figures of the wake analysis; (4) U_STD_THRESHOLD_DATA, flow-field snapshots on two slices of the domain with the vortex trail extraction and analysis scripts; and (5) Q_CRITERION_DATA, the Q-criterion iso-surfaces and the script that renders them. The raw probe outputs of the solver were too large to publish and are not included. Each folder carries its own README.txt with the full description of its content, the numerical and post-processing settings, the file formats and naming conventions, and the software requirements and script adaptations needed for reuse.",
+        "descriptionType": "Abstract"
+      }
+    ],
+    "geoLocations": [],
+    "fundingReferences": [
+      {
+        "awardTitle": "Novel deSign, producTion and opEration aPproaches for floating WIND turbine farms",
+        "funderName": "European Commission",
+        "awardNumber": "860737"
+      }
+    ],
+    "xml": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHJlc291cmNlIHhtbG5zPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCIgeG1sbnM6eHNpPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSIgeHNpOnNjaGVtYUxvY2F0aW9uPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCBodHRwOi8vc2NoZW1hLmRhdGFjaXRlLm9yZy9tZXRhL2tlcm5lbC00LjQvbWV0YWRhdGEueHNkIj4KICA8aWRlbnRpZmllciBpZGVudGlmaWVyVHlwZT0iRE9JIj4xMC40MTIxL0VCMDVFNEIyLTk4OUMtNDUwOC1COTEyLTgxNDVGRDQwQjVCMTwvaWRlbnRpZmllcj4KICA8Y3JlYXRvcnM+CiAgICA8Y3JlYXRvcj4KICAgICAgPGNyZWF0b3JOYW1lIG5hbWVUeXBlPSJQZXJzb25hbCI+UmljYXJkbyBBbWFyYWw8L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPlJpY2FyZG88L2dpdmVuTmFtZT4KICAgICAgPGZhbWlseU5hbWU+QW1hcmFsPC9mYW1pbHlOYW1lPgogICAgICA8bmFtZUlkZW50aWZpZXIgbmFtZUlkZW50aWZpZXJTY2hlbWU9Imh0dHBzOi8vb3JjaWQub3JnLyI+MDAwMC0wMDAxLTU3NjYtNjE0MzwvbmFtZUlkZW50aWZpZXI+CiAgICA8L2NyZWF0b3I+CiAgPC9jcmVhdG9ycz4KICA8dGl0bGVzPgogICAgPHRpdGxlPkRhdGEgYW5kIGNvZGUgdW5kZXJseWluZyB0aGUgYXJ0aWNsZTogRHluYW1pY3Mgb2YgZmxvYXRpbmctd2luZC10dXJiaW5lIHdha2VzIGluIGEgd2luZCB0dW5uZWwgc2V0dXA8L3RpdGxlPgogIDwvdGl0bGVzPgogIDxwdWJsaXNoZXI+NFRVLlJlc2VhcmNoRGF0YTwvcHVibGlzaGVyPgogIDxwdWJsaWNhdGlvblllYXI+MjAyNjwvcHVibGljYXRpb25ZZWFyPgogIDxyZXNvdXJjZVR5cGUgcmVzb3VyY2VUeXBlR2VuZXJhbD0iRGF0YXNldCI+RGF0YXNldDwvcmVzb3VyY2VUeXBlPgogIDxzdWJqZWN0cz4KICAgIDxzdWJqZWN0IHN1YmplY3RTY2hlbWU9IkF1c3RyYWxpYW4gYW5kIE5ldyBaZWFsYW5kIFN0YW5kYXJkIFJlc2VhcmNoIENsYXNzaWZpY2F0aW9uIChBTlpTUkMpLCAyMDA4IiBjbGFzc2lmaWNhdGlvbkNvZGU9IjA5MTMiPk1lY2hhbmljYWwgRW5naW5lZXJpbmc8L3N1YmplY3Q+CiAgICA8c3ViamVjdCBzdWJqZWN0U2NoZW1lPSJBdXN0cmFsaWFuIGFuZCBOZXcgWmVhbGFuZCBTdGFuZGFyZCBSZXNlYXJjaCBDbGFzc2lmaWNhdGlvbiAoQU5aU1JDKSwgMjAwOCIgY2xhc3NpZmljYXRpb25Db2RlPSIwOTAxIj5BZXJvc3BhY2UgRW5naW5lZXJpbmc8L3N1YmplY3Q+CiAgICA8c3ViamVjdCBzdWJqZWN0U2NoZW1lPSJBdXN0cmFsaWFuIGFuZCBOZXcgWmVhbGFuZCBTdGFuZGFyZCBSZXNlYXJjaCBDbGFzc2lmaWNhdGlvbiAoQU5aU1JDKSwgMjAwOCIgY2xhc3NpZmljYXRpb25Db2RlPSIwOSI+RW5naW5lZXJpbmc8L3N1YmplY3Q+CiAgICA8c3ViamVjdD5GbG9hdGluZyBPZmZzaG9yZSBXaW5kIFR1cmJpbmU8L3N1YmplY3Q+CiAgICA8c3ViamVjdD5XYWtlIER5bmFtaWNzPC9zdWJqZWN0PgogICAgPHN1YmplY3Q+TGFyZ2UtRWRkeSBTaW11bGF0aW9uPC9zdWJqZWN0PgogICAgPHN1YmplY3Q+QWN0dWF0b3ItTGluZSBNb2RlbDwvc3ViamVjdD4KICAgIDxzdWJqZWN0PldpbmQgVHVubmVsIFNpbXVsYXRpb25zPC9zdWJqZWN0PgogIDwvc3ViamVjdHM+CiAgPGNvbnRyaWJ1dG9ycz4KICAgIDxjb250cmlidXRvciBjb250cmlidXRvclR5cGU9Ik90aGVyIj4KICAgICAgPGNvbnRyaWJ1dG9yTmFtZSBuYW1lVHlwZT0iT3JnYW5pemF0aW9uYWwiPlRVIERlbGZ0LCBGYWN1bHR5IG9mIEFlcm9zcGFjZSBFbmdpbmVlcmluZywgRmxvdyBQaHlzaWNzIGFuZCBUZWNobm9sb2d5IERlcGFydG1lbnQsIFdpbmQgRW5lcmd5IFNlY3Rpb24sIERlbGZ0LCBOZXRoZXJsYW5kczwvY29udHJpYnV0b3JOYW1lPgogICAgPC9jb250cmlidXRvcj4KICAgIDxjb250cmlidXRvciBjb250cmlidXRvclR5cGU9Ik90aGVyIj4KICAgICAgPGNvbnRyaWJ1dG9yTmFtZSBuYW1lVHlwZT0iT3JnYW5pemF0aW9uYWwiPlNpZW1lbnMgR2FtZXNhIFJlbmV3YWJsZSBFbmVyZ3ksIFJvdWVuLCBGcmFuY2U8L2NvbnRyaWJ1dG9yTmFtZT4KICAgIDwvY29udHJpYnV0b3I+CiAgPC9jb250cmlidXRvcnM+CiAgPGRhdGVzPgogICAgPGRhdGUgZGF0ZVR5cGU9Iklzc3VlZCI+MjAyNi0wOS0zMDwvZGF0ZT4KICA8L2RhdGVzPgogIDxsYW5ndWFnZT5lbjwvbGFuZ3VhZ2U+CiAgPHJlbGF0ZWRJZGVudGlmaWVycz4KICAgIDxyZWxhdGVkSWRlbnRpZmllciByZWxhdGVkSWRlbnRpZmllclR5cGU9IkRPSSIgcmVsYXRpb25UeXBlPSJJc1N1cHBsZW1lbnRUbyI+MTAuNTE5NC93ZXMtMTEtMzQwMS0yMDI2PC9yZWxhdGVkSWRlbnRpZmllcj4KICAgIDxyZWxhdGVkSWRlbnRpZmllciByZWxhdGVkSWRlbnRpZmllclR5cGU9IlVSTCIgcmVsYXRpb25UeXBlPSJSZWZlcmVuY2VzIj5odHRwczovL3d3dy5jb3JpYS1jZmQuZnIvaW5kZXgucGhwL01haW5fUGFnZTwvcmVsYXRlZElkZW50aWZpZXI+CiAgICA8cmVsYXRlZElkZW50aWZpZXIgcmVsYXRlZElkZW50aWZpZXJUeXBlPSJET0kiIHJlbGF0aW9uVHlwZT0iSXNWZXJzaW9uT2YiPjEwLjQxMjEvZWIwNWU0YjItOTg5Yy00NTA4LWI5MTItODE0NWZkNDBiNWIxLnYxPC9yZWxhdGVkSWRlbnRpZmllcj4KICA8L3JlbGF0ZWRJZGVudGlmaWVycz4KICA8Zm9ybWF0cz4KICAgIDxmb3JtYXQ+WklQIGFyY2hpdmVzICguemlwKSwgUGxhaW4gdGV4dCAoLnR4dCksIFlBTEVTMiBpbnB1dCAoLmluKSwgRm9ydHJhbiBpbnB1dCAoLmY5MCksIE1ha2VmaWxlIChubyBleHRlbnNpb24pLCBTbHVybSBqb2IgbG9ncyAoLm91dCksIHNvbHZlciBsb2dzICgubG9nKSwgQVNDSUkgdGltZSBzZXJpZXMgKC50eHQsIHJlc3RhcnQgY29udGludWF0aW9ucyAudHh0XzAwMSksIFB5dGhvbiBwaWNrbGUgKC5wa2wpLCBQeXRob24gMyBzb3VyY2UgKC5weSksIEJhc2ggc2NyaXB0cyAoLnNoKSwgSERGNSAoLmg1KSwgWERNRiAoLnhtZiksIFZUSyBYTUwgbXVsdGlibG9jayAoLnZ0bSksIFZUSyBYTUwgcG9seWRhdGEgKC52dHApLjwvZm9ybWF0PgogIDwvZm9ybWF0cz4KICA8dmVyc2lvbj4xPC92ZXJzaW9uPgogIDxyaWdodHNMaXN0PgogICAgPHJpZ2h0cyByaWdodHNVUkk9Imh0dHBzOi8vY3JlYXRpdmVjb21tb25zLm9yZy9saWNlbnNlcy9ieS80LjAvIj5DQyBCWSA0LjA8L3JpZ2h0cz4KICA8L3JpZ2h0c0xpc3Q+CiAgPGRlc2NyaXB0aW9ucz4KICAgIDxkZXNjcmlwdGlvbiBkZXNjcmlwdGlvblR5cGU9IkFic3RyYWN0Ij4mbHQ7cCZndDtUaGlzIGRhdGFzZXQgY29udGFpbnMgdGhlIHNpbXVsYXRpb24gZGF0YSwgdGhlIHBvc3QtcHJvY2Vzc2VkIHJlc3VsdHMgYW5kIHRoZSBjb2RlIHVuZGVybHlpbmcgdGhlIHBhcGVyICJEeW5hbWljcyBvZiBmbG9hdGluZy13aW5kLXR1cmJpbmUgd2FrZXMgaW4gYSB3aW5kIHR1bm5lbCBzZXR1cCIgKEFtYXJhbCBldCBhbC4sIFdpbmQgRW5lcmd5IFNjaWVuY2UsIDExLCAzNDAxLTM0MjYsIDIwMjYpIGFuZCBDaGFwdGVyIDcgb2YgdGhlIGF1dGhvcidzIFBoRCB0aGVzaXMgYXQgRGVsZnQgVW5pdmVyc2l0eSBvZiBUZWNobm9sb2d5LiBUaGUgc3R1ZHkgaW52ZXN0aWdhdGVzIGhvdyBpbXBvc2VkIHBsYXRmb3JtIG1vdGlvbiBzaGFwZXMgdGhlIHdha2Ugb2YgYSBmbG9hdGluZyB3aW5kIHR1cmJpbmUsIHVzaW5nIGxhcmdlLWVkZHkgc2ltdWxhdGlvbnMgd2l0aCB0aGUgWUFMRVMyIHNvbHZlciBjb3VwbGVkIHRvIGFuIGFjdHVhdG9yLWxpbmUgbW9kZWwgdG8gcmVwcm9kdWNlIHRoZSAxOjc1LXNjYWxlIERUVSAxMCBNVyByb3RvciBpbiB0aGUgUG9saXRlY25pY28gZGkgTWlsYW5vIHdpbmQgdHVubmVsLCBhcyB0ZXN0ZWQgaW4gdGhlIFVOQUZMT1cgYW5kIElFQSBXaW5kIFRhc2sgMzAgT0M2IFBoYXNlIElJSSBjYW1wYWlnbnMuIEVsZXZlbiBsb2FkIGNhc2VzIHdlcmUgc2ltdWxhdGVkOiBhIGZpeGVkLWJvdHRvbSByZWZlcmVuY2UgY2FzZSBhbmQgdHdvIGNhc2VzIHBlciBkZWdyZWUgb2YgZnJlZWRvbSAoc3VyZ2UsIHN3YXksIHBpdGNoLCByb2xsIGFuZCB5YXcpLCBvbmUgd2l0aCBhIGxvdyBTdHJvdWhhbCBudW1iZXIgYW5kIGEgaGlnaCBub3JtYWxpemVkIGFtcGxpdHVkZSwgYW5kIG9uZSB3aXRoIGEgaGlnaCBTdHJvdWhhbCBudW1iZXIgYW5kIGEgbG93IG5vcm1hbGl6ZWQgYW1wbGl0dWRlLiBUaGUgZGF0YXNldCBpcyBvcmdhbml6ZWQgYXMgZml2ZSBzdWItZGF0YXNldHMsIGVhY2ggaW4gaXRzIG93biB0b3AtbGV2ZWwgZm9sZGVyOiAoMSkgV0lORF9UVU5ORUxfU0lNVUxBVElPTlMsIHRoZSBwb3N0LXByb2Nlc3NlZCB3YWtlIGFuZCByb3RvciBkYXRhIHdpdGggdGhlIFlBTEVTMiBpbnB1dCBmaWxlcyBhbmQgam9iIHNjcmlwdHM7ICgyKSBQT1NUX1BST0NFU1NJTkdfV09SS0ZMT1csIHRoZSBQeXRob24gYW5kIEJhc2ggc2NyaXB0cyB1c2VkIGZvciBwb3N0LXByb2Nlc3NpbmcgYW5kIHByZXBhcmluZyB0aGUgcG9zdC1wcm9jZXNzaW5nIHdvcmtmbG93czsgKDMpIFBMT1QsIHRoZSBzY3JpcHRzIHRoYXQgdHVybiB0aGUgcG9zdC1wcm9jZXNzZWQgZGF0YSBpbnRvIHRoZSBmaWd1cmVzIG9mIHRoZSB3YWtlIGFuYWx5c2lzOyAoNCkgVV9TVERfVEhSRVNIT0xEX0RBVEEsIGZsb3ctZmllbGQgc25hcHNob3RzIG9uIHR3byBzbGljZXMgb2YgdGhlIGRvbWFpbiB3aXRoIHRoZSB2b3J0ZXggdHJhaWwgZXh0cmFjdGlvbiBhbmQgYW5hbHlzaXMgc2NyaXB0czsgYW5kICg1KSBRX0NSSVRFUklPTl9EQVRBLCB0aGUgUS1jcml0ZXJpb24gaXNvLXN1cmZhY2VzIGFuZCB0aGUgc2NyaXB0IHRoYXQgcmVuZGVycyB0aGVtLiBUaGUgcmF3IHByb2JlIG91dHB1dHMgb2YgdGhlIHNvbHZlciB3ZXJlIHRvbyBsYXJnZSB0byBwdWJsaXNoIGFuZCBhcmUgbm90IGluY2x1ZGVkLiBFYWNoIGZvbGRlciBjYXJyaWVzIGl0cyBvd24gUkVBRE1FLnR4dCB3aXRoIHRoZSBmdWxsIGRlc2NyaXB0aW9uIG9mIGl0cyBjb250ZW50LCB0aGUgbnVtZXJpY2FsIGFuZCBwb3N0LXByb2Nlc3Npbmcgc2V0dGluZ3MsIHRoZSBmaWxlIGZvcm1hdHMgYW5kIG5hbWluZyBjb252ZW50aW9ucywgYW5kIHRoZSBzb2Z0d2FyZSByZXF1aXJlbWVudHMgYW5kIHNjcmlwdCBhZGFwdGF0aW9ucyBuZWVkZWQgZm9yIHJldXNlLiZsdDsvcCZndDs8L2Rlc2NyaXB0aW9uPgogIDwvZGVzY3JpcHRpb25zPgogIDxmdW5kaW5nUmVmZXJlbmNlcz4KICAgIDxmdW5kaW5nUmVmZXJlbmNlPgogICAgICA8ZnVuZGVyTmFtZT5FdXJvcGVhbiBDb21taXNzaW9uPC9mdW5kZXJOYW1lPgogICAgICA8YXdhcmROdW1iZXI+ODYwNzM3PC9hd2FyZE51bWJlcj4KICAgICAgPGF3YXJkVGl0bGU+Tm92ZWwgZGVTaWduLCBwcm9kdWNUaW9uIGFuZCBvcEVyYXRpb24gYVBwcm9hY2hlcyBmb3IgZmxvYXRpbmcgV0lORCB0dXJiaW5lIGZhcm1zPC9hd2FyZFRpdGxlPgogICAgPC9mdW5kaW5nUmVmZXJlbmNlPgogIDwvZnVuZGluZ1JlZmVyZW5jZXM+CjwvcmVzb3VyY2U+",
+    "url": "https://data.4tu.nl/datasets/eb05e4b2-989c-4508-b912-8145fd40b5b1",
+    "contentUrl": null,
+    "metadataVersion": 0,
+    "schemaVersion": "http://datacite.org/schema/kernel-4",
+    "source": "api",
+    "isActive": true,
+    "state": "findable",
+    "reason": null,
+    "viewCount": 0,
+    "viewsOverTime": [],
+    "downloadCount": 0,
+    "downloadsOverTime": [],
+    "referenceCount": 0,
+    "citationCount": 1,
+    "citationsOverTime": [
+      {
+        "year": "2026",
+        "total": 1
+      }
+    ],
+    "partCount": 0,
+    "partOfCount": 0,
+    "versionCount": 0,
+    "versionOfCount": 1,
+    "created": "2026-09-30T14:00:55.000Z",
+    "registered": "2026-09-30T14:00:56.000Z",
+    "published": "2026",
+    "updated": "2026-09-30T14:00:56.000Z"
+  },
+  "relationships": {
+    "client": {
+      "data": {
+        "id": "delft.data4tu",
+        "type": "clients"
+      }
+    },
+    "provider": {
+      "data": {
+        "id": "scpr",
+        "type": "providers"
+      }
+    },
+    "media": {
+      "data": {
+        "id": "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1",
+        "type": "media"
+      }
+    },
+    "references": {
+      "data": []
+    },
+    "citations": {
+      "data": [
+        {
+          "id": "10.5194/wes-11-3401-2026",
+          "type": "dois"
+        }
+      ]
+    },
+    "parts": {
+      "data": []
+    },
+    "partOf": {
+      "data": []
+    },
+    "versions": {
+      "data": []
+    },
+    "versionOf": {
+      "data": [
+        {
+          "id": "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1.v1",
+          "type": "dois"
+        }
+      ]
+    }
+  }
+}

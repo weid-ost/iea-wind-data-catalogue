@@ -18,8 +18,10 @@ institution is *inferred*, from the strongest signal the metadata carries:
    deposit's own statement of who made the thing;
 5. the ``publisher``, then the container;
 6. failing all of that, a per-source fallback that is itself a register entry:
-   ``zenodo-community`` for a Zenodo-hosted deposit that states no affiliation,
-   ``unattributed`` otherwise.
+   ``zenodo-community`` for a Zenodo-hosted deposit — one Zenodo describes —
+   that states no affiliation, ``unattributed`` otherwise. Which systems
+   describe a record decides it, never which of them happened to scrape last
+   (#54).
 
 **The limits of the heuristic, stated plainly.** A first author's affiliation
 is not the same fact as "this institution owns this dataset": a co-authored
@@ -37,8 +39,9 @@ Copernicus on behalf of a university matches nothing and lands in
 * ``unattributed`` is a real register entry and a visible curation task, not a
   null hiding in a facet.
 
-To improve attribution you add an alias to ``organizations.yaml``. No code
-changes, and the next materialise picks it up.
+To improve attribution you add an alias, or for a family of names a pattern,
+to ``organizations.yaml``. No code changes, and the next materialise picks it
+up.
 """
 
 from __future__ import annotations
@@ -99,11 +102,25 @@ def _index(root_key: str | None) -> tuple[tuple[str, str], ...]:
     return tuple(pairs)
 
 
+def _patterns(root_key: str | None) -> tuple[tuple[re.Pattern[str], str], ...]:
+    """``((compiled pattern, org name), ...)``, from each entry's ``patterns``."""
+    root = Path(root_key) if root_key else None
+    return tuple(
+        (re.compile(str(pattern), re.IGNORECASE), str(org["name"]))
+        for org in config.load_organizations(root)
+        if org.get("name")
+        for pattern in org.get("patterns") or []
+    )
+
+
 def match_organization(text: Any, root: Path | None = None) -> str | None:
     """The register entry ``text`` names, or ``None``.
 
     An alias matches on a word boundary, so ``"OST"`` matches
-    ``"OST - Ostschweizer Fachhochschule"`` but not ``"composting"``.
+    ``"OST - Ostschweizer Fachhochschule"`` but not ``"composting"``. A
+    ``pattern`` matches the whole text, as written: the rule for names that
+    follow one, such as the Task GitHub organisations, ``IEAWindTask37`` and
+    ``IEAWind-Task19``, whose logins have no separator an alias could find (#66).
     """
     haystack = _norm(text)
     if not haystack:
@@ -113,6 +130,10 @@ def match_organization(text: Any, root: Path | None = None) -> str | None:
             return name
         if re.search(rf"(?<![\w]){re.escape(alias)}(?![\w])", haystack):
             return name
+    written = str(text).strip()
+    for pattern, name in _patterns(str(root) if root else None):
+        if pattern.fullmatch(written):
+            return name
     return None
 
 
@@ -120,10 +141,7 @@ def _authors(effective: Mapping[str, Any]) -> list[dict]:
     return [author for author in (effective.get("authors") or []) if isinstance(author, dict)]
 
 
-def institution_signals(
-    effective: Mapping[str, Any],
-    source_system: str | None = None,
-) -> Iterable[tuple[str, Any]]:
+def institution_signals(effective: Mapping[str, Any]) -> Iterable[tuple[str, Any]]:
     """``(basis, text)`` pairs to try, strongest first. Order is the policy."""
     authors = _authors(effective)
     extra = effective.get("extra") if isinstance(effective.get("extra"), dict) else {}
@@ -146,10 +164,13 @@ def institution_signals(
 
 def infer_owner_org(
     effective: Mapping[str, Any],
-    source_system: str | None = None,
+    source_systems: Iterable[str] = (),
     root: Path | None = None,
 ) -> tuple[str, str]:
     """``(owner_org, basis)`` for one resolved record. Always returns a slug.
+
+    ``source_systems`` are the systems that describe the record; the first
+    with a :data:`SOURCE_FALLBACK_ORG` entry gives the fallback.
 
     The returned slug is always a name in ``organizations.yaml`` — the CKAN
     gate re-checks that, and this function is the only thing that populates it.
@@ -163,14 +184,17 @@ def infer_owner_org(
             "owner_org %r is not in organizations.yaml; falling back to inference", stated
         )
 
-    for basis, text in institution_signals(effective, source_system):
+    for basis, text in institution_signals(effective):
         if not text:
             continue
         matched = match_organization(text, root)
         if matched:
             return matched, basis
 
-    fallback = SOURCE_FALLBACK_ORG.get(str(source_system or ""), DEFAULT_OWNER_ORG)
+    fallback = next(
+        (SOURCE_FALLBACK_ORG[system] for system in source_systems if system in SOURCE_FALLBACK_ORG),
+        DEFAULT_OWNER_ORG,
+    )
     known = config.organization_names(root)
     if known and fallback not in known:
         fallback = DEFAULT_OWNER_ORG

@@ -1,0 +1,799 @@
+{
+  "note": "PARTLY INVENTED: the payloads are real captures (iea-01, its Crossref record, x-35's Zenodo record of OpenOA and iea-06), and the routes and times are not. Two records, each held by iea-wind.org and described by its authority in the describe step (#53). The events are what the adapters' own map() writes; tests/test_describe.py rebuilds them from the observations.",
+  "observations": [
+    {
+      "source_system": "ieawind",
+      "source_id": "10.5194/wes-9-883-2024",
+      "observed_at": "2026-12-15T06:00:00Z",
+      "discovered_via": [
+        "task-page:task-43"
+      ],
+      "payload_file": "ieawind/raw/iea-01-canonical.json",
+      "source_key": "56a50f704dc5d65b~m4"
+    },
+    {
+      "source_system": "crossref",
+      "source_id": "10.5194/wes-9-883-2024",
+      "observed_at": "2026-12-15T06:01:00Z",
+      "discovered_via": [
+        "describe:doi"
+      ],
+      "payload_file": "ieawind/raw/iea-01-canonical-crossref.json",
+      "payload_member": "message",
+      "source_key": "2025-01-22T11:04:23Z~m2~m2"
+    },
+    {
+      "source_system": "zenodo",
+      "source_id": "18424146",
+      "observed_at": "2026-12-15T06:02:00Z",
+      "discovered_via": [
+        "community:iea_wind_task_43"
+      ],
+      "payload": {
+        "created": "2026-01-30T00:50:48.135877+00:00",
+        "modified": "2026-01-30T00:50:48.356713+00:00",
+        "id": 18424146,
+        "conceptrecid": "4549875",
+        "doi": "10.5281/zenodo.18424146",
+        "conceptdoi": "10.5281/zenodo.4549875",
+        "doi_url": "https://doi.org/10.5281/zenodo.18424146",
+        "metadata": {
+          "title": "OpenOA: An Open-Source Codebase For Operational Analysis of Wind Farms",
+          "doi": "10.5281/zenodo.18424146",
+          "publication_date": "2026-01-30",
+          "description": "<h2>What's Changed</h2>\n<ul>\n<li>Hourly reanalysis downloading by @ejsimley in https://github.com/NatLabRockies/OpenOA/pull/296</li>\n<li>Enhancement: Add flexibility to the Monte Carlo analysis PlantData initialization by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/307</li>\n<li>Enhancement: Update supported Python versions by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/309</li>\n<li>Freestream wind speed heterogeneity corrections for wake loss analysis by @ejsimley in https://github.com/NatLabRockies/OpenOA/pull/310</li>\n<li>Code cleanup for versioning updates by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/317</li>\n<li>Release 3.2 by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/318</li>\n</ul>\n<p><strong>Full Changelog</strong>: https://github.com/NatLabRockies/OpenOA/compare/v3.1.4...v3.2</p>",
+          "access_right": "open",
+          "creators": [
+            {
+              "name": "Perr-Sauer, Jordan",
+              "affiliation": null,
+              "orcid": "0000-0003-1571-1887"
+            },
+            {
+              "name": "Optis, Mike",
+              "affiliation": null,
+              "orcid": "0000-0001-5617-6134"
+            },
+            {
+              "name": "Fields, Jason M.",
+              "affiliation": null,
+              "orcid": "0000-0002-8781-6138"
+            },
+            {
+              "name": "Bodini, Nicola",
+              "affiliation": null,
+              "orcid": "0000-0002-2550-9853"
+            },
+            {
+              "name": "Lee, Joseph C.Y.",
+              "affiliation": null,
+              "orcid": "0000-0003-1897-6290"
+            },
+            {
+              "name": "Todd, Austin",
+              "affiliation": null,
+              "orcid": "0000-0002-1123-0982"
+            },
+            {
+              "name": "Simley, Eric",
+              "affiliation": null,
+              "orcid": "0000-0002-1027-9848"
+            },
+            {
+              "name": "Hammond, Robert",
+              "affiliation": null,
+              "orcid": "0000-0003-4476-6406"
+            },
+            {
+              "name": "Phillips, Caleb",
+              "affiliation": null
+            },
+            {
+              "name": "Lunacek, Monte",
+              "affiliation": null,
+              "orcid": "0000-0003-3755-224X"
+            },
+            {
+              "name": "Kemper, Travis",
+              "affiliation": null
+            },
+            {
+              "name": "Williams, Lindy",
+              "affiliation": null
+            },
+            {
+              "name": "Craig, Anna",
+              "affiliation": null
+            },
+            {
+              "name": "Agarwal, Nathan",
+              "affiliation": null,
+              "orcid": "0000-0002-2734-5514"
+            },
+            {
+              "name": "Sheng, Shawn",
+              "affiliation": null,
+              "orcid": "0000-0003-0134-0907"
+            },
+            {
+              "name": "Meissner, John",
+              "affiliation": null
+            }
+          ],
+          "related_identifiers": [
+            {
+              "identifier": "https://github.com/NatLabRockies/OpenOA/tree/v3.2",
+              "relation": "isSupplementTo",
+              "resource_type": "software",
+              "scheme": "url"
+            }
+          ],
+          "version": "v3.2",
+          "custom": {
+            "code:codeRepository": "https://github.com/NatLabRockies/OpenOA"
+          },
+          "resource_type": {
+            "title": "Software",
+            "type": "software"
+          },
+          "license": {
+            "id": "bsd-3-clause"
+          },
+          "communities": [
+            {
+              "id": "openoa"
+            },
+            {
+              "id": "iea_wind_task_43"
+            }
+          ],
+          "relations": {
+            "version": [
+              {
+                "index": 12,
+                "is_last": true,
+                "parent": {
+                  "pid_type": "recid",
+                  "pid_value": "4549875"
+                }
+              }
+            ]
+          },
+          "notes": "If you use this software, please cite it as below."
+        },
+        "title": "OpenOA: An Open-Source Codebase For Operational Analysis of Wind Farms",
+        "links": {
+          "self": "https://zenodo.org/api/records/18424146",
+          "self_html": "https://zenodo.org/records/18424146",
+          "preview_html": "https://zenodo.org/records/18424146?preview=1",
+          "doi": "https://doi.org/10.5281/zenodo.18424146",
+          "self_doi": "https://doi.org/10.5281/zenodo.18424146",
+          "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.18424146",
+          "reserve_doi": "https://zenodo.org/api/records/18424146/draft/pids/doi",
+          "parent": "https://zenodo.org/api/records/4549875",
+          "parent_html": "https://zenodo.org/records/4549875",
+          "parent_doi": "https://doi.org/10.5281/zenodo.4549875",
+          "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4549875",
+          "self_iiif_manifest": "https://zenodo.org/api/iiif/record:18424146/manifest",
+          "self_iiif_sequence": "https://zenodo.org/api/iiif/record:18424146/sequence/default",
+          "files": "https://zenodo.org/api/records/18424146/files",
+          "media_files": "https://zenodo.org/api/records/18424146/media-files",
+          "latest": "https://zenodo.org/api/records/18424146/versions/latest",
+          "latest_html": "https://zenodo.org/records/18424146/latest",
+          "versions": "https://zenodo.org/api/records/18424146/versions",
+          "draft": "https://zenodo.org/api/records/18424146/draft",
+          "access_links": "https://zenodo.org/api/records/18424146/access/links",
+          "access_grants": "https://zenodo.org/api/records/18424146/access/grants",
+          "access_users": "https://zenodo.org/api/records/18424146/access/users",
+          "access_request": "https://zenodo.org/api/records/18424146/access/request",
+          "access": "https://zenodo.org/api/records/18424146/access",
+          "communities": "https://zenodo.org/api/records/18424146/communities",
+          "communities-suggestions": "https://zenodo.org/api/records/18424146/communities-suggestions",
+          "request_deletion": "https://zenodo.org/api/records/18424146/request-deletion",
+          "file_modification": "https://zenodo.org/api/records/18424146/file-modification",
+          "quota_increase": "https://zenodo.org/api/records/18424146/quota-increase",
+          "requests": "https://zenodo.org/api/records/18424146/requests"
+        },
+        "updated": "2026-01-30T00:50:48.356713+00:00",
+        "recid": "18424146",
+        "revision": 4,
+        "files": [
+          {
+            "id": "6e250b75-c522-4484-81a0-c1fa804d65d4",
+            "key": "NatLabRockies/OpenOA-v3.2.zip",
+            "size": 75680392,
+            "checksum": "md5:b45a5ad2ee64255bec50ae85dbbf67d1",
+            "links": {
+              "self": "https://zenodo.org/api/records/18424146/files/NatLabRockies/OpenOA-v3.2.zip/content"
+            }
+          }
+        ],
+        "swh": {
+          "swhid": "swh:1:dir:7c8ffdd0c88b3c4f90f32bb2324bbb57357a3785;origin=https://doi.org/10.5281/zenodo.4549875;visit=swh:1:snp:18cb132294a79ff41d00203cc8a4949d6814613a;anchor=swh:1:rel:15e388465ea2852cfabd94f900146170549c711e;path=NatLabRockies-OpenOA-d580ee6"
+        },
+        "owners": [
+          {
+            "id": "100573"
+          }
+        ],
+        "status": "published",
+        "stats": {
+          "downloads": 743,
+          "unique_downloads": 718,
+          "views": 2606,
+          "unique_views": 2559,
+          "version_downloads": 73,
+          "version_unique_downloads": 71,
+          "version_unique_views": 384,
+          "version_views": 388
+        },
+        "state": "done",
+        "submitted": true
+      },
+      "source_key": "4@10.5281/zenodo.18424146~m5"
+    },
+    {
+      "source_system": "ieawind",
+      "source_id": "10.5281/zenodo.4549875",
+      "observed_at": "2026-12-15T06:03:00Z",
+      "discovered_via": [
+        "task-page:task-43",
+        "task-page:task-49"
+      ],
+      "payload_file": "ieawind/raw/iea-06-multi-task.json",
+      "source_key": "71e247b746edd770~m4"
+    }
+  ],
+  "events": [
+    {
+      "actor": "harvest/ieawind",
+      "discovered_via": [
+        "task-page:task-43"
+      ],
+      "event_type": "scraped",
+      "identity_key": "10.5194/wes-9-883-2024",
+      "local": {},
+      "observed_at": "2026-12-15T06:00:00Z",
+      "provenance": {
+        "doi": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "iea_task": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "published_date": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "title": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        }
+      },
+      "source": {
+        "authors": [],
+        "doi": "10.5194/wes-9-883-2024",
+        "extra": {
+          "cited_on": [
+            "https://iea-wind.org/task43/t43-publications/"
+          ],
+          "identifier_source": "page-doi-sweep",
+          "llm_influenced": false,
+          "page_classification": [
+            {
+              "classified_as": "publication-list",
+              "evidence": null,
+              "method": "pattern",
+              "url": "https://iea-wind.org/task43/t43-publications/"
+            }
+          ]
+        },
+        "iea_task": [
+          "task-43"
+        ],
+        "keywords": [],
+        "published_date": "2024",
+        "related_identifiers": [],
+        "resources": [],
+        "source_urls": [
+          "https://iea-wind.org/task43/t43-publications/"
+        ],
+        "title": "Knowledge Engineering for Wind Energy",
+        "url": "https://doi.org/10.5194/wes-9-883-2024"
+      },
+      "source_id": "10.5194/wes-9-883-2024",
+      "source_key": "56a50f704dc5d65b~m4",
+      "source_system": "ieawind"
+    },
+    {
+      "actor": "harvest/crossref",
+      "discovered_via": [
+        "describe:doi"
+      ],
+      "event_type": "scraped",
+      "identity_key": "10.5194/wes-9-883-2024",
+      "local": {},
+      "observed_at": "2026-12-15T06:01:00Z",
+      "provenance": {
+        "authors": {
+          "extraction_method": "api"
+        },
+        "container": {
+          "extraction_method": "api"
+        },
+        "doi": {
+          "extraction_method": "api"
+        },
+        "license_id": {
+          "extraction_method": "pattern"
+        },
+        "notes": {
+          "extraction_method": "api"
+        },
+        "published_date": {
+          "extraction_method": "api"
+        },
+        "publisher": {
+          "extraction_method": "api"
+        },
+        "related_identifiers": {
+          "extraction_method": "api"
+        },
+        "resource_kind": {
+          "extraction_method": "api"
+        },
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "authors": [
+          {
+            "family": "Marykovskiy",
+            "given": "Yuriy",
+            "name": "Marykovskiy, Yuriy",
+            "orcid": "0000-0002-6570-6966"
+          },
+          {
+            "family": "Clark",
+            "given": "Thomas",
+            "name": "Clark, Thomas"
+          },
+          {
+            "family": "Day",
+            "given": "Justin",
+            "name": "Day, Justin",
+            "orcid": "0000-0002-5226-6105"
+          },
+          {
+            "family": "Wiens",
+            "given": "Marcus",
+            "name": "Wiens, Marcus",
+            "orcid": "0000-0002-1646-1691"
+          },
+          {
+            "family": "Henderson",
+            "given": "Charles",
+            "name": "Henderson, Charles"
+          },
+          {
+            "family": "Quick",
+            "given": "Julian",
+            "name": "Quick, Julian"
+          },
+          {
+            "family": "Abdallah",
+            "given": "Imad",
+            "name": "Abdallah, Imad",
+            "orcid": "0000-0001-8678-0965"
+          },
+          {
+            "family": "Sempreviva",
+            "given": "Anna Maria",
+            "name": "Sempreviva, Anna Maria",
+            "orcid": "0000-0003-4124-9040"
+          },
+          {
+            "family": "Calbimonte",
+            "given": "Jean-Paul",
+            "name": "Calbimonte, Jean-Paul"
+          },
+          {
+            "family": "Chatzi",
+            "given": "Eleni",
+            "name": "Chatzi, Eleni"
+          },
+          {
+            "family": "Barber",
+            "given": "Sarah",
+            "name": "Barber, Sarah",
+            "orcid": "0000-0002-7329-6434"
+          }
+        ],
+        "container": "Wind Energy Science",
+        "doi": "10.5194/wes-9-883-2024",
+        "extra": {
+          "crossref_issn": [
+            "2366-7451"
+          ],
+          "crossref_issue": "4",
+          "crossref_license": [
+            {
+              "URL": "https://creativecommons.org/licenses/by/4.0/",
+              "content-version": "vor",
+              "delay-in-days": 0,
+              "start": {
+                "date-parts": [
+                  [
+                    2024,
+                    4,
+                    12
+                  ]
+                ],
+                "date-time": "2024-04-12T00:00:00Z",
+                "timestamp": 1712880000000
+              }
+            }
+          ],
+          "crossref_links": [
+            {
+              "URL": "https://wes.copernicus.org/articles/9/883/2024/wes-9-883-2024.pdf",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ],
+          "crossref_page": "883-917",
+          "crossref_references": [
+            "10.1515/9783110214420",
+            "10.1016/j.strusafe.2020.102072",
+            "10.1016/j.jmsy.2023.02.012",
+            "10.1016/j.apenergy.2018.07.037",
+            "10.1016/j.apgeog.2019.102050",
+            "10.3390/en15155638",
+            "10.1088/1742-6596/2507/1/012003",
+            "10.3390/en16083567",
+            "10.1088/1742-6596/2507/1/012002",
+            "10.1145/3604932",
+            "10.1016/j.egyai.2021.100074",
+            "10.2172/1868328",
+            "10.5220/0006590204300437",
+            "10.1088/1742-6596/1618/2/022022",
+            "10.3390/app9122469",
+            "10.1007/s11227-018-2672-3",
+            "10.5194/wes-8-947-2023",
+            "10.1126/science.231.4741.957",
+            "10.1109/access.2023.3327725",
+            "10.1007/978-3-319-61893-7_11",
+            "10.1007/11546924_64",
+            "10.1201/9780429490972",
+            "10.1109/indin.2010.5549458",
+            "10.1051/e3sconf/20171901038",
+            "10.12688/digitaltwin.17574.1",
+            "10.1006/knac.1993.1008",
+            "10.1145/289.291",
+            "10.1007/978-3-031-79432-2",
+            "10.1093/icc/dtac022",
+            "10.1080/15732479.2022.2037667",
+            "10.1145/3447772",
+            "10.1016/j.rser.2015.12.310",
+            "10.4204/eptcs.333.11",
+            "10.1017/s0960129511000442",
+            "10.1016/s1570-2464(02)80010-6",
+            "10.1016/j.compag.2017.10.012",
+            "10.1007/978-3-031-47243-5_3",
+            "10.3233/sw-180310",
+            "10.1038/s41560-023-01266-z",
+            "10.3390/en12020201",
+            "10.3233/atde210263",
+            "10.1109/pesgm48719.2022.9917075",
+            "10.1007/978-3-319-16486-1_73",
+            "10.1016/b978-1-84334-601-2.50008-8",
+            "10.1063/1.4812996",
+            "10.3390/en15249531",
+            "10.1016/j.strusafe.2021.102140",
+            "10.1007/s11276-022-03177-5",
+            "10.1504/ijmso.2014.065445",
+            "10.1145/3331166",
+            "10.1093/nar/gkp440",
+            "10.1109/supergen.2009.5430854",
+            "10.1016/j.ress.2014.04.005",
+            "10.1016/j.future.2020.06.008",
+            "10.1016/j.aei.2013.12.004",
+            "10.1109/ice/itmc52061.2021.9570114",
+            "10.1098/rspa.2022.0156",
+            "10.5194/wes-5-259-2020",
+            "10.1088/1742-6596/753/7/072027",
+            "10.1108/tcj-03-2019-0024",
+            "10.1002/we.2793",
+            "10.3390/app9020278",
+            "10.4204/eptcs.380.11",
+            "10.1007/978-3-030-11928-7_9",
+            "10.1016/j.ic.2012.05.001",
+            "10.1371/journal.pone.0024274",
+            "10.1145/637411.637413",
+            "10.4204/eptcs.380.18",
+            "10.1007/s10010-021-00466-x",
+            "10.1016/s0169-023x(97)00056-6",
+            "10.24251/hicss.2018.196",
+            "10.1007/978-3-030-47717-2_6",
+            "10.1109/access.2022.3186353",
+            "10.1007/s12599-021-00727-7",
+            "10.1126/science.aau2027",
+            "10.5209/aguc.69333",
+            "10.1007/978-3-540-92673-3_13",
+            "10.1115/1.4046739",
+            "10.3390/en15207654",
+            "10.1016/j.marpol.2014.08.015",
+            "10.3384/ecp21181235",
+            "10.3390/en14206692",
+            "10.1038/sdata.2016.18",
+            "10.1109/iros51168.2021.9636513",
+            "10.1080/00207543.2021.2014591",
+            "10.1016/j.aei.2014.10.001",
+            "10.1109/wkdd.2008.88"
+          ],
+          "crossref_short_container_title": "Wind Energ. Sci.",
+          "crossref_type": "journal-article",
+          "crossref_volume": "9"
+        },
+        "iea_task": [],
+        "keywords": [],
+        "license_id": "cc-by",
+        "license_raw": "https://creativecommons.org/licenses/by/4.0/",
+        "notes": "<p>Abstract. With the rapid evolution of the wind energy sector, there is an ever-increasing need to create value from the vast amounts of data made available both from within the domain and from other sectors. This article addresses the challenges faced by wind energy domain experts in converting data into domain knowledge, connecting and integrating them with other sources of knowledge, and making them available for use in next-generation artificial intelligence systems. To this end, this article highlights the role that knowledge engineering can play in the digital transformation of the wind energy sector. It presents the main concepts underpinning knowledge-based systems and summarises previous work in the areas of knowledge engineering and knowledge representation in a manner that is relevant and accessible to wind energy domain experts. A systematic analysis of the current state of the art on knowledge engineering in the wind energy domain is performed with available tools put into perspective by establishing the main domain actors and their needs, as well as identifying key problematic areas. Finally, recommendations for further development and improvement are provided.</p>",
+        "published_date": "2024-04-12",
+        "publisher": "Copernicus GmbH",
+        "related_identifiers": [
+          {
+            "identifier": "10.5194/wes-2023-173",
+            "identifier_type": "DOI",
+            "relation": "HasPreprint"
+          },
+          {
+            "identifier": "10.5194/wes-2023-173-rc1",
+            "identifier_type": "DOI",
+            "relation": "HasReview"
+          },
+          {
+            "identifier": "10.5194/wes-2023-173-ac1",
+            "identifier_type": "DOI",
+            "relation": "HasReview"
+          },
+          {
+            "identifier": "10.5194/wes-2023-173-rc2",
+            "identifier_type": "DOI",
+            "relation": "HasReview"
+          },
+          {
+            "identifier": "10.5194/wes-2023-173-ac2",
+            "identifier_type": "DOI",
+            "relation": "HasReview"
+          }
+        ],
+        "resource_kind": "publication",
+        "resources": [],
+        "source_urls": [
+          "https://doi.org/10.5194/wes-9-883-2024",
+          "https://wes.copernicus.org/articles/9/883/2024/"
+        ],
+        "title": "Knowledge engineering for wind energy",
+        "url": "https://doi.org/10.5194/wes-9-883-2024",
+        "withdrawn": false
+      },
+      "source_id": "10.5194/wes-9-883-2024",
+      "source_key": "2025-01-22T11:04:23Z~m2~m2",
+      "source_system": "crossref"
+    },
+    {
+      "actor": "harvest/zenodo",
+      "discovered_via": [
+        "community:iea_wind_task_43"
+      ],
+      "event_type": "scraped",
+      "identity_key": "10.5281/zenodo.4549875",
+      "local": {},
+      "observed_at": "2026-12-15T06:02:00Z",
+      "provenance": {
+        "authors": {
+          "extraction_method": "api"
+        },
+        "doi": {
+          "extraction_method": "api"
+        },
+        "license_id": {
+          "extraction_method": "pattern"
+        },
+        "notes": {
+          "extraction_method": "api"
+        },
+        "resource_kind": {
+          "extraction_method": "api"
+        },
+        "title": {
+          "extraction_method": "api"
+        }
+      },
+      "source": {
+        "access_status": "open",
+        "alias_dois": [
+          "10.5281/zenodo.18424146"
+        ],
+        "authors": [
+          {
+            "name": "Perr-Sauer, Jordan",
+            "orcid": "0000-0003-1571-1887"
+          },
+          {
+            "name": "Optis, Mike",
+            "orcid": "0000-0001-5617-6134"
+          },
+          {
+            "name": "Fields, Jason M.",
+            "orcid": "0000-0002-8781-6138"
+          },
+          {
+            "name": "Bodini, Nicola",
+            "orcid": "0000-0002-2550-9853"
+          },
+          {
+            "name": "Lee, Joseph C.Y.",
+            "orcid": "0000-0003-1897-6290"
+          },
+          {
+            "name": "Todd, Austin",
+            "orcid": "0000-0002-1123-0982"
+          },
+          {
+            "name": "Simley, Eric",
+            "orcid": "0000-0002-1027-9848"
+          },
+          {
+            "name": "Hammond, Robert",
+            "orcid": "0000-0003-4476-6406"
+          },
+          {
+            "name": "Phillips, Caleb"
+          },
+          {
+            "name": "Lunacek, Monte",
+            "orcid": "0000-0003-3755-224X"
+          },
+          {
+            "name": "Kemper, Travis"
+          },
+          {
+            "name": "Williams, Lindy"
+          },
+          {
+            "name": "Craig, Anna"
+          },
+          {
+            "name": "Agarwal, Nathan",
+            "orcid": "0000-0002-2734-5514"
+          },
+          {
+            "name": "Sheng, Shawn",
+            "orcid": "0000-0003-0134-0907"
+          },
+          {
+            "name": "Meissner, John"
+          }
+        ],
+        "doi": "10.5281/zenodo.4549875",
+        "extra": {
+          "zenodo_code_repository": "https://github.com/NatLabRockies/OpenOA",
+          "zenodo_communities": [
+            "openoa",
+            "iea_wind_task_43"
+          ],
+          "zenodo_concept_recid": "4549875",
+          "zenodo_record_id": 18424146,
+          "zenodo_resource_type": {
+            "title": "Software",
+            "type": "software"
+          }
+        },
+        "iea_task": [],
+        "keywords": [],
+        "license_id": "bsd-3-clause",
+        "license_raw": "bsd-3-clause",
+        "notes": "What's Changed\n<ul>\n<li>Hourly reanalysis downloading by @ejsimley in https://github.com/NatLabRockies/OpenOA/pull/296</li>\n<li>Enhancement: Add flexibility to the Monte Carlo analysis PlantData initialization by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/307</li>\n<li>Enhancement: Update supported Python versions by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/309</li>\n<li>Freestream wind speed heterogeneity corrections for wake loss analysis by @ejsimley in https://github.com/NatLabRockies/OpenOA/pull/310</li>\n<li>Code cleanup for versioning updates by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/317</li>\n<li>Release 3.2 by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/318</li>\n</ul>\n<p><strong>Full Changelog</strong>: https://github.com/NatLabRockies/OpenOA/compare/v3.1.4...v3.2</p>",
+        "published_date": "2026-01-30",
+        "publisher": "Zenodo",
+        "related_identifiers": [
+          {
+            "identifier": "https://github.com/NatLabRockies/OpenOA/tree/v3.2",
+            "identifier_type": "URL",
+            "relation": "isSupplementTo"
+          }
+        ],
+        "resource_kind": "software",
+        "resources": [
+          {
+            "format": "zip",
+            "name": "NatLabRockies/OpenOA-v3.2.zip",
+            "url": "https://zenodo.org/records/18424146/files/NatLabRockies/OpenOA-v3.2.zip"
+          }
+        ],
+        "source_urls": [
+          "https://zenodo.org/records/18424146"
+        ],
+        "title": "OpenOA: An Open-Source Codebase For Operational Analysis of Wind Farms",
+        "url": "https://zenodo.org/records/18424146",
+        "version": "v3.2",
+        "withdrawn": false
+      },
+      "source_id": "18424146",
+      "source_key": "4@10.5281/zenodo.18424146~m5",
+      "source_system": "zenodo"
+    },
+    {
+      "actor": "harvest/ieawind",
+      "discovered_via": [
+        "task-page:task-43",
+        "task-page:task-49"
+      ],
+      "event_type": "scraped",
+      "identity_key": "10.5281/zenodo.4549875",
+      "local": {},
+      "observed_at": "2026-12-15T06:03:00Z",
+      "provenance": {
+        "doi": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        },
+        "iea_task": {
+          "extraction_method": "pattern",
+          "source_system": "ieawind"
+        }
+      },
+      "source": {
+        "alias_dois": [
+          "10.5281/zenodo.11289823"
+        ],
+        "authors": [],
+        "doi": "10.5281/zenodo.4549875",
+        "extra": {
+          "cited_on": [
+            "https://iea-wind.org/task43/t43-publications/",
+            "https://iea-wind.org/task49/publications/"
+          ],
+          "identifier_source": "page-doi-sweep",
+          "llm_influenced": false,
+          "page_classification": [
+            {
+              "classified_as": "publication-list",
+              "evidence": null,
+              "method": "pattern",
+              "url": "https://iea-wind.org/task43/t43-publications/"
+            },
+            {
+              "classified_as": "publication-list",
+              "evidence": null,
+              "method": "pattern",
+              "url": "https://iea-wind.org/task49/publications/"
+            }
+          ]
+        },
+        "iea_task": [
+          "task-43",
+          "task-49"
+        ],
+        "keywords": [],
+        "related_identifiers": [],
+        "resources": [],
+        "source_urls": [
+          "https://iea-wind.org/task43/t43-publications/",
+          "https://iea-wind.org/task49/publications/"
+        ],
+        "url": "https://doi.org/10.5281/zenodo.4549875"
+      },
+      "source_id": "10.5281/zenodo.4549875",
+      "source_key": "71e247b746edd770~m4",
+      "source_system": "ieawind"
+    }
+  ]
+}

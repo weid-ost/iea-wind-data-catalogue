@@ -21,18 +21,21 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from harvest import config
+from harvest.access import derive_access
+from harvest.claims import collect as collect_claims, tasks_of
 from harvest.ckan_compat import Violation, tagify, validate_records
-from harvest.events import iter_identity_keys, log_problems, resolve
+from harvest.events import METHOD_STRENGTH, iter_identity_keys, log_problems, resolve
 from harvest.institutions import infer_owner_org
 from harvest.licenses import is_known_license, map_license
 from harvest.models import ResolvedRecord, json_extra
 from harvest.inclusion import (
-    citation_edges,
+    placing_edges,
     decide as decide_inclusion,
     generic_routes,
     retired_routes,
 )
-from harvest.resource_types import derive_with_method as derive_resource_type
+from harvest.published import published_at
+from harvest.resource_types import derive_with_evidence as derive_resource_type
 
 __all__ = [
     "MaterializeResult",
@@ -48,8 +51,11 @@ log = logging.getLogger(__name__)
 #: The custom fields carried in ``extras``, all as strings. Documented in
 #: ``schema/ckan-scheming.json`` and in ``harvest/CONTRACT.md``.
 EXTRA_KEYS = (
+    "access_basis",
     "access_status",
+    "alias_dois",
     "authors",
+    "claims",
     "container",
     "curator_notes",
     "doi",
@@ -66,6 +72,7 @@ EXTRA_KEYS = (
     "merged_into",
     "pinned",
     "provenance",
+    "published_at",
     "published_date",
     "publisher",
     "related_identifiers",
@@ -121,11 +128,68 @@ def _string(value: Any) -> str:
     return str(value)
 
 
+def task_provenance(
+    stated: dict[str, Any] | None,
+    stated_tasks: Iterable[str],
+    claims: Iterable[dict[str, Any]],
+) -> dict[str, Any] | None:
+    """``iea_task``'s provenance once the claims decide which Tasks are shown (#54, #59).
+
+    ``stated`` is what ``resolve()`` attributed to the sources' union, and it
+    stands while every Task shown is one a source or a curator stated. A Task
+    only a claim supplies (one the work's own title, keywords or publisher
+    names) was stated by nobody, so the field takes the weakest method of the
+    stated union and of each such Task's strongest claim, the rule #54 applies
+    to any union: one matched Task keeps the field's ``pattern`` badge. No Task
+    shown, no provenance.
+    """
+    def strength(method: Any) -> int:
+        return METHOD_STRENGTH.index(method) if method in METHOD_STRENGTH else len(METHOD_STRENGTH)
+
+    claims = list(claims)
+    shown = {str(claim["task"]) for claim in claims if claim.get("task")}
+    if not shown:
+        return None
+    stated_tasks = set(stated_tasks)
+    methods = [
+        min((claim.get("provenance") for claim in claims if claim.get("task") == task), key=strength)
+        for task in sorted(shown - stated_tasks)
+    ]
+    if not methods:
+        return stated
+    if stated is not None:
+        methods.append(stated.get("extraction_method"))
+    weakest = max(methods, key=strength)
+    if stated is not None and weakest == stated.get("extraction_method"):
+        return stated
+    # The method changed, so the stated entry's model, prompt and confidence
+    # describe a weaker or stronger inference than the one shown; only the
+    # systems that contributed to the union are still true.
+    out: dict[str, Any] = {"extraction_method": weakest}
+    if stated is not None and stated.get("source_systems"):
+        out["source_systems"] = list(stated["source_systems"])
+    else:
+        # No source stated a Task: name the systems whose own statements the
+        # claims read (a community's membership, an org's listing), H4.
+        systems = list(dict.fromkeys(
+            str(claim["system"]) for claim in claims if claim.get("task") and claim.get("system")
+        ))
+        if systems:
+            out["source_systems"] = systems
+    return out
+
+
 def build_extras(
     resolved: ResolvedRecord,
     inclusion: tuple[str, str] | None = None,
+    claims: list[dict[str, Any]] | None = None,
+    institution: tuple[str, str] | None = None,
 ) -> list[dict[str, str]]:
     """The custom-field block, as CKAN string extras, sorted by key.
+
+    ``institution`` is ``(owner_org, basis)`` from
+    :func:`harvest.institutions.infer_owner_org`: the basis is the provenance
+    of a value the catalogue derived (#60).
 
     Structured values (``iea_task``, ``source_urls``, ``provenance``,
     ``authors``, ``related_identifiers``) are JSON encoded **inside** the
@@ -133,17 +197,19 @@ def build_extras(
     rather than written as ``""`` — an absent extra and an empty one mean
     different things on a record page.
     """
-    from harvest.identity import identity_kind
+    from harvest.identity import alias_order, identity_kind
 
     effective = resolved.effective
     license_raw = effective.get("license_raw")
     _, mapped = map_license(license_raw) if license_raw else (None, True)
 
+    # The landing page the best-placed source states leads, so `source_url` is
+    # the work's own page, never a Task page that cites it (#53).
     source_urls = list(effective.get("source_urls") or [])
-    if effective.get("url") and effective["url"] not in source_urls:
-        source_urls = [effective["url"], *source_urls]
+    if effective.get("url"):
+        source_urls = [effective["url"], *(url for url in source_urls if url != effective["url"])]
 
-    resource_kind, resource_type, resource_type_method = derive_resource_type(
+    resource_kind, resource_type, resource_type_method, listing = derive_resource_type(
         effective, resolved.source_systems or [], (inclusion or ("none", ""))[0]
     )
 
@@ -156,10 +222,39 @@ def build_extras(
     # a model guessed the kind; a type that is merely the generic child of a
     # model's guess inherits the kind's provenance, badge and all.
     if resource_type:
-        if resource_type_method:
+        if listing:
+            # IEA Wind's own listing stated it (#56): `api`, naming the listing.
+            provenance["resource_type"] = {
+                "extraction_method": "api", "source_system": "ieawind", **listing,
+            }
+        elif resource_type_method:
             provenance["resource_type"] = {"extraction_method": resource_type_method}
         elif "resource_kind" in provenance:
             provenance["resource_type"] = dict(provenance["resource_kind"])
+
+    # Access is weighed from what each source stated, strongest evidence first,
+    # and always says why (harvest.access, #55). Its provenance is the evidence
+    # it rests on; "Not stated" rests on none, so it has no provenance.
+    access = derive_access(resolved)
+    provenance.pop("access_status", None)
+    if access.provenance is not None:
+        provenance["access_status"] = access.provenance.model_dump(mode="json", exclude_none=True)
+
+    # The institution is matched against organizations.yaml from the strongest
+    # signal the metadata carries; its provenance names that signal, so the
+    # record page can say what the match was made from (#60). One a source or a
+    # curator stated keeps the entry `resolve()` gave it.
+    if institution is not None and institution[1] != "stated":
+        provenance["owner_org"] = {"extraction_method": "pattern", "basis": institution[1]}
+
+    # The Tasks shown are the ones the claims support (#59), which may include a
+    # Task no source stated: one the work's own title names is a `pattern`
+    # claim. Its provenance must follow the value shown (#54), so it covers
+    # those Tasks too.
+    stated_tasks = {config.canonical_group(task) for task in (effective.get("iea_task") or []) if task}
+    iea_task = task_provenance(provenance.pop("iea_task", None), stated_tasks, claims or [])
+    if iea_task is not None:
+        provenance["iea_task"] = iea_task
 
     candidates: dict[str, Any] = {
         "identity_key": resolved.identity_key,
@@ -170,12 +265,26 @@ def build_extras(
         "source_key": resolved.source_key,
         "source_url": source_urls[0] if source_urls else None,
         "source_urls": source_urls or None,
+        # Where the work is: each host that holds it or a copy, named and
+        # linked, the landing page's first (#61). Not the systems that read it.
+        "published_at": published_at(resolved, source_urls[0] if source_urls else None) or None,
         "doi": effective.get("doi"),
-        # Canonicalised and de-duplicated: one task is one chip and one facet
-        # bucket, whatever spelling (or renumbered alias) each source used.
-        "iea_task": sorted(
-            {config.canonical_group(task) for task in (effective.get("iea_task") or []) if task}
+        # The record's other DOIs: its versions, when it is keyed on a concept
+        # DOI (ADR-0042 as amended by #52 and #63). Oldest first, and never the
+        # record's own DOI, so a search by any of them lands here.
+        "alias_dois": sorted(
+            {doi for doi in effective.get("alias_dois") or []}
+            - {resolved.identity_key, effective.get("doi")},
+            key=alias_order,
         ) or None,
+        # The Tasks the claims support, canonicalised and checked against
+        # groups.yaml: one Task is one chip and one facet bucket, whatever
+        # spelling (or renumbered alias) each source used, and every Task here
+        # has a claim saying why (ADR-0043 §3 as amended, #59).
+        "iea_task": tasks_of(claims or []) or None,
+        # What places the work: each route, each Task its own metadata names,
+        # each annotation and citation, with a link to check it (#59).
+        "claims": claims or None,
         # The coarse facet and the specific type, derived together from what
         # the sources already stated (ADR-0040). The specific value may correct
         # the coarse one: a "Project deliverable" the adapter flattened to
@@ -188,7 +297,10 @@ def build_extras(
         # finding, not a missing field.
         "inclusion_basis": (inclusion or ("none", ""))[0],
         "inclusion_evidence": (inclusion or ("none", ""))[1] or None,
-        "access_status": effective.get("access_status"),
+        # Always present, like the inclusion basis: "nothing states it" is a
+        # finding, and the sentence says what was looked at.
+        "access_status": access.status,
+        "access_basis": access.basis,
         "embargo_date": effective.get("embargo_date"),
         "authors": effective.get("authors") or None,
         "publisher": effective.get("publisher"),
@@ -246,6 +358,7 @@ def to_ckan_package(
     root: Path | None = None,
     notices: list[dict] | None = None,
     inclusion: tuple[str, str] | None = None,
+    claims: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Shape a resolved record as a CKAN package dict, ready to POST.
 
@@ -261,10 +374,17 @@ def to_ckan_package(
     much needs no catalogue. What such a caller cannot know is whether a record
     with no attribution is nevertheless cited by one that is, so it may report
     ``none`` where the full pass would report ``cites`` or ``cited-by``.
+    The same goes for ``claims``: without the catalogue, no citation claims.
     """
+    if claims is None:
+        claims = collect_claims(
+            resolved.identity_key, resolved, generic=generic_routes(root),
+            retired=retired_routes(root), root=root,
+        )
     if inclusion is None:
         inclusion = decide_inclusion(
-            resolved.identity_key, resolved, {}, {}, generic_routes(root), retired_routes(root)
+            resolved.identity_key, resolved, {}, {}, generic_routes(root), retired_routes(root),
+            claims=claims,
         )
     effective = resolved.effective
 
@@ -282,17 +402,16 @@ def to_ckan_package(
     # data/events/ is append-only it would fail it again on every subsequent run —
     # one hostile or merely new upstream community would block every deploy
     # (scrape-02). So an unknown group is DROPPED with a notice: the raw
-    # attribution stays in the event log and in extras.iea_task, and adding the
-    # task to groups.yaml brings it back on the next materialise.
+    # attribution stays in the event log, and adding the task to groups.yaml
+    # brings it back on the next materialise. The groups are the Tasks with a
+    # claim, which are known by construction (harvest.claims.known_tasks).
     known_groups = config.group_names(root)
-    groups: list[str] = []
+    groups = tasks_of(claims)
     for task in sorted({config.canonical_group(task, root) for task in (effective.get("iea_task") or []) if task}):
-        if not known_groups or task in known_groups:
-            groups.append(task)
-        else:
+        if known_groups and task not in known_groups:
             message = (
                 f"iea_task {task!r} is not in groups.yaml; the group was dropped from the "
-                "record (the attribution is kept in extras.iea_task and in the event log)"
+                "record (the attribution is kept in the event log)"
             )
             log.warning("%s: %s", resolved.identity_key, message)
             if notices is not None:
@@ -312,23 +431,24 @@ def to_ckan_package(
 
     title = (effective.get("title") or "").strip() or resolved.identity_key
 
+    # ADR-0021: a record CKAN would refuse is not CKAN-compatible, and CKAN
+    # refuses an unowned dataset. infer_owner_org always returns a register
+    # entry, so owner_org is present on every record (product-e2e-02).
+    institution = infer_owner_org(effective, resolved.source_systems, root)
+
     package: dict[str, Any] = {
         "name": resolved.slug,
         "title": title,
         "notes": effective.get("notes") or "",
         "license_id": license_id,
         "tags": [{"name": tag} for tag in sorted(tags)],
-        "extras": build_extras(resolved, inclusion),
+        "extras": build_extras(resolved, inclusion, claims, institution),
         "resources": resources,
         "groups": [{"name": group} for group in groups],
         "state": "active",
         "private": False,
     }
-    # ADR-0021: a record CKAN would refuse is not CKAN-compatible, and CKAN
-    # refuses an unowned dataset. infer_owner_org always returns a register
-    # entry, so owner_org is present on every record (product-e2e-02).
-    owner_org, _basis = infer_owner_org(effective, resolved.source_system, root)
-    package["owner_org"] = owner_org
+    package["owner_org"] = institution[0]
     if effective.get("url"):
         package["url"] = effective["url"]
     if effective.get("version"):
@@ -394,17 +514,24 @@ def materialize_all(
         identity_key: resolve(identity_key, events_dir=events_directory)
         for identity_key in sorted(keys)
     }
-    cites, cited_by = citation_edges(resolved_by_key)
     generic = generic_routes(root)
     retired = retired_routes(root)
+    # A citation counts only towards a record placed by an attribution
+    # (ADR-0043 as amended).
+    cites, cited_by = placing_edges(resolved_by_key, generic, retired, root)
 
     expected: set[str] = set()
     claimed: dict[str, str] = {}   # slug -> identity key, to catch collisions
     for identity_key, resolved in resolved_by_key.items():
-        inclusion = decide_inclusion(identity_key, resolved, cites, cited_by, generic, retired)
+        claims = collect_claims(
+            identity_key, resolved, cites, cited_by, generic, retired, resolved_by_key, root
+        )
+        inclusion = decide_inclusion(
+            identity_key, resolved, cites, cited_by, generic, retired, claims=claims
+        )
         result.inclusion[inclusion[0]] = result.inclusion.get(inclusion[0], 0) + 1
         package = to_ckan_package(
-            resolved, root=root, notices=result.notices, inclusion=inclusion
+            resolved, root=root, notices=result.notices, inclusion=inclusion, claims=claims
         )
         slug = package["name"]
         if slug in claimed and claimed[slug] != identity_key:

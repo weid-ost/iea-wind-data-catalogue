@@ -28,7 +28,7 @@ from harvest.events import (
     withdraw,
 )
 from harvest.identity import disambiguated_slug, slug_for_identity
-from harvest.models import Event, FieldProvenance, SourceNamespace
+from harvest.models import SET_VALUED_FIELDS, Event, FieldProvenance, SourceNamespace
 
 KEY = "10.5281/zenodo.1234"
 
@@ -427,6 +427,44 @@ class TestX04SetUnion:
         assert resolve(KEY, events_dir=events_dir).local["resource_kind"] == "software"
 
 
+class TestAliasDoisAccumulate:
+    """#52: a record's version DOIs come from every scrape, not the latest one.
+
+    Zenodo names the latest version each time it is read; the version before it
+    is still a version of this record, and a citation of it still finds it.
+    """
+
+    def test_every_version_any_scrape_named_is_kept(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="rev-1", at="2026-01-01T00:00:00Z", title="T",
+               alias_dois=["10.5281/zenodo.1235"])
+        scrape(events_dir, source_key="rev-2", at="2026-02-01T00:00:00Z", title="T",
+               alias_dois=["10.5281/ZENODO.1240"])
+        scrape(events_dir, source_key="k", system="datacite", at="2026-02-02T00:00:00Z",
+               title="T", alias_dois=["10.5281/zenodo.1235", "10.5281/zenodo.1236"])
+        scrape(events_dir, source_key="rev-3", at="2026-03-01T00:00:00Z", title="T")
+
+        resolved = resolve(KEY, events_dir=events_dir)
+        assert resolved.source["alias_dois"] == [
+            "10.5281/zenodo.1235", "10.5281/zenodo.1240", "10.5281/zenodo.1236",
+        ]
+
+    def test_a_migrated_alias_unions_with_the_observed_ones(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="rev-1", at="2026-01-01T00:00:00Z", title="T",
+               alias_dois=["10.5281/zenodo.1235"])
+        annotate(KEY, {"alias_dois": ["10.5281/zenodo.1236", "10.5281/zenodo.1235"]},
+                 actor="migration", events_dir=events_dir, observed_at="2026-01-02T00:00:00Z")
+        resolved = resolve(KEY, events_dir=events_dir)
+        assert resolved.effective["alias_dois"] == ["10.5281/zenodo.1235", "10.5281/zenodo.1236"]
+
+    def test_a_scrape_that_names_no_version_stores_nothing_about_versions(
+        self, events_dir: Path
+    ) -> None:
+        event = scrape(events_dir, source_key="rev-1", at="2026-01-01T00:00:00Z", title="T")
+        assert "alias_dois" not in event.source
+        assert "alias_dois" not in SourceNamespace(title="T").model_dump(exclude_none=True)
+        assert "alias_dois" not in resolve(KEY, events_dir=events_dir).source
+
+
 class TestAnnotatePhantomGuard:
     """annotate() must not silently mint a record for an unharvested identity."""
 
@@ -537,6 +575,286 @@ class TestProvenance:
         FieldProvenance(extraction_method="api")  # no extra requirements
 
 
+#: Three systems, best ranked first, each recording a method no other records,
+#: so an entry says by itself which system's it is.
+PRECEDENCE = {"datacite": 10, "zenodo": 30, "ieawind": 90}
+METHOD = {
+    "datacite": FieldProvenance(extraction_method="api"),
+    "zenodo": FieldProvenance(extraction_method="pattern"),
+    "ieawind": FieldProvenance(
+        extraction_method="llm", model="claude-haiku-5-5", prompt_version="v3", confidence=0.6
+    ),
+}
+#: Every field the source namespace has, composed. A field added to the model
+#: is covered without touching this test.
+FIELDS = sorted(SourceNamespace.model_fields)
+SCALARS = [f for f in FIELDS if f not in SET_VALUED_FIELDS and f != "extra"]
+UNIONS = [f for f in FIELDS if f in SET_VALUED_FIELDS or f == "extra"]
+
+
+def value_for(field: str, system: str) -> object:
+    """A value for ``field`` that only ``system`` states."""
+    if field == "withdrawn":
+        return system == "zenodo"  # bools are values, False included
+    if field == "authors":
+        return [{"name": f"{system}, A."}]
+    if field in ("resources", "related_identifiers", "links"):
+        return [{"url": f"https://example.org/{system}", "identifier": f"10.5072/{system}"}]
+    if field == "url":
+        return f"https://example.org/{system}/landing"
+    if field == "source_urls":
+        return [f"https://example.org/{system}"]
+    if field == "iea_task":
+        return [f"task-{PRECEDENCE[system]}"]
+    if field == "extra":
+        return {f"{system}_key": system}
+    if field == "alias_dois":
+        return [f"10.5072/{system}-version"]  # the field keeps only DOIs (#52)
+    if field in UNIONS:
+        return [f"{system}-{field}"]
+    return f"{system}-{field}"
+
+
+#: Who states what. DataCite states half the fields, Zenodo some of the rest,
+#: and iea-wind.org all of them, so each scalar has a different winner and
+#: every union a different set of contributors. DataCite always states the
+#: title, so it describes the record whatever fields the namespace gains.
+STATES = {
+    "datacite": set(FIELDS[0::2]) | {"title"},
+    "zenodo": set(FIELDS[0::3]) | set(FIELDS[1::4]),
+    "ieawind": set(FIELDS),
+}
+
+
+def scrape_all(events_dir: Path, order: tuple[str, ...]) -> None:
+    for minute, system in enumerate(order):
+        record_scrape(
+            KEY, system, f"{system}-id", f"{system}-key",
+            {field: value_for(field, system) for field in STATES[system]},
+            provenance={field: METHOD[system] for field in STATES[system]},
+            events_dir=events_dir, observed_at=f"2026-01-01T00:0{minute}:00Z",
+        )
+
+
+class TestProvenanceFollowsTheValue:
+    """#54: each field's provenance comes from the system whose value it shows.
+
+    ``resolve()`` composed the values by ``sources.yaml`` precedence but kept
+    each field's provenance from the last system to scrape, so the record behind
+    10.5281/zenodo.13225353 showed DataCite's title and said iea-wind.org had
+    supplied it. Unless a test says otherwise, iea-wind.org, the lowest ranked,
+    scrapes last.
+    """
+
+    def test_every_composed_field_names_the_system_whose_value_it_shows(
+        self, events_dir: Path
+    ) -> None:
+        scrape_all(events_dir, ("datacite", "zenodo", "ieawind"))
+        resolved = resolve(KEY, events_dir=events_dir, precedence=PRECEDENCE)
+        ranked = ["datacite", "zenodo", "ieawind"]
+
+        licence = ("license_id", "license_raw")
+        for field in SCALARS:
+            if field in licence:
+                # One statement, from the best-placed system that states either.
+                [winner] = [s for s in ranked if STATES[s] & set(licence)][:1]
+                if field not in STATES[winner]:
+                    assert field not in resolved.effective and field not in resolved.provenance, field
+                    continue
+            else:
+                [winner] = [s for s in ranked if field in STATES[s]][:1]
+            assert resolved.effective[field] == value_for(field, winner), field
+            assert resolved.provenance[field] == METHOD[winner].model_copy(
+                update={"source_system": winner}
+            ), field
+
+        for field in UNIONS:
+            contributors = [s for s in ranked if field in STATES[s]]
+            entry = resolved.provenance[field]
+            assert entry.source_systems == contributors, field
+            assert entry.source_system is None, f"{field}: a union has no one source"
+            # iea-wind.org states every field, and its entries are the model's.
+            assert entry.extraction_method == "llm", field
+            assert entry.model == "claude-haiku-5-5" and entry.confidence == 0.6
+
+        assert set(resolved.provenance) >= set(FIELDS) - {"license_id", "license_raw"}
+
+    @pytest.mark.parametrize(
+        "order",
+        [
+            ("datacite", "zenodo", "ieawind"),
+            ("ieawind", "zenodo", "datacite"),
+            ("zenodo", "ieawind", "datacite"),
+            ("ieawind", "datacite", "zenodo"),
+        ],
+    )
+    def test_the_order_systems_scrape_in_changes_nothing(
+        self, events_dir: Path, order: tuple[str, ...]
+    ) -> None:
+        scrape_all(events_dir, order)
+        resolved = resolve(KEY, events_dir=events_dir, precedence=PRECEDENCE)
+
+        reference = Path(str(events_dir) + "-reference")
+        reference.mkdir()
+        scrape_all(reference, ("datacite", "zenodo", "ieawind"))
+        expected = resolve(KEY, events_dir=reference, precedence=PRECEDENCE)
+
+        assert resolved.provenance == expected.provenance
+        assert resolved.effective == expected.effective
+        assert (resolved.source_system, resolved.source_id, resolved.source_key) == (
+            "datacite", "datacite-id", "datacite-key"
+        )
+
+    def test_a_winner_that_recorded_nothing_stated_its_value(
+        self, events_dir: Path
+    ) -> None:
+        """Zenodo's publication date beats iea-wind.org's; only iea-wind.org said how.
+
+        Twenty records Zenodo and iea-wind.org both describe were in this state
+        on 15 December 2026. iea-wind.org's entry describes iea-wind.org's
+        date, which the record does not show; Zenodo stated the date it shows,
+        so the origin is Zenodo's API (#60).
+        """
+        record_scrape(KEY, "zenodo", "1234", "r1", {"title": "T", "published_date": "2024-08-06"},
+                      provenance={"title": FieldProvenance(extraction_method="api")},
+                      events_dir=events_dir, observed_at="2026-01-01T00:00:00Z")
+        record_scrape(KEY, "ieawind", KEY, "h1", {"title": "Page", "published_date": "2024"},
+                      provenance={"title": FieldProvenance(extraction_method="api"),
+                                  "published_date": FieldProvenance(extraction_method="api")},
+                      events_dir=events_dir, observed_at="2026-02-01T00:00:00Z")
+
+        resolved = resolve(KEY, events_dir=events_dir, precedence=PRECEDENCE)
+        assert resolved.effective["published_date"] == "2024-08-06"
+        assert resolved.provenance["published_date"] == FieldProvenance(
+            extraction_method="api", source_system="zenodo"
+        )
+        assert resolved.provenance["title"].source_system == "zenodo"
+
+    def test_a_field_no_system_states_has_no_provenance(self, events_dir: Path) -> None:
+        record_scrape(KEY, "zenodo", "1234", "r1", {"title": "T", "notes": ""},
+                      provenance={"title": FieldProvenance(extraction_method="api"),
+                                  "notes": FieldProvenance(extraction_method="api")},
+                      events_dir=events_dir, observed_at="2026-01-01T00:00:00Z")
+        assert "notes" not in resolve(KEY, events_dir=events_dir).provenance
+
+    def test_a_displaced_local_value_lends_the_field_no_provenance(
+        self, events_dir: Path
+    ) -> None:
+        """The curator's kind is not shown once a source states one, so neither is its entry."""
+        record_scrape(KEY, "zenodo", "1234", "r1", {"title": "T"},
+                      events_dir=events_dir, observed_at="2026-01-01T00:00:00Z")
+        annotate(KEY, {"resource_kind": "model"},
+                 provenance={"resource_kind": FieldProvenance(extraction_method="curator")},
+                 events_dir=events_dir, observed_at="2026-01-02T00:00:00Z")
+        assert resolve(KEY, events_dir=events_dir).provenance["resource_kind"].extraction_method == "curator"
+
+        record_scrape(KEY, "zenodo", "1234", "r2", {"title": "T", "resource_kind": "software"},
+                      events_dir=events_dir, observed_at="2026-01-03T00:00:00Z")
+        resolved = resolve(KEY, events_dir=events_dir)
+        assert resolved.effective["resource_kind"] == "software"
+        assert resolved.provenance["resource_kind"] == FieldProvenance(
+            extraction_method="api", source_system="zenodo"
+        )
+
+    def test_a_union_names_every_contributor_and_its_weakest_method(
+        self, events_dir: Path
+    ) -> None:
+        """One Task a model inferred keeps the machine-inferred badge (ADR-0028)."""
+        record_scrape(KEY, "zenodo", "1234", "r1", {"title": "T", "iea_task": ["task-43"]},
+                      provenance={"iea_task": FieldProvenance(extraction_method="pattern")},
+                      events_dir=events_dir, observed_at="2026-01-01T00:00:00Z")
+        record_scrape(KEY, "ieawind", KEY, "h1", {"title": "T", "iea_task": ["task-49"]},
+                      provenance={"iea_task": METHOD["ieawind"]},
+                      events_dir=events_dir, observed_at="2026-01-02T00:00:00Z")
+        record_scrape(KEY, "datacite", KEY, "d1", {"title": "T", "iea_task": []},
+                      provenance={"iea_task": FieldProvenance(extraction_method="api")},
+                      events_dir=events_dir, observed_at="2026-01-03T00:00:00Z")
+
+        entry = resolve(KEY, events_dir=events_dir, precedence=PRECEDENCE).provenance["iea_task"]
+        assert entry.source_systems == ["zenodo", "ieawind"], "DataCite stated no Task"
+        assert entry.extraction_method == "llm" and entry.model == "claude-haiku-5-5"
+
+    @pytest.mark.parametrize("datacite_first", [True, False])
+    def test_version_dois_from_every_scrape_compose_like_any_other_union(
+        self, events_dir: Path, datacite_first: bool
+    ) -> None:
+        """#52 keeps every version DOI any scrape named; #54 names who named them.
+
+        DataCite listed a version once, then the concept alone; Zenodo named
+        its latest version twice, a newer one each time. The record keeps all
+        three, the same whichever system scraped first, and the field names
+        DataCite, although DataCite's latest scrape named none of them.
+        """
+        datacite = [("d1", ["10.5072/zenodo.2"]), ("d2", None)]
+        zenodo = [("z1", ["10.5072/zenodo.3"]), ("z2", ["10.5072/zenodo.4"])]
+        scrapes = [("datacite", *s) for s in datacite] + [("zenodo", *s) for s in zenodo]
+        if not datacite_first:
+            scrapes = scrapes[2:] + scrapes[:2]
+
+        def write(directory: Path, ordered: list) -> None:
+            for minute, (system, key, aliases) in enumerate(ordered):
+                record_scrape(
+                    KEY, system, f"{system}-id", key,
+                    {"title": system, **({"alias_dois": aliases} if aliases else {})},
+                    provenance={"alias_dois": METHOD[system]} if aliases else {},
+                    events_dir=directory, observed_at=f"2026-01-01T00:0{minute}:00Z",
+                )
+
+        write(events_dir, scrapes)
+        resolved = resolve(KEY, events_dir=events_dir, precedence=PRECEDENCE)
+        reference = Path(str(events_dir) + "-reference")
+        reference.mkdir()
+        write(reference, [("datacite", *s) for s in datacite] + [("zenodo", *s) for s in zenodo])
+        expected = resolve(KEY, events_dir=reference, precedence=PRECEDENCE)
+
+        assert set(resolved.effective["alias_dois"]) == {
+            "10.5072/zenodo.2", "10.5072/zenodo.3", "10.5072/zenodo.4"
+        }
+        assert resolved.effective["alias_dois"] == expected.effective["alias_dois"]
+        entry = resolved.provenance["alias_dois"]
+        assert entry.source_systems == ["datacite", "zenodo"]
+        # Only Zenodo's latest scrape recorded an entry, so the method is its.
+        assert entry.extraction_method == METHOD["zenodo"].extraction_method
+
+    def test_the_record_is_described_by_the_system_whose_title_it_shows(
+        self, events_dir: Path
+    ) -> None:
+        record_scrape(KEY, "ieawind", KEY, "page-1", {"title": "From the page"},
+                      events_dir=events_dir, observed_at="2026-01-01T00:00:00Z")
+        record_scrape(KEY, "datacite", "dc-id", "2024-08-26", {"title": "From DataCite"},
+                      events_dir=events_dir, observed_at="2026-01-02T00:00:00Z")
+        record_scrape(KEY, "ieawind", KEY, "page-2", {"title": "From the page"},
+                      events_dir=events_dir, observed_at="2026-01-03T00:00:00Z")
+
+        resolved = resolve(KEY, events_dir=events_dir, precedence=PRECEDENCE)
+        assert (resolved.source_system, resolved.source_id, resolved.source_key) == (
+            "datacite", "dc-id", "2024-08-26"
+        )
+        extras = {e["key"]: e["value"] for e in replay(KEY, events_dir=events_dir,
+                                                       precedence=PRECEDENCE)["extras"]}
+        assert (extras["source_system"], extras["source_id"], extras["source_key"]) == (
+            "datacite", "dc-id", "2024-08-26"
+        )
+
+    def test_every_extraction_method_has_a_place_in_the_weakest_first_order(self) -> None:
+        """A method added to the model without a strength would crash every union."""
+        from typing import get_args
+
+        from harvest.events import METHOD_STRENGTH
+        from harvest.models import ExtractionMethod
+
+        assert sorted(METHOD_STRENGTH) == sorted(get_args(ExtractionMethod))
+
+    def test_with_no_title_anywhere_the_best_ranked_system_describes_it(
+        self, events_dir: Path
+    ) -> None:
+        record_scrape(KEY, "ieawind", KEY, "page-1", {"doi": KEY},
+                      events_dir=events_dir, observed_at="2026-01-02T00:00:00Z")
+        record_scrape(KEY, "zenodo", "1234", "r1", {"doi": KEY},
+                      events_dir=events_dir, observed_at="2026-01-01T00:00:00Z")
+        assert resolve(KEY, events_dir=events_dir, precedence=PRECEDENCE).source_system == "zenodo"
+
+
 class TestReplayIsPure:
     def test_resolve_accepts_events_without_touching_disk(self) -> None:
         events = [
@@ -621,3 +939,53 @@ class TestSeenMeansSeenUpstream:
 
         notices = resolve(KEY, events_dir=events_dir).notices
         assert [n["type"] for n in notices] == ["merge_proposal"]
+
+
+class TestALicenceIsComposedAsAPair:
+    """A system that states no licence never hides another system's licence.
+
+    doi-10-11578-dc-20260708-1: DataCite, ranked above OSTI, stated
+    ``license_id: notspecified`` with no ``license_raw``; OSTI stated
+    ``bsd-3-clause`` and its raw text. The record showed "notspecified" with
+    OSTI's raw text beside it, and the site said "License not specified" for
+    BSD-licensed software. ``license_id`` and ``license_raw`` come from one system.
+    """
+
+    PRECEDENCE = {"datacite": 10, "osti": 30, "ieawind": 90}
+
+    def test_a_licence_stated_lower_down_shows_through_an_unstated_one(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="o1", system="osti", at="2026-01-01T00:00:00Z",
+               license_id="bsd-3-clause", license_raw="BSD 3-clause License")
+        scrape(events_dir, source_key="d1", system="datacite", at="2026-01-02T00:00:00Z",
+               license_id="notspecified", title="FAD-Toolset")
+        resolved = resolve(KEY, events_dir=events_dir, precedence=self.PRECEDENCE)
+        assert resolved.effective["license_id"] == "bsd-3-clause"
+        assert resolved.effective["license_raw"] == "BSD 3-clause License"
+        assert resolved.provenance["license_id"].source_system == "osti"
+        assert resolved.provenance["license_raw"].source_system == "osti"
+
+    def test_the_best_placed_stated_licence_brings_its_own_raw_text(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="o1", system="osti", at="2026-01-01T00:00:00Z",
+               license_id="bsd-3-clause", license_raw="BSD 3-clause License")
+        scrape(events_dir, source_key="d1", system="datacite", at="2026-01-02T00:00:00Z",
+               license_id="cc-by")
+        resolved = resolve(KEY, events_dir=events_dir, precedence=self.PRECEDENCE)
+        assert resolved.effective["license_id"] == "cc-by"
+        assert not resolved.effective.get("license_raw"), "OSTI's text describes a licence not shown"
+        assert "license_raw" not in resolved.provenance
+
+    def test_an_unrecognised_licence_is_a_stated_one(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="o1", system="osti", at="2026-01-01T00:00:00Z",
+               license_id="bsd-3-clause", license_raw="BSD 3-clause License")
+        scrape(events_dir, source_key="d1", system="datacite", at="2026-01-02T00:00:00Z",
+               license_id="notspecified", license_raw="Free for academic use")
+        resolved = resolve(KEY, events_dir=events_dir, precedence=self.PRECEDENCE)
+        assert (resolved.effective["license_id"], resolved.effective["license_raw"]) == (
+            "notspecified", "Free for academic use"
+        )
+
+    def test_nobody_stating_one_is_notspecified(self, events_dir: Path) -> None:
+        scrape(events_dir, source_key="d1", system="datacite", at="2026-01-02T00:00:00Z",
+               license_id="notspecified")
+        resolved = resolve(KEY, events_dir=events_dir, precedence=self.PRECEDENCE)
+        assert resolved.effective["license_id"] == "notspecified"

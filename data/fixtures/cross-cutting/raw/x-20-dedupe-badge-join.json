@@ -1,5 +1,5 @@
 {
-  "note": "Fixtures zen-04 and gh-02, joined. A Zenodo software record and the GitHub repository it mirrors have DIFFERENT identity keys — the DOI and github|org/repo — so identity alone cannot merge them. The join key is free: the Zenodo DOI badge in the README, which the GitHub adapter records as a related identifier. The DOI identity is the primary (a DOI outranks a source id, and Zenodo outranks GitHub in sources.yaml precedence); the GitHub record is retained, linked and suppressed from listings. Nothing is deleted, ever.",
+  "note": "Fixtures zen-04 and gh-02, joined by a declaration. A Zenodo software record and the GitHub repository it mirrors have DIFFERENT identity keys — the DOI and github|org/repo — so identity alone cannot merge them. Here each side declares the other the same work (IsIdenticalTo, IsSourceOf), which is an exact join key. The DOI identity is the primary (a DOI outranks a source id, and Zenodo outranks GitHub in sources.yaml precedence); the GitHub record is retained, linked and suppressed from listings. Nothing is deleted, ever. A README badge alone declares no sameness: since #53 the GitHub adapter records it as a Cites relation, and the repository and the deposit stay two records (gh-02).",
   "events": [
     {
       "observed_at": "2026-08-24T03:11:07Z",

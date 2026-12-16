@@ -3,18 +3,18 @@
   "fixture_kind": "source_namespace",
   "case": "AlternativeTitle alongside the primary title; alternates go to a secondary field",
   "provenance_note": "Captured verbatim from https://api.datacite.org/dois/10.5281/zenodo.10069850 on 2026-08-31.",
-  "note": "The primary title is the one with no titleType; everything typed (AlternativeTitle, TranslatedTitle, Subtitle) lands in source.extra.alternate_titles with its type. No IEA-Wind DOI in DataCite carries a TranslatedTitle — 'titles.titleType:TranslatedTitle AND \"IEA Wind\"' returned 0 hits on 2026-08-31 — so rather than invent a payload, the TranslatedTitle half of the case is proved by tests/test_datacite.py::test_translated_title_is_never_the_primary_title. This record also carries IsSupplementTo and IsVersionOf, which are links only: no record is created for either target (dc-06).",
+  "note": "The primary title is the one with no titleType; everything typed (AlternativeTitle, TranslatedTitle, Subtitle) lands in source.extra.alternate_titles with its type. No IEA-Wind DOI in DataCite carries a TranslatedTitle — 'titles.titleType:TranslatedTitle AND \"IEA Wind\"' returned 0 hits on 2026-08-31 — so rather than invent a payload, the TranslatedTitle half of the case is proved by tests/test_datacite.py::test_translated_title_is_never_the_primary_title. This record also carries IsSupplementTo, a link only (dc-06), and IsVersionOf, which names its Zenodo concept 10.5281/zenodo.10069849: the record it is keyed on, and whose alias this version DOI is (#52).",
   "raw": "raw/dc-02-multi-title.json",
-  "identity_key": "10.5281/zenodo.10069850",
+  "identity_key": "10.5281/zenodo.10069849",
   "source_system": "datacite",
   "source_id": "10.5281/zenodo.10069850",
-  "source_key": "2025-10-06T17:16:56Z~m2",
-  "expected_slug": "doi-10-5281-zenodo-10069850",
+  "source_key": "2025-10-06T17:16:56Z~m3",
+  "expected_slug": "doi-10-5281-zenodo-10069849",
   "findable": true,
   "source": {
     "title": "Wind Value Literature Selection for End-of-Life Valuation Excel File WP 5.1",
     "notes": "Authors from Wind Value, the Re-Wind Network and IEA Wind Task 45 carried out research on methods of processing end-of-life wind turbine blades. This included a structured literature review which selected the literature in the Excel file. Part of this work helps to estimate the value of an end-of-life wind farm contributing to Work Package 5.1 of the Wind Value project. The paper was pubished as Deeney et al. (2025) End-of-life wind turbine blades and paths to a circular economy, Renewable and Sustainable Energy Reviews.",
-    "doi": "10.5281/zenodo.10069850",
+    "doi": "10.5281/zenodo.10069849",
     "url": "https://zenodo.org/doi/10.5281/zenodo.10069850",
     "source_urls": [
       "https://zenodo.org/doi/10.5281/zenodo.10069850"
@@ -81,6 +81,9 @@
         "relation": "IsVersionOf"
       }
     ],
+    "alias_dois": [
+      "10.5281/zenodo.10069850"
+    ],
     "iea_task": [],
     "withdrawn": false,
     "extra": {
@@ -115,9 +118,6 @@
           "title": "End-of-life wind turbine blades and paths to a circular economy",
           "title_type": "AlternativeTitle"
         }
-      ],
-      "iea_task_candidates": [
-        "task-45"
       ]
     }
   },

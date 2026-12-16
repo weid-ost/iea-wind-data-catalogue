@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “Schlipf2026b - Evaluation of the Lidar-Assisted Control Summer Games 2025 and Update on LAC Open Source Tools.pdf”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.20625931\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"Shanghai Jiao Tong University\",\"family\":\"Guo\",\"given\":\"Feng\",\"name\":\"Guo, Feng\",\"orcid\":\"0000-0003-3275-6243\"},{\"affiliation\":\"sowento\",\"family\":\"van den Broek\",\"given\":\"Maarten\",\"name\":\"van den Broek, Maarten\",\"orcid\":\"0000-0001-7396-4001\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Weich\",\"given\":\"Simon\",\"name\":\"Weich, Simon\",\"orcid\":\"0009-0009-5300-6151\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Preuschoff\",\"given\":\"Julius\",\"name\":\"Preuschoff, Julius\",\"orcid\":\"0009-0006-8537-3931\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20625930\"}]"
     },
     {
       "key": "doi",
@@ -25,16 +37,12 @@
       "value": "doi"
     },
     {
-      "key": "iea_task",
-      "value": "[\"task-52\"]"
-    },
-    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -53,12 +61,12 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.20625931\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.20625931\"}]"
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
-      "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.20625930\"}]"
     },
     {
       "key": "published_date",
@@ -98,22 +106,18 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/20625931"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.20625930"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/20625931\",\"https://zenodo.org/doi/10.5281/zenodo.20625930\",\"https://zenodo.org/doi/10.5281/zenodo.20625931\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.20625930\",\"https://zenodo.org/records/20625931\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [
-    {
-      "name": "task-52"
-    }
-  ],
+  "groups": [],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-20625930",
   "notes": "Presentation at the IEA Wind Task 52 Working Group on Lidar-Assisted Control\n\nFollowing the success of the Lidar-Assisted-Control (LAC) Summer Games in 2024, the 2025 edition [1] builds on the lessons learned that were presented at the Wind Energy Science Conference in June 2025 [2]. This presentations summarizes the results and lessons learned from the Lidar-Assisted Control Summer Games 2025 as well as the updates on LAC Open Source Tools.\n\n[1] Schlipf, D., Guo, F., van den Broek, M., &amp; Weich, S. (2025). IEA Wind Task 52 LAC Summer Games 2025. Zenodo. https://doi.org/10.5281/zenodo.17541280.\n\n[2] Schlipf, D., Weich, S., Raach, S., &amp; Guo, F. (2025). Evaluation and Lessons Learned from the Lidar-Assisted Control Summer Games 2024. Zenodo. https://doi.org/10.5281/zenodo.16105260.",

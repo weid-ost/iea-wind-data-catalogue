@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Tilg\",\"given\":\"Anna-Maria\",\"name\":\"Tilg, Anna-Maria\",\"orcid\":\"0000-0003-1702-8002\"},{\"family\":\"Schicker\",\"given\":\"Irene\",\"name\":\"Schicker, Irene\",\"orcid\":\"0000-0001-6401-2412\"},{\"family\":\"Strauss\",\"given\":\"Lukas\",\"name\":\"Strauss, Lukas\"},{\"family\":\"Mader\",\"given\":\"Florian\",\"name\":\"Mader, Florian\"},{\"family\":\"Niederl\",\"given\":\"Alexander\",\"name\":\"Niederl, Alexander\"},{\"family\":\"Messner\",\"given\":\"Jakob\",\"name\":\"Messner, Jakob\"},{\"family\":\"Möhrlen\",\"given\":\"Corinna\",\"name\":\"Möhrlen, Corinna\",\"orcid\":\"0000-0002-8842-1533\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu25-15415\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/egusphere-egu25-15415\"}]"
     },
     {
       "key": "doi",
@@ -21,12 +33,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-51\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 51; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -38,7 +54,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://meetingorganizer.copernicus.org/EGU25/EGU25-15415.html\"}]"
     },
     {
       "key": "published_date",
@@ -85,7 +105,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-51"
+    }
+  ],
   "license_id": "notspecified",
   "name": "doi-10-5194-egusphere-egu25-15415",
   "notes": "<p>This work presents key findings from the first Austrian workshop of IEA Wind TCP Task 51 on \"Forecasting for the Weather-Driven Energy System\", which brought together 120 participants from over 50 organizations. Through structured stakeholder engagement, the workshop revealed critical priorities for advancing renewable energy forecasting in complex terrain.Results highlight the continued dominance of day-ahead forecasting (56% of respondents), while identifying growing needs in extreme weather prediction (85% concerned) and artificial intelligence integration (rated 4.35/5 in importance). On the other hand, a number of gaps were identified related to the awareness of extremes and uncertainty and the knowledge and implementation status of such forecast tools. The Alpine context presents unique challenges, where complex terrain and cross-border power flows create specific forecasting requirements. Based on stakeholder feedback, two follow-up workshops will be organised focusing on extreme events and integrated forecasting solutions.This study provides concrete guidance for developing next-generation forecasting systems and demonstrates the value of structured stakeholder engagement in shaping forecasting solutions for the energy transition.</p>",

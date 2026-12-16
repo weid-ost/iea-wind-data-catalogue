@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its 6 files, “T32GM2021.pdf” among them."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.5718668\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"University of Stuttgart\",\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Wuerth\",\"given\":\"Ines\",\"name\":\"Wuerth, Ines\",\"orcid\":\"0000-0002-1365-0243\"},{\"affiliation\":\"Flensburg University of Applied Sciences\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\",\"orcid\":\"0000-0002-0189-6422\"},{\"affiliation\":\"Fraunhofer IEE\",\"family\":\"Klaas-Witt\",\"given\":\"Tobias\",\"name\":\"Klaas-Witt, Tobias\"},{\"affiliation\":\"energiewerkstatt\",\"family\":\"Stoekl\",\"given\":\"Alexander\",\"name\":\"Stoekl, Alexander\"},{\"affiliation\":\"Nergica\",\"family\":\"Defossez\",\"given\":\"Marc\",\"name\":\"Defossez, Marc\"},{\"affiliation\":\"IAV GmbH Ingenieurgesellschaft Auto und Verkehr\",\"family\":\"Schild\",\"given\":\"Axel\",\"name\":\"Schild, Axel\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.5718667\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.5718667\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository IEA-Wind-Task-32/2021-General-Meeting-Minutes\",\"provenance\":\"api\",\"url\":\"https://github.com/IEA-Wind-Task-32/2021-General-Meeting-Minutes\"}]"
     },
     {
       "key": "container",
@@ -38,11 +50,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", community:ieawindtask32 and org:IEA-Wind-Task-32, which is an IEA Wind attribution."
+      "value": "In the Task 32 Zenodo community; its title names Task 32; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:31:55Z"
+      "value": "2026-09-08T15:28:06Z"
     },
     {
       "key": "license_mapped",
@@ -57,12 +69,12 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.5718668\",\"url\":\"https://zenodo.org/record/5718668\"}]"
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
-      "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/5718667\"}]"
     },
     {
       "key": "published_date",
@@ -74,7 +86,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.5718668\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.5718667\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.5718667\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.5718668\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -86,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "IEA-Wind-Task-32/2021-General-Meeting-Minutes"
+      "value": "10.5281/zenodo.5718667"
     },
     {
       "key": "source_key",
-      "value": "beaf5a3716fc814e8164d3766702bece1bbd41c3:1.0:35b7af17a367ed18~m2"
+      "value": "2021-12-02T16:58:09Z~m2"
     },
     {
       "key": "source_system",
-      "value": "github"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\",\"github\",\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://github.com/IEA-Wind-Task-32/2021-General-Meeting-Minutes"
+      "value": "https://zenodo.org/record/5718667"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/IEA-Wind-Task-32/2021-General-Meeting-Minutes\",\"https://zenodo.org/records/5718668\",\"https://zenodo.org/record/5718667\",\"https://zenodo.org/record/5718668\"]"
+      "value": "[\"https://zenodo.org/record/5718667\",\"https://zenodo.org/records/5718668\"]"
     },
     {
       "key": "withdrawn",
@@ -121,7 +133,7 @@
   "license_id": "cc-nc-nd",
   "name": "doi-10-5281-zenodo-5718667",
   "notes": "These are the minutes of the IEA Wind Task 32 General Meeting, held online on November 16-18, 2021. The meeting is documented in <em>T32GM2021.pdf </em>(download link). This repository includes the overall minutes as well as some material presented in the meeting: Tobias Klaas-Witt (Fraunhofer IEE) are in <em>T32GM2021-LoTarProjectOverview-KlaasWitt.pdf</em>. Alexander Stoekl (energiewerkstatt) are in <em>T32GM2021-MeasurementsInComplexTerrain-Stoekl.pdf</em> Marc Defossez (Nergica) are in <em>T32GM2021-WindLidarinColdClimates-Defossez.pdf</em> A poster about \"Mastering the challenges of industrial lidar assisted model predictive turbine control\" from Axel Schild (IAV GmbH Ingenieurgesellschaft Auto und Verkehr). This presentation is in <em>T32GM2021-PosterMCPforLAC-Schild.pdf</em> Some material presented in the meeting is stored elsewhere: Information about the ITN LIKE Early Stage Researchers can be found at DOI: 10.5281/zenodo.5726899. A poster about \"The Business Case for wind resource assessment using scanning Lidar\" from Pedro Santos (Fraunhofer IWES) is at DOI: 10.5281/zenodo.5722362, Information about the new Task 32 round-robin on turbulence from forward-looking wind lidar can be found at DOI: 10.5281/zenodo.5713972. Information about the future direction of Task 32 can found at DOI: 10.5281/zenodo.5163487. Please note that each document or presentation may have its own license. If in doubt about reusing or citing any of the material presented here, please contact the authors.",
-  "owner_org": "iea-wind",
+  "owner_org": "zenodo-community",
   "private": false,
   "resources": [
     {
@@ -157,12 +169,6 @@
   ],
   "state": "active",
   "tags": [
-    {
-      "name": "lidar"
-    },
-    {
-      "name": "wind"
-    },
     {
       "name": "wind-energy"
     },

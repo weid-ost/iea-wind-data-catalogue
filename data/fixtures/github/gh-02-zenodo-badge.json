@@ -1,19 +1,18 @@
 {
   "fixture_id": "gh-02-zenodo-badge",
   "fixture_kind": "source_namespace",
-  "case": "README Zenodo badge: the free join key between the code and the archived release",
-  "note": "Captured live 2026-08-31. The badge carries the VERSION doi 10.5281/zenodo.15191297; DataCite declares it IsVersionOf 10.5281/zenodo.15191296, so the CONCEPT doi becomes the identity and the version doi is kept as a HasVersion related identifier. That is what makes the record dedup against the Zenodo one.",
+  "case": "README Zenodo badge: the repository's record cites the deposit the badge names, and the deposit is a record of its own (#53)",
+  "note": "Captured live 2026-08-31. The badge carries the VERSION doi 10.5281/zenodo.15191297; DataCite declares it IsVersionOf 10.5281/zenodo.15191296, so the record cites the CONCEPT doi. The repository keeps its own identity (github|IEAWindSystems/windIO): a repository and a deposited snapshot are two artifacts. The describe step has DataCite and Zenodo describe the deposit under its own DOI.",
   "raw": "raw/gh-02-zenodo-badge.json",
-  "identity_key": "10.5281/zenodo.15191296",
-  "expected_slug": "doi-10-5281-zenodo-15191296",
+  "identity_key": "github|IEAWindSystems/windIO",
+  "expected_slug": "github-ieawindsystems-windio",
   "source_system": "github",
   "source_id": "IEAWindSystems/windIO",
-  "source_key": "4a61df862d56a12b328e76be1261eaa5d622eb84:2.1.1:0de205c28644697a~m2",
+  "source_key": "2.1.1:0df51146cf8562b57388c9a38ebf86396600aee5:65371336f7b9ae88~m5",
   "expected_included": true,
   "source": {
     "title": "IEAWindSystems/windIO",
     "notes": "windIO is a data format for inputs and outputs to wind energy system computational models.",
-    "doi": "10.5281/zenodo.15191296",
     "url": "https://github.com/IEAWindSystems/windIO",
     "source_urls": [
       "https://github.com/IEAWindSystems/windIO"
@@ -25,7 +24,6 @@
     "license_raw": "Apache-2.0",
     "license_id": "apache",
     "resource_kind": "software",
-    "access_status": "open",
     "keywords": [],
     "resources": [
       {
@@ -41,21 +39,19 @@
     ],
     "related_identifiers": [
       {
-        "relation": "HasVersion",
-        "identifier": "10.5281/zenodo.15191297",
+        "relation": "Cites",
+        "identifier": "10.5281/zenodo.15191296",
         "identifier_type": "DOI"
       }
     ],
-    "iea_task": [
-      "task-37"
-    ],
+    "iea_task": [],
     "withdrawn": false,
     "extra": {
       "github_repo_id": 263153228,
       "github_full_name": "IEAWindSystems/windIO",
       "github_owner": "IEAWindSystems",
       "github_default_branch": "main",
-      "github_head_sha": "4a61df862d56a12b328e76be1261eaa5d622eb84",
+      "github_readme_sha": "0df51146cf8562b57388c9a38ebf86396600aee5",
       "github_archived": false,
       "github_fork": false,
       "github_size_kb": 5615,
@@ -64,12 +60,6 @@
     }
   },
   "provenance": {
-    "doi": {
-      "extraction_method": "pattern"
-    },
-    "iea_task": {
-      "extraction_method": "pattern"
-    },
     "license_id": {
       "extraction_method": "pattern"
     },
@@ -78,6 +68,9 @@
     },
     "published_date": {
       "extraction_method": "api"
+    },
+    "related_identifiers": {
+      "extraction_method": "pattern"
     },
     "resource_kind": {
       "extraction_method": "pattern"

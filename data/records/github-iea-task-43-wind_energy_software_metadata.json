@@ -1,8 +1,16 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as BSD 3-Clause License, which is an open licence, so anyone may read the work."
+    },
+    {
       "key": "access_status",
       "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:31:44Z\",\"label\":\"In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation)\",\"provenance\":\"api\",\"route\":\"org:IEA-Task-43\",\"system\":\"github\",\"task\":\"task-43\",\"url\":\"https://github.com/iea-wind-digitalisation\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://github.com/IEA-Task-43/wind_energy_software_metadata\"}]"
     },
     {
       "key": "first_seen",
@@ -26,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through org:IEA-Task-43, which is an IEA Wind attribution."
+      "value": "In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation); its title names Task 43."
     },
     {
       "key": "last_seen",
@@ -46,7 +54,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"github-owner\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/IEA-Task-43/wind_energy_software_metadata\"}]"
     },
     {
       "key": "published_date",

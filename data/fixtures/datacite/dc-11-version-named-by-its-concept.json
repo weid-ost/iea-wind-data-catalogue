@@ -1,0 +1,128 @@
+{
+  "fixture_id": "dc-11-version-named-by-its-concept",
+  "fixture_kind": "source_namespace",
+  "case": "Another repository's version pair, named only by the concept's own record: 4TU.ResearchData's dataset states IsVersionOf its own .v1, and the .v1 states nothing. The concept is the record, and the .v1 is its alias",
+  "provenance_note": "Captured verbatim from https://api.datacite.org/dois/10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1 on 2026-12-15: the response's data member, which is what the adapter keeps. The .v1's record, raw/dc-11-version-named-by-its-concept-v1.json, was captured the same way from https://api.datacite.org/dois/10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1.v1 and is what the version_raw key names.",
+  "note": "#63. 4TU.ResearchData mints a DOI for the dataset, which resolves to its latest version (https://data.4tu.nl/datasets/<uuid>), and one per version, <dataset DOI>.v1 (https://data.4tu.nl/datasets/<uuid>/1). Its DataCite record of the dataset states the relation backwards, IsVersionOf the .v1, and the .v1's own record states no version relation at all. On the trunk of 15 December 2026 the two were two listed records, and dedupe's version-pair merge, which took an IsVersionOf target to be the concept, proposed merging the dataset into its own .v1. The version suffix says which is which once a registry has related the two: the dataset is keyed on its own DOI with the .v1 as its alias, and a .v1 listed beside it (or held in the catalogue) is folded into it by harvest(), whatever order the pages list them in.",
+  "raw": "raw/dc-11-version-named-by-its-concept.json",
+  "version_raw": "raw/dc-11-version-named-by-its-concept-v1.json",
+  "identity_key": "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1",
+  "source_system": "datacite",
+  "source_id": "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1",
+  "source_key": "2026-09-30T14:00:56Z~m3",
+  "expected_slug": "doi-10-4121-eb05e4b2-989c-4508-b912-8145fd40b5b1",
+  "findable": true,
+  "version": "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1.v1",
+  "source": {
+    "title": "Data and code underlying the article: Dynamics of floating-wind-turbine wakes in a wind tunnel setup",
+    "notes": "This dataset contains the simulation data, the post-processed results and the code underlying the paper \"Dynamics of floating-wind-turbine wakes in a wind tunnel setup\" (Amaral et al., Wind Energy Science, 11, 3401-3426, 2026) and Chapter 7 of the author's PhD thesis at Delft University of Technology. The study investigates how imposed platform motion shapes the wake of a floating wind turbine, using large-eddy simulations with the YALES2 solver coupled to an actuator-line model to reproduce the 1:75-scale DTU 10 MW rotor in the Politecnico di Milano wind tunnel, as tested in the UNAFLOW and IEA Wind Task 30 OC6 Phase III campaigns. Eleven load cases were simulated: a fixed-bottom reference case and two cases per degree of freedom (surge, sway, pitch, roll and yaw), one with a low Strouhal number and a high normalized amplitude, and one with a high Strouhal number and a low normalized amplitude. The dataset is organized as five sub-datasets, each in its own top-level folder: (1) WIND_TUNNEL_SIMULATIONS, the post-processed wake and rotor data with the YALES2 input files and job scripts; (2) POST_PROCESSING_WORKFLOW, the Python and Bash scripts used for post-processing and preparing the post-processing workflows; (3) PLOT, the scripts that turn the post-processed data into the figures of the wake analysis; (4) U_STD_THRESHOLD_DATA, flow-field snapshots on two slices of the domain with the vortex trail extraction and analysis scripts; and (5) Q_CRITERION_DATA, the Q-criterion iso-surfaces and the script that renders them. The raw probe outputs of the solver were too large to publish and are not included. Each folder carries its own README.txt with the full description of its content, the numerical and post-processing settings, the file formats and naming conventions, and the software requirements and script adaptations needed for reuse.",
+    "doi": "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1",
+    "url": "https://data.4tu.nl/datasets/eb05e4b2-989c-4508-b912-8145fd40b5b1",
+    "source_urls": [
+      "https://data.4tu.nl/datasets/eb05e4b2-989c-4508-b912-8145fd40b5b1"
+    ],
+    "authors": [
+      {
+        "name": "Ricardo Amaral",
+        "given": "Ricardo",
+        "family": "Amaral"
+      }
+    ],
+    "publisher": "4TU.ResearchData",
+    "published_date": "2026-09-30",
+    "version": "1",
+    "license_raw": "cc-by-4.0",
+    "license_id": "cc-by",
+    "resource_kind": "dataset",
+    "keywords": [
+      "Mechanical Engineering",
+      "Aerospace Engineering",
+      "Engineering",
+      "Floating Offshore Wind Turbine",
+      "Wake Dynamics",
+      "Large-Eddy Simulation",
+      "Actuator-Line Model",
+      "Wind Tunnel Simulations"
+    ],
+    "resources": [],
+    "related_identifiers": [
+      {
+        "identifier": "10.5194/wes-11-3401-2026",
+        "identifier_type": "DOI",
+        "relation": "IsSupplementTo"
+      },
+      {
+        "identifier": "https://www.coria-cfd.fr/index.php/Main_Page",
+        "identifier_type": "URL",
+        "relation": "References"
+      },
+      {
+        "identifier": "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1.v1",
+        "identifier_type": "DOI",
+        "relation": "IsVersionOf"
+      }
+    ],
+    "alias_dois": [
+      "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1.v1"
+    ],
+    "iea_task": [],
+    "withdrawn": false,
+    "extra": {
+      "datacite_state": "findable",
+      "datacite_client_id": "delft.data4tu",
+      "datacite_schema_version": "http://datacite.org/schema/kernel-4",
+      "datacite_types": {
+        "ris": "DATA",
+        "bibtex": "misc",
+        "citeproc": "dataset",
+        "schemaOrg": "Dataset",
+        "resourceType": "Dataset",
+        "resourceTypeGeneral": "Dataset"
+      },
+      "rights_list": [
+        {
+          "rights": "Creative Commons Attribution 4.0 International",
+          "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "schemeUri": "https://spdx.org/licenses/",
+          "rightsIdentifier": "cc-by-4.0",
+          "rightsIdentifierScheme": "SPDX"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "title": {
+      "extraction_method": "api"
+    },
+    "notes": {
+      "extraction_method": "api"
+    },
+    "doi": {
+      "extraction_method": "api"
+    },
+    "authors": {
+      "extraction_method": "api"
+    },
+    "publisher": {
+      "extraction_method": "api"
+    },
+    "published_date": {
+      "extraction_method": "api"
+    },
+    "version": {
+      "extraction_method": "api"
+    },
+    "keywords": {
+      "extraction_method": "api"
+    },
+    "related_identifiers": {
+      "extraction_method": "api"
+    },
+    "license_id": {
+      "extraction_method": "pattern"
+    },
+    "resource_kind": {
+      "extraction_method": "api"
+    }
+  }
+}

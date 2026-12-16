@@ -17,107 +17,20 @@
     "title"
   ],
   "expected_confidence_ceiling": 0.5,
-  "record": {
-    "extras": [
-      {
-        "key": "access_status",
-        "value": "open"
-      },
-      {
-        "key": "first_seen",
-        "value": "2026-08-24T04:00:00Z"
-      },
-      {
-        "key": "identity_key",
-        "value": "ieawind|task54/example-low-confidence-page"
-      },
-      {
-        "key": "identity_kind",
-        "value": "source"
-      },
-      {
-        "key": "iea_task",
-        "value": "[\"task-54\"]"
-      },
-      {
-        "key": "inclusion_basis",
-        "value": "direct"
-      },
-      {
-        "key": "inclusion_evidence",
-        "value": "Found through task-page:task-43, which is an IEA Wind attribution."
-      },
-      {
-        "key": "last_seen",
-        "value": "2026-08-24T04:00:00Z"
-      },
-      {
-        "key": "lifecycle_state",
-        "value": "active"
-      },
-      {
-        "key": "provenance",
-        "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"confidence\":0.38,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"resource_type\":{\"confidence\":0.38,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"title\":{\"confidence\":0.42,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"}}"
-      },
-      {
-        "key": "resource_kind",
-        "value": "report"
-      },
-      {
-        "key": "resource_type",
-        "value": "report"
-      },
-      {
-        "key": "source_id",
-        "value": "task54/example-low-confidence-page"
-      },
-      {
-        "key": "source_key",
-        "value": "b7c1d9e2f3a40516"
-      },
-      {
-        "key": "source_system",
-        "value": "ieawind"
-      },
-      {
-        "key": "source_systems",
-        "value": "[\"ieawind\"]"
-      },
-      {
-        "key": "source_url",
-        "value": "https://iea-wind.org/task54/example-low-confidence-page/"
-      },
-      {
-        "key": "source_urls",
-        "value": "[\"https://iea-wind.org/task54/example-low-confidence-page/\"]"
-      },
-      {
-        "key": "withdrawn",
-        "value": "false"
-      }
-    ],
-    "groups": [
-      {
-        "name": "task-54"
-      }
-    ],
-    "license_id": "notspecified",
-    "name": "ieawind-task54-example-low-confidence-page",
-    "notes": "",
-    "owner_org": "unattributed",
-    "private": false,
-    "resources": [],
-    "state": "active",
-    "tags": [],
-    "title": "Recommended practices for floating lidar acceptance testing",
-    "url": "https://iea-wind.org/task54/example-low-confidence-page/"
-  },
   "expected_records": {
     "ieawind-task54-example-low-confidence-page": {
       "extras": [
         {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
           "key": "access_status",
-          "value": "open"
+          "value": "unknown"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-24T04:00:00Z\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/\"},{\"basis\":\"direct\",\"label\":\"On the Task 54 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-54\",\"url\":\"https://iea-wind.org/task54/\"}]"
         },
         {
           "key": "first_seen",
@@ -133,7 +46,7 @@
         },
         {
           "key": "iea_task",
-          "value": "[\"task-54\"]"
+          "value": "[\"task-43\",\"task-54\"]"
         },
         {
           "key": "inclusion_basis",
@@ -141,7 +54,7 @@
         },
         {
           "key": "inclusion_evidence",
-          "value": "Found through task-page:task-43, which is an IEA Wind attribution."
+          "value": "On the Task 43 page at iea-wind.org; on the Task 54 page at iea-wind.org."
         },
         {
           "key": "last_seen",
@@ -153,7 +66,11 @@
         },
         {
           "key": "provenance",
-          "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"confidence\":0.38,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"resource_type\":{\"confidence\":0.38,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"title\":{\"confidence\":0.42,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"}}"
+          "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"resource_kind\":{\"confidence\":0.38,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"resource_type\":{\"confidence\":0.38,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"confidence\":0.42,\"extraction_method\":\"llm\",\"model\":\"openai/gpt-4o-mini\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"iea-wind\",\"label\":\"IEA Wind\",\"url\":\"https://iea-wind.org/task54/example-low-confidence-page/\"}]"
         },
         {
           "key": "resource_kind",
@@ -193,6 +110,9 @@
         }
       ],
       "groups": [
+        {
+          "name": "task-43"
+        },
         {
           "name": "task-54"
         }

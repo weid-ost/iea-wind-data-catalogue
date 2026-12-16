@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “Reference_Array_Deep_Semi-main.zip”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.20218023\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Lozon\",\"given\":\"Ericka\",\"name\":\"Lozon, Ericka\",\"orcid\":\"0000-0003-0971-2613\"},{\"affiliation\":\"Norwegian University of Science and Technology\",\"family\":\"Ramachandran Nair Rajasree\",\"given\":\"Vishnu\",\"name\":\"Ramachandran Nair Rajasree, Vishnu\",\"orcid\":\"0009-0002-1867-1745\"},{\"family\":\"Mulas Hernando\",\"given\":\"Daniel\",\"name\":\"Mulas Hernando, Daniel\",\"orcid\":\"0009-0004-4512-0759\"},{\"family\":\"Lee\",\"given\":\"Junho\",\"name\":\"Lee, Junho\",\"orcid\":\"0000-0001-9644-3292\"},{\"family\":\"Castagné\",\"given\":\"Michel\",\"name\":\"Castagné, Michel\"},{\"family\":\"Nassor\",\"given\":\"Alice\",\"name\":\"Nassor, Alice\"},{\"family\":\"Poirette\",\"given\":\"Yann\",\"name\":\"Poirette, Yann\"},{\"family\":\"Alkarem\",\"given\":\"Yuksel Rudy\",\"name\":\"Alkarem, Yuksel Rudy\"},{\"family\":\"Biglu\",\"given\":\"Michael\",\"name\":\"Biglu, Michael\",\"orcid\":\"0009-0009-0012-3952\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Sirkis\",\"given\":\"Leah Hope\",\"name\":\"Sirkis, Leah Hope\",\"orcid\":\"0009-0002-0106-747X\"},{\"family\":\"Hall\",\"given\":\"Matthew\",\"name\":\"Hall, Matthew\",\"orcid\":\"0000-0002-0398-8320\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its publisher names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20218022\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20218022\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its publisher names Task 49; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -53,12 +65,12 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.20218023\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.20218023\"}]"
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
-      "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.20218022\"}]"
     },
     {
       "key": "published_date",
@@ -98,11 +110,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/20218023"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.20218022"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/20218023\",\"https://zenodo.org/doi/10.5281/zenodo.20218022\",\"https://zenodo.org/doi/10.5281/zenodo.20218023\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.20218022\",\"https://zenodo.org/records/20218023\"]"
     },
     {
       "key": "withdrawn",

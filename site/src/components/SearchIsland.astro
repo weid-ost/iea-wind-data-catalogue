@@ -1,6 +1,6 @@
 ---
 /**
- * The catalogue's search-and-filter island (ADR-0023, ADR-0036).
+ * The catalogue's search-and-filter island (ADR-0036).
  *
  * The whole record set is server-rendered here as real `RecordCard`s, each in a
  * `<li>` carrying the facet values as `data-*` attributes. That means the zero-JS
@@ -8,12 +8,16 @@
  * is a progressive enhancement layered on top, not a prerequisite for reading.
  *
  * The island reads the shared filter vocabulary from the query string
- * (`task`, `kind`, `type`, `year`, `licence`, `source`, `institution`,
- * `availability`, `q`, `page`), applies it over the embedded set, updates the list, the live
+ * (`task`, `kind`, `type`, `year`, `licence`, `host`, `institution`,
+ * `availability`, `q`, `page`, and any facet a page adds: the Not included
+ * page's `reason` and `route`), applies it over the embedded set, updates the list, the live
  * count and the facet counts in place, and rewrites the URL so a filtered view
  * is shareable. It needs no index and no network, so it works identically under
- * `astro dev` (where Pagefind does not exist) and in the built site — which is
- * why there is no `pagefind.js` import here to 404.
+ * `astro dev` and in the built site.
+ *
+ * `kind` and `type` are one filter, the grouped Type facet (#57): a record
+ * matches when its kind or its type is checked. A kind whose types are all
+ * checked is written to the URL as `kind=` alone.
  *
  * Filters are real checkboxes rendered server-side (design §6: "never clickable
  * `<div>`s"); the count and the zero-results state announce through one polite
@@ -25,9 +29,10 @@ import TextInput from './TextInput.astro';
 import Button from './Button.astro';
 import RecordCard from './RecordCard.astro';
 import {
+  aliasDoisOf,
   extra,
   tasksOf,
-  sourceSystemsOf,
+  publishedAtOf,
   yearOf,
   plainText,
   authorsOf,
@@ -43,8 +48,17 @@ interface Props {
   initial: CkanPackage[];
   total?: number;
   pageSize?: number;
+  /** The values of a page's own facets, by facet name, space-separated. */
+  fields?: (pkg: CkanPackage) => Record<string, string>;
+  /** Rendered inside each record's card, given `pkg`. */
+  note?: any;
 }
-const { facets, initial, pageSize = 20 } = Astro.props;
+const { facets, initial, pageSize = 20, fields, note: Note } = Astro.props;
+// The facets the island filters on, and those a record can hold several of.
+const facetNames = facets.flatMap((facet) => [facet.groupName, facet.name]).filter(Boolean).join(' ');
+const multiNames = facets.filter((facet) => facet.multi).map((facet) => facet.name).join(' ');
+const dataOf = (pkg: CkanPackage) =>
+  Object.fromEntries(Object.entries(fields?.(pkg) ?? {}).map(([name, value]) => [`data-${name}`, value]));
 
 const searchText = (pkg: CkanPackage): string =>
   [
@@ -54,6 +68,8 @@ const searchText = (pkg: CkanPackage): string =>
       .join(' '),
     tasksOf(pkg).join(' '),
     extra(pkg, 'doi') ?? '',
+    // A version DOI someone cited finds the record it is a version of (#52).
+    aliasDoisOf(pkg).join(' '),
     plainText(pkg.notes).slice(0, 600),
   ]
     .join(' ')
@@ -66,7 +82,7 @@ const rows = initial.map((pkg) => ({
   type: resourceTypeOf(pkg) ?? '',
   year: yearOf(pkg),
   licence: pkg.license_id ?? '',
-  source: sourceSystemsOf(pkg).join(' '),
+  host: publishedAtOf(pkg).map((h) => h.host).join(' '),
   institution: pkg.owner_org ?? '',
   availability: availabilityOf(pkg),
   text: searchText(pkg),
@@ -74,7 +90,7 @@ const rows = initial.map((pkg) => ({
 const shown = rows.length;
 ---
 
-<search-island class="search" data-page-size={pageSize}>
+<search-island class="search" data-page-size={pageSize} data-facets={facetNames} data-multi={multiNames}>
   <form class="search__form" role="search" action="?" method="get">
     <div class="search__query">
       <TextInput
@@ -91,9 +107,8 @@ const shown = rows.length;
 
     <noscript>
       <p class="secondary search__noscript">
-        Filtering and pagination need JavaScript. The full catalogue —
-        all {shown} record{shown === 1 ? '' : 's'}, most recently published first — is
-        listed below without it.
+        Filtering and pagination need JavaScript; every record is listed below
+        without it.
       </p>
     </noscript>
 
@@ -104,7 +119,7 @@ const shown = rows.length;
           <Button variant="link" type="reset" data-search-clear>Clear all</Button>
         </div>
         {facets.map((facet) => (
-          <FacetGroup name={facet.name} legend={facet.legend} values={facet.values} />
+          <FacetGroup name={facet.name} legend={facet.legend} values={facet.values} groupName={facet.groupName} />
         ))}
       </div>
 
@@ -121,12 +136,19 @@ const shown = rows.length;
               data-type={row.type}
               data-year={row.year}
               data-licence={row.licence}
-              data-source={row.source}
+              data-host={row.host}
               data-institution={row.institution}
               data-availability={row.availability}
               data-text={row.text}
+              {...dataOf(row.pkg)}
             >
-              <RecordCard pkg={row.pkg} />
+              {Note ? (
+                <RecordCard pkg={row.pkg}>
+                  <Note pkg={row.pkg} />
+                </RecordCard>
+              ) : (
+                <RecordCard pkg={row.pkg} />
+              )}
             </li>
           ))}
         </ul>
@@ -136,8 +158,8 @@ const shown = rows.length;
           <div class="search__empty-card">
             <p><strong>No results.</strong></p>
             <p class="secondary">
-              Try fewer filters, or a broader term. The catalogue only holds what
-              its sources publish, so an absent record usually means nobody has
+              Try fewer filters, or a broader term. The catalogue holds only what
+              has been published, so an absent record usually means nobody has
               deposited it yet.
             </p>
           </div>
@@ -150,9 +172,9 @@ const shown = rows.length;
 </search-island>
 
 <script>
-  // Vanilla custom element (design §3.7). No Pagefind, no network: the record
-  // set is embedded in the page, so filtering works under `astro dev` exactly as
-  // it does in the built site, and there is no missing index to 404 on.
+  // Vanilla custom element (design §3.7). No index, no network: the record set
+  // is embedded in the page, so filtering works under `astro dev` exactly as it
+  // does in the built site.
   class SearchIsland extends HTMLElement {
     connectedCallback() {
       const root = this;
@@ -166,10 +188,17 @@ const shown = rows.length;
       const clear = root.querySelector('[data-search-clear]');
       if (!form || !input || !list || !count || !pager) return;
 
-      const items = Array.from(list.querySelectorAll('li'));
+      // The results only: a card may hold a list of its own (its routes).
+      const items = Array.from(list.querySelectorAll(':scope > li'));
       const pageSize = Math.max(1, parseInt(root.dataset.pageSize || '20', 10) || 20);
-      const FACETS = ['task', 'kind', 'type', 'year', 'licence', 'source', 'institution', 'availability'];
-      const MULTI = new Set(['task', 'source']);
+      const FACETS = (root.dataset.facets || '').split(' ').filter(Boolean);
+      const MULTI = new Set((root.dataset.multi || '').split(' ').filter(Boolean));
+      // Parameters that filter as one: the Type facet's kinds and their types.
+      const groupOf = (facet) => (facet === 'kind' || facet === 'type' ? ['kind', 'type'] : [facet]);
+      const GROUPS = [...new Set(FACETS.map((facet) => groupOf(facet).join(' ')))].map((g) => g.split(' '));
+      const parentOf = new Map(
+        Array.from(root.querySelectorAll('[data-facet-parent]')).map((box) => [box.value, box.dataset.facetParent])
+      );
 
       const valuesOf = (li, facet) => {
         const raw = (li.dataset[facet] || '').trim();
@@ -178,12 +207,11 @@ const shown = rows.length;
       };
 
       const matches = (li, sel, tokens, except) => {
-        for (const facet of FACETS) {
-          if (facet === except) continue;
-          const chosen = sel[facet];
-          if (!chosen || chosen.length === 0) continue;
-          const has = valuesOf(li, facet);
-          if (!chosen.some((value) => has.includes(value))) return false;
+        for (const group of GROUPS) {
+          if (except && group.includes(except)) continue;
+          if (!group.some((facet) => sel[facet]?.length)) continue;
+          const hit = group.some((facet) => (sel[facet] || []).some((value) => valuesOf(li, facet).includes(value)));
+          if (!hit) return false;
         }
         if (tokens.length) {
           const text = li.dataset.text || '';
@@ -206,14 +234,19 @@ const shown = rows.length;
 
       const writeUrl = (sel, q) => {
         const params = new URLSearchParams();
-        for (const facet of FACETS) for (const value of sel[facet] || []) params.append(facet, value);
+        for (const facet of FACETS)
+          for (const value of sel[facet] || []) {
+            // A type whose whole kind is checked is said by the kind.
+            if (facet === 'type' && (sel.kind || []).includes(parentOf.get(value))) continue;
+            params.append(facet, value);
+          }
         if (q) params.set('q', q);
         if (page > 1) params.set('page', String(page));
         // `?theme=` is the a11y gate's and it is not ours to drop.
         const theme = new URLSearchParams(window.location.search).get('theme');
         if (theme) params.set('theme', theme);
         const query = params.toString();
-        window.history.replaceState({}, '', query ? `?${query}` : window.location.pathname);
+        window.history.replaceState({}, '', `${query ? `?${query}` : window.location.pathname}${window.location.hash}`);
       };
 
       const updateCounts = (sel, tokens) => {
@@ -330,9 +363,13 @@ const shown = rows.length;
         if (li) li.hidden = false;
       };
       for (const box of root.querySelectorAll('.facet__input')) {
-        if (params.getAll(box.name).includes(box.value)) {
+        // A kind listing no types stands for its one type (`data-facet-alias`).
+        const alias = box.dataset.facetAlias;
+        if (params.getAll(box.name).includes(box.value) || (alias && params.getAll('type').includes(alias))) {
           box.checked = true;
           reveal(box);
+          // Lets an upgraded FacetGroup check a kind's types, or mark the kind.
+          box.dispatchEvent(new Event('change', { bubbles: true }));
         }
       }
       const p0 = parseInt(params.get('page') || '1', 10);
@@ -347,14 +384,19 @@ const shown = rows.length;
         window.clearTimeout(timer);
         timer = window.setTimeout(() => apply(), 200);
       });
-      for (const box of root.querySelectorAll('.facet__input')) {
-        box.addEventListener('change', () => apply());
-      }
+      // On the island, not on each box: a FacetGroup inside it settles a kind
+      // and its types first.
+      root.addEventListener('change', (event) => {
+        if (event.target.matches?.('.facet__input')) apply();
+      });
       if (clear) {
         clear.addEventListener('click', () => {
           window.setTimeout(() => {
             input.value = '';
-            for (const box of root.querySelectorAll('.facet__input')) box.checked = false;
+            for (const box of root.querySelectorAll('.facet__input')) {
+              box.checked = false;
+              box.indeterminate = false;
+            }
             apply();
           }, 0);
         });
@@ -388,7 +430,7 @@ const shown = rows.length;
         event.preventDefault();
         box.checked = true; // additive — every other active filter is kept
         reveal(box); // it may sit outside a collapsed facet's top values
-        apply();
+        box.dispatchEvent(new Event('change', { bubbles: true }));
       });
 
       // Initial paint: honour the URL's page without resetting it to 1.
@@ -472,8 +514,11 @@ const shown = rows.length;
     font-size: var(--font-size-small);
   }
 
+  /* One column no wider than the list: a card's longest unbreakable line
+     wraps inside it rather than widening the page (WCAG 1.4.10). */
   .search__list {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
     margin: 0;
     padding: 0;

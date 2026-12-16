@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Deutsches Zentrum fur Luft- und Raumfahrt DLR\",\"family\":\"Suryadi\",\"given\":\"Alexandre\",\"name\":\"Suryadi, Alexandre\"},{\"affiliation\":\"Deutsches Zentrum fur Luft- und Raumfahrt DLR\",\"family\":\"Herr\",\"given\":\"Michaela\",\"name\":\"Herr, Michaela\"},{\"affiliation\":\"Danmarks Tekniske Universitet\",\"family\":\"Fischer\",\"given\":\"Andreas\",\"name\":\"Fischer, Andreas\"},{\"affiliation\":\"Danmarks Tekniske Universitet\",\"family\":\"Lylloff\",\"given\":\"Oliver\",\"name\":\"Lylloff, Oliver\"},{\"affiliation\":\"Virginia Polytechnic Institute and State University\",\"family\":\"Intaratep\",\"given\":\"Nanyaporn\",\"name\":\"Intaratep, Nanyaporn\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 39\",\"provenance\":\"pattern\",\"task\":\"task-39\",\"url\":\"https://api.crossref.org/works/10.2514/6.2026-3326\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2514/6.2026-3326\"}]"
     },
     {
       "key": "container",
@@ -34,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 39; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -46,7 +58,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"aiaa\",\"label\":\"AIAA\",\"url\":\"https://arc.aiaa.org/doi/10.2514/6.2026-3326\"}]"
     },
     {
       "key": "published_date",

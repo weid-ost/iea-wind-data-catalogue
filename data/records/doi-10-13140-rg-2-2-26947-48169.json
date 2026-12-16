@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Bangalore\",\"given\":\"Pramod\",\"name\":\"Bangalore, Pramod\"},{\"family\":\"Boussion\",\"given\":\"Cyril\",\"name\":\"Boussion, Cyril\"},{\"family\":\"Faulstich\",\"given\":\"Stefan\",\"name\":\"Faulstich, Stefan\"},{\"family\":\"Hahn\",\"given\":\"Berthold\",\"name\":\"Hahn, Berthold\"},{\"family\":\"Harrison\",\"given\":\"Keith\",\"name\":\"Harrison, Keith\"},{\"family\":\"Miguelañez-Martin\",\"given\":\"Emilio\",\"name\":\"Miguelañez-Martin, Emilio\"},{\"family\":\"O'Connor\",\"given\":\"Frank\",\"name\":\"O'Connor, Frank\"},{\"family\":\"Pettersson\",\"given\":\"Lasse\",\"name\":\"Pettersson, Lasse\"},{\"name\":\"Conaill Soraghan\"},{\"name\":\"Clym Stock-Williams\"},{\"family\":\"Sørensen\",\"given\":\"John Dalsgaard\",\"name\":\"Sørensen, John Dalsgaard\"},{\"family\":\"Van Bussel\",\"given\":\"Gerard\",\"name\":\"Van Bussel, Gerard\"},{\"family\":\"Vatn\",\"given\":\"Jørn\",\"name\":\"Vatn, Jørn\"},{\"family\":\"Welte\",\"given\":\"Thomas\",\"name\":\"Welte, Thomas\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:57Z\",\"label\":\"Its DataCite record mentions “IEA Wind TCP”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind TCP\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.13140/rg.2.2.26947.48169\"}]"
     },
     {
       "key": "doi",
@@ -26,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind TCP\", which is an IEA Wind attribution."
+      "value": "Its DataCite record mentions “IEA Wind TCP”."
     },
     {
       "key": "last_seen",
@@ -38,7 +50,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"researchgate\",\"label\":\"ResearchGate\",\"url\":\"https://www.researchgate.net/doi/10.13140/RG.2.2.26947.48169\"}]"
     },
     {
       "key": "published_date",

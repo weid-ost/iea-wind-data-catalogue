@@ -3,74 +3,153 @@
  * Metadata as a `<dl>` — the semantically correct structure for label/value
  * pairs, and the one screen readers navigate well (design §6).
  *
- * Each row optionally carries its provenance badge and any curator note
- * attached to that field. The upstream value is always rendered verbatim, with
- * the note *beside* it: both truths on the page (ADR-0038, fixture x-10).
+ * On a record page each value cites its notes ("[1, 3]") and carries its
+ * integrity mark at the right of its row: the same shape and colour as the
+ * notes' key. The upstream value is always rendered verbatim; a curator's note
+ * on it is one of its notes (ADR-0038, fixture x-10).
+ *
+ * A row may hold several values — a record's version DOIs (#52), or the records
+ * merged into it. They stand one per line, so tabular figures line them up
+ * under the value above; past `FOLD_AFTER` they fold behind "Show all N", in a
+ * native disclosure that needs no script and opens for find-in-page.
  */
-import ProvenanceBadge from './ProvenanceBadge.astro';
-import Panel from './Panel.astro';
-import type { CuratorNote, Provenance } from '../lib/record';
+import Badge from './Badge.astro';
+import IntegrityMark from './IntegrityMark.astro';
+import NoteRefs from './NoteRefs.astro';
+import type { Mark, Ref } from '../lib/footnotes';
+import type { Tip } from '../lib/tooltips';
 import { safeHref, safeHtml } from '../safety.mjs';
 
+/** One of several values; with an `href`, a link to that record's page here,
+ *  or, `external`, to the place that states it. */
+export interface Item {
+  value: string;
+  href?: string;
+  external?: boolean;
+  /** A badge after the value: a defined term that qualifies it ("Retired search"). */
+  tag?: Tag;
+  /** Plain text after the value: when a route first found the record. */
+  detail?: string;
+  /** The notes this one value cites: a Task's, say, each with its own evidence. */
+  refs?: Ref[];
+}
+
+/** A defined term beside a value, as a `Badge`; with an `href`, a filter link. */
+export interface Tag {
+  label: string;
+  tip?: Tip;
+  href?: string;
+}
+
 export interface Row {
-  /** The field name, used to look up provenance and curator notes. */
-  field?: string;
+  /** What the row holds, for a reader that looks it up: `data-row`. */
+  key?: string;
   label: string;
   value?: string;
   /** Rendered in the mono face — DOIs, identifiers, versions, source keys. */
   mono?: boolean;
+  /** Several values under one label, one per line. */
+  items?: (string | Item)[];
+  /** The value itself as a link — to another record's page in this catalogue. */
+  href?: string;
   html?: string;
   /** An outbound link shown beside the value — a ROR record, say. The href is
    *  scheme-checked here, so a caller cannot make an unlinkable one. */
   link?: { href: string; label: string };
-  /**
-   * `name:value` for Pagefind. Declared on the element that displays the value,
-   * which is the point of declaring facets in the template rather than in a
-   * config file (ADR-0023). Pagefind reads **one** filter per element, so this
-   * cannot be a comma-separated list.
-   */
-  filter?: string;
+  /** A badge after the value, as on an item. */
+  tag?: Tag;
+  /** One sentence under the value: a curator's reason, quoted (#39). Plain
+   *  text, never HTML. */
+  detail?: string;
+  /** The notes the value cites, after it or after its last item. */
+  refs?: Ref[];
+  /** The value's integrity, at the right of the row. */
+  mark?: Mark;
 }
 
 interface Props {
   rows: Row[];
-  provenance?: Record<string, Provenance>;
-  notes?: CuratorNote[];
+  /** The record whose notes the rows cite, and a note's words for its tooltip. */
+  uid?: string;
+  textOf?: (n: number) => string;
 }
-const { rows, provenance = {}, notes = [] } = Astro.props;
-const visible = rows.filter((row) => row.value || row.html);
+const { rows, uid = '', textOf = () => '' } = Astro.props;
+const visible = rows.filter((row) => row.value || row.html || row.items?.length);
+// Ten lines is as long as a list gets before it pushes the rows below it out of
+// view. No record the catalogue holds has more than four version DOIs, so every
+// real list stands in full; r-14's forty-eight fold.
+const FOLD_AFTER = 10;
+// The href is scheme-checked here, as a row's own is below.
+const itemOf = (item: string | Item): Item =>
+  typeof item === 'string'
+    ? { value: item }
+    : {
+        ...item,
+        href: item.href && safeHref(item.href, { allowRelative: !item.external }),
+      };
+const rel = (item: Item) => (item.external ? { rel: 'noopener external' } : {});
+const cites = (refs?: Ref[]) => Boolean(refs?.length);
 ---
 
 {visible.length > 0 && (
   <dl class="dl">
     {visible.map((row) => {
-      const fieldProvenance = row.field ? provenance[row.field] : undefined;
-      const fieldNotes = notes.filter((note) => note.field === row.field);
+      const items = (row.items ?? []).map(itemOf);
+      const list = (shown: Item[]) => (
+        <ul class="dl__items">
+          {shown.map((item, index) => (
+            <li class:list={[row.mono && 'meta']}>
+              {item.href ? <a href={item.href} {...rel(item)}>{item.value}{item.external && <span class="icon" aria-hidden="true" data-icon=" ↗"></span>}</a> : item.value}
+              {item.tag && <Badge class="dl__item-tag" href={item.tag.href} tip={item.tag.tip}>{item.tag.label}</Badge>}
+              {item.detail && <span class="dl__item-detail secondary">{item.detail}</span>}
+              {cites(item.refs) && <> <NoteRefs refs={item.refs!} uid={uid} textOf={textOf} /></>}
+              {index === items.length - 1 && cites(row.refs) && <> <NoteRefs refs={row.refs!} uid={uid} textOf={textOf} /></>}
+            </li>
+          ))}
+        </ul>
+      );
       return (
-        <div class="dl__row">
+        <div class="dl__row" data-row={row.key}>
           <dt class="dl__label">{row.label}</dt>
-          <dd class="dl__value" data-pagefind-filter={row.filter}>
-            <div class="dl__value-line">
-              {row.html ? (
-                /* Through the allow-list even though callers build this
-                   themselves: a `set:html` nobody checks is how the next one
-                   gets missed (site-02). */
-                <span set:html={safeHtml(row.html)} />
-              ) : (
-                <span class:list={[row.mono && 'meta']}>{row.value}</span>
-              )}
-              {row.link && safeHref(row.link.href) && (
-                <a class="meta" href={safeHref(row.link.href)} rel="noopener external">
-                  {row.link.label}
-                </a>
-              )}
-              {fieldProvenance && <ProvenanceBadge provenance={fieldProvenance} />}
+          <dd class="dl__value">
+            <div class="dl__value-main">
+              <div class="dl__value-line">
+                {items.length ? (
+                  items.length > FOLD_AFTER ? (
+                    <details class="dl__fold">
+                      <summary class="dl__summary">
+                        <span class="dl__show">Show all {items.length}</span>
+                        <span class="dl__hide">Hide</span>
+                        <span class="icon dl__icon" aria-hidden="true" data-icon="▾"></span>
+                      </summary>
+                      {list(items)}
+                    </details>
+                  ) : (
+                    list(items)
+                  )
+                ) : row.html ? (
+                  /* Through the allow-list even though callers build this
+                     themselves: a `set:html` nobody checks is how the next one
+                     gets missed (site-02). */
+                  <span set:html={safeHtml(row.html)} />
+                ) : row.href && safeHref(row.href, { allowRelative: true }) ? (
+                  <a class:list={[row.mono && 'meta']} href={safeHref(row.href, { allowRelative: true })}>
+                    {row.value}
+                  </a>
+                ) : (
+                  <span class:list={[row.mono && 'meta']}>{row.value}</span>
+                )}
+                {!items.length && cites(row.refs) && <NoteRefs refs={row.refs!} uid={uid} textOf={textOf} />}
+                {row.link && safeHref(row.link.href) && (
+                  <a class="meta" href={safeHref(row.link.href)} rel="noopener external">
+                    {row.link.label}
+                  </a>
+                )}
+                {row.tag && <Badge href={row.tag.href} tip={row.tag.tip}>{row.tag.label}</Badge>}
+              </div>
+              {row.detail && <p class="dl__detail secondary">{row.detail}</p>}
             </div>
-            {fieldNotes.map((note) => (
-              <Panel tone="info" icon="✎" class="dl__note">
-                <p>{note.note}</p>
-              </Panel>
-            ))}
+            <IntegrityMark mark={row.mark} />
           </dd>
         </div>
       );
@@ -104,10 +183,19 @@ const visible = rows.filter((row) => row.value || row.html);
     font-size: var(--font-size-small);
   }
 
+  /* The value, and its integrity mark at the right of the row. */
   .dl__value {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: var(--space-4);
     margin: 0;
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+
+  .dl__value-main {
+    min-width: 0;
   }
 
   .dl__value-line {
@@ -117,7 +205,60 @@ const visible = rows.filter((row) => row.value || row.html);
     gap: var(--space-2);
   }
 
-  .dl__note {
-    margin-block-start: var(--space-2);
+  .dl__detail {
+    margin: var(--space-1) 0 0;
+    font-size: var(--font-size-small);
+  }
+
+  .dl__item-detail {
+    margin-inline-start: var(--space-2);
+    font-size: var(--font-size-small);
+  }
+
+  .dl__items :global(.dl__item-tag) {
+    margin-inline-start: var(--space-2);
+  }
+
+  .dl__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The fold's control reads like every in-place action on the site — a
+     facet's "Show all": text in the link colour, the glyph after it, and the
+     --space-6 target height (WCAG 2.2). The browser's own marker is replaced by that
+     glyph, which turns over when the list is open. */
+  .dl__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--space-6);
+    color: var(--text-link);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .dl__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dl__summary:hover {
+    color: var(--action-hover);
+    text-decoration: underline;
+  }
+
+  .dl__icon {
+    display: inline-block;
+  }
+
+  .dl__fold[open] .dl__icon {
+    transform: rotate(180deg);
+  }
+
+  /* The label says what a click does next, with no script. */
+  .dl__fold[open] .dl__show,
+  .dl__fold:not([open]) .dl__hide {
+    display: none;
   }
 </style>

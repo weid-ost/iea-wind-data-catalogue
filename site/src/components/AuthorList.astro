@@ -1,0 +1,30 @@
+---
+/**
+ * The authors, as a list separated by semicolons. An author with an ORCID is a
+ * link to their ORCID record, and the iD itself appears on hover or focus, not
+ * beside the name.
+ */
+import Tooltip from './Tooltip.astro';
+import type { Author } from '../lib/record';
+
+interface Props {
+  authors: Author[];
+}
+const { authors } = Astro.props;
+---
+
+{authors.length > 0 && (
+  <ul class="rec__authors" role="list" aria-label="Authors">
+    {authors.map((author) => (
+      <li>
+        {author.orcid ? (
+          <Tooltip tip={{ title: `ORCID ${author.orcid}` }}>
+            <a class="rec__author" href={`https://orcid.org/${author.orcid}`} rel="noopener external">{author.name}</a>
+          </Tooltip>
+        ) : (
+          <span class="rec__author">{author.name}</span>
+        )}
+      </li>
+    ))}
+  </ul>
+)}

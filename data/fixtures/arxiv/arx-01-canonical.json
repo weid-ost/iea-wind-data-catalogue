@@ -1,0 +1,117 @@
+{
+  "fixture_id": "arx-01-canonical",
+  "fixture_kind": "source_namespace",
+  "case": "A listed IEA Wind paper on arXiv: arXiv serves its full text as a PDF",
+  "note": "Captured 2026-12-15 from the URL the adapter asks. 'Expert Elicitation on Wind Farm Control', listed in the catalogue as doi-10-48550-arxiv-2006-07598, where it read 'Not stated' before #65: DataCite's record of the DOI names arXiv's non-exclusive licence and the landing page, never a file. arXiv's entry links the PDF of the current version (v2), which becomes the one resource, and the record reads Open, stated by arXiv (harvest/access.py). The journal DOI the authors gave stays in extra, not as a relation.",
+  "raw": "raw/arx-01-canonical.json",
+  "identity_key": "10.48550/arxiv.2006.07598",
+  "source_system": "arxiv",
+  "source_id": "10.48550/arxiv.2006.07598",
+  "source_key": "2006.07598v2|2020-06-16T11:55:05Z~m1",
+  "source": {
+    "title": "Expert Elicitation on Wind Farm Control",
+    "notes": "Wind farm control is an active and growing field of research in which the control actions of individual turbines in a farm are coordinated, accounting for inter-turbine aerodynamic interaction, to improve the overall performance of the wind farm and to reduce costs. The primary objectives of wind farm control include increasing power production, reducing turbine loads, and providing electricity grid support services. Additional objectives include improving reliability or reducing external impacts to the environment and communities. In 2019, a European research project (FarmConners) was started with the main goal of providing an overview of the state-of-the-art in wind farm control, identifying consensus of research findings, data sets, and best practices, providing a summary of the main research challenges, and establishing a roadmap on how to address these challenges. Complementary to the FarmConners project, an IEA Wind Topical Expert Meeting (TEM) and two rounds of surveys among experts were performed. From these events we can clearly identify an interest in more public validation campaigns. Additionally, a deeper understanding of the mechanical loads and the uncertainties concerning the effectiveness of wind farm control are considered two major research gaps.",
+    "doi": "10.48550/arxiv.2006.07598",
+    "url": "https://arxiv.org/abs/2006.07598",
+    "source_urls": [
+      "https://arxiv.org/abs/2006.07598"
+    ],
+    "authors": [
+      {
+        "name": "J. W. van Wingerden"
+      },
+      {
+        "name": "P. A. Fleming"
+      },
+      {
+        "name": "T. Göçmen"
+      },
+      {
+        "name": "I. Eguinoa"
+      },
+      {
+        "name": "B. M. Doekemeijer"
+      },
+      {
+        "name": "K. Dykes"
+      },
+      {
+        "name": "M. Lawson"
+      },
+      {
+        "name": "E. Simley"
+      },
+      {
+        "name": "J. King"
+      },
+      {
+        "name": "D. Astrain"
+      },
+      {
+        "name": "M. Iribas"
+      },
+      {
+        "name": "C. L. Bottasso"
+      },
+      {
+        "name": "J. Meyers"
+      },
+      {
+        "name": "S. Raach"
+      },
+      {
+        "name": "K. Kölle"
+      },
+      {
+        "name": "G. Giebel"
+      }
+    ],
+    "publisher": "arXiv",
+    "published_date": "2020-06-13",
+    "version": "2",
+    "resource_kind": "publication",
+    "keywords": [],
+    "resources": [
+      {
+        "url": "https://arxiv.org/pdf/2006.07598v2",
+        "name": "Full text at arXiv",
+        "format": "PDF"
+      }
+    ],
+    "related_identifiers": [],
+    "iea_task": [],
+    "extra": {
+      "arxiv_entry_id": "http://arxiv.org/abs/2006.07598v2",
+      "arxiv_updated": "2020-06-16T11:55:05Z",
+      "arxiv_journal_doi": "10.1088/1742-6596/1618/2/022025",
+      "arxiv_primary_category": "eess.SY",
+      "arxiv_categories": [
+        "eess.SY"
+      ]
+    }
+  },
+  "provenance": {
+    "authors": {
+      "extraction_method": "api"
+    },
+    "doi": {
+      "extraction_method": "api"
+    },
+    "notes": {
+      "extraction_method": "api"
+    },
+    "published_date": {
+      "extraction_method": "api"
+    },
+    "resources": {
+      "extraction_method": "api"
+    },
+    "title": {
+      "extraction_method": "api"
+    },
+    "version": {
+      "extraction_method": "api"
+    }
+  },
+  "expected_access_status": "open"
+}

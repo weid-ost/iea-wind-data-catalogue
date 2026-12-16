@@ -1,0 +1,233 @@
+{
+  "id": "10.5281/zenodo.4033072",
+  "type": "dois",
+  "attributes": {
+    "doi": "10.5281/zenodo.4033072",
+    "prefix": "10.5281",
+    "suffix": "zenodo.4033072",
+    "identifiers": [],
+    "alternateIdentifiers": [],
+    "creators": [
+      {
+        "name": "Vasiljevic, Nikola",
+        "givenName": "Nikola",
+        "familyName": "Vasiljevic",
+        "affiliation": [
+          "Technical University of Denmark"
+        ],
+        "nameIdentifiers": [
+          {
+            "schemeUri": "https://orcid.org",
+            "nameIdentifier": "https://orcid.org/0000-0002-9381-9693",
+            "nameIdentifierScheme": "ORCID"
+          }
+        ]
+      }
+    ],
+    "titles": [
+      {
+        "title": "DTU Wind Energy metadata and terminology"
+      }
+    ],
+    "publisher": "Zenodo",
+    "container": {
+      "type": "Series",
+      "identifier": "https://zenodo.org/communities/oswec",
+      "identifierType": "URL"
+    },
+    "publicationYear": 2020,
+    "subjects": [
+      {
+        "subject": "FAIR"
+      },
+      {
+        "subject": "RDA"
+      },
+      {
+        "subject": "wind energy"
+      }
+    ],
+    "contributors": [],
+    "dates": [
+      {
+        "date": "2020-09-16",
+        "dateType": "Issued"
+      }
+    ],
+    "language": "en",
+    "types": {
+      "ris": "RPRT",
+      "bibtex": "article",
+      "citeproc": "article-journal",
+      "schemaOrg": "ScholarlyArticle",
+      "resourceType": "Presentation",
+      "resourceTypeGeneral": "Text"
+    },
+    "relatedIdentifiers": [
+      {
+        "relationType": "Cites",
+        "relatedIdentifier": "10.5281/zenodo.1199489",
+        "resourceTypeGeneral": "Text",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "Cites",
+        "relatedIdentifier": "10.5281/zenodo.4013191",
+        "resourceTypeGeneral": "Text",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "Cites",
+        "relatedIdentifier": "http://data.windenergy.dtu.dk/taxonomy",
+        "resourceTypeGeneral": "Dataset",
+        "relatedIdentifierType": "URL"
+      },
+      {
+        "relationType": "Cites",
+        "relatedIdentifier": "10.5281/zenodo.1493874",
+        "resourceTypeGeneral": "Text",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "Cites",
+        "relatedIdentifier": "https://github.com/rdawg-pidinst/use-cases/blob/master/16-DTU-Wind-Energy.md",
+        "resourceTypeGeneral": "Software",
+        "relatedIdentifierType": "URL"
+      },
+      {
+        "relationType": "HasVersion",
+        "relatedIdentifier": "10.5281/zenodo.4033073",
+        "relatedIdentifierType": "DOI"
+      },
+      {
+        "relationType": "IsPartOf",
+        "relatedIdentifier": "https://zenodo.org/communities/oswec",
+        "relatedIdentifierType": "URL"
+      },
+      {
+        "relationType": "IsPartOf",
+        "relatedIdentifier": "https://zenodo.org/communities/rda-related",
+        "relatedIdentifierType": "URL"
+      }
+    ],
+    "relatedItems": [],
+    "sizes": [],
+    "formats": [],
+    "version": null,
+    "rightsList": [
+      {
+        "rights": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+        "rightsUri": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode",
+        "schemeUri": "https://spdx.org/licenses/",
+        "rightsIdentifier": "cc-by-nc-nd-4.0",
+        "rightsIdentifierScheme": "SPDX"
+      },
+      {
+        "rights": "Open Access",
+        "rightsUri": "info:eu-repo/semantics/openAccess"
+      }
+    ],
+    "descriptions": [
+      {
+        "description": "The main focus of the wind energy domain is to provide practical solutions that will result in cost-effective electricity produced from the wind. To achieve such goals, the wind energy domain is characterized as a multi-disciplinary domain, reusing, mixing and contributing to solutions in fields of Earth Sciences, Mechanical and Electrical Engineering, Material Science, Computer Science and Social Science. Due to multidisciplinarity it is essential to establish common terminology to boost sharing and reuse of data, and general understanding across the domain. In 2017, through the international collaboration with domain experts, several wind energy related taxonomies (e.g., research topics, external conditions, etc.) were developed to enable better description of published datasets. These taxonomies have been initially implemented in 2018 in DTU Data (university instance of figshare), and later in sharewind (instance of b2share). Recently, in the Marinet2 project we have proposed metadata schemas , by generalizing seadatanet standard, for data streams (i.e., recorded parameters) and datasets (collection of data streams) for preparing datasets in NetCDF format for publishing and preservation. To establish a controlled vocabulary of parameters, and thus assure same naming convention across datasets, we are fusing existing vocabularies from Earth Ocean domain (e.g., CF standard name convention, BODC) and terminologies used in IEC standards for wind turbine performance assessment. Follow up steps will be to build a collection of ‘standards’ for wind energy domain under FAIRsharing.org, work towards their implementation during the AWAKEN project, disseminate them through IEA Wind and EERA JP WIND.",
+        "descriptionType": "Abstract"
+      }
+    ],
+    "geoLocations": [],
+    "fundingReferences": [
+      {
+        "awardUri": "info:eu-repo/grantAgreement/EC/H2020/777388/",
+        "awardTitle": "The European plug-in to the global Research Data Alliance",
+        "funderName": "European Commission",
+        "awardNumber": "777388",
+        "funderIdentifier": "https://doi.org/10.13039/501100000780",
+        "funderIdentifierType": "Crossref Funder ID"
+      }
+    ],
+    "xml": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlIHhtbG5zOnhzaT0iaHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEtaW5zdGFuY2UiIHhtbG5zPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCIgeHNpOnNjaGVtYUxvY2F0aW9uPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCBodHRwOi8vc2NoZW1hLmRhdGFjaXRlLm9yZy9tZXRhL2tlcm5lbC00LjEvbWV0YWRhdGEueHNkIj4KICA8aWRlbnRpZmllciBpZGVudGlmaWVyVHlwZT0iRE9JIj4xMC41MjgxL1pFTk9ETy40MDMzMDcyPC9pZGVudGlmaWVyPgogIDxjcmVhdG9ycz4KICAgIDxjcmVhdG9yPgogICAgICA8Y3JlYXRvck5hbWU+VmFzaWxqZXZpYywgTmlrb2xhPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5OaWtvbGE8L2dpdmVuTmFtZT4KICAgICAgPGZhbWlseU5hbWU+VmFzaWxqZXZpYzwvZmFtaWx5TmFtZT4KICAgICAgPG5hbWVJZGVudGlmaWVyIG5hbWVJZGVudGlmaWVyU2NoZW1lPSJPUkNJRCIgc2NoZW1lVVJJPSJodHRwOi8vb3JjaWQub3JnLyI+MDAwMC0wMDAyLTkzODEtOTY5MzwvbmFtZUlkZW50aWZpZXI+CiAgICAgIDxhZmZpbGlhdGlvbj5UZWNobmljYWwgVW5pdmVyc2l0eSBvZiBEZW5tYXJrPC9hZmZpbGlhdGlvbj4KICAgIDwvY3JlYXRvcj4KICA8L2NyZWF0b3JzPgogIDx0aXRsZXM+CiAgICA8dGl0bGU+RFRVIFdpbmQgRW5lcmd5IG1ldGFkYXRhIGFuZCB0ZXJtaW5vbG9neTwvdGl0bGU+CiAgPC90aXRsZXM+CiAgPHB1Ymxpc2hlcj5aZW5vZG88L3B1Ymxpc2hlcj4KICA8cHVibGljYXRpb25ZZWFyPjIwMjA8L3B1YmxpY2F0aW9uWWVhcj4KICA8c3ViamVjdHM+CiAgICA8c3ViamVjdD5GQUlSPC9zdWJqZWN0PgogICAgPHN1YmplY3Q+UkRBPC9zdWJqZWN0PgogICAgPHN1YmplY3Q+d2luZCBlbmVyZ3k8L3N1YmplY3Q+CiAgPC9zdWJqZWN0cz4KICA8ZGF0ZXM+CiAgICA8ZGF0ZSBkYXRlVHlwZT0iSXNzdWVkIj4yMDIwLTA5LTE2PC9kYXRlPgogIDwvZGF0ZXM+CiAgPGxhbmd1YWdlPmVuPC9sYW5ndWFnZT4KICA8cmVzb3VyY2VUeXBlIHJlc291cmNlVHlwZUdlbmVyYWw9IlRleHQiPlByZXNlbnRhdGlvbjwvcmVzb3VyY2VUeXBlPgogIDxhbHRlcm5hdGVJZGVudGlmaWVycz4KICAgIDxhbHRlcm5hdGVJZGVudGlmaWVyIGFsdGVybmF0ZUlkZW50aWZpZXJUeXBlPSJ1cmwiPmh0dHBzOi8vemVub2RvLm9yZy9yZWNvcmQvNDAzMzA3MzwvYWx0ZXJuYXRlSWRlbnRpZmllcj4KICA8L2FsdGVybmF0ZUlkZW50aWZpZXJzPgogIDxyZWxhdGVkSWRlbnRpZmllcnM+CiAgICA8cmVsYXRlZElkZW50aWZpZXIgcmVsYXRlZElkZW50aWZpZXJUeXBlPSJET0kiIHJlbGF0aW9uVHlwZT0iQ2l0ZXMiIHJlc291cmNlVHlwZUdlbmVyYWw9IlRleHQiPjEwLjUyODEvemVub2RvLjExOTk0ODk8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iRE9JIiByZWxhdGlvblR5cGU9IkNpdGVzIiByZXNvdXJjZVR5cGVHZW5lcmFsPSJUZXh0Ij4xMC41MjgxL3plbm9kby40MDEzMTkxPC9yZWxhdGVkSWRlbnRpZmllcj4KICAgIDxyZWxhdGVkSWRlbnRpZmllciByZWxhdGVkSWRlbnRpZmllclR5cGU9IlVSTCIgcmVsYXRpb25UeXBlPSJDaXRlcyIgcmVzb3VyY2VUeXBlR2VuZXJhbD0iRGF0YXNldCI+aHR0cDovL2RhdGEud2luZGVuZXJneS5kdHUuZGsvdGF4b25vbXk8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iRE9JIiByZWxhdGlvblR5cGU9IkNpdGVzIiByZXNvdXJjZVR5cGVHZW5lcmFsPSJUZXh0Ij4xMC41MjgxL3plbm9kby4xNDkzODc0PC9yZWxhdGVkSWRlbnRpZmllcj4KICAgIDxyZWxhdGVkSWRlbnRpZmllciByZWxhdGVkSWRlbnRpZmllclR5cGU9IlVSTCIgcmVsYXRpb25UeXBlPSJDaXRlcyIgcmVzb3VyY2VUeXBlR2VuZXJhbD0iU29mdHdhcmUiPmh0dHBzOi8vZ2l0aHViLmNvbS9yZGF3Zy1waWRpbnN0L3VzZS1jYXNlcy9ibG9iL21hc3Rlci8xNi1EVFUtV2luZC1FbmVyZ3kubWQ8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iRE9JIiByZWxhdGlvblR5cGU9Ikhhc1ZlcnNpb24iPjEwLjUyODEvemVub2RvLjQwMzMwNzM8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iVVJMIiByZWxhdGlvblR5cGU9IklzUGFydE9mIj5odHRwczovL3plbm9kby5vcmcvY29tbXVuaXRpZXMvb3N3ZWM8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iVVJMIiByZWxhdGlvblR5cGU9IklzUGFydE9mIj5odHRwczovL3plbm9kby5vcmcvY29tbXVuaXRpZXMvcmRhLXJlbGF0ZWQ8L3JlbGF0ZWRJZGVudGlmaWVyPgogIDwvcmVsYXRlZElkZW50aWZpZXJzPgogIDxyaWdodHNMaXN0PgogICAgPHJpZ2h0cyByaWdodHNVUkk9Imh0dHBzOi8vY3JlYXRpdmVjb21tb25zLm9yZy9saWNlbnNlcy9ieS1uYy1uZC80LjAvbGVnYWxjb2RlIj5DcmVhdGl2ZSBDb21tb25zIEF0dHJpYnV0aW9uIE5vbiBDb21tZXJjaWFsIE5vIERlcml2YXRpdmVzIDQuMCBJbnRlcm5hdGlvbmFsPC9yaWdodHM+CiAgICA8cmlnaHRzIHJpZ2h0c1VSST0iaW5mbzpldS1yZXBvL3NlbWFudGljcy9vcGVuQWNjZXNzIj5PcGVuIEFjY2VzczwvcmlnaHRzPgogIDwvcmlnaHRzTGlzdD4KICA8ZGVzY3JpcHRpb25zPgogICAgPGRlc2NyaXB0aW9uIGRlc2NyaXB0aW9uVHlwZT0iQWJzdHJhY3QiPiZsdDtwJmd0O1RoZSBtYWluIGZvY3VzIG9mIHRoZSB3aW5kIGVuZXJneSBkb21haW4gaXMgdG8gcHJvdmlkZSBwcmFjdGljYWwgc29sdXRpb25zIHRoYXQgd2lsbCByZXN1bHQgaW4gY29zdC1lZmZlY3RpdmUgZWxlY3RyaWNpdHkgcHJvZHVjZWQgZnJvbSB0aGUgd2luZC4gVG8gYWNoaWV2ZSBzdWNoIGdvYWxzLCB0aGUgd2luZCBlbmVyZ3kgZG9tYWluIGlzIGNoYXJhY3Rlcml6ZWQgYXMgYSBtdWx0aS1kaXNjaXBsaW5hcnkgZG9tYWluLCByZXVzaW5nLCBtaXhpbmcgYW5kIGNvbnRyaWJ1dGluZyB0byBzb2x1dGlvbnMgaW4gZmllbGRzIG9mIEVhcnRoIFNjaWVuY2VzLCBNZWNoYW5pY2FsIGFuZCBFbGVjdHJpY2FsIEVuZ2luZWVyaW5nLCBNYXRlcmlhbCBTY2llbmNlLCBDb21wdXRlciBTY2llbmNlIGFuZCBTb2NpYWwgU2NpZW5jZS4gRHVlIHRvIG11bHRpZGlzY2lwbGluYXJpdHkgaXQgaXMgZXNzZW50aWFsIHRvIGVzdGFibGlzaCBjb21tb24gdGVybWlub2xvZ3kgdG8gYm9vc3Qgc2hhcmluZyBhbmQgcmV1c2Ugb2YgZGF0YSwgYW5kIGdlbmVyYWwgdW5kZXJzdGFuZGluZyBhY3Jvc3MgdGhlIGRvbWFpbi4mYW1wO25ic3A7Jmx0Oy9wJmd0OwoKJmx0O3AmZ3Q7SW4gMjAxNywgdGhyb3VnaCB0aGUgaW50ZXJuYXRpb25hbCBjb2xsYWJvcmF0aW9uIHdpdGggZG9tYWluIGV4cGVydHMsIHNldmVyYWwgJmx0O2EgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL3dpbmQtZW5lcmd5L3RheG9ub21pZXMtYW5kLXZvY2FidWxhcmllcyImZ3Q7d2luZCBlbmVyZ3kgcmVsYXRlZCB0YXhvbm9taWVzJmx0Oy9hJmd0OyAoZS5nLiwgcmVzZWFyY2ggdG9waWNzLCBleHRlcm5hbCBjb25kaXRpb25zLCBldGMuKSB3ZXJlIGRldmVsb3BlZCB0byBlbmFibGUgYmV0dGVyIGRlc2NyaXB0aW9uIG9mIHB1Ymxpc2hlZCBkYXRhc2V0cy4gVGhlc2UgdGF4b25vbWllcyBoYXZlIGJlZW4gaW5pdGlhbGx5IGltcGxlbWVudGVkIGluIDIwMTggaW4gJmx0O2EgaHJlZj0iaHR0cHM6Ly9kYXRhLmR0dS5kay9EVFVfV2luZF9FbmVyZ3kiJmd0O0RUVSBEYXRhJmx0Oy9hJmd0OyAodW5pdmVyc2l0eSBpbnN0YW5jZSBvZiBmaWdzaGFyZSksIGFuZCBsYXRlciBpbiAmbHQ7YSBocmVmPSJodHRwczovL3NoYXJld2luZC5ldS8iJmd0O3NoYXJld2luZCZsdDsvYSZndDsgKGluc3RhbmNlIG9mIGIyc2hhcmUpLiBSZWNlbnRseSwgaW4gdGhlIE1hcmluZXQyIHByb2plY3Qgd2UgaGF2ZSBwcm9wb3NlZCAmbHQ7YSBocmVmPSJodHRwczovL2ZhaXJzaGFyaW5nLm9yZy9ic2ctczAwMTQ5Ny8iJmd0O21ldGFkYXRhIHNjaGVtYXMmbHQ7L2EmZ3Q7ICwgYnkgZ2VuZXJhbGl6aW5nICZsdDthIGhyZWY9Imh0dHBzOi8vd3d3LnNlYWRhdGFuZXQub3JnL1N0YW5kYXJkcyImZ3Q7c2VhZGF0YW5ldCZsdDsvYSZndDsgc3RhbmRhcmQsIGZvciBkYXRhIHN0cmVhbXMgKGkuZS4sIHJlY29yZGVkIHBhcmFtZXRlcnMpIGFuZCBkYXRhc2V0cyAoY29sbGVjdGlvbiBvZiBkYXRhIHN0cmVhbXMpIGZvciBwcmVwYXJpbmcgZGF0YXNldHMgaW4gTmV0Q0RGIGZvcm1hdCBmb3IgcHVibGlzaGluZyBhbmQgcHJlc2VydmF0aW9uLiBUbyBlc3RhYmxpc2ggYSBjb250cm9sbGVkIHZvY2FidWxhcnkgb2YgcGFyYW1ldGVycywgYW5kIHRodXMgYXNzdXJlIHNhbWUgbmFtaW5nIGNvbnZlbnRpb24gYWNyb3NzIGRhdGFzZXRzLCB3ZSBhcmUgZnVzaW5nIGV4aXN0aW5nIHZvY2FidWxhcmllcyBmcm9tIEVhcnRoIE9jZWFuIGRvbWFpbiAoZS5nLiwgQ0Ygc3RhbmRhcmQgbmFtZSBjb252ZW50aW9uLCBCT0RDKSBhbmQgdGVybWlub2xvZ2llcyB1c2VkIGluIElFQyBzdGFuZGFyZHMgZm9yIHdpbmQgdHVyYmluZSBwZXJmb3JtYW5jZSBhc3Nlc3NtZW50LiBGb2xsb3cgdXAgc3RlcHMgd2lsbCBiZSB0byBidWlsZCBhIGNvbGxlY3Rpb24gb2YgJmFtcDtsc3F1bztzdGFuZGFyZHMmYW1wO3JzcXVvOyBmb3Igd2luZCBlbmVyZ3kgZG9tYWluIHVuZGVyICZsdDthIGhyZWY9Imh0dHBzOi8vZmFpcnNoYXJpbmcub3JnLyImZ3Q7RkFJUnNoYXJpbmcub3JnJmx0Oy9hJmd0Oywgd29yayB0b3dhcmRzIHRoZWlyIGltcGxlbWVudGF0aW9uIGR1cmluZyB0aGUgJmx0O2EgaHJlZj0iaHR0cHM6Ly9vcGVuZWkub3JnL3dpa2kvQVdBS0VOIiZndDtBV0FLRU4mbHQ7L2EmZ3Q7IHByb2plY3QsIGRpc3NlbWluYXRlIHRoZW0gdGhyb3VnaCAmbHQ7YSBocmVmPSJodHRwczovL2NvbW11bml0eS5pZWF3aW5kLm9yZy9ob21lIiZndDtJRUEgV2luZCZsdDsvYSZndDsgYW5kICZsdDthIGhyZWY9Imh0dHBzOi8vd3d3LmVlcmFqcHdpbmQuZXUvIiZndDtFRVJBIEpQIFdJTkQmbHQ7L2EmZ3Q7LiZsdDsvcCZndDs8L2Rlc2NyaXB0aW9uPgogIDwvZGVzY3JpcHRpb25zPgogIDxmdW5kaW5nUmVmZXJlbmNlcz4KICAgIDxmdW5kaW5nUmVmZXJlbmNlPgogICAgICA8ZnVuZGVyTmFtZT5FdXJvcGVhbiBDb21taXNzaW9uPC9mdW5kZXJOYW1lPgogICAgICA8ZnVuZGVySWRlbnRpZmllciBmdW5kZXJJZGVudGlmaWVyVHlwZT0iQ3Jvc3NyZWYgRnVuZGVyIElEIj4xMC4xMzAzOS81MDExMDAwMDA3ODA8L2Z1bmRlcklkZW50aWZpZXI+CiAgICAgIDxhd2FyZE51bWJlciBhd2FyZFVSST0iaW5mbzpldS1yZXBvL2dyYW50QWdyZWVtZW50L0VDL0gyMDIwLzc3NzM4OC8iPjc3NzM4ODwvYXdhcmROdW1iZXI+CiAgICAgIDxhd2FyZFRpdGxlPlRoZSBFdXJvcGVhbiBwbHVnLWluIHRvIHRoZSBnbG9iYWwgUmVzZWFyY2ggRGF0YSBBbGxpYW5jZTwvYXdhcmRUaXRsZT4KICAgIDwvZnVuZGluZ1JlZmVyZW5jZT4KICA8L2Z1bmRpbmdSZWZlcmVuY2VzPgo8L3Jlc291cmNlPg==",
+    "url": "https://zenodo.org/record/4033072",
+    "contentUrl": null,
+    "metadataVersion": 2,
+    "schemaVersion": "http://datacite.org/schema/kernel-4",
+    "source": "mds",
+    "isActive": true,
+    "state": "findable",
+    "reason": null,
+    "viewCount": 0,
+    "viewsOverTime": [],
+    "downloadCount": 0,
+    "downloadsOverTime": [],
+    "referenceCount": 0,
+    "citationCount": 3,
+    "citationsOverTime": [
+      {
+        "year": "2020",
+        "total": 4
+      }
+    ],
+    "partCount": 0,
+    "partOfCount": 0,
+    "versionCount": 1,
+    "versionOfCount": 0,
+    "created": "2020-09-16T16:30:37.000Z",
+    "registered": "2020-09-16T16:30:38.000Z",
+    "published": "2020",
+    "updated": "2020-10-29T07:32:49.000Z"
+  },
+  "relationships": {
+    "client": {
+      "data": {
+        "id": "cern.zenodo",
+        "type": "clients"
+      }
+    },
+    "provider": {
+      "data": {
+        "id": "cern",
+        "type": "providers"
+      }
+    },
+    "media": {
+      "data": {
+        "id": "10.5281/zenodo.4033072",
+        "type": "media"
+      }
+    },
+    "references": {
+      "data": []
+    },
+    "citations": {
+      "data": [
+        {
+          "id": "10.5281/zenodo.1493874",
+          "type": "dois"
+        },
+        {
+          "id": "10.5281/zenodo.4013191",
+          "type": "dois"
+        },
+        {
+          "id": "10.5281/zenodo.1199489",
+          "type": "dois"
+        }
+      ]
+    },
+    "parts": {
+      "data": []
+    },
+    "partOf": {
+      "data": []
+    },
+    "versions": {
+      "data": [
+        {
+          "id": "10.5281/zenodo.4033073",
+          "type": "dois"
+        }
+      ]
+    },
+    "versionOf": {
+      "data": []
+    }
+  }
+}

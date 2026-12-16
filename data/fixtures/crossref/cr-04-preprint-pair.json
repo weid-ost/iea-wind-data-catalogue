@@ -2,19 +2,18 @@
   "fixture_id": "cr-04-preprint-pair",
   "fixture_kind": "source_namespace",
   "case": "Authorea preprint with relation.is-preprint-of the published Wind Energy Science article",
-  "note": "cr-04. The identity is the PUBLISHED article's DOI (10.5194/wes-11-2345-2026), not the preprint's, so the preprint merges into the published record instead of being listed separately. The preprint's own DOI is kept as source_id, in extra.crossref_preprint_doi and in source_urls, and the relation is in related_identifiers for the dedup track. `url` points at the published version. When the published version is in the same harvest batch the preprint is dropped outright; when it is not, harvest() resolves the asserted DOI against DataCite/Crossref first and drops the observation if it does not resolve — an identifier asserted by a third party is never accepted on trust.",
+  "note": "cr-04. A preprint is a work of its own to map(): the identity is the preprint's own DOI, whatever route reached it, and its published version (10.5194/wes-11-2345-2026) is an IsPreprintOf relation in related_identifiers, which dedupe's preprint pair reads once both are held. Which record a preprint a query listed stands for is decided once, in harvest(): its routes go to the published version, and what is filed is the published version's own Crossref record (cr-04b), from the listing or fetched by DOI. This mapping is filed only when Crossref has no record of the published DOI, or when the describe step asks about the preprint by its own DOI. Until December 2026 map() keyed a listed preprint on its published DOI, and its payload took turns with the article's own on one record.",
   "raw": "raw/cr-04-preprint-pair.json",
-  "identity_key": "10.5194/wes-11-2345-2026",
+  "identity_key": "10.22541/au.173542765.58148137/v1",
   "source_system": "crossref",
   "source_id": "10.22541/au.173542765.58148137/v1",
-  "source_key": "2026-07-08T09:00:24Z~m2",
+  "source_key": "2026-07-08T09:00:24Z~m3",
   "source": {
     "title": "Large Eddy Simulation of the IEA 15-MW Wind Turbine Using a Two-Way Coupled Fluid-Structure Interaction Model",
     "notes": "<p> The aim of the work is studying the aeroelastic response of the 15 MW NREL-IEA large-scale wind turbine using a high-fidelity fluid-structure interaction solver that combines large-eddy simulation with a modal computational structural dynamics solver through a two-way coupling. The fluid solver employs the actuator line model to simulate the interaction between the turbine blades and the fluid and the immersed boundary method to model the presence of the tower and nacelle. The results are compared with those obtained by the OpenFAST software, which is a well-known numerical tool for engineering predictions. A series of simulations have been performed with and without the presence of the tower and nacelle to better understand the effects of these components on flow structures and structural deformations. The largest discrepancies among the solvers have been observed in correspondence with the blade passage in front of the tower, which induces an abrupt alteration in the local incidence angle of the flow. </p>",
-    "doi": "10.5194/wes-11-2345-2026",
-    "url": "https://doi.org/10.5194/wes-11-2345-2026",
+    "doi": "10.22541/au.173542765.58148137/v1",
+    "url": "https://doi.org/10.22541/au.173542765.58148137/v1",
     "source_urls": [
-      "https://doi.org/10.5194/wes-11-2345-2026",
       "https://doi.org/10.22541/au.173542765.58148137/v1",
       "https://www.authorea.com/doi/full/10.22541/au.173542765.58148137/v1"
     ],
@@ -83,8 +82,7 @@
           "content-version": "vor",
           "intended-application": "similarity-checking"
         }
-      ],
-      "crossref_preprint_doi": "10.22541/au.173542765.58148137/v1"
+      ]
     }
   },
   "provenance": {
@@ -116,5 +114,5 @@
       "extraction_method": "api"
     }
   },
-  "expected_slug": "doi-10-5194-wes-11-2345-2026"
+  "expected_slug": "doi-10-22541-au-173542765-58148137-v1"
 }

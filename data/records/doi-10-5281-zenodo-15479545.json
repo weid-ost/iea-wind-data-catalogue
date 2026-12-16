@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “MOO_CPC_IPC_conf.zip”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.15479546\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"University of Córdoba\",\"family\":\"Lara\",\"given\":\"Manuel\",\"name\":\"Lara, Manuel\",\"orcid\":\"0000-0002-0330-2982\"},{\"affiliation\":\"University of Córdoba\",\"family\":\"Ruz\",\"given\":\"Mario L.\",\"name\":\"Ruz, Mario L.\",\"orcid\":\"0000-0002-2356-5253\"},{\"affiliation\":\"University of Córdoba\",\"family\":\"Vázquez\",\"given\":\"Francisco\",\"name\":\"Vázquez, Francisco\",\"orcid\":\"0000-0003-4544-6084\"},{\"affiliation\":\"Delft University of Technology\",\"family\":\"Mulders\",\"given\":\"Sebastiaan Paul\",\"name\":\"Mulders, Sebastiaan Paul\",\"orcid\":\"0000-0003-4689-257X\"},{\"affiliation\":\"Delft University of Technology\",\"family\":\"van Wingerden\",\"given\":\"Jan-Willem\",\"name\":\"van Wingerden, Jan-Willem\",\"orcid\":\"0000-0003-3061-7442\"},{\"affiliation\":\"University of Córdoba\",\"family\":\"Garrido\",\"given\":\"Juan\",\"name\":\"Garrido, Juan\",\"orcid\":\"0000-0001-5122-4803\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15479545\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-09-08T15:28:52Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/15479546\"}]"
     },
     {
       "key": "doi",
@@ -30,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -49,12 +61,12 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.15479546\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.15479546\"}]"
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
-      "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.15479545\"}]"
     },
     {
       "key": "published_date",
@@ -78,15 +90,15 @@
     },
     {
       "key": "source_id",
-      "value": "15479546"
+      "value": "10.5281/zenodo.15479545"
     },
     {
       "key": "source_key",
-      "value": "8@10.5281/zenodo.15479546~m3"
+      "value": "2025-12-11T18:25:30Z~m2"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
@@ -94,11 +106,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/15479546"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.15479545"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/15479546\",\"https://zenodo.org/doi/10.5281/zenodo.15479545\",\"https://zenodo.org/doi/10.5281/zenodo.15479546\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.15479545\",\"https://zenodo.org/records/15479546\"]"
     },
     {
       "key": "withdrawn",

@@ -10,6 +10,14 @@
 # can facet by institution.
 #
 # `name` follows CKAN slug rules: lowercase, a-z 0-9 - _ , 2-100 chars.
+#
+# How a source's text is matched to an entry (harvest/institutions.py):
+#   aliases   strings that name the organisation, matched case- and
+#             punctuation-insensitively on a word boundary
+#   patterns  regular expressions, matched case-insensitively against the
+#             whole text as written: one rule for a family of names, such as
+#             the Task GitHub organisations' logins, which have no separator
+#             an alias could find (IEAWindTask37, IEAWind-Task19)
 
 version: 1
 
@@ -110,5 +118,8 @@ organizations:
       The programme itself, and its Tasks, as a publisher. Several Task
       deposits and repositories state the Task — not a member institution —
       as the publishing body; this is where those hang. `aliases` includes the
-      two GitHub organisations the Tasks publish under.
-    aliases: ["IEA Wind", "IEA Wind TCP", "IEA Wind Technology Collaboration Programme", "IEAWindSystems", "IEA-Task-43"]
+      Task 37 GitHub organisation IEAWindSystems; `patterns` covers every Task
+      organisation whose login names IEA (Wind) and a Task, such as
+      IEAWindTask37, IEAWindTask52, IEAWind-Task19 and IEA-Task-43.
+    aliases: ["IEA Wind", "IEA Wind TCP", "IEA Wind Technology Collaboration Programme", "IEAWindSystems"]
+    patterns: ['IEA[-_]?(?:Wind[-_]?)?Task[-_]?\d+']

@@ -16,14 +16,14 @@ from harvest import config
 from harvest.ckan_compat import NAME_RE
 from harvest.events import DEFAULT_SOURCE_PRECEDENCE
 
-SEVEN = {"zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh"}
+EVERY_SOURCE = {"zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh", "arxiv"}
 
 
 class TestSources:
     def test_all_seven_sources_are_present(self) -> None:
-        assert set(config.load_sources()) == SEVEN
+        assert set(config.load_sources()) == EVERY_SOURCE
 
-    @pytest.mark.parametrize("name", sorted(SEVEN))
+    @pytest.mark.parametrize("name", sorted(EVERY_SOURCE))
     def test_every_source_declares_the_required_fields(self, name: str) -> None:
         entry = config.load_sources()[name]
         assert isinstance(entry["enabled"], bool)
@@ -41,7 +41,7 @@ class TestSources:
         assert sources["zenodo"]["precedence"] < sources["ieawind"]["precedence"]
 
     def test_the_builtin_fallback_precedence_covers_every_source(self) -> None:
-        assert set(DEFAULT_SOURCE_PRECEDENCE) == SEVEN
+        assert set(DEFAULT_SOURCE_PRECEDENCE) == EVERY_SOURCE
 
     def test_zenodo_communities_are_real_slugs(self) -> None:
         """Verified live on 2026-08-31 — see the comment in sources.yaml."""
@@ -51,7 +51,8 @@ class TestSources:
 
     def test_github_orgs_are_real(self) -> None:
         logins = {org["login"] for org in config.load_sources()["github"]["orgs"]}
-        assert {"IEAWindSystems", "IEA-Task-43", "IEAWindTask37"} <= logins
+        assert {"IEAWindSystems", "iea-wind-digitalisation", "IEAWindTask37"} <= logins
+        assert "IEA-Task-43" not in logins  # renamed: it answers 404 (#31)
 
     def test_crossref_anchors_on_wind_energy_science(self) -> None:
         journals = config.load_sources()["crossref"]["journals"]
@@ -152,3 +153,57 @@ class TestPaths:
     def test_missing_register_is_empty_not_an_error(self, tmp_path: Path) -> None:
         assert config.load_sources(tmp_path) == {}
         assert config.load_groups(tmp_path) == []
+
+
+class TestANewSourceJoinsEveryRegister:
+    """Follow-up of #62: adding arXiv showed a source must join several registers.
+
+    One test names them all, so a source in ``sources.yaml`` missing from any
+    fails here, and ``docs/runbooks/add-a-source-adapter.md`` lists the same.
+    The conditional ones (``REPOSITORIES``, ``SERVES_FILES``, ``vocabulary.yaml
+    -> hosts``) depend on what the source is, and the runbook says when.
+    """
+
+    ROOT = Path(__file__).resolve().parent.parent
+
+    @staticmethod
+    def _ts_keys(source: str, name: str) -> set[str]:
+        import re
+
+        body = source.split(f"{name}: Record<string, ", 1)[1].split("};", 1)[0]
+        keys = set(re.findall(r"(?:^|[{,])\s*'?([a-z0-9]+)'?:", body, re.M))
+        # A map built on another (AUTHORITY_LABELS is SOURCE_LABELS with one
+        # override) holds that map's keys too.
+        for spread in re.findall(r"\.\.\.([A-Z_]+)", body):
+            keys |= TestANewSourceJoinsEveryRegister._ts_keys(source, spread)
+        return keys
+
+    def registers(self) -> dict[str, set[str]]:
+        from harvest.access import SOURCE_LABELS
+
+        scheming = json.loads((self.ROOT / "schema" / "ckan-scheming.json").read_text(encoding="utf-8"))
+        fields = scheming.get("dataset_fields", [])
+        [choices] = [f["choices"] for f in fields if f.get("field_name") == "source_system"]
+        site = (self.ROOT / "site" / "src" / "lib" / "record.ts").read_text(encoding="utf-8")
+        return {
+            "harvest.events.DEFAULT_SOURCE_PRECEDENCE": set(DEFAULT_SOURCE_PRECEDENCE),
+            "harvest.access.SOURCE_LABELS": set(SOURCE_LABELS),
+            "schema/ckan-scheming.json source_system choices": {c["value"] for c in choices},
+            "site/src/lib/record.ts AUTHORITY_LABELS": self._ts_keys(site, "AUTHORITY_LABELS"),
+            "site/src/lib/record.ts SOURCE_LABELS": self._ts_keys(site, "SOURCE_LABELS"),
+        }
+
+    def test_every_source_is_in_every_register(self) -> None:
+        sources = set(config.load_sources())
+        missing = {name: sorted(sources - names) for name, names in self.registers().items()
+                   if sources - names}
+        assert missing == {}
+
+    def test_every_source_that_holds_works_has_a_host_pattern(self) -> None:
+        """A DOI registry is read at the registry; every other source names the
+        work's page at its own host, which an origin note links (#60)."""
+        from harvest.published import REGISTRIES
+
+        site = (self.ROOT / "site" / "src" / "lib" / "record.ts").read_text(encoding="utf-8")
+        hosts = self._ts_keys(site, "SYSTEM_HOSTS")
+        assert sorted(set(config.load_sources()) - REGISTRIES - hosts) == []

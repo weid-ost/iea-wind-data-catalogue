@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “Final_report_of_Task_29_Phase_IV_24_12_21.pdf”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.4813068\",\"10.5281/zenodo.4817875\",\"10.5281/zenodo.4925963\",\"10.5281/zenodo.5809137\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"TNO Energy Transition\",\"name\":\"J.G. Schepers\"},{\"affiliation\":\"TNO Energy Transition\",\"name\":\"K. Boorsma\"},{\"affiliation\":\"DTU\",\"name\":\"H.A Madsen\"},{\"affiliation\":\"DTU\",\"name\":\"G.R. Pirrung\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"G. Bangga\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"G. Guma\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"T. Lutz\"},{\"affiliation\":\"LHEEA lab - Centrale Nantes/CNRS\",\"name\":\"T. Potentier\"},{\"affiliation\":\"LHEEA lab - Centrale Nantes/CNRS\",\"name\":\"C. Braud\"},{\"affiliation\":\"LHEEA lab - Centrale Nantes/CNRS\",\"name\":\"E. Guilmineau\"},{\"affiliation\":\"PoliMi\",\"name\":\"A. Croce\"},{\"affiliation\":\"PoliMi\",\"name\":\"S. Cacciola\"},{\"affiliation\":\"Kiel University of Applied Sciences\",\"name\":\"A. P. Schaffarczyk\"},{\"affiliation\":\"Kiel University of Applied Sciences\",\"name\":\"B. A. Lobo\"},{\"affiliation\":\"Uppsala University, Campus Gotland\",\"name\":\"S. Ivanell\"},{\"affiliation\":\"Uppsala University, Campus Gotland\",\"name\":\"H. Asmuth\"},{\"affiliation\":\"DTU\",\"name\":\"F. Bertagnolio\"},{\"affiliation\":\"DTU\",\"name\":\"N.N. Sørensen\"},{\"affiliation\":\"DTU\",\"name\":\"W. Z. Shen\"},{\"affiliation\":\"DTU\",\"name\":\"C. Grinderslev\"},{\"affiliation\":\"DTU\",\"name\":\"A. M. Forsting\"},{\"affiliation\":\"IFPEN\",\"name\":\"F. Blondel\"},{\"affiliation\":\"IFPEN\",\"name\":\"P. Bozonnet\"},{\"affiliation\":\"ONERA\",\"name\":\"R. Boisard\"},{\"affiliation\":\"Forwind\",\"name\":\"K. Yassin\"},{\"affiliation\":\"Fraunhofer IWES\",\"name\":\"L. Hoening\"},{\"affiliation\":\"Fraunhofer IWES\",\"name\":\"B. Stoevesandt\"},{\"affiliation\":\"DLR\",\"name\":\"M. Imiela\"},{\"affiliation\":\"CNR-INM\",\"name\":\"L. Greco\"},{\"affiliation\":\"CNR-INM\",\"name\":\"C. Testa\"},{\"affiliation\":\"CNR-INM\",\"name\":\"F. Magionesi\"},{\"affiliation\":\"NREL\",\"name\":\"G. Vijayakumar\"},{\"affiliation\":\"NREL\",\"name\":\"S. Ananthan\"},{\"affiliation\":\"NREL\",\"name\":\"M. A. Sprague\"},{\"affiliation\":\"NREL\",\"name\":\"E. Branlard\"},{\"affiliation\":\"NREL\",\"name\":\"J. Jonkman\"},{\"affiliation\":\"DNV-GL\",\"name\":\"M. Carrion\"},{\"affiliation\":\"DNV-GL\",\"name\":\"S. Parkinson\"},{\"affiliation\":\"DNV-GL\",\"name\":\"E. Cicirello\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 29\",\"provenance\":\"pattern\",\"task\":\"task-29\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4813067\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4813067\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-09-08T15:30:00Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/5809137\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/3224/4/042046\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/3224/4/042046\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 29; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -53,12 +65,12 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.4813068\",\"url\":\"https://zenodo.org/record/4813068\"},{\"label\":\"Also catalogued as 10.5281/zenodo.4817875\",\"url\":\"https://zenodo.org/record/4817875\"},{\"label\":\"Also catalogued as 10.5281/zenodo.4925963\",\"url\":\"https://zenodo.org/record/4925963\"},{\"label\":\"Also catalogued as 10.5281/zenodo.5809137\",\"url\":\"https://zenodo.org/record/5809137\"}]"
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
-      "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/4813067\"}]"
     },
     {
       "key": "published_date",
@@ -82,15 +94,15 @@
     },
     {
       "key": "source_id",
-      "value": "5809137"
+      "value": "10.5281/zenodo.4813067"
     },
     {
       "key": "source_key",
-      "value": "5@10.5281/zenodo.5809137~m3"
+      "value": "2021-12-29T13:52:04Z~m2"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
@@ -98,11 +110,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/5809137"
+      "value": "https://zenodo.org/record/4813067"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/5809137\",\"https://zenodo.org/record/4813067\",\"https://zenodo.org/records/4813068\",\"https://zenodo.org/record/4813068\",\"https://zenodo.org/records/4817875\",\"https://zenodo.org/record/4817875\",\"https://zenodo.org/records/4925963\",\"https://zenodo.org/record/4925963\",\"https://zenodo.org/record/5809137\"]"
+      "value": "[\"https://zenodo.org/record/4813067\",\"https://zenodo.org/records/5809137\"]"
     },
     {
       "key": "withdrawn",

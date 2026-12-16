@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Envision Energy USA Ltd., 1201 Louisiana St. Suite 500, Houston, TX 77002, USA\",\"family\":\"Simley\",\"given\":\"Eric\",\"name\":\"Simley, Eric\"},{\"affiliation\":\"Stuttgart Wind Energy, University of Stuttgart, Allmandring 5b, 70569 Stuttgart, Germany\",\"family\":\"Fürst\",\"given\":\"Holger\",\"name\":\"Fürst, Holger\"},{\"affiliation\":\"Stuttgart Wind Energy, University of Stuttgart, Allmandring 5b, 70569 Stuttgart, Germany\",\"family\":\"Haizmann\",\"given\":\"Florian\",\"name\":\"Haizmann, Florian\"},{\"affiliation\":\"Stuttgart Wind Energy, University of Stuttgart, Allmandring 5b, 70569 Stuttgart, Germany\",\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://api.crossref.org/works/10.3390/rs10060863\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/rs10060863\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/1618/4/042029\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1618/4/042029\"}]"
     },
     {
       "key": "container",
@@ -25,12 +37,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-32\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 32; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -50,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"mdpi\",\"label\":\"MDPI\",\"url\":\"https://www.mdpi.com/2072-4292/10/6/863\"}]"
     },
     {
       "key": "published_date",
@@ -97,7 +117,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-32"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-3390-rs10060863",
   "notes": "<p>IEA Wind Task 32 serves as an international platform for the research community and industry to identify and mitigate barriers to the use of lidars in wind energy applications. The workshop “Optimizing Lidar Design for Wind Energy Applications” was held in July 2016 to identify lidar system properties that are desirable for wind turbine control applications and help foster the widespread application of lidar-assisted control (LAC). One of the main barriers this workshop aimed to address is the multidisciplinary nature of LAC. Since lidar suppliers, wind turbine manufacturers, and researchers typically focus on their own areas of expertise, it is possible that current lidar systems are not optimal for control purposes. This paper summarizes the results of the workshop, addressing both practical and theoretical aspects, beginning with a review of the literature on lidar optimization for control applications. Next, barriers to the use of lidar for wind turbine control are identified, such as availability and reliability concerns, followed by practical suggestions for mitigating those barriers. From a theoretical perspective, the optimization of lidar scan patterns by minimizing the error between the measurements and the rotor effective wind speed of interest is discussed. Frequency domain methods for directly calculating measurement error using a stochastic wind field model are reviewed and applied to the optimization of several continuous wave and pulsed Doppler lidar scan patterns based on commercially-available systems. An overview of the design process for a lidar-assisted pitch controller for rotor speed regulation highlights design choices that can impact the usefulness of lidar measurements beyond scan pattern optimization. Finally, using measurements from an optimized scan pattern, it is shown that the rotor speed regulation achieved after optimizing the lidar-assisted control scenario via time domain simulations matches the performance predicted by the theoretical frequency domain model.</p>",

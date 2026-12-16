@@ -9,7 +9,7 @@
   "expected_slug": "github-ieawindsystems-windio",
   "source_system": "github",
   "source_id": "IEAWindSystems/windIO",
-  "source_key": "4a61df862d56a12b328e76be1261eaa5d622eb84:2.1.1:0de205c28644697a~m2",
+  "source_key": "2.1.1:0abd593954123cc8a3287a7cba766b6db4552d38:429ee593feb12ce9~m5",
   "expected_included": true,
   "source": {
     "title": "IEAWindSystems/windIO",
@@ -25,7 +25,6 @@
     "license_raw": "Apache-2.0",
     "license_id": "apache",
     "resource_kind": "software",
-    "access_status": "open",
     "keywords": [],
     "resources": [
       {
@@ -40,16 +39,14 @@
       }
     ],
     "related_identifiers": [],
-    "iea_task": [
-      "task-37"
-    ],
+    "iea_task": [],
     "withdrawn": false,
     "extra": {
       "github_repo_id": 263153228,
       "github_full_name": "IEAWindSystems/windIO",
       "github_owner": "IEAWindSystems",
       "github_default_branch": "main",
-      "github_head_sha": "4a61df862d56a12b328e76be1261eaa5d622eb84",
+      "github_readme_sha": "0abd593954123cc8a3287a7cba766b6db4552d38",
       "github_archived": false,
       "github_fork": false,
       "github_size_kb": 5615,
@@ -61,9 +58,6 @@
     }
   },
   "provenance": {
-    "iea_task": {
-      "extraction_method": "pattern"
-    },
     "license_id": {
       "extraction_method": "pattern"
     },

@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “Task 19 RP 13 WIND ENERGY PROJECTS IN COLD CLIMATES.pdf”."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.14179846\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Kjeller Vindteknikk (Norway)\",\"family\":\"Bredesen\",\"given\":\"Rolv\",\"name\":\"Bredesen, Rolv\"},{\"family\":\"Cattin\",\"given\":\"René\",\"name\":\"Cattin, René\"},{\"family\":\"Clausen,\",\"given\":\"Niels-Erik\",\"name\":\"Clausen,, Niels-Erik\"},{\"family\":\"Davis\",\"given\":\"Neil\",\"name\":\"Davis, Neil\"},{\"family\":\"Jordaens\",\"given\":\"Pieter Jan\",\"name\":\"Jordaens, Pieter Jan\"},{\"family\":\"Khadiri-Yazami\",\"given\":\"Zouhair\",\"name\":\"Khadiri-Yazami, Zouhair\"},{\"family\":\"Klintström\",\"given\":\"Rebecka\",\"name\":\"Klintström, Rebecka\"},{\"family\":\"Krenn\",\"given\":\"Andreas\",\"name\":\"Krenn, Andreas\"},{\"family\":\"Lehtomäki\",\"given\":\"Ville\",\"name\":\"Lehtomäki, Ville\"},{\"family\":\"Ronsten\",\"given\":\"Göran\",\"name\":\"Ronsten, Göran\"},{\"family\":\"Wadham-Gagnon\",\"given\":\"Matthew\",\"name\":\"Wadham-Gagnon, Matthew\"},{\"family\":\"Wickman\",\"given\":\"Helena\",\"name\":\"Wickman, Helena\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:09Z\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:coldclimatewind\",\"system\":\"zenodo\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:57Z\",\"label\":\"Its DataCite record mentions “IEA Wind TCP”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind TCP\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.14179845\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind TCP\" and community:coldclimatewind, which is an IEA Wind attribution."
+      "value": "In the Task 54 Zenodo community; its DataCite record mentions “IEA Wind TCP”."
     },
     {
       "key": "last_seen",
@@ -53,12 +65,12 @@
       "value": "active"
     },
     {
-      "key": "local_links",
-      "value": "[{\"label\":\"Also catalogued as 10.5281/zenodo.14179846\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.14179846\"}]"
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
-      "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.14179845\"}]"
     },
     {
       "key": "published_date",
@@ -82,15 +94,15 @@
     },
     {
       "key": "source_id",
-      "value": "14179846"
+      "value": "10.5281/zenodo.14179845"
     },
     {
       "key": "source_key",
-      "value": "8@10.5281/zenodo.14179846~m3"
+      "value": "2024-11-18T14:25:31Z~m2"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
@@ -98,11 +110,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/14179846"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.14179845"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/14179846\",\"https://zenodo.org/doi/10.5281/zenodo.14179845\",\"https://zenodo.org/doi/10.5281/zenodo.14179846\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.14179845\",\"https://zenodo.org/records/14179846\"]"
     },
     {
       "key": "withdrawn",

@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Abel\",\"given\":\"Riley\",\"name\":\"Abel, Riley\",\"orcid\":\"0000-0003-2438-8794\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Schwarz\",\"given\":\"Marty\",\"name\":\"Schwarz, Marty\",\"orcid\":\"0000-0001-5055-0439\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Leighton\",\"given\":\"Daniel\",\"name\":\"Leighton, Daniel\",\"orcid\":\"0000-0002-7107-7684\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Starke\",\"given\":\"Genevieve\",\"name\":\"Starke, Genevieve\",\"orcid\":\"0000-0001-9554-8455\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Bay\",\"given\":\"Chris\",\"name\":\"Bay, Chris\",\"orcid\":\"0000-0002-2658-5559\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"family\":\"Wimer\",\"given\":\"Nicholas\",\"name\":\"Wimer, Nicholas\",\"orcid\":\"0000-0001-5083-0799\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.7799/3007835\"}]"
     },
     {
       "key": "doi",
@@ -26,7 +38,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:creators.affiliation.name:\"IEA Wind\" OR descriptions.description:\"IEA Wind\", which is an IEA Wind attribution."
+      "value": "Its DataCite record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -38,7 +50,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/servlets/purl/3007835\"}]"
     },
     {
       "key": "published_date",

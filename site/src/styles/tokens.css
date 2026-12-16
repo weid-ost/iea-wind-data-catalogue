@@ -119,6 +119,11 @@
   --panel-warning-bar: #976D16;
   --panel-danger-bar: #B05D54;
   --panel-violet-bar: #8766AC;
+  --integrity-stated: #587D66;
+  --integrity-secondary: #3D78B2;
+  --integrity-ai: #8766AC;
+  --integrity-uncertain: #976D16;
+  --integrity-conflict: #B05D54;
 }
 
 /* Semantic tier only. Primitives above are never redefined. */
@@ -153,6 +158,11 @@
     --panel-warning-bar: #A67F38;
     --panel-danger-bar: #BE7168;
     --panel-violet-bar: #9779BA;
+    --integrity-stated: #5B9070;
+    --integrity-secondary: #5389BF;
+    --integrity-ai: #9779BA;
+    --integrity-uncertain: #A67F38;
+    --integrity-conflict: #BE7168;
   }
 }
 
@@ -186,4 +196,9 @@
   --panel-warning-bar: #A67F38;
   --panel-danger-bar: #BE7168;
   --panel-violet-bar: #9779BA;
+  --integrity-stated: #5B9070;
+  --integrity-secondary: #5389BF;
+  --integrity-ai: #9779BA;
+  --integrity-uncertain: #A67F38;
+  --integrity-conflict: #BE7168;
 }

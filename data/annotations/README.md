@@ -70,4 +70,8 @@ into this directory and point its `identity_key` at a record that exists.
 * `resource_kind`, `access_status`, `suppressed`, `pinned` — **scalar**: the
   latest local event wins, and if a source ever starts providing the field, the
   source displaces you and a `displacement` notice appears in the run report.
+  For `access_status` that is any evidence a source gives: the repository's
+  statement, the DOI registry's, or an open licence published for the work
+  (#55, #64). If you think the source is wrong, add a `curator_notes` entry
+  with `field: access_status`; it is rendered beside the source's value.
 * Deletion is never an option. Suppression retains the record and its URL.

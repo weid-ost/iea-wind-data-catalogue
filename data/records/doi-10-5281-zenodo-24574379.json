@@ -1,12 +1,24 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its 2 files, “awaken.derived.terrain.parquet” among them."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.24574380\"]"
+    },
+    {
       "key": "authors",
       "value": "[{\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-07T15:24:44Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-15T08:03:12Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/24574380\"}]"
     },
     {
       "key": "doi",
@@ -25,12 +37,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-57\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:\"IEA Wind Task\", which is an IEA Wind attribution."
+      "value": "Its title names Task 57; its keywords name Task 57; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
@@ -50,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.24574379\"}]"
     },
     {
       "key": "published_date",
@@ -74,15 +94,15 @@
     },
     {
       "key": "source_id",
-      "value": "24574380"
+      "value": "10.5281/zenodo.24574379"
     },
     {
       "key": "source_key",
-      "value": "14@10.5281/zenodo.24574380~m3"
+      "value": "2026-12-02T14:51:39Z~m2"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
@@ -90,18 +110,22 @@
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/24574380"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.24574379"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/24574380\",\"https://zenodo.org/doi/10.5281/zenodo.24574379\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.24574379\",\"https://zenodo.org/records/24574380\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-57"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-24574379",
   "notes": "A ready-to-use benchmark for wind farm wake models: the observations of one diurnal cycle at the King Plains wind farm, Oklahoma, on 24 August 2023 (a nocturnal low-level jet, a stable night and an unstable afternoon) as released to the 16 participating groups of the AWAKEN benchmark of IEA Wind TCP Task 57 (JAM), over three phases of progressively richer observations: turbine SCADA at 1 min, profiling and scanning lidar wind profiles, nacelle-lidar wake scans, sonic anemometers, thermodynamic profiles and air density, with the turbine layout of King Plains and Armadillo Flats and the terrain.\n\nThe observations are published as 52 netCDF files of the three phase archives of the benchmark inputs record: 10.5281/zenodo.15623845 (see Related works). This record holds machine readble sidecar metadata for those files in croissant.json (mlcroissant 1.0). Additionally this record supplies a derived awaken.derived.terrain.parquet file with processed terrain data.\n\nThe metdata file describes the three archives and every file used from them, each with its SHA-256, and the observation tables built from those files: every column with its type, its QUDT unit, its meaning, the netCDF variable it comes from, and for the lidar columns the IEA Wind Task 32 Wind Lidar Ontology concept. Every value is as released: variables renamed to one spelling, rows in time order, nothing averaged or converted. Inline it carries the reference tables (turbines, observation sites, participants, the 41 submission-phase records) and a source-files table: all 148 files of the archives (69 distinct), their netCDF headers, which table their values go to, and every correction applied.\n\nawaken.derived.terrain.parquet is derived from the original record and is not present in the original dataset. It contains the USGS terrain of the inputs, clipped to the benchmark domain and coarsened to 50 m.\n\nThe companion code builds each observation table from its own files on first use, fetched singly from the inputs record (9 MB for everything but the 1 s and 4 s lidar streams), checks each file against its SHA-256 here, and scores your own model against the observations with the metric definitions of the benchmark papers, on your own machine. The participants' model results are not available. Only the Participant 2 submission was reporduced using openly published setup files. \n\nCompanion code: https://github.com/WeDoWind/IEA-Wind-Task-57-awaken_benchmark",

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from pathlib import Path
 from typing import Iterable
 
@@ -13,12 +14,15 @@ from harvest.adapters.base import (
     Adapter,
     SourceConfig,
     SourceUnreachable,
+    code_fingerprint,
+    fetch_state_scope,
     get_adapter,
     load_adapters,
     payload_hash,
     run_adapter,
 )
 from harvest.events import read_events
+from harvest.http import FetchResult
 from harvest.models import (
     FieldProvenance,
     MappedObservation,
@@ -271,6 +275,192 @@ class TestANewRouteIsAChange:
         assert result.changed == 1
 
 
+class Paged(FakeAdapter):
+    """Reads each record from a page of its own, which sends an ETag, and keeps it."""
+
+    def __init__(self, records=None, not_modified: int = 0, **kwargs):  # noqa: ANN001, ANN003
+        super().__init__(records, **kwargs)
+        self.asked_with: dict | None = None
+        self.served = not_modified
+
+    def harvest(self) -> Iterable[RawObservation]:
+        self.asked_with = dict(self.fetch_state.previous)
+        self.fetch_state.not_modified += self.served  # records served from 304s
+        for raw in super().harvest():
+            yield raw
+            page = FetchResult(url=raw.url or "", status_code=200, changed=True,
+                               headers={"ETag": f'"{raw.source_key}"'})
+            self.fetch_state.keep(page, {"id": raw.source_id})
+
+
+class TestTheFetchStateIsKeptWithItsEvents:
+    """x-34 (#29): a source's validators are kept only if the run wrote every change it found.
+
+    A validator the next run sends gets a 304 for a page that has not changed
+    since this run read it. That is only safe if everything the page yielded
+    this run is in the log, so a run that deferred a change (x-26), lost one to
+    an error, or wrote nothing at all leaves the last committed state, and the
+    next run reads those pages in full.
+    """
+
+    def _committed(self, adapter: Adapter, urls: dict | None = None) -> dict:
+        return {adapter.source_name: {**fetch_state_scope(adapter),
+                                      "urls": urls or {"https://example.org/old": {"etag": '"old"'}}}}
+
+    def test_a_run_that_wrote_everything_keeps_what_it_read(self, events_dir: Path) -> None:
+        states: dict = {}
+        run_adapter(Paged(records(2)), max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert states["fake"]["urls"] == {
+            "https://example.org/0": {"etag": '"rev-0"', "memo": {"id": "0"}},
+            "https://example.org/1": {"etag": '"rev-1"', "memo": {"id": "1"}},
+        }
+
+    def test_a_run_that_deferred_a_change_leaves_the_last_committed_state(
+        self, events_dir: Path
+    ) -> None:
+        adapter = Paged(records(3))
+        states = self._committed(adapter)
+        before = copy.deepcopy(states)
+        result = run_adapter(adapter, max_changes=1, events_dir=events_dir, fetch_states=states)
+        assert result.deferred == 2
+        assert states == before
+
+    def test_a_run_that_lost_a_record_to_an_error_leaves_it(self, events_dir: Path) -> None:
+        class HalfBroken(Paged):
+            def map(self, raw: RawObservation) -> MappedObservation:
+                if raw.source_id == "1":
+                    raise ValueError("unexpected payload shape")
+                return super().map(raw)
+
+        adapter = HalfBroken(records(3))
+        states = self._committed(adapter)
+        before = copy.deepcopy(states)
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert states == before
+
+    def test_an_unreachable_source_leaves_it(self, events_dir: Path) -> None:
+        adapter = Paged([], fail=SourceUnreachable("down"))
+        states = self._committed(adapter)
+        before = copy.deepcopy(states)
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert states == before
+
+    def test_a_dry_run_leaves_it(self, events_dir: Path) -> None:
+        adapter = Paged(records(2))
+        states = self._committed(adapter)
+        before = copy.deepcopy(states)
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, dry_run=True, fetch_states=states)
+        assert states == before
+
+    def test_a_run_asks_with_what_the_last_committed_run_kept(self, events_dir: Path) -> None:
+        adapter = Paged(records(1))
+        states = self._committed(adapter)
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert adapter.asked_with == {"https://example.org/old": {"etag": '"old"'}}
+
+    def test_a_change_to_the_harvester_s_code_reads_every_page_in_full(
+        self, events_dir: Path
+    ) -> None:
+        """A page that answers 304 yields nothing, so a new MAPPING_VERSION
+        (ADR-0041), a renamed route or a respelled DOI would reach only the
+        pages that moved."""
+        adapter = Paged(records(1))
+        states = self._committed(adapter)
+        states["fake"]["code"] = "the code before"
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert adapter.asked_with == {}
+        assert states["fake"]["code"] == fetch_state_scope(adapter)["code"]
+
+    def test_an_edited_sources_yaml_entry_reads_every_page_in_full(
+        self, events_dir: Path
+    ) -> None:
+        states = self._committed(Paged())
+        adapter = Paged(records(1), config=SourceConfig(name="fake", options={"queries": ["new"]}))
+        run_adapter(adapter, max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert adapter.asked_with == {}
+
+    def test_records_served_from_304s_count_as_seen_and_unchanged(
+        self, events_dir: Path
+    ) -> None:
+        result = run_adapter(Paged(records(1), not_modified=4), max_changes=5,
+                             events_dir=events_dir, fetch_states={})
+        assert (result.seen, result.changed, result.skipped_unchanged, result.not_modified) == (
+            5, 1, 4, 4
+        )
+        assert result.as_dict()["not_modified"] == 4
+
+    def test_another_source_s_state_is_left_alone(self, events_dir: Path) -> None:
+        states = {"other": {"urls": {"https://example.org/x": {"etag": '"x"'}}}}
+        run_adapter(Paged(records(1)), max_changes=5, events_dir=events_dir, fetch_states=states)
+        assert states["other"] == {"urls": {"https://example.org/x": {"etag": '"x"'}}}
+
+
+class TestTheCodeFingerprint:
+    def _package(self, directory: Path, **files: str) -> Path:
+        for name, text in files.items():
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        return directory
+
+    def test_the_same_code_has_the_same_fingerprint(self, tmp_path: Path) -> None:
+        one = self._package(tmp_path / "one", **{"a.py": "x = 1\n", "adapters/b.py": "y = 2\n"})
+        two = self._package(tmp_path / "two", **{"adapters/b.py": "y = 2\n", "a.py": "x = 1\n"})
+        assert code_fingerprint(one) == code_fingerprint(two)
+
+    def test_a_change_to_any_module_changes_it(self, tmp_path: Path) -> None:
+        one = self._package(tmp_path / "one", **{"a.py": "x = 1\n", "adapters/b.py": "y = 2\n"})
+        two = self._package(tmp_path / "two", **{"a.py": "x = 1\n", "adapters/b.py": "y = 3\n"})
+        assert code_fingerprint(one) != code_fingerprint(two)
+
+    def test_only_code_counts(self, tmp_path: Path) -> None:
+        one = self._package(tmp_path / "one", **{"a.py": "x = 1\n"})
+        two = self._package(tmp_path / "two", **{"a.py": "x = 1\n", "CONTRACT.md": "words\n"})
+        assert code_fingerprint(one) == code_fingerprint(two)
+
+    #: An adapter that imports a helper, a helper's own import, and a module
+    #: neither imports (follow-up to #67: one adapter's fetch state is kept by
+    #: the code that shapes it, not by every file in harvest/).
+    SCOPED = {
+        "__init__.py": "",
+        "adapters/__init__.py": "",
+        "adapters/one.py": "from harvest import helper\nimport harvest.adapters.base\n",
+        "adapters/base.py": "def f():\n    from harvest.deep import x\n",
+        "adapters/two.py": "from harvest import unrelated\n",
+        "helper.py": "y = 1\n",
+        "deep.py": "x = 1\n",
+        "unrelated.py": "z = 1\n",
+    }
+
+    def scoped(self, directory: Path, **changes: str) -> str:
+        package = self._package(directory / "harvest", **{**self.SCOPED, **changes})
+        return code_fingerprint(package, package / "adapters" / "one.py")
+
+    def test_a_change_to_a_module_the_adapter_does_not_import_keeps_its_fetch_state(
+        self, tmp_path: Path
+    ) -> None:
+        assert self.scoped(tmp_path / "a") == self.scoped(tmp_path / "b", **{"unrelated.py": "z = 2\n"})
+        assert self.scoped(tmp_path / "a") == self.scoped(tmp_path / "c", **{"adapters/two.py": "\n"})
+
+    @pytest.mark.parametrize("module", ["adapters/one.py", "helper.py", "deep.py", "__init__.py",
+                                        "adapters/__init__.py"])
+    def test_a_change_to_its_own_module_or_what_it_imports_discards_it(
+        self, tmp_path: Path, module: str
+    ) -> None:
+        """Transitively, and a lazy import inside a function counts too."""
+        assert self.scoped(tmp_path / "a") != self.scoped(tmp_path / "b", **{module: "# changed\n"})
+
+    def test_each_real_adapter_is_scoped_to_its_own_imports(self) -> None:
+        from harvest.adapters import load_adapters
+        from harvest.adapters.base import HARVEST_PACKAGE, available_adapters, imported_modules
+
+        load_adapters()
+        for name, adapter in available_adapters().items():
+            modules = imported_modules(HARVEST_PACKAGE, HARVEST_PACKAGE / "adapters" / f"{name}.py")
+            assert HARVEST_PACKAGE / "adapters" / f"{name}.py" in modules, name
+            assert HARVEST_PACKAGE / "claims.py" not in modules, f"{name} does not read claims"
+
+
 class TestDegradation:
     """wdh-07: an adapter that cannot reach its source disables itself cleanly."""
 
@@ -337,6 +527,77 @@ class TestDegradation:
         adapter = FakeAdapter([], fail=RuntimeError("boom"))
         run_adapter(adapter, max_changes=5, events_dir=events_dir)
         assert adapter.closed is True
+
+
+class TestReadInPart:
+    """#40: a source the run reached but could not read all of says so.
+
+    A failed later page used to be a log line, and the run report said the
+    source was fine. The site names a source read in part, so the report has to
+    know: what ``harvest()`` lists in ``unread``, and every request a host's
+    spent time budget stopped while the source was read.
+    """
+
+    class PartlyRead(FakeAdapter):
+        def harvest(self) -> Iterable[RawObservation]:
+            yield from super().harvest()
+            self.unread.append("query:x page 2: HTTP 503")
+
+    def test_what_harvest_could_not_read_reaches_the_result(self, events_dir: Path) -> None:
+        result = run_adapter(self.PartlyRead(records(2)), max_changes=5, events_dir=events_dir)
+        assert result.reachable is True and result.changed == 2
+        assert result.unread == ["query:x page 2: HTTP 503"]
+        assert result.as_dict()["unread"] == ["query:x page 2: HTTP 503"]
+
+    def test_a_source_read_in_full_has_nothing_unread(self, events_dir: Path) -> None:
+        result = run_adapter(FakeAdapter(records(2)), max_changes=5, events_dir=events_dir)
+        assert result.unread == []
+
+    def test_each_run_starts_with_nothing_unread(self, events_dir: Path) -> None:
+        adapter = self.PartlyRead(records(1))
+        run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        adapter.records = []
+        assert run_adapter(adapter, max_changes=5, events_dir=events_dir).unread == [
+            "query:x page 2: HTTP 503"
+        ], "one line from this run, not two"
+
+    def test_requests_a_spent_time_budget_stopped_make_it_read_in_part(
+        self, events_dir: Path
+    ) -> None:
+        import httpx
+
+        from harvest import http
+
+        http.PACER.configure({"example.org": {"max_seconds_per_run": 1}})
+        http.PACER.hosts["example.org"].spent = 5.0
+        http.PACER.hosts["example.org"].skipped = 4  # an earlier source's, not this one's
+
+        class Budgeted(FakeAdapter):
+            def harvest(self) -> Iterable[RawObservation]:
+                yield from super().harvest()
+                for page in (2, 3):
+                    try:
+                        http.PACER.send(httpx.Request("GET", f"https://example.org/?page={page}"),
+                                        transport=None)
+                    except http.HostBudgetSpent:
+                        continue
+
+        result = run_adapter(Budgeted(records(1)), max_changes=5, events_dir=events_dir)
+        assert result.reachable is True
+        assert result.unread == [
+            "example.org: 2 request(s) not sent, because the host's time budget for the run "
+            "was spent"
+        ]
+
+    def test_an_unreachable_source_keeps_what_it_could_not_read(self, events_dir: Path) -> None:
+        class Dead(FakeAdapter):
+            def harvest(self) -> Iterable[RawObservation]:
+                self.unread.append("query:x page 1: HTTP 503")
+                raise SourceUnreachable("; ".join(self.unread))
+
+        result = run_adapter(Dead([]), max_changes=5, events_dir=events_dir)
+        assert result.reachable is False
+        assert result.unread == ["query:x page 1: HTTP 503"]
 
 
 class TestSourceConfig:

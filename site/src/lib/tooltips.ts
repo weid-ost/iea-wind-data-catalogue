@@ -9,8 +9,8 @@
  * register, so an unknown task still gets a sensible, non-empty tooltip.
  */
 import { taskShort, taskTitle } from './registers';
-import { sourceLabel } from './record';
 import {
+  classificationLabel,
   kindDefinition,
   kindLabel,
   statusDefinition,
@@ -18,18 +18,17 @@ import {
   termDefinition,
   termLabel,
   typeDefinition,
-  typeEntry,
-  typeLabel,
 } from './vocabulary';
 
 export interface Tip {
   title: string;
-  body: string;
+  /** Omitted when the title says it all. */
+  body?: string;
 }
 
 /**
  * Every tooltip body below is the definition from `vocabulary.yaml` verbatim —
- * the same sentence the About page's Definitions section prints (ADR-0040).
+ * the same sentence the Definitions page prints (ADR-0040).
  * The wording used to live here in parallel with the page that explained it,
  * which is how a chip and its explanation drift apart.
  */
@@ -39,47 +38,29 @@ export const kindTip = (kind: string): Tip => ({
 });
 
 /**
- * The specific type below the kind. The title shows the pair — "Report › IEA
- * Wind Recommended Practice" — because the value is only meaningful under its
- * parent, and the reader is looking at a chip that filters on the specific one.
+ * The type, titled as the record's Type row reads — "IEA Wind Recommended
+ * Practice (Report)" — because the value is only meaningful under its kind. The
+ * stored kind places a type the vocabulary does not define (fixture r-15).
  */
-export const resourceTypeTip = (type: string): Tip => {
-  const entry = typeEntry(type);
-  const parent = entry?.kind ? `${kindLabel(entry.kind)} › ` : '';
+export const resourceTypeTip = (type: string, kind?: string): Tip => ({
+  title: classificationLabel(type, kind),
+  body: typeDefinition(type) || "Not yet defined in the catalogue's vocabulary; shown as stated.",
+});
+
+/** The definition, then the record's own basis for it (`extras.access_basis`, #55). */
+export const availabilityTip = (status: string, basis?: string): Tip => {
+  const definition = statusDefinition(status) || statusDefinition('unknown');
   return {
-    title: `${parent}${typeLabel(type)}`,
-    body: typeDefinition(type) || 'The specific type of thing this record describes.',
+    title: `Availability: ${statusLabel(status) || statusLabel('unknown')}`,
+    body: basis ? `${definition} ${basis}` : definition,
   };
 };
 
-export const availabilityTip = (status: string): Tip => ({
-  title: `Availability: ${statusLabel(status) || statusLabel('unknown')}`,
-  body: statusDefinition(status) || statusDefinition('unknown'),
+/** Any term in the register, as its label and its definition. */
+export const termTip = (name: string): Tip => ({
+  title: termLabel(name),
+  body: termDefinition(name),
 });
-
-export const sourceTip = (system: string): Tip => ({
-  title: `${termLabel('source')}: ${sourceLabel(system)}`,
-  body: `${termDefinition('source')} This record's metadata was harvested from ${sourceLabel(
-    system
-  )}; the chip filters the catalogue to everything that came from there.`,
-});
-
-/** Where the artifact itself lives, as against where we read about it. */
-export const hostTip = (host: string): Tip => ({
-  title: `${termLabel('host')}: ${host}`,
-  body: termDefinition('host'),
-});
-
-/** The banner on a record that was merged away into another. */
-export const mergedTip: Tip = {
-  title: termLabel('merged-record'),
-  body: termDefinition('merged-record'),
-};
-
-export const conceptDoiTip: Tip = {
-  title: termLabel('concept-doi'),
-  body: termDefinition('concept-doi'),
-};
 
 /**
  * A concise scope line per Task. Covers every Task present in the 30 records
@@ -116,7 +97,7 @@ export const taskTip = (task: string): Tip => {
 
 export const withdrawnTip: Tip = {
   title: 'Withdrawn upstream',
-  body: 'The source has removed or retracted this record. The catalogue keeps it, but no longer offers its files.',
+  body: 'Removed or retracted where it was published. The catalogue keeps the record, but no longer offers its files.',
 };
 
 export const inferredTip = (count: number): Tip => ({
@@ -125,6 +106,6 @@ export const inferredTip = (count: number): Tip => ({
 });
 
 export const pinnedTip: Tip = {
-  title: 'Pinned extraction',
-  body: 'A curator corrected the machine extraction; the correction holds even when the source page changes.',
+  title: 'Pinned by a curator',
+  body: 'A curator corrected the machine extraction; the correction holds even when the page it was read from changes.',
 };

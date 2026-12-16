@@ -7,7 +7,7 @@
   "identity_key": "10.5281/zenodo.4562391",
   "source_system": "zenodo",
   "source_id": "4562392",
-  "source_key": "5@10.5281/zenodo.4562392~m3",
+  "source_key": "5@10.5281/zenodo.4562392~m5",
   "source": {
     "title": "Wind Energy as a Use Case for General Energy System Integration",
     "notes": "<p>Emerging data sharing protocols such as Open Energy, and the broader context of green finance and sustainable development goals, are discussed. The practical example of the digital integration of wind energy projects is considered, with particular emphasis on the role of wind data, specifically those obtained using lidar.</p>\n\n<p>Originally presented at the Windpower Data and Digital Innovation Forum 2021.</p>",
@@ -35,17 +35,11 @@
         "format": "pptx"
       }
     ],
-    "related_identifiers": [
-      {
-        "relation": "IsVersionOf",
-        "identifier": "10.5281/zenodo.4562391",
-        "identifier_type": "DOI"
-      }
+    "related_identifiers": [],
+    "alias_dois": [
+      "10.5281/zenodo.4562392"
     ],
-    "iea_task": [
-      "task-32",
-      "task-43"
-    ],
+    "iea_task": [],
     "withdrawn": false,
     "extra": {
       "zenodo_concept_recid": "4562391",
@@ -54,7 +48,10 @@
         "title": "Presentation",
         "type": "presentation"
       },
-      "zenodo_version_doi": "10.5281/zenodo.4562392"
+      "zenodo_communities": [
+        "ieawindtask32",
+        "iea_wind_task_43"
+      ]
     }
   },
   "provenance": {
@@ -63,9 +60,6 @@
     },
     "doi": {
       "extraction_method": "api"
-    },
-    "iea_task": {
-      "extraction_method": "pattern"
     },
     "license_id": {
       "extraction_method": "pattern"

@@ -1,20 +1,20 @@
 {
   "fixture_id": "dc-06-related-identifiers",
   "fixture_kind": "source_namespace",
-  "case": "Cites, IsVersionOf and IsPartOf populated — links only, never new records",
+  "case": "Cites, IsVersionOf and IsPartOf populated — links only; the IsVersionOf target is the record this version is keyed on",
   "provenance_note": "Captured verbatim from https://api.datacite.org/dois/10.5281/zenodo.4033073 on 2026-08-31.",
-  "note": "Eight related identifiers across three relation types, mixing DOI and URL targets. They are mapped into source.related_identifiers (set-valued, so they union across sources) and nothing else: harvest() yields only the DOIs the configured queries returned, so no target here can become a record. DOI-typed targets are case-normalised so the union actually unions.",
+  "note": "Eight related identifiers across three relation types, mixing DOI and URL targets. They are mapped into source.related_identifiers (set-valued, so they union across sources) and nothing else: no target here becomes a record of its own. The one exception is not a link: this DOI is a Zenodo version, and its IsVersionOf names its concept, 10.5281/zenodo.4033072, which is the record it is keyed on and whose alias it is (#52; the concept's own record is dc-10). DOI-typed targets are case-normalised so the union actually unions.",
   "raw": "raw/dc-06-related-identifiers.json",
-  "identity_key": "10.5281/zenodo.4033073",
+  "identity_key": "10.5281/zenodo.4033072",
   "source_system": "datacite",
   "source_id": "10.5281/zenodo.4033073",
-  "source_key": "2020-10-29T07:32:46Z~m2",
-  "expected_slug": "doi-10-5281-zenodo-4033073",
+  "source_key": "2020-10-29T07:32:46Z~m3",
+  "expected_slug": "doi-10-5281-zenodo-4033072",
   "findable": true,
   "source": {
     "title": "DTU Wind Energy metadata and terminology",
     "notes": "The main focus of the wind energy domain is to provide practical solutions that will result in cost-effective electricity produced from the wind. To achieve such goals, the wind energy domain is characterized as a multi-disciplinary domain, reusing, mixing and contributing to solutions in fields of Earth Sciences, Mechanical and Electrical Engineering, Material Science, Computer Science and Social Science. Due to multidisciplinarity it is essential to establish common terminology to boost sharing and reuse of data, and general understanding across the domain. In 2017, through the international collaboration with domain experts, several wind energy related taxonomies (e.g., research topics, external conditions, etc.) were developed to enable better description of published datasets. These taxonomies have been initially implemented in 2018 in DTU Data (university instance of figshare), and later in sharewind (instance of b2share). Recently, in the Marinet2 project we have proposed metadata schemas , by generalizing seadatanet standard, for data streams (i.e., recorded parameters) and datasets (collection of data streams) for preparing datasets in NetCDF format for publishing and preservation. To establish a controlled vocabulary of parameters, and thus assure same naming convention across datasets, we are fusing existing vocabularies from Earth Ocean domain (e.g., CF standard name convention, BODC) and terminologies used in IEC standards for wind turbine performance assessment. Follow up steps will be to build a collection of ‘standards’ for wind energy domain under FAIRsharing.org, work towards their implementation during the AWAKEN project, disseminate them through IEA Wind and EERA JP WIND.",
-    "doi": "10.5281/zenodo.4033073",
+    "doi": "10.5281/zenodo.4033072",
     "url": "https://zenodo.org/record/4033073",
     "source_urls": [
       "https://zenodo.org/record/4033073"
@@ -33,7 +33,6 @@
     "license_raw": "cc-by-nc-nd-4.0",
     "license_id": "cc-nc-nd",
     "resource_kind": "publication",
-    "access_status": "open",
     "keywords": [
       "FAIR",
       "RDA",
@@ -81,6 +80,9 @@
         "identifier_type": "URL",
         "relation": "IsPartOf"
       }
+    ],
+    "alias_dois": [
+      "10.5281/zenodo.4033073"
     ],
     "iea_task": [],
     "withdrawn": false,
@@ -146,9 +148,6 @@
     },
     "resource_kind": {
       "extraction_method": "api"
-    },
-    "access_status": {
-      "extraction_method": "pattern"
     }
   }
 }

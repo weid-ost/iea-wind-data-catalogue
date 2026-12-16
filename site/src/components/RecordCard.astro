@@ -23,8 +23,7 @@ import {
   plainText,
   resourceKindOf,
   resourceTypeOf,
-  sourceSystemsOf,
-  sourceUrlsOf,
+  publishedAtOf,
   tasksOf,
   truncate,
   yearOf,
@@ -49,10 +48,10 @@ const doi = extra(pkg, 'doi');
 const withdrawn = isWithdrawn(pkg);
 const inferred = inferredFields(pkg);
 // A straight line to the original: the DOI resolves to the publisher, otherwise
-// the first source URL. The <SourceLink> names the destination and puts the
-// upstream URL through the scheme allow-list itself (site-01).
-const source = sourceSystemsOf(pkg)[0];
-const sourceUrl = extra(pkg, 'source_url') ?? sourceUrlsOf(pkg)[0];
+// the first place it is published. The <SourceLink> names the destination and
+// puts the upstream URL through the scheme allow-list itself (site-01).
+const publishedAt = publishedAtOf(pkg)[0];
+const sourceUrl = publishedAt?.url ?? extra(pkg, 'source_url');
 ---
 
 <article class="card">
@@ -72,7 +71,11 @@ const sourceUrl = extra(pkg, 'source_url') ?? sourceUrlsOf(pkg)[0];
     {/* The specific type only: it implies its parent kind, its tooltip names
         it, and two classification chips per card is noise. */}
     {(kind || resourceType) && <ResourceTypeBadge kind={kind} type={resourceType} />}
-    <AvailabilityBadge status={extra(pkg, 'access_status')} embargoDate={extra(pkg, 'embargo_date')} />
+    <AvailabilityBadge
+      status={extra(pkg, 'access_status')}
+      embargoDate={extra(pkg, 'embargo_date')}
+      basis={extra(pkg, 'access_basis')}
+    />
     {withdrawn && <Badge tone="withdrawn" icon="⊘" tip={withdrawnTip}>Withdrawn upstream</Badge>}
     {inferred.length > 0 && (
       <Badge tone="llm" icon="◈" tip={inferredTip(inferred.length)}>
@@ -82,9 +85,15 @@ const sourceUrl = extra(pkg, 'source_url') ?? sourceUrlsOf(pkg)[0];
     {tasksOf(pkg).map((task) => <TaskChip task={task} />)}
   </div>
 
+  {Astro.slots.has('default') && (
+    <div class="card__note">
+      <slot />
+    </div>
+  )}
+
   {(doi || sourceUrl) && (
     <div class="card__footer">
-      <SourceLink source={source} doi={doi} url={sourceUrl} title={pkg.title} />
+      <SourceLink host={publishedAt?.label} doi={doi} url={sourceUrl} title={pkg.title} />
     </div>
   )}
 </article>
@@ -131,6 +140,11 @@ const sourceUrl = extra(pkg, 'source_url') ?? sourceUrlsOf(pkg)[0];
 
   .card__meta {
     gap: var(--space-2);
+  }
+
+  /* What a page adds about the record: the Not included page's routes and reason. */
+  .card__note {
+    margin-block-start: var(--space-3);
   }
 
   /* Bottom-right: the source pill sits at the trailing edge of the card. */

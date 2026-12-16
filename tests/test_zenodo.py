@@ -11,6 +11,7 @@ fake client.
 from __future__ import annotations
 
 import json
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -23,9 +24,11 @@ from harvest.adapters.zenodo import (
     ZENODO_API,
     ZenodoAdapter,
     access_status_for,
+    names_subject,
     resource_kind_for,
     tasks_for_community,
 )
+from harvest.adapters.crossref import title_pattern
 from harvest.ckan_compat import validate_package
 from harvest.events import read_events, replay, resolve
 from harvest.http import FetchResult
@@ -84,11 +87,11 @@ def observation(fixture: dict[str, Any]) -> RawObservation:
         fetched_at="2026-08-31T00:00:00Z",
         url=(payload.get("links") or {}).get("self_html"),
         payload=payload,
-        # Only the backfill fixture sets one (zen-13): an enrichment is mapped
-        # onto the identity the catalogue already holds, not the one this
-        # payload's concept DOI would produce.
-        identity_override=fixture.get("identity_override"),
     )
+
+
+#: Four consecutive weeks: every DOI is due a refresh in exactly one of them (#53).
+WEEKS = [date(2026, 12, 14) + timedelta(weeks=n) for n in range(4)]
 
 
 def configured_adapter(client: Any = None) -> ZenodoAdapter:
@@ -140,6 +143,10 @@ class FakeClient:
 
     def close(self) -> None:
         self.closed = True
+
+
+#: What every subject search's URL carries, and nothing else's (#31).
+SUBJECT = "metadata.subjects.subject"
 
 
 def listing(*payloads: dict[str, Any]) -> dict[str, Any]:
@@ -352,16 +359,16 @@ class TestConceptVersusVersion:
         assert mapped.identity_key != payload["doi"]
         assert mapped.source.doi == payload["conceptdoi"]
 
-    def test_the_version_doi_survives_where_it_belongs(self) -> None:
+    def test_the_version_doi_survives_as_an_alias(self) -> None:
+        """#52: one place for it, which a search and a citation both read."""
         fixture = fixture_by_id("zen-02-concept-vs-version")
         payload = raw_payload(fixture)
         source = configured_adapter().map(observation(fixture)).source
-        assert source.extra["zenodo_version_doi"] == payload["doi"]
-        assert {
-            "relation": "IsVersionOf",
-            "identifier": payload["conceptdoi"],
-            "identifier_type": "DOI",
-        } in source.related_identifiers
+        assert source.alias_dois == [payload["doi"]]
+        assert "zenodo_version_doi" not in source.extra
+        assert not any(
+            item.get("identifier") == payload["conceptdoi"] for item in source.related_identifiers
+        )
 
     def test_thirteen_versions_are_one_record_not_thirteen(self) -> None:
         """The two fixtures are different versions of one concept."""
@@ -595,13 +602,51 @@ class TestCreatorsAndEncoding:
 # ---------------------------------------------------------------------------
 
 
+def community_tasks_of(source: Any, events_dir: Path | None = None, root: Path | None = None) -> list[str]:
+    """The Tasks a record holds from this Zenodo block alone, as materialise derives them."""
+    import tempfile
+
+    from harvest.claims import collect, tasks_of
+    from harvest.events import record_scrape, resolve
+
+    with tempfile.TemporaryDirectory() as scratch:
+        events_dir = events_dir or Path(scratch)
+        key = "10.5072/zenodo.community-test"
+        record_scrape(key, "zenodo", "1", "k",
+                      {**source.model_dump(mode="json", exclude_none=True), "title": "A deposit",
+                       "keywords": [], "notes": None},
+                      events_dir=events_dir, observed_at="2026-01-01T00:00:00Z")
+        return tasks_of(collect(key, resolve(key, events_dir=events_dir), root=root))
+
+
 class TestCommunitiesAndTasks:
     def test_two_communities_give_one_record_with_two_tasks(self) -> None:
         fixture = fixture_by_id("zen-11-multi-community")
         communities = raw_payload(fixture)["metadata"]["communities"]
         assert [c["id"] for c in communities] == ["ieawindtask32", "iea_wind_task_43"]
         source = configured_adapter().map(observation(fixture)).source
-        assert source.iea_task == ["task-32", "task-43"]
+        assert source.extra["zenodo_communities"] == ["ieawindtask32", "iea_wind_task_43"]
+        assert not source.iea_task, "the Tasks are sources.yaml's, read at materialise (H4)"
+        assert community_tasks_of(source) == ["task-32", "task-43"]
+
+    def test_a_community_s_task_edited_in_sources_yaml_needs_no_re_harvest(self, tmp_path: Path) -> None:
+        """H4: Zenodo's map() froze each community's Task into the block, and
+        neither the key nor the routes moved when sources.yaml was edited."""
+        import shutil
+
+        import yaml
+
+        source = configured_adapter().map(observation(fixture_by_id("zen-11-multi-community"))).source
+        root = tmp_path / "edited"
+        root.mkdir()
+        for name in ("groups.yaml", "organizations.yaml"):
+            shutil.copy(config.repo_root() / name, root / name)
+        sources = yaml.safe_load((config.repo_root() / "sources.yaml").read_text(encoding="utf-8"))
+        for entry in sources["sources"]["zenodo"]["communities"]:
+            if entry.get("slug") == "ieawindtask32":
+                entry["iea_task"] = ["task-52"]
+        (root / "sources.yaml").write_text(yaml.safe_dump(sources), encoding="utf-8")
+        assert community_tasks_of(source, tmp_path / "events", root) == ["task-43", "task-52"]
 
     def test_a_double_harvest_writes_exactly_one_event(self, events_dir: Path) -> None:
         """The record is in two configured communities; both listings return it."""
@@ -678,7 +723,7 @@ class TestCommunitiesAndTasks:
         assert [c["id"] for c in raw_payload(fixture)["metadata"]["communities"]] == [
             "iea_wind_task_43", "openoa"
         ]
-        assert configured_adapter().map(observation(fixture)).source.iea_task == ["task-43"]
+        assert community_tasks_of(configured_adapter().map(observation(fixture)).source) == ["task-43"]
 
 
 # ---------------------------------------------------------------------------
@@ -792,29 +837,27 @@ class TestTombstone:
 # ---------------------------------------------------------------------------
 
 
-class TestDoiBackfill:
-    """The Zenodo records another source found first (zen-13, ADR-0041).
+class TestDescribe:
+    """The Zenodo records another source found first (zen-13, #53, ADR-0041).
 
     DataCite's copy of a Zenodo deposit does not carry access conditions, and
     the DataCite adapter will not infer them from a licence — so these records
-    sat at "Access unknown" while Zenodo's own API said ``open``. The backfill
-    asks Zenodo directly, one GET per DOI.
+    sat at "Access unknown" while Zenodo's own API said ``open``. The describe
+    step asks Zenodo directly, one GET per DOI.
     """
 
     fixture_id = "zen-13-doi-backfill"
+    CONCEPT, VERSION = "10.5281/zenodo.21619014", "10.5281/zenodo.21619015"
 
-    def test_the_concept_doi_would_have_minted_a_second_record(self) -> None:
-        """Which is the whole reason ``identity_override`` exists.
-
-        Zenodo's identity is the concept DOI (zen-02), but DataCite indexes
-        version DOIs, so the catalogue is already listing this artifact under a
-        version DOI. Re-keying the enrichment to the concept would leave two
-        records for one artifact instead of enriching the one that exists.
-        """
+    def test_zenodos_own_mapping_files_it_on_the_record_the_catalogue_holds(self) -> None:
+        """#52: the catalogue holds the concept, whichever DOI found the artifact,
+        and Zenodo's own mapping keys the payload on that concept: no override."""
         fixture = fixture_by_id(self.fixture_id)
         payload = raw_payload(fixture)
-        assert payload["conceptdoi"] != fixture["identity_override"]
-        assert fixture["identity_key"] == fixture["identity_override"]
+        mapped = configured_adapter().map(observation(fixture))
+        assert payload["conceptdoi"] == mapped.identity_key == fixture["identity_key"]
+        assert mapped.source.alias_dois == [payload["doi"]]
+        assert "identity_override" not in RawObservation.model_fields
 
     def test_it_supplies_the_access_status_datacite_lacks(self) -> None:
         fixture = fixture_by_id(self.fixture_id)
@@ -839,32 +882,57 @@ class TestDoiBackfill:
         effective = mapped.source.model_dump(mode="json", exclude_none=True)
         assert derive(effective, ["zenodo"]) == ("report", "project-deliverable")
 
-    def test_the_queue_only_holds_identities_zenodo_has_never_scraped(
-        self, events_dir: Path
-    ) -> None:
-        """So it empties as it is worked, and no record is fetched twice."""
+    def held(self, events_dir: Path, *systems: str) -> None:
         from harvest.events import record_scrape
 
-        adapter = configured_adapter()
-        record_scrape(
-            identity_key="10.5281/zenodo.21619015", source_system="datacite",
-            source_id="10.5281/zenodo.21619015", source_key="k",
-            source={"doi": "10.5281/zenodo.21619015", "title": "x"},
-            provenance={}, events_dir=events_dir, observed_at="2026-09-01T00:00:00Z",
-        )
-        assert adapter.zenodo_dois_to_backfill(events_dir) == [
-            ("10.5281/zenodo.21619015", "21619015")
-        ]
+        for day, system in enumerate(systems, start=1):
+            record_scrape(
+                identity_key=self.CONCEPT, source_system=system, source_id=self.CONCEPT,
+                source_key=f"k{day}", source={"doi": self.CONCEPT, "title": "x"},
+                events_dir=events_dir, observed_at=f"2026-09-0{day}T00:00:00Z",
+            )
 
-        record_scrape(
-            identity_key="10.5281/zenodo.21619015", source_system="zenodo",
-            source_id="21619015", source_key="4@10.5281/zenodo.21619015~m2",
-            source={"doi": "10.5281/zenodo.21619014", "title": "x"},
-            provenance={}, events_dir=events_dir, observed_at="2026-09-02T00:00:00Z",
-        )
-        assert adapter.zenodo_dois_to_backfill(events_dir) == []
+    def harvest(self, events_dir: Path, today: date) -> tuple[ZenodoAdapter, list]:
+        payload = raw_payload(fixture_by_id(self.fixture_id))
+        # The communities and the subject search (#31) list nothing; the
+        # deposit is reached only by the describe step.
+        client = FakeClient(pages={"communities=": listing(), "?q=": listing(),
+                                   "/records/21619014": payload})
+        adapter = configured_adapter(client)
+        adapter.events_dir, adapter.today = events_dir, today
+        return adapter, list(adapter.harvest())
 
-    def test_a_non_zenodo_doi_is_never_queued(self, events_dir: Path) -> None:
+    def test_a_deposit_zenodo_has_never_described_is_described_every_run(
+        self, events_dir: Path
+    ) -> None:
+        from harvest.describe import DESCRIBE_ROUTE
+
+        self.held(events_dir, "datacite")
+        for today in WEEKS:
+            adapter, (raw,) = self.harvest(events_dir, today)
+            assert raw.discovered_via == [DESCRIBE_ROUTE]
+            assert configured_adapter().map(raw).identity_key == self.CONCEPT
+            assert adapter.client.calls[-1] == "https://zenodo.org/api/records/21619014"
+
+    def test_one_it_has_described_is_refreshed_once_in_four_weeks(self, events_dir: Path) -> None:
+        """So the describe step fits the host's time budget (#46)."""
+        self.held(events_dir, "datacite", "zenodo")
+        described = [len(self.harvest(events_dir, today)[1]) for today in WEEKS]
+        assert described.count(1) == 1 and described.count(0) == 3
+
+    def test_a_deposit_the_communities_listed_is_not_asked_about_again(
+        self, events_dir: Path
+    ) -> None:
+        payload = raw_payload(fixture_by_id(self.fixture_id))
+        self.held(events_dir, "datacite")
+        client = FakeClient(pages={"communities=": listing(payload)})
+        adapter = configured_adapter(client)
+        adapter.events_dir, adapter.today = events_dir, WEEKS[0]
+        (raw,) = list(adapter.harvest())
+        assert raw.discovered_via[0].startswith("community:")
+        assert not any(url.endswith("/records/21619014") for url in client.calls)
+
+    def test_a_non_zenodo_doi_is_never_asked_about(self, events_dir: Path) -> None:
         from harvest.events import record_scrape
 
         record_scrape(
@@ -873,12 +941,59 @@ class TestDoiBackfill:
             source={"doi": "10.5194/wes-9-101-2024", "title": "x"},
             provenance={}, events_dir=events_dir, observed_at="2026-09-01T00:00:00Z",
         )
-        assert configured_adapter().zenodo_dois_to_backfill(events_dir) == []
+        adapter, observations = self.harvest(events_dir, WEEKS[0])
+        assert observations == []
+        assert all("communities=" in url or "?q=" in url for url in adapter.client.calls)
+
+    def test_it_stops_when_the_hosts_time_is_spent_and_says_what_waits(
+        self, events_dir: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """#46: whatever a run cannot reach waits for the next run, and the run says so."""
+        from harvest import http as harvest_http
+
+        self.held(events_dir, "datacite")
+        monkeypatch.setattr(harvest_http.PACER, "spent", lambda url: "/records/" in url
+                            and "communities=" not in url)
+        adapter, observations = self.harvest(events_dir, WEEKS[0])
+        assert observations == []
+        assert adapter.unread == [
+            "describe: 1 DOI(s) wait for the next run, because zenodo.org has had its "
+            "time for this run"
+        ]
+
+    def describe_with(self, events_dir: Path, client: "FakeClient") -> ZenodoAdapter:
+        self.held(events_dir, "datacite")
+        adapter = configured_adapter(client)
+        adapter.events_dir, adapter.today = events_dir, WEEKS[0]
+        assert list(adapter.harvest()) == []
+        return adapter
+
+    def test_a_record_that_does_not_answer_is_reported_unread(self, events_dir: Path) -> None:
+        """H3: read-in-full means every DOI the catalogue asked about was answered (#40)."""
+        adapter = self.describe_with(events_dir, FakeClient(
+            pages={"communities=": listing(), "?q=": listing()},
+            failures={"/records/21619014": "timed out"},
+        ))
+        assert adapter.unread == [f"describe: the Zenodo record of {self.CONCEPT}: timed out"]
+
+    def test_an_unreadable_record_is_reported_unread(self, events_dir: Path) -> None:
+        adapter = self.describe_with(events_dir, FakeClient(
+            pages={"communities=": listing(), "?q=": listing()},
+            statuses={"/records/21619014": 502},
+        ))
+        assert adapter.unread == [f"describe: the Zenodo record of {self.CONCEPT}: HTTP 502"]
+
+    def test_a_record_zenodo_does_not_serve_is_no_failure(self, events_dir: Path) -> None:
+        """A 404 is an answer: Zenodo does not hold it, and the run read what it asked."""
+        adapter = self.describe_with(events_dir, FakeClient(
+            pages={"communities=": listing(), "?q=": listing()},
+        ))
+        assert adapter.unread == []
 
     def test_it_does_not_read_the_event_log_unless_told_where_it_is(self) -> None:
         """`events_dir` is None for a directly-constructed adapter, and a
-        backfill that reached for the default would read the live repository
-        from inside a unit test."""
+        describe step that reached for the default would read the live
+        repository from inside a unit test."""
         adapter = configured_adapter(FakeClient(pages={"communities=": listing()}))
         assert adapter.events_dir is None
         list(adapter.harvest())
@@ -921,10 +1036,11 @@ class TestHarvest:
         """x-26. Under the old cap on reads, the first community or two filled
         the budget and the other seven were never read at all."""
         payload = raw_payload(fixture_by_id("zen-05-restricted-access"))
-        client = FakeClient(pages={"communities=": listing(payload)})
+        client = FakeClient(pages={"communities=": listing(payload), SUBJECT: listing()})
         adapter = configured_adapter(client)
         list(adapter.harvest())
-        assert len(client.calls) == len(adapter.communities()) == 10
+        assert len(adapter.communities()) == 11
+        assert len(client.calls) == len(adapter.communities()) + len(adapter.subjects())
 
     def test_a_total_failure_is_reported_as_unreachable_not_raised(
         self, events_dir: Path
@@ -950,8 +1066,9 @@ class TestHarvest:
         result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
         assert result.reachable is False and result.seen == 0
 
-    def test_a_304_is_not_an_error(self, events_dir: Path) -> None:
-        client = FakeClient(statuses={"communities=": 304})
+    def test_an_empty_answer_is_not_an_error(self, events_dir: Path) -> None:
+        """Zenodo is never asked conditionally (#29): its listings send no validator."""
+        client = FakeClient(statuses={"communities=": 200})
         result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
         assert result.reachable is True and result.seen == 0
 
@@ -1020,12 +1137,16 @@ class TestConfiguration:
         assert ZenodoAdapter.tier == 1
 
     def test_the_configured_communities_are_used_in_order(self) -> None:
-        client = FakeClient(pages={"communities=": listing()})
+        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing()})
         adapter = configured_adapter(client)
         list(adapter.harvest())
         declared = [entry["slug"] for entry in adapter.communities()]
-        called = [url.split("communities=")[1].split("&")[0] for url in client.calls]
+        called = [url.split("communities=")[1].split("&")[0]
+                  for url in client.calls if "communities=" in url]
         assert called == declared
+        # The subject searches follow the communities (#31).
+        assert all(SUBJECT in url for url in client.calls[len(declared):])
+        assert len(client.calls) == len(declared) + len(adapter.subjects())
 
     def test_it_falls_back_to_verified_communities_with_no_config(self) -> None:
         client = FakeClient(pages={"communities=": listing()})
@@ -1131,10 +1252,11 @@ class TestEveryPage:
     def test_a_listing_that_ignores_the_page_number_cannot_loop(self) -> None:
         """A server that answers every page with page 1 must not keep the run
         asking forever."""
-        client = FakeClient(pages={"communities=": page_of(distinct_records(25), total=1000)})
+        client = FakeClient(pages={"communities=": page_of(distinct_records(25), total=1000),
+                                   SUBJECT: listing()})
         adapter = configured_adapter(client)
         assert len(list(adapter.harvest())) == 25
-        assert len(client.calls) == 2 * len(adapter.communities())
+        assert len(client.calls) == 2 * len(adapter.communities()) + len(adapter.subjects())
 
     def test_a_failed_later_page_keeps_the_pages_already_read(self, events_dir: Path) -> None:
         client = FakeClient(
@@ -1143,3 +1265,117 @@ class TestEveryPage:
         )
         result = run_adapter(configured_adapter(client), max_changes=100, events_dir=events_dir)
         assert result.reachable is True and result.changed == 25
+
+    def test_a_failed_later_page_makes_the_source_read_in_part(self, events_dir: Path) -> None:
+        """#40: the run report names each page it could not read, so the site
+        says Zenodo was read in part instead of saying nothing."""
+        client = FakeClient(
+            pages={"communities=": page_of(distinct_records(25), total=30), SUBJECT: listing()},
+            failures={"page=2": "HTTP 503"},
+        )
+        adapter = configured_adapter(client)
+        result = run_adapter(adapter, max_changes=100, events_dir=events_dir)
+        assert result.unread == [
+            f"community:{community['slug']} page 2: HTTP 503" for community in adapter.communities()
+        ]
+
+    def test_every_page_read_leaves_nothing_unread(self, events_dir: Path) -> None:
+        client = FakeClient(pages={"communities=": page_of(distinct_records(25), total=25),
+                                   SUBJECT: listing()})
+        result = run_adapter(configured_adapter(client), max_changes=100, events_dir=events_dir)
+        assert result.reachable is True and result.unread == []
+
+
+# ---------------------------------------------------------------------------
+# #31 — the subject search the FAIR publishing recommendations make possible
+# ---------------------------------------------------------------------------
+
+
+def keyworded(payload: dict[str, Any], *keywords: str) -> dict[str, Any]:
+    copy = json.loads(json.dumps(payload))
+    copy["metadata"]["keywords"] = list(keywords)
+    return copy
+
+
+class TestSubjectSearch:
+    """zen-14: a deposit outside every IEA Wind community, keyworded as the
+    recommendations (zenodo.org/records/23691369) ask, is found by its keywords."""
+
+    FIXTURE = "zen-14-subject-search"
+
+    def test_the_queries_key_nothing_read_is_gone(self) -> None:
+        zenodo = config.load_sources()["zenodo"]
+        assert "queries" not in zenodo
+        assert zenodo["subjects"] == ["IEA Wind"]
+
+    def test_a_deposit_outside_every_community_is_found_by_its_keywords(self) -> None:
+        payload = raw_payload(fixture_by_id(self.FIXTURE))
+        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing(payload)})
+        observations = list(configured_adapter(client).harvest())
+        assert [raw.source_id for raw in observations] == ["24574380"]
+        assert observations[0].discovered_via == fixture_by_id(self.FIXTURE)["discovered_via"]
+        assert observations[0].payload == payload
+        searched = [url for url in client.calls if SUBJECT in url]
+        assert searched == [
+            f"{ZENODO_API}?q=metadata.subjects.subject%3A%22IEA%20Wind%22"
+            "&size=25&sort=mostrecent&all_versions=false"
+        ]
+
+    def test_the_search_is_a_filter(self) -> None:
+        """A hit whose own keywords do not name IEA Wind is not kept, so the
+        route only ever reaches what says it is IEA Wind's (ADR-0043 §2)."""
+        payload = keyworded(raw_payload(fixture_by_id(self.FIXTURE)), "Wind energy", "Benchmark")
+        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing(payload)})
+        assert list(configured_adapter(client).harvest()) == []
+
+    def test_a_record_a_community_lists_is_yielded_once_under_the_community(self) -> None:
+        payload = raw_payload(fixture_by_id(self.FIXTURE))
+        client = FakeClient(pages={"communities=iea_wind_task_43": listing(payload),
+                                   "communities=": listing(), SUBJECT: listing(payload)})
+        observations = list(configured_adapter(client).harvest())
+        assert [raw.discovered_via for raw in observations] == [["community:iea_wind_task_43"]]
+
+    def test_it_is_read_to_its_last_page(self) -> None:
+        records = [keyworded(record, "IEA Wind TCP") for record in distinct_records(30)]
+        client = FakeClient(pages={
+            "page=2": page_of(records[25:], total=30),
+            SUBJECT: page_of(records[:25], total=30),
+            "communities=": listing(),
+        })
+        yielded = list(configured_adapter(client).harvest())
+        assert len(yielded) == 30
+        assert {route for raw in yielded for route in raw.discovered_via} == {"subject:IEA Wind"}
+
+    def test_a_failed_search_makes_the_source_read_in_part(self, events_dir: Path) -> None:
+        client = FakeClient(pages={"communities=": listing()}, failures={SUBJECT: "HTTP 503"})
+        result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
+        assert result.reachable is True
+        assert result.unread == ["subject:IEA Wind page 1: HTTP 503"]
+
+    def test_the_route_is_an_attribution(self, events_dir: Path) -> None:
+        from harvest.inclusion import generic_routes, retired_routes
+
+        payload = raw_payload(fixture_by_id(self.FIXTURE))
+        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing(payload)})
+        run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
+        resolved = resolve("10.5281/zenodo.24574379", events_dir=events_dir)
+        assert resolved.discovered_via == ["subject:IEA Wind"]
+        assert "subject:IEA Wind" not in generic_routes()
+        assert "subject:IEA Wind" not in retired_routes().get("zenodo", set())
+
+    @pytest.mark.parametrize("keyword,named", [
+        ("IEA Wind TCP", True),
+        ("IEA Wind Task 57", True),
+        ("IEA WInd Task 43", True),
+        ("IEA-Wind", True),
+        ("Lidar, Turbulence Intensity, IEA Wind, Lidar-Assisted Control", True),
+        ("IEA Hydropower TCP", False),
+        ("Wind energy", False),
+    ])
+    def test_which_keywords_name_it(self, keyword: str, named: bool) -> None:
+        hit = {"metadata": {"keywords": [keyword]}}
+        assert names_subject(hit, title_pattern("IEA Wind")) is named
+
+    def test_a_controlled_subject_names_it_too(self) -> None:
+        hit = {"metadata": {"subjects": [{"subject": "IEA Wind TCP", "scheme": "x"}]}}
+        assert names_subject(hit, title_pattern("IEA Wind"))

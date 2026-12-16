@@ -1,0 +1,445 @@
+{
+  "data": {
+    "attributes": {
+      "alternateIdentifiers": [],
+      "citationCount": 0,
+      "citationsOverTime": [
+        {
+          "total": 1,
+          "year": "2022"
+        }
+      ],
+      "container": {
+        "identifier": "https://zenodo.org/communities/iea_wind_task_43",
+        "identifierType": "URL",
+        "type": "Series"
+      },
+      "contentUrl": null,
+      "contributors": [],
+      "created": "2021-02-19T01:40:12.000Z",
+      "creators": [
+        {
+          "affiliation": [],
+          "familyName": "Perr-Sauer",
+          "givenName": "Jordan",
+          "name": "Perr-Sauer, Jordan",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0000-0003-1571-1887",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Optis",
+          "givenName": "Mike",
+          "name": "Optis, Mike",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0000-0001-5617-6134",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Fields",
+          "givenName": "Jason M.",
+          "name": "Fields, Jason M.",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0000-0002-8781-6138",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Bodini",
+          "givenName": "Nicola",
+          "name": "Bodini, Nicola",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0000-0002-2550-9853",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Lee",
+          "givenName": "Joseph C.Y.",
+          "name": "Lee, Joseph C.Y.",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0000-0003-1897-6290",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Todd",
+          "givenName": "Austin",
+          "name": "Todd, Austin",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0000-0002-1123-0982",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Simley",
+          "givenName": "Eric",
+          "name": "Simley, Eric",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0000-0002-1027-9848",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Hammond",
+          "givenName": "Robert",
+          "name": "Hammond, Robert",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0000-0003-4476-6406",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Phillips",
+          "givenName": "Caleb",
+          "name": "Phillips, Caleb",
+          "nameIdentifiers": [],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Lunacek",
+          "givenName": "Monte",
+          "name": "Lunacek, Monte",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0000-0003-3755-224X",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Kemper",
+          "givenName": "Travis",
+          "name": "Kemper, Travis",
+          "nameIdentifiers": [],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Williams",
+          "givenName": "Lindy",
+          "name": "Williams, Lindy",
+          "nameIdentifiers": [],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Craig",
+          "givenName": "Anna",
+          "name": "Craig, Anna",
+          "nameIdentifiers": [],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Agarwal",
+          "givenName": "Nathan",
+          "name": "Agarwal, Nathan",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0000-0002-2734-5514",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Sheng",
+          "givenName": "Shawn",
+          "name": "Sheng, Shawn",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0000-0003-0134-0907",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "nameType": "Personal"
+        },
+        {
+          "affiliation": [],
+          "familyName": "Meissner",
+          "givenName": "John",
+          "name": "Meissner, John",
+          "nameIdentifiers": [],
+          "nameType": "Personal"
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-01-30",
+          "dateType": "Issued"
+        }
+      ],
+      "descriptions": [
+        {
+          "description": "What's Changed\n\n\n\nHourly reanalysis downloading by @ejsimley in https://github.com/NatLabRockies/OpenOA/pull/296\n\nEnhancement: Add flexibility to the Monte Carlo analysis PlantData initialization by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/307\n\nEnhancement: Update supported Python versions by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/309\n\nFreestream wind speed heterogeneity corrections for wake loss analysis by @ejsimley in https://github.com/NatLabRockies/OpenOA/pull/310\n\nCode cleanup for versioning updates by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/317\n\nRelease 3.2 by @RHammond2 in https://github.com/NatLabRockies/OpenOA/pull/318\n\n\nFull Changelog: https://github.com/NatLabRockies/OpenOA/compare/v3.1.4...v3.2",
+          "descriptionType": "Abstract"
+        },
+        {
+          "description": "If you use this software, please cite it as below.",
+          "descriptionType": "Other"
+        }
+      ],
+      "doi": "10.5281/zenodo.4549875",
+      "downloadCount": 0,
+      "downloadsOverTime": [],
+      "formats": [],
+      "fundingReferences": [],
+      "geoLocations": [],
+      "identifiers": [],
+      "isActive": true,
+      "language": null,
+      "metadataVersion": 14,
+      "partCount": 0,
+      "partOfCount": 0,
+      "prefix": "10.5281",
+      "publicationYear": 2026,
+      "published": "2026",
+      "publisher": "Zenodo",
+      "reason": null,
+      "referenceCount": 0,
+      "registered": "2021-02-19T01:40:13.000Z",
+      "relatedIdentifiers": [
+        {
+          "relatedIdentifier": "https://github.com/NatLabRockies/OpenOA/tree/v3.2",
+          "relatedIdentifierType": "URL",
+          "relationType": "IsSupplementTo",
+          "resourceTypeGeneral": "Software"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.10823081",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.10934319",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.11289823",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.4851223",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.8393881",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.7199975",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.7552700",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.11286729",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.14782401",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.4549876",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.5874901",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.18424146",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.18421933",
+          "relatedIdentifierType": "DOI",
+          "relationType": "HasVersion"
+        }
+      ],
+      "relatedItems": [],
+      "rightsList": [
+        {
+          "rights": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "rightsIdentifier": "bsd-3-clause",
+          "rightsIdentifierScheme": "SPDX",
+          "rightsUri": "https://opensource.org/licenses/BSD-3-Clause",
+          "schemeUri": "https://spdx.org/licenses/"
+        }
+      ],
+      "schemaVersion": "http://datacite.org/schema/kernel-4",
+      "sizes": [],
+      "source": "mds",
+      "state": "findable",
+      "subjects": [],
+      "suffix": "zenodo.4549875",
+      "titles": [
+        {
+          "title": "OpenOA: An Open-Source Codebase For Operational Analysis of Wind Farms"
+        }
+      ],
+      "types": {
+        "bibtex": "misc",
+        "citeproc": "article",
+        "resourceType": "",
+        "resourceTypeGeneral": "Software",
+        "ris": "COMP",
+        "schemaOrg": "SoftwareSourceCode"
+      },
+      "updated": "2026-01-30T00:50:50.000Z",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.4549875",
+      "version": "v3.2",
+      "versionCount": 13,
+      "versionOfCount": 0,
+      "viewCount": 0,
+      "viewsOverTime": [],
+      "xml": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHJlc291cmNlIHhtbG5zOnhzaT0iaHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEtaW5zdGFuY2UiIHhtbG5zPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCIgeHNpOnNjaGVtYUxvY2F0aW9uPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCBodHRwOi8vc2NoZW1hLmRhdGFjaXRlLm9yZy9tZXRhL2tlcm5lbC00L21ldGFkYXRhLnhzZCI+CiAgPGlkZW50aWZpZXIgaWRlbnRpZmllclR5cGU9IkRPSSI+MTAuNTI4MS9aRU5PRE8uNDU0OTg3NTwvaWRlbnRpZmllcj4KICA8Y3JlYXRvcnM+CiAgICA8Y3JlYXRvcj4KICAgICAgPGNyZWF0b3JOYW1lIG5hbWVUeXBlPSJQZXJzb25hbCI+UGVyci1TYXVlciwgSm9yZGFuPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5Kb3JkYW48L2dpdmVuTmFtZT4KICAgICAgPGZhbWlseU5hbWU+UGVyci1TYXVlcjwvZmFtaWx5TmFtZT4KICAgICAgPG5hbWVJZGVudGlmaWVyIG5hbWVJZGVudGlmaWVyU2NoZW1lPSJPUkNJRCIgc2NoZW1lVVJJPSIiPjAwMDAtMDAwMy0xNTcxLTE4ODc8L25hbWVJZGVudGlmaWVyPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPk9wdGlzLCBNaWtlPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5NaWtlPC9naXZlbk5hbWU+CiAgICAgIDxmYW1pbHlOYW1lPk9wdGlzPC9mYW1pbHlOYW1lPgogICAgICA8bmFtZUlkZW50aWZpZXIgbmFtZUlkZW50aWZpZXJTY2hlbWU9Ik9SQ0lEIiBzY2hlbWVVUkk9IiI+MDAwMC0wMDAxLTU2MTctNjEzNDwvbmFtZUlkZW50aWZpZXI+CiAgICA8L2NyZWF0b3I+CiAgICA8Y3JlYXRvcj4KICAgICAgPGNyZWF0b3JOYW1lIG5hbWVUeXBlPSJQZXJzb25hbCI+RmllbGRzLCBKYXNvbiBNLjwvY3JlYXRvck5hbWU+CiAgICAgIDxnaXZlbk5hbWU+SmFzb24gTS48L2dpdmVuTmFtZT4KICAgICAgPGZhbWlseU5hbWU+RmllbGRzPC9mYW1pbHlOYW1lPgogICAgICA8bmFtZUlkZW50aWZpZXIgbmFtZUlkZW50aWZpZXJTY2hlbWU9Ik9SQ0lEIiBzY2hlbWVVUkk9IiI+MDAwMC0wMDAyLTg3ODEtNjEzODwvbmFtZUlkZW50aWZpZXI+CiAgICA8L2NyZWF0b3I+CiAgICA8Y3JlYXRvcj4KICAgICAgPGNyZWF0b3JOYW1lIG5hbWVUeXBlPSJQZXJzb25hbCI+Qm9kaW5pLCBOaWNvbGE8L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPk5pY29sYTwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5Cb2Rpbmk8L2ZhbWlseU5hbWU+CiAgICAgIDxuYW1lSWRlbnRpZmllciBuYW1lSWRlbnRpZmllclNjaGVtZT0iT1JDSUQiIHNjaGVtZVVSST0iIj4wMDAwLTAwMDItMjU1MC05ODUzPC9uYW1lSWRlbnRpZmllcj4KICAgIDwvY3JlYXRvcj4KICAgIDxjcmVhdG9yPgogICAgICA8Y3JlYXRvck5hbWUgbmFtZVR5cGU9IlBlcnNvbmFsIj5MZWUsIEpvc2VwaCBDLlkuPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5Kb3NlcGggQy5ZLjwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5MZWU8L2ZhbWlseU5hbWU+CiAgICAgIDxuYW1lSWRlbnRpZmllciBuYW1lSWRlbnRpZmllclNjaGVtZT0iT1JDSUQiIHNjaGVtZVVSST0iIj4wMDAwLTAwMDMtMTg5Ny02MjkwPC9uYW1lSWRlbnRpZmllcj4KICAgIDwvY3JlYXRvcj4KICAgIDxjcmVhdG9yPgogICAgICA8Y3JlYXRvck5hbWUgbmFtZVR5cGU9IlBlcnNvbmFsIj5Ub2RkLCBBdXN0aW48L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPkF1c3RpbjwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5Ub2RkPC9mYW1pbHlOYW1lPgogICAgICA8bmFtZUlkZW50aWZpZXIgbmFtZUlkZW50aWZpZXJTY2hlbWU9Ik9SQ0lEIiBzY2hlbWVVUkk9IiI+MDAwMC0wMDAyLTExMjMtMDk4MjwvbmFtZUlkZW50aWZpZXI+CiAgICA8L2NyZWF0b3I+CiAgICA8Y3JlYXRvcj4KICAgICAgPGNyZWF0b3JOYW1lIG5hbWVUeXBlPSJQZXJzb25hbCI+U2ltbGV5LCBFcmljPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5FcmljPC9naXZlbk5hbWU+CiAgICAgIDxmYW1pbHlOYW1lPlNpbWxleTwvZmFtaWx5TmFtZT4KICAgICAgPG5hbWVJZGVudGlmaWVyIG5hbWVJZGVudGlmaWVyU2NoZW1lPSJPUkNJRCIgc2NoZW1lVVJJPSIiPjAwMDAtMDAwMi0xMDI3LTk4NDg8L25hbWVJZGVudGlmaWVyPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPkhhbW1vbmQsIFJvYmVydDwvY3JlYXRvck5hbWU+CiAgICAgIDxnaXZlbk5hbWU+Um9iZXJ0PC9naXZlbk5hbWU+CiAgICAgIDxmYW1pbHlOYW1lPkhhbW1vbmQ8L2ZhbWlseU5hbWU+CiAgICAgIDxuYW1lSWRlbnRpZmllciBuYW1lSWRlbnRpZmllclNjaGVtZT0iT1JDSUQiIHNjaGVtZVVSST0iIj4wMDAwLTAwMDMtNDQ3Ni02NDA2PC9uYW1lSWRlbnRpZmllcj4KICAgIDwvY3JlYXRvcj4KICAgIDxjcmVhdG9yPgogICAgICA8Y3JlYXRvck5hbWUgbmFtZVR5cGU9IlBlcnNvbmFsIj5QaGlsbGlwcywgQ2FsZWI8L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPkNhbGViPC9naXZlbk5hbWU+CiAgICAgIDxmYW1pbHlOYW1lPlBoaWxsaXBzPC9mYW1pbHlOYW1lPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPkx1bmFjZWssIE1vbnRlPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5Nb250ZTwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5MdW5hY2VrPC9mYW1pbHlOYW1lPgogICAgICA8bmFtZUlkZW50aWZpZXIgbmFtZUlkZW50aWZpZXJTY2hlbWU9Ik9SQ0lEIiBzY2hlbWVVUkk9IiI+MDAwMC0wMDAzLTM3NTUtMjI0WDwvbmFtZUlkZW50aWZpZXI+CiAgICA8L2NyZWF0b3I+CiAgICA8Y3JlYXRvcj4KICAgICAgPGNyZWF0b3JOYW1lIG5hbWVUeXBlPSJQZXJzb25hbCI+S2VtcGVyLCBUcmF2aXM8L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPlRyYXZpczwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5LZW1wZXI8L2ZhbWlseU5hbWU+CiAgICA8L2NyZWF0b3I+CiAgICA8Y3JlYXRvcj4KICAgICAgPGNyZWF0b3JOYW1lIG5hbWVUeXBlPSJQZXJzb25hbCI+V2lsbGlhbXMsIExpbmR5PC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5MaW5keTwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5XaWxsaWFtczwvZmFtaWx5TmFtZT4KICAgIDwvY3JlYXRvcj4KICAgIDxjcmVhdG9yPgogICAgICA8Y3JlYXRvck5hbWUgbmFtZVR5cGU9IlBlcnNvbmFsIj5DcmFpZywgQW5uYTwvY3JlYXRvck5hbWU+CiAgICAgIDxnaXZlbk5hbWU+QW5uYTwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5DcmFpZzwvZmFtaWx5TmFtZT4KICAgIDwvY3JlYXRvcj4KICAgIDxjcmVhdG9yPgogICAgICA8Y3JlYXRvck5hbWUgbmFtZVR5cGU9IlBlcnNvbmFsIj5BZ2Fyd2FsLCBOYXRoYW48L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPk5hdGhhbjwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5BZ2Fyd2FsPC9mYW1pbHlOYW1lPgogICAgICA8bmFtZUlkZW50aWZpZXIgbmFtZUlkZW50aWZpZXJTY2hlbWU9Ik9SQ0lEIiBzY2hlbWVVUkk9IiI+MDAwMC0wMDAyLTI3MzQtNTUxNDwvbmFtZUlkZW50aWZpZXI+CiAgICA8L2NyZWF0b3I+CiAgICA8Y3JlYXRvcj4KICAgICAgPGNyZWF0b3JOYW1lIG5hbWVUeXBlPSJQZXJzb25hbCI+U2hlbmcsIFNoYXduPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5TaGF3bjwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5TaGVuZzwvZmFtaWx5TmFtZT4KICAgICAgPG5hbWVJZGVudGlmaWVyIG5hbWVJZGVudGlmaWVyU2NoZW1lPSJPUkNJRCIgc2NoZW1lVVJJPSIiPjAwMDAtMDAwMy0wMTM0LTA5MDc8L25hbWVJZGVudGlmaWVyPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPk1laXNzbmVyLCBKb2huPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5Kb2huPC9naXZlbk5hbWU+CiAgICAgIDxmYW1pbHlOYW1lPk1laXNzbmVyPC9mYW1pbHlOYW1lPgogICAgPC9jcmVhdG9yPgogIDwvY3JlYXRvcnM+CiAgPHRpdGxlcz4KICAgIDx0aXRsZT5PcGVuT0E6IEFuIE9wZW4tU291cmNlIENvZGViYXNlIEZvciBPcGVyYXRpb25hbCBBbmFseXNpcyBvZiBXaW5kIEZhcm1zPC90aXRsZT4KICA8L3RpdGxlcz4KICA8cHVibGlzaGVyPlplbm9kbzwvcHVibGlzaGVyPgogIDxwdWJsaWNhdGlvblllYXI+MjAyNjwvcHVibGljYXRpb25ZZWFyPgogIDxyZXNvdXJjZVR5cGUgcmVzb3VyY2VUeXBlR2VuZXJhbD0iU29mdHdhcmUiLz4KICA8ZGF0ZXM+CiAgICA8ZGF0ZSBkYXRlVHlwZT0iSXNzdWVkIj4yMDI2LTAxLTMwPC9kYXRlPgogIDwvZGF0ZXM+CiAgPHJlbGF0ZWRJZGVudGlmaWVycz4KICAgIDxyZWxhdGVkSWRlbnRpZmllciByZWxhdGVkSWRlbnRpZmllclR5cGU9IlVSTCIgcmVsYXRpb25UeXBlPSJJc1N1cHBsZW1lbnRUbyIgcmVzb3VyY2VUeXBlR2VuZXJhbD0iU29mdHdhcmUiPmh0dHBzOi8vZ2l0aHViLmNvbS9OYXRMYWJSb2NraWVzL09wZW5PQS90cmVlL3YzLjI8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iRE9JIiByZWxhdGlvblR5cGU9Ikhhc1ZlcnNpb24iPjEwLjUyODEvemVub2RvLjEwODIzMDgxPC9yZWxhdGVkSWRlbnRpZmllcj4KICAgIDxyZWxhdGVkSWRlbnRpZmllciByZWxhdGVkSWRlbnRpZmllclR5cGU9IkRPSSIgcmVsYXRpb25UeXBlPSJIYXNWZXJzaW9uIj4xMC41MjgxL3plbm9kby4xMDkzNDMxOTwvcmVsYXRlZElkZW50aWZpZXI+CiAgICA8cmVsYXRlZElkZW50aWZpZXIgcmVsYXRlZElkZW50aWZpZXJUeXBlPSJET0kiIHJlbGF0aW9uVHlwZT0iSGFzVmVyc2lvbiI+MTAuNTI4MS96ZW5vZG8uMTEyODk4MjM8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iRE9JIiByZWxhdGlvblR5cGU9Ikhhc1ZlcnNpb24iPjEwLjUyODEvemVub2RvLjQ4NTEyMjM8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iRE9JIiByZWxhdGlvblR5cGU9Ikhhc1ZlcnNpb24iPjEwLjUyODEvemVub2RvLjgzOTM4ODE8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iRE9JIiByZWxhdGlvblR5cGU9Ikhhc1ZlcnNpb24iPjEwLjUyODEvemVub2RvLjcxOTk5NzU8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iRE9JIiByZWxhdGlvblR5cGU9Ikhhc1ZlcnNpb24iPjEwLjUyODEvemVub2RvLjc1NTI3MDA8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iRE9JIiByZWxhdGlvblR5cGU9Ikhhc1ZlcnNpb24iPjEwLjUyODEvemVub2RvLjExMjg2NzI5PC9yZWxhdGVkSWRlbnRpZmllcj4KICAgIDxyZWxhdGVkSWRlbnRpZmllciByZWxhdGVkSWRlbnRpZmllclR5cGU9IkRPSSIgcmVsYXRpb25UeXBlPSJIYXNWZXJzaW9uIj4xMC41MjgxL3plbm9kby4xNDc4MjQwMTwvcmVsYXRlZElkZW50aWZpZXI+CiAgICA8cmVsYXRlZElkZW50aWZpZXIgcmVsYXRlZElkZW50aWZpZXJUeXBlPSJET0kiIHJlbGF0aW9uVHlwZT0iSGFzVmVyc2lvbiI+MTAuNTI4MS96ZW5vZG8uNDU0OTg3NjwvcmVsYXRlZElkZW50aWZpZXI+CiAgICA8cmVsYXRlZElkZW50aWZpZXIgcmVsYXRlZElkZW50aWZpZXJUeXBlPSJET0kiIHJlbGF0aW9uVHlwZT0iSGFzVmVyc2lvbiI+MTAuNTI4MS96ZW5vZG8uNTg3NDkwMTwvcmVsYXRlZElkZW50aWZpZXI+CiAgICA8cmVsYXRlZElkZW50aWZpZXIgcmVsYXRlZElkZW50aWZpZXJUeXBlPSJET0kiIHJlbGF0aW9uVHlwZT0iSGFzVmVyc2lvbiI+MTAuNTI4MS96ZW5vZG8uMTg0MjQxNDY8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iRE9JIiByZWxhdGlvblR5cGU9Ikhhc1ZlcnNpb24iPjEwLjUyODEvemVub2RvLjE4NDIxOTMzPC9yZWxhdGVkSWRlbnRpZmllcj4KICA8L3JlbGF0ZWRJZGVudGlmaWVycz4KICA8c2l6ZXMvPgogIDxmb3JtYXRzLz4KICA8dmVyc2lvbj52My4yPC92ZXJzaW9uPgogIDxyaWdodHNMaXN0PgogICAgPHJpZ2h0cyByaWdodHNVUkk9Imh0dHBzOi8vb3BlbnNvdXJjZS5vcmcvbGljZW5zZXMvQlNELTMtQ2xhdXNlIiByaWdodHNJZGVudGlmaWVyPSJic2QtMy1jbGF1c2UiIHJpZ2h0c0lkZW50aWZpZXJTY2hlbWU9InNwZHgiPkJTRCAzLUNsYXVzZSAiTmV3IiBvciAiUmV2aXNlZCIgTGljZW5zZTwvcmlnaHRzPgogIDwvcmlnaHRzTGlzdD4KICA8ZGVzY3JpcHRpb25zPgogICAgPGRlc2NyaXB0aW9uIGRlc2NyaXB0aW9uVHlwZT0iQWJzdHJhY3QiPldoYXQncyBDaGFuZ2VkCgoKCkhvdXJseSByZWFuYWx5c2lzIGRvd25sb2FkaW5nIGJ5IEBlanNpbWxleSBpbiBodHRwczovL2dpdGh1Yi5jb20vTmF0TGFiUm9ja2llcy9PcGVuT0EvcHVsbC8yOTYKCkVuaGFuY2VtZW50OiBBZGQgZmxleGliaWxpdHkgdG8gdGhlIE1vbnRlIENhcmxvIGFuYWx5c2lzIFBsYW50RGF0YSBpbml0aWFsaXphdGlvbiBieSBAUkhhbW1vbmQyIGluIGh0dHBzOi8vZ2l0aHViLmNvbS9OYXRMYWJSb2NraWVzL09wZW5PQS9wdWxsLzMwNwoKRW5oYW5jZW1lbnQ6IFVwZGF0ZSBzdXBwb3J0ZWQgUHl0aG9uIHZlcnNpb25zIGJ5IEBSSGFtbW9uZDIgaW4gaHR0cHM6Ly9naXRodWIuY29tL05hdExhYlJvY2tpZXMvT3Blbk9BL3B1bGwvMzA5CgpGcmVlc3RyZWFtIHdpbmQgc3BlZWQgaGV0ZXJvZ2VuZWl0eSBjb3JyZWN0aW9ucyBmb3Igd2FrZSBsb3NzIGFuYWx5c2lzIGJ5IEBlanNpbWxleSBpbiBodHRwczovL2dpdGh1Yi5jb20vTmF0TGFiUm9ja2llcy9PcGVuT0EvcHVsbC8zMTAKCkNvZGUgY2xlYW51cCBmb3IgdmVyc2lvbmluZyB1cGRhdGVzIGJ5IEBSSGFtbW9uZDIgaW4gaHR0cHM6Ly9naXRodWIuY29tL05hdExhYlJvY2tpZXMvT3Blbk9BL3B1bGwvMzE3CgpSZWxlYXNlIDMuMiBieSBAUkhhbW1vbmQyIGluIGh0dHBzOi8vZ2l0aHViLmNvbS9OYXRMYWJSb2NraWVzL09wZW5PQS9wdWxsLzMxOAoKCkZ1bGwgQ2hhbmdlbG9nOiBodHRwczovL2dpdGh1Yi5jb20vTmF0TGFiUm9ja2llcy9PcGVuT0EvY29tcGFyZS92My4xLjQuLi52My4yPC9kZXNjcmlwdGlvbj4KICAgIDxkZXNjcmlwdGlvbiBkZXNjcmlwdGlvblR5cGU9Ik90aGVyIj5JZiB5b3UgdXNlIHRoaXMgc29mdHdhcmUsIHBsZWFzZSBjaXRlIGl0IGFzIGJlbG93LjwvZGVzY3JpcHRpb24+CiAgPC9kZXNjcmlwdGlvbnM+CjwvcmVzb3VyY2U+Cg=="
+    },
+    "id": "10.5281/zenodo.4549875",
+    "relationships": {
+      "citations": {
+        "data": []
+      },
+      "client": {
+        "data": {
+          "id": "cern.zenodo",
+          "type": "clients"
+        }
+      },
+      "media": {
+        "data": {
+          "id": "10.5281/zenodo.4549875",
+          "type": "media"
+        }
+      },
+      "partOf": {
+        "data": []
+      },
+      "parts": {
+        "data": []
+      },
+      "provider": {
+        "data": {
+          "id": "cern",
+          "type": "providers"
+        }
+      },
+      "references": {
+        "data": []
+      },
+      "versionOf": {
+        "data": []
+      },
+      "versions": {
+        "data": [
+          {
+            "id": "10.5281/zenodo.18424146",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.4549876",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.18421933",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.11286729",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.14782401",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.7199975",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.7552700",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.4851223",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.8393881",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.5874901",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.11289823",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.10934319",
+            "type": "dois"
+          },
+          {
+            "id": "10.5281/zenodo.10823081",
+            "type": "dois"
+          }
+        ]
+      }
+    },
+    "type": "dois"
+  }
+}

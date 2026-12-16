@@ -392,6 +392,26 @@ class TestPins:
         self._pin(events_dir, key, "aaaa")
         assert check_pins(events_dir, root=repo) == []
 
+    def test_the_notice_names_the_page_not_the_system_that_describes_the_record(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        """The record's source key is the describing system's since #54; a pin is about the page."""
+        key = "10.5072/example-pinned"
+        record_scrape(identity_key=key, source_system="ieawind", source_id="t",
+                      source_key="page-1", source={"title": "From the page"},
+                      events_dir=events_dir, observed_at="2026-08-20T00:00:00Z")
+        self._pin(events_dir, key, "page-1")
+        record_scrape(identity_key=key, source_system="datacite", source_id=key,
+                      source_key="2026-08-26T00:00:00Z", source={"title": "From DataCite"},
+                      events_dir=events_dir, observed_at="2026-08-26T00:00:00Z")
+        record_scrape(identity_key=key, source_system="ieawind", source_id="t",
+                      source_key="page-2", source={"title": "From the page"},
+                      events_dir=events_dir, observed_at="2026-08-30T00:00:00Z")
+
+        assert resolve(key, events_dir=events_dir).source_key == "2026-08-26T00:00:00Z"
+        [notice] = check_pins(events_dir, root=repo)
+        assert (notice["observed_source_key"], notice["source_system"]) == ("page-2", "ieawind")
+
 
 # ---------------------------------------------------------------------------
 # eventlog-04 — an annotation adds; it does not assert a source claim

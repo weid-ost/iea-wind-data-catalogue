@@ -3,7 +3,7 @@ type: runbook
 id: RUN-run-the-a11y-gate
 status: current
 date: 2026-08-31
-related: [adr-0039-design-system, adr-0036-component-architecture-and-the-gallery, adr-0023-search-via-pagefind, run-the-site-locally, release-checklist]
+related: [adr-0039-design-system, adr-0036-component-architecture-and-the-gallery, run-the-site-locally, release-checklist]
 tags: [runbook, accessibility, gate]
 last_executed: 2026-09-01
 ---
@@ -12,15 +12,20 @@ last_executed: 2026-09-01
 
 **Goal:** prove the built site meets WCAG 2.2 AA, in **both** themes, before it
 ships.
-**Governed by:** [[adr-0039-design-system]] §7.
+**Governed by:** [[adr-0039-design-system]] (*Accessibility is a gate, not
+advice*); `design/design-system.md` §7.
 
 ---
 
 ## 0. Gate, not advice
 
-**The build fails on violations.** Accessibility here is a build gate in the
-same sense that `validate-ckan-compat` is: not a report someone reads, a step
-that stops the pipeline.
+**CI fails on violations.** Accessibility here is a gate in the same sense
+that `validate-ckan-compat` is: not a report someone reads, a step that fails
+the run. `npm run gates` runs in `ci.yml` on every push and pull request. It is
+not part of `npm run build`, so the deploy in `catalogue.yml`, which only
+builds, does not run it, and the harvest's own commits, pushed with
+`GITHUB_TOKEN`, start no CI run. What a weekly harvest adds is checked by the
+next push's run, or by running the gate locally.
 
 ## 1. Run it
 
@@ -36,13 +41,17 @@ To run only the accessibility part:
 ```sh
 cd site
 npm run build          # dist/ must exist and be current — pa11y runs against the built output
-npm run gates          # token grep + x-08 gate proof + URL check + pa11y-ci, both themes
-npm run a11y           # just the pa11y part
+npm run gates          # token grep + x-08 gate proof + URL check + render-safety check + pa11y-ci, both themes, + reflow
+npm run a11y           # just the pa11y part and the reflow check
 ```
 
-`npm run a11y` starts `scripts/serve.mjs` on port 4321, reads the path list from
+`npm run a11y` starts `scripts/serve.mjs` on port 4321 (`A11Y_PORT` overrides
+it, `SITE_BASE` the base path), reads the path list from
 `site/.pa11yci`, doubles it with `?theme=light` and `?theme=dark`, runs
-`pa11y-ci`, and stops the server. It fails loudly if a path in `.pa11yci` is not
+`pa11y-ci`, then loads each path again in Chrome at 390 px and 1280 px wide
+and fails if any scrolls sideways (WCAG 1.4.10 reflow, which axe does not test:
+a closed tooltip bubble that took room past the right edge made `/not-included/`
+scroll at 1280 px), and stops the server. It fails loudly if a path in `.pa11yci` is not
 present in `dist/` — a record fixture that stops standing in for a real record
 must be replaced in the list, not silently skipped.
 
@@ -62,11 +71,11 @@ must be replaced in the list, not silently skipped.
 
 | URL | Why it is on the list |
 |---|---|
-| `/` | homepage, freshness banner in its warning state |
-| `/search/` | the page a screen-reader user lives on |
-| `/browse/` | the no-JavaScript path, and pagination |
+| `/` | the catalogue: its status card in whatever state the committed report gives it, the search box, the filter sidebar and the whole server-rendered record set on one page. It is the page a screen-reader user lives on, and the no-JavaScript path |
+| `/about/` | how it works, the Definitions, and the status section the status card links to (`#status`) |
+| `/not-included/` | every record found but not listed: the yield table per route, and the search island over the page's own facets (reason, route), each card with its routes and reason (#39) |
 | `/record/doi-10-2172-2447928/` | the rich one (OSTI): seven tags, a task group, a resource, two related identifiers, a 3,200-character abstract, a very long author list — the widest set of surfaces any real record lights up |
-| `/record/doi-10-2314-kxp-1790028361/` | the sparse one (DataCite): no abstract, no resources, no group, no task — and a stated licence (`Open Access`) that is not in the licence table, so it also renders the unrecognised-licence panel |
+| `/record/doi-10-2314-kxp-1790028361/` | the sparse one (DataCite): no abstract, no resources, one tag and one author — and a stated licence (`Open Access`) that is not in the licence table, so it also renders the unrecognised-licence panel. Its title names Task 28, so it now carries that Task's chip and group |
 | `/record/doi-10-5281-zenodo-20847799/` | the task-attributed one (Zenodo): task chip, group, resource and related identifier together |
 | **`/dev/components`** | **renders every component in every fixture state, so one URL audits the entire component inventory** — the withdrawn banner, the LLM badge, the empty-search state, and the token swatch section |
 
@@ -96,9 +105,11 @@ the most common kind and most pipelines never test them.
 
 **Token discipline, in the same step**
 
-A ten-line grep over component styles that fails on hex literals, raw `px`
-colours and off-scale spacing anywhere outside the generated `tokens.css`
-(allow-listed: the font `@font-face` paths). **Components consume tokens with
+A ten-line grep (`scripts/check-tokens.mjs`) over `site/src/` that fails on
+hex colours, colour functions, named colours and any raw `px` length anywhere
+outside the generated `tokens.css` and `fonts.css` (its `@font-face`
+declarations). Spacing in `rem` passes, so an off-scale `rem` is caught in
+review, not here. **Components consume tokens with
 zero hardcoded values.** This is the difference between the system holding for
 years and eroding one "quick fix" at a time.
 
@@ -114,32 +125,39 @@ is wrong, the gate is under-specified, not the page correct.
   offset); no keyboard traps; `lang="en"` on the document and `lang` attributes
   on non-English titles.
 
-**Search — the Pagefind island**
+**Search — the catalogue island on `/`** (`SearchIsland.astro`)
 
 - input is a labelled `role="combobox"` or a plain labelled input;
 - result count announces via a **polite `aria-live` region** ("214 results for
   *lidar*");
 - filters are real `<button>`s or checkboxes with `aria-pressed`/checked state —
-  **never clickable `<div>`s**;
+  **never clickable `<div>`s**; a grouped facet's kind heading is a checkbox
+  whose mixed state is the native `indeterminate`;
 - results are a list;
 - the zero-results state (fixture `r-07`) is **announced**, not merely rendered.
 
-**Audit Pagefind's stock UI against this list before shipping it.** It is
-decent, but the live result count and the filter semantics need verifying
-([[adr-0023-search-via-pagefind]]).
+The island is our own markup over the record set embedded in the page, so the
+gate and the manual passes audit it directly.
 
 **Record page**
 
 - an `<h1>` title; metadata as `<dl>` definition lists; badges carry **text**,
   with `aria-hidden` icons; the withdrawn banner is `role="status"` at the top
   of `<main>`; the event-history list is a real list with meaningful text, not
-  icon soup; "report an issue at source" is a link that says where it goes.
+  icon soup; a value's citation is a link to its note, whose text the
+  tooltip gives on hover and focus; each row's mark is a shape with its words
+  visually hidden ("Stated by its source"), so neither colour nor shape is
+  the only signal; the notes are an ordered list under a heading in the
+  outline; every section heading ("Cite this", "Catalogue entry", "Record
+  history") is a link to its own section.
 
 **Cards and lists**
 
 - the card's **title** is the link, not the whole card wrapping nested
-  interactive elements; task chips that filter are buttons, task chips that
-  merely label are text.
+  interactive elements; task chips that filter are links to the catalogue
+  filtered to their Task (`?task=…`), task chips that merely label are text.
+  (`design/design-system.md` §6 says *buttons*; a chip that navigates is a
+  link, `TaskChip.astro`.)
 
 **Motion**
 
@@ -155,9 +173,10 @@ release, not optional extras ([[release-checklist]]):
    always visible, focus order matching reading order.
 2. **Screen-reader smoke test** — VoiceOver or NVDA, following search → result →
    record. Listen specifically for: the live result count, the zero-results
-   announcement, the withdrawn banner, and whether provenance badges read as
-   meaningful text rather than as colour.
-3. **200% zoom / 320px reflow** — no horizontal scrolling, no clipped content,
+   announcement, the withdrawn banner, and whether a value's citation is
+   announced with its note, and each row's mark in words.
+3. **200% zoom / 320px reflow** — no horizontal scrolling (the gate measures
+   it at 390 px and 1280 px, below, but not at 320 px or under zoom), no clipped content,
    the 300-character title (`r-01`) still wrapping with dignity, task chips
    (`r-03`) overflowing gracefully.
 

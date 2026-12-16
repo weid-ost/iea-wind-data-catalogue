@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"Northern Arizona University, PO Box 15600, Flagstaff AZ USA 86011\",\"family\":\"Acker\",\"given\":\"Thomas L.\",\"name\":\"Acker, Thomas L.\"},{\"affiliation\":\"Hydro-Québec Production, 75 boul René Lévesque Ouest 9e étage, Montréal, Québec, Canada, H2Z 1A4\",\"family\":\"Robitaille\",\"given\":\"André\",\"name\":\"Robitaille, André\"},{\"affiliation\":\"VTT Technical Research Centre of Finland, P.O. Box 1000, 02044 VTT, Finland\",\"family\":\"Holttinen\",\"given\":\"Hannele\",\"name\":\"Holttinen, Hannele\"},{\"affiliation\":\"Hydro Tasmania, Hobart, Australia\",\"family\":\"Piekutowski\",\"given\":\"Marian\",\"name\":\"Piekutowski, Marian\"},{\"affiliation\":\"SINTEF Energi AS, 7465 Trondheim, Norway\",\"family\":\"Tande\",\"given\":\"John Olav Giæver\",\"name\":\"Tande, John Olav Giæver\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 24\",\"provenance\":\"pattern\",\"task\":\"task-24\",\"url\":\"https://api.crossref.org/works/10.1260/0309-524x.36.1.1\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1260/0309-524x.36.1.1\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/1033033\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/1033033\"}]"
     },
     {
       "key": "container",
@@ -25,12 +37,16 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-24\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 24; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -50,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"sage\",\"label\":\"SAGE\",\"url\":\"https://journals.sagepub.com/doi/10.1260/0309-524X.36.1.1\"}]"
     },
     {
       "key": "published_date",
@@ -97,7 +117,11 @@
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-24"
+    }
+  ],
   "license_id": "notspecified",
   "name": "doi-10-1260-0309-524x-36-1-1",
   "notes": "<p> In May of 2004, the IEA Wind Implementing Agreement (IA) established R&amp;D Task 24, “Integration of Wind and Hydropower Systems.” Australia, Canada, Finland, Norway, Sweden, Switzerland, and the United States joined Task 24 with the goal of collaborating in the study of wind integration in a variety of electrical system configurations (load, generation, and transmission); hydro system configurations and characteristics; and market and operational configurations. Representing these countries were utilities and research organizations with the intent to understand the potential for and limiting factors in integrating wind into systems with hydropower. Case studies that analyze the feasibility, benefits, detriments, and costs of specific wind-hydro integration projects were the mechanism through which the goals of the task were addressed. The purpose of this article is to summarize the framework within which these studies were performed, and to present the key results and the general conclusions of the Task. </p>",

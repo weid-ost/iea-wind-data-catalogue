@@ -15,12 +15,14 @@ from __future__ import annotations
 import pytest
 
 from harvest import config
+from harvest.describe import DESCRIBE_ROUTE
 from harvest.inclusion import (
     INCLUSION_BASES,
     alias_index,
     citation_edges,
     decide,
     generic_routes,
+    placing_edges,
     retired_routes,
 )
 from harvest.models import ResolvedRecord
@@ -50,7 +52,7 @@ def resolve_all(*records: ResolvedRecord) -> dict[str, ResolvedRecord]:
 
 
 def basis_of(records, key, generic=frozenset()):
-    cites, cited_by = citation_edges(records)
+    cites, cited_by = placing_edges(records, set(generic))
     return decide(key, records[key], cites, cited_by, set(generic))
 
 
@@ -58,7 +60,9 @@ class TestTheRegisterDeclaresTheGenericRoutes:
     def test_the_generic_routes_are_read_from_sources_yaml(self) -> None:
         """The judgement lives in the register, where a human can see and change
         it, not in the code."""
-        assert generic_routes() == {"topic:wind-energy", "query:no-match", "backfill:doi"}
+        assert generic_routes() == {
+            "topic:wind-energy", "query:no-match", "describe:doi", "backfill:doi",
+        }
 
     def test_every_generic_route_is_one_an_adapter_can_actually_emit(self) -> None:
         """A typo here silently turns an exclusion back into an attribution, and
@@ -68,9 +72,11 @@ class TestTheRegisterDeclaresTheGenericRoutes:
             for route in (source or {}).get("generic_routes") or []:
                 kind, _, value = str(route).partition(":")
                 assert kind in {"topic", "query", "org", "community", "repo", "task-page",
-                                "backfill"}, route
+                                "describe", "backfill"}, route
+                if kind == "describe":
+                    assert route == DESCRIBE_ROUTE, route  # what the describe step records
                 if kind == "backfill":
-                    assert value == "doi", route  # what ZenodoAdapter's backfill records
+                    assert value == "doi", route  # the describe step's name before #53
                 if kind == "topic":
                     assert value in [str(t) for t in source.get("topics") or []], route
                 if kind == "query" and value != "no-match":
@@ -82,6 +88,15 @@ class TestTheRegisterDeclaresTheGenericRoutes:
         source associates the record with none of our queries. That is evidence
         of non-attribution, so it excludes — unlike having never looked."""
         assert "query:no-match" in generic_routes()
+
+    def test_a_description_is_not_an_attribution(self) -> None:
+        """x-37: the describe step asks a registry about a DOI the catalogue
+        already holds. That says nothing about why the work is IEA Wind's."""
+        records = resolve_all(record("10.5281/zenodo.1", routes=["topic:wind-energy", DESCRIBE_ROUTE]))
+        cites, cited_by = citation_edges(records)
+        basis, _ = decide("10.5281/zenodo.1", records["10.5281/zenodo.1"], cites, cited_by,
+                          generic_routes())
+        assert basis == "none"
 
     def test_a_backfill_is_not_an_attribution(self) -> None:
         """x-33: the Zenodo backfill asks about a DOI the catalogue already
@@ -145,7 +160,7 @@ class TestRetiredRoutes:
         basis, evidence = basis_with_retired(resolved, {"osti": {'query:"IEA Wind"'}})
         assert basis == "none"
         # The page that lists what is not included (#39) quotes this.
-        assert evidence.startswith('Found only through query:"IEA Wind", which the catalogue no longer counts')
+        assert evidence.startswith("Its OSTI full text mentions IEA Wind, which no longer counts")
 
     def test_the_same_route_reported_by_a_source_that_still_runs_it_still_attributes(self) -> None:
         """DataCite and OSTI both ran "IEA Wind Task": DataCite's is a metadata
@@ -153,13 +168,13 @@ class TestRetiredRoutes:
         resolved = routed_by("a", osti=['query:"IEA Wind Task"'], datacite=['query:"IEA Wind Task"'])
         basis, evidence = basis_with_retired(resolved, {"osti": {'query:"IEA Wind Task"'}})
         assert basis == "direct"
-        assert 'query:"IEA Wind Task"' in evidence
+        assert evidence == "Its DataCite record mentions “IEA Wind Task”."
 
     def test_a_retired_route_beside_a_current_one_changes_nothing(self) -> None:
         resolved = routed_by("a", osti=['query:"IEA Wind"', "query:(title:...)"])
         basis, evidence = basis_with_retired(resolved, {"osti": {'query:"IEA Wind"'}})
         assert basis == "direct"
-        assert "query:(title:...)" in evidence and '"IEA Wind"' not in evidence
+        assert "(title:...)" in evidence and '"IEA Wind"' not in evidence
 
     def test_a_retired_route_still_leaves_citations_to_qualify_it(self) -> None:
         cited = record("10.5281/zenodo.1", routes=["community:iea_wind_task_43"],
@@ -180,13 +195,17 @@ class TestDirectAttribution:
         records = resolve_all(record("a", routes=["community:iea_wind_task_43"]))
         basis, evidence = basis_of(records, "a")
         assert basis == "direct"
-        assert "community:iea_wind_task_43" in evidence
+        assert evidence == "In the Task 43 Zenodo community."
 
     def test_a_task_attribution_is_enough(self) -> None:
-        records = resolve_all(record("a", tasks=["task-43"]))
-        basis, evidence = basis_of(records, "a")
+        """A Task a source states, reached by no route that names it: Zenodo
+        lists a record in the Task 43 community that a search found."""
+        found = record("a", routes=["topic:wind-energy"], tasks=["task-43"]).model_copy(update={
+            "systems": {"zenodo": {"source": {"iea_task": ["task-43"]}, "source_id": "1"}},
+        })
+        basis, evidence = basis_of(resolve_all(found), "a", {"topic:wind-energy"})
         assert basis == "direct"
-        assert "task-43" in evidence
+        assert evidence == "In the Task 43 Zenodo community."
 
     def test_a_generic_route_alone_is_not(self) -> None:
         records = resolve_all(record("a", routes=["topic:wind-energy"]))
@@ -200,8 +219,7 @@ class TestDirectAttribution:
         )
         basis, evidence = basis_of(records, "a", {"topic:wind-energy"})
         assert basis == "direct"
-        assert "org:IEAWindSystems" in evidence
-        assert "wind-energy" not in evidence
+        assert evidence == "In the Task 37 GitHub organisation IEAWindSystems."
 
 
 class TestCitationLimbs:
@@ -219,11 +237,31 @@ class TestCitationLimbs:
         """Crossref publishes reference lists but not citing-work lists, so the
         citing side's metadata has to settle the question for the cited side."""
         cited = record("10.5281/zenodo.1", routes=["topic:wind-energy"], doi="10.5281/zenodo.1")
-        citing = record("10.5194/wes-1", routes=["topic:wind-energy"],
+        citing = record("10.5194/wes-1", routes=["community:iea_wind_task_43"],
                         references=["10.5281/zenodo.1"])
         records = resolve_all(cited, citing)
-        assert basis_of(records, "10.5194/wes-1", {"topic:wind-energy"})[0] == "cites"
         assert basis_of(records, "10.5281/zenodo.1", {"topic:wind-energy"})[0] == "cited-by"
+
+    def test_two_works_nothing_attributes_do_not_place_each_other(self) -> None:
+        """Measured 2026-12-15: 32 listed records were a repository found only by
+        topic:wind-energy and its own deposit, each listed because the other
+        cites it (ADR-0043 as amended)."""
+        deposit = record("10.5281/zenodo.23742958", routes=["describe:doi"], doi="10.5281/zenodo.23742958")
+        repository = record("github|o/res-asset-kpi", routes=["topic:wind-energy"],
+                            references=["10.5281/zenodo.23742958"])
+        records = resolve_all(deposit, repository)
+        generic = {"topic:wind-energy", "describe:doi"}
+        assert basis_of(records, "github|o/res-asset-kpi", generic)[0] == "none"
+        assert basis_of(records, "10.5281/zenodo.23742958", generic)[0] == "none"
+
+    def test_a_citation_counts_one_step_from_an_attribution_never_two(self) -> None:
+        held = record("10.5281/zenodo.1", routes=["community:iea_wind_task_43"], doi="10.5281/zenodo.1")
+        near = record("10.5194/wes-1", routes=["topic:wind-energy"], doi="10.5194/wes-1",
+                      references=["10.5281/zenodo.1"])
+        far = record("10.5194/wes-2", routes=["topic:wind-energy"], references=["10.5194/wes-1"])
+        records = resolve_all(held, near, far)
+        assert basis_of(records, "10.5194/wes-1", {"topic:wind-energy"})[0] == "cites"
+        assert basis_of(records, "10.5194/wes-2", {"topic:wind-energy"})[0] == "none"
 
     def test_citing_something_the_catalogue_does_not_hold_does_not_qualify(self) -> None:
         records = resolve_all(
@@ -302,11 +340,37 @@ class TestTheAliasIndex:
         citing the version DOI has cited something in the catalogue (ADR-0042)."""
         primary = record("10.5281/zenodo.1", routes=["community:jam"], doi="10.5281/zenodo.1")
         merged = record("10.5281/zenodo.2", doi="10.5281/zenodo.2")
-        merged.local["suppressed"] = True
+        merged.local.update(suppressed=True, merged_into="10.5281/zenodo.1")
         citing = record("github|x/y", routes=["topic:wind-energy"],
                         references=["10.5281/zenodo.2"])
         records = resolve_all(primary, merged, citing)
         assert basis_of(records, "github|x/y", {"topic:wind-energy"})[0] == "cites"
+
+
+class TestAVersionDoiFindsItsRecord:
+    """#52: a Zenodo version is an alias of the record keyed on its concept, so
+    a work citing the version has cited something in the catalogue, with no
+    version record to hold it."""
+
+    def concept(self, *aliases: str) -> ResolvedRecord:
+        concept = record("10.5281/zenodo.1", routes=["community:jam"], doi="10.5281/zenodo.1")
+        concept.effective["alias_dois"] = list(aliases)
+        return concept
+
+    def test_a_citation_of_a_version_counts(self) -> None:
+        citing = record("github|x/y", routes=["topic:wind-energy"],
+                        references=["10.5281/ZENODO.2"])
+        records = resolve_all(self.concept("10.5281/zenodo.2"), citing)
+        assert alias_index(records)["10.5281/zenodo.2"] == "10.5281/zenodo.1"
+        assert basis_of(records, "github|x/y", {"topic:wind-energy"})[0] == "cites"
+
+    def test_an_alias_never_displaces_a_key_or_a_shown_doi(self) -> None:
+        held = record("10.5281/zenodo.2", doi="10.5281/zenodo.2")
+        shown = record("github|x/y", doi="10.5281/zenodo.3")
+        alias = alias_index(resolve_all(self.concept("10.5281/zenodo.2", "10.5281/zenodo.3"),
+                                        held, shown))
+        assert alias["10.5281/zenodo.2"] == "10.5281/zenodo.2"
+        assert alias["10.5281/zenodo.3"] == "github|x/y"
 
 
 class TestItIsReversible:
@@ -360,3 +424,18 @@ class TestTheShippedCatalogue:
     def test_every_record_carries_its_evidence(self) -> None:
         for slug, extras in self._records():
             assert extras.get("inclusion_evidence"), slug
+
+
+class TestOneAccountPerSystem:
+    def test_each_system_s_block_is_kept_once(self) -> None:
+        """Follow-up of #62 (plan, rule 5): by_system and source_systems were
+        copies of systems, and a record built with one could disagree with the
+        others. Both are read from systems now."""
+        found = record("a").model_copy(update={
+            "systems": {"zenodo": {"source": {"title": "A"}, "source_id": "1"},
+                        "datacite": {"source": {"title": "B"}, "source_id": "10.5072/a"}},
+        })
+        assert found.by_system == {"datacite": {"title": "B"}, "zenodo": {"title": "A"}}
+        assert found.source_systems == ["datacite", "zenodo"]
+        assert "by_system" not in ResolvedRecord.model_fields
+        assert "source_systems" not in ResolvedRecord.model_fields

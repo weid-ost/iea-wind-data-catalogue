@@ -2,14 +2,14 @@
 
 The gallery's data, and the site's fallback content before the first harvest.
 The inventory these implement is `data/fixtures/fixtures-catalogue.md` §"Rendering-only
-fixtures" — `r-01 … r-09` and the whole `rep-NN` family, each with its own row.
+fixtures" — `r-01 … r-14` and the whole `rep-NN` family, each with its own row.
 That file is the specification and is not edited here.
 
 ```
 data/fixtures/rendering/
 ├── <id>.json           a CKAN package inside the standard fixture wrapper
 ├── raw/<id>.json       the upstream-shaped payload it corresponds to
-└── ui/<id>.json        fixtures that are NOT records (r-07, r-08, r-09)
+└── ui/<id>.json        fixtures that are NOT records (r-07 … r-13)
 ```
 
 ## `<id>.json` — records
@@ -62,6 +62,15 @@ inside that space.
 `r-07-empty-search` is a search that returns nothing, `r-08-stale-banner` is a
 `data/state/last-run.json` older than 45 days, and `r-09-dead-link` is a
 `data/state/link-check.json` in which one record's source link no longer responds.
+`r-10` to `r-13` are run reports for each way the latest harvest can have read
+its sources (#40): every one in full, one it had read before and could not,
+one no run has read, and one read in part. Each also holds the `last_read` map
+the run before it carried, the moment the gallery renders it at, and the
+sources its status card names then (`expected_named`; r-08 has `expected_age`,
+the line its card shows). `tests/test_runreport_and_cli.py` builds each report
+from that map through `harvest.runreport.RunReport`, so the gallery shows what
+the harvest writes, and `site/scripts/check-render.mjs` holds the gallery's
+cards to what the fixtures expect.
 None is a CKAN package, so they live one directory down, where the generic
 record validation — which globs `data/fixtures/rendering/*.json` and validates each
 as a package — does not claim them. They declare `fixture_kind: "ui_state"`,

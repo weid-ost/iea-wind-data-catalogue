@@ -7,7 +7,7 @@
   "identity_key": "10.1002/we.2194",
   "source_system": "crossref",
   "source_id": "10.1002/we.2194",
-  "source_key": "2023-09-18T09:52:48Z~m2",
+  "source_key": "2023-09-18T09:52:48Z~m3",
   "source": {
     "title": "Retracted: Analysis of blade fragment risk at a wind energy facility",
     "notes": "Abstract <p> The above article, published online on 6 April 2018 in Wiley Online Library ( wileyonlinelibrary.com ), has been retracted by agreement between the authors, the journal Editor in Chief, Prof. Simon Watson and John Wiley and Sons Ltd. The retraction has been agreed due to an error in the conclusion, which used the analysis of NREL's wind site for evaluation of wind turbine setbacks in general. The assumptions and results do not apply to commercial wind energy sites, as the conclusion suggests, and are therefore not suitable for setback recommendations in other locations. </p>",
@@ -53,6 +53,24 @@
       "crossref_issn": [
         "1095-4244",
         "1099-1824"
+      ],
+      "crossref_license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2018,
+                4,
+                6
+              ]
+            ],
+            "date-time": "2018-04-06T00:00:00Z",
+            "timestamp": 1522972800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+        }
       ],
       "crossref_links": [
         {

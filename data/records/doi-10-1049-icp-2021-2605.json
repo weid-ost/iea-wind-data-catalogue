@@ -1,8 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
       "key": "authors",
       "value": "[{\"affiliation\":\"DTU Wind Energy, Risø, Denmark\",\"family\":\"Giebel\",\"given\":\"G.\",\"name\":\"Giebel, G.\"},{\"affiliation\":\"PNNL, Richland (WA), USA\",\"family\":\"Shaw\",\"given\":\"W.\",\"name\":\"Shaw, W.\"},{\"affiliation\":\"DWD, Offenbach, Germany\",\"family\":\"Frank\",\"given\":\"H.\",\"name\":\"Frank, H.\"},{\"affiliation\":\"NREL, Golden (CO), USA\",\"family\":\"Draxl\",\"given\":\"C.\",\"name\":\"Draxl, C.\"},{\"affiliation\":\"UL Services Group LLC, Troy, USA\",\"family\":\"Zack\",\"given\":\"J.\",\"name\":\"Zack, J.\"},{\"affiliation\":\"DTU Management, Lyngby, Denmark\",\"family\":\"Pinson\",\"given\":\"P.\",\"name\":\"Pinson, P.\"},{\"affiliation\":\"WEPROG, Assens, Denmark\",\"family\":\"Möhrlen\",\"given\":\"C.\",\"name\":\"Möhrlen, C.\"},{\"affiliation\":\"MINES ParisTech, Sophia Antipolis, France\",\"family\":\"Kariniotakis\",\"given\":\"G.\",\"name\":\"Kariniotakis, G.\"},{\"affiliation\":\"INESC TEC, Porto, Portugal\",\"family\":\"Bessa\",\"given\":\"R.\",\"name\":\"Bessa, R.\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.1049/icp.2021.2605\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1049/icp.2021.2605\"}]"
     },
     {
       "key": "container",
@@ -34,7 +46,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, which is an IEA Wind attribution."
+      "value": "Its title names Task 36; its Crossref title names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -46,7 +58,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iet\",\"label\":\"IET\",\"url\":\"http://digital-library.theiet.org/doi/10.1049/icp.2021.2605\"}]"
     },
     {
       "key": "published_date",

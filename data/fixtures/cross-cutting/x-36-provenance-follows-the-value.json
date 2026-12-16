@@ -1,0 +1,315 @@
+{
+  "fixture_id": "x-36-provenance-follows-the-value",
+  "fixture_kind": "record",
+  "case": "INVENTED — two records several systems describe, each read last by iea-wind.org: every field's provenance names the system whose value the record shows, and a union names every system that contributed to it",
+  "note": "The record behind 10.5281/zenodo.13225353 showed DataCite's title while its provenance said iea-wind.org (#2, #54): resolve() composed the values by sources.yaml precedence but kept each field's provenance from the last system to scrape, and the source_system, source_id and source_key extras from the same scrape. Here the first record shows DataCite's title, dates and description and says so, the Task its only contributor gave, and DataCite's id and change token. The second shows Zenodo's values: its published_date and publisher are Zenodo's, stated with no entry of its own and so `api` from Zenodo (#60), never iea-wind.org's entry, which describes a value that is not shown; and its Tasks are the union of Zenodo's community and the Task 49 page, attributed to both. Its owner falls back to zenodo-community because Zenodo describes it, not because Zenodo happened to scrape last; before #54 the last scrape, iea-wind.org's, made it unattributed.",
+  "raw": "raw/x-36-provenance-follows-the-value.json",
+  "identity_keys": [
+    "10.5072/zenodo.3500353",
+    "10.5072/zenodo.3500411"
+  ],
+  "expected_record_names": [
+    "doi-10-5072-zenodo-3500353",
+    "doi-10-5072-zenodo-3500411"
+  ],
+  "expected_records": {
+    "doi-10-5072-zenodo-3500353": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+        },
+        {
+          "key": "access_status",
+          "value": "open"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"affiliation\":\"Institute of Invented Studies\",\"family\":\"Example\",\"given\":\"Ada\",\"name\":\"Example, Ada\"},{\"affiliation\":\"Placeholder Laboratory\",\"family\":\"Sample\",\"given\":\"Ben\",\"name\":\"Sample, Ben\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-08-31T23:03:29Z\",\"label\":\"On the Task 43 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5072/zenodo.3500353\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/zenodo.3500353"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-08-31T23:03:29Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/zenodo.3500353"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-43\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "On the Task 43 page at iea-wind.org; its title names Task 43; its DataCite record mentions “IEA Wind Task”."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-14T23:27:40Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "cc-by-4.0"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"ieawind\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5072/zenodo.3500353\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2024-08-05"
+        },
+        {
+          "key": "publisher",
+          "value": "Zenodo"
+        },
+        {
+          "key": "related_identifiers",
+          "value": "[{\"identifier\":\"10.5072/zenodo.3500352\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+        },
+        {
+          "key": "resource_kind",
+          "value": "report"
+        },
+        {
+          "key": "resource_type",
+          "value": "report"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5072/zenodo.3500353"
+        },
+        {
+          "key": "source_key",
+          "value": "2024-08-26T06:06:30Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\",\"ieawind\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://zenodo.org/doi/10.5072/zenodo.3500353"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://zenodo.org/doi/10.5072/zenodo.3500353\",\"https://iea-wind.org/task43/t43-publications/\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-43"
+        }
+      ],
+      "license_id": "cc-by",
+      "name": "doi-10-5072-zenodo-3500353",
+      "notes": "<p>INVENTED. The findings of a Task 43 sub-group on the gaps between existing wind energy data standards.</p>",
+      "owner_org": "zenodo-community",
+      "private": false,
+      "resources": [
+        {
+          "description": "Resolved landing page",
+          "name": "DOI",
+          "url": "https://zenodo.org/doi/10.5072/zenodo.3500353"
+        }
+      ],
+      "state": "active",
+      "tags": [
+        {
+          "name": "data-standards"
+        },
+        {
+          "name": "digitalization"
+        }
+      ],
+      "title": "International Energy Agency Wind Task 43 Digitalization: Data Standards Gap Analysis",
+      "url": "https://zenodo.org/doi/10.5072/zenodo.3500353"
+    },
+    "doi-10-5072-zenodo-3500411": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "Stated by Zenodo, the repository that holds the work."
+        },
+        {
+          "key": "access_status",
+          "value": "open"
+        },
+        {
+          "key": "authors",
+          "value": "[{\"affiliation\":\"Institute of Invented Studies\",\"name\":\"Example, Ada\"}]"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-01T23:20:27Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:41Z\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-49\",\"system\":\"ieawind\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/t49-publications/\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5072/zenodo.3500411"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-09-01T23:20:27Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5072/zenodo.3500411"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-43\",\"task-49\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "In the Task 43 Zenodo community; on the Task 49 page at iea-wind.org."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-14T23:27:41Z"
+        },
+        {
+          "key": "license_mapped",
+          "value": "true"
+        },
+        {
+          "key": "license_raw",
+          "value": "cc-by-4.0"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/3500412\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2024-08-06"
+        },
+        {
+          "key": "publisher",
+          "value": "Placeholder Technical Report"
+        },
+        {
+          "key": "related_identifiers",
+          "value": "[{\"identifier\":\"10.5072/zenodo.3500412\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+        },
+        {
+          "key": "resource_kind",
+          "value": "software"
+        },
+        {
+          "key": "resource_type",
+          "value": "research-software"
+        },
+        {
+          "key": "source_id",
+          "value": "3500412"
+        },
+        {
+          "key": "source_key",
+          "value": "4@10.5072/zenodo.3500412"
+        },
+        {
+          "key": "source_system",
+          "value": "zenodo"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"ieawind\",\"zenodo\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://zenodo.org/records/3500412"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://zenodo.org/records/3500412\",\"https://zenodo.org/doi/10.5072/zenodo.3500411\",\"https://iea-wind.org/task49/t49-publications/\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-43"
+        },
+        {
+          "name": "task-49"
+        }
+      ],
+      "license_id": "cc-by",
+      "name": "doi-10-5072-zenodo-3500411",
+      "notes": "<p>INVENTED. A reference implementation of the data standard.</p>",
+      "owner_org": "zenodo-community",
+      "private": false,
+      "resources": [
+        {
+          "description": "Resolved landing page",
+          "name": "DOI",
+          "url": "https://zenodo.org/doi/10.5072/zenodo.3500411"
+        }
+      ],
+      "state": "active",
+      "tags": [
+        {
+          "name": "data-standard"
+        }
+      ],
+      "title": "Wind turbine data standard: reference implementation",
+      "url": "https://zenodo.org/records/3500412",
+      "version": "1.0.0"
+    }
+  },
+  "expected_notices": []
+}

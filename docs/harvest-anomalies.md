@@ -88,6 +88,11 @@ needs the token.
 `GITHUB_TOKEN`; (b) should the adapter *fail louder* (non-zero, or a prominent
 notice) when it collects far fewer than the cap because of rate-limiting, rather
 than only a WARNING?
+**Answered 2026-12-15 (#44):** (a) [[run-a-harvest-locally]] says so. (b) A
+run that meets a GitHub limit stops, keeps what it read and says how far it got
+in a `source_read_incomplete` notice, naming `$GITHUB_TOKEN` when it had none
+(fixture `gh-13`). The Actions token allows 1,000 requests an hour, not 5,000,
+and a full read costs about 800 (`harvest/CONTRACT.md` §1).
 
 ### A2. Wind Data Hub has no unauthenticated machine-readable listing
 **What:** WDH contributed **0 records**. `/api/info` advertises an AWS API
@@ -656,8 +661,9 @@ graduate to an ADR / fixture / adapter change.
 
 ### P3 — coverage, hygiene, and follow-ups
 
-- [ ] **§A1** Document `GITHUB_TOKEN` for large local runs; make rate-limit
-      under-collection louder than a WARNING.
+- [x] **§A1** Document `GITHUB_TOKEN` for large local runs; make rate-limit
+      under-collection louder than a WARNING. *(#44: a `source_read_incomplete`
+      notice, fixture `gh-13`.)*
 - [ ] **§A2** Pursue a WDH credential, or formally scope WDH out of v1.
 - [ ] **§T1/T2/T3** Run `make extract` if a model is reachable; per-host
       timeout/retry for iea-wind.org; decide PDF-only pages (Task 48) scope.

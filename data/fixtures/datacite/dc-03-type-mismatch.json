@@ -8,7 +8,7 @@
   "identity_key": "10.5281/zenodo.4322584",
   "source_system": "datacite",
   "source_id": "10.5281/zenodo.4322584",
-  "source_key": "2020-12-15T15:10:13Z~m2",
+  "source_key": "2020-12-15T15:10:13Z~m3",
   "expected_slug": "doi-10-5281-zenodo-4322584",
   "findable": true,
   "source": {
@@ -49,7 +49,6 @@
     "license_raw": "cc-by-nc-nd-4.0",
     "license_id": "cc-nc-nd",
     "resource_kind": "other",
-    "access_status": "open",
     "keywords": [
       "COREWIND project",
       "Horizon2020",
@@ -71,6 +70,9 @@
         "identifier_type": "URL",
         "relation": "IsPartOf"
       }
+    ],
+    "alias_dois": [
+      "10.5281/zenodo.4322585"
     ],
     "iea_task": [],
     "withdrawn": false,
@@ -148,9 +150,6 @@
     },
     "resource_kind": {
       "extraction_method": "api"
-    },
-    "access_status": {
-      "extraction_method": "pattern"
     }
   }
 }

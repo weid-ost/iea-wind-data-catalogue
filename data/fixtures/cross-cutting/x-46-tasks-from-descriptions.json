@@ -1,0 +1,762 @@
+{
+  "fixture_id": "x-46-tasks-from-descriptions",
+  "fixture_kind": "record",
+  "case": "A Task named in Roman numerals, a completed Task, a description that says the work was done in a Task, a bare mention that does not, and a Task GitHub organisation whose login has no separator",
+  "note": "#66. Five real scrape events from the committed log, trimmed to the fields the Task rules read, and one INVENTED repository. Crossref's 'Verification of aero-elastic offshore wind turbine design codes under IEA Wind Task XXIII' names Task 23 in Roman numerals, a completed Task. DataCite's DTU spreadsheet says it was 'developed in the context of the IEA TCP Wind Task 53', the only place it names its Task: a description claim. DataCite's arXiv preprint 'achieves competitive solutions for the IEA Wind Task 37 benchmark': a bare mention, so no Task. Crossref's Task 32 report opens a sentence with 'Under the International Energy Agency Wind Implementing Agreement (IEA Wind) Task 11, researchers started ...': history, not where the work was done, so no Task 11. DataCite's aerodynamic database 'generated in TCP Wind IEA Task 14 and IEA Task 18' names two completed Tasks in its title. The invented repository is in the IEAWindTask49 organisation, whose login no alias of IEA Wind matches; its owner is IEA Wind by the register's pattern, and its description's 'Uses the IEA Wind Task 37 15 MW reference turbine' gives it no Task 37.",
+  "raw": "raw/x-46-tasks-from-descriptions.json",
+  "identity_key": "10.1002/we.1588",
+  "identity_keys": [
+    "10.1002/we.1588",
+    "10.11583/dtu.31889632",
+    "10.48550/arxiv.2610.35975",
+    "10.2172/1255206",
+    "10.5281/zenodo.10619555",
+    "github|IEAWindTask49/example-array-layouts"
+  ],
+  "expected_record_names": [
+    "doi-10-1002-we-1588",
+    "doi-10-11583-dtu-31889632",
+    "doi-10-48550-arxiv-2610-35975",
+    "doi-10-2172-1255206",
+    "doi-10-5281-zenodo-10619555",
+    "github-ieawindtask49-example-array-layouts"
+  ],
+  "expected_records": {
+    "doi-10-1002-we-1588": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 23\",\"provenance\":\"pattern\",\"task\":\"task-23\",\"url\":\"https://api.crossref.org/works/10.1002/we.1588\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1002/we.1588\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.1002/we.1588"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-09-08T15:28:01Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.1002/we.1588"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-23\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its title names Task 23; its Crossref title names IEA Wind."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-09-08T15:28:01Z"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"wiley\",\"label\":\"Wiley\",\"url\":\"https://onlinelibrary.wiley.com/doi/10.1002/we.1588\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2013-03-18"
+        },
+        {
+          "key": "publisher",
+          "value": "Wiley"
+        },
+        {
+          "key": "resource_kind",
+          "value": "publication"
+        },
+        {
+          "key": "resource_type",
+          "value": "publication"
+        },
+        {
+          "key": "source_id",
+          "value": "10.1002/we.1588"
+        },
+        {
+          "key": "source_key",
+          "value": "2023-10-04T22:46:46Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "crossref"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"crossref\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.1002/we.1588"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.1002/we.1588\",\"https://onlinelibrary.wiley.com/doi/10.1002/we.1588\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-23"
+        }
+      ],
+      "license_id": "notspecified",
+      "name": "doi-10-1002-we-1588",
+      "notes": "ABSTRACT<p>This work presents the results of a benchmark study on aero‐servo‐hydro‐elastic codes for offshore wind turbine dynamic simulation. The codes verified herein account for the coupled dynamic systems including the wind inflow, aerodynamics, elasticity and controls of the turbine, along with the incident waves, sea current, hydrodynamics and foundation dynamics of the support structure.</p><p>A large set of time series simulation results such as turbine operational characteristics, external conditions, and load and displacement outputs was compared and interpreted. Load cases were defined and run with increasing complexity to trace back differences in simulation results to the underlying error sources. This led to a deeper understanding of the underlying physical systems. In four subsequent phases—dealing with a 5‐MW turbine on a monopile with a fixed foundation, a monopile with a flexible foundation, a tripod and a floating spar buoy—the latest support structure developments in the offshore wind energy industry are covered, and an adaptation of the codes to those developments was initiated.</p><p>The comparisons, in general, agreed quite well. Differences existed among the predictions were traced back to differences in the model fidelity, aerodynamic implementation, hydrodynamic load discretization and numerical difficulties within the codes. The comparisons resulted in a more thorough understanding of the modeling techniques and better knowledge of when various approximations are not valid. More importantly, the lessons learned from this exercise have been used to further develop and improve the codes of the participants and increase the confidence in the codes’ accuracy and the correctness of the results, hence improving the standard of offshore wind turbine modeling and simulation.</p><p>One purpose of this paper is to summarize the lessons learned and present results that code developers can compare to. The set of benchmark load cases defined and simulated during the course of this project—the raw data for this paper—is available to the offshore wind turbine simulation community and is already being used for testing newly developed software tools. Despite that no measurements are included, the large number of participants and the—in general—very fine level of agreement indicate high trustworthy results within the physical assumptions of the codes and the simulation cases chosen. Other cases, such as large prebend flexible blades, large wind shear, large yaw error or transient maneuvers, may not show the same level of agreement. These cases were deliberately left out because the focus is on the specific offshore application. Further on, this benchmark study includes participating codes and organizations by name (contrary to several previous benchmark studies) that gives the reader a chance to find results from one particular code of interest.Copyright © 2013 John Wiley &amp; Sons, Ltd.</p>",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "Verification of aero‐elastic offshore wind turbine design codes under IEA Wind Task XXIII",
+      "url": "https://doi.org/10.1002/we.1588"
+    },
+    "doi-10-11583-dtu-31889632": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “in the context … IEA TCP Wind Task 53”\",\"provenance\":\"pattern\",\"task\":\"task-53\",\"url\":\"https://commons.datacite.org/doi.org/10.11583/dtu.31889632\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.11583/dtu.31889632\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.11583/dtu.31889632"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-09-08T15:27:56Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.11583/dtu.31889632"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-53\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its description says “in the context … IEA TCP Wind Task 53”; its DataCite record mentions “IEA Wind Task”."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-09-08T15:27:56Z"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"dtu-data\",\"label\":\"DTU Data\",\"url\":\"https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2026-03-30"
+        },
+        {
+          "key": "publisher",
+          "value": "Technical University of Denmark"
+        },
+        {
+          "key": "resource_kind",
+          "value": "dataset"
+        },
+        {
+          "key": "resource_type",
+          "value": "dataset"
+        },
+        {
+          "key": "source_id",
+          "value": "10.11583/dtu.31889632"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-03-30T12:22:10Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-53"
+        }
+      ],
+      "license_id": "notspecified",
+      "name": "doi-10-11583-dtu-31889632",
+      "notes": "This is the accompanying Excel file of the report \"Common Fallacies in Calculating Levelised Cost of Energy (LCOE)\" developed in the context of the IEA TCP Wind Task 53 Wind Energy Economics project.",
+      "owner_org": "dtu",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [
+        {
+          "name": "applied-economics-not-elsewhere-classified"
+        }
+      ],
+      "title": "<b>Common Fallacies in </b><b>Calculating Levelised </b><b>Cost of Energy (LCOE) - Examples</b>",
+      "url": "https://data.dtu.dk/articles/dataset/_b_Common_Fallacies_in_b_b_Calculating_Levelised_b_b_Cost_of_Energy_LCOE_-_Examples_b_/31889632"
+    },
+    "doi-10-2172-1255206": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://api.crossref.org/works/10.2172/1255206\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-07T15:24:47Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1255206\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.2172/1255206"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-07T15:24:47Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.2172/1255206"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-32\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its title names Task 32; its Crossref title names IEA Wind."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-07T15:24:47Z"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1255206\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2016-05-25"
+        },
+        {
+          "key": "publisher",
+          "value": "Office of Scientific and Technical Information (OSTI)"
+        },
+        {
+          "key": "resource_kind",
+          "value": "report"
+        },
+        {
+          "key": "resource_type",
+          "value": "report"
+        },
+        {
+          "key": "source_id",
+          "value": "10.2172/1255206"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-12-04T02:03:08Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "crossref"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"crossref\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://doi.org/10.2172/1255206"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://doi.org/10.2172/1255206\",\"https://www.osti.gov/biblio/1255206\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-32"
+        }
+      ],
+      "license_id": "notspecified",
+      "name": "doi-10-2172-1255206",
+      "notes": "<p>Under the International Energy Agency Wind Implementing Agreement (IEA Wind) Task 11, researchers started examining novel applications for remote sensing and the issues around them during the 51st topical expert meeting about remote sensing in January 2007. The 59th topical expert meeting organized by Task 11 in October 2009 was also dedicated to remote sensing, and the first draft of the Task's recommended practices on remote sensing was published in January 2013. The results of the Task 11 topical expert meetings provided solid groundwork for a new IEA Wind Task 32 on wind lidar technologies. Members of the wind community identified the need to consolidate the knowledge about wind lidar systems to facilitate their use, and to investigate how to exploit the advantages offered by this technology. This was the motivation that led to the start of IEA Wind Task 32 'Lidar Application for Wind Energy Deployment' in November 2011. The kick-off was meeting was held in May 2012.</p>",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "IEA Task 32: Wind Lidar Systems for Wind Energy Deployment (LIDAR)",
+      "url": "https://doi.org/10.2172/1255206"
+    },
+    "doi-10-48550-arxiv-2610-35975": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-11-02T12:26:15Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2610.35975\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.48550/arxiv.2610.35975"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-11-02T12:26:15Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.48550/arxiv.2610.35975"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its DataCite record mentions “IEA Wind Task”."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-11-02T12:26:15Z"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"arxiv\",\"label\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2610.35975\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2026"
+        },
+        {
+          "key": "publisher",
+          "value": "arXiv"
+        },
+        {
+          "key": "resource_kind",
+          "value": "publication"
+        },
+        {
+          "key": "resource_type",
+          "value": "publication"
+        },
+        {
+          "key": "source_id",
+          "value": "10.48550/arxiv.2610.35975"
+        },
+        {
+          "key": "source_key",
+          "value": "2026-10-28T02:33:05Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://arxiv.org/abs/2610.35975"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://arxiv.org/abs/2610.35975\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [],
+      "license_id": "notspecified",
+      "name": "doi-10-48550-arxiv-2610-35975",
+      "notes": "Wind farm layout optimization becomes increasingly difficult as turbine count grows, especially when high-fidelity aerodynamic models are used. Conventional Kriging-based Bayesian optimization often suffers from low sample efficiency in high-dimensional layout spaces because sparse training data provide limited domain coverage. We develop a Graph-informed Kriging framework that embeds reusable aerodynamic interaction information into the surrogate mean function. The wind farm is represented as a directed aerodynamic graph, where pairwise turbine interactions defined in a low-dimensional relative-coordinate space are assembled into a farm-scale mean. This structured mean captures the dominant variation in annual energy production (AEP), allowing the Gaussian process to model only the residual structure and uncertainty. Numerical experiments show that Graph-informed Kriging consistently improves AEP prediction accuracy over ordinary and generic-trend Kriging under sparse-data conditions, with increasing benefits as layout dimension and wake-interaction strength grow. Embedded in Bayesian optimization, it substantially improves sample efficiency and achieves competitive solutions for the IEA Wind Task 37 benchmark with about 280 AEP evaluations. In a controlled 16-turbine case, it also outperforms ordinary and multi-fidelity Kriging under the same high-fidelity evaluation budget. The framework is further extended to a 48-turbine wind farm, demonstrating applicability to large-scale CFD-based layout optimization. These results show that Graph-informed surrogate modeling can enable more efficient use of high-fidelity aerodynamic models for reliable large-scale wind farm layout design.",
+      "owner_org": "unattributed",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [
+        {
+          "name": "fluid-dynamics-physics.flu-dyn"
+        },
+        {
+          "name": "fos-computer-and-information-sciences"
+        },
+        {
+          "name": "fos-mathematics"
+        },
+        {
+          "name": "fos-physical-sciences"
+        },
+        {
+          "name": "machine-learning-cs.lg"
+        },
+        {
+          "name": "machine-learning-stat.ml"
+        },
+        {
+          "name": "optimization-and-control-math.oc"
+        }
+      ],
+      "title": "A Graph-informed Kriging model for sample-efficient Bayesian optimization of wind farm layouts",
+      "url": "https://arxiv.org/abs/2610.35975"
+    },
+    "doi-10-5281-zenodo-10619555": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 14\",\"provenance\":\"pattern\",\"task\":\"task-14\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10619555\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 18\",\"provenance\":\"pattern\",\"task\":\"task-18\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10619555\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10619555\"}]"
+        },
+        {
+          "key": "doi",
+          "value": "10.5281/zenodo.10619555"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-09-08T15:27:58Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "10.5281/zenodo.10619555"
+        },
+        {
+          "key": "identity_kind",
+          "value": "doi"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-14\",\"task-18\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "Its title names Task 14; its title names Task 18; its DataCite record names IEA Wind."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-09-08T15:27:58Z"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.10619555\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2002-02-02"
+        },
+        {
+          "key": "publisher",
+          "value": "Zenodo"
+        },
+        {
+          "key": "resource_kind",
+          "value": "dataset"
+        },
+        {
+          "key": "resource_type",
+          "value": "dataset"
+        },
+        {
+          "key": "source_id",
+          "value": "10.5281/zenodo.10619555"
+        },
+        {
+          "key": "source_key",
+          "value": "2024-12-18T14:56:00Z~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "datacite"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"datacite\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://zenodo.org/doi/10.5281/zenodo.10619555"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://zenodo.org/doi/10.5281/zenodo.10619555\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-14"
+        },
+        {
+          "name": "task-18"
+        }
+      ],
+      "license_id": "notspecified",
+      "name": "doi-10-5281-zenodo-10619555",
+      "notes": "Here data are uploaded which result from IEA Annex (nowadays called IEA Tasks) 14 ’Field Rotor Aerodynamics’ and its successor IEA Annex 18 ’Enhanced Field Rotor Aerodynamics Database’. In these Tasks, under the auspices of IEA TCP Wind, 7 organizations from 6 different countries collaborated in performing aerodynamic experimental programs on full scale horizontal axis wind turbines at field conditions.\n\nThe measurements were carried out in the 1990’s. Still they are very unique since pressure distributions (from which local aerodynamic forces normal and tangential to the chord are derived) are measured at several locations along a wind turbine blade. Often also local velocities (very close to the blade) are measured. The data are complemented with meteorological measurements some distance away from the turbine where usually blade root bending moments and power are also measured.\n\nThe fact that since the beginning of this millenium very little measurements of local aerodynamic loads on windturbines in the field have been taken in public domain (a well known exception is the DanAero experiment) makes these data still unique\n\nThe following organisations cooperated in the projects:\n\n\n\nThe Energy Research Center of the Netherlands, ECN, Netherlands (Now TNO): The ECN experiments were carried out on a 2 bladed, 27.4 m diameter turbine. The blades were twisted and tapered;\n\nTechnical University of Delft, TUDelft Netherlands: The TUDelft experiments were carried out on a 2 bladed, 10 m diameter turbine. The blades were untwisted and untapered;\n\nImperial College, IC and Rutherford Appleton Laboratory, RAL, United Kingdom: The IC/RAL experiments were carried out on a 3 bladed, 16.9 m diameter turbine. The blades were twisted and tapered;\n\nNational Renewable Energy Laboratory, NREL, USA: The NREL experiments were carried out on a 3 bladed, 10 m diameter  downwind turbine. Measurements on two types of blades (an untwisted and untapered blade and a similar blade but with twist) have been supplied\n\nMie University  Japan: The Mie experiments were carried out on a 3 bladed, 10 m  diameter turbine. The blades wre twisted and tapered;\n\nRISO National Laboratory, Denmark (Now DTU): The RISO experiments were carried out on a 3 bladed, 19 m  diameter turbine. The blades are twisted and tapered. Note that in these experiments the local aerodynamic loads were measured directly, not through pressure distributions.\n\n\nAfter completion of IEA Task 18 the data were made available to third parties through a CD-ROM. The content of this CD-ROM is now copied on this Zenodo location to assure easy and long lasting access. Thereto all data are zipped in the following structure:\n\n\n\nThe main directory gives an introduction to the data files in Some explanation on the IEA Task 14 18 database (1).pdf. Although some of the information in this document is outdated it is still expected to be a good starting point for understanding the content of the database. \n\nThe directory Reporting_of_database contains the final report of the project Final report of IEA Task 18.pdf with all the information needed to understand the background of the measurements. Some later updates are uploaded in directory Some_later_updates_with_relatively_minor_corrections and some additional figures are given in missing_figures_IEA18_report.pdf\n\nThe measurements in itself are given in Task_18_database with separate directories for each facility\n\nSome old (probably not working anymore) selection programs are given in utils.zipSince the CD-ROM has been supplied to tens of users which all mentioned the information to be self-explanatory it is expected that present users also can find their way with the above given information.",
+      "owner_org": "zenodo-community",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [],
+      "title": "A database of detailed aerodynamic measurements on wind turbines, generated in TCP Wind IEA Task 14 and IEA Task 18",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.10619555"
+    },
+    "github-ieawindtask49-example-array-layouts": {
+      "extras": [
+        {
+          "key": "access_basis",
+          "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+        },
+        {
+          "key": "access_status",
+          "value": "unknown"
+        },
+        {
+          "key": "claims",
+          "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T12:00:00Z\",\"label\":\"In the Task 49 GitHub organisation IEAWindTask49\",\"provenance\":\"api\",\"route\":\"org:IEAWindTask49\",\"system\":\"github\",\"task\":\"task-49\",\"url\":\"https://github.com/IEAWindTask49\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://github.com/IEAWindTask49/example-array-layouts\"}]"
+        },
+        {
+          "key": "first_seen",
+          "value": "2026-12-15T12:00:00Z"
+        },
+        {
+          "key": "identity_key",
+          "value": "github|IEAWindTask49/example-array-layouts"
+        },
+        {
+          "key": "identity_kind",
+          "value": "source"
+        },
+        {
+          "key": "iea_task",
+          "value": "[\"task-49\"]"
+        },
+        {
+          "key": "inclusion_basis",
+          "value": "direct"
+        },
+        {
+          "key": "inclusion_evidence",
+          "value": "In the Task 49 GitHub organisation IEAWindTask49; its title names Task 49."
+        },
+        {
+          "key": "last_seen",
+          "value": "2026-12-15T12:00:00Z"
+        },
+        {
+          "key": "lifecycle_state",
+          "value": "active"
+        },
+        {
+          "key": "provenance",
+          "value": "{\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"github-owner\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+        },
+        {
+          "key": "published_at",
+          "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/IEAWindTask49/example-array-layouts\"}]"
+        },
+        {
+          "key": "published_date",
+          "value": "2026-12-01"
+        },
+        {
+          "key": "publisher",
+          "value": "GitHub"
+        },
+        {
+          "key": "resource_kind",
+          "value": "software"
+        },
+        {
+          "key": "resource_type",
+          "value": "research-software"
+        },
+        {
+          "key": "source_id",
+          "value": "IEAWindTask49/example-array-layouts"
+        },
+        {
+          "key": "source_key",
+          "value": "0000000000000000000000000000000000000049~m2"
+        },
+        {
+          "key": "source_system",
+          "value": "github"
+        },
+        {
+          "key": "source_systems",
+          "value": "[\"github\"]"
+        },
+        {
+          "key": "source_url",
+          "value": "https://github.com/IEAWindTask49/example-array-layouts"
+        },
+        {
+          "key": "source_urls",
+          "value": "[\"https://github.com/IEAWindTask49/example-array-layouts\"]"
+        },
+        {
+          "key": "withdrawn",
+          "value": "false"
+        }
+      ],
+      "groups": [
+        {
+          "name": "task-49"
+        }
+      ],
+      "license_id": "notspecified",
+      "name": "github-ieawindtask49-example-array-layouts",
+      "notes": "Example floating array layouts. Uses the IEA Wind Task 37 15 MW reference turbine.",
+      "owner_org": "iea-wind",
+      "private": false,
+      "resources": [],
+      "state": "active",
+      "tags": [
+        {
+          "name": "floating-wind"
+        }
+      ],
+      "title": "IEAWindTask49/example-array-layouts",
+      "url": "https://github.com/IEAWindTask49/example-array-layouts"
+    }
+  },
+  "expected_notices": []
+}

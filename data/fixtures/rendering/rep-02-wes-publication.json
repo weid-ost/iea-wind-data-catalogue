@@ -23,6 +23,10 @@
     "owner_org": "unattributed",
     "extras": [
       {
+        "key": "access_basis",
+        "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+      },
+      {
         "key": "access_status",
         "value": "open"
       },
@@ -72,7 +76,11 @@
       },
       {
         "key": "provenance",
-        "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+        "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      },
+      {
+        "key": "published_at",
+        "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/9/1/2024/\"}]"
       },
       {
         "key": "published_date",
@@ -112,7 +120,7 @@
       },
       {
         "key": "source_urls",
-        "value": "[\"https://doi.org/10.5072/example-wes-90000008\",\"https://iea-wind.org/task31/\"]"
+        "value": "[\"https://doi.org/10.5072/example-wes-90000008\",\"https://iea-wind.org/task31/\",\"https://wes.copernicus.org/articles/9/1/2024/\"]"
       },
       {
         "key": "withdrawn",

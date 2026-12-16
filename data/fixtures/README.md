@@ -126,9 +126,11 @@ and `tests/test_crosscutting.py` replays them through the real code —
 The expectation file is `"fixture_kind": "record"` and carries
 `expected_records` (every materialised record, keyed by slug), plus
 `expected_notices`, `expected_dedupe` / `expected_records_after_merge` for a
-dedupe fixture, and `expected_link_check` for a link-rot one. `record` is the
-first record by slug, so the generic checks in `tests/test_fixtures.py` still
-apply.
+dedupe fixture, and `expected_link_check` for a link-rot one. It carries no
+`record` of its own: `tests/test_crosscutting.py` compares `expected_records`
+with what replay produces, and the generic checks in `tests/test_fixtures.py`
+put every one of them through the CKAN gate. Only a fixture with no events
+(`x-08`) states its `record` directly.
 
 ## How tests use them
 

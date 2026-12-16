@@ -1,12 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
       "key": "access_status",
-      "value": "metadata-only"
+      "value": "unknown"
     },
     {
       "key": "authors",
       "value": "[{\"affiliation\":\"DTU Wind &amp; Energy Systems, Risö,4000 Roskilde,Denmark\",\"family\":\"Giebel\",\"given\":\"G.\",\"name\":\"Giebel, G.\"},{\"affiliation\":\"NREL,Golden (CO),U.S.A.\",\"family\":\"Draxl\",\"given\":\"C.\",\"name\":\"Draxl, C.\"},{\"affiliation\":\"Deutscher Wetterdienst,Offenbach,Germany\",\"family\":\"Frank\",\"given\":\"H.\",\"name\":\"Frank, H.\"},{\"affiliation\":\"MESO, Inc., Troy,New York,United States\",\"family\":\"Zack\",\"given\":\"J.\",\"name\":\"Zack, J.\"},{\"affiliation\":\"WEPROG,Assens,Denmark\",\"family\":\"Möhrlen\",\"given\":\"C.\",\"name\":\"Möhrlen, C.\"},{\"affiliation\":\"Mines Paris, PSL University, Centre PERSEE,Sophia Antipolis,France\",\"family\":\"Kariniotakis\",\"given\":\"G.\",\"name\":\"Kariniotakis, G.\"},{\"affiliation\":\"University of Glasgow,Glasgow,UK\",\"family\":\"Browell\",\"given\":\"J.\",\"name\":\"Browell, J.\"},{\"affiliation\":\"INESC TEC,Porto,Portugal\",\"family\":\"Bessa\",\"given\":\"R.\",\"name\":\"Bessa, R.\"},{\"affiliation\":\"National Grid ESO,Wokingham,UK\",\"family\":\"Lenaghan\",\"given\":\"D.\",\"name\":\"Lenaghan, D.\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1049/icp.2022.2830\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:12Z\",\"label\":\"Its OSTI full text mentions “IEA Wind Task”, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1995466\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:28Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1995466\"}]"
     },
     {
       "key": "container",
@@ -29,16 +37,12 @@
       "value": "doi"
     },
     {
-      "key": "iea_task",
-      "value": "[\"task-36\",\"task-51\"]"
-    },
-    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+      "value": "Its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -50,7 +54,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iet\",\"label\":\"IET\",\"url\":\"http://digital-library.theiet.org/doi/10.1049/icp.2022.2830\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1995466\"}]"
     },
     {
       "key": "published_date",
@@ -78,15 +86,15 @@
     },
     {
       "key": "source_id",
-      "value": "1995466"
+      "value": "10.1049/icp.2022.2830"
     },
     {
       "key": "source_key",
-      "value": "2023-08-18T22:44:33Z~m2"
+      "value": "2024-11-12T14:52:44Z~m2"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
@@ -94,25 +102,18 @@
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1995466"
+      "value": "https://doi.org/10.1049/icp.2022.2830"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1995466\",\"https://doi.org/10.1049/icp.2022.2830\",\"http://digital-library.theiet.org/doi/10.1049/icp.2022.2830\"]"
+      "value": "[\"https://doi.org/10.1049/icp.2022.2830\",\"https://www.osti.gov/biblio/1995466\",\"http://digital-library.theiet.org/doi/10.1049/icp.2022.2830\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [
-    {
-      "name": "task-36"
-    },
-    {
-      "name": "task-51"
-    }
-  ],
+  "groups": [],
   "license_id": "notspecified",
   "name": "doi-10-1049-icp-2022-2830",
   "notes": "The energy system needs a range of forecast types for its operation in addition to the narrow wind power forecast that has been the focus of considerable recent attention. Therefore, the group behind the former IEA Wind Task 36 Forecasting for Wind Energy has initiated a new IEA Wind Task with a much broader perspective, which includes prospective interaction with other IEA Technology Collaboration Programmes such as the ones for PV, hydropower, system integration, hydrogen etc. In the new IEA Wind Task 51 (entitled \"Foreacsting for the Weather Drive Energy System\") the existing Work Packages (WPs) are complemented by work streams in a matrix structure. The Task is divided in three WPs according to the stakeholders: WP1 is mainly aimed at meteorologists, providing the weather forecast basis for the power forecasts. In WP2, the forecast service vendors are the main stakeholders, while the end users populate WP3. The new Task 51 started in January 2022. Planned activities include 4 workshops. The first will focus on the state of the art in forecasting for the energy system plus related research issues and be held during September 2022 in Dublin. The other three workshops will be held later during the 4-year Task period and address (1) seasonal forecasting with emphasis on Dunkelflaute, storage and hydro, (2) minute-scale forecasting, and (3) extreme power system events. The issues and conclusions of each of the workshops will be documented by a published paper. Additionally, the Recommended Practice on Forecast Solution Selection will be updated to reflect the broader perspective.",

@@ -44,7 +44,7 @@ individually while iterating.
 | 4 | palette + contrast | `make build-tokens` | every pair reports `PASS`; **`design/palette.json` unchanged** unless a colour was deliberately altered |
 | 5 | token discipline | `cd site && npm run gates` | no hex literals, raw `px` colours or off-scale spacing outside `tokens.css` |
 | 6 | accessibility | `cd site && npm run gates` | `pa11y-ci` green over the URL list, **in both themes** |
-| 7 | site build | `make site` | `astro build` **and** Pagefind complete; a malformed record fails the build |
+| 7 | site build | `make site` | `astro build` and the render gates complete; a malformed record fails the build |
 | 8 | pinning | `grep -rn "ubuntu-latest\|lts/\*" .github/workflows/` | **no matches** |
 
 All eight gates run today: `site/` and `.github/workflows/` both exist, and
@@ -93,8 +93,10 @@ was last done.
       *Last done: ________*
 - [ ] **Screen-reader smoke test.** VoiceOver or NVDA, following search → result
       → record. Listen for the live result count, the zero-results announcement
-      (`r-07`), the withdrawn banner (`r-04`, `role="status"`), and whether
-      provenance badges read as meaningful text rather than as colour (`x-05`).
+      (`r-07`), the withdrawn banner (`r-04`, `role="status"`), whether a
+      value's citation is announced by its number and its note on focus, and
+      reaches the note from the keyboard (`x-05`, #60), and whether each
+      row's mark is announced in words ("Stated by its source").
       *Last done: ________*
 - [ ] **200% zoom / 320px reflow.** No horizontal scrolling, nothing clipped,
       the 300-character title (`r-01`) wrapping with dignity, five task chips
@@ -103,21 +105,25 @@ was last done.
 
 ## 3. Content checks
 
-- [ ] `data/state/last-run.json` → `finished_at` is recent, and the freshness banner
-      is **not** in its warning state (past 45 days).
+- [ ] `data/state/last-run.json` → `finished_at` is recent, and the home page's
+      status card is **not** in its warning state (past 45 days, or a source
+      read before that the latest run could not read).
 - [ ] `data/state/last-run.json` → `notices` read and understood. This is the
       curator's short monthly job: displacement and pin notices, not a log.
 - [ ] `unmapped_licenses` is empty, or every entry is a known upstream oddity.
       **Never infer an open licence** to clear this.
 - [ ] `dropped_dois` reviewed — DOIs that failed resolve-or-drop are a signal
       about a task page, not noise.
-- [ ] `unreachable_sources` is empty, or each one is expected. Two are:
-      **`wdh`** always (the auth wall, fixture `wdh-07`), and **`github`**
-      whenever the run had no `$GITHUB_TOKEN` — 60 requests/hour is not enough
-      for one harvest. Anything else on that list needs an explanation before
-      release.
+- [ ] `unreachable_sources` is empty, or each one is expected. One is:
+      **`wdh`**, always (the auth wall, fixture `wdh-07`). Anything else on that
+      list needs an explanation before release.
+- [ ] `github` is `read-in-full`, or what its `unread` and its
+      `source_read_incomplete` notice say is explained. A configured org that
+      answers 404 has been renamed or removed: fix `sources.yaml`. A run
+      without `$GITHUB_TOKEN` (60 requests an hour), or a local one that met
+      the host's time budget, reads only part of GitHub (fixture `gh-13`).
 - [ ] Withdrawn records still render, with their banner, at their original URLs.
-- [ ] `/dev/components` is `noindex` **and** `data-pagefind-ignore`.
+- [ ] `/dev/components` is `noindex`.
 - [ ] Every new component appears in the gallery; every new harvest behaviour
       ships with its fixture.
 
@@ -169,6 +175,5 @@ harvest rather than an empty checkout: `2080 passed, 476 skipped`;
 `design/gen.py` reproduces `design/palette.json` exactly with every contrast
 pair PASS; `check-tokens`, `check-ckan-gate` and `check-urls` all OK;
 `pa11y-ci` **14/14 URLs passed** (7 pages × 2 themes, three of them real
-harvested record pages); `astro build` + Pagefind complete, 36 pages, 30
-records indexed; and `grep -rn "ubuntu-latest\|lts/\*" .github/workflows/`
+harvested record pages); `astro build` complete, 36 pages; and `grep -rn "ubuntu-latest\|lts/\*" .github/workflows/`
 returns nothing.

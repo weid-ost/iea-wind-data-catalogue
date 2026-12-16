@@ -1,12 +1,20 @@
 {
   "extras": [
     {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
       "key": "access_status",
       "value": "open"
     },
     {
       "key": "authors",
       "value": "[{\"name\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\"},{\"affiliation\":\"Gavin & Doherty Geosolutions, Dublin (Ireland)\",\"family\":\"Creane\",\"given\":\"Shauna\",\"name\":\"Creane, Shauna\"},{\"name\":\"International Energy Agency Wind Technology Collaboration Programme (IEA Wind)\"},{\"name\":\"Sustainable Energy Authority of Ireland\"},{\"name\":\"Danish Energy Agency\"},{\"name\":\"Research Council of Norway\"},{\"name\":\"Research Fund for the Italian Electrical System\"},{\"name\":\"USDOE\"},{\"affiliation\":\"Danish Hydraulic Institute, Hørsholm (Denmark)\",\"family\":\"Santos\",\"given\":\"Pedro\",\"name\":\"Santos, Pedro\"},{\"affiliation\":\"SINTEF Energy Research, Trondheim (Norway)\",\"family\":\"Kölle\",\"given\":\"Konstanze\",\"name\":\"Kölle, Konstanze\"},{\"affiliation\":\"Ricerca sul Sistema Energetico - RSE S.p.A., Milan (Italy)\",\"family\":\"Airoldi\",\"given\":\"Davide\",\"name\":\"Airoldi, Davide\"},{\"affiliation\":\"Univ. of Bergen (Norway)\",\"family\":\"Bakhoday-Paskyabi\",\"given\":\"Mostafa\",\"name\":\"Bakhoday-Paskyabi, Mostafa\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Biglu\",\"given\":\"Michael\",\"name\":\"Biglu, Michael\",\"orcid\":\"0009-0009-0012-3952\"},{\"affiliation\":\"Gavin & Doherty Geosolutions, Dublin (Ireland)\",\"family\":\"Brown\",\"given\":\"William\",\"name\":\"Brown, William\"},{\"affiliation\":\"Univ. of Bergen (Norway)\",\"family\":\"Cheynet\",\"given\":\"Etienne\",\"name\":\"Cheynet, Etienne\"},{\"affiliation\":\"Gavin & Doherty Geosolutions, Dublin (Ireland)\",\"family\":\"Ecenarro Diaz-Tejeiro\",\"given\":\"Laura\",\"name\":\"Ecenarro Diaz-Tejeiro, Laura\"},{\"affiliation\":\"4subsea, Asker (Norway)\",\"family\":\"Frøyd\",\"given\":\"Lars\",\"name\":\"Frøyd, Lars\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Hagerman\",\"given\":\"George\",\"name\":\"Hagerman, George\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Hall\",\"given\":\"Matthew\",\"name\":\"Hall, Matthew\",\"orcid\":\"0000-0002-0398-8320\"},{\"affiliation\":\"Inst. for Advanced Engineering, Seoul (Korea, Republic of)\",\"family\":\"Kim\",\"given\":\"Yong-Yook\",\"name\":\"Kim, Yong-Yook\"},{\"affiliation\":\"Technical Univ. of Denmark, Roskilde (Denmark)\",\"family\":\"Larsén\",\"given\":\"Xiaoli\",\"name\":\"Larsén, Xiaoli\"},{\"affiliation\":\"Univ. of Stavanger (Norway)\",\"family\":\"Li\",\"given\":\"Lin\",\"name\":\"Li, Lin\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Lozon\",\"given\":\"Ericka\",\"name\":\"Lozon, Ericka\"},{\"affiliation\":\"Gavin & Doherty Geosolutions, Dublin (Ireland)\",\"family\":\"Musialik\",\"given\":\"Mateusz\",\"name\":\"Musialik, Mateusz\"},{\"affiliation\":\"Ricerca sul Sistema Energetico - RSE S.p.A., Milan (Italy)\",\"family\":\"Naldi\",\"given\":\"Roberto\",\"name\":\"Naldi, Roberto\"},{\"affiliation\":\"Inst. for Advanced Engineering, Seoul (Korea, Republic of)\",\"family\":\"Park\",\"given\":\"Miho\",\"name\":\"Park, Miho\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Shields\",\"given\":\"Matt\",\"name\":\"Shields, Matt\",\"orcid\":\"0000-0002-0698-3816\"},{\"affiliation\":\"Danish Hydraulic Institute, Hørsholm (Denmark)\",\"family\":\"Tronfeldt Sorensen\",\"given\":\"Jacob\",\"name\":\"Tronfeldt Sorensen, Jacob\"},{\"affiliation\":\"Shimizu Corporation, Tokyo (Japan)\",\"family\":\"Tanemoto\",\"given\":\"Jun\",\"name\":\"Tanemoto, Jun\"},{\"affiliation\":\"UlsanLab, Uslan (Korea, Republic of)\",\"family\":\"Yu\",\"given\":\"Young-Jae\",\"name\":\"Yu, Young-Jae\"},{\"affiliation\":\"Gavin & Doherty Geosolutions, Dublin (Ireland)\",\"family\":\"Zouaoui\",\"given\":\"Aimen\",\"name\":\"Zouaoui, Aimen\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-49\",\"system\":\"ieawind\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://api.crossref.org/works/10.2172/2447928\"},{\"basis\":\"direct\",\"label\":\"Its description says “within Work package 1 of IEA Wind Task 49”\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://www.osti.gov/biblio/2447928\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/2447928\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:02Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2447928\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:31Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2447928\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/2875/1/012009\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/2875/1/012009\"}]"
     },
     {
       "key": "doi",
@@ -34,7 +42,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Found through query:iea-wind-task-by-title, task-page:task-49 and query:(title:\"IEA Wind\" OR description:\"IEA Wind\" OR subject:\"IEA Wind\"), which is an IEA Wind attribution."
+      "value": "On the Task 49 page at iea-wind.org; its title names Task 49; its description says “within Work package 1 of IEA Wind Task 49”; its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
@@ -46,7 +54,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"osti\",\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/2447928\"}]"
     },
     {
       "key": "published_date",
@@ -74,15 +86,15 @@
     },
     {
       "key": "source_id",
-      "value": "2447928"
+      "value": "10.2172/2447928"
     },
     {
       "key": "source_key",
-      "value": "2026-08-21T15:07:11Z~m2"
+      "value": "2026-08-21T19:07:23Z~m2"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",

@@ -13,13 +13,17 @@ the reconciler track.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import logging
+from datetime import date, timedelta
 from pathlib import Path
 
+import httpx
 import pytest
 
 from harvest import config
+from harvest import http as harvest_http
 from harvest.adapters.base import (
     SourceConfig,
     SourceUnreachable,
@@ -28,11 +32,13 @@ from harvest.adapters.base import (
 )
 from harvest.adapters.base import stamp
 from harvest.adapters.datacite import MAPPING_VERSION, REQUIRED_STATE, DataCiteAdapter
+from harvest.cli import main
 from harvest.events import read_events
 from harvest.http import FetchResult
 from harvest.identity import slug_for_identity
 from harvest.materialize import materialize_all
 from harvest.models import RawObservation
+from harvest.runreport import read_run_report
 
 FIXTURES = config.fixtures_dir() / "datacite"
 
@@ -68,6 +74,19 @@ def observation(fixture: dict) -> RawObservation:
 ALL = load_fixtures()
 IDS = [fixture["fixture_id"] for fixture in ALL]
 
+#: dc-06's DOI is a Zenodo version of CONCEPT, whose own record is dc-10's payload.
+CONCEPT, VERSION = "10.5281/zenodo.4033072", "10.5281/zenodo.4033073"
+
+
+def concept_record() -> dict:
+    return json.loads((FIXTURES / "raw" / "dc-10-version-listed-alone.json").read_text("utf-8"))
+#: The findable fixtures that are not a Zenodo version DOI. A version listed
+#: alone is described by its concept's own record, fetched by DOI (#52, dc-10),
+#: so the tests of paging and of 304s list these.
+VERSIONS = {"dc-02-multi-title", "dc-06-related-identifiers"}
+WORKS = [f for f in ALL if f.get("findable") and f["fixture_id"] not in VERSIONS
+         and f.get("fixture_kind") != "harvest"]
+
 
 def fixture_by_id(fixture_id: str) -> dict:
     return next(f for f in ALL if f["fixture_id"] == fixture_id)
@@ -79,9 +98,24 @@ class FakeClient:
     def __init__(self, responses: list[FetchResult]) -> None:
         self.responses = list(responses)
         self.urls: list[str] = []
+        #: Whether each request was allowed to be conditional (#29).
+        self.conditional: list[bool] = []
+        self.headers: list[dict] = []
+        #: ``{doi: item}`` served at ``/dois/<doi>``, and 404 for any other DOI
+        #: (#52, dc-10). ``None``: a DOI request is answered like a listing.
+        self.records: dict[str, dict] | None = None
 
-    def get(self, url: str, **_: object) -> FetchResult:
+    def get(self, url: str, conditional: bool = True, headers: dict | None = None,
+            **_: object) -> FetchResult:
         self.urls.append(url)
+        self.conditional.append(conditional)
+        self.headers.append(dict(headers or {}))
+        if self.records is not None and "/dois/" in url:
+            item = self.records.get(url.split("/dois/", 1)[1])
+            if item is None:
+                return FetchResult(url=url, status_code=404, changed=False)
+            return FetchResult(url=url, status_code=200, changed=True,
+                               text=json.dumps({"data": item}))
         if not self.responses:
             return FetchResult(url=url, status_code=200, changed=True, text='{"data": []}')
         result = self.responses.pop(0)
@@ -92,6 +126,7 @@ class FakeClient:
             text=result.text,
             headers=result.headers,
             error=result.error,
+            memo=result.memo,
         )
 
 
@@ -133,6 +168,9 @@ def test_every_catalogued_fixture_exists() -> None:
         "dc-06-related-identifiers",
         "dc-07-publisher-object",
         "dc-09-nonstandard-rights",
+        "dc-10-version-listed-alone",
+        "dc-11-version-named-by-its-concept",
+        "dc-12-concept-with-a-depositors-is-version-of",
     }
     assert expected <= set(IDS)
 
@@ -403,15 +441,19 @@ class TestRelatedIdentifiers:
         assert all("identifier" in item for item in mapped.source.related_identifiers)
 
     def test_harvest_creates_no_record_for_any_target(self) -> None:
+        """The concept this version is keyed on is its identity, not a target (#52)."""
         fixture = fixture_by_id("dc-06-related-identifiers")
         adapter = adapter_with([listing("dc-06-related-identifiers")])
+        adapter.client.records = {CONCEPT: concept_record()}
         observations = list(adapter.harvest())
-        assert [o.source_id for o in observations] == [fixture["identity_key"]]
+        assert [o.source_id for o in observations] == [fixture["identity_key"]] == [CONCEPT]
 
         targets = {
             item["relatedIdentifier"].lower()
             for item in raw_payload(fixture)["attributes"]["relatedIdentifiers"]
-        }
+        } - {CONCEPT}
+        asked = {url.split("/dois/", 1)[1] for url in adapter.client.urls if "/dois/" in url}
+        assert asked == {CONCEPT}
         assert targets and not targets & {o.source_id for o in observations}
 
     def test_is_supplement_to_is_carried(self) -> None:
@@ -421,6 +463,238 @@ class TestRelatedIdentifiers:
             "identifier_type": "DOI",
             "relation": "IsSupplementTo",
         } in mapped.source.related_identifiers
+
+
+# ---------------------------------------------------------------------------
+# dc-10 (#52) — one record per artifact, whichever of its DOIs a query lists
+# ---------------------------------------------------------------------------
+
+
+#: Four consecutive weeks: every DOI is due a refresh in exactly one of them (#53).
+WEEKS = [date(2026, 12, 14) + timedelta(weeks=n) for n in range(4)]
+
+
+def not_due(doi: str) -> date:
+    """A day in a week ``doi`` is not due a refresh, so a test sees only the listing."""
+    from harvest.describe import due
+
+    return next(day for day in WEEKS if not due(doi, 4, day))
+
+
+class TestOneRecordPerArtifact:
+    """A Zenodo concept and its versions are one record. The queries list them as
+    separate DOIs; the adapter yields the record once, described by its own
+    DataCite record and carrying every route any of its DOIs was listed by."""
+
+    def adapter(self, responses: list[FetchResult], records: dict | None = None,
+                **options: object) -> DataCiteAdapter:
+        adapter = adapter_with(responses, **options)
+        adapter.client.records = {CONCEPT: concept_record()} if records is None else records
+        return adapter
+
+    def test_a_version_listed_alone_is_described_by_its_concepts_own_record(self) -> None:
+        adapter = self.adapter([listing("dc-06-related-identifiers")])
+        (raw,) = list(adapter.harvest())
+        assert (raw.source_id, raw.payload) == (CONCEPT, concept_record())
+        assert raw.discovered_via == ['query:"IEA Wind Task"']
+        assert adapter.client.urls[-1] == f"https://api.datacite.org/dois/{CONCEPT}"
+
+        mapped = DataCiteAdapter().map(raw)
+        assert (mapped.identity_key, mapped.source.doi) == (CONCEPT, CONCEPT)
+        assert mapped.source.alias_dois == [VERSION]
+
+    def test_a_concept_listed_with_its_version_is_yielded_once_with_both_routes(self) -> None:
+        concept_page = FetchResult(url="fake", status_code=200, changed=True,
+                                   text=json.dumps({"data": [concept_record()]}))
+        adapter = self.adapter([listing("dc-06-related-identifiers"), concept_page], records={},
+                               queries=["first", "second"])
+        (raw,) = list(adapter.harvest())
+        assert (raw.source_id, raw.payload) == (CONCEPT, concept_record())
+        assert raw.discovered_via == ["query:first", "query:second"]
+        assert not any("/dois/" in url for url in adapter.client.urls)
+
+    def test_a_record_held_by_every_route_is_not_fetched_again(self, tmp_path: Path) -> None:
+        events = tmp_path / "events"
+        run_adapter(self.adapter([listing("dc-06-related-identifiers")]), max_changes=5,
+                    events_dir=events)
+        adapter = self.adapter([listing("dc-06-related-identifiers")])
+        adapter.events_dir = events
+        adapter.today = not_due(CONCEPT)
+        assert list(adapter.harvest()) == []
+        assert not any("/dois/" in url for url in adapter.client.urls)
+
+    def test_it_is_described_again_in_the_week_it_is_due(self, tmp_path: Path) -> None:
+        """#53: a record only its versions list is refreshed on the rotation, not never."""
+        from harvest.describe import DESCRIBE_ROUTE, due
+
+        events = tmp_path / "events"
+        run_adapter(self.adapter([listing("dc-06-related-identifiers")]), max_changes=5,
+                    events_dir=events)
+        adapter = self.adapter([listing("dc-06-related-identifiers")])
+        adapter.events_dir = events
+        adapter.today = next(day for day in WEEKS if due(CONCEPT, 4, day))
+        (raw,) = list(adapter.harvest())
+        assert (raw.source_id, raw.discovered_via) == (CONCEPT, [DESCRIBE_ROUTE])
+
+    def test_a_new_route_to_a_version_reaches_its_record(self, tmp_path: Path) -> None:
+        """x-30, through a version: the route is evidence the scope rule reads."""
+        from harvest.events import recorded_routes
+
+        events = tmp_path / "events"
+        for query in ("first", "second"):
+            result = run_adapter(
+                self.adapter([listing("dc-06-related-identifiers")], queries=[query]),
+                max_changes=5, events_dir=events,
+            )
+            assert result.changed == 1
+        assert recorded_routes(CONCEPT, "datacite", events) == {"query:first", "query:second"}
+        assert [path.stem for path in events.glob("*.jsonl")] == ["doi-10-5281-zenodo-4033072"]
+
+    def test_one_artifact_listed_twice_writes_one_event_and_then_none(self, tmp_path: Path) -> None:
+        """Two DOIs for one record in one run must not take turns as its DataCite block."""
+        events = tmp_path / "events"
+
+        def run():
+            concept_page = FetchResult(url="fake", status_code=200, changed=True,
+                                       text=json.dumps({"data": [concept_record()]}))
+            return run_adapter(
+                self.adapter([listing("dc-06-related-identifiers"), concept_page], records={},
+                             queries=["first", "second"]),
+                max_changes=5, events_dir=events,
+            )
+
+        assert (run().changed, run().changed) == (1, 0)
+        assert len(read_events(CONCEPT, events)) == 1
+
+    def test_a_record_that_cannot_be_fetched_is_tried_again_next_run(self) -> None:
+        adapter = self.adapter([tagged(listing("dc-06-related-identifiers"))], records={})
+        assert list(adapter.harvest()) == []
+        assert adapter.unread == [
+            f"the DataCite record of {CONCEPT}, whose versions were listed: HTTP 404"
+        ]
+        assert adapter.fetch_state.kept == {}  # so the page is read in full next run
+
+
+# ---------------------------------------------------------------------------
+# dc-11 (#63) — another repository's versions, whichever record names them
+# ---------------------------------------------------------------------------
+
+#: 4TU.ResearchData's dataset and its .v1: the dataset's record states
+#: ``IsVersionOf`` the .v1, the .v1's states no version relation (dc-11).
+FOUR_TU = "10.4121/eb05e4b2-989c-4508-b912-8145fd40b5b1"
+FOUR_TU_V1 = f"{FOUR_TU}.v1"
+
+
+def four_tu() -> dict:
+    return raw_payload(fixture_by_id("dc-11-version-named-by-its-concept"))
+
+
+def four_tu_v1() -> dict:
+    fixture = fixture_by_id("dc-11-version-named-by-its-concept")
+    return json.loads((FIXTURES / fixture["version_raw"]).read_text(encoding="utf-8"))
+
+
+def items_page(*items: dict) -> FetchResult:
+    return FetchResult(url="fake", status_code=200, changed=True,
+                       text=json.dumps({"data": list(items), "meta": {"total": len(items)}}))
+
+
+def restated(item: dict, *relations: tuple[str, str]) -> dict:
+    """``item`` stating only ``relations``: how DTU Data's and Mendeley Data's pairs
+    differ from 4TU's, on a payload that is otherwise a real one."""
+    changed = copy.deepcopy(item)
+    changed["attributes"]["relatedIdentifiers"] = [
+        {"relationType": relation, "relatedIdentifier": target, "relatedIdentifierType": "DOI"}
+        for relation, target in relations
+    ]
+    return changed
+
+
+class TestEveryRepositorysVersions:
+    """#63: a version DOI is keyed on its concept wherever the registry says so,
+    not only Zenodo's. The queries list both DOIs of 4TU.ResearchData's dataset;
+    the adapter yields one record, the dataset, with the .v1 as its alias."""
+
+    def test_the_concept_alone_is_keyed_on_itself_with_its_version_as_an_alias(self) -> None:
+        mapped = DataCiteAdapter().map(observation(fixture_by_id(
+            "dc-11-version-named-by-its-concept")))
+        assert (mapped.identity_key, mapped.source.doi) == (FOUR_TU, FOUR_TU)
+        assert mapped.source.alias_dois == [FOUR_TU_V1]
+
+    @pytest.mark.parametrize("order", ["version-first", "concept-first"])
+    def test_a_version_listed_with_its_concept_is_folded_into_it(self, order: str) -> None:
+        items = [four_tu_v1(), four_tu()]
+        adapter = adapter_with([items_page(*(items if order == "version-first" else items[::-1]))])
+        (raw,) = list(adapter.harvest())
+        assert (raw.source_id, raw.payload) == (FOUR_TU, four_tu())
+        assert raw.folded == {FOUR_TU_V1: four_tu_v1()}
+        mapped = DataCiteAdapter().map(raw)
+        assert (mapped.identity_key, mapped.source.alias_dois) == (FOUR_TU, [FOUR_TU_V1])
+
+    def test_two_queries_listing_one_each_give_one_record_with_both_routes(self) -> None:
+        adapter = adapter_with([items_page(four_tu_v1()), items_page(four_tu())],
+                               queries=["first", "second"])
+        (raw,) = list(adapter.harvest())
+        assert raw.source_id == FOUR_TU
+        assert raw.discovered_via == ["query:first", "query:second"]
+
+    def test_a_version_listed_alone_reads_the_concept_the_catalogue_holds(
+        self, tmp_path: Path
+    ) -> None:
+        """The concept's page answered 304, or another query listed it last run."""
+        events = tmp_path / "events"
+        run_adapter(adapter_with([items_page(four_tu())]), max_changes=5, events_dir=events)
+
+        adapter = adapter_with([items_page(four_tu_v1())])
+        adapter.events_dir = events
+        adapter.client.records = {}
+        assert list(adapter.harvest()) == [], "the concept is held, by this route"
+
+        adapter = adapter_with([items_page(four_tu_v1())], queries=["another"])
+        adapter.events_dir = events
+        adapter.client.records = {FOUR_TU: four_tu()}
+        (raw,) = list(adapter.harvest())
+        assert (raw.source_id, raw.folded) == (FOUR_TU, {FOUR_TU_V1: four_tu_v1()})
+        assert raw.discovered_via == ["query:another"]
+        assert [path.stem for path in events.glob("*.jsonl")] == [slug_for_identity(FOUR_TU)]
+
+    def test_a_silent_version_whose_concept_nothing_names_is_its_own_record(self) -> None:
+        """The suffix alone is no statement: ``10.1016/j.renene.2025.123424`` has one."""
+        (raw,) = list(adapter_with([items_page(four_tu_v1())]).harvest())
+        assert raw.source_id == FOUR_TU_V1
+        assert DataCiteAdapter().map(raw).identity_key == FOUR_TU_V1
+
+    @pytest.mark.parametrize(
+        "relation, suffix",
+        [("IsIdenticalTo", ".v1"), ("IsVersionOf", ".1")],
+        ids=["dtu-data", "mendeley-data"],
+    )
+    def test_a_version_naming_its_concept_is_its_alias_though_the_concept_names_none(
+        self, relation: str, suffix: str
+    ) -> None:
+        """DTU Data's .v1 ``IsIdenticalTo`` its dataset, Mendeley Data's .1
+        ``IsVersionOf`` it, and neither dataset names a version."""
+        version = FOUR_TU + suffix
+        concept_item = restated(four_tu())
+        version_item = restated(four_tu_v1(), (relation, FOUR_TU))
+        version_item["id"] = version_item["attributes"]["doi"] = version
+        (raw,) = list(adapter_with([items_page(version_item, concept_item)]).harvest())
+        assert raw.source_id == FOUR_TU
+        mapped = DataCiteAdapter().map(raw)
+        assert (mapped.identity_key, mapped.source.alias_dois) == (FOUR_TU, [version])
+
+        # Listed alone, the version's own statement is enough, and the concept's
+        # own record describes the record (dc-10).
+        adapter = adapter_with([items_page(version_item)])
+        adapter.client.records = {FOUR_TU: concept_item}
+        (alone,) = list(adapter.harvest())
+        assert (alone.source_id, alone.folded) == (FOUR_TU, {version: version_item})
+        assert DataCiteAdapter().map(alone).source.alias_dois == [version]
+
+    def test_a_version_to_version_relation_names_no_concept(self) -> None:
+        version_item = restated(four_tu_v1(), ("IsNewVersionOf", FOUR_TU))
+        (raw,) = list(adapter_with([items_page(version_item)]).harvest())
+        assert DataCiteAdapter().map(raw).identity_key == FOUR_TU_V1
 
 
 # ---------------------------------------------------------------------------
@@ -494,10 +768,15 @@ class TestRights:
         assert mapped.source.license_id == "cc-by"
         assert mapped.source.access_status is None
 
-    def test_eu_repo_access_is_read(self) -> None:
-        mapped = DataCiteAdapter().map(observation(fixture_by_id("dc-03-type-mismatch")))
-        assert mapped.source.access_status == "open"
-        assert mapped.provenance["access_status"].extraction_method == "pattern"
+    def test_the_rights_list_is_kept_for_the_access_to_be_read_later(self) -> None:
+        """#55: the adapter states no access; the record is materialised from
+        the rights list it keeps verbatim (harvest.access), so a better reading
+        of it reaches every record without a re-harvest (ADR-0040)."""
+        fixture = fixture_by_id("dc-03-type-mismatch")
+        mapped = DataCiteAdapter().map(observation(fixture))
+        assert mapped.source.access_status is None
+        assert "access_status" not in mapped.provenance
+        assert mapped.source.extra["rights_list"] == raw_payload(fixture)["attributes"]["rightsList"]
 
 
 # ---------------------------------------------------------------------------
@@ -508,12 +787,12 @@ class TestRights:
 class TestHarvest:
     def test_every_findable_doi_on_the_page_is_yielded(self) -> None:
         """No cap on reads (x-26): a page's every DOI reaches change detection."""
-        ids = [f["fixture_id"] for f in ALL if f["findable"]]
+        ids = [f["fixture_id"] for f in WORKS]
         adapter = adapter_with([listing(*ids)], queries=['"IEA Wind Task"'])
         yielded = [raw.source_id for raw in adapter.harvest()]
-        # dc-05 is dc-01's DOI in another case, so one page holds six works.
-        assert len(ids) == 7
-        assert len(yielded) == len(set(yielded)) == 6
+        # dc-05 is dc-01's DOI in another case, so one page holds one work fewer.
+        assert len(ids) == 8
+        assert len(yielded) == len(set(yielded)) == 7
 
     def test_the_source_key_is_attributes_updated(self) -> None:
         adapter = adapter_with([listing("dc-01-canonical")])
@@ -530,7 +809,7 @@ class TestHarvest:
         list(adapter.harvest())
         assert len(adapter.client.urls) == 2
         assert all(url.startswith("https://api.datacite.org/dois?") for url in adapter.client.urls)
-        assert "sort=-updated" in adapter.client.urls[0]
+        assert "sort=name" in adapter.client.urls[0]
 
     def test_a_transport_failure_disables_the_source_without_crashing(self) -> None:
         broken = FetchResult(url="fake", status_code=None, changed=False,
@@ -551,10 +830,13 @@ class TestHarvest:
         )
         assert len(list(adapter.harvest())) == 1
 
-    def test_a_304_listing_yields_nothing_and_is_not_an_error(self) -> None:
+    def test_a_304_with_nothing_kept_for_the_page_is_read_again_in_full(self) -> None:
+        """A 304 has no body: before #29 it read as an empty page, and a listing
+        that stopped there lost every record after it."""
         not_modified = FetchResult(url="fake", status_code=304, changed=False)
-        adapter = adapter_with([not_modified])
-        assert list(adapter.harvest()) == []
+        adapter = adapter_with([not_modified, listing("dc-01-canonical")])
+        assert [raw.source_id for raw in adapter.harvest()] == ["10.5281/zenodo.20218022"]
+        assert adapter.client.conditional == [True, False]
 
     def test_a_malformed_body_is_survived(self) -> None:
         garbage = FetchResult(url="fake", status_code=200, changed=True, text="<html>nope")
@@ -585,7 +867,7 @@ class TestEndToEnd:
     #: also the prototype cap, so a longer list could not be harvested anyway.
     CAPPED = [
         "dc-01-canonical",
-        "dc-02-multi-title",
+        "dc-07-publisher-object",
         "dc-03-type-mismatch",
         "dc-05-case-variant",
         "dc-09-nonstandard-rights",
@@ -644,8 +926,14 @@ class TestEndToEnd:
             extras = {extra["key"]: extra["value"] for extra in package["extras"]}
             assert extras["source_system"] == "datacite"
             assert all(isinstance(extra["value"], str) for extra in package["extras"])
-            # No group is ever asserted from DataCite free text.
-            assert package["groups"] == []
+            # A Task DataCite's free text names is matched, never stated: each
+            # group it gives is a claim with pattern provenance (#59).
+            claims = json.loads(extras.get("claims", "[]"))
+            for group in package["groups"]:
+                assert any(
+                    claim.get("task") == group["name"] and claim["provenance"] == "pattern"
+                    for claim in claims
+                ), group
 
     def test_materialisation_is_byte_stable(self, tmp_path: Path) -> None:
         events = tmp_path / "data" / "events"
@@ -709,9 +997,9 @@ class TestEveryPage:
     queries matched 378, 85, 31 and 391 DOIs, and each run read the first 25."""
 
     def _ids(self) -> list[str]:
-        # dc-05 is dc-01's DOI in another case, so it is left out here.
-        return [f["fixture_id"] for f in ALL
-                if f["findable"] and f["fixture_id"] != "dc-05-case-variant"]
+        # dc-05 is dc-01's DOI in another case, and dc-02 and dc-06 are Zenodo
+        # versions folded into their concepts' records (dc-10), so they are left out.
+        return [f["fixture_id"] for f in WORKS if f["fixture_id"] != "dc-05-case-variant"]
 
     def test_it_reads_a_query_to_its_last_page(self) -> None:
         ids = self._ids()[:3]
@@ -739,3 +1027,312 @@ class TestEveryPage:
         broken = FetchResult(url="fake", status_code=503, changed=False, error="HTTP 503")
         adapter = adapter_with([page_of(ids, total_pages=3), broken], page_size=2)
         assert len(list(adapter.harvest())) == 2
+
+    def test_a_failed_later_page_is_named_as_unread(self) -> None:
+        """#40: the source was read in part, and the run report says where."""
+        ids = self._ids()[:2]
+        broken = FetchResult(url="fake", status_code=503, changed=False, error="HTTP 503")
+        adapter = adapter_with([page_of(ids, total_pages=3), broken], page_size=2)
+        list(adapter.harvest())
+        assert adapter.unread == ['query:"IEA Wind Task" page 2: HTTP 503']
+
+    def test_a_query_read_to_its_last_page_leaves_nothing_unread(self) -> None:
+        adapter = adapter_with([page_of(self._ids()[:2], total_pages=1)], page_size=2)
+        list(adapter.harvest())
+        assert adapter.unread == []
+
+
+# ---------------------------------------------------------------------------
+# x-34 (#29) — a page that has not changed answers 304
+# ---------------------------------------------------------------------------
+
+#: DC02 is dc-07's DOI: dc-02 is a Zenodo version, and a version is folded into
+#: its concept's record (#52, dc-10), which is not what these tests are about.
+DC01, DC02, DC03 = (
+    "10.5281/zenodo.20218022", "10.5072/example-iea-wind-publisher-object-1", "10.5281/zenodo.4322584"
+)
+DC04 = "10.5072/example-iea-wind-registered-1"
+
+
+def unchanged(yielded=(), deduped=(), withheld=(), last: bool = True) -> FetchResult:
+    """A 304, with what the last committed run kept for the page."""
+    return FetchResult(url="fake", status_code=304, changed=False, memo={
+        "yielded": list(yielded), "deduped": list(deduped), "withheld": list(withheld),
+        "last": last,
+    })
+
+
+def tagged(result: FetchResult, etag: str = 'W/"page"') -> FetchResult:
+    result.headers = {"ETag": etag}
+    return result
+
+
+class TestUnchangedPages:
+    """x-34: an unchanged page answers 304, and is served from what was kept with it.
+
+    The records it listed were written when it was last read, by a run whose
+    changes were all committed, so they are counted as seen and unchanged
+    without a body. What the page left to an earlier query has to be one this
+    run has seen, or the page is read again (``x-30``).
+    """
+
+    def test_an_unchanged_page_is_served_from_what_was_kept(self) -> None:
+        adapter = adapter_with([unchanged(yielded=[DC01, DC02], withheld=[DC04])])
+        assert list(adapter.harvest()) == []
+        assert adapter.fetch_state.not_modified == 2
+        assert len(adapter.client.urls) == 1
+
+    def test_a_served_page_that_was_not_the_last_goes_on_to_the_next(self) -> None:
+        adapter = adapter_with(
+            [unchanged(yielded=[DC01, DC02], last=False), page_of(["dc-03-type-mismatch"], 2)],
+            page_size=2,
+        )
+        assert [raw.source_id for raw in adapter.harvest()] == [DC03]
+        assert adapter.fetch_state.not_modified == 2
+        assert "page%5Bnumber%5D=2" in adapter.client.urls[1]
+
+    def test_a_doi_left_to_an_earlier_query_this_run_has_seen_is_served(self) -> None:
+        adapter = adapter_with(
+            [listing("dc-01-canonical"), unchanged(yielded=[DC02], deduped=[DC01])],
+            queries=["first", "second"],
+        )
+        assert [raw.source_id for raw in adapter.harvest()] == [DC01]
+        assert adapter.fetch_state.not_modified == 1
+        assert len(adapter.client.urls) == 2
+
+    def test_a_doi_left_to_an_earlier_query_this_run_has_not_seen_is_read_again(self) -> None:
+        """The first query no longer lists it: only reading the second page writes its route."""
+        adapter = adapter_with(
+            [listing("dc-07-publisher-object"),
+             unchanged(yielded=[DC03], deduped=[DC01]),
+             listing("dc-01-canonical", "dc-03-type-mismatch")],
+            queries=["first", "second"],
+        )
+        found = {raw.source_id: raw.discovered_via for raw in adapter.harvest()}
+        assert found == {DC02: ["query:first"], DC01: ["query:second"], DC03: ["query:second"]}
+        assert adapter.client.conditional == [True, True, False]
+        assert adapter.fetch_state.not_modified == 0
+
+    def test_a_doi_listed_twice_on_one_page_is_served(self) -> None:
+        """dc-05: the second row of a DOI is left to the first, on the same page."""
+        adapter = adapter_with([unchanged(yielded=[DC01], deduped=[DC01])])
+        assert list(adapter.harvest()) == []
+        assert adapter.fetch_state.not_modified == 1
+
+    def test_a_doi_an_earlier_query_yielded_this_run_is_not_counted_twice(self) -> None:
+        adapter = adapter_with(
+            [listing("dc-01-canonical"), unchanged(yielded=[DC01, DC02])],
+            queries=["first", "second"],
+        )
+        assert [raw.source_id for raw in adapter.harvest()] == [DC01]
+        assert adapter.fetch_state.not_modified == 1
+
+    @pytest.mark.parametrize("memo", [None, {}, {"yielded": DC01, "deduped": [], "withheld": [],
+                                                 "last": True}, {"yielded": [], "last": "yes"}])
+    def test_a_page_kept_in_any_other_shape_is_read_again(self, memo: object) -> None:
+        not_modified = FetchResult(url="fake", status_code=304, changed=False, memo=memo)
+        adapter = adapter_with([not_modified, listing("dc-01-canonical")])
+        assert [raw.source_id for raw in adapter.harvest()] == [DC01]
+        assert adapter.client.conditional == [True, False]
+
+    def test_a_page_read_in_full_is_kept_with_what_became_of_each_doi(self) -> None:
+        adapter = adapter_with([tagged(listing(
+            "dc-01-canonical", "dc-04-non-findable", "dc-05-case-variant", "dc-07-publisher-object",
+        ))])
+        list(adapter.harvest())
+        (url, kept), = adapter.fetch_state.kept.items()
+        assert url == adapter.client.urls[0]
+        assert kept == {"etag": 'W/"page"', "memo": {
+            "yielded": [DC01, DC02], "deduped": [DC01], "withheld": [DC04], "last": True,
+        }}
+
+    def test_a_page_is_kept_only_once_everything_it_yielded_was_dealt_with(self) -> None:
+        """run_adapter writes each record before it asks for the next."""
+        adapter = adapter_with([tagged(listing("dc-01-canonical", "dc-07-publisher-object"))])
+        records = iter(adapter.harvest())
+        next(records)
+        next(records)
+        assert adapter.fetch_state.kept == {}
+        assert list(records) == []
+        assert len(adapter.fetch_state.kept) == 1
+
+    def test_a_served_page_is_kept_again_for_the_next_run(self) -> None:
+        adapter = adapter_with([unchanged(yielded=[DC01])])
+        adapter.fetch_state.previous = {adapter._search_urls(25)[0][1]: {"etag": 'W/"page"'}}
+        list(adapter.harvest())
+        assert list(adapter.fetch_state.kept.values()) == [{"etag": 'W/"page"', "memo": {
+            "yielded": [DC01], "deduped": [], "withheld": [], "last": True,
+        }}]
+
+    def test_a_page_that_could_not_be_read_is_not_kept(self) -> None:
+        broken = FetchResult(url="fake", status_code=503, changed=False, error="HTTP 503",
+                             headers={"ETag": 'W/"page"'})
+        adapter = adapter_with([broken, tagged(listing("dc-01-canonical"))], queries=["a", "b"])
+        list(adapter.harvest())
+        assert list(adapter.fetch_state.kept) == [adapter.client.urls[1]]
+
+    def test_every_listing_page_is_asked_uncompressed(self) -> None:
+        """DataCite sends no ETag on a gzipped page, so it could never answer 304."""
+        adapter = adapter_with([unchanged(yielded=[DC01]), listing("dc-01-canonical")],
+                               queries=["a", "b"])
+        adapter.client.responses.insert(1, unchanged(deduped=["10.5072/not-seen"]))
+        list(adapter.harvest())
+        assert adapter.client.conditional == [True, True, False]
+        assert all(sent == {"Accept-Encoding": "identity"} for sent in adapter.client.headers)
+
+    def test_pages_are_sorted_by_doi_unless_sources_yaml_says_otherwise(self) -> None:
+        """-updated is not a total order: tied records swap places between requests."""
+        adapter = adapter_with([], sort=None)
+        assert adapter._search_urls(25)[0][1].endswith("&sort=name")
+        assert config.load_sources()["datacite"]["sort"] == "name"
+
+
+class FakeDataCite:
+    """api.datacite.org behind ``httpx.HTTPTransport``: one page per query, with a weak ETag.
+
+    The ETag is a hash of the body, as DataCite's is, and ``If-None-Match``
+    with it gets a 304. As on the live API (2026-12-15), a page sent
+    compressed has no ETag. ``answered`` is the status of every listing request.
+    """
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch, pages: dict[str, list[str]]) -> None:
+        self.pages = pages
+        self.answered: list[int] = []
+        server = self
+
+        def handle_request(transport: httpx.HTTPTransport, request: httpx.Request) -> httpx.Response:
+            return server.answer(request)
+
+        monkeypatch.setattr(httpx.HTTPTransport, "handle_request", handle_request)
+
+    def answer(self, request: httpx.Request) -> httpx.Response:
+        if request.url.path != "/dois":
+            return httpx.Response(404, request=request)  # robots.txt: none, so allowed
+        fixture_ids = self.pages.get(request.url.params.get("query", ""), self.pages.get("*", []))
+        data = [raw_payload(fixture_by_id(fid)) for fid in fixture_ids]
+        body = json.dumps({"data": data, "meta": {"total": len(data), "totalPages": 1}}).encode()
+        if "gzip" in request.headers.get("accept-encoding", ""):
+            self.answered.append(200)
+            return httpx.Response(200, headers={"Cache-Control": "no-cache"}, content=body,
+                                  request=request)
+        etag = f'W/"{hashlib.md5(body).hexdigest()}"'
+        if request.headers.get("if-none-match") == etag:
+            self.answered.append(304)
+            return httpx.Response(304, headers={"ETag": etag}, request=request)
+        self.answered.append(200)
+        return httpx.Response(200, headers={"ETag": etag, "Content-Type": "application/json"},
+                              content=body, request=request)
+
+
+class TestASecondRunAnswers304:
+    """x-34, end to end: the adapter's own HarvestClient, run_adapter and the committed file."""
+
+    CONFIG = {"queries": ["a", "b"], "page_size": 25, "state": REQUIRED_STATE}
+
+    def _run(self, events: Path, states: dict, max_changes: int = 50):
+        adapter = DataCiteAdapter(config=SourceConfig.from_mapping("datacite", self.CONFIG))
+        return run_adapter(adapter, max_changes=max_changes, events_dir=events, fetch_states=states)
+
+    def test_unchanged_pages_answer_304_and_write_nothing(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        server = FakeDataCite(monkeypatch, {"a": ["dc-01-canonical", "dc-07-publisher-object"],
+                                            "b": ["dc-03-type-mismatch", "dc-01-canonical"]})
+        events, states = tmp_path / "events", {}
+        first = self._run(events, states)
+        second = self._run(events, states)
+
+        assert server.answered == [200, 200, 304, 304]
+        assert (first.seen, first.changed, first.not_modified) == (3, 3, 0)
+        assert (second.seen, second.changed, second.skipped_unchanged, second.not_modified) == (
+            3, 0, 3, 3
+        )
+        assert len(read_events(DC01, events)) == 1
+
+    def test_a_page_that_changed_is_read_and_its_new_record_written(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        server = FakeDataCite(monkeypatch, {"a": ["dc-01-canonical"], "b": ["dc-07-publisher-object"]})
+        events, states = tmp_path / "events", {}
+        self._run(events, states)
+        server.pages["b"] = ["dc-07-publisher-object", "dc-03-type-mismatch"]
+        second = self._run(events, states)
+
+        assert server.answered == [200, 200, 304, 200]
+        assert (second.changed, second.not_modified) == (1, 1)
+        assert len(read_events(DC03, events)) == 1
+
+    def test_what_a_run_deferred_is_read_in_full_next_run_and_written(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        """x-26: had the first run kept its validators, the second would get 304s
+        for pages whose records it never wrote, and never write them."""
+        server = FakeDataCite(monkeypatch, {"a": ["dc-01-canonical", "dc-07-publisher-object"],
+                                            "b": ["dc-03-type-mismatch"]})
+        events, states = tmp_path / "events", {}
+        first = self._run(events, states, max_changes=1)
+        assert (first.changed, first.deferred, states) == (1, 2, {})
+
+        second = self._run(events, states)
+        third = self._run(events, states)
+        assert server.answered == [200, 200, 200, 200, 304, 304]
+        assert (second.changed, second.not_modified) == (2, 0)
+        assert (third.changed, third.not_modified) == (0, 3)
+        assert all(len(read_events(doi, events)) == 1 for doi in (DC01, DC02, DC03))
+
+    def test_a_304_is_charged_to_the_host_and_counted(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        FakeDataCite(monkeypatch, {"a": ["dc-01-canonical"], "b": []})
+        harvest_http.PACER.configure({})
+        events, states = tmp_path / "events", {}
+        self._run(events, states)
+        self._run(events, states)
+        host = harvest_http.PACER.report()["api.datacite.org"]
+        assert host["not_modified"] == 2
+        assert host["requests"] >= 4
+
+
+class TestTheCommittedFetchState:
+    """x-34 through ``python -m harvest run``: the file is written only beside its events."""
+
+    def _repo_run(self, repo: Path, *extra: str) -> dict:
+        assert main(["--root", str(repo), "run", "--source", "datacite", *extra]) == 0
+        return read_run_report(root=repo)
+
+    def test_the_second_run_answers_from_the_committed_file(
+        self, monkeypatch: pytest.MonkeyPatch, repo: Path
+    ) -> None:
+        server = FakeDataCite(monkeypatch, {"*": ["dc-01-canonical", "dc-07-publisher-object"]})
+        queries = len(config.load_sources(repo)["datacite"]["queries"])
+
+        self._repo_run(repo)
+        state = json.loads((repo / "data" / "state" / "fetch-state.json").read_text("utf-8"))
+        assert len(state["sources"]["datacite"]["urls"]) == queries
+        report = self._repo_run(repo)
+
+        assert server.answered == [200] * queries + [304] * queries
+        assert report["sources"]["datacite"]["not_modified"] == 2
+        assert report["sources"]["datacite"]["changed"] == 0
+        assert report["hosts"]["api.datacite.org"]["not_modified"] == queries
+
+    def test_a_dry_run_writes_no_fetch_state(
+        self, monkeypatch: pytest.MonkeyPatch, repo: Path
+    ) -> None:
+        FakeDataCite(monkeypatch, {"*": ["dc-01-canonical"]})
+        self._repo_run(repo, "--dry-run")
+        assert not (repo / "data" / "state" / "fetch-state.json").exists()
+
+    def test_events_put_back_after_the_run_mean_a_full_read(
+        self, monkeypatch: pytest.MonkeyPatch, repo: Path
+    ) -> None:
+        """What the workflow does when the harvest fails, or a person discarding a run."""
+        server = FakeDataCite(monkeypatch, {"*": ["dc-01-canonical"]})
+        queries = len(config.load_sources(repo)["datacite"]["queries"])
+        self._repo_run(repo)
+        for path in (repo / "data" / "events").glob("*.jsonl"):
+            path.unlink()
+
+        report = self._repo_run(repo)
+        assert server.answered == [200] * queries * 2
+        assert report["sources"]["datacite"]["changed"] == 1
