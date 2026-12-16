@@ -71,7 +71,7 @@ class TestSources:
 class TestOrganizations:
     def test_the_expected_institutions_are_present(self) -> None:
         names = config.organization_names()
-        assert {"dtu", "nrel", "pnnl", "sandia", "ost", "zenodo-community"} <= names
+        assert {"dtu", "nrel", "pnnl", "sandia", "ost", "iea-wind", "unattributed"} <= names
 
     def test_every_org_name_is_a_legal_ckan_slug(self) -> None:
         for name in config.organization_names():

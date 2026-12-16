@@ -333,8 +333,8 @@ class TestTheFixturesThemselvesSayWhatTheyMean:
         assert provenance["iea_task"]["source_systems"] == ["zenodo", "ieawind"]
         assert json.loads(extras["iea_task"]) == ["task-43", "task-49"]
         assert extras["source_system"] == "zenodo"
-        assert zenodo_ieawind["owner_org"] == "zenodo-community", (
-            "Zenodo describes it; who scraped last does not decide the fallback"
+        assert zenodo_ieawind["owner_org"] == "unattributed", (
+            "Zenodo describes it, but a repository is not an institution (#76)"
         )
 
     def test_x25_a_curator_suppression_carries_its_reason_and_is_not_a_merge(self) -> None:

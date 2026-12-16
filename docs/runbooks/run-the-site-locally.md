@@ -190,15 +190,17 @@ so **build first**.
 
 ---
 
-**Last executed:** 2026-12-15 (#57, #58) — `npm ci` + `npm run build` green:
-**569 page(s) built** (566 record pages, the home page, About and the gallery),
-and every build gate OK: `check-tokens`, `check-ckan-gate`, `check-urls`
-(566 unique record slugs, canonicals correct) and `check-render` (6 facets
-rendered, the Type facet grouped by kind, no Kind facet or Kind row on any
-page, `r-15` shown as "board-briefing (Report)"). `npm run gates` green:
-12/12 URLs, both themes, 0 errors.
+**Last executed:** 2026-12-16 (#75, #76) — `npm run build` green:
+**742 page(s) built** (737 record pages, the catalogue, About, Definitions,
+Not included and the gallery), and every build gate OK: `check-tokens`,
+`check-ckan-gate`, `check-urls` (737 unique record slugs, canonicals correct)
+and `check-render` (5 facets rendered, in the order task, availability, type,
+year, Published at; the Type facet grouped by kind; no Kind facet or Kind row
+on any page; `r-15` shown as "board-briefing (Report)"). The a11y gate green:
+18/18 URLs, both themes, 0 errors, and no page scrolls sideways at 390 or
+1280 px.
 
-Verified in a headless browser against the built site: `?kind=report` checks
+Verified in a headless browser against the built site (2026-12-15, #57): `?kind=report` checks
 the Report heading and its types and lists 72 records; unchecking one type
 leaves the heading mixed and writes the remaining types to the URL; checking
 the heading again writes `kind=report` alone; a type and a Task filter

@@ -17,11 +17,9 @@ institution is *inferred*, from the strongest signal the metadata carries:
 4. the affiliation of the **first author**, then of any other author — the
    deposit's own statement of who made the thing;
 5. the ``publisher``, then the container;
-6. failing all of that, a per-source fallback that is itself a register entry:
-   ``zenodo-community`` for a Zenodo-hosted deposit — one Zenodo describes —
-   that states no affiliation, ``unattributed`` otherwise. Which systems
-   describe a record decides it, never which of them happened to scrape last
-   (#54).
+6. failing all of that, ``unattributed``, a register entry like any other.
+   A repository is not an institution: where a work is held never attributes
+   it, so a deposit whose only publisher is Zenodo is ``unattributed`` (#76).
 
 **The limits of the heuristic, stated plainly.** A first author's affiliation
 is not the same fact as "this institution owns this dataset": a co-authored
@@ -55,7 +53,6 @@ from harvest import config
 
 __all__ = [
     "DEFAULT_OWNER_ORG",
-    "SOURCE_FALLBACK_ORG",
     "match_organization",
     "institution_signals",
     "infer_owner_org",
@@ -65,11 +62,6 @@ log = logging.getLogger(__name__)
 
 #: Owner of last resort. Must exist in ``organizations.yaml``.
 DEFAULT_OWNER_ORG = "unattributed"
-
-#: Where a source's own nature says more than "we do not know".
-SOURCE_FALLBACK_ORG: dict[str, str] = {
-    "zenodo": "zenodo-community",
-}
 
 _PUNCT_RE = re.compile(r"[^\w\s]+", re.UNICODE)
 _SPACE_RE = re.compile(r"\s+")
@@ -164,13 +156,12 @@ def institution_signals(effective: Mapping[str, Any]) -> Iterable[tuple[str, Any
 
 def infer_owner_org(
     effective: Mapping[str, Any],
-    source_systems: Iterable[str] = (),
     root: Path | None = None,
 ) -> tuple[str, str]:
     """``(owner_org, basis)`` for one resolved record. Always returns a slug.
 
-    ``source_systems`` are the systems that describe the record; the first
-    with a :data:`SOURCE_FALLBACK_ORG` entry gives the fallback.
+    Which systems describe the record, and which repository holds it, play no
+    part: only what the metadata says about who made it (#76).
 
     The returned slug is always a name in ``organizations.yaml`` — the CKAN
     gate re-checks that, and this function is the only thing that populates it.
@@ -191,11 +182,4 @@ def infer_owner_org(
         if matched:
             return matched, basis
 
-    fallback = next(
-        (SOURCE_FALLBACK_ORG[system] for system in source_systems if system in SOURCE_FALLBACK_ORG),
-        DEFAULT_OWNER_ORG,
-    )
-    known = config.organization_names(root)
-    if known and fallback not in known:
-        fallback = DEFAULT_OWNER_ORG
-    return fallback, "fallback"
+    return DEFAULT_OWNER_ORG, "fallback"

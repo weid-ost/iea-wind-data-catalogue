@@ -57,10 +57,11 @@ it, so a green gate would still have failed all 30 POSTs on promotion day
 (compliance-01). Both halves are closed now:
 `harvest.institutions.infer_owner_org` always returns an organisation — falling
 back to the `unattributed` org that ADR-0020 names — and `harvest/ckan_compat.py`
-**requires** `owner_org`, so a record without one cannot pass the gate. As of the
-2026-09-01 harvest all 30 records carry one (`iea-wind` 7, `nrel` 6, `ost` 5,
-`zenodo-community` 4, `pnnl` 4, `unattributed` 3, `dtu` 1). No CKAN config
-change is needed; leave `create_unowned_dataset` at its default.
+**requires** `owner_org`, so a record without one cannot pass the gate. Every
+record carries one: a record whose sources name no institution in the register
+hangs under `unattributed`, and a repository such as Zenodo is not an
+institution (#76). No CKAN config change is needed; leave
+`create_unowned_dataset` at its default.
 
 Also confirm:
 
