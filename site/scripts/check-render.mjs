@@ -188,27 +188,26 @@ if (!existsSync(catalogPath)) {
   }
 }
 
-// B.4 — the facets (ADR-0040 §2 as amended by #57), in the built HTML of the
-// index (`/`), where the filter sidebar lives. One classification: Type, with
-// the kinds as its group headings, and no Kind facet or Kind row beside it.
-const EXPECTED_FACETS = ['task', 'type', 'year', 'licence', 'host', 'institution', 'availability'];
+// B.4 — the facets (ADR-0040 §2 as amended by #57, #61 and #75), in the built
+// HTML of the index (`/`), where the filter sidebar lives: these five, in this
+// order. A record's licence and institution are found by the search box, not
+// filtered (#75). One classification: Type, with the kinds as its group
+// headings, and no Kind facet or Kind row beside it.
+const EXPECTED_FACETS = ['task', 'availability', 'type', 'year', 'host'];
 const cataloguePage = join(dist, 'index.html');
 if (!existsSync(cataloguePage)) {
   fail('dist/index.html is missing');
 } else {
-  const rendered = new Set(
-    [...read(cataloguePage).matchAll(/data-facet="([a-z-]+)"/g)].map((match) => match[1])
-  );
-  const missing = EXPECTED_FACETS.filter((facet) => !rendered.has(facet));
-  if (missing.length) {
+  const rendered = [...read(cataloguePage).matchAll(/data-facet="([a-z-]+)"/g)].map((match) => match[1]);
+  if (rendered.join(' ') !== EXPECTED_FACETS.join(' ')) {
     fail(
-      `/ renders ${rendered.size} facets, missing ${missing.join(', ')}. ` +
-        'ADR-0040 §2, as amended by #57 and #61, names task, type, year, licence, ' +
-        'Published at (host), institution and availability.'
+      `/ renders the facets ${rendered.join(', ') || '(none)'}. ` +
+        'ADR-0040 §2, as amended by #57, #61 and #75, names task, availability, type, ' +
+        'year and Published at (host), in that order.'
     );
   }
   const html = read(cataloguePage);
-  if (rendered.has('kind')) fail('/ renders a Kind facet beside Type: one classification (#57)');
+  if (rendered.includes('kind')) fail('/ renders a Kind facet beside Type: one classification (#57)');
   const typeFacet = html.match(/data-facet="type"[\s\S]*?<\/fieldset>/)?.[0] ?? '';
   if (!/name="kind"/.test(typeFacet)) fail('the Type facet has no kind headings (#57)');
   // Under its kind's heading a generic type is "Unspecified", and the toggle

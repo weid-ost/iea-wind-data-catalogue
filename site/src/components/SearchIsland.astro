@@ -8,12 +8,15 @@
  * is a progressive enhancement layered on top, not a prerequisite for reading.
  *
  * The island reads the shared filter vocabulary from the query string
- * (`task`, `kind`, `type`, `year`, `licence`, `host`, `institution`,
- * `availability`, `q`, `page`, and any facet a page adds: the Not included
- * page's `reason` and `route`), applies it over the embedded set, updates the list, the live
- * count and the facet counts in place, and rewrites the URL so a filtered view
- * is shareable. It needs no index and no network, so it works identically under
- * `astro dev` and in the built site.
+ * (`task`, `availability`, `kind`, `type`, `year`, `host`, `q`, `page`, and any
+ * facet a page adds: the Not included page's `reason` and `route`), applies it
+ * over the embedded set, updates the list, the live count and the facet counts
+ * in place, and rewrites the URL so a filtered view is shareable. It needs no
+ * index and no network, so it works identically under `astro dev` and in the
+ * built site.
+ *
+ * A record's institution and licence are not facets (#75): the search text
+ * holds every name the register gives its institution and its licence's words.
  *
  * `kind` and `type` are one filter, the grouped Type facet (#57): a record
  * matches when its kind or its type is checked. A kind whose types are all
@@ -37,10 +40,12 @@ import {
   plainText,
   authorsOf,
   availabilityOf,
+  licenseWordsOf,
   resourceKindOf,
   resourceTypeOf,
   type CkanPackage,
 } from '../lib/record';
+import { organizationNames } from '../lib/registers';
 
 interface Props {
   facets: Facet[];
@@ -70,6 +75,10 @@ const searchText = (pkg: CkanPackage): string =>
     extra(pkg, 'doi') ?? '',
     // A version DOI someone cited finds the record it is a version of (#52).
     aliasDoisOf(pkg).join(' '),
+    // Not facets (#75): the institution by any name the register gives it, the
+    // licence by its id, its title or its source's wording.
+    organizationNames(pkg.owner_org).join(' '),
+    licenseWordsOf(pkg).join(' '),
     plainText(pkg.notes).slice(0, 600),
   ]
     .join(' ')
@@ -81,9 +90,7 @@ const rows = initial.map((pkg) => ({
   kind: resourceKindOf(pkg) ?? '',
   type: resourceTypeOf(pkg) ?? '',
   year: yearOf(pkg),
-  licence: pkg.license_id ?? '',
   host: publishedAtOf(pkg).map((h) => h.host).join(' '),
-  institution: pkg.owner_org ?? '',
   availability: availabilityOf(pkg),
   text: searchText(pkg),
 }));
@@ -135,9 +142,7 @@ const shown = rows.length;
               data-kind={row.kind}
               data-type={row.type}
               data-year={row.year}
-              data-licence={row.licence}
               data-host={row.host}
-              data-institution={row.institution}
               data-availability={row.availability}
               data-text={row.text}
               {...dataOf(row.pkg)}

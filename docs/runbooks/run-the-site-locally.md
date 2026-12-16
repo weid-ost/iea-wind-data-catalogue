@@ -142,13 +142,15 @@ of the system.
 
 **Search**
 
-- The filters on `/` are built by `src/lib/facets.ts`: **task, type (grouped
-  by kind), year, licence, Published at (`host=`), institution, availability**
+- The filters on `/` are built by `src/lib/facets.ts`: **task, availability,
+  type (grouped by kind), year and Published at (`host=`)**, in that order
   ([[adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels]] as amended by
-  #57). `<search-island>` applies them in the browser to the record set
-  embedded in the page, from `data-*` attributes on each listed record; there
-  is no index. A facet with no values is not rendered. A record shows one Type
-  chip and one Type row.
+  #57, #61 and #75). `<search-island>` applies them in the browser to the record
+  set embedded in the page, from `data-*` attributes on each listed record;
+  there is no index. A facet with no values is not rendered. A record's
+  institution and licence are not facets: the search box finds them, by any name
+  `organizations.yaml` gives the institution and by the licence's id, title or
+  source wording. A record shows one Type chip and one Type row.
 - `/not-included/` uses the same island with facets of its own, "Why not
   listed" (`reason=`) and "Route" (`route=`), which the page passes in
   (`data-facets`, `data-multi`; #39).

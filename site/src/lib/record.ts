@@ -238,6 +238,19 @@ export const inferredFields = (pkg: CkanPackage): string[] =>
 export const licenseTitleOf = (pkg: CkanPackage): string =>
   (LICENSES as Record<string, string>)[pkg.license_id] ?? pkg.license_id;
 
+/**
+ * What a search finds a record's licence by (#75): the register's id and title
+ * ("cc-by", "Creative Commons Attribution") and the wording its source used
+ * ("CC-BY-4.0"). "Not specified" names no licence, so it adds no words.
+ */
+export const licenseWordsOf = (pkg: CkanPackage): string[] => {
+  const raw = extra(pkg, 'license_raw');
+  return [
+    ...(pkg.license_id && pkg.license_id !== 'notspecified' ? [pkg.license_id, licenseTitleOf(pkg)] : []),
+    ...(raw ? [raw] : []),
+  ];
+};
+
 /** The publication year, or '' — never a fabricated month (fixture cr-02). */
 export const yearOf = (pkg: CkanPackage): string =>
   (extra(pkg, 'published_date') ?? '').slice(0, 4);

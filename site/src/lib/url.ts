@@ -15,7 +15,7 @@ export const recordPath = (name: string): string => withBase(`/record/${name}/`)
  * uses: `${BASE_URL}?${param}=${value}` — e.g. `/iea-wind-data-catalogue/?task=task-43`.
  * `/` reads these query params and applies them; chips and badges only ever
  * build links of this shape, so there is a single filtering vocabulary
- * (task, kind, year, licence, source, institution, availability, q).
+ * (task, availability, kind, type, year, host, q).
  */
 export const filterHref = (param: string, value: string): string =>
   `${import.meta.env.BASE_URL}?${param}=${encodeURIComponent(value)}`;

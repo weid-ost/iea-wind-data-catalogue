@@ -6,9 +6,9 @@ gates``. These are the cheap half: the promises are *in the source*, so a
 Python-only checkout still fails when one is quietly dropped. Each maps to a
 finding the site shipped with:
 
-* **product-e2e-02 / site-04** — the facets (ADR-0040 §2 as amended); the
-  institution one existed in code but had nothing to count, and nothing
-  asserted the count.
+* **product-e2e-02 / site-04** — the facets (ADR-0040 §2 as amended), in
+  their order. Institution and licence are no longer facets (#75): the search
+  text holds them.
 * **#57** — one classification: a Type facet grouped by kind, one Type row.
 * **#58** — the search island filters the embedded listing; the search index
   that was built on every deploy and never called is gone, with ADR-0023.
@@ -41,8 +41,9 @@ SITE = config.repo_root() / "site"
 
 pytestmark = pytest.mark.skipif(not SITE.exists(), reason="site/ is not in this checkout")
 
-#: ADR-0040 §2, as amended by #57 and #61 (the set was ADR-0023 §3's, now superseded).
-FACETS = ("task", "type", "year", "licence", "host", "institution", "availability")
+#: ADR-0040 §2, as amended by #57, #61 and #75, in the sidebar's order (the set
+#: was ADR-0023 §3's, now superseded).
+FACETS = ("task", "availability", "type", "year", "host")
 
 
 def read(*parts: str) -> str:
@@ -50,18 +51,22 @@ def read(*parts: str) -> str:
 
 
 class TestTheFacets:
-    def test_the_facet_module_declares_every_facet(self) -> None:
+    def test_the_facet_module_declares_every_facet_in_order(self) -> None:
         source = read("src", "lib", "facets.ts")
-        missing = [facet for facet in FACETS if f"name: '{facet}'" not in source]
-        assert not missing, f"facets.ts declares no {missing} facet (ADR-0040 §2 as amended)"
+        declared = re.findall(r"name: '([a-z]+)'", source.split("export function facetsFor", 1)[1].split("\n}\n", 1)[0])
+        assert tuple(declared) == FACETS, f"facets.ts declares {declared} (ADR-0040 §2 as amended)"
 
-    def test_the_island_filters_on_the_institution(self) -> None:
-        """A facet the listed records carry no value for cannot filter them."""
+    def test_the_search_finds_the_institution_and_the_licence(self) -> None:
+        """#75: neither is a facet, so the search text must hold them."""
         island = read("src", "components", "SearchIsland.astro")
-        assert "data-institution={row.institution}" in island
+        assert "organizationNames(pkg.owner_org).join(' ')" in island
+        assert "licenseWordsOf(pkg).join(' ')" in island
+        assert "data-institution" not in island and "data-licence" not in island
+        names = read("src", "lib", "registers.ts")
+        assert "[org.title, ...(org.aliases ?? [])]" in names, "an alias such as NREL must find its records"
 
     def test_every_record_carries_an_owning_organisation(self) -> None:
-        """Without `owner_org` the facet is filtered out and vanishes silently."""
+        """CKAN refuses an unowned dataset, and the search finds a record by its institution."""
         records = sorted(config.records_dir().glob("*.json"))
         if not records:
             pytest.skip("data/records/ is empty in this checkout")
@@ -70,15 +75,16 @@ class TestTheFacets:
             for path in records
             if not json.loads(path.read_text(encoding="utf-8")).get("owner_org")
         ]
-        assert not orgless, f"records with no owner_org — the institution facet loses them: {orgless}"
+        assert not orgless, f"records with no owner_org: {orgless}"
 
-    def test_the_gate_checks_the_rendered_facet_set(self) -> None:
+    def test_the_gate_checks_the_rendered_facets_and_their_order(self) -> None:
         gate = read("scripts", "check-render.mjs")
         block = re.search(r"EXPECTED_FACETS = \[(.*?)\]", gate)
         assert block, "check-render.mjs no longer declares EXPECTED_FACETS"
-        assert set(re.findall(r"'([a-z]+)'", block.group(1))) == set(FACETS), (
-            "check-render.mjs checks a different facet set from ADR-0040 §2 as amended"
+        assert tuple(re.findall(r"'([a-z]+)'", block.group(1))) == FACETS, (
+            "check-render.mjs checks a different facet list from ADR-0040 §2 as amended"
         )
+        assert "rendered.join(' ') !== EXPECTED_FACETS.join(' ')" in gate, "the gate must check the order"
 
 
 class TestOneClassification:
