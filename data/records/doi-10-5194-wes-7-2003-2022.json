@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "No repository or DOI registry states the access conditions, and the licence shown, Creative Commons Attribution, was read by way of iea-wind.org, not from the DOI registry."
     },
     {
       "key": "access_status",
       "value": "unknown"
     },
     {
+      "key": "authors",
+      "value": "[{\"family\":\"Bianchini\",\"given\":\"Alessandro\",\"name\":\"Bianchini, Alessandro\",\"orcid\":\"0000-0002-8042-5863\"},{\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\",\"orcid\":\"0000-0001-8052-0441\"},{\"family\":\"Baring-Gould\",\"given\":\"Ian\",\"name\":\"Baring-Gould, Ian\"},{\"family\":\"Croce\",\"given\":\"Alessandro\",\"name\":\"Croce, Alessandro\",\"orcid\":\"0000-0002-7640-5253\"},{\"family\":\"Cruz\",\"given\":\"José Ignacio\",\"name\":\"Cruz, José Ignacio\"},{\"family\":\"Damiani\",\"given\":\"Rick\",\"name\":\"Damiani, Rick\"},{\"family\":\"Erfort\",\"given\":\"Gareth\",\"name\":\"Erfort, Gareth\"},{\"family\":\"Simao Ferreira\",\"given\":\"Carlos\",\"name\":\"Simao Ferreira, Carlos\",\"orcid\":\"0000-0003-0192-3651\"},{\"family\":\"Infield\",\"given\":\"David\",\"name\":\"Infield, David\"},{\"family\":\"Nayeri\",\"given\":\"Christian Navid\",\"name\":\"Nayeri, Christian Navid\"},{\"family\":\"Pechlivanoglou\",\"given\":\"George\",\"name\":\"Pechlivanoglou, George\"},{\"family\":\"Runacres\",\"given\":\"Mark\",\"name\":\"Runacres, Mark\"},{\"family\":\"Schepers\",\"given\":\"Gerard\",\"name\":\"Schepers, Gerard\"},{\"family\":\"Summerville\",\"given\":\"Brent\",\"name\":\"Summerville, Brent\"},{\"family\":\"Wood\",\"given\":\"David\",\"name\":\"Wood, David\"},{\"family\":\"Orrell\",\"given\":\"Alice\",\"name\":\"Orrell, Alice\"}]"
+    },
+    {
       "key": "claims",
       "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy Science"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:18:24Z"
+      "value": "2026-12-14T23:27:40Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,23 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-10-12"
+    },
+    {
+      "key": "publisher",
+      "value": "Copernicus GmbH"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
     },
     {
       "key": "source_id",
@@ -58,7 +90,7 @@
     },
     {
       "key": "source_key",
-      "value": "60ec74f8e1473c7a~m5"
+      "value": "60ec74f8e1473c7a~m2"
     },
     {
       "key": "source_system",
@@ -86,14 +118,20 @@
       "name": "task-41"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-5194-wes-7-2003-2022",
-  "notes": "",
+  "notes": "While modern wind turbines have become by far the largest rotating\nmachines on Earth with further upscaling planned for the future, a renewed\ninterest in small wind turbines (SWTs) is fostering energy transition and smart\ngrid development. Small machines have traditionally not received the same\nlevel of aerodynamic refinement as their larger counterparts, resulting in\nlower efficiency, lower capacity factors, and therefore a higher cost of\nenergy. In an effort to reduce this gap, research programs are developing\nworldwide. With this background, the scope of the present study is 2-fold.\nIn the first part of this paper, an overview of the current status of the\ntechnology is presented in terms of technical maturity, diffusion, and cost.\nThe second part of the study proposes five grand challenges that are thought\nto be key to fostering the development of small wind turbine technology in\nthe near future, i.e. (1) improving energy conversion of modern SWTs through\nbetter design and control, especially in the case of turbulent wind; (2)\nbetter predicting long-term turbine performance with limited resource\nmeasurements and proving reliability; (3) improving the economic viability of\nsmall wind energy; (4) facilitating the contribution of SWTs to the energy\ndemand and electrical system integration; (5) fostering engagement, social\nacceptance, and deployment for global distributed wind markets. To tackle\nthese challenges, a series of unknowns and gaps are first identified and\ndiscussed. Based on them, improvement areas are suggested, for which 10 key\nenabling actions are finally proposed.",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.5194/wes-7-2003-2022"
+    }
+  ],
   "state": "active",
   "tags": [],
-  "title": "10.5194/wes-7-2003-2022",
+  "title": "Current status and grand challenges for small wind turbine technology",
   "url": "https://doi.org/10.5194/wes-7-2003-2022"
 }

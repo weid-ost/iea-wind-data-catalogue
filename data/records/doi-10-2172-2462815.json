@@ -9,6 +9,10 @@
       "value": "unknown"
     },
     {
+      "key": "authors",
+      "value": "[{\"name\":\"Pacific Northwest National Laboratory (PNNL), Richland, WA (United States)\"},{\"affiliation\":\"Pacific Northwest National Laboratory (PNNL), Richland, WA (United States)\",\"family\":\"Garbe\",\"given\":\"Jacob\",\"name\":\"Garbe, Jacob\"},{\"name\":\"USDOE\"},{\"affiliation\":\"Pacific Northwest National Laboratory (PNNL), Richland, WA (United States)\",\"family\":\"Preziuso\",\"given\":\"Danielle\",\"name\":\"Preziuso, Danielle\"},{\"affiliation\":\"Pacific Northwest National Laboratory (PNNL), Richland, WA (United States)\",\"family\":\"Parker\",\"given\":\"Kendall\",\"name\":\"Parker, Kendall\"},{\"affiliation\":\"Pacific Northwest National Laboratory (PNNL), Richland, WA (United States)\",\"family\":\"White\",\"given\":\"Andrew\",\"name\":\"White, Andrew\"},{\"affiliation\":\"Pacific Northwest National Laboratory (PNNL), Richland, WA (United States)\",\"family\":\"Moncheur de Rieudotte\",\"given\":\"Malcolm\",\"name\":\"Moncheur de Rieudotte, Malcolm\",\"orcid\":\"0000-0001-9389-6632\"},{\"affiliation\":\"Pacific Northwest National Laboratory (PNNL), Richland, WA (United States)\",\"family\":\"Wells-Driscoll\",\"given\":\"Justin\",\"name\":\"Wells-Driscoll, Justin\"}]"
+    },
+    {
       "key": "claims",
       "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"}]"
     },
@@ -42,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:18:24Z"
+      "value": "2026-12-15T11:48:01Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +54,23 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-09-26"
+    },
+    {
+      "key": "publisher",
+      "value": "Office of Scientific and Technical Information (OSTI)"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
     },
     {
       "key": "source_id",
@@ -58,7 +78,7 @@
     },
     {
       "key": "source_key",
-      "value": "60ec74f8e1473c7a~m5"
+      "value": "60ec74f8e1473c7a~m2"
     },
     {
       "key": "source_system",
@@ -89,11 +109,17 @@
   "license_id": "notspecified",
   "name": "doi-10-2172-2462815",
   "notes": "",
-  "owner_org": "unattributed",
+  "owner_org": "pnnl",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.2172/2462815"
+    }
+  ],
   "state": "active",
   "tags": [],
-  "title": "10.2172/2462815",
+  "title": "Journey Mapping Distributed Wind Deployment: Installer Perspectives",
   "url": "https://doi.org/10.2172/2462815"
 }
