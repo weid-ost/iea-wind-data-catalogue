@@ -185,7 +185,7 @@ def load_vocabulary(root: Path | None = None) -> dict[str, Any]:
 
     The one place a term is defined (ADR-0040). The harvest reads it to know
     which values are legal; the site reads the same file to label a chip and to
-    render the About page's Definitions section, so a value can never be shown
+    render the Definitions page, so a value can never be shown
     without a definition behind it.
     """
     return dict(_load_register(vocabulary_path(root)))

@@ -553,8 +553,8 @@ const AVAILABILITY_FACET: Record<string, string> = {
 };
 
 /**
- * Labels come from `vocabulary.yaml` (ADR-0040), which is also what the About
- * page's Definitions section renders. Hardcoding them here is what let a chip
+ * Labels come from `vocabulary.yaml` (ADR-0040), which is also what the
+ * Definitions page renders. Hardcoding them here is what let a chip
  * say one thing and the page explaining it say another.
  */
 export const ACCESS_LABELS: Record<string, string> = asLabels(accessStatuses);

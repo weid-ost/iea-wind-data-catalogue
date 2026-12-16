@@ -18,6 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
   const urls = [
     { loc: `${base}/`, lastmod: undefined },
     { loc: `${base}/about/`, lastmod: undefined },
+    { loc: `${base}/definitions/`, lastmod: undefined },
     { loc: `${base}/not-included/`, lastmod: undefined },
     ...entries.map((entry) => ({
       loc: `${base}/record/${entry.pkg.name}/`,

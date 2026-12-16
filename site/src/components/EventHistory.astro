@@ -1,37 +1,33 @@
 ---
 /**
- * The event log for this record, as a real list with meaningful text rather
- * than icon soup (design §6).
+ * The event log for this record, as a list in plain words (design §6).
  *
  * `data/events/` is the source of truth and `data/records/` is derived from it
- * (ADR-0037), so this is the audit trail: when we first saw the artifact, every
- * time upstream changed, every local annotation, and the withdrawal if there
- * was one. Append-only and append-on-change — a run in which nothing changed
- * writes no line here at all, which is why the list is short.
+ * (ADR-0037), so this is the audit trail: when each source was first read,
+ * each time a source changed its record or the catalogue changed how it reads
+ * one, every annotation, and the withdrawal if there was one. Append-only and
+ * append-on-change: a run in which nothing changed writes no line here, which
+ * is why the list is short, and why each line says what put it there.
  */
+import Section from './Section.astro';
 import { formatDate, sourceLabel } from '../lib/record';
+import { taskShort } from '../lib/registers';
 
 interface Props {
   events: Record<string, any>[];
   firstSeen?: string;
   lastSeen?: string;
-  /** Scopes the heading id — the gallery renders several of these on one page. */
+  /** The section's id, and its link: `record-history` on a record page. The
+   *  gallery renders several on one page, so it gives each its own. */
   id?: string;
   /** h3 inside the record page's "Technical details". */
   headingLevel?: 'h2' | 'h3';
 }
-const { events, firstSeen, lastSeen, id = 'history', headingLevel = 'h2' } = Astro.props;
-const Heading = headingLevel;
-const headingId = `${id}-heading`;
+const { events, firstSeen, lastSeen, id = 'record-history', headingLevel = 'h2' } = Astro.props;
 
-const DESCRIPTION: Record<string, string> = {
-  scraped: 'Upstream metadata observed and taken wholesale',
-  annotated: 'Local annotation added',
-  withdrawn: 'No longer available where it was published',
-  displacement_notice: 'A source value displaced a locally-added one',
-  pin_notice: 'The page changed beneath a pinned extraction',
-  merge_proposal: 'The reconciler found a probable duplicate — awaiting review, not merged',
-};
+const ordered = [...events].sort((a, b) =>
+  String(a.observed_at ?? '').localeCompare(String(b.observed_at ?? ''))
+);
 
 // An annotation that only gives the record version DOIs names them, from the
 // data (#52); its note says where they came from.
@@ -40,43 +36,88 @@ const versionsAdded = (event: Record<string, any>): string[] => {
   const only = local && typeof local === 'object' && Object.keys(local).length === 1;
   return only && Array.isArray(local.alias_dois) ? local.alias_dois.map(String) : [];
 };
+
+// Why a read of a source is here, against that source's read before it: the
+// first; the catalogue changed how it reads the source (a source key ends in
+// that update's number, `~m2`, ADR-0041); the source changed its record (the
+// rest of the key); or a route the read before did not have.
+const before = new Map<string, { key: string; routes: string[] }>();
+const update = (key: string) => key.match(/~m(\d+)$/)?.[1] ?? '1';
+const readOf = (event: Record<string, any>): string => {
+  const system = String(event.source_system ?? '');
+  const source = sourceLabel(system);
+  const key = String(event.source_key ?? '');
+  const routes: string[] = Array.isArray(event.discovered_via) ? event.discovered_via.map(String) : [];
+  const last = before.get(system);
+  before.set(system, { key, routes });
+  if (!last) return `First read from ${source}`;
+  if (update(key) !== update(last.key)) return `Read again from ${source} after a catalogue update`;
+  if (key !== last.key) return `${source} updated its record`;
+  if (routes.some((route) => !last.routes.includes(route))) return `Found again at ${source} by another route`;
+  return `Read again from ${source}`;
+};
+
 const describe = (event: Record<string, any>): string => {
   const dois = versionsAdded(event);
   if (dois.length) return `Version DOI${dois.length === 1 ? '' : 's'} added: ${dois.join(', ')}`;
-  return DESCRIPTION[String(event.event_type)] ?? String(event.event_type);
+  const where = event.source_system ? `at ${sourceLabel(String(event.source_system))}` : 'where it was published';
+  switch (event.event_type) {
+    case 'scraped':
+      return readOf(event);
+    case 'withdrawn':
+      return `No longer available ${where}`;
+    case 'merge_proposal':
+      return `Flagged as a possible duplicate of ${event.notice?.other ?? 'another record'}, for a curator to review`;
+    case 'displacement_notice':
+      return 'A source replaced a value a curator had added';
+    case 'pin_notice':
+      return 'The page behind a pinned value changed';
+  }
+  const local = event.local ?? {};
+  if (event.actor === 'reconcile' && Array.isArray(local.iea_task))
+    return `${local.iea_task.map((task: string) => taskShort(String(task))).join(', ')} added from the work's own metadata`;
+  if (local.suppressed) return 'Removed from the listings by a curator';
+  return String(event.actor ?? '').startsWith('curator') ? 'Annotated by a curator' : 'Annotated';
 };
 
-const ordered = [...events].sort((a, b) =>
-  String(a.observed_at ?? '').localeCompare(String(b.observed_at ?? ''))
-);
+// A note the harvest wrote for itself tells a reader nothing the line above
+// it does not; a curator's or a migration's note does.
+const noteOf = (event: Record<string, any>): string | undefined =>
+  event.actor === 'reconcile' || event.event_type === 'merge_proposal' ? undefined : event.note;
+
+// Two lines on one day show their time, so they can be told apart.
+const dayOf = (event: Record<string, any>) => String(event.observed_at ?? '').slice(0, 10);
+const timeOf = (value: string) =>
+  new Date(value).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
+const entries = ordered.map((event) => ({
+  at: String(event.observed_at ?? ''),
+  what: describe(event),
+  note: noteOf(event),
+  timed: ordered.filter((other) => dayOf(other) === dayOf(event)).length > 1,
+}));
 ---
 
-<section class="history" aria-labelledby={headingId}>
-  <Heading id={headingId}>Record history</Heading>
-
-  {ordered.length === 0 ? (
+<Section id={id} title="Record history" level={headingLevel} class="history">
+  {entries.length === 0 ? (
     <p class="secondary">
-      No event log is available for this record in this checkout. `data/events/` is the
-      source of truth; run <code>make harvest</code> to populate it.
-      {firstSeen && <> First seen {formatDate(firstSeen)}.</>}
-      {lastSeen && <> Last confirmed {formatDate(lastSeen)}.</>}
+      No history is recorded for this record.
+      {firstSeen && <> First read {formatDate(firstSeen)}.</>}
+      {lastSeen && <> Last changed {formatDate(lastSeen)}.</>}
     </p>
   ) : (
     <ol class="history__list">
-      {ordered.map((event) => (
+      {entries.map((entry) => (
         <li class="history__item">
-          <p class="history__when meta secondary">{formatDate(String(event.observed_at))}</p>
-          <p class="history__what">
-            {describe(event)}
-            {event.source_system && <span class="secondary"> · {sourceLabel(event.source_system)}</span>}
-            {event.actor && <span class="secondary"> · by {event.actor}</span>}
+          <p class="history__when meta secondary">
+            <time datetime={entry.at}>{formatDate(entry.at)}{entry.timed && `, ${timeOf(entry.at)} UTC`}</time>
           </p>
-          {event.note && <p class="history__note secondary">{event.note}</p>}
+          <p class="history__what">{entry.what}</p>
+          {entry.note && <p class="history__note secondary">{entry.note}</p>}
         </li>
       ))}
     </ol>
   )}
-</section>
+</Section>
 
 <style>
   .history__list {

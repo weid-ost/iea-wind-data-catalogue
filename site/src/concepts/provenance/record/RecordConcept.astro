@@ -5,7 +5,7 @@
  *   Title [refs]                    Open at <home>
  *   Authors (a name with an ORCID links to it; the iD on hover)
  *   The description's opening, with See more
- *   The values, each citing its notes
+ *   The values, each citing its notes, its row marked with its integrity
  *   The notes: each source once, linked, then how each other value was inferred
  *   Cite this
  *   Catalogue entry: found, described, inferred
@@ -37,8 +37,9 @@ import { buildModel } from '../model';
 import Abstract from './Abstract.astro';
 import Authors from './Authors.astro';
 import CatalogueEntry from './CatalogueEntry.astro';
+import Mark from './Mark.astro';
 import Refs from './Refs.astro';
-import { buildNotes } from './notes';
+import { buildNotes, markOf } from './notes';
 
 interface Props {
   pkg: CkanPackage;
@@ -82,18 +83,21 @@ const openText = model.home ? (model.home.label === 'its DOI' ? 'Open via its DO
       <div class="rec__row">
         <dt>{row.label}</dt>
         <dd>
-          {row.items ? (
-            <ul class="rec__items" role="list">
-              {row.items.map((item, index) => (
-                <li>
-                  {item.url ? <a href={item.url} rel="noopener external">{item.text}</a> : item.text}
-                  {index === row.items!.length - 1 && <> <Refs refs={row.refs} uid={uid} textOf={textOf} /></>}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <><span class:list={[row.mono && 'mono']}>{row.value}</span> <Refs refs={row.refs} uid={uid} textOf={textOf} /></>
-          )}
+          <div class="rec__value">
+            {row.items ? (
+              <ul class="rec__items" role="list">
+                {row.items.map((item, index) => (
+                  <li>
+                    {item.url ? <a href={item.url} rel="noopener external">{item.text}</a> : item.text}
+                    {index === row.items!.length - 1 && <> <Refs refs={row.refs} uid={uid} textOf={textOf} /></>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <><span class:list={[row.mono && 'mono']}>{row.value}</span> <Refs refs={row.refs} uid={uid} textOf={textOf} /></>
+            )}
+          </div>
+          <Mark mark={markOf(row.refs)} />
         </dd>
       </div>
     ))}
@@ -101,11 +105,12 @@ const openText = model.home ? (model.home.label === 'its DOI' ? 'Open via its DO
       <div class="rec__row">
         <dt>{notes.tasks.length === 1 ? 'Task' : 'Tasks'}</dt>
         <dd>
-          <ul class="rec__items" role="list">
+          <ul class="rec__items rec__value" role="list">
             {notes.tasks.map((task) => (
               <li>{task.label} <Refs refs={task.refs} uid={uid} textOf={textOf} /></li>
             ))}
           </ul>
+          <Mark mark={markOf(notes.tasks.flatMap((task) => task.refs))} />
         </dd>
       </div>
     )}
@@ -113,11 +118,12 @@ const openText = model.home ? (model.home.label === 'its DOI' ? 'Open via its DO
       <div class="rec__row">
         <dt>Included because</dt>
         <dd>
-          <ul class="rec__items" role="list">
+          <ul class="rec__items rec__value" role="list">
             {notes.grounds.map((ground) => (
               <li>{ground.text} <Refs refs={ground.refs} uid={uid} textOf={textOf} /></li>
             ))}
           </ul>
+          <Mark mark={markOf(notes.grounds.flatMap((ground) => ground.refs))} />
         </dd>
       </div>
     )}
@@ -135,17 +141,17 @@ const openText = model.home ? (model.home.label === 'its DOI' ? 'Open via its DO
       ))}
     </ol>
     {notes.key.length > 0 && (
-      <ul class="rec__key" role="list" aria-label="What the colours of the note numbers mean">
+      <ul class="rec__key" role="list" aria-label="What the marks and the colours of the note numbers mean">
         {notes.key.map((line) => (
-          <li data-integrity={line.integrity}><Shape glyph="■" /> {line.words}</li>
+          <li data-integrity={line.integrity}><Shape glyph={line.glyph} /> {line.words}</li>
         ))}
       </ul>
     )}
   </section>
 
-  <CitationBlock pkg={pkg} />
+  <CitationBlock pkg={pkg} id="cite-this" />
 
   <CatalogueEntry model={model} uid={uid} ofPlace={notes.refOfPlace} textOf={textOf} />
 
-  <EventHistory events={events} id={`${uid}-history`} firstSeen={extra(pkg, 'first_seen')} lastSeen={extra(pkg, 'last_seen')} headingLevel="h2" />
+  <EventHistory events={events} id="record-history" firstSeen={extra(pkg, 'first_seen')} lastSeen={extra(pkg, 'last_seen')} headingLevel="h2" />
 </article>

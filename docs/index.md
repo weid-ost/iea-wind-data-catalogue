@@ -64,7 +64,7 @@ If you want to know *why*:
 | `sources.yaml` | the source register — the only configuration that matters | anyone, consciously |
 | `organizations.yaml` | CKAN-shaped institutions; `owner_org` must resolve here | curator |
 | `groups.yaml` | CKAN-shaped groups = IEA Wind Tasks, with renumbering aliases | curator |
-| `vocabulary.yaml` | **the terms, defined once** — resource kinds and types, access statuses, and everything else a record page names. The harvest validates against it, every tooltip quotes it, and the About page's Definitions section is rendered from it | anyone, with a definition |
+| `vocabulary.yaml` | **the terms, defined once** — resource kinds and types, access statuses, and everything else a record page names. The harvest validates against it, every tooltip quotes it, and the Definitions page is rendered from it | anyone, with a definition |
 | `schema/ckan-scheming.json` | the written definition of the custom fields; CKAN needs it on promotion day | with `EXTRA_KEYS` |
 | `harvest/` | adapters, event log, materialiser, CKAN gate, extraction stub | the harvest tracks |
 | `harvest/CONTRACT.md` | **the interface document** — read before writing an adapter | whoever finds it ambiguous |

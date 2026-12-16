@@ -133,10 +133,11 @@ class TestOneClassification:
         assert "show a Kind row beside Type" in gate
         assert "board-briefing (Report)" in gate
 
-    def test_the_about_page_defines_type_in_one_place(self) -> None:
-        about = read("src", "pages", "about.astro")
-        assert 'id="definitions-type"' in about
-        assert "typesOfKind(kind.name)" in about
+    def test_the_definitions_page_defines_type_in_one_place(self) -> None:
+        definitions = read("src", "pages", "definitions.astro")
+        assert 'id="type"' in definitions
+        assert "typesOfKind(kind.name)" in definitions
+        assert "typesOfKind" not in read("src", "pages", "about.astro")
 
 
 class TestTheTypeFacetSaysEachThingOnce:
@@ -175,10 +176,10 @@ class TestTheTypeFacetSaysEachThingOnce:
         assert "data-facet-alias={value.alias}" in read("src", "components", "FacetGroup.astro")
         assert "params.getAll('type').includes(alias)" in read("src", "components", "SearchIsland.astro")
 
-    def test_about_does_not_define_a_kind_twice(self) -> None:
-        about = read("src", "pages", "about.astro")
-        assert "type.name !== kind.name" in about
-        assert "shown with the" not in about
+    def test_definitions_do_not_define_a_kind_twice(self) -> None:
+        definitions = read("src", "pages", "definitions.astro")
+        assert "type.name !== kind.name" in definitions
+        assert "shown with the" not in definitions
 
     def test_an_undefined_type_tooltip_states_a_fact(self) -> None:
         tips = read("src", "lib", "tooltips.ts")
@@ -312,17 +313,16 @@ class TestAnUnreadSourceIsNamed:
         assert "Last updated" not in index, "the status card is the banner's, not the page's"
 
     def test_the_banner_names_each_source_and_links_the_phrase_to_its_definition(self) -> None:
-        """The phrase is a term (ADR-0040), so it links to the definition; the
-        run's log is one click further, from the About page's status sentence."""
+        """The phrase is a term (ADR-0040), so it links to its own definition;
+        the run's log is one click further, from the About page's status
+        sentence."""
         banner = read("src", "components", "FreshnessBanner.astro")
         assert "unread.map(" in banner and "data-unread={status.source}" in banner
         assert "sourceLabel(status.source)" in banner
-        assert "withBase('/about/#definitions-status')" in banner
-        assert "<ReadState status={status} href={definitionHref} />" in banner
+        assert "<ReadState status={status} href={withBase(`/definitions/#def-${status.read}`)} />" in banner
         assert "runUrl" not in banner
-        about = read("src", "pages", "about.astro")
-        assert 'id="definitions-status"' in about
-        assert "<Finished href={runHref}>" in about
+        assert 'id={`def-${term.name}`}' in read("src", "pages", "definitions.astro")
+        assert "<Finished href={runHref}>" in read("src", "pages", "about.astro")
 
     def test_the_age_is_counted_by_the_readers_clock_and_only_shown_when_stale(self) -> None:
         """The site is rebuilt only after a harvest, so a count made at build time
@@ -353,14 +353,20 @@ class TestAnUnreadSourceIsNamed:
         assert "last_read" in state and "run_url" in state
 
     def test_the_site_knows_the_harvests_read_states(self) -> None:
-        """The About page groups these terms under "The catalogue's status"; a
-        state the site did not list would land among a record's terms."""
+        """The Definitions page lists these terms under "Catalogue
+        terminology", by their `group`; a state without it would land among a
+        record's terms."""
+        import yaml
+
         from harvest.runreport import READ_STATES
 
         state = read("src", "lib", "state.ts")
         listed = re.search(r"READ_STATES = \[([^\]]*)\] as const", state)
         assert listed, "state.ts no longer lists READ_STATES"
         assert tuple(re.findall(r"'([a-z-]+)'", listed.group(1))) == READ_STATES
+        register = yaml.safe_load((config.repo_root() / "vocabulary.yaml").read_text(encoding="utf-8"))
+        groups = {term["name"]: term.get("group") for term in register["terms"]}
+        assert all(groups.get(name) == "catalogue" for name in READ_STATES), groups
 
     def test_the_gallery_shows_every_read_state(self) -> None:
         gallery = read("src", "pages", "dev", "components.astro")
@@ -587,11 +593,11 @@ class TestPublishedAt:
     def test_about_shows_the_five_steps_each_linking_a_definition(self) -> None:
         about = read("src", "pages", "about.astro")
         assert "<StepDiagram steps={HOW_IT_WORKS}" in about
-        assert 'id={`def-${term.name}`}' in about
+        assert 'id={`def-${term.name}`}' in read("src", "pages", "definitions.astro")
         steps = read("src", "lib", "how-it-works.ts")
         names = re.findall(r"name: '(\w+)'", steps)
         assert names == ["Find", "Describe", "Decide", "Classify", "Show"]
-        assert steps.count("href: about(") >= 5
+        assert steps.count("href: about(") + steps.count("href: definition(") >= 5
 
     def test_the_run_table_says_read_from(self) -> None:
         about = read("src", "pages", "about.astro")
@@ -638,16 +644,22 @@ class TestTheRecordPageSaysItOnce:
         assert "<h2>What it does</h2>" not in about
         assert "in five steps" not in about
 
-    def test_no_definition_says_the_source(self) -> None:
+    def test_no_definition_leaves_the_source_undefined(self) -> None:
+        """Where the work is published, which system describes it and which
+        found it are each their own term. "Source" means one thing only, where
+        a value came from, and is a term too, so a definition may use it."""
         import yaml
 
         vocab = yaml.safe_load((config.repo_root() / "vocabulary.yaml").read_text(encoding="utf-8"))
         names = {t["name"] for t in vocab["terms"]}
         assert {"published-at", "described-by", "listed-by", "read-from", "change-token"} <= names
-        for section in ("resource_types", "access_statuses", "terms"):
-            for entry in vocab[section]:
-                definition = entry.get("definition", "")
-                assert not re.search(r"\b(the|a|no) source\b", definition, re.I), entry["name"]
+        uses = [
+            entry["name"]
+            for section in ("resource_types", "access_statuses", "terms")
+            for entry in vocab[section]
+            if re.search(r"\bsources?\b", entry.get("definition", ""), re.I)
+        ]
+        assert not uses or "source" in names, f"{uses} say source, which nothing defines"
         for name in ("WithdrawnBanner", "LinkRotNote", "RetractionFlag"):
             assert "the source" not in read("src", "components", f"{name}.astro").split("---")[-1].lower()
 

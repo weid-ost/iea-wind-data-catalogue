@@ -3,8 +3,8 @@
  * (#60, #10; ADR-0028 as amended). `Origin.astro` renders what this returns.
  *
  * An origin names the authority as well as the method: "DataCite" when a
- * system stated the value, "derived" when a catalogue rule worked it out,
- * "AI-inferred" when a model read it from a page, "curator" when a person
+ * system stated the value, "inferred by rule" when a catalogue rule worked it
+ * out, "inferred by AI" when a model read it from a page, "curator" when a person
  * annotated it. Each label is defined in `vocabulary.yaml` (ADR-0040).
  */
 import {
@@ -91,7 +91,7 @@ export function readDatesOf(events: { event_type: string; source_system?: string
   return dates;
 }
 
-/** A term's label as the quiet origin label reads it: "derived", but "AI-inferred". */
+/** A term's label as the quiet origin label reads it, mid-sentence: "inferred by rule", "inferred by AI". */
 const term = (name: string): string => {
   const label = termLabel(name);
   return /^[A-Z][A-Z]/.test(label) ? label : label.charAt(0).toLowerCase() + label.slice(1);

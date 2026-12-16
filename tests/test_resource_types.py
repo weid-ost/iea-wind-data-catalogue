@@ -88,7 +88,7 @@ class TestTheVocabularyRegister:
 
     def test_every_term_an_access_basis_uses_is_defined(self) -> None:
         """The basis sentences name a repository, a DOI registry, a curator and
-        an open licence; the About page defines each (ADR-0040)."""
+        an open licence; the Definitions page defines each (ADR-0040)."""
         names = {e["name"] for e in config.load_vocabulary()["terms"]}
         assert {"access-basis", "repository", "doi-registry", "curator", "open-licence"} <= names
 

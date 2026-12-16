@@ -39,7 +39,6 @@ const { freshness } = Astro.props;
 const { stale, live, ageDays, finishedAt, pending, unread, lapsed, neverRun } = freshness;
 const tone = neverRun ? 'info' : stale || lapsed ? 'warning' : 'success';
 const statusHref = withBase('/about/#status');
-const definitionHref = withBase('/about/#definitions-status');
 ---
 
 <Panel tone={tone}>
@@ -62,7 +61,7 @@ const definitionHref = withBase('/about/#definitions-status');
     <ul class="freshness__unread">
       {unread.map((status) => (
         <li data-unread={status.source}>
-          {sourceLabel(status.source)} <ReadState status={status} href={definitionHref} />
+          {sourceLabel(status.source)} <ReadState status={status} href={withBase(`/definitions/#def-${status.read}`)} />
         </li>
       ))}
     </ul>

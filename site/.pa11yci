@@ -14,6 +14,7 @@
   "paths": [
     "/",
     "/about/",
+    "/definitions/",
     "/not-included/",
     "/record/doi-10-2172-2447928/",
     "/record/doi-10-2314-kxp-1790028361/",
@@ -25,7 +26,8 @@
   ],
   "why": {
     "/": "the catalogue — search box, filter sidebar and the whole server-rendered, paginated record set on one page; the page a screen-reader user lives on and the no-JavaScript path both",
-    "/about/": "how it works, and the status section the catalogue's compact status links to (#status)",
+    "/about/": "what the catalogue is, how records are added, and the status section the catalogue's compact status links to (#status)",
+    "/definitions/": "every term, in tables, each row an anchor the status card and the step diagram link to",
     "/not-included/": "every record found but not listed: the yield table per route, and the search island over this page's own facets (reason, route), each card with its routes and reason (#39)",
     "//records": "Three REAL harvested records, not fixtures. Fixture-shaped record pages are already audited through /dev/components; these prove the gate holds over what the pipeline actually produced.",
     "/record/doi-10-2172-2447928/": "the rich one (OSTI): seven keyword tags, a task group, a resource, two related identifiers, a 3,200-character abstract and a very long author list — the widest set of surfaces any real record lights up",

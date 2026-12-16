@@ -1,20 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Panel from '../components/Panel.astro';
+import Section from '../components/Section.astro';
 import ReadState from '../components/ReadState.astro';
 import StepDiagram from '../components/StepDiagram.astro';
 import { HOW_IT_WORKS } from '../lib/how-it-works';
 import { withBase } from '../lib/url';
-import { READ_STATES, readLastRun, freshness, sourceStatuses } from '../lib/state';
+import { readLastRun, freshness, sourceStatuses } from '../lib/state';
 import { formatDate, sourceLabel } from '../lib/record';
 import { safeHref } from '../safety.mjs';
-import {
-  accessStatuses,
-  authorityOf,
-  resourceKinds,
-  terms,
-  typesOfKind,
-} from '../lib/vocabulary';
 
 const lastRun = readLastRun();
 const fresh = freshness(lastRun);
@@ -26,267 +20,131 @@ const statuses = new Map(
 const runHref = safeHref(fresh.runUrl);
 const Finished = runHref ? 'a' : 'span';
 const written = lastRun?.records?.written ?? 0;
-
-// The Definitions section renders `vocabulary.yaml` directly (ADR-0040). It is
-// the same file the tooltip on every chip reads, so the page explaining a term
-// and the chip using it cannot say different things — which is exactly how they
-// drifted before.
-// A type named as its kind ("Dataset", "Model") is defined by the kind's own
-// entry; listing it again under the heading would say the same thing twice.
-const kinds = resourceKinds.map((kind) => ({
-  kind,
-  types: typesOfKind(kind.name).filter((type) => type.name !== kind.name),
-}));
-// How a harvest read a source is the catalogue's status, not a record's: its
-// own group, which the home page's status card links to.
-const isReadState = (name: string) => (READ_STATES as readonly string[]).includes(name);
-const recordTerms = terms.filter((term) => !isReadState(term.name));
-const statusTerms = terms.filter((term) => isReadState(term.name));
 ---
 
 <Base
   title="About — IEA Wind Data Catalogue"
-  description="How the IEA Wind Data Catalogue is built: aggregation only, provenance on every field, and no registration."
+  description="What the IEA Wind Data Catalogue is, how its records are added, and what it lists."
 >
   <div class="prose stack-6">
-    <h1>How this works</h1>
+    <h1>About</h1>
 
     <p>
-      Nobody who has already described a dataset on Zenodo is going to log into a
-      second system and describe it again. So this catalogue does not ask them
-      to. It watches the places IEA Wind people already publish and reflects what
-      it finds.
+      The IEA Wind Data Catalogue lists the datasets, software and publications
+      of IEA Wind's research Tasks. It finds them where they are already
+      published, on Zenodo, GitHub, DataCite, Crossref, OSTI and iea-wind.org,
+      and shows what each source says about them, with a link back. Nobody has
+      to register, or describe their work a second time.
     </p>
 
-    <StepDiagram steps={HOW_IT_WORKS} label="How the catalogue works" />
-
-    <p>
-      Each run writes what it finds to an append-only log, and every record is
-      regenerated from it. The Wind Data Hub's listing needs a credential the
-      catalogue does not have, so it is not read.
-    </p>
-
-    <h2>What it will not do</h2>
-    <ul>
-      <li>
-        <strong>It never edits a description.</strong> If a Zenodo record has a
-        typo'd title, then a typo'd title is what Zenodo says, and the fix belongs
-        at Zenodo — where the author can make it and every other consumer
-        benefits. Every value on a record links to where it can be corrected.
-      </li>
-      <li>
-        <strong>It never accepts an identifier from a model.</strong> Where a
-        page has to be read by a language model, identifiers are extracted by
-        pattern and resolved against DataCite or Crossref before the record
-        exists. A DOI that does not resolve is dropped and logged.
-      </li>
-      <li>
-        <strong>It never mirrors a file.</strong> Metadata and links only. Each
-        record's availability says plainly whether the files are open,
-        restricted, embargoed or behind a registration wall.
-      </li>
-      <li>
-        <strong>It never deletes a record.</strong> When something vanishes
-        upstream the page stays, with a notice, so existing citations keep
-        resolving. Link rot is the failure mode a catalogue exists to fight.
-      </li>
-    </ul>
-
-    <h2 id="inclusion">What belongs in this catalogue</h2>
-    <blockquote class="rule">
-      <p>
-        Things that belong in the catalogue must either be directly attributed
-        to IEA Wind (ie be tagged, or published in our communities or websites
-        in some way), or cited by work which is in the catalogue, or cite things
-        which are in the catalogue. And ideally we should record which of those
-        is the case.
-      </p>
-    </blockquote>
-
-    <p>
-      So every record says which. The three tests, in the order they are
-      applied:
-    </p>
-    <dl class="defs__list">
-      <dt>Directly attributed to IEA Wind</dt>
-      <dd>
-        It was found through an IEA Wind Zenodo community, an IEA Wind GitHub
-        organisation, an iea-wind.org Task page, or a search of DataCite,
-        Crossref or OSTI that names IEA Wind — or it carries an IEA Wind Task
-        attribution. The route a record arrived by is recorded when it is
-        harvested, because by the time you are holding the metadata there is
-        often nothing left in it to say why it is here.
-      </dd>
-      <dt>Cites something in the catalogue</dt>
-      <dd>
-        Taken from published reference lists. A paper using the IEA 15 MW
-        reference wind turbine belongs in a catalogue of IEA Wind output whether
-        or not anybody tagged it.
-      </dd>
-      <dt>Cited by something in the catalogue</dt>
-      <dd>The same edge, read from the other end.</dd>
-    </dl>
-
-    <p>
-      A record meeting none of the three is <strong><a href={withBase('/not-included/')}>not
-      listed</a></strong> — but it is not deleted either. Its page and its URL stay, so anything already
-      pointing at it keeps working, and the test is re-applied every time the
-      catalogue is rebuilt: something that later gets cited by a Task report
-      appears in the listings on its own.
-    </p>
-    <p>
-      This matters because the catalogue casts a wide net on purpose. One of the
-      ways it looks for software is a GitHub topic search, and
-      <code>wind-energy</code> is a label anyone can put on anything — which is
-      how a company API directory, a wind-farm video game and a
-      nuclear-versus-wind comparison arrived here. They are all still at their
-      URLs. None of them is in the catalogue.
-    </p>
-
-    <h2 id="definitions">Definitions</h2>
-    <p>
-      Three questions came back from IEA Wind about what the words on a record
-      actually mean. They were fair questions, so every term the catalogue shows
-      is defined here, and the same definition appears in the tooltip on the chip
-      that uses it. Where a term is not ours to define — IEA Wind's own
-      publication types, the FAIR4RS definition of research software — the
-      definition is quoted and the authority named.
-    </p>
-
-    <h3 id="definitions-type">Type</h3>
-    <p>
-      Each <strong>type</strong> belongs to one <strong>kind</strong>, the
-      headings below. Both come from what was already published:
-      Zenodo's resource type and subtype, OSTI's product type, Crossref's type,
-      DataCite's resource type, and the IEA Wind publication types, which
-      appear only in a document's title.
-    </p>
-
-    {kinds.map(({ kind, types }) => (
-      <section class="defs" aria-labelledby={`def-kind-${kind.name}`}>
-        <h4 id={`def-kind-${kind.name}`}>{kind.label}</h4>
-        <p>{kind.definition}</p>
-        {types.length > 0 && (
-          <dl class="defs__list">
-            {types.map((type) => (
-              <>
-                <dt>{type.label}</dt>
-                <dd>
-                  {type.definition}
-                  {authorityOf(type) && (
-                    <>
-                      {' '}Defined by{' '}
-                      {authorityOf(type)?.url ? (
-                        <a href={authorityOf(type)?.url} rel="noopener external">
-                          {authorityOf(type)?.title}
-                        </a>
-                      ) : (
-                        authorityOf(type)?.title
-                      )}.
-                    </>
-                  )}
-                </dd>
-              </>
-            ))}
-          </dl>
-        )}
-      </section>
-    ))}
-
-    <h3 id="definitions-availability">Availability</h3>
-    <p>
-      What stands between you and the files. The catalogue takes it from the
-      strongest evidence a record carries: what the repository that holds the
-      work states, then what its DOI registry states, then an open licence
-      stated for the work, then a curator, where nothing else says anything.
-      Every record states its evidence. The catalogue never implies a download that needs an account, never assumes
-      access nothing has stated, and never infers that a work is restricted.
-    </p>
-    <dl class="defs__list">
-      {accessStatuses.map((status) => (
-        <>
-          <dt>{status.label}</dt>
-          <dd>{status.definition}</dd>
-        </>
-      ))}
-    </dl>
-
-    <h3 id="definitions-terms">Everything else on a record</h3>
-    <dl class="defs__list">
-      {recordTerms.map((term) => (
-        <>
-          <dt id={`def-${term.name}`}>{term.label}</dt>
-          <dd>{term.definition}</dd>
-        </>
-      ))}
-    </dl>
-
-    <h3 id="definitions-status">The catalogue's status</h3>
-    <dl class="defs__list">
-      {statusTerms.map((term) => (
-        <>
-          <dt id={`def-${term.name}`}>{term.label}</dt>
-          <dd>{term.definition}</dd>
-        </>
-      ))}
-    </dl>
-
-    <h2>Origin</h2>
-    <p>
-      AI-inferred values are marked in violet, with the model and its
-      confidence, everywhere on the site. Being honest about
-      which metadata is inferred is the difference between a catalogue people
-      trust and one that gets dismissed the first time somebody spots a
-      confidently wrong abstract.
-    </p>
-
-    <h2>Corrections</h2>
-    <p>
-      Corrections are additive and local: a curator can attach a note, add a Task
-      attribution, or link a related record, but the upstream value keeps being
-      displayed verbatim beside the note. Both truths on the page.
-    </p>
-
-    <h2>Machine access</h2>
-    <p>
-      Every record page carries schema.org <code>Dataset</code> JSON-LD, so the
-      catalogue is indexable by Google Dataset Search. The whole catalogue is
-      also published as <a href={withBase('/catalog.jsonld')}>DCAT</a>, and the
-      underlying records are CKAN <code>package</code> dicts — the format a CKAN
-      instance would ingest unmodified, should there ever be a reason to run one.
-    </p>
-
-    <h2 id="status">Status — the last run</h2>
-    {fresh.neverRun ? (
-      <Panel tone="info" icon="ℹ">
-        <p>No run report in this checkout yet.</p>
-      </Panel>
-    ) : (
-      <>
+    <Section id="building-the-catalogue" title="Building the catalogue">
+      <Section id="how-records-are-added" title="How records are added" level="h3">
+        <StepDiagram steps={HOW_IT_WORKS} label="How records are added" />
         <p>
-          The last harvest <Finished href={runHref}>finished on <time datetime={fresh.finishedAt}>{formatDate(fresh.finishedAt)}</time></Finished>
-          and wrote {written === 0 ? 'no' : written} record{written === 1 ? '' : 's'}.
+          Each weekly run writes what it finds to an append-only log, and every
+          record is rebuilt from it. The Wind Data Hub's listing needs a
+          credential the catalogue does not have, so it is not read.
         </p>
-        {sources.length > 0 && (
-          <table class="data-table scroll-x">
-            <caption class="visually-hidden">What the last harvest read from each system</caption>
-            <thead>
-              <tr><th scope="col">System</th><th scope="col">Seen</th><th scope="col">Changed</th><th scope="col">Read</th></tr>
-            </thead>
-            <tbody>
-              {sources.map(([name, result]) => (
-                <tr>
-                  <th scope="row">{sourceLabel(name)}</th>
-                  <td>{String(result.seen ?? 0)}</td>
-                  <td>{String(result.changed ?? 0)}</td>
-                  <td>{statuses.has(name) ? <ReadState status={statuses.get(name)!} compact /> : '—'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </>
-    )}
+      </Section>
+
+      <Section id="maintaining-record-integrity" title="Maintaining record integrity" level="h3">
+        <ul>
+          <li>
+            <strong>It never edits what a source says.</strong> A typo in a
+            Zenodo title is fixed at Zenodo, where every other reader gets the
+            fix too, and each value's note links to where it can be corrected. A
+            curator can add a note, a Task or a link, but the source's value
+            stays on the page beside it.
+          </li>
+          <li>
+            <strong>It never accepts an identifier from an AI model.</strong>
+            Identifiers are taken from a page by pattern and resolved against
+            DataCite or Crossref before a record exists; a DOI that does not
+            resolve is dropped. A value inferred by AI is marked, with the
+            model's confidence.
+          </li>
+          <li>
+            <strong>It never copies a file.</strong> It holds metadata and links
+            only, and each record says whether its files are open, restricted,
+            embargoed or need registration.
+          </li>
+          <li>
+            <strong>It never deletes a record.</strong> When a work disappears
+            where it was published, its page stays with a notice, so citations
+            of it keep working.
+          </li>
+        </ul>
+      </Section>
+
+      <Section id="inclusion" title="Criteria for inclusion" level="h3">
+        <p>A work is listed when it passes one of three tests, tried in this order:</p>
+        <ul>
+          <li>
+            <strong>It is attributed to IEA Wind.</strong> It was found in an IEA
+            Wind Zenodo community, GitHub organisation or iea-wind.org Task page,
+            or by a search of DataCite, Crossref or OSTI for works that name IEA
+            Wind, or its own metadata names an IEA Wind Task.
+          </li>
+          <li>
+            <strong>It cites a work in the catalogue</strong>, by its published
+            reference list: a paper using the IEA 15 MW reference turbine, for
+            example.
+          </li>
+          <li><strong>A work in the catalogue cites it.</strong></li>
+        </ul>
+        <p>
+          Every record says which test it passed. A work that passes none, such
+          as most repositories carrying the GitHub topic <code>wind-energy</code>,
+          keeps its page but is not listed:
+          <a href={withBase('/not-included/')}>Not included</a> shows each one,
+          how it was found and why it is not listed. The tests run again on every
+          rebuild, so a work a Task report later cites is listed from then on.
+        </p>
+      </Section>
+    </Section>
+
+    <Section id="machine-access" title="Machine access">
+      <p>
+        Every record page carries schema.org <code>Dataset</code> JSON-LD, so the
+        catalogue is indexable by Google Dataset Search. The whole catalogue is
+        also published as <a href={withBase('/catalog.jsonld')}>DCAT</a>, and the
+        underlying records are CKAN <code>package</code> dicts — the format a CKAN
+        instance would ingest unmodified, should there ever be a reason to run one.
+      </p>
+    </Section>
+
+    <Section id="status" title="Latest harvest">
+      {fresh.neverRun ? (
+        <Panel tone="info" icon="ℹ">
+          <p>No run report in this checkout yet.</p>
+        </Panel>
+      ) : (
+        <>
+          <p>
+            The last harvest <Finished href={runHref}>finished on <time datetime={fresh.finishedAt}>{formatDate(fresh.finishedAt)}</time></Finished>
+            and wrote {written === 0 ? 'no' : written} record{written === 1 ? '' : 's'}.
+          </p>
+          {sources.length > 0 && (
+            <table class="data-table scroll-x">
+              <caption class="visually-hidden">What the last harvest read from each system</caption>
+              <thead>
+                <tr><th scope="col">System</th><th scope="col">Seen</th><th scope="col">Changed</th><th scope="col">Read</th></tr>
+              </thead>
+              <tbody>
+                {sources.map(([name, result]) => (
+                  <tr>
+                    <th scope="row">{sourceLabel(name)}</th>
+                    <td>{String(result.seen ?? 0)}</td>
+                    <td>{String(result.changed ?? 0)}</td>
+                    <td>{statuses.has(name) ? <ReadState status={statuses.get(name)!} compact /> : '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </>
+      )}
+    </Section>
   </div>
 </Base>
 
@@ -297,56 +155,5 @@ const statusTerms = terms.filter((term) => isReadState(term.name));
 
   li + li {
     margin-block-start: var(--space-3);
-  }
-
-  /* The scope rule, quoted rather than paraphrased: it is somebody's sentence
-     and the catalogue is answerable to it, not to our summary of it. */
-  .rule {
-    margin: var(--space-4) 0;
-    padding-inline-start: var(--space-4);
-    border-inline-start: var(--panel-bar-width) solid var(--panel-accent-bar);
-    max-width: var(--font-measure-prose);
-    font-size: var(--font-size-body);
-  }
-
-  /* A definition list, not a table: the terms are of very different lengths and
-     a two-column table forces either a cramped column or a lot of white space.
-     A square-cornered left accent bar per kind, at the panel bar width, as
-     design §2.3 allows: it groups the specific types under their parent
-     without filling a surface. */
-  .defs {
-    margin-block-start: var(--space-5);
-    padding-inline-start: var(--space-4);
-    border-inline-start: var(--panel-bar-width) solid var(--border-subtle);
-  }
-
-  .defs h4 {
-    margin-block-end: var(--space-2);
-  }
-
-  .defs__list {
-    margin-block: var(--space-3) 0;
-  }
-
-  .defs__list dt {
-    margin-block-start: var(--space-3);
-    font-weight: var(--font-weight-medium);
-  }
-
-  .defs__list dd {
-    margin-block-start: var(--space-1);
-    margin-inline-start: 0;
-    max-width: var(--font-measure-prose);
-    color: var(--text-secondary);
-  }
-
-  /* Underlined at rest, unlike links elsewhere on the site. The site convention
-     is colour at rest and an underline on hover, which works because the link
-     colour carries enough contrast against body text. Here the surrounding text
-     is already `--text-secondary`, so colour alone no longer distinguishes the
-     link and axe fails it (link-in-text-block). An underline is the fix WCAG
-     actually asks for, rather than a colour that only just clears the ratio. */
-  .defs__list dd a {
-    text-decoration: underline;
   }
 </style>

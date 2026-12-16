@@ -120,6 +120,12 @@ class TestTheExtra:
 
     @pytest.mark.parametrize("term", ["published-at", "described-by", "listed-by"])
     def test_the_words_are_defined(self, term: str) -> None:
-        names = {entry["name"] for entry in config.load_vocabulary()["terms"]}
-        assert term in names
-        assert "source" not in names, "'Source' named the adapter; it has left the vocabulary (#61)"
+        terms = {entry["name"]: entry for entry in config.load_vocabulary()["terms"]}
+        assert term in terms
+        # "Source" once named the adapter that harvested a record, and these
+        # words replaced it (#61). It is a term again only in the sense the
+        # record page's notes use it: where a value came from.
+        source = terms.get("source")
+        assert source is None or source["definition"].startswith("Where a value"), (
+            "'Source' means where a value came from, not the adapter (#61)"
+        )

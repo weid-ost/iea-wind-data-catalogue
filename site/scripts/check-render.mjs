@@ -358,8 +358,8 @@ const checkCard = (where, html, lastRun, expected) => {
       fail(`${where} does not name ${name}, which the latest harvest did not read in full (#40)`);
     } else if (lastRun.sources?.[name]?.read === 'not-read' && !item.includes(`datetime="${lastRead}"`)) {
       fail(`${where} names ${name} without the date a harvest last read it, ${lastRead} (#40)`);
-    } else if (!item.includes('/about/#definitions-status"')) {
-      fail(`${where} names ${name}, but its phrase does not link to its definition on /about/ (ADR-0040)`);
+    } else if (!item.includes(`/definitions/#def-${lastRun.sources?.[name]?.read}"`)) {
+      fail(`${where} names ${name}, but its phrase does not link to its definition on /definitions/ (ADR-0040)`);
     }
   }
   for (const name of items.keys()) {
@@ -370,8 +370,11 @@ const checkCard = (where, html, lastRun, expected) => {
   return expected.length;
 };
 const aboutPage = join(dist, 'about', 'index.html');
-if (!existsSync(aboutPage) || !read(aboutPage).includes('id="definitions-status"')) {
-  fail('/about/ has no #definitions-status: the status card links each phrase to it (ADR-0040)');
+const definitionsPage = join(dist, 'definitions', 'index.html');
+for (const state of ['read-in-full', 'read-in-part', 'not-read']) {
+  if (!existsSync(definitionsPage) || !read(definitionsPage).includes(`id="def-${state}"`)) {
+    fail(`/definitions/ has no #def-${state}: the status card links that phrase to it (ADR-0040)`);
+  }
 }
 const lastRunPath = join(repoRoot, 'data', 'state', 'last-run.json');
 let unreadNamed = 0;
@@ -576,7 +579,7 @@ for (const path of htmlFiles.filter((file) => /(^|\/)record\/[^/]+\/index\.html$
     const own = scopeNote(section) ?? (id === 'what' ? header : undefined);
     if (!own) continue;
     sectionsChecked += 1;
-    if (/>AI-inferred</.test(own.split('</summary>')[0])) {
+    if (/>inferred by AI</i.test(own.split('</summary>')[0])) {
       fail(`${rel(path)}: a section's origin is AI-inferred — each inferred value must carry its own label (ADR-0028)`);
     }
     const repeated = notes.filter((note) => note !== own && noteText(note) === noteText(own));
@@ -784,8 +787,10 @@ if (!headersChecked) fail('no record page has a title and a "What it is" heading
 for (const path of htmlFiles) {
   if (read(path).includes('Origin of the values below')) fail(`${rel(path)}: a section's origin narrates the interface`);
 }
-if (existsSync(aboutPage) && read(aboutPage).includes('in a sentence beside its availability')) {
-  fail('/about/ says the access basis stands beside the availability; it is in the origin note');
+for (const page of [aboutPage, definitionsPage]) {
+  if (existsSync(page) && read(page).includes('in a sentence beside its availability')) {
+    fail(`${rel(page)} says the access basis stands beside the availability; it is in the origin note`);
+  }
 }
 for (const pkg of allRecords.filter((p) => extraOf(p, 'suppressed') === 'true' && !extraOf(p, 'merged_into'))) {
   const path = join(dist, 'record', pkg.name, 'index.html');

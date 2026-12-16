@@ -22,7 +22,7 @@ Branch names, issues, pull requests and other git conventions: `docs/git.md`. In
 ## Non-negotiable invariants
 
 - **Records are CKAN `package` dicts.** `data/records/*.json` must always pass the CKAN-compat validation gate (slugs, tags, licence ids, string extras). CKAN promotion must stay a one-day job.
-- **Every term shown to a reader is defined in `vocabulary.yaml`** (ADR-0040) — the harvest validates against it, every chip's tooltip quotes it, and the About page's Definitions section is rendered from it. A value the code can produce and the register cannot define fails the suite. `resource_kind` stays the coarse six-value CKAN facet; `resource_type` is the specific value derived beside it.
+- **Every term shown to a reader is defined in `vocabulary.yaml`** (ADR-0040) — the harvest validates against it, every chip's tooltip quotes it, and the Definitions page is rendered from it. A value the code can produce and the register cannot define fails the suite. `resource_kind` stays the coarse six-value CKAN facet; `resource_type` is the specific value derived beside it.
 - **Classification is derived at materialise time, never re-harvested** (ADR-0040). Change detection is by source key, so an adapter mapping change reaches nothing already harvested unless its `MAPPING_VERSION` is bumped (ADR-0041).
 - **`data/events/` is the source of truth; `data/records/` is derived** and regenerable by replay. Append-only, append-on-change, ordered by observation time.
 - **Source metadata is never edited, only annotated** (ADR-0038). `source.*` verbatim from upstream; `local.*` additive (tasks, notes, links, suppression, Tier-3 pins). Scalar collisions: source displaces + notice. Set-valued (`iea_task`): union.

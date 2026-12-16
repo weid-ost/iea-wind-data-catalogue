@@ -16,13 +16,14 @@ export interface Step {
 }
 
 const about = (anchor: string) => withBase(`/about/#${anchor}`);
+const definition = (anchor: string) => withBase(`/definitions/#${anchor}`);
 
 export const HOW_IT_WORKS: Step[] = [
   {
     name: 'Find',
     line: [
       'The Task pages, Zenodo communities, GitHub organisations and searches that ',
-      { text: 'list IEA Wind work', href: about('def-listed-by') },
+      { text: 'list IEA Wind work', href: definition('def-listed-by') },
       '.',
     ],
   },
@@ -30,11 +31,11 @@ export const HOW_IT_WORKS: Step[] = [
     name: 'Describe',
     line: [
       "Each work's ",
-      { text: 'description', href: about('def-described-by') },
+      { text: 'description', href: definition('def-described-by') },
       ' comes from its ',
-      { text: 'DOI registry', href: about('def-doi-registry') },
+      { text: 'DOI registry', href: definition('def-doi-registry') },
       ' or the ',
-      { text: 'repository', href: about('def-repository') },
+      { text: 'repository', href: definition('def-repository') },
       ' that holds it.',
     ],
   },
@@ -50,7 +51,7 @@ export const HOW_IT_WORKS: Step[] = [
     name: 'Classify',
     line: [
       'One ',
-      { text: 'type', href: about('definitions-type') },
+      { text: 'type', href: definition('type') },
       " for each, in IEA Wind's own words where IEA Wind has listed it.",
     ],
   },
@@ -58,9 +59,9 @@ export const HOW_IT_WORKS: Step[] = [
     name: 'Show',
     line: [
       'A page for each, with its ',
-      { text: 'availability', href: about('definitions-availability') },
+      { text: 'availability', href: definition('availability') },
       ' and a link to every place it is ',
-      { text: 'published', href: about('def-published-at') },
+      { text: 'published', href: definition('def-published-at') },
       '.',
     ],
   },

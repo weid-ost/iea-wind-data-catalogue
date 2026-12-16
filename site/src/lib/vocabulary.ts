@@ -3,7 +3,7 @@
  * every specific type.
  *
  * Nothing in the site hardcodes a label or an explanation any more. A chip's
- * text, its tooltip and the About page's Definitions section all resolve
+ * text, its tooltip and the Definitions page all resolve
  * through here, so a term shown to a reader always has a definition behind it
  * and the two cannot drift (ADR-0040). Adding a value to the vocabulary is
  * therefore enough to make it render correctly everywhere.
@@ -34,6 +34,9 @@ export interface VocabEntry {
   plural?: string;
   /** Key into `authorities` — who defines the term, when it is not ours to define. */
   authority?: string;
+  /** Only on `terms`: `catalogue` for a word about how the catalogue works,
+   *  which the Definitions page lists apart from a record's fields. */
+  group?: 'catalogue';
 }
 
 export const authorities = AUTHORITIES as Record<string, Authority>;

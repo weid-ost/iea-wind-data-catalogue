@@ -136,9 +136,23 @@ see-more[expanded] [data-opening] {
   font-size: var(--font-size-small);
 }
 
+/* The value, and its mark at the right of the row. */
 .rec__row dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--space-4);
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.rec__value {
+  min-width: 0;
+}
+
+.rec__mark {
+  display: flex;
+  padding-block-start: var(--space-1);
 }
 
 .rec__items {
@@ -275,18 +289,27 @@ see-more[expanded] [data-opening] {
 .rec__key li {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
-.rec__key [data-integrity='stated'] .shape { color: var(--integrity-stated); }
-.rec__key [data-integrity='secondary'] .shape { color: var(--integrity-secondary); }
-.rec__key [data-integrity='ai'] .shape { color: var(--integrity-ai); }
-.rec__key [data-integrity='uncertain'] .shape { color: var(--integrity-uncertain); }
-.rec__key [data-integrity='conflict'] .shape { color: var(--integrity-conflict); }
+/* A mark, in the table and in the key: big enough to tell a square from a
+   circle at a glance, in the colour of its integrity. */
+.rec__mark .shape,
+.rec__key .shape {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.rec [data-integrity='stated'] > .shape { color: var(--integrity-stated); }
+.rec [data-integrity='secondary'] > .shape { color: var(--integrity-secondary); }
+.rec [data-integrity='ai'] > .shape { color: var(--integrity-ai); }
+.rec [data-integrity='uncertain'] > .shape { color: var(--integrity-uncertain); }
+.rec [data-integrity='conflict'] > .shape { color: var(--integrity-conflict); }
 
 .shape {
   inline-size: 0.75em;
   block-size: 0.75em;
+  flex: none;
   fill: currentColor;
 }
 

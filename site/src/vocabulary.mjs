@@ -1,8 +1,8 @@
 // `vocabulary.yaml` — the controlled vocabularies and their definitions.
 //
 // Canonical repository data, like groups.yaml and organizations.yaml, and read
-// the same way (ADR-0040). It is the reason the About page's Definitions
-// section, the tooltip on a chip and the label on a facet can never disagree:
+// the same way (ADR-0040). It is the reason the Definitions page, the
+// tooltip on a chip and the label on a facet can never disagree:
 // there is one file, and all three read it.
 import { readRegister } from './ckan.mjs';
 

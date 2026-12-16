@@ -7,19 +7,19 @@
  * perfectly usable page you can select and copy by hand (ADR-0036).
  */
 import { citationFor, type CkanPackage } from '../lib/record';
+import Section from './Section.astro';
 
 interface Props {
   pkg: CkanPackage;
-  /** Scopes the heading id — the gallery puts many of these on one page. */
+  /** The section's id, and its link: `cite-this` on a record page. The
+   *  gallery puts many of these on one page, so it gives each its own. */
   id?: string;
 }
-const { pkg, id = pkg.name } = Astro.props;
+const { pkg, id = `${pkg.name}-cite-this` } = Astro.props;
 const citation = citationFor(pkg);
-const headingId = `${id}-citation-heading`;
 ---
 
-<section class="citation" aria-labelledby={headingId}>
-  <h2 id={headingId}>Cite this</h2>
+<Section id={id} title="Cite this" class="citation">
   <copy-citation>
     <p class="citation__text meta" data-citation>{citation}</p>
     <button class="citation__button" type="button" data-copy hidden>
@@ -27,7 +27,7 @@ const headingId = `${id}-citation-heading`;
     </button>
     <span class="visually-hidden" role="status" data-copy-status></span>
   </copy-citation>
-</section>
+</Section>
 
 <script>
   // Vanilla custom element, no framework — a platform standard has no version

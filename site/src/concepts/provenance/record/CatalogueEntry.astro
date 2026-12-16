@@ -5,6 +5,7 @@
  * their notes rather than link out again: each source is linked once, in the
  * notes. An ordered list, so a screen reader hears the sequence.
  */
+import Section from '../../../components/Section.astro';
 import type { Model } from '../model';
 import { english } from '../words';
 import Refs from './Refs.astro';
@@ -45,8 +46,7 @@ const steps = [
 ];
 ---
 
-<section class="rec__section" aria-labelledby={`${uid}-entry-heading`}>
-  <h2 id={`${uid}-entry-heading`}>Catalogue entry</h2>
+<Section id="catalogue-entry" title="Catalogue entry" class="rec__section">
   <ol class="entry" role="list">
     {steps.map((step) => (
       <li class="entry__step">
@@ -69,4 +69,4 @@ const steps = [
   {(byRule.length > 0 || byAi.length > 0) && (
     <p class="entry__report"><a href={model.report} rel="noopener external">Report a value the catalogue inferred wrongly</a></p>
   )}
-</section>
+</Section>

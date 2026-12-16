@@ -1,0 +1,21 @@
+---
+/**
+ * A value's mark, at the right of its row: the shape and colour of its
+ * integrity, the same as the key's. A green square is stated by its source; a
+ * blue circle came from a secondary source or a rule; a violet diamond was
+ * inferred by AI; an amber triangle is low certainty; a red cross, sources
+ * that disagree. The shape tells them apart without the colour (WCAG 1.4.1),
+ * and a screen reader hears the key's words.
+ */
+import Shape from '../Shape.astro';
+import type { Mark } from './notes';
+
+interface Props {
+  mark?: Mark;
+}
+const { mark } = Astro.props;
+---
+
+{mark && (
+  <span class="rec__mark" data-integrity={mark.integrity}><Shape glyph={mark.glyph} /><span class="visually-hidden">{mark.words}</span></span>
+)}

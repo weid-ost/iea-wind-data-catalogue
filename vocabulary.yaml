@@ -351,10 +351,12 @@ access_statuses:
       to use it.
 
 # ---------------------------------------------------------------------------
-# The rest of the vocabulary a reader meets: on a record page, and in the
-# catalogue's status (read-in-full, read-in-part and not-read are the values
-# data/state/last-run.json gives each source, #40; the About page defines them
-# under "The catalogue's status", by site/src/lib/state.ts READ_STATES).
+# The rest of the vocabulary a reader meets. A term with `group: catalogue` is
+# a word for how the catalogue works: where a value came from, how a record was
+# found, and how a harvest read a source (read-in-full, read-in-part and
+# not-read are the values data/state/last-run.json gives each source, #40).
+# The Definitions page lists those under "Catalogue terminology", and the rest
+# under "Other record metadata".
 # ---------------------------------------------------------------------------
 terms:
   - name: published-at
@@ -411,14 +413,40 @@ terms:
 
   - name: origin
     label: Origin
+    group: catalogue
     definition: >-
       Who said a value: the system that stated it (DataCite, Crossref,
-      Zenodo, GitHub, OSTI, arXiv, the Wind Data Hub or IEA Wind), or "derived",
-      "AI-inferred" or "curator". It names when the catalogue read the value,
-      where to check it and where to correct it.
+      Zenodo, GitHub, OSTI, arXiv, the Wind Data Hub or IEA Wind), or
+      "inferred by rule", "inferred by AI" or "curator". It names when the
+      catalogue read the value, where to check it and where to correct it.
+
+  - name: source
+    label: Source
+    group: catalogue
+    definition: >-
+      Where a value on a record came from: the repository or DOI registry that
+      describes the work, a page, community or organisation that lists it, or
+      a curator. A record names the source of each value.
+
+  - name: stated
+    label: Stated
+    group: catalogue
+    definition: >-
+      Given by its source and shown as the source gives it: the repository
+      that holds the work, its DOI registry, or an IEA Wind listing of it.
+
+  - name: secondary-source
+    label: Secondary source
+    group: catalogue
+    definition: >-
+      A source that describes the work besides the one whose description the
+      record shows: OSTI's record of a journal article, for example. A value
+      only a secondary source gives fills a gap, and the record names that
+      source.
 
   - name: derived
-    label: Derived
+    label: Inferred by rule
+    group: catalogue
     definition: >-
       Worked out by one of the catalogue's own rules from what its sources
       state, rather than stated by any of them: a licence mapped onto the
@@ -427,7 +455,8 @@ terms:
       work's own title names, a citation between two records it holds.
 
   - name: ai-inferred
-    label: AI-inferred
+    label: Inferred by AI
+    group: catalogue
     definition: >-
       Read from a web page by a language model, because no system states the
       value in a form the catalogue can read. The note names the model and its
@@ -435,8 +464,16 @@ terms:
       pages on iea-wind.org are read this way, and no identifier is ever
       accepted from a model.
 
+  - name: low-certainty
+    label: Low certainty
+    group: catalogue
+    definition: >-
+      Inferred by AI with less than 50% confidence. Check it before relying on
+      it.
+
   - name: not-recorded
     label: Not recorded
+    group: catalogue
     definition: >-
       The catalogue kept no record of who stated the value. No record the
       catalogue publishes should show it; one that does is a fault to report.
@@ -471,6 +508,7 @@ terms:
 
   - name: curator
     label: Curator
+    group: catalogue
     definition: >-
       A person who looks after this catalogue. A curator can add to a record (a
       Task, a note, a link, or an access status where nothing states one) but
@@ -536,6 +574,7 @@ terms:
 
   - name: out-of-scope
     label: Out of scope
+    group: catalogue
     definition: >-
       A record that meets none of the three inclusion tests. It is not deleted —
       nothing here ever is — but it is not listed either. The decision is made
@@ -544,6 +583,7 @@ terms:
 
   - name: not-included
     label: Not included
+    group: catalogue
     definition: >-
       A record the harvest found and keeps, at its own URL, but does not list:
       out of scope under the inclusion rule, removed by a curator, or merged
@@ -552,6 +592,7 @@ terms:
 
   - name: discovery-route
     label: Route
+    group: catalogue
     definition: >-
       Where the harvest found a record: a Zenodo community, a GitHub
       organisation or topic, an iea-wind.org Task page, or a search the
@@ -562,6 +603,7 @@ terms:
 
   - name: generic-route
     label: Generic route
+    group: catalogue
     definition: >-
       A route anyone can put a work on, such as the GitHub topic wind-energy,
       or a lookup the catalogue makes itself. Being found there says nothing
@@ -571,6 +613,7 @@ terms:
 
   - name: retired-route
     label: Retired search
+    group: catalogue
     definition: >-
       A search the catalogue no longer runs, because it found works that are not
       IEA Wind's. The records it found keep it as their route, but it no longer
@@ -585,18 +628,21 @@ terms:
 
   - name: read-in-full
     label: Read in full
+    group: catalogue
     definition: >-
       The latest harvest read everything the catalogue asks this system for:
       every page of every listing it follows there.
 
   - name: read-in-part
     label: Read in part
+    group: catalogue
     definition: >-
       The latest harvest reached this system but could not read all of it. What
       it read is in the catalogue; the rest stays as it was.
 
   - name: not-read
     label: Not read
+    group: catalogue
     definition: >-
       The latest harvest could not read this system: it could not reach it, or
       was refused. The catalogue's records from it stay as they were when a

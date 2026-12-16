@@ -22,13 +22,32 @@ export type Integrity = 'stated' | 'secondary' | 'rule' | 'ai' | 'uncertain' | '
 export const LOW_CONFIDENCE = 0.5;
 
 /** The integrities in the order a key lists them, with the key's words. */
-export const INTEGRITY: { integrity: Integrity; words: string }[] = [
-  { integrity: 'stated', words: 'Stated by its source' },
-  { integrity: 'secondary', words: 'From a secondary source, or inferred by rule' },
-  { integrity: 'ai', words: 'Inferred by AI' },
-  { integrity: 'uncertain', words: 'Low certainty' },
-  { integrity: 'conflict', words: 'Sources disagree' },
+export const INTEGRITY: { integrity: Integrity; words: string; glyph: string }[] = [
+  { integrity: 'stated', words: 'Stated by its source', glyph: '■' },
+  { integrity: 'secondary', words: 'From a secondary source, or inferred by rule', glyph: '●' },
+  { integrity: 'ai', words: 'Inferred by AI', glyph: '◆' },
+  { integrity: 'uncertain', words: 'Low certainty', glyph: '▲' },
+  { integrity: 'conflict', words: 'Sources disagree', glyph: '✕' },
 ];
+
+/** A rule's value is marked as a secondary source's is: blue, a circle. */
+const keyOf = (integrity: Integrity): Integrity => (integrity === 'rule' ? 'secondary' : integrity);
+
+/** The mark a value's row carries: the key's line for its integrity. */
+export type Mark = (typeof INTEGRITY)[number];
+
+/**
+ * A row's mark, from the notes its value cites: "sources disagree" whenever
+ * one note says so, otherwise the best-supported of them. A value two notes
+ * support is as sound as the sounder note.
+ */
+export function markOf(refs: Ref[]): Mark | undefined {
+  if (!refs.length) return undefined;
+  const order: Integrity[] = ['conflict', 'stated', 'secondary', 'ai', 'uncertain'];
+  const integrities = new Set(refs.map((ref) => keyOf(ref.integrity)));
+  const best = order.find((integrity) => integrities.has(integrity));
+  return INTEGRITY.find((line) => line.integrity === best);
+}
 
 export interface Ref {
   n: number;
@@ -145,7 +164,7 @@ export function buildNotes(model: Model) {
   // A work in no Task is here for another reason, which its row gives.
   const grounds = tasks.length ? [] : model.grounds.map((ground) => ({ ...ground, refs: evidenceRefs('Included because', [ground]) }));
 
-  const used = new Set(notes.map((entry) => (entry.integrity === 'rule' ? 'secondary' : entry.integrity)));
+  const used = new Set(notes.map((entry) => keyOf(entry.integrity)));
   return {
     notes,
     title,

@@ -28,7 +28,7 @@ export interface Tip {
 
 /**
  * Every tooltip body below is the definition from `vocabulary.yaml` verbatim —
- * the same sentence the About page's Definitions section prints (ADR-0040).
+ * the same sentence the Definitions page prints (ADR-0040).
  * The wording used to live here in parallel with the page that explained it,
  * which is how a chip and its explanation drift apart.
  */
