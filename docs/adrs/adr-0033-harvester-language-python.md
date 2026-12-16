@@ -107,4 +107,4 @@ an ADR, not a commit.
 
 ## Source
 
-`pyproject.toml`; `.python-version`; `harvest/CONTRACT.md` §13; [[decision-history]] §2 turn 9.
+`pyproject.toml`; `.python-version`; `tests/test_repository_rules.py`; [[decision-history]] §2 turn 9.

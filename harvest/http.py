@@ -14,12 +14,21 @@ must be a good citizen about it:
 * **an API's own rate limit is kept** — a host named in ``sources.yaml ->
   hosts`` is paced across the whole run, whichever source is asking, and a
   429 from it is waited out rather than read as an answer (:class:`Pacer`);
-* **no host can take the run down with it** — each host has a time budget
-  per run (:data:`MAX_SECONDS_PER_HOST`). Once a slow or silent host has spent
-  it, further requests to it fail at once, and its source carries on as it
-  does after any failed fetch;
+* **a stage stops on time** — each stage of the harvest (ADR-0044) sets a
+  deadline, and a source's turn within it a nearer one (:meth:`Pacer.until`).
+  Past it no request is sent: it fails at once with :class:`DeadlinePassed`, a
+  transport error, so the source stops as it does after any failed fetch, and
+  what it did not reach waits for the next run;
 * **metadata and links only.** The catalogue never mirrors a file. If you find
   yourself writing bytes from a resource URL to disk, stop.
+
+Which call sites ask conditionally (checked 15 December 2026): DataCite's
+listing pages, whose weak ``ETag`` is sent only on an uncompressed page (asked
+with ``Accept-Encoding: identity``, sorted by DOI so the same request returns
+the same page), and GitHub's READMEs and one-item release lists, whose 304 an
+authenticated request is not charged for. Zenodo, Crossref, OSTI and
+iea-wind.org send no validator a 304 answers, and a DOI description is never
+conditional: a DOI is described from a full answer or not at all.
 """
 
 from __future__ import annotations
@@ -28,7 +37,8 @@ import json
 import logging
 import time
 import urllib.robotparser
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -43,12 +53,11 @@ __all__ = [
     "DEFAULT_TIMEOUT",
     "MAX_RESPONSE_BYTES",
     "MAX_RETRIES",
-    "MAX_SECONDS_PER_HOST",
     "MAX_WAIT_PER_HOST",
     "PACER",
     "FetchResult",
+    "DeadlinePassed",
     "FetchState",
-    "HostBudgetSpent",
     "HostPace",
     "PacedTransport",
     "Pacer",
@@ -74,8 +83,8 @@ MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 
 #: How many times one request is retried after a 429, and how long one run may
 #: spend waiting on refusals from any one host. The second bound is what keeps
-#: a host that refuses everything from stalling the harvest (the job has 30
-#: minutes): once it is spent, a 429 comes straight back to the caller, which
+#: a host that refuses everything from stalling its stage (ADR-0044): once it is
+#: spent, a 429 comes straight back to the caller, which
 #: is how every refusal was handled before pacing existed (x-27).
 MAX_RETRIES = 2
 MAX_WAIT_PER_HOST = 60.0
@@ -85,37 +94,13 @@ MAX_WAIT_PER_HOST = 60.0
 #: only "wait a short while and try your request again at a lower rate".
 FIRST_RETRY_WAIT = 2.0
 
-#: How long one run may wait on any one host, counted in request time: from
-#: sending a request to its answer, or to its timeout. The job had 30 minutes,
-#: and on 15 December 2026 Zenodo timed out on 28 requests at 30 s each, so one
-#: slow host used 24 of them and the job was cancelled before anything was
-#: materialised (x-28). A normal run spends under a minute on most hosts and
-#: two or three on the busiest, so five minutes is ample on a good day and
-#: bounds a bad one. Once it is spent, further requests to that host fail at
-#: once (:class:`HostBudgetSpent`). A host's entry in ``sources.yaml -> hosts``
-#: can set ``max_seconds_per_run`` to change it.
-MAX_SECONDS_PER_HOST = 300.0
-
-#: Seconds of wall-clock time the whole harvest may spend asking, from the
-#: moment the pacer is configured. The hosts' budgets together are 30 minutes
-#: of request time (GitHub 480 s, OSTI and arXiv 60 s each, the rest 300 s,
-#: ``sources.yaml -> hosts``), and the pacing and throttle sleeps are charged to
-#: none of them: on 15 December 2026 a cold read spent 233 s outside its
-#: request time, and 429 waits can add 60 s on each paced host. So a day on
-#: which several hosts are slow could still reach the job's limit, and the
-#: events would be put back (#48). Past this deadline every host counts as
-#: spent: each source stops cleanly and is read in part, and the run has the
-#: rest of the job's 50 minutes to materialise, pass the gate and commit (H8).
-#: A test holds it 8 minutes inside the workflow's timeout-minutes.
-MAX_SECONDS_PER_RUN = 40 * 60.0
-
-
-class HostBudgetSpent(httpx.TransportError):
-    """Raised in place of a request to a host whose time budget for the run is spent.
+class DeadlinePassed(httpx.TransportError):
+    """Raised in place of a request sent after the current deadline (ADR-0044).
 
     A transport error, so every caller treats it as the fetch failure it is:
-    :class:`HarvestClient` returns a failed result, DOI resolution reports the
-    registry unreachable, and the adapter degrades as it would for a timeout.
+    :class:`HarvestClient` returns a failed result and the adapter degrades as
+    it would for a timeout. Nothing the request would have read is written,
+    because a later stage records only what every stage before it completed.
     """
 
 
@@ -124,8 +109,8 @@ class HostPace:
     """The pace set for one host, and what the run saw from it."""
 
     min_interval: float
-    #: False for a host ``sources.yaml -> hosts`` doesn't name: it is timed
-    #: against its budget, but not paced, and a 429 from it goes straight back.
+    #: False for a host ``sources.yaml -> hosts`` doesn't name: it is not
+    #: paced, and a 429 from it goes straight back.
     paced: bool = True
     last_request: float | None = None
     requests: int = 0
@@ -137,17 +122,14 @@ class HostPace:
     #: host's answers. Crossref sends both on every response, so the run report
     #: shows which pool the harvest was in and the limit that pool had that day.
     advertised: dict[str, str] = field(default_factory=dict)
-    #: Seconds of request time this run may spend on the host, and has spent.
-    budget: float = MAX_SECONDS_PER_HOST
+    #: Seconds spent waiting on the host's answers: a measurement for the run
+    #: report, never a limit. The stage's deadline is the only limit.
     spent: float = 0.0
     #: Requests that failed in transit (a timeout, a refused connection), and
-    #: requests never sent because the budget was already spent.
+    #: requests never sent because the deadline had passed.
     failed: int = 0
     skipped: int = 0
-    #: Of ``skipped``, those not sent because the run's deadline had passed (H8).
-    after_deadline: int = 0
-    #: Requests answered 304 Not Modified (#29). Each is still a request, and
-    #: its time is charged to the budget like any other.
+    #: Requests answered 304 Not Modified (#29).
     not_modified: int = 0
 
     def as_dict(self) -> dict[str, Any]:
@@ -160,10 +142,8 @@ class HostPace:
             "gave_up": self.gave_up,
             "advertised_limits": dict(sorted(self.advertised.items())),
             "request_seconds": round(self.spent, 1),
-            "max_seconds_per_run": self.budget,
             "failed": self.failed,
             "skipped": self.skipped,
-            **({"skipped_after_run_deadline": self.after_deadline} if self.after_deadline else {}),
         }
 
 
@@ -189,62 +169,54 @@ class Pacer:
         self.clock = clock
         self.sleep = sleep
         self.hosts: dict[str, HostPace] = {}
-        #: The clock reading past which no host is asked (:data:`MAX_SECONDS_PER_RUN`);
-        #: ``None`` until :meth:`configure` starts the run.
+        #: The clock reading past which no request is sent, or ``None``: set for
+        #: a stage, or a source's turn within one, by :meth:`until`.
         self.deadline: float | None = None
-        self.run_seconds = MAX_SECONDS_PER_RUN
 
-    def configure(
-        self,
-        hosts: Mapping[str, Mapping[str, Any] | None] | None,
-        run_seconds: float = MAX_SECONDS_PER_RUN,
-    ) -> None:
-        """Pace the hosts ``sources.yaml -> hosts`` names, zero the counts, and start the run's clock."""
-        self.run_seconds = run_seconds
-        self.deadline = self.clock() + run_seconds
+    def configure(self, hosts: Mapping[str, Mapping[str, Any] | None] | None) -> None:
+        """Pace the hosts ``sources.yaml -> hosts`` names, and zero the counts."""
+        self.deadline = None
         self.hosts = {
             str(host).lower(): HostPace(
                 min_interval=float((options or {}).get("min_request_interval_seconds") or 0.0),
-                budget=float((options or {}).get("max_seconds_per_run") or MAX_SECONDS_PER_HOST),
             )
             for host, options in (hosts or {}).items()
         }
+
+    @contextmanager
+    def until(self, deadline: float | None) -> Iterator[None]:
+        """Send nothing past ``deadline`` (a :attr:`clock` reading) inside the block.
+
+        Nested deadlines take the nearer one, so a source's turn never runs past
+        the stage it is part of. ``None`` adds no deadline.
+        """
+        before = self.deadline
+        if deadline is not None:
+            self.deadline = deadline if before is None else min(before, deadline)
+        try:
+            yield
+        finally:
+            self.deadline = before
+
+    def past_deadline(self) -> bool:
+        """Has the current deadline passed? A caller with a queue stops there."""
+        return self.deadline is not None and self.clock() >= self.deadline
 
     def report(self) -> dict[str, dict[str, Any]]:
         """``data/state/last-run.json -> hosts``: every host the run asked or paces."""
         return {host: self.hosts[host].as_dict() for host in sorted(self.hosts)}
 
-    def spent(self, url: str) -> bool:
-        """Has the host of ``url`` had its time for this run? A caller with a queue stops there."""
-        if self._past_deadline():
-            return True
-        pace = self.hosts.get((urlsplit(url).hostname or "").lower())
-        return pace is not None and pace.spent >= pace.budget
-
-    def _past_deadline(self) -> bool:
-        return self.deadline is not None and self.clock() >= self.deadline
-
     def send(self, request: httpx.Request, transport: httpx.BaseTransport) -> httpx.Response:
         host = request.url.host.lower()
         pace = self.hosts.get(host)
         if pace is None:
-            # Not paced, but still on the clock: the budget is for every host.
             pace = self.hosts[host] = HostPace(min_interval=0.0, paced=False)
         attempt = 0
         while True:
-            if self._past_deadline():
+            if self.past_deadline():
                 pace.skipped += 1
-                pace.after_deadline += 1
-                raise HostBudgetSpent(
-                    f"the run has had its {self.run_seconds:.0f} s of asking; not asking "
-                    f"{host} again until the next run",
-                    request=request,
-                )
-            if pace.spent >= pace.budget:
-                pace.skipped += 1
-                raise HostBudgetSpent(
-                    f"{host} has had its {pace.budget:.0f} s for this run; not asking it again "
-                    "until the next run",
+                raise DeadlinePassed(
+                    f"the stage's deadline has passed; not asking {host} until the next run",
                     request=request,
                 )
             self._wait_turn(pace)
@@ -274,7 +246,7 @@ class Pacer:
     def _timed(
         self, pace: HostPace, request: httpx.Request, transport: httpx.BaseTransport
     ) -> httpx.Response:
-        """Send, and charge the time to the host's budget, whether it answered or not."""
+        """Send, and time the answer, whether it came or not."""
         started = self.clock()
         try:
             return transport.handle_request(request)
@@ -283,12 +255,6 @@ class Pacer:
             raise
         finally:
             pace.spent += self.clock() - started
-            if pace.spent >= pace.budget and not pace.skipped:
-                log.warning(
-                    "%s has taken %.0f s over %d requests this run, its budget; further "
-                    "requests to it fail until the next run",
-                    request.url.host, pace.spent, pace.requests,
-                )
 
     def _wait_turn(self, pace: HostPace) -> None:
         if pace.last_request is not None:
@@ -400,9 +366,12 @@ class FetchState:
     ``kept`` is what this run keeps for the next. A call site adds a URL with
     :meth:`keep` once it has dealt with everything the response yielded. A URL
     that nobody keeps is asked in full next time, which is always safe: it
-    costs a body, never a record. Whether ``kept`` is written at all is
-    :func:`harvest.adapters.base.run_adapter`'s decision, because only it
-    knows whether everything the source yielded was written.
+    costs a body, never a record. Whether ``kept`` is written at all is the
+    stages' decision, because only they know whether everything the source
+    yielded was written: the fetch stage keeps it only for a source that read
+    every route (``FetchOutcome.complete``), and the record stage only if the
+    infer stage deferred nothing of the source's, nothing failed, the CKAN
+    gate passed and the run was not a dry run.
 
     ``not_modified`` counts the records a call site served from a 304 instead
     of reading them again, for ``data/state/last-run.json``.
@@ -417,6 +386,7 @@ class FetchState:
 
         Call it only after everything the response yielded has been dealt with.
         A response with no validator is not kept: there is nothing to send.
+        Keep ``memo`` to what a 304 needs: the file is committed every week.
         """
         if not result.ok:
             return

@@ -92,7 +92,7 @@ than only a WARNING?
 run that meets a GitHub limit stops, keeps what it read and says how far it got
 in a `source_read_incomplete` notice, naming `$GITHUB_TOKEN` when it had none
 (fixture `gh-13`). The Actions token allows 1,000 requests an hour, not 5,000,
-and a full read costs about 800 (`harvest/CONTRACT.md` §1).
+and a full read costs about 800 (`sources.yaml`, the `api.github.com` comments).
 
 ### A2. Wind Data Hub has no unauthenticated machine-readable listing
 **What:** WDH contributed **0 records**. `/api/info` advertises an AWS API

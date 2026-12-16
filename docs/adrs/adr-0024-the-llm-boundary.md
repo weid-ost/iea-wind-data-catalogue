@@ -128,5 +128,5 @@ range; subsequent runs are pennies. See
 
 ## Source
 
-`harvest/CONTRACT.md` §10; `harvest/extract.py` docstring; [[decision-history]]
+`tests/test_llm_boundary.py`; `harvest/extract.py` docstring; [[decision-history]]
 §2 turn 3.

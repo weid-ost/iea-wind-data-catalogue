@@ -79,11 +79,13 @@ wdh        tier 2  enabled  harvest.adapters.wdh.WindDataHubAdapter
 zenodo     tier 1  enabled  harvest.adapters.zenodo.ZenodoAdapter
 ```
 
-Eight sources. Every one is read in full; the only cap is on what a run
-writes, `--max-changes`, and it is not a per-source setting
+Eight sources. The only cap is `max_records`, the changed observations one
+source may have pending (`sources.yaml -> pipeline`, `--max-records`), one
+value for every source; there is no per-source setting
 ([[run-a-harvest-locally]] §2). arXiv has no listing of its own: it only
-describes the arXiv DOIs the catalogue holds (#65), so on a clone with no
-events it asks nothing.
+describes, in the describe stage, the arXiv DOIs the catalogue holds or a
+fetched observation cites (#65), so on a clone with no events it asks
+nothing.
 
 Finally, confirm the gate runs:
 
@@ -108,7 +110,7 @@ make            # the help target — lists every command with its description
 | Command | Does |
 |---|---|
 | `make sync` | install the pinned environment (`uv sync --frozen --dev`) |
-| `make harvest` | harvest every enabled source (`MAX_CHANGES=N` overrides the cap on writes) and materialise |
+| `make harvest` | run the four harvest stages over every enabled source (`MAX_RECORDS=N` overrides the cap per source) and materialise |
 | `make materialize` | replay `data/events/` into `data/records/` |
 | `make validate` | the CKAN-compat gate alone |
 | `make test` | `uv run pytest` |
@@ -121,7 +123,8 @@ make            # the help target — lists every command with its description
 The underlying CLI, if you prefer it:
 
 ```sh
-uv run python -m harvest run [--source X] [--max-changes N] [--dry-run] [--no-materialize]
+uv run python -m harvest run [--source X] [--max-records N] [--dry-run] [--no-materialize]
+uv run python -m harvest fetch | describe | infer | record    # one stage at a time (run-a-harvest-locally §1)
 uv run python -m harvest materialize [--no-prune]
 uv run python -m harvest validate
 uv run python -m harvest extract [--limit N]

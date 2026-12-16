@@ -1,0 +1,32 @@
+{
+  "fixture_id": "x-63-killed-stage",
+  "fixture_kind": "pipeline",
+  "case": "INVENTED. A stage killed part way through a write, and a fetch step killed before it wrote its report (ADR-0044 §1).",
+  "scenario": {
+    "whole": "{\"whole\": true}\n",
+    "truncated": "{\"whole\": false, \"truncated\": ",
+    "stray_temporary_file": ".half.json.abc.tmp",
+    "cited_dois": [
+      "10.5194/wes-9-883-2024",
+      "10.5072/x-63.b"
+    ],
+    "last_read_before": {
+      "zenodo": "2026-12-09T04:17:00Z"
+    }
+  },
+  "expected": {
+    "file_after_kill": {
+      "whole": true
+    },
+    "stopped": "deadline",
+    "recorded_after_stopped_fetch": 1,
+    "without_fetch_report": {
+      "read": "not-read",
+      "unreachable_sources": [],
+      "stage_not_completed": [
+        "fetch",
+        "describe"
+      ]
+    }
+  }
+}

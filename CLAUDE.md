@@ -12,9 +12,9 @@ Branch names, issues, pull requests and other git conventions: `docs/git.md`. In
 
 ## Authoritative documents — read before proposing changes
 
-1. `docs/adrs/` — the twenty-four ADRs, 0020–0043. **Binding.** Don't relitigate one without saying you're doing so, in the commit message.
+1. `docs/adrs/` — the twenty-six ADRs, 0020–0045. **Binding.** Don't relitigate one without saying you're doing so, in the commit message.
 2. `docs/architecture.md` — the system end to end; `docs/record-format.md` — the shapes. Start from `docs/index.md`, the vault map.
-3. `harvest/CONTRACT.md` — the interface document the code is written against. Where it and the vault disagree about the code, CONTRACT and then the code win.
+3. **The executable contract** (ADR-0045) — there is no prose contract, and none may be written: a rule that matters is asserted where breaking it fails. The shapes are pydantic models (`harvest/models.py`, `harvest/schemas.py` for every event line, `harvest/record_schema.py` for a record's extras, `harvest/report_schema.py` for `last-run.json`) and `schema/ckan-scheming.json`; the behaviour is `tests/` (`test_adapter_conformance.py` for every adapter, `test_pipeline.py` for the stages, `test_event_log_shape.py`, `test_record_rules.py`, `test_run_report_shape.py`, `test_repository_rules.py`) and the workflows' gates. Where the vault and the code disagree, the code and its tests win; fix the vault in the same change.
 4. `design/design-system.md` + `design/design-tokens.json` — visual system (DTCG). `design/gen.py` regenerates the palette and re-verifies WCAG contrast; run it after any colour change.
 5. `data/fixtures/fixtures-catalogue.md` — the test/gallery fixture inventory. New behaviour ⇒ new fixture.
 6. `docs/motivation.md` — why the catalogue exists and what it deliberately is not. `docs/decision-history.md` — every requirement verbatim, what it settled, and what was proposed and rejected. `docs/ckan-promotion-path.md` — the superseded CKAN design, retained solely as the promotion path.

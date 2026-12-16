@@ -27,10 +27,61 @@ defaults:
   respect_robots: true
   min_request_interval_seconds: 0.2
 
+# The harvest's stages and their limits (ADR-0044). Each stage is one workflow
+# step (.github/workflows/catalogue.yml): `deadline_minutes` is when the stage
+# stops itself cleanly, keeping what it has written; `step_timeout_minutes` is
+# the step's hard limit, a backstop for a stage that hangs, and at least 3
+# minutes more. A stage stopped either way leaves only whole files, and the
+# stages after it carry on with them. The job's timeout spans every step, plus
+# setup, the commit and a margin; tests/test_pipeline.py holds these numbers
+# to each other, and to the workflow.
+pipeline:
+  # The most changed observations one source may have pending: fetched this
+  # run, or fetched by an earlier run and not yet recorded (awaiting a
+  # description, say). The fetch stage stops reading a source at this many; an
+  # unchanged observation never counts. `harvest fetch --max-records N` (the
+  # workflow's `max_records` input) changes it for one run.
+  max_records: 50
+  # How long a fetched observation, or a registry's answer, is carried from one
+  # run to the next (in the Actions cache) before it is fetched or asked again.
+  carry_over_days: 14
+  setup_minutes: 5
+  commit_minutes: 3
+  margin_minutes: 6
+  stages:
+    fetch:
+      deadline_minutes: 18
+      step_timeout_minutes: 21
+    describe:
+      deadline_minutes: 10
+      step_timeout_minutes: 13
+    infer:
+      deadline_minutes: 6
+      step_timeout_minutes: 9
+    record:
+      step_timeout_minutes: 8
+  # Each source's share of the fetch stage, against the others still to read
+  # (1 when not named). A source that finishes early leaves its time to the
+  # rest. GitHub's full read is about 850 requests, about 6 minutes from a
+  # laptop (#44, #67); iea-wind.org's crawl about 2.
+  fetch_weights:
+    github: 4
+    ieawind: 2
+  # Each authority's share of the describe stage (and the title search's).
+  # Crossref answers in about 1.1 s a DOI at its 1 a second (16 December 2026),
+  # and describes most of what the catalogue holds.
+  describe_weights:
+    title-search: 1
+    datacite: 2
+    crossref: 3
+    zenodo: 1
+    arxiv: 1
+
 # Per-host pacing, for an API whose rate limit applies to the harvester as a
 # whole, whichever source is asking (x-27). Every request to a host named here,
 # from any client, waits its turn, and a 429 from it is waited out and retried
-# (at most twice, and at most 60 s of waiting per host per run).
+# (at most twice, and at most 60 s of waiting per host per run). A request a
+# stage's deadline has passed is not sent at all (ADR-0044).
 # data/state/last-run.json -> hosts.<host> reports each run's requests,
 # refusals and give-ups, and the limit the host advertised: if `refused` is not
 # 0, lengthen the interval; if it stays 0 for a few runs, it may be shortened.
@@ -41,39 +92,26 @@ hosts:
   # access-and-authentication, checked 2026-12-15). Its answers say which pool
   # served each request and that pool's limit (x-api-pool, x-rate-limit-*), and
   # on 2026-12-15 they named its public pool too, at 1 request a second for
-  # lists and 5 for single DOIs. Three sources reach it: the crossref adapter,
-  # the DOI resolver and the iea-wind.org title search. At one request every
+  # lists and 5 for single DOIs. Two stages reach it: the crossref adapter's
+  # queries in the fetch stage, and the describe stage's DOI lookups and title
+  # searches. At one request every
   # 0.5 s it refused about 8% of them (each retried); one a second keeps every
   # limit it advertised. Unpaced, the title search was refused 72 times in 83
   # on 2026-12-14.
   api.crossref.org:
     min_request_interval_seconds: 1.0
   # GitHub is not paced (its limit is the token's hour, which the adapter
-  # watches), but a full read needs more than the default 300 s of request
-  # time. On 2026-12-15, with the five Task orgs and the renamed Task 66 org
-  # added (#31), the routes listed 425 repositories; a read from a laptop spent
-  # its 300 s on 742 requests (0.40 s each) and stopped after 374 of them.
-  # A full read is about 850 requests: about 250 s at the 0.29 s a request
-  # Actions measured (#44), 340 s from a laptop. Since #67 a full read with no
-  # fetch state is 941 requests (336 s from a laptop) and one with it 841, 812
-  # of them 304s (264 s): a 304 saves the rate limit, not time. 480 s leaves
-  # room for a slow day and still bounds a bad one to 8 of the job's 50
-  # minutes (x-28).
-  # Named here, a 429 from it is also waited out as above, as GitHub's
-  # Retry-After asks, before the adapter's clean stop (gh-13) sees it.
-  api.github.com:
-    max_seconds_per_run: 480
+  # watches). Named here, a 429 from it is waited out as above, as GitHub's
+  # Retry-After asks, before the adapter's clean stop (gh-13) sees it. A full
+  # read with no fetch state is 941 requests (336 s from a laptop) and one with
+  # it 841, 812 of them 304s (264 s): a 304 saves the rate limit, not time
+  # (#67); pipeline.fetch_weights gives it the time.
+  api.github.com: {}
   # arXiv's API terms ask for no more than one request every 3 seconds
   # (info.arxiv.org/help/api/tou.html). The arxiv adapter asks about up to 50
   # ids a request, so the catalogue's few arXiv DOIs take one or two (#65).
-  # A cold read on 2026-12-15 spent 0.5 s of request time here, and OSTI's
-  # metadata search (three pages) 1.4 s, so a minute each is ample and keeps
-  # the hosts' budgets together at 30 minutes of the job's 50 (x-28).
   export.arxiv.org:
     min_request_interval_seconds: 3.0
-    max_seconds_per_run: 60
-  www.osti.gov:
-    max_seconds_per_run: 60
 
 sources:
 
@@ -360,7 +398,8 @@ sources:
     # repository, against 60 unauthenticated. A full read of every route costs
     # a few dozen when the fetch state holds, since READMEs and release lists
     # are asked conditionally (#67), and about 935 when it does not
-    # (harvest/CONTRACT.md §1, "Reading GitHub within its limits").
+    # (measured 15 December 2026: 941 requests with no fetch state, 841 with
+    # it; fixtures gh-12, gh-13, gh-15).
     token_env: "GITHUB_TOKEN"
     # Requests the harvest leaves unspent from that hour: the deploy job that
     # follows it spends from the same allowance. At the reserve the read stops

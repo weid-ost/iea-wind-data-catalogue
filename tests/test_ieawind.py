@@ -22,6 +22,7 @@ from pathlib import Path
 
 import pytest
 
+from conftest import assembled
 from harvest import config
 from harvest.adapters.base import SourceConfig, SourceUnreachable, payload_hash, run_adapter
 from harvest.adapters.base import stamp
@@ -148,6 +149,33 @@ class Resolver:
         self.closed = True
 
 
+def read_page(adapter: IeaWindAdapter, url: str, task, trusted: bool) -> dict | None:  # noqa: ANN001
+    """One page as the fetch stage reads it and the infer stage classifies it (ADR-0044).
+
+    The fetch stage classifies by pattern only and sweeps a page the patterns
+    leave to the model; the infer stage asks the model, and a page it rules
+    out contributes no DOI to any record (so ``dois`` is emptied here).
+    """
+    from harvest.adapters.ieawind import _classification
+
+    page = adapter._read(url, task, trusted=trusted)
+    if page is None:
+        return None
+    classification = _classification(page["classification"])
+    if classification is None:
+        classification = adapter._classify_with_model(url, page["content"])
+        if not classification.record_bearing:  # as assemble() notes it
+            adapter._note("page_not_record_bearing", url,
+                          f"classified {classification.kind} via {classification.method}"
+                          f" ({classification.reason})", iea_task=task,
+                          confidence=classification.confidence)
+    page["classification"] = classification
+    page["record_bearing"] = classification.record_bearing
+    if not classification.record_bearing:
+        page["dois"] = []
+    return page
+
+
 def adapter_for(pages, resolver=None, **options) -> IeaWindAdapter:
     task_pages = options.pop("task_pages", [])
     source_config = SourceConfig.from_mapping(
@@ -192,14 +220,23 @@ class TestEveryPageFixture:
             return
 
         assert page is not None
-        assert page["dois"] == fixture["expected_dois"], (
-            "expected_dois is what the ADAPTER sweeps, which is empty for a page "
-            "it declined to classify as record-bearing"
-        )
-        assert page["record_bearing"] is fixture.get("expected_record_bearing", True)
+        # The fetch stage classifies by pattern; a page only the model can
+        # classify is left to the infer stage, which asks it (ADR-0044).
+        from harvest.adapters.ieawind import _classification
+
+        classification = (_classification(page["classification"])
+                          or adapter._classify_with_model(url, page["content"]))
+        assert classification.record_bearing is fixture.get("expected_record_bearing", True)
+        if classification.record_bearing:
+            assert page["dois"] == fixture["expected_dois"]
+        else:
+            assert page["candidate"] is (page["classification"] is None), (
+                "a page the patterns rule out is never swept; one left to the model is, "
+                "and the model's verdict keeps its DOIs out of every record"
+            )
         expected_classification = fixture["expected_classification"]
-        assert page["classification"].kind == expected_classification["kind"]
-        assert page["classification"].method == expected_classification["method"]
+        assert classification.kind == expected_classification["kind"]
+        assert classification.method == expected_classification["method"]
         if "expected_iea_task" in fixture:
             assert page["iea_task"] == fixture["expected_iea_task"]
         if fixture.get("expected_notices") == []:
@@ -240,7 +277,7 @@ class TestEveryConfiguredPageIsRead:
         assert len(self.fixture["expected_dois"]) > 50, "more than the old cap on reads"
         adapter, server, dois = self.adapter()
 
-        observations = list(adapter.harvest())
+        observations = assembled(adapter)
 
         assert self.fixture["last_task_page"]["url"] in server.requested
         assert [o.source_id for o in observations] == dois
@@ -248,13 +285,14 @@ class TestEveryConfiguredPageIsRead:
     def test_the_cap_defers_writes_and_the_next_run_catches_up(
         self, events_dir: Path
     ) -> None:
-        """x-26 end to end: fifty written, eleven deferred, then the eleven."""
-        first = run_adapter(self.adapter()[0], max_changes=50, events_dir=events_dir)
-        second = run_adapter(self.adapter()[0], max_changes=50, events_dir=events_dir)
+        """End to end: the crawl is read whole, its records capped where they
+        are assembled (ADR-0044): fifty written, eleven deferred, then the eleven."""
+        first = run_adapter(self.adapter()[0], max_records=50, events_dir=events_dir)
+        second = run_adapter(self.adapter()[0], max_records=50, events_dir=events_dir)
 
-        assert (first.seen, first.changed, first.deferred) == (61, 50, 11)
+        assert (first.seen, first.changed, first.deferred) == (1, 50, 11)
         assert (second.seen, second.skipped_unchanged, second.changed, second.deferred) == (
-            61, 50, 11, 0
+            1, 50, 11, 0
         )
         assert len(list(events_dir.glob("*.jsonl"))) == 61
 
@@ -292,7 +330,7 @@ class TestALinkedDocumentIsNeverParsed:
             follow_publication_links=True,
         )
 
-        observations = list(adapter.harvest())
+        observations = assembled(adapter)
 
         assert document["url"] not in server.requested, "a document link is never followed"
         assert nxt["url"] in server.requested, "the crawl reached the page after Task 49"
@@ -443,7 +481,7 @@ class TestTheDoiSweep:
             task_pages=[{"iea_task": fixture["iea_task"], "url": url}],
         )
 
-        observations = list(adapter.harvest())
+        observations = assembled(adapter)
 
         assert [o.source_id for o in observations] == [good]
         assert [drop["doi"] for drop in adapter.drop_log.as_notices()] == [bad]
@@ -458,7 +496,7 @@ class TestTheDoiSweep:
             Resolver(),  # nothing resolves at all
             task_pages=[{"iea_task": fixture["iea_task"], "url": url}],
         )
-        assert list(adapter.harvest()) == []
+        assert assembled(adapter) == []
         assert len(adapter.drop_log) == 2, "both DOIs dropped, both logged"
 
 
@@ -510,7 +548,7 @@ class TestIea06MultiTask:
             ],
         )
 
-        observations = list(adapter.harvest())
+        observations = assembled(adapter)
 
         assert len(observations) == 1, "one DOI on two pages is ONE record"
         assert observations[0].payload["iea_task"] == ["task-43", "task-49"]
@@ -546,7 +584,7 @@ class TestIea19ConceptAndVersion:
             task_pages=[{"iea_task": "task-43", "url": self.T43},
                         {"iea_task": "task-49", "url": self.T49}],
         )
-        return list(adapter.harvest())
+        return assembled(adapter)
 
     def test_two_dois_for_one_work_are_one_observation(self) -> None:
         (raw,) = self.harvest()
@@ -613,7 +651,7 @@ class TestAnotherRepositorysVersionPair:
             task_pages=[{"iea_task": "task-43", "url": self.T43},
                         {"iea_task": "task-49", "url": self.T49}],
         )
-        return list(adapter.harvest())
+        return assembled(adapter)
 
     def test_the_dataset_and_its_version_are_one_record_on_the_dataset(self) -> None:
         (raw,) = self.harvest()
@@ -653,7 +691,7 @@ class TestIea07TitleSearch:
             task_pages=[{"iea_task": self.fixture["iea_task"], "url": url}],
         )
 
-        observations = list(adapter.harvest())
+        observations = assembled(adapter)
 
         assert [o.source_id for o in observations] == [accepted_doi]
         assert observations[0].payload["identifier_source"] == "crossref-title-search"
@@ -674,7 +712,7 @@ class TestIea07TitleSearch:
             task_pages=[{"iea_task": self.fixture["iea_task"], "url": url}],
         )
 
-        assert list(adapter.harvest()) == []
+        assert assembled(adapter) == []
         assert {n["type"] for n in adapter.notices} == {"unresolved_citation"}
 
     def test_a_search_result_is_still_put_through_resolve_or_drop(self) -> None:
@@ -686,7 +724,7 @@ class TestIea07TitleSearch:
             resolver,
             task_pages=[{"iea_task": self.fixture["iea_task"], "url": url}],
         )
-        assert list(adapter.harvest()) == []
+        assert assembled(adapter) == []
         assert [drop["doi"] for drop in adapter.drop_log.as_notices()] == [doi]
 
     def test_x27_a_refused_search_is_reported_as_a_refusal_not_a_json_error(self) -> None:
@@ -698,7 +736,7 @@ class TestIea07TitleSearch:
             task_pages=[{"iea_task": self.fixture["iea_task"], "url": url}],
         )
 
-        assert list(adapter.harvest()) == []
+        assert assembled(adapter) == []
         failures = [n for n in adapter.notices if n["type"] == "title_search_failed"]
         assert [n["title"] for n in failures] == self.fixture["expected_titles_without_doi"]
         assert {n["detail"] for n in failures} == {
@@ -778,7 +816,7 @@ class TestIea09NotARecord:
             Resolver(crossref={d: {"message": {"DOI": d}} for d in fixture["dois_present_on_page"]}),
             task_pages=[{"iea_task": fixture["iea_task"], "url": url}],
         )
-        assert list(adapter.harvest()) == [], (
+        assert assembled(adapter) == [], (
             "a news post never becomes a record, however many DOIs it quotes"
         )
         assert [n["type"] for n in adapter.notices] == ["page_not_record_bearing"]
@@ -796,7 +834,7 @@ class TestIea09NotARecord:
             PageServer({url: html(fixture)}),
             Resolver(datacite={d: {"data": {}} for d in fixture["dois_present_on_page"]}),
         )
-        page = adapter._read(url, fixture["iea_task"], trusted=False)
+        page = read_page(adapter, url, fixture["iea_task"], trusted=False)
 
         assert page["classification"].kind == fixture["expected_classification"]["kind"] == "event"
         assert page["classification"].method == "llm"
@@ -827,7 +865,7 @@ class TestIea09NotARecord:
             Resolver(datacite={d: {"data": {}} for d in fixture["dois_present_on_page"]}),
         )
 
-        page = adapter._read(url, fixture["iea_task"], trusted=False)
+        page = read_page(adapter, url, fixture["iea_task"], trusted=False)
 
         assert page["record_bearing"] is False, "unclassified means NO records"
         assert page["dois"] == []
@@ -869,7 +907,7 @@ class TestIea17TheCacheIsCounted:
         )
 
     def test_a_page_the_cache_answers_is_a_hit(self, fresh_stats) -> None:  # noqa: ANN001
-        page = self.adapter()._read(self.fixture["page_url"], self.fixture["iea_task"], trusted=False)
+        page = read_page(self.adapter(), self.fixture["page_url"], self.fixture["iea_task"], trusted=False)
 
         assert page["classification"].method == "llm", "answered by the committed entry"
         assert (fresh_stats.hits, fresh_stats.misses, fresh_stats.calls) == (1, 0, 0)
@@ -879,7 +917,7 @@ class TestIea17TheCacheIsCounted:
     ) -> None:
         monkeypatch.setenv("HARVEST_ROOT", str(repo))  # an empty cache, and no model
 
-        self.adapter()._read(self.fixture["page_url"], self.fixture["iea_task"], trusted=False)
+        read_page(self.adapter(), self.fixture["page_url"], self.fixture["iea_task"], trusted=False)
 
         assert (fresh_stats.hits, fresh_stats.misses) == (0, 1)
 
@@ -889,7 +927,7 @@ class TestIea17TheCacheIsCounted:
         url = fixture["page_url"]
         adapter = adapter_for(PageServer({url: html(fixture)}))
 
-        page = adapter._read(url, "task-43", trusted=True)
+        page = read_page(adapter, url, "task-43", trusted=True)
 
         assert page["classification"].method != "llm", "classified without the model"
         assert (fresh_stats.hits, fresh_stats.misses) == (0, 0)
@@ -932,7 +970,7 @@ class TestAPinnedExtraction:
         self._pin(repo, url, main_text(served) + "\nA paragraph added later.")
 
         adapter = adapter_for(PageServer({url: served}), Resolver())
-        page = adapter._read(url, fixture["iea_task"], trusted=False)
+        page = read_page(adapter, url, fixture["iea_task"], trusted=False)
 
         assert page["classification"].kind == "publication-list", "the pin held"
         assert page["classification"].method == "llm"
@@ -951,7 +989,7 @@ class TestAPinnedExtraction:
         self._pin(repo, url, main_text(served))
 
         adapter = adapter_for(PageServer({url: served}), Resolver())
-        adapter._read(url, fixture["iea_task"], trusted=False)
+        read_page(adapter, url, fixture["iea_task"], trusted=False)
 
         assert [n for n in adapter.notices if n["type"] == "pin_notice"] == []
 
@@ -993,7 +1031,7 @@ class TestACorruptCacheEntryIsAMiss:
         self._bad_entry(repo, main_text(served), {"page_kind": "not-a-kind"})
 
         adapter = adapter_for(PageServer({url: served}), Resolver())
-        page = adapter._read(url, fixture["iea_task"], trusted=False)
+        page = read_page(adapter, url, fixture["iea_task"], trusted=False)
 
         assert page["record_bearing"] is False
 
@@ -1007,7 +1045,7 @@ class TestACorruptCacheEntryIsAMiss:
         self._bad_entry(repo, main_text(served), {"page_kind": "not-a-kind"})
 
         adapter = adapter_for(PageServer({url: served}), Resolver())
-        adapter._read(url, fixture["iea_task"], trusted=False)
+        read_page(adapter, url, fixture["iea_task"], trusted=False)
 
         kinds = {notice["type"] for notice in adapter.notices}
         assert "cache_entry_invalid" in kinds, "the bad entry must be reported, not hidden"
@@ -1027,8 +1065,8 @@ class TestACorruptCacheEntryIsAMiss:
                         healthy["page_url"]: html(healthy)}),
             Resolver(),
         )
-        adapter._read(broken["page_url"], broken["iea_task"], trusted=False)
-        page = adapter._read(healthy["page_url"], healthy["iea_task"], trusted=False)
+        read_page(adapter, broken["page_url"], broken["iea_task"], trusted=False)
+        page = read_page(adapter, healthy["page_url"], healthy["iea_task"], trusted=False)
 
         assert page["record_bearing"] is True
         assert page["dois"], "the healthy page still yields its DOIs"
@@ -1081,7 +1119,7 @@ class TestIea11PdfOnly:
             PageServer({url: html(fixture)}),
             task_pages=[{"iea_task": fixture["iea_task"], "url": url}],
         )
-        assert list(adapter.harvest()) == []
+        assert assembled(adapter) == []
         gaps = [n for n in adapter.notices if n["type"] == "coverage_gap_pdf_only"]
         assert len(gaps) == 1
         assert sorted(gaps[0]["pdfs"]) == sorted(fixture["expected_gap_pdfs"])
@@ -1106,7 +1144,7 @@ class TestIea12DeadPage:
                 {"iea_task": live["iea_task"], "url": live_url},
             ],
         )
-        observations = list(adapter.harvest())
+        observations = assembled(adapter)
         assert [o.source_id for o in observations] == [good]
         assert [n["type"] for n in adapter.notices][0] == "page_unreachable"
 
@@ -1124,7 +1162,7 @@ class TestIea12DeadPage:
                 {"iea_task": live["iea_task"], "url": live_url},
             ],
         )
-        list(adapter.harvest())
+        assembled(adapter)
         assert adapter.unread == [f"{dead_url}: HTTP 404"]
 
     def test_a_dead_followed_link_is_link_rot_not_a_page_unread(self) -> None:
@@ -1144,7 +1182,7 @@ class TestIea12DeadPage:
             ],
         )
         with pytest.raises(SourceUnreachable) as caught:
-            list(adapter.harvest())
+            assembled(adapter)
         assert "none of the 2 configured" in str(caught.value)
 
     def test_existing_records_are_untouched_by_a_dead_page(
@@ -1158,7 +1196,7 @@ class TestIea12DeadPage:
             PageServer({}),
             task_pages=[{"iea_task": "task-65", "url": self.fixture["page_url"]}],
         )
-        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
 
         assert result.reachable is False and result.changed == 0
         assert list(events_dir.glob("*.jsonl")) == []
@@ -1167,7 +1205,7 @@ class TestIea12DeadPage:
     def test_no_task_pages_configured_is_also_unreachable(self) -> None:
         adapter = adapter_for(PageServer({}), task_pages=[])
         with pytest.raises(SourceUnreachable):
-            list(adapter.harvest())
+            assembled(adapter)
 
 
 # ---------------------------------------------------------------------------
@@ -1194,7 +1232,7 @@ class TestIea18TheTaskTableIsReconciled:
 
     def test_the_adapter_keeps_the_table_it_swept(self) -> None:
         adapter = self.adapter()
-        list(adapter.harvest())
+        assembled(adapter)
         assert adapter.tables == [{
             "url": self.fixture["page_url"],
             "iea_task": self.fixture["expected_iea_task"],
@@ -1207,17 +1245,31 @@ class TestIea18TheTaskTableIsReconciled:
             pages={prose["page_url"]: html(prose)},
             more=[{"iea_task": prose["iea_task"], "url": prose["page_url"]}],
         )
-        list(adapter.harvest())
+        assembled(adapter)
         assert [table["url"] for table in adapter.tables] == [self.fixture["page_url"]]
 
     def test_the_run_report_lists_the_tables_coverage(self, repo: Path, monkeypatch) -> None:
-        """End to end: the run reads the table, writes what it may, and says what it holds."""
-        from harvest.cli import main
+        """End to end: the run reads the table, writes what it may, and says what it holds.
+
+        Through the stages (ADR-0044), with the registries asked directly in
+        place of the describe stage's files."""
+        from harvest import config
+        from harvest.pipeline import Deadline, WorkDir
+        from harvest.registry import LiveRegistry
         from harvest.runreport import read_run_report
+        from harvest.stages import fetch_source, infer_source, record_stage
 
-        monkeypatch.setattr("harvest.cli.get_adapter", lambda name: lambda config: self.adapter())
-
-        assert main(["--root", str(repo), "run", "--source", "ieawind", "--max-changes", "1"]) == 0
+        monkeypatch.setenv("HARVEST_ROOT", str(repo))
+        events = config.events_dir(repo)
+        work = WorkDir.default(repo)
+        adapter = self.adapter()
+        fetch_source(adapter, work, Deadline(None), 1, events)
+        inferred = infer_source(adapter, work, LiveRegistry(adapter.registry_client()), events,
+                                set(), max_records=1)
+        work.write_report("infer", {"sources": {"ieawind": inferred.as_dict()},
+                                    "notices": inferred.notices, "tables": inferred.tables,
+                                    "dropped_dois": inferred.dropped_dois})
+        assert record_stage(work, root=repo).ok
 
         report = read_run_report(root=repo)
         [table] = report["task_tables"]
@@ -1260,7 +1312,7 @@ class TestTheContract:
             Resolver(datacite={doi: {"data": {"attributes": {}}} for doi in dois}),
             task_pages=[{"iea_task": "task-43", "url": url}],
         )
-        assert [o.source_id for o in adapter.harvest()] == dois
+        assert [o.source_id for o in assembled(adapter)] == dois
 
     def test_map_is_pure(self) -> None:
         """No network, no clock, no filesystem: the same input, twice, identically."""
@@ -1289,7 +1341,7 @@ class TestTheContract:
                 Resolver(crossref={good: {"message": {"DOI": good, "title": ["ok"]}}}),
                 task_pages=[{"iea_task": fixture["iea_task"], "url": url}],
             )
-            return run_adapter(adapter, max_changes=5, events_dir=events_dir)
+            return run_adapter(adapter, max_records=5, events_dir=events_dir)
 
         first = once()
         assert first.changed == 1 and first.skipped_unchanged == 0
@@ -1325,7 +1377,7 @@ class TestTheTableRow:
         resolver = Resolver(crossref={self.DOI: {"message": {"DOI": self.DOI, "title": [registered]}}})
         adapter = adapter_for(PageServer({self.URL: page}), resolver,
                               task_pages=[{"iea_task": "task-43", "url": self.URL}])
-        (raw,) = list(adapter.harvest())
+        (raw,) = assembled(adapter)
         return raw
 
     def test_the_row_beside_the_doi_gives_the_title_and_year(self) -> None:

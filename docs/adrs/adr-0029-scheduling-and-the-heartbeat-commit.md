@@ -5,13 +5,21 @@ title: Scheduling — weekly cron, workflow_dispatch, and a heartbeat commit eve
 status: accepted
 date: 2026-08-31
 deciders: [project author (OST)]
-related: [adr-0022-hosting-and-automation, adr-0026-change-detection-by-source-key, re-enable-a-dormant-cron, architecture]
+related: [adr-0044-the-harvest-is-a-staged-pipeline, adr-0022-hosting-and-automation, adr-0026-change-detection-by-source-key, re-enable-a-dormant-cron, architecture]
 tags: [scheduling, operations, dormancy]
 ---
 
 # ADR-0029 — Scheduling, and the 60-day dormancy trap
 
 ## Status
+
+> **Amended 2026-12-16 (#80, [[adr-0044-the-harvest-is-a-staged-pipeline]]):
+> four steps, and only a recorded run commits catalogue data.** The single
+> Harvest step is now Fetch, Describe, Infer and Record, each with its own
+> timeout inside the job's 65 minutes. The heartbeat is written by the Record
+> step, or by the commit step's fallback when it did not run, and is committed
+> every run, as measure 1 requires. `data/events/` and `data/records/` are
+> committed only when the Record step succeeded; otherwise they are put back.
 
 > **Amended 2026-12-15 (#40): the reader's browser counts the 45 days.** Measure
 > 3 counted them when the site was built, and the site is built in the harvest's

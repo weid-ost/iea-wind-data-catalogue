@@ -9,10 +9,10 @@
 .PHONY: help sync harvest materialize validate annotations dedupe linkcheck test extract \
         build-tokens site gates clean
 
-# Most new or changed records one source may write in `make harvest`; every
-# source is read in full regardless. Blank = the harvester's default.
-#   make harvest MAX_CHANGES=500
-MAX_CHANGES ?=
+# Most changed records one source may have pending in `make harvest`
+# (sources.yaml -> pipeline.max_records, ADR-0044). Blank = that default.
+#   make harvest MAX_RECORDS=500
+MAX_RECORDS ?=
 
 UV ?= uv
 NPM ?= npm
@@ -24,8 +24,8 @@ help:  ## show this help
 sync:  ## install the pinned Python environment (uv sync --frozen)
 	$(UV) sync --frozen --dev
 
-harvest:  ## harvest every enabled source (MAX_CHANGES=N overrides the cap on writes) and materialize
-	$(UV) run python -m harvest run $(if $(MAX_CHANGES),--max-changes $(MAX_CHANGES))
+harvest:  ## run the four harvest stages over every enabled source (MAX_RECORDS=N overrides the cap per source) and materialize
+	$(UV) run python -m harvest run $(if $(MAX_RECORDS),--max-records $(MAX_RECORDS))
 
 materialize:  ## replay data/events/ into data/records/ (derived; safe to delete and rebuild)
 	$(UV) run python -m harvest materialize

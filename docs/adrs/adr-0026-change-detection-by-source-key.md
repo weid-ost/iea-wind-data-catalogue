@@ -6,13 +6,23 @@ status: accepted
 date: 2026-08-31
 deciders: [project author (OST)]
 supersedes: ["ADR-0026 (rev 1, turn 11: value-comparison event stream)"]
-related: [adr-0037-events-are-the-source-of-truth, adr-0038-source-metadata-is-never-updated-only-annotated, adr-0025-the-extraction-cache-is-committed, add-a-source-adapter, adr-0042-the-concept-doi-is-the-record, adr-0041-a-mapping-improvement-must-reach-the-existing-corpus, adr-0043-what-belongs-in-the-catalogue]
+related: [adr-0044-the-harvest-is-a-staged-pipeline, adr-0037-events-are-the-source-of-truth, adr-0038-source-metadata-is-never-updated-only-annotated, adr-0025-the-extraction-cache-is-committed, add-a-source-adapter, adr-0042-the-concept-doi-is-the-record, adr-0041-a-mapping-improvement-must-reach-the-existing-corpus, adr-0043-what-belongs-in-the-catalogue]
 tags: [harvest, reconciliation, events]
 ---
 
 # ADR-0026 — Change detection: a per-adapter record-level source key
 
 ## Status
+
+> **Amended 2026-12-16 (#80, [[adr-0044-the-harvest-is-a-staged-pipeline]]):
+> the source key is compared twice, and the cap counts what is pending.** The
+> harvest is now four stages. The fetch stage skips an observation whose key the
+> log already holds for its `(source_system, source_id)`, and the record stage
+> writes only what changed, by the same rule (with #28's new-route rule). The
+> cap is `max_records`, the changed observations pending per source from fetch
+> until recorded, and it stops the fetch, not the write; unchanged observations
+> never count. `run_adapter` stays, for one source in memory, as the stages'
+> composition.
 
 > **Amended 2026-12-15 (#28): a new discovery route is also a change.** The
 > source key says whether the source's metadata changed. It cannot say that a
@@ -170,5 +180,5 @@ done at record granularity where it is cheap. The two models from turns 11 and
 
 ## Source
 
-`harvest/CONTRACT.md` §3; `harvest/adapters/base.py`; `harvest/events.py`
+`tests/test_source_keys.py`; `harvest/adapters/base.py`; `harvest/events.py`
 `has_changed`; [[decision-history]] §2 turns 11–12.

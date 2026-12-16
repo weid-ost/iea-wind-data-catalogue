@@ -135,5 +135,5 @@ examples. Terminology note: the originally proposed `corrections/` directory was
 ## Source
 
 `harvest/models.py` docstring; `harvest/events.py::resolve`;
-`harvest/CONTRACT.md` §5; fixtures `x-02`, `x-03`, `x-04`, `x-09`, `x-10`;
+`tests/test_namespaces.py`; fixtures `x-02`, `x-03`, `x-04`, `x-09`, `x-10`;
 [[decision-history]] §2 turn 12.

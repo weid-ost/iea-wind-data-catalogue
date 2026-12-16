@@ -1,0 +1,34 @@
+{
+  "fixture_id": "x-62-describe-cut-short",
+  "fixture_kind": "pipeline",
+  "case": "INVENTED scenario around one real DOI. A source that only cites a work (describes_work = False, as iea-wind.org) cites a DOI no authority has described, and the describe stage's turn for it never comes: the 16 December 2026 run (97f62e7, #78) in miniature.",
+  "note": "INVENTED. The cited DOI is Wind Energy Science's real 'Knowledge engineering for wind energy' (Crossref); the DOI that is registered nowhere is on the reserved 10.5072 prefix. Crossref's description is written to the log as a stand-in for the describe stage having answered.",
+  "scenario": {
+    "cited_doi": "10.5194/wes-9-883-2024",
+    "described_title": "Knowledge engineering for wind energy",
+    "first_key": "k1",
+    "moved_key": "k2",
+    "registered_nowhere": "10.5072/x-62.gone"
+  },
+  "expected": {
+    "undescribed": {
+      "changed": 0,
+      "deferral_reason": "awaiting description",
+      "pending": 1
+    },
+    "described": {
+      "changed": 1,
+      "systems": [
+        "crossref",
+        "citing"
+      ]
+    },
+    "page_moves": {
+      "changed": 1,
+      "title_kept": "Knowledge engineering for wind energy"
+    },
+    "dropped": [
+      "10.5072/x-62.gone"
+    ]
+  }
+}

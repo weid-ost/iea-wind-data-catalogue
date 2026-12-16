@@ -100,5 +100,5 @@ Policy:
 
 ## Source
 
-`pyproject.toml`; `.python-version`; `Makefile`; `harvest/CONTRACT.md` §13;
+`pyproject.toml`; `.python-version`; `Makefile`; `tests/test_repository_rules.py`;
 [[decision-history]] §2 turns 8–10.

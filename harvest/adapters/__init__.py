@@ -1,6 +1,7 @@
 """Source adapters. One module per source, one class per module.
 
-Read ``harvest/CONTRACT.md`` before adding one. The short version:
+What every adapter must do is asserted by ``tests/test_adapter_conformance.py``;
+:mod:`harvest.adapters.base` documents the hooks. The short version:
 
     from harvest.adapters.base import Adapter, register
 

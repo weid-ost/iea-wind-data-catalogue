@@ -41,7 +41,7 @@ export interface LastRun {
   started_at?: string;
   finished_at?: string;
   harvest_version?: string;
-  max_changes?: number;
+  max_records?: number;
   events_appended?: number;
   pending_extraction?: number;
   unreachable_sources?: string[];
@@ -189,7 +189,7 @@ export function freshness(lastRun = readLastRun(), now?: Date): Freshness {
  *
  * Link rot is the failure mode a catalogue exists to fight, so the result is
  * rendered on the record it belongs to rather than left in a state file nobody
- * opens (product-e2e-05, harvest/CONTRACT.md §9). Absent or unreadable means
+ * opens (product-e2e-05, harvest/report_schema.py LinkCheck). Absent or unreadable means
  * "not checked", never "fine".
  */
 export interface DeadLink {

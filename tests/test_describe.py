@@ -1,9 +1,10 @@
-"""The describe step: every DOI the catalogue holds, described by its authority (#53).
+"""The describe stage: every DOI cited or held, described by its authority (#53, ADR-0044).
 
 Fixtures: x-37 (an iea-wind.org DOI described by Crossref reads Journal article;
 a Zenodo deposit on a Task page shows Zenodo's title and the page's Task),
 zen-13 (Zenodo describes a DOI another source found), gh-02 (a README badge
-DOI is held through the repository's citation).
+DOI is held through the repository's citation), x-62 (a describe stage cut
+short leaves what it did not reach not reached, never "not found").
 """
 
 from __future__ import annotations
@@ -16,14 +17,16 @@ from typing import Any
 import pytest
 
 from harvest import config
-from harvest import http as harvest_http
-from harvest.adapters.base import SourceConfig, run_adapter
+from harvest.adapters.base import SourceConfig
 from harvest.adapters.crossref import CrossrefAdapter
 from harvest.adapters.datacite import DataCiteAdapter
 from harvest.adapters.zenodo import ZenodoAdapter
-from harvest.describe import DESCRIBE_ROUTE, due, held_dois, targets
+from harvest.describe import DESCRIBE_ROUTE, TURNS, describe_stage, due, held_dois
 from harvest.events import record_scrape
 from harvest.http import FetchResult
+from harvest.models import RawObservation
+from harvest.pipeline import Settings, WorkDir
+from harvest.registry import DESCRIBED, FAILED, NOT_FOUND, FileRegistry
 
 FIXTURES = config.fixtures_dir()
 WEEKS = [date(2026, 12, 14) + timedelta(weeks=n) for n in range(4)]
@@ -199,119 +202,116 @@ class TestWhen:
         for doi in (ARTICLE, DEPOSIT, "10.1234/a", "10.1234/b"):
             assert sum(due(doi, 4, day) for day in WEEKS) == 1
 
-    def test_the_missing_come_first_then_the_due_and_never_what_was_read(
-        self, tmp_path: Path
-    ) -> None:
-        dois = [f"10.1234/{n}" for n in range(12)]
-        for doi in dois[:6]:
-            hold(tmp_path, doi, "ieawind")
-        for doi in dois[6:]:
-            hold(tmp_path, doi, "ieawind", "datacite")
-        today = WEEKS[0]
-        queue = targets("datacite", DataCiteAdapter.describes, tmp_path,
-                        read=[dois[0]], today=today)
-        assert queue == dois[1:6] + [d for d in dois[6:] if due(d, 4, today)]
-
 
 # ---------------------------------------------------------------------------
-# Each authority, in its own harvest
+# The describe stage
 # ---------------------------------------------------------------------------
 
 
-class TestCrossrefDescribes:
+def datacite(client: Answers) -> DataCiteAdapter:
+    return DataCiteAdapter(
+        config=SourceConfig.from_mapping("datacite", {
+            "api": "https://api.datacite.org/dois", "queries": ['"IEA Wind Task"'],
+        }),
+        client=client,
+    )
+
+
+def stage(tmp_path: Path, adapters: dict, seconds: float | None = None,
+          work: WorkDir | None = None) -> tuple[WorkDir, dict]:
+    work = work or WorkDir(tmp_path / "work")
+    report = describe_stage(work, deadline_seconds=seconds, settings=Settings(),
+                            today=WEEKS[0], events_dir=tmp_path / "events", adapters=adapters)
+    return work, report
+
+
+def cite(work: WorkDir, *dois: str) -> None:
+    """A fetched OSTI observation citing each of ``dois``: what the stage must describe."""
+    for n, doi in enumerate(dois):
+        work.put_fetched(RawObservation(source_system="osti", source_id=str(n), source_key=f"k{n}",
+                                        payload={"osti_id": str(n), "doi": doi}))
+
+
+class TestTheStage:
     def test_it_describes_a_doi_only_a_task_page_holds(self, tmp_path: Path) -> None:
-        """#8: the page found it; Crossref's own mapping says what it is."""
-        hold(tmp_path, ARTICLE, "ieawind")
-        client = Answers({f"/works/{ARTICLE}": (200, {"message": crossref_message()}),
-                          "/works?": EMPTY_LISTING})
-        adapter = crossref(tmp_path, client)
-        (raw,) = list(adapter.harvest())
+        """#8, #78: the page found it; Crossref's own mapping says what it is."""
+        hold(tmp_path / "events", ARTICLE, "ieawind")
+        client = Answers({f"/works/{ARTICLE}": (200, {"message": crossref_message()})})
+        work, report = stage(tmp_path, {"datacite": datacite(Answers({})),
+                                        "crossref": crossref(tmp_path / "events", client)})
+        assert work.described_entry("datacite", ARTICLE)["outcome"] == NOT_FOUND, (
+            "asked of DataCite first, which answers 404 for a Crossref DOI")
+        entry = work.described_entry("crossref", ARTICLE)
+        assert entry["outcome"] == DESCRIBED
+        raw = RawObservation.model_validate(entry["raw"])
         assert (raw.source_id, raw.discovered_via) == (ARTICLE, [DESCRIBE_ROUTE])
-        mapped = adapter.map(raw)
-        assert (mapped.identity_key, mapped.source_system) == (ARTICLE, "crossref")
+        mapped = CrossrefAdapter(config=SourceConfig.from_mapping("crossref", {})).map(raw)
         assert mapped.source.extra["crossref_type"] == "journal-article"
+        assert report["authorities"]["crossref"]["described"] == 1
 
-    def test_a_doi_crossref_did_not_mint_is_not_reported(self, tmp_path: Path) -> None:
-        hold(tmp_path, "10.1234/x", "ieawind")
-        adapter = crossref(tmp_path, Answers({"/works?": EMPTY_LISTING}))
-        assert list(adapter.harvest()) == []
-        assert adapter.unread == []
-
-    def test_a_failure_waits_for_the_next_run_and_says_so(self, tmp_path: Path) -> None:
-        hold(tmp_path, ARTICLE, "ieawind")
-        adapter = crossref(tmp_path, Answers({f"/works/{ARTICLE}": (500, None),
-                                              "/works?": EMPTY_LISTING}))
-        assert list(adapter.harvest()) == []
-        assert adapter.unread == [f"describe: the Crossref record of {ARTICLE}: HTTP 500"]
-
-    def test_its_description_is_one_event_and_then_none(self, tmp_path: Path) -> None:
-        """Through the same change detection as everything else."""
-        hold(tmp_path, ARTICLE, "ieawind")
-        table = {f"/works/{ARTICLE}": (200, {"message": crossref_message()}),
-                 "/works?": EMPTY_LISTING}
-        days = [day for day in WEEKS if due(ARTICLE, 4, day)]
-        first = crossref(tmp_path, Answers(table))
-        assert run_adapter(first, max_changes=5, events_dir=tmp_path).changed == 1
-        again = crossref(tmp_path, Answers(table))
-        again.today = days[0]
-        assert run_adapter(again, max_changes=5, events_dir=tmp_path).changed == 0
-
-
-class TestDataCiteDescribes:
-    def test_a_crossref_doi_answers_404_and_is_left_to_crossref(self, tmp_path: Path) -> None:
-        hold(tmp_path, ARTICLE, "ieawind")
-        client = Answers({"/dois?": (200, {"data": [], "meta": {"total": 0}})})
-        adapter = DataCiteAdapter(
-            config=SourceConfig.from_mapping("datacite", {
-                "api": "https://api.datacite.org/dois", "page_size": 25,
-                "queries": ['"IEA Wind Task"'],
-            }),
-            client=client,
-        )
-        adapter.events_dir, adapter.today = tmp_path, WEEKS[0]
-        assert list(adapter.harvest()) == []
-        assert client.urls[-1] == f"https://api.datacite.org/dois/{ARTICLE}"
-        assert adapter.unread == []
-
-    def test_it_stops_when_its_hosts_time_is_spent(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_a_doi_a_fetched_observation_cites_is_asked_first(self, tmp_path: Path) -> None:
         for n in range(3):
-            hold(tmp_path, f"10.1234/{n}", "ieawind")
-        monkeypatch.setattr(harvest_http.PACER, "spent", lambda url: "/dois/" in url)
-        adapter = DataCiteAdapter(
-            config=SourceConfig.from_mapping("datacite", {
-                "api": "https://api.datacite.org/dois", "queries": ['"IEA Wind Task"'],
-            }),
-            client=Answers({"/dois?": (200, {"data": [], "meta": {"total": 0}})}),
-        )
-        adapter.events_dir, adapter.today = tmp_path, WEEKS[0]
-        assert list(adapter.harvest()) == []
-        assert adapter.unread == [
-            "describe: 3 DOI(s) wait for the next run, because api.datacite.org has had "
-            "its time for this run"
+            hold(tmp_path / "events", f"10.1234/held-{n}", "ieawind")
+        client = Answers({})
+        work = WorkDir(tmp_path / "work")
+        cite(work, "10.1234/cited")
+        stage(tmp_path, {"datacite": datacite(client)}, work=work)
+        assert client.urls[0] == "https://api.datacite.org/dois/10.1234/cited"
+        assert client.urls[1:] == [f"https://api.datacite.org/dois/10.1234/held-{n}"
+                                   for n in range(3)]
+
+    def test_a_404_from_both_registries_is_not_found(self, tmp_path: Path) -> None:
+        work = WorkDir(tmp_path / "work")
+        cite(work, "10.1234/x")
+        stage(tmp_path, {"datacite": datacite(Answers({})),
+                         "crossref": crossref(tmp_path / "events", Answers({}))}, work=work)
+        assert work.described_entry("datacite", "10.1234/x")["outcome"] == NOT_FOUND
+        assert work.described_entry("crossref", "10.1234/x")["outcome"] == NOT_FOUND
+        resolution = FileRegistry(work).resolve("10.1234/x")
+        assert resolution is not None and not resolution.resolved
+
+    def test_a_404_from_datacite_alone_is_not_reached(self, tmp_path: Path) -> None:
+        """x-62: Crossref's turn did not come, so the DOI says nothing yet."""
+        work = WorkDir(tmp_path / "work")
+        cite(work, "10.1234/x")
+        stage(tmp_path, {"datacite": datacite(Answers({}))}, work=work)
+        assert FileRegistry(work).resolve("10.1234/x") is None
+
+    def test_a_failure_is_not_reached_and_says_why(self, tmp_path: Path) -> None:
+        hold(tmp_path / "events", ARTICLE, "crossref")
+        work = WorkDir(tmp_path / "work")
+        cite(work, ARTICLE)
+        work, report = stage(tmp_path, {"crossref": crossref(
+            tmp_path / "events", Answers({f"/works/{ARTICLE}": (500, None)}))}, work=work)
+        assert work.described_entry("crossref", ARTICLE)["outcome"] == FAILED
+        assert FileRegistry(work).resolve(ARTICLE) is None
+        assert report["authorities"]["crossref"]["unread"] == [
+            f"describe: the Crossref record of {ARTICLE}: HTTP 500"
         ]
 
+    def test_a_passed_deadline_leaves_the_rest_not_reached(self, tmp_path: Path) -> None:
+        """x-62, the 16 December case (#78): the stage stops; nothing is called missing."""
+        hold(tmp_path / "events", ARTICLE, "crossref")
+        work = WorkDir(tmp_path / "work")
+        cite(work, ARTICLE)
+        work, report = stage(tmp_path, {"crossref": crossref(tmp_path / "events", Answers({}))},
+                             seconds=0, work=work)
+        assert work.described_entry("crossref", ARTICLE) is None
+        assert FileRegistry(work).resolve(ARTICLE) is None
+        assert report["authorities"]["crossref"]["not_reached"] == 1
+        assert [n["type"] for n in report["notices"]] == ["describe_not_reached"]
 
-class TestTheRunOrder:
-    def test_the_describing_sources_read_last_datacite_before_crossref(self) -> None:
-        from harvest.adapters import load_adapters
-        from harvest.cli import run_order
+    def test_an_answer_carried_from_an_earlier_run_is_not_asked_again(self, tmp_path: Path) -> None:
+        hold(tmp_path / "events", ARTICLE, "crossref")
+        work = WorkDir(tmp_path / "work")
+        cite(work, ARTICLE)
+        table = {f"/works/{ARTICLE}": (200, {"message": crossref_message()})}
+        stage(tmp_path, {"crossref": crossref(tmp_path / "events", Answers(table))}, work=work)
+        again = Answers(table)
+        _, report = stage(tmp_path, {"crossref": crossref(tmp_path / "events", again)}, work=work)
+        assert again.urls == []
+        assert report["authorities"]["crossref"]["reused"] == 1
 
-        sources = config.load_sources()
-        load_adapters(list(sources))
-        order = run_order(sources)
-        describing = ["datacite", "crossref", "zenodo", "arxiv"]
-        assert order[-4:] == describing
-        assert order.index("ieawind") < order.index("datacite")
-        assert order.index("github") < order.index("datacite")
-
-    def test_asking_for_sources_narrows_the_run_and_never_reorders_it(self) -> None:
-        from harvest.adapters import load_adapters
-        from harvest.cli import run_order
-
-        sources = config.load_sources()
-        load_adapters(list(sources))
-        assert run_order(sources, ["crossref", "ieawind", "datacite"]) == [
-            "ieawind", "datacite", "crossref",
-        ]
+    def test_the_authorities_take_their_turns_datacite_before_crossref(self) -> None:
+        assert TURNS.index("datacite") < TURNS.index("crossref")
+        assert TURNS[0] == "title-search", "a title search's DOI is described in the same stage"

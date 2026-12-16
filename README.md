@@ -35,7 +35,7 @@ The underlying CLI is `uv run python -m harvest
 | `sources.yaml` | the source register — the only configuration that matters |
 | `organizations.yaml` / `groups.yaml` | CKAN-shaped institutions and IEA Wind Tasks; canonical data, not config |
 | `schema/ckan-scheming.json` | the written definition of the custom fields; CKAN needs it on promotion day |
-| `harvest/` | adapters, event log, materialiser, CKAN gate. **Read `harvest/CONTRACT.md` first** |
+| `harvest/` | adapters, event log, materialiser, CKAN gate. Its contract is executable: the models in `harvest/schemas.py`, `record_schema.py`, `report_schema.py` and the tests that assert them |
 | `data/events/` | **the source of truth.** Append-only JSONL, one file per identity |
 | `data/records/` | derived CKAN package dicts. Regenerable — `make materialize` rebuilds them byte-for-byte |
 | `data/annotations/` | the human-readable record of curatorial intent. Deliberately empty of samples — the worked templates are in `docs/examples/annotations/`, so a pending annotation here always means a curator is waiting on a harvest |
@@ -54,7 +54,7 @@ Start at **[`docs/index.md`](docs/index.md)** — the vault map.
 
 - [`docs/architecture.md`](docs/architecture.md) — the system end to end, and the binding invariants
 - [`docs/record-format.md`](docs/record-format.md) — the record and event schemas
-- [`docs/adrs/`](docs/adrs/) — twenty-four ADRs, 0020–0043. **The authority.** Do not relitigate one without saying so
+- [`docs/adrs/`](docs/adrs/) — twenty-six ADRs, 0020–0045. **The authority.** Do not relitigate one without saying so
 - [`docs/runbooks/`](docs/runbooks/) — thirteen procedures with exact commands
 
 Background:
@@ -65,7 +65,7 @@ Background:
 
 Alongside:
 
-- [`harvest/CONTRACT.md`](harvest/CONTRACT.md) — the interface document the code is written against
+- [`tests/test_adapter_conformance.py`](tests/test_adapter_conformance.py) — what every adapter must do, asserted; with [`harvest/adapters/base.py`](harvest/adapters/base.py) and [`docs/runbooks/add-a-source-adapter.md`](docs/runbooks/add-a-source-adapter.md)
 - [`design/design-system.md`](design/design-system.md) — the visual system and the accessibility gate
 
 ## Two things to know before changing anything

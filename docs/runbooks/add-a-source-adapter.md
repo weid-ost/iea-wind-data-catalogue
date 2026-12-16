@@ -3,7 +3,7 @@ type: runbook
 id: RUN-add-a-source-adapter
 status: current
 date: 2026-08-31
-related: [adr-0026-change-detection-by-source-key, adr-0024-the-llm-boundary, adr-0031-the-harvest-never-fails-on-llm-unavailability, run-a-harvest-locally, record-format]
+related: [adr-0026-change-detection-by-source-key, adr-0024-the-llm-boundary, adr-0031-the-harvest-never-fails-on-llm-unavailability, adr-0044-the-harvest-is-a-staged-pipeline, run-a-harvest-locally, record-format]
 tags: [runbook, harvest, adapters]
 last_executed: 2026-12-15
 ---
@@ -12,11 +12,12 @@ last_executed: 2026-12-15
 
 **Goal:** a new source harvested, mapped, fixtured and reported, without
 breaking the other seven.
-**Prerequisites:** [[local-dev-setup]] done; read `harvest/CONTRACT.md` §§2–4
+**Prerequisites:** [[local-dev-setup]] done; read `harvest/adapters/base.py`, `tests/test_adapter_conformance.py` (what every adapter must do, asserted) and [[adr-0044-the-harvest-is-a-staged-pipeline]]
 first — it is the interface document and it wins over this page.
 **Governed by:** [[adr-0026-change-detection-by-source-key]],
 [[adr-0024-the-llm-boundary]],
-[[adr-0031-the-harvest-never-fails-on-llm-unavailability]].
+[[adr-0031-the-harvest-never-fails-on-llm-unavailability]],
+[[adr-0044-the-harvest-is-a-staged-pipeline]].
 
 ---
 
@@ -38,7 +39,7 @@ first — it is the interface document and it wins over this page.
 4. **The identity rule.** DOI if there is one, put through
    `harvest.identity.canonical_doi(doi, payload)` first, so that a version DOI
    is keyed on its concept DOI wherever its registry names the concept,
-   whichever repository minted it (`harvest/CONTRACT.md` §4, #52, #63); else
+   whichever repository minted it (`harvest.identity.canonical_doi`, #52, #63); else
    `source_system|source_id`; else the fragile title-hash, used knowingly. See
    [[record-format]] §1.
 5. **The discovery routes, and whether each one is an IEA Wind attribution.**
@@ -106,10 +107,11 @@ class MySourceAdapter(Adapter):
 
     def harvest(self) -> Iterable[RawObservation]:
         # Yield EVERYTHING the route lists, to its last page, unchanged records
-        # included. Never stop early to save a budget: run_adapter caps what a
-        # run writes, and an unchanged record costs nothing (fixture x-26).
+        # included. Never count or time yourself: the fetch stage stops this
+        # generator at max_records changed observations or at its deadline, and
+        # an unchanged record costs nothing (fixtures x-26, x-64).
         # WHY these records were fetched. Set here, in harvest(), which is the
-        # only place that knows; run_adapter carries it onto the event so map()
+        # only place that knows; the stages carry it onto the event so map()
         # stays pure (ADR-0043).
         route = "query:iea-wind"
         listed: set[str] = set()
@@ -170,12 +172,20 @@ class MySourceAdapter(Adapter):
 
 ### `harvest()` — talk to the source
 
-- Takes no cap. Yields every observation the configured routes list,
-  unchanged records included, each listing read to its **last page**: a short
-  page, the total the source states, or a page whose records the listing
-  already returned ends it (`harvest/CONTRACT.md` §2). `run_adapter` writes at
-  most `max_changes` changed records a run and defers the rest to the next
-  (fixture `x-26`); unchanged records cost nothing.
+- Takes no cap and keeps no clock. Yields every observation the configured
+  routes list, unchanged records included, each listing read to its **last
+  page**: a short page, the total the source states, or a page whose records
+  the listing already returned ends it (`harvest/adapters/base.py`, "Reading a listing"). The fetch
+  stage (`harvest fetch`, `harvest/stages.py`) writes what it yields to
+  `.harvest/fetched/<source>/`, skips what the event log already records, and
+  stops the generator once `max_records` changed observations are pending or
+  its turn of the deadline passes; what it did not read waits for the next run
+  (fixtures `x-26`, `x-64`; [[adr-0044-the-harvest-is-a-staged-pipeline]]).
+  Unchanged records cost nothing.
+- Past the deadline a request is not sent: it comes back as a failed
+  `FetchResult` (`harvest.http.DeadlinePassed`), exactly like a timeout. Your
+  adapter must already degrade on a failed fetch (Failing, below), so it
+  needs no code for the deadline.
 - `payload` is the upstream response **verbatim**. No cleaning, no
   interpretation, no mapping — what you yield here is what
   `data/fixtures/<source>/raw/<id>.json` holds.
@@ -185,24 +195,66 @@ class MySourceAdapter(Adapter):
 - A page is asked conditionally only if you pass `fetch_state=self.fetch_state`
   to your `HarvestClient`, as the sample does, and kept the page with
   `self.fetch_state.keep(result, memo)`; a 304 for it hands `memo` back
-  instead of a body. Read harvest/CONTRACT.md §2, "A page that answers 304",
+  instead of a body. Read `harvest.http.FetchState` and the `harvest/http.py` module docstring,
   before you keep one: a 304 you cannot serve loses records without a trace.
 - **Metadata and links only. Never mirror a file.**
-- If you open your own client, implement `close()` — `run_adapter` always calls
+- If you open your own client, implement `close()` — the stages always call
   it, including on failure.
+- **Never resolve a DOI over the network yourself.** Name the DOIs an
+  observation needs resolved in `cites(raw)`; the describe stage asks their
+  registries, once each a run, and the infer stage reads the answers
+  (`tests/test_adapter_conformance.py`).
 - **If the source is an authority for some DOIs** (it minted them, or it holds
-  the work and states what the registry's copy does not), give the adapter a
-  static `describes(doi, described_by) -> bool` and end `harvest()` with
-  `harvest.describe.describe(...)`, or `describe_in_batches(...)` when the API
-  answers many DOIs in one request (arXiv's does). That is the describe step
-  (#53): every DOI the catalogue holds that the rule picks is described by its
-  authority, newest gaps first, the rest on a rotation. An adapter with a
-  `describes` rule runs after every other (`harvest.cli.run_order`), so a DOI
-  a non-describing source found this run is described this run; one a
-  describing source's own routes found waits a run for the describing sources
-  that read before it. Read `harvest/describe.py` and
-  `harvest/CONTRACT.md` §3 first; an adapter with no route of its own, like
-  arXiv, only describes.
+  the work and states what the registry's copy does not), it is asked in its
+  own turn of the describe stage (`harvest describe`, `harvest/describe.py`).
+  Give the adapter a static `describes(doi, described_by) -> bool`, and
+  `describe_batch`, `describe_url(dois)` and `describe_observe(dois, url)`:
+  one request for a batch of DOIs (arXiv's API takes many; DataCite,
+  Crossref and Zenodo take one), and the observations its answer holds. A
+  request that fails goes in `self.unread`, and its DOIs count as not
+  reached, never as not found.
+  The authorities are named in `harvest.registry.AUTHORITIES`, their turns in
+  `harvest.describe.TURNS`, and each turn's share of the deadline in
+  `sources.yaml -> pipeline -> describe_weights`. Read `harvest/describe.py`
+  and `harvest/describe.py` (the describe stage) first; an adapter with
+  no route of its own, like arXiv, only describes, and its `harvest()`
+  yields nothing.
+
+### The other hooks the stages call
+
+Each has a default that suits a source that describes the works it lists, so
+most adapters override none of them (`harvest/adapters/base.py`, asserted by `tests/test_adapter_conformance.py`;
+`harvest/adapters/base.py`):
+
+- `fetch_unit` — `"record"` (one observation a work, counted against
+  `max_records` in the fetch stage; the default) or `"crawl"` (one observation
+  for the whole read, its records counted where `assemble()` builds them, as
+  iea-wind.org).
+- `describes_work` — `True` by default. `False` for a source whose
+  observation of a DOI only says a page cites it (iea-wind.org): the infer
+  stage then writes that DOI's record only once an authority has described
+  it, so a record is never all page and no description (#78).
+- `cites(raw)` — the DOIs an observation needs described before it can be
+  recorded. Default: none.
+- `title_queries(raw)` — titles to search Crossref for, for citations named by
+  title alone (iea-wind.org's table rows with no DOI). Default: none.
+- `assemble(raws, registry)` — the infer stage's half: turn what was fetched,
+  and what the describe stage found (`registry`), into observations to record,
+  or a `Deferral` naming what one waits for. Default: each through
+  `complete()`.
+- `complete(raw, registry)` — `raw` if every DOI it cites resolves; nothing,
+  logged as a dropped DOI, if one is "not found" (both DataCite and Crossref
+  said so); a `Deferral` if the describe stage did not reach one.
+- `recorded(raw, events_dir)` — would recording `raw` write nothing? The fetch
+  stage asks, so an unchanged observation is neither written nor counted.
+- `registry_client()` — the client `run_adapter` asks the registries with when
+  it is given no registry. The scheduled harvest never uses it.
+
+`harvest.adapters.base.run_adapter(adapter, …)` composes the fetch, infer and
+record stages for one source in memory, over a work directory that lasts as
+long as the call, with its `registry` argument (or, failing that, a live one on
+`registry_client()`) standing in for the describe stage. The tests use it;
+the scheduled harvest runs the stages as separate steps instead.
 
 ### `map(raw)` — interpret one payload
 
@@ -212,10 +264,10 @@ fixture tests call, and purity is the only reason they run offline. If you need
 
 `map()` must **not**:
 
-- write an event — `run_adapter` does that, once, for everyone;
-- check whether something changed — `run_adapter` does that too;
-- resolve a DOI over the network — resolve in `harvest()`, or hand candidates to
-  the reconciler;
+- write an event — the record stage does that, once, for everyone;
+- check whether something changed — the stages do that too;
+- resolve a DOI over the network — name it in `cites()`; the describe stage
+  asks, and `assemble()`/`complete()` read the answer;
 - invent a value the source did not state. **An absent licence is
   `notspecified`, and the record carries no `license_mapped`; a licence the
   register does not recognise is `notspecified` + `license_mapped: false`,
@@ -243,11 +295,13 @@ stop: append a line saying which and why to `self.unread`
 then shows the source as read in part (#40), and the pages already read are
 kept.
 
-`run_adapter` catches `SourceUnreachable` (→ `reachable: false`),
-`NotImplementedError` (→ `implemented: false`) and **every other exception**
-(→ `reachable: false` with the exception text), records it in the
-`SourceResult`, and lets the other sources finish. A `map()` that throws on
-one record loses that record, not the source.
+The fetch stage (`harvest.stages.fetch_source`) catches `SourceUnreachable`
+(→ `reachable: false`), `NotImplementedError` (→ `implemented: false`) and
+**every other exception** (→ `reachable: false` with the exception text),
+records it in the source's report, and lets the other sources finish. What it
+fetched before the failure is kept, but the source's fetch state is not, so
+the next run reads it in full. A `map()` that throws on one record loses that
+record, not the source.
 
 ## 4. Ship the fixtures — this is not optional
 
@@ -353,7 +407,7 @@ is that a fixture bound to a live DOI makes a claim about somebody's real work.
 make test
 uv run python -m harvest sources                             # your adapter appears
 uv run python -m harvest run --source mysource --dry-run --no-annotations --no-materialize
-                                                             # exercises harvest() and map(), appends no events
+                                                             # runs every stage over your source, appends no events
 uv run python -m harvest report                              # seen / changed / errors for your source
 uv run python -m harvest run --source mysource               # for real
 make materialize && make validate
@@ -362,11 +416,14 @@ make materialize && make validate
 `--dry-run` alone appends no `scraped` events, but the run still replays
 `data/annotations/` and checks pins, which can append events, and still
 rewrites `data/records/`; the two other flags stop both
-([[run-a-harvest-locally]] §3).
+([[run-a-harvest-locally]] §3). A dry run leaves what it fetched pending in
+`.harvest/`, where the next run picks it up; that directory holds no catalogue
+data, so deleting it for a clean start is always safe.
 
-Then run it until it reports `deferred: 0` (a first run writes at most
-`--max-changes`, 50 by default, and defers the rest), and once more: that run
-must report `changed: 0` and leave `data/events/` untouched. If it does not,
+Then run it until it reports `pending: 0` and `deferred: 0` (a first run
+fetches at most `--max-records`, 50 by default, changed observations a source,
+and the rest wait), and once more: that run must report `changed: 0` and leave
+`data/events/` untouched. If it does not,
 your source key includes something that churns — go back to §1.3.
 
 ## 6. Checklist
@@ -391,15 +448,18 @@ your source key includes something that churns — go back to §1.3.
       register §4 lists, and to `REPOSITORIES` (and `SERVES_FILES`) if it
       states access
 - [ ] a `route_labels` entry in `sources.yaml` for every query route
-- [ ] a `describes` rule and the describe step, if it is an authority for some
-      DOIs
+- [ ] a `describes` rule, `describe_url` and `describe_observe`, and a place
+      in `AUTHORITIES`, `TURNS` and `describe_weights`, if it is an authority
+      for some DOIs
+- [ ] every DOI an observation needs resolved named in `cites()`, never
+      resolved over the network by the adapter
 - [ ] `map()` is pure — no network, no clock, no filesystem
 - [ ] identity rule documented in the class docstring
 - [ ] fixtures for the canonical case and every edge case listed for the source
 - [ ] a parametrised test over your fixture directory
-- [ ] once a run reports `deferred: 0`, the next reports `changed: 0`
+- [ ] once a run reports `pending: 0` and `deferred: 0`, the next reports `changed: 0`
 - [ ] `make validate` green
-- [ ] `harvest()` reads every configured route in full and never stops early; no per-source cap in `sources.yaml` — the only cap is on writes, `--max-changes`
+- [ ] `harvest()` yields everything its routes list and neither counts nor times itself: the fetch stage may stop it at `max_records` or its deadline, and a request the deadline stops is a failed fetch it already degrades on; no per-source cap in `sources.yaml` — the only cap is `max_records` (`sources.yaml -> pipeline`, `--max-records`)
 
 ---
 

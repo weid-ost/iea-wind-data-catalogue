@@ -85,5 +85,5 @@ the extraction track. Procedure: [[drain-the-pending-extraction-queue]].
 
 ## Source
 
-`harvest/extract.py`; `harvest/CONTRACT.md` §10; [[decision-history]] §2 turn
+`harvest/extract.py`; `tests/test_llm_boundary.py`; [[decision-history]] §2 turn
 3.
