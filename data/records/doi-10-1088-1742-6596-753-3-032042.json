@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 51 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-51\",\"system\":\"ieawind\",\"task\":\"task-51\",\"url\":\"https://iea-wind.org/task51/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 51 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-51\",\"system\":\"ieawind\",\"task\":\"task-51\",\"url\":\"https://iea-wind.org/task51/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/753/3/032042\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:04Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1335576\"}]"
     },
     {
       "key": "container",
@@ -46,11 +46,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "On the Task 51 page at iea-wind.org; its title names Task 36; its Crossref title names IEA Wind."
+      "value": "On the Task 51 page at iea-wind.org; its title names Task 36; its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
-      "value": "2026-10-05T11:32:55Z"
+      "value": "2026-12-16T14:05:04Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/753/3/032042\"}]"
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/753/3/032042\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1335576\"}]"
     },
     {
       "key": "published_date",
@@ -79,6 +79,14 @@
     {
       "key": "publisher",
       "value": "IOP Publishing"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1335576\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/JA-5D00-67542\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1335576\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/JA-5D00-67542"
     },
     {
       "key": "resource_kind",
@@ -102,7 +110,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\",\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\",\"osti\"]"
     },
     {
       "key": "source_url",
@@ -110,7 +118,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1088/1742-6596/753/3/032042\",\"https://iea-wind.org/task51/\",\"https://iopscience.iop.org/article/10.1088/1742-6596/753/3/032042\"]"
+      "value": "[\"https://doi.org/10.1088/1742-6596/753/3/032042\",\"https://iea-wind.org/task51/\",\"https://www.osti.gov/biblio/1335576\",\"https://www.osti.gov/pages/biblio/1335576\",\"https://iopscience.iop.org/article/10.1088/1742-6596/753/3/032042\"]"
     },
     {
       "key": "withdrawn",
@@ -127,18 +135,39 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-1088-1742-6596-753-3-032042",
-  "notes": "",
-  "owner_org": "unattributed",
+  "notes": "Here, this paper presents the new International Energy Agency Wind Task 36 on Forecasting, and invites to collaborate within the group. Wind power forecasts have been used operatively for over 20 years. Despite this fact, there are still several possibilities to improve the forecasts, both from the weather prediction side and from the usage of the forecasts. The new International Energy Agency (IEA) Task on Forecasting for Wind Energy tries to organise international collaboration, among national meteorological centres with an interest and/or large projects on wind forecast improvements (NOAA, DWD, MetOffice, met.no, DMI,...), operational forecaster and forecast users. The Task is divided in three work packages: Firstly, a collaboration on the improvement of the scientific basis for the wind predictions themselves. This includes numerical weather prediction model physics, but also widely distributed information on accessible datasets. Secondly, we will be aiming at an international pre-standard (an IEA Recommended Practice) on benchmarking and comparing wind power forecasts, including probabilistic forecasts. This WP will also organise benchmarks, in cooperation with the IEA Task WakeBench. Thirdly, we will be engaging end users aiming at dissemination of the best practice in the usage of wind power predictions. As first results, an overview of current issues for research in short-term forecasting of wind power is presented.",
+  "owner_org": "nrel",
   "private": false,
   "resources": [
     {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.1088/1742-6596/753/3/032042"
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1335576"
     }
   ],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "29-energy-planning-policy-and-economy"
+    },
+    {
+      "name": "forecasting"
+    },
+    {
+      "name": "iea"
+    },
+    {
+      "name": "international-energy-agency"
+    },
+    {
+      "name": "task-36"
+    },
+    {
+      "name": "wind"
+    }
+  ],
   "title": "Wind power forecasting: IEA Wind Task 36 & future research issues",
   "url": "https://doi.org/10.1088/1742-6596/753/3/032042"
 }

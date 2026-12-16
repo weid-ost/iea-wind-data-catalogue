@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:33Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/en15207649\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:33Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/en15207649\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:40Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1893547\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/2265/2/022082\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/2265/2/022082\"}]"
     },
     {
       "key": "container",
@@ -42,11 +42,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its Crossref title names IEA Wind."
+      "value": "Its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:36:33Z"
+      "value": "2026-12-16T14:04:40Z"
     },
     {
       "key": "license_mapped",
@@ -62,11 +62,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"mdpi\",\"label\":\"MDPI\",\"url\":\"https://www.mdpi.com/1996-1073/15/20/7649\"}]"
+      "value": "[{\"host\":\"mdpi\",\"label\":\"MDPI\",\"url\":\"https://www.mdpi.com/1996-1073/15/20/7649\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1893547\"}]"
     },
     {
       "key": "published_date",
@@ -75,6 +75,14 @@
     {
       "key": "publisher",
       "value": "MDPI AG"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1893547\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/JA-5000-82452\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1893547\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/JA-5000-82452"
     },
     {
       "key": "resource_kind",
@@ -98,7 +106,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
@@ -106,7 +114,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.3390/en15207649\",\"https://www.mdpi.com/1996-1073/15/20/7649\"]"
+      "value": "[\"https://doi.org/10.3390/en15207649\",\"https://www.osti.gov/biblio/1893547\",\"https://www.osti.gov/pages/biblio/1893547\",\"https://www.mdpi.com/1996-1073/15/20/7649\"]"
     },
     {
       "key": "withdrawn",
@@ -121,7 +129,29 @@
   "private": false,
   "resources": [],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "control-co-design"
+    },
+    {
+      "name": "floating-offshore-wind-turbine"
+    },
+    {
+      "name": "iea-wind-15-mw-reference-wind-turbine"
+    },
+    {
+      "name": "model-scale-turbine-control"
+    },
+    {
+      "name": "offshore-wind-turbine-control"
+    },
+    {
+      "name": "offshore-wind-turbine-dynamics"
+    }
+  ],
   "title": "Verification and Validation of Model-Scale Turbine Performance and Control Strategies for the IEA Wind 15 MW Reference Wind Turbine",
   "url": "https://doi.org/10.3390/en15207649"
 }

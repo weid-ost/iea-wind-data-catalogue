@@ -1,0 +1,139 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Holttinen, Hannele\"},{\"name\":\"O'Malley, Mark\"},{\"name\":\"Smith, J. C.\"},{\"name\":\"Milligan, Michael\"},{\"name\":\"Flynn, Damian\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:10Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1669373\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.1109/pesgm.2014.6939402"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:05:10Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1109/pesgm.2014.6939402"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:05:10Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1669373\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2014-07-27"
+    },
+    {
+      "key": "publisher",
+      "value": "Piscataway, NJ: Institute of Electrical and Electronics Engineers (IEEE)"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1669373\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/CP-5D00-64909\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1669373\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/CP-5D00-64909"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "1669373"
+    },
+    {
+      "key": "source_key",
+      "value": "2020-10-03T00:22:29Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1669373"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1669373\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-1109-pesgm-2014-6939402",
+  "notes": "Many wind integration studies have been performed in recent years, with evolving methodologies. Since power systems and data availability vary significantly, the results and methodologies used in these studies have varied accordingly. This paper presents the main findings from the IEA WIND Recommended Practices for Wind Integration studies. An overview of a complete wind integration study is presented as a flow chart. The main simulation steps are presented with recommendations on methodologies: an increase in reserve requirements, estimating impacts on other generation and balancing, capacity value of wind power and transmission expansion due to wind power. The study set-up and the main assumptions are outlined, as they can have a critical impact on the results. The recommendations are applicable for other variable renewable sources, including photovoltaics.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [
+    {
+      "name": "load-flow"
+    },
+    {
+      "name": "power-generation-dispatch"
+    },
+    {
+      "name": "power-system-stability"
+    },
+    {
+      "name": "power-transmission"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "Recommended Practices for Wind Integration Studies",
+  "url": "https://www.osti.gov/biblio/1669373"
+}

@@ -2,7 +2,7 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+      "value": "Stated by arXiv, the repository that holds the work, which serves its full text as a PDF."
     },
     {
       "key": "access_status",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2308.01004\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2308.01004\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-16T14:20:11Z\",\"label\":\"Looked up at arXiv by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"arxiv\",\"url\":\"https://arxiv.org/abs/2308.01004\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:27:58Z"
+      "value": "2026-12-16T14:20:11Z"
     },
     {
       "key": "license_mapped",
@@ -58,7 +58,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"arxiv\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"arxiv\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"arxiv\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -94,7 +94,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"arxiv\",\"datacite\"]"
     },
     {
       "key": "source_url",
@@ -115,7 +115,13 @@
   "notes": "This work focuses on the validation of the dynamic wake meandering (DWM) model against large eddy simulation (LES). The wake deficit, mean deflection, and meandering under different wind turbine misalignment angles in yaw and tilt, for the IEA 15MW wind turbine, for two turbulent inflows with different shear and turbulence intensities are compared. Simulation results indicate that the DWM model as implemented in FAST.Farm shows very good agreement with the LES (VFS-Wind) data when predicting the time-averaged horizontal and vertical wake, especially at x &gt; 6D and for cases with positive tilt angles (&gt; 6deg). The wake dynamics captured by the DWM model include the large-eddy-induced wake meandering at low Strouhal number (St &lt; 0.1). Additionally, the wake oscillation induced by the shear layer at St approx. 0.27 is captured only by LES. The mean and standard deviation of the wake deflection, as computed by the DWM, are sensitive to the size of the polar grid used to calculate the spatial-averaged velocity with which the wake planes meander. The power output of a turbine in the wake of a wind turbine in free-wind deflected by a yaw angle gamma = 30deg is almost doubled compared to the fully-waked condition.",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "format": "PDF",
+      "name": "Full text at arXiv",
+      "url": "https://arxiv.org/pdf/2308.01004v1"
+    }
+  ],
   "state": "active",
   "tags": [
     {

@@ -1,0 +1,22 @@
+{
+  "confidence": {
+    "is_record_bearing": 0.8,
+    "page_kind": 0.8,
+    "records": 0.8
+  },
+  "content_sha256": "06877920a7d3a83733537902f8bb6e05f46548d4d24488a4f3e6b79fcb661f55",
+  "extracted_at": "2026-12-16T14:18:13Z",
+  "fields": {
+    "confidence": 0.8,
+    "is_record_bearing": false,
+    "notes": "Page titled 'Publication #2' contains only placeholder lorem ipsum text and no citation, title, DOI or author information, so no records could be extracted.",
+    "page_kind": "other",
+    "records": []
+  },
+  "key": "457e9c3e20b3470b4178669236566e038ceb34d17cf2ece229a455571f598856",
+  "model": "claude-haiku-5-5",
+  "pin_source_key": null,
+  "pin_url": null,
+  "pinned": false,
+  "prompt_version": "v1"
+}

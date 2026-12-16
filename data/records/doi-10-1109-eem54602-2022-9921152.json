@@ -1,0 +1,142 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Korpas, Magnus\"},{\"name\":\"Holttinen, Hannele\"},{\"name\":\"Helisto, Niina\"},{\"name\":\"Girard, Robin\"},{\"name\":\"Koivisto, Matti\"},{\"name\":\"Frew, Bethany\"},{\"name\":\"Dobschinski, Jan\"},{\"name\":\"Smith, J. Charles\"},{\"name\":\"Vrana, Til Kristian\"},{\"name\":\"Flynn, Damian\"},{\"name\":\"Orths, Antje\"},{\"name\":\"Soder, Lennart\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:45Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2202640\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.1109/eem54602.2022.9921152"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:04:45Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1109/eem54602.2022.9921152"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:04:45Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/2202640\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-10-20"
+    },
+    {
+      "key": "publisher",
+      "value": "Piscataway, NJ: Institute of Electrical and Electronics Engineers (IEEE)"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"2202640\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/CP-6A40-82731\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/2202640\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/CP-6A40-82731"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "2202640"
+    },
+    {
+      "key": "source_key",
+      "value": "2024-01-23T22:07:31Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/2202640"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/2202640\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-1109-eem54602-2022-9921152",
+  "notes": "This paper reports recent findings from IEA Wind TCP Task 25, which compiles international experiences and research related to large-scale integration of wind and other renewable energy. In the paper, we address the main challenges for market integration of variable renewable energy, relating to price formation, cost recovery, balancing and other grid services. The paper gives an overview of recent scenario studies on electricity price impacts of (1) various generation, energy storage and demand types in different markets, and (2) different market designs and energy/climate policies. Studying markets with very high shares of variable renewable energy requires an improved set of analysis tools for forecasting market outcomes, estimating flexibility needs and sources, and assessing resource adequacy. Key market features need to be investigated within these improved analytical capabilities for systems transitioning to high shares of variable renewable energy, storage and flexible demand. System services that can be supported by markets will likely need to be revisited. Finally, this paper identifies open questions and suggested future market design work for supporting systems with very high shares of variable renewable energy, which are to be addressed in follow-up work of Task 25 collaborative research.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [
+    {
+      "name": "cost-recovery"
+    },
+    {
+      "name": "electricity-prices"
+    },
+    {
+      "name": "energy-planning-policy-and-economy"
+    },
+    {
+      "name": "market-design"
+    },
+    {
+      "name": "variable-renewable-energy"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "Addressing Market Issues in Electrical Power Systems with Large Shares of Variable Renewable Energy",
+  "url": "https://www.osti.gov/biblio/2202640"
+}

@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://api.crossref.org/works/10.2172/1255206\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1255206\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://api.crossref.org/works/10.2172/1255206\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:01Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1255206\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:52Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1255206\"}]"
     },
     {
       "key": "doi",
@@ -42,11 +42,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its title names Task 32; its Crossref title names IEA Wind."
+      "value": "Its title names Task 32; its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-07T15:24:47Z"
+      "value": "2026-12-16T14:04:52Z"
     },
     {
       "key": "lifecycle_state",
@@ -54,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
@@ -69,12 +69,20 @@
       "value": "Office of Scientific and Technical Information (OSTI)"
     },
     {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1255206\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/TP-5000-65311\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/TP-5000-65311"
+    },
+    {
       "key": "resource_kind",
       "value": "report"
     },
     {
       "key": "resource_type",
-      "value": "report"
+      "value": "technical-report"
     },
     {
       "key": "source_id",
@@ -90,7 +98,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
@@ -115,9 +123,33 @@
   "notes": "<p>Under the International Energy Agency Wind Implementing Agreement (IEA Wind) Task 11, researchers started examining novel applications for remote sensing and the issues around them during the 51st topical expert meeting about remote sensing in January 2007. The 59th topical expert meeting organized by Task 11 in October 2009 was also dedicated to remote sensing, and the first draft of the Task's recommended practices on remote sensing was published in January 2013. The results of the Task 11 topical expert meetings provided solid groundwork for a new IEA Wind Task 32 on wind lidar technologies. Members of the wind community identified the need to consolidate the knowledge about wind lidar systems to facilitate their use, and to investigate how to exploit the advantages offered by this technology. This was the motivation that led to the start of IEA Wind Task 32 'Lidar Application for Wind Energy Deployment' in November 2011. The kick-off was meeting was held in May 2012.</p>",
   "owner_org": "nrel",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1255206"
+    }
+  ],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "iea"
+    },
+    {
+      "name": "lidar"
+    },
+    {
+      "name": "light-detection-and-ranging"
+    },
+    {
+      "name": "remote-sensing"
+    },
+    {
+      "name": "task-11"
+    }
+  ],
   "title": "IEA Task 32: Wind Lidar Systems for Wind Energy Deployment (LIDAR)",
   "url": "https://doi.org/10.2172/1255206"
 }

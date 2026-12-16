@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 30\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://api.crossref.org/works/10.1115/omae2014-24040\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1115/omae2014-24040\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 30\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://api.crossref.org/works/10.1115/omae2014-24040\"},{\"basis\":\"direct\",\"label\":\"Its description says “under the International Energy Agency (IEA) Wind Task 30”\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://www.osti.gov/biblio/1126846\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1115/omae2014-24040\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:55Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1126846\"}]"
     },
     {
       "key": "container",
@@ -46,11 +46,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its title names Task 30; its Crossref title names IEA Wind."
+      "value": "Its title names Task 30; its description says “under the International Energy Agency (IEA) Wind Task 30”; its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:36:32Z"
+      "value": "2026-12-16T14:04:55Z"
     },
     {
       "key": "lifecycle_state",
@@ -58,11 +58,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"asme\",\"label\":\"ASME\",\"url\":\"https://asmedigitalcollection.asme.org/OMAE/proceedings/OMAE2014/45547/San%20Francisco,%20California,%20USA/278983\"}]"
+      "value": "[{\"host\":\"asme\",\"label\":\"ASME\",\"url\":\"https://asmedigitalcollection.asme.org/OMAE/proceedings/OMAE2014/45547/San%20Francisco,%20California,%20USA/278983\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1126846\"}]"
     },
     {
       "key": "published_date",
@@ -71,6 +71,14 @@
     {
       "key": "publisher",
       "value": "American Society of Mechanical Engineers"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1126846\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/CP-5000-61154\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1126846\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/CP-5000-61154"
     },
     {
       "key": "resource_kind",
@@ -94,7 +102,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
@@ -102,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1115/omae2014-24040\",\"https://asmedigitalcollection.asme.org/OMAE/proceedings/OMAE2014/45547/San%20Francisco,%20California,%20USA/278983\"]"
+      "value": "[\"https://doi.org/10.1115/omae2014-24040\",\"https://www.osti.gov/biblio/1126846\",\"https://asmedigitalcollection.asme.org/OMAE/proceedings/OMAE2014/45547/San%20Francisco,%20California,%20USA/278983\"]"
     },
     {
       "key": "withdrawn",
@@ -119,9 +127,48 @@
   "notes": "<p>Offshore wind turbines are designed and analyzed using comprehensive simulation tools (or codes) that account for the coupled dynamics of the wind inflow, aerodynamics, elasticity, and controls of the turbine, along with the incident waves, sea current, hydrodynamics, mooring dynamics, and foundation dynamics of the support structure. This paper describes the latest findings of the code-to-code verification activities of the Offshore Code Comparison Collaboration Continuation project, which operates under the International Energy Agency Wind Task 30. In the latest phase of the project, participants used an assortment of simulation codes to model the coupled dynamic response of a 5-MW wind turbine installed on a floating semisubmersible in 200 m of water. Code predictions were compared from load case simulations selected to test different model features. The comparisons have resulted in a greater understanding of offshore floating wind turbine dynamics and modeling techniques, and better knowledge of the validity of various approximations. The lessons learned from this exercise have improved the participants’ codes, thus improving the standard of offshore wind turbine modeling.</p>",
   "owner_org": "nrel",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1126846"
+    }
+  ],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "42-engineering"
+    },
+    {
+      "name": "97-mathematics-and-computing"
+    },
+    {
+      "name": "continuation"
+    },
+    {
+      "name": "iea"
+    },
+    {
+      "name": "nrel"
+    },
+    {
+      "name": "oc4"
+    },
+    {
+      "name": "offshore-code-comparison-collaboration"
+    },
+    {
+      "name": "offshore-wind-turbines"
+    },
+    {
+      "name": "semisubmersible"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
   "title": "Offshore Code Comparison Collaboration Continuation Within IEA Wind Task 30: Phase II Results Regarding a Floating Semisubmersible Wind System",
   "url": "https://doi.org/10.1115/omae2014-24040"
 }

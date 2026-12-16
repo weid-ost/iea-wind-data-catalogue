@@ -1,0 +1,155 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Holttinen, Hannele\"},{\"name\":\"Kiviluoma, Juha\"},{\"name\":\"Forcione, Alain\"},{\"name\":\"Milligan, Michael\"},{\"name\":\"Smith, Charles J.\"},{\"name\":\"Dillon, Jody\"},{\"name\":\"Dobschinski, Jan\"},{\"name\":\"van Roon, Serafin\"},{\"name\":\"Cutululis, Nicolaos\"},{\"name\":\"Orths, Antje\"},{\"name\":\"Eriksen, Peter Borre\"},{\"name\":\"Carlini, Enrico Maria\"},{\"name\":\"Estanqueiro, Ana\"},{\"name\":\"Bessa, Ricardo\"},{\"name\":\"Soder, Lennart\"},{\"name\":\"Farahmand, Hossein\"},{\"name\":\"Torres, Jose Rueda\"},{\"name\":\"Jianhua, Bai\"},{\"name\":\"Kondoh, Junji\"},{\"name\":\"Pineda, Ivan\"},{\"name\":\"Strbac, Goran\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 25\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://www.osti.gov/biblio/1347203\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:43Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1347203\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:04:43Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "osti|1347203"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-25\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its title names Task 25; its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:04:43Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1347203\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2016-06-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Espoo, Finland: VTT Technical Research Centre of Finland Ltd."
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1347203\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/TP-5D00-66596\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/TP-5D00-66596"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "book-chapter"
+    },
+    {
+      "key": "source_id",
+      "value": "1347203"
+    },
+    {
+      "key": "source_key",
+      "value": "2017-03-20T22:20:37Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1347203"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1347203\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-25"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "osti-1347203",
+  "notes": "This report summarizes recent findings on wind integration from the 16 countries participating in the International Energy Agency (IEA) Wind collaboration research Task 25 in 2012-2014. Both real experience and studies are reported. The national case studies address several impacts of wind power on electric power systems. In this report, they are grouped under long-term planning issues and short-term operational impacts. Long-term planning issues include grid planning and capacity adequacy. Short-term operational impacts include reliability, stability, reserves, and maximizing the value in operational timescales (balancing related issues). The first section presents variability and uncertainty of power system-wide wind power, and the last section presents recent wind integration studies for higher shares of wind power. Appendix 1 provides a summary of ongoing research in the national projects contributing to Task 25 in 2015-2017.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "24-power-transmission-and-distribution"
+    },
+    {
+      "name": "electric-power-systems"
+    },
+    {
+      "name": "operations"
+    },
+    {
+      "name": "planning"
+    },
+    {
+      "name": "uncertainty"
+    },
+    {
+      "name": "variability"
+    },
+    {
+      "name": "vtt"
+    },
+    {
+      "name": "wind-power"
+    }
+  ],
+  "title": "Design and Operation of Power Systems with Large Amounts of Wind Power: Final Summary Report, IEA WIND Task 25, Phase Three 2012-2014",
+  "url": "https://www.osti.gov/biblio/1347203"
+}

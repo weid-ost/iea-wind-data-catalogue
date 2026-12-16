@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 24\",\"provenance\":\"pattern\",\"task\":\"task-24\",\"url\":\"https://api.crossref.org/works/10.2172/1033024\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1033024\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 24\",\"provenance\":\"pattern\",\"task\":\"task-24\",\"url\":\"https://api.crossref.org/works/10.2172/1033024\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1033024\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:47Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1033024\"}]"
     },
     {
       "key": "doi",
@@ -42,11 +42,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its title names Task 24; its Crossref title names IEA Wind."
+      "value": "Its title names Task 24; its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:36:32Z"
+      "value": "2026-12-16T14:04:47Z"
     },
     {
       "key": "lifecycle_state",
@@ -54,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
@@ -70,7 +70,11 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.2172/1033033\",\"identifier_type\":\"DOI\",\"relation\":\"Continues\"}]"
+      "value": "[{\"identifier\":\"1033024\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/TP-5000-50182\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"10.2172/1033033\",\"identifier_type\":\"DOI\",\"relation\":\"Continues\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/TP-5000-50182"
     },
     {
       "key": "resource_kind",
@@ -78,7 +82,7 @@
     },
     {
       "key": "resource_type",
-      "value": "report"
+      "value": "technical-report"
     },
     {
       "key": "source_id",
@@ -94,7 +98,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
@@ -117,11 +121,47 @@
   "license_id": "notspecified",
   "name": "doi-10-2172-1033024",
   "notes": "<p>This report describes the background, concepts, issues and conclusions related to the feasibility of integrating wind and hydropower, as investigated by the members of IEA Wind Task 24. It is the result of a four-year effort involving seven IEA member countries and thirteen participating organizations. The companion report, Volume 2, describes in detail the study methodologies and participant case studies, and exists as a reference for this report.</p>",
-  "owner_org": "unattributed",
+  "owner_org": "nrel",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1033024"
+    }
+  ],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "13-hydro-energy"
+    },
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "hydroelectric-power"
+    },
+    {
+      "name": "hydropower"
+    },
+    {
+      "name": "iea"
+    },
+    {
+      "name": "integrated-energy-utility-systems"
+    },
+    {
+      "name": "international-energy-agency"
+    },
+    {
+      "name": "task-24"
+    },
+    {
+      "name": "wind-power"
+    },
+    {
+      "name": "wind-system-integration"
+    }
+  ],
   "title": "IEA Wind Task 24 Integration of Wind and Hydropower Systems: Volume 2: Participant Case Studies",
   "url": "https://doi.org/10.2172/1033024"
 }

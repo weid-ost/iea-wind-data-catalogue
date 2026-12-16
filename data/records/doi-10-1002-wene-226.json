@@ -1,0 +1,152 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory, Golden CO USA\",\"name\":\"Milligan, Michael\"},{\"affiliation\":\"National Renewable Energy Laboratory, Golden CO USA\",\"name\":\"Frew, Bethany\"},{\"affiliation\":\"General Electric (GE) Energy Consulting, Schenectady NY USA\",\"name\":\"Ibanez, Eduardo\"},{\"affiliation\":\"Valtion Teknillinen Tutkimuskeskus (VTT), Espoo Finland\",\"name\":\"Kiviluoma, Juha\"},{\"affiliation\":\"Valtion Teknillinen Tutkimuskeskus (VTT), Espoo Finland\",\"name\":\"Holttinen, Hannele\"},{\"affiliation\":\"Royal Institute of Technology, Stockholm Sweden\",\"name\":\"Söder, Lennart\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:07Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1339244\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wiley Interdisciplinary Reviews. Energy and Environment"
+    },
+    {
+      "key": "doi",
+      "value": "10.1002/wene.226"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:05:07Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1002/wene.226"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:05:07Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1339244\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2016-10-05"
+    },
+    {
+      "key": "publisher",
+      "value": "Wiley"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1339244\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/JA-5D00-66493\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1339244\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/JA-5D00-66493"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "1339244"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-08-21T10:28:47Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1339244"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1339244\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-1002-wene-226",
+  "notes": "This article describes some of the recent research into the capacity value of wind power. With the worldwide increase in wind power during the past several years, there is increasing interest and significance regarding its capacity value because this has a direct influence on the amount of other (nonwind) capacity that is needed. We build on previous reviews from IEEE and IEA Wind Task 25a and examine recent work that evaluates the impact of multiple-year data sets and the impact of interconnected systems on resource adequacy. We also provide examples that explore the use of alternative reliability metrics for wind capacity value calculations. We show how multiple-year data sets significantly increase the robustness of results compared to single-year assessments. Assumptions regarding the transmission interconnections play a significant role. To date, results regarding which reliability metric to use for probabilistic capacity valuation show little sensitivity to the metric.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "24-power-transmission-and-distribution"
+    },
+    {
+      "name": "capacity"
+    },
+    {
+      "name": "interconnection"
+    },
+    {
+      "name": "metrics"
+    },
+    {
+      "name": "resource-adequacy"
+    },
+    {
+      "name": "transmission"
+    },
+    {
+      "name": "wind-power"
+    }
+  ],
+  "title": "Capacity value assessments of wind power: Capacity value assessments of wind power",
+  "url": "https://www.osti.gov/biblio/1339244"
+}

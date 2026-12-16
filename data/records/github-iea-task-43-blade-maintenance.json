@@ -10,7 +10,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:31:37Z\",\"label\":\"In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation)\",\"provenance\":\"api\",\"route\":\"org:IEA-Task-43\",\"system\":\"github\",\"task\":\"task-43\",\"url\":\"https://github.com/iea-wind-digitalisation\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://github.com/IEA-Task-43/Blade-Maintenance\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:31:37Z\",\"label\":\"In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation)\",\"provenance\":\"api\",\"route\":\"org:IEA-Task-43\",\"system\":\"github\",\"task\":\"task-43\",\"url\":\"https://github.com/iea-wind-digitalisation\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:54Z\",\"label\":\"In the Task 66 GitHub organisation iea-wind-digitalisation\",\"provenance\":\"api\",\"route\":\"org:iea-wind-digitalisation\",\"system\":\"github\",\"task\":\"task-66\",\"url\":\"https://github.com/iea-wind-digitalisation\"}]"
     },
     {
       "key": "first_seen",
@@ -26,7 +26,7 @@
     },
     {
       "key": "iea_task",
-      "value": "[\"task-43\"]"
+      "value": "[\"task-43\",\"task-66\"]"
     },
     {
       "key": "inclusion_basis",
@@ -34,11 +34,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation); its title names Task 43."
+      "value": "In the Task 43 GitHub organisation IEA-Task-43 (now iea-wind-digitalisation); in the Task 66 GitHub organisation iea-wind-digitalisation."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:31:37Z"
+      "value": "2026-12-16T14:05:54Z"
     },
     {
       "key": "lifecycle_state",
@@ -46,11 +46,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"github-owner\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"github-owner\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/IEA-Task-43/Blade-Maintenance\"}]"
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/iea-wind-digitalisation/Blade-Maintenance\"}]"
     },
     {
       "key": "published_date",
@@ -74,7 +74,7 @@
     },
     {
       "key": "source_key",
-      "value": "c1a176fbe8e7dd7c3f93bc353045036071157a21::74a415cce86b6ec4~m2"
+      "value": ":826bbd8ce65cbff24742608c1120f8be3dc4eb52:5da0546b1dde2cb0~m5"
     },
     {
       "key": "source_system",
@@ -86,11 +86,11 @@
     },
     {
       "key": "source_url",
-      "value": "https://github.com/IEA-Task-43/Blade-Maintenance"
+      "value": "https://github.com/iea-wind-digitalisation/Blade-Maintenance"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://github.com/IEA-Task-43/Blade-Maintenance\"]"
+      "value": "[\"https://github.com/iea-wind-digitalisation/Blade-Maintenance\"]"
     },
     {
       "key": "withdrawn",
@@ -100,6 +100,9 @@
   "groups": [
     {
       "name": "task-43"
+    },
+    {
+      "name": "task-66"
     }
   ],
   "license_id": "notspecified",
@@ -111,11 +114,11 @@
     {
       "format": "git",
       "name": "Source repository",
-      "url": "https://github.com/IEA-Task-43/Blade-Maintenance"
+      "url": "https://github.com/iea-wind-digitalisation/Blade-Maintenance"
     }
   ],
   "state": "active",
   "tags": [],
-  "title": "IEA-Task-43/Blade-Maintenance",
-  "url": "https://github.com/IEA-Task-43/Blade-Maintenance"
+  "title": "iea-wind-digitalisation/Blade-Maintenance",
+  "url": "https://github.com/iea-wind-digitalisation/Blade-Maintenance"
 }

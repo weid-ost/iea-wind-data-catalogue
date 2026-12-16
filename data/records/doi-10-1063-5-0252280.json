@@ -9,16 +9,8 @@
       "value": "unknown"
     },
     {
-      "key": "authors",
-      "value": "[{\"affiliation\":\"Department of Engineering, University of Perugia 1 , Via Duranti, Perugia 06125,\",\"family\":\"Khedr\",\"given\":\"Amr A.\",\"name\":\"Khedr, Amr A.\",\"orcid\":\"0000-0002-4417-3267\"},{\"affiliation\":\"Department of Mechanical Power Engineering, Faculty of Engineering, Port Said University 2 , Port Said, Port Fuad 42526,\",\"family\":\"Hammam\",\"given\":\"Mohamed M.\",\"name\":\"Hammam, Mohamed M.\",\"orcid\":\"0000-0001-9434-889X\"},{\"affiliation\":\"National Renewable Energy Laboratory 3 , 19001 W 119th Ave, Arvada, Colorado 80007,\",\"family\":\"Gupta\",\"given\":\"Abhineet\",\"name\":\"Gupta, Abhineet\",\"orcid\":\"0000-0003-3383-3490\"},{\"affiliation\":\"Department of Engineering, University of Perugia 1 , Via Duranti, Perugia 06125,\",\"family\":\"Castellani\",\"given\":\"Francesco\",\"name\":\"Castellani, Francesco\",\"orcid\":\"0000-0002-4748-8256\"},{\"affiliation\":\"Department of Mechanical and Manufacturing Engineering, University of Calgary, 2500 University Dr. 4 , Calgary T2N 1N4,\",\"family\":\"Wood\",\"given\":\"David H.\",\"name\":\"Wood, David H.\",\"orcid\":\"0000-0002-0693-351X\"}]"
-    },
-    {
       "key": "claims",
       "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"}]"
-    },
-    {
-      "key": "container",
-      "value": "Journal of Renewable and Sustainable Energy"
     },
     {
       "key": "doi",
@@ -50,7 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:48:01Z"
+      "value": "2026-12-16T14:18:24Z"
     },
     {
       "key": "lifecycle_state",
@@ -58,23 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
-    },
-    {
-      "key": "published_date",
-      "value": "2025-03-01"
-    },
-    {
-      "key": "publisher",
-      "value": "AIP Publishing"
-    },
-    {
-      "key": "resource_kind",
-      "value": "publication"
-    },
-    {
-      "key": "resource_type",
-      "value": "publication"
+      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
     },
     {
       "key": "source_id",
@@ -82,7 +58,7 @@
     },
     {
       "key": "source_key",
-      "value": "60ec74f8e1473c7a~m2"
+      "value": "60ec74f8e1473c7a~m5"
     },
     {
       "key": "source_system",
@@ -112,18 +88,12 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-1063-5-0252280",
-  "notes": "We describe three main developments of our previous study of the nonlinear yaw dynamics of the tail fins for small wind turbines [Khedr et al., J. Renewable Sustainable Energy 16, 053305 (2024)]. First, the model constants derived from archived computational and experimental studies are adjusted by employing system identification (SI) to maximize the model's agreement with wind tunnel tests. This adjustment was done for high wind speeds, where yaw bearing friction can be ignored. When starting a turbine at low wind speed, however, friction can become important. Our second development is to implement a model for the frictional resistive torque and use SI to maximize its accuracy. These developments used wind tunnel experiments on generic delta, elliptical, and rectangular planforms that were described by Khedr et al. [J. Renewable Sustainable Energy 16, 053305 (2024)]. Since the aerodynamic and friction models employ a large number of constants, we describe ways to constrain the values using linearized solutions of the response equations for small and large yaw angles. Third, we test the generality of the aerodynamic and friction modeling using the complex planform from a commercial small turbine, for which limited theoretical and computational guidance is available in selecting the model constants. The model implemented with SI is shown to provide an accurate description of the yaw response of the complex planform. Guidelines are given for the use of wind tunnel tests to determine the model constants for tail fins of any planform.",
-  "owner_org": "nrel",
+  "notes": "",
+  "owner_org": "unattributed",
   "private": false,
-  "resources": [
-    {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.1063/5.0252280"
-    }
-  ],
+  "resources": [],
   "state": "active",
   "tags": [],
-  "title": "Using system identification in modeling the yaw response of tail fins for small wind turbines with bearing friction",
+  "title": "10.1063/5.0252280",
   "url": "https://doi.org/10.1063/5.0252280"
 }

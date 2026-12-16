@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Stated by arXiv, the repository that holds the work, which serves its full text as a PDF."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2006.07598\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2006.07598\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-16T14:20:11Z\",\"label\":\"Looked up at arXiv by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"arxiv\",\"url\":\"https://arxiv.org/abs/2006.07598\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:27:58Z"
+      "value": "2026-12-16T14:20:11Z"
     },
     {
       "key": "license_mapped",
@@ -58,7 +58,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"arxiv\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"arxiv\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"arxiv\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"arxiv\",\"datacite\"]"
     },
     {
       "key": "source_url",
@@ -119,7 +119,13 @@
   "notes": "Wind farm control is an active and growing field of research in which the control actions of individual turbines in a farm are coordinated, accounting for inter-turbine aerodynamic interaction, to improve the overall performance of the wind farm and to reduce costs. The primary objectives of wind farm control include increasing power production, reducing turbine loads, and providing electricity grid support services. Additional objectives include improving reliability or reducing external impacts to the environment and communities. In 2019, a European research project (FarmConners) was started with the main goal of providing an overview of the state-of-the-art in wind farm control, identifying consensus of research findings, data sets, and best practices, providing a summary of the main research challenges, and establishing a roadmap on how to address these challenges. Complementary to the FarmConners project, an IEA Wind Topical Expert Meeting (TEM) and two rounds of surveys among experts were performed. From these events we can clearly identify an interest in more public validation campaigns. Additionally, a deeper understanding of the mechanical loads and the uncertainties concerning the effectiveness of wind farm control are considered two major research gaps.",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "format": "PDF",
+      "name": "Full text at arXiv",
+      "url": "https://arxiv.org/pdf/2006.07598v2"
+    }
+  ],
   "state": "active",
   "tags": [
     {

@@ -1,0 +1,151 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Debnath, M.\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Doubrawa, P.\"},{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Herges, T.\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Martínez-Tossas, L. A.\"},{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Maniaci, D. C.\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Moriarty, P.\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:53Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1562860\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics. Conference Series"
+    },
+    {
+      "key": "doi",
+      "value": "10.1088/1742-6596/1256/1/012008"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:04:53Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1088/1742-6596/1256/1/012008"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:04:53Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1562860\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2019-07-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1562860\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/JA-5000-73244\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1562860\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/JA-5000-73244"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "1562860"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-08-21T11:59:10Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1562860"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1562860\",\"https://www.osti.gov/pages/biblio/1562860\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-1088-1742-6596-1256-1-012008",
+  "notes": "Wind lidar technology is being extensively used in utility-scale wind turbine wake measurements because of its capabilities to capture the dominant structures of interest in the near-wake region. However, wind lidar devices provide only line-of-sight (LOS) measurements, and retrieval of horizontal wind speed from the LOS measurements of a single lidar in the wind turbine wake could introduce errors due to the assumptions used in the retrieval process. With that in mind, the goals of this paper are to estimate the errors associated with the retrieval processes and provide guidelines for best practices. To achieve these goals, virtual lidar samples are obtained with large-eddy simulations (LES) by sampling the flow field with a model of the Technical University of Denmark (DTU) SpinnerLidar. LES is chosen to simulate the neutral and unstable atmospheric boundary layer (ABL), a benchmark case of the International Energy Agency Wind Technology Collaboration Programme (IEA Wind TCP) Task 31. The precursor ABL simulation is validated with the reference data provided by the IEA Wind Task 31 benchmark case. The data from the precursor simulation is used to drive a simulation of a wind turbine submerged in the ABL. A weighting function is applied to the LES data to mimic the real DTU SpinnerLidar measurements. In the end, the virtual lidar data are processed and compared with the original LES data to estimate the errors. Results show that lidar captures mean ABL profile without any noticeable error, whereas turbulence intensity is underpredicted ~15% at hub height for the neutral case. Volume averaging by the lidar technology has a significant effect in the shear layer of a wind turbine wake.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1562860"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "42-engineering"
+    },
+    {
+      "name": "lidar"
+    },
+    {
+      "name": "virtual-lidar"
+    },
+    {
+      "name": "wind"
+    },
+    {
+      "name": "wind-speed-retrieval"
+    }
+  ],
+  "title": "Evaluation of Wind Speed Retrieval from Continuous-Wave Lidar Measurements of a Wind Turbine Wake Using Virtual Lidar Techniques",
+  "url": "https://www.osti.gov/biblio/1562860"
+}

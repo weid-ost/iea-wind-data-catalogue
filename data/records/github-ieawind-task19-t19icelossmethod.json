@@ -1,0 +1,135 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as BSD 3-Clause License, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:06:14Z\",\"label\":\"In the Task 54 GitHub organisation IEAWind-Task19\",\"provenance\":\"api\",\"route\":\"org:IEAWind-Task19\",\"system\":\"github\",\"task\":\"task-54\",\"url\":\"https://github.com/IEAWind-Task19\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 54\",\"provenance\":\"pattern\",\"task\":\"task-54\",\"url\":\"https://github.com/IEAWind-Task19/T19IceLossMethod\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:06:14Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|IEAWind-Task19/T19IceLossMethod"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-54\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 54 GitHub organisation IEAWind-Task19; its title names Task 54."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:06:14Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "BSD-3-Clause"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"github-owner\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/IEAWind-Task19/T19IceLossMethod\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2019-11-07"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "IEAWind-Task19/T19IceLossMethod"
+    },
+    {
+      "key": "source_key",
+      "value": "2.2.2:c88201daebe93fde9b38229ce3851632d25d9861:1e3b573903633950~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/IEAWind-Task19/T19IceLossMethod"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/IEAWind-Task19/T19IceLossMethod\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-54"
+    }
+  ],
+  "license_id": "bsd-3-clause",
+  "name": "github-ieawind-task19-t19icelossmethod",
+  "notes": "Method for estimating icing losses from wind turbine SCADA data",
+  "owner_org": "iea-wind",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/IEAWind-Task19/T19IceLossMethod"
+    },
+    {
+      "format": "release",
+      "name": "Release 2.2.2",
+      "url": "https://github.com/IEAWind-Task19/T19IceLossMethod/releases/tag/2.2.2"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "IEAWind-Task19/T19IceLossMethod",
+  "url": "https://github.com/IEAWind-Task19/T19IceLossMethod",
+  "version": "2.2.2"
+}

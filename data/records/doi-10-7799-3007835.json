@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.7799/3007835\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.7799/3007835\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:54Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/3007835\"}]"
     },
     {
       "key": "doi",
@@ -38,11 +38,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its DataCite record names IEA Wind."
+      "value": "Its DataCite record names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:27:58Z"
+      "value": "2026-12-16T14:04:54Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -63,6 +63,10 @@
     {
       "key": "publisher",
       "value": "National Laboratory of the Rockies"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"3007835\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/3007835\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -86,7 +90,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"datacite\",\"osti\"]"
     },
     {
       "key": "source_url",
@@ -94,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/servlets/purl/3007835\"]"
+      "value": "[\"https://www.osti.gov/servlets/purl/3007835\",\"https://www.osti.gov/biblio/3007835\",\"https://www.osti.gov/dataexplorer/biblio/dataset/3007835\"]"
     },
     {
       "key": "withdrawn",
@@ -107,7 +111,12 @@
   "notes": "<p>The U.S. Department of Energy and the National Laboratory of the Rockies (NLR) demonstrate hydrogen electrolysis, hydrogen compression and storage, and variable hydrogen fuel cell power production using megawatt-scale equipment at NLR’s Flatirons Campus as part of the Advanced Research on Integrated Energy Systems (ARIES) initiative. This dataset represents part of that effort and is intended for academic, national laboratory, industrial, and other stakeholders to plan, design, and validate models of megawatt-scale hydrogen technologies and diverse energy infrastructure nationwide. These data provide a baseline for how existing hydrogen electrolysis technologies perform when coupled with various energy technologies. Future datasets will demonstrate how existing hydrogen fuel cell technologies can provide controllable, dispatchable, and variable power output for artificial intelligence (AI) data centers and other variable loads.</p><p>This dataset entry describes hydrogen production using a single, simulated wind turbine. The electrolyzer is a 1.25-MW proton exchange membrane type MC250 system manufactured by <a href=\"https://nelhydrogen.com/product/mc-series-electrolyser\" rel=\"nofollow noopener\">Nel Hydrogen</a>. While the unit supports up to 2.5 MW of electrolysis, NLR only has a single 1.25-MW electrolysis stack.</p><p>For the simulated wind energy profiles, NLR used <a href=\"https://www.nlr.gov/wind/nwtc/openfast\" rel=\"nofollow noopener\">OpenFAST</a> to simulate a 3.4-MW International Energy Agency (IEA) reference wind turbine. The hour-long wind energy profiles varied over wind turbulence intensity (Class A or Class C) and average wind speed (5, 7, or 9 m/s).</p><p>To match the power limits of the 1.25-MW electrolyzer and 3.4-MW IEA wind turbine most effectively and to maximize the efficiency of hydrogen production at a given average wind speed, the profiles were sometimes scaled by two times. This means that, in some cases, the experimental setup assumed two 1.25-MW electrolyzers were coupled with the wind turbine, representing a total maximum electrolysis load of 2.5 MW. Finally, NLR experimented with two settings for the electrolyzer power supply minimum and maximum current ramp rates (gain and slew): 200 and 400 amperes per second.</p><p>The simulated profiles were translated from power (kilowatts) to current (amperes) using a curve fit with calibration data and sent to the electrolyzer power supply at 1-Hz frequency. These datasets report relevant hydrogen balance-of-plant and system data, all captured at 1 Hz, including hydrogen mass production measured with an Emerson Coriolis flow meter. </p><p>Each .zip file represents a single wind turbine electrolysis experiment and is formatted as follows:</p><p><em>{technology}-{average wind speed}-{turbulence class}_{number of 1.25 MW electrolyzers connected}-{electrolyzer ramp rate in amperes/second}</em></p><p>For instance, “windIEA3.4-5ms-C_2-400.zip” represents the hour-long experiment using the IEA 3.4-MW turbine, subjected to an average wind speed of 5 m/s and Class C wind turbulence, and connected to two 1.25-MW electrolyzers with the power supply set to a maximum current ramp rate (gain and slew) of 400 A/s. </p><p>Each .zip folder contains the following files:</p><ul><li>A .csv file containing raw data.</li><li>An .xlsx file explaining all the fields in the raw data.</li><li>A .png plot showing the time series of hydrogen production in kilograms per hour, electrolysis power consumption, and input wind turbine power.</li></ul><p>An experiment labeled “characterization_200.zip” demonstrates the MC250 electrolyzer steady-state response with 30 minute load steps for a total duration of 5 hours.</p><p>Finally, a .csv file is provided with all simulated wind experiments combined into one dataset labeled \"combined_wind_experiments.csv\".</p><p>NLR also built an AI/machine-learning predictive model based on these datasets. The model ingests the electrolyzer current command in amperes, as well as various pressures and temperatures across the system, and predicts hydrogen output in kilograms per hour. The complete model can be found at <a href=\"https://huggingface.co/NatLabRockies/ptmelt-hydrogen-electrolysis\" rel=\"nofollow noopener\">https://huggingface.co/NatLabRockies/ptmelt-hydrogen-electrolysis</a>.</p>",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/3007835"
+    }
+  ],
   "state": "active",
   "tags": [
     {

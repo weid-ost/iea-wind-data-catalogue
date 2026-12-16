@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Stated by arXiv, the repository that holds the work, which serves its full text as a PDF."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2612.18456\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 25\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2612.18456\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T07:45:51Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2612.18456\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 51\",\"provenance\":\"pattern\",\"task\":\"task-51\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2612.18456\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 25\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2612.18456\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T07:45:51Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2612.18456\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-16T14:20:11Z\",\"label\":\"Looked up at arXiv by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"arxiv\",\"url\":\"https://arxiv.org/abs/2612.18456\"}]"
     },
     {
       "key": "doi",
@@ -46,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T07:45:51Z"
+      "value": "2026-12-16T14:20:11Z"
     },
     {
       "key": "license_mapped",
@@ -62,7 +62,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"arxiv\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"arxiv\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"arxiv\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"arxiv\",\"datacite\"]"
     },
     {
       "key": "source_url",
@@ -126,7 +126,13 @@
   "notes": "This paper reports the findings of a workshop on AI in the Energy System held in April 2026 in Paris and organised jointly by IEA Wind Tasks 51 and 25/63. Electric grid systems aiming to operate with high penetrations of weatherdriven renewable generation and other weather-related components need interdisciplinary forecasting approaches to optimise system economics and reliability. Both Tasks are anchored in the IEA Wind Technology Collaboration Programme. Task 51 'Forecasting for the Weather Driven Energy System' maximises forecasting performance and value across a wider scope that includes PV, hydro, biomass, hydrogen, storage and collaboration with other IEA Technology Collaboration Programmes and IEC standardisation. Task 25/63 focuses on large-scale integration of variable renewables into power systems. The workshop addressed topics from AI weather prediction and AI-assisted downscaling to power-system management, privacy-preserving data sharing through federated learning, and opportunities for collaboration.",
   "owner_org": "dtu",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "format": "PDF",
+      "name": "Full text at arXiv",
+      "url": "https://arxiv.org/pdf/2612.18456v1"
+    }
+  ],
   "state": "active",
   "tags": [
     {

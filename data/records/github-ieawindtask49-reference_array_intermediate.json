@@ -1,0 +1,129 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as Apache License 2.0, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:06:12Z\",\"label\":\"In the Task 49 GitHub organisation IEAWindTask49\",\"provenance\":\"api\",\"route\":\"org:IEAWindTask49\",\"system\":\"github\",\"task\":\"task-49\",\"url\":\"https://github.com/IEAWindTask49\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 49\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://github.com/IEAWindTask49/Reference_Array_Intermediate\"},{\"basis\":\"direct\",\"label\":\"Its description says “under IEA Wind Task 49”\",\"provenance\":\"pattern\",\"task\":\"task-49\",\"url\":\"https://github.com/IEAWindTask49/Reference_Array_Intermediate\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:06:12Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|IEAWindTask49/Reference_Array_Intermediate"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-49\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 49 GitHub organisation IEAWindTask49; its title names Task 49; its description says “under IEA Wind Task 49”."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:06:12Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "Apache-2.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"github-owner\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/IEAWindTask49/Reference_Array_Intermediate\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-02-18"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "IEAWindTask49/Reference_Array_Intermediate"
+    },
+    {
+      "key": "source_key",
+      "value": "::92c36580f3f1b805~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/IEAWindTask49/Reference_Array_Intermediate"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/IEAWindTask49/Reference_Array_Intermediate\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-49"
+    }
+  ],
+  "license_id": "apache",
+  "name": "github-ieawindtask49-reference_array_intermediate",
+  "notes": "Reference floating wind array design with 15-MW semisubmersibles in intermediate water depth developed under IEA Wind Task 49",
+  "owner_org": "iea-wind",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/IEAWindTask49/Reference_Array_Intermediate"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "IEAWindTask49/Reference_Array_Intermediate",
+  "url": "https://github.com/IEAWindTask49/Reference_Array_Intermediate"
+}

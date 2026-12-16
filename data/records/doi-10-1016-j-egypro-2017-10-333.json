@@ -1,0 +1,157 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Robertson, Amy N.\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Wendt, Fabian\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Jonkman, Jason M.\"},{\"affiliation\":\"Fraunhofer Inst. for Wind Energy and Energy System Technology, Bremerhaven (Germany)\",\"name\":\"Popko, Wojciech\"},{\"affiliation\":\"Univ. of Maine, Orono, ME (United States)\",\"name\":\"Dagher, Habib\"},{\"affiliation\":\"Maritime Research Inst., Wageningen (Netherlands)\",\"name\":\"Gueydon, Sebastien\"},{\"affiliation\":\"4Subsea, Nesbru (Norway)\",\"name\":\"Qvist, Jacob\"},{\"affiliation\":\"National Renewable Energy Centre (CENER), Navarra (Spain)\",\"name\":\"Vittori, Felipe\"},{\"affiliation\":\"National Renewable Energy Centre (CENER), Navarra (Spain)\",\"name\":\"Azcona, José\"},{\"affiliation\":\"Centre for Marine Technology and Ocean Engineering (CENTEC), Lisbon (Portugal)\",\"name\":\"Uzunoglu, Emre\"},{\"affiliation\":\"Centre for Marine Technology and Ocean Engineering (CENTEC), Lisbon (Portugal)\",\"name\":\"Soares, Carlos Guedes\"},{\"affiliation\":\"DNV GL, Bristol (United Kingdom)\",\"name\":\"Harries, Rob\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Yde, Anders\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Galinos, Christos\"},{\"affiliation\":\"European Centre of the Netherlands, Petten (Netherlands)\",\"name\":\"Hermans, Koen\"},{\"affiliation\":\"Inst. for Energy Technology (IFE), Kjeller (Norway)\",\"name\":\"de Vaal, Jacobus Bernardus\"},{\"affiliation\":\"IFP Energies nouvelles, Rueil-Malmaison (France)\",\"name\":\"Bozonnet, Pauline\"},{\"affiliation\":\"PRINCIPIA, Nantes (France)\",\"name\":\"Bouy, Ludovic\"},{\"affiliation\":\"Politecnico di Milano (Italy)\",\"name\":\"Bayati, Ilmas\"},{\"affiliation\":\"Siemens PLM, Barcelona (Spain)\",\"name\":\"Bergua, Roger\"},{\"affiliation\":\"Tecnalia, San Sebastian (Spain)\",\"name\":\"Galvan, Josean\"},{\"affiliation\":\"Tecnalia, San Sebastian (Spain)\",\"name\":\"Mendikoa, Iñigo\"},{\"affiliation\":\"Univ. de Cantabria, Cantabria (Spain). IH Cantabria\",\"name\":\"Sanchez, Carlos Barrera\"},{\"affiliation\":\"Univ. of Ulsan, Ulsan (South Korea)\",\"name\":\"Shin, Hyunkyoung\"},{\"affiliation\":\"Univ. of Tokyo (Japan)\",\"name\":\"Oh, Sho\"},{\"affiliation\":\"Univ. Politecnica de Catalunya (Spain)\",\"name\":\"Molins, Climent\"},{\"affiliation\":\"WavEC Offshore Renewables, Lisbon (Portugal)\",\"name\":\"Debruyne, Yannick\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:59Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1416253\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/1618/5/052052\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1618/5/052052\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energy Procedia (Online)"
+    },
+    {
+      "key": "doi",
+      "value": "10.1016/j.egypro.2017.10.333"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:04:59Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1016/j.egypro.2017.10.333"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:04:59Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1416253\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2017-10-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Elsevier"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1416253\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/JA-5000-68050\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1416253\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/JA-5000-68050"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "1416253"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-08-21T11:02:16Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1416253"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1416253\",\"https://www.osti.gov/pages/biblio/1416253\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-1016-j-egypro-2017-10-333",
+  "notes": "This paper summarizes the findings from Phase II of the Offshore Code Comparison, Collaboration, Continued, with Correlation project. The project is run under the International Energy Agency Wind Research Task 30, and is focused on validating the tools used for modeling offshore wind systems through the comparison of simulated responses of select system designs to physical test data. Validation activities such as these lead to improvement of offshore wind modeling tools, which will enable the development of more innovative and cost-effective offshore wind designs. For Phase II of the project, numerical models of the DeepCwind floating semisubmersible wind system were validated using measurement data from a 1/50th-scale validation campaign performed at the Maritime Research Institute Netherlands offshore wave basin. Validation of the models was performed by comparing the calculated ultimate and fatigue loads for eight different wave-only and combined wind/wave test cases against the measured data, after calibration was performed using free-decay, wind-only, and wave-only tests. The results show a decent estimation of both the ultimate and fatigue loads for the simulated results, but with a fairly consistent underestimation in the tower and upwind mooring line loads that can be attributed to an underestimation of wave-excitation forces outside the linear wave-excitation region, and the presence of broadband frequency excitation in the experimental measurements from wind. Participant results showed varied agreement with the experimental measurements based on the modeling approach used. Modeling attributes that enabled better agreement included: the use of a dynamic mooring model; wave stretching, or some other hydrodynamic modeling approach that excites frequencies outside the linear wave region; nonlinear wave kinematics models; and unsteady aerodynamics models. Also, it was observed that a Morison-only hydrodynamic modeling approach could create excessive pitch excitation and resulting tower loads in some frequency bands.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1416253"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "42-engineering"
+    },
+    {
+      "name": "deepcwind-semisubmersible"
+    },
+    {
+      "name": "floating-offshore-wind-turbine"
+    },
+    {
+      "name": "iea-wind"
+    },
+    {
+      "name": "numerical-modeling"
+    },
+    {
+      "name": "validation"
+    },
+    {
+      "name": "verifcation"
+    }
+  ],
+  "title": "OC5 Project Phase II: Validation of Global Loads of the DeepCwind Floating Semisubmersible Wind Turbine",
+  "url": "https://www.osti.gov/biblio/1416253"
+}

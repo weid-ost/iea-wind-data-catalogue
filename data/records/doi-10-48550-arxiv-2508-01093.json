@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Stated by arXiv, the repository that holds the work, which serves its full text as a PDF."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2508.01093\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:58Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.48550/arxiv.2508.01093\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-16T14:20:11Z\",\"label\":\"Looked up at arXiv by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"arxiv\",\"url\":\"https://arxiv.org/abs/2508.01093\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:27:58Z"
+      "value": "2026-12-16T14:20:11Z"
     },
     {
       "key": "license_mapped",
@@ -58,7 +58,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"arxiv\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"arxiv\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"arxiv\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -94,7 +94,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"arxiv\",\"datacite\"]"
     },
     {
       "key": "source_url",
@@ -115,7 +115,13 @@
   "notes": "This study presents key enhancements in hydrodynamic modeling using the strip-based Morison's equation approach to enable rapid simulations of Floating Offshore Wind Turbines (FOWT). The modeling framework employs the relative form of the Morison equation, incorporating nonlinear irregular wave kinematics, vertical wave stretching, and diffraction corrections based on MacCamy-Fuchs (MCF) theory for large-scale, non-slender structures. Wave kinematics are iteratively applied at dynamically displaced structural nodes to accurately capture fluid-structure interaction. Additionally, a discretization scheme is introduced to improve hydrodynamic load distribution across large horizontal structures of floaters. These enhancements are validated against experimental data from the Floating Offshore Wind and Controls Advanced Laboratory (FOCAL), which conducted a 1:70 scale test of the IEA-Wind 15MW reference turbine on the VolturnUS-S platform. Results demonstrate that the incorporation of nonlinear wave kinematics significantly improves low-frequency response accuracy. Furthermore, the vertical wave stretching and MCF corrections lead to surge response predictions that closely align with experimental measurements, while the improved load discretization significantly enhances heave and pitch response fidelity in wave-dominant frequency ranges.",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "format": "PDF",
+      "name": "Full text at arXiv",
+      "url": "https://arxiv.org/pdf/2508.01093v1"
+    }
+  ],
   "state": "active",
   "tags": [
     {

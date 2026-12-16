@@ -1,0 +1,128 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Maniaci, David Charles\"},{\"affiliation\":\"ORE Catapult (United Kingdom)\",\"name\":\"MacDonald, Hamish\"},{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Paquette, Joshua\"},{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Clarke, Ryan James\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:44Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2432094\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.2172/2432094"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:04:44Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.2172/2432094"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:04:44Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/2432094\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-12-01"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"2432094\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"SAND-2023-11986R\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "SAND-2023-11986R"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "technical-report"
+    },
+    {
+      "key": "source_id",
+      "value": "2432094"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-08-21T15:03:12Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/2432094"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/2432094\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-2172-2432094",
+  "notes": "The leading edge erosion of wind turbine blades is a common issue that can have a range of implications for the operation and maintenance of the turbine. A variety of methods have attempted to determine the severity of erosion damage, applied in different academic, testing and in-situ settings. This paper describes the current state of the art in categorization, and the individual drivers in assessment. From this foundation, the IEA Wind Task 46 WP3 group collated key considerations from the process of categorizing erosion damage and a proposed erosion classification system was put forward. Trial assessments were performed using the initial system, which led to adjustments to the original proposition. The refined system defines discrete severity levels that concern the wind turbine blade: (1) Visual Condition (concerning blades with/without leading edge protection); (2) Mass Loss; (3) Aerodynamic Performance; and (4) Structural Integrity. The classification system presented is not intended to be a fixed entity. The Task 46 group has already identified specific challenges and opportunities that are applicable to individual use and the overall wind energy industry. The intention is for the system to evolve as improvements are identified, technology improves, and work progresses through other Task 46 activities. Several considerations and recommendations are discussed that could be applicable for future implementation of the system.",
+  "owner_org": "sandia",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/2432094"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    }
+  ],
+  "title": "Leading Edge Erosion Classification System",
+  "url": "https://www.osti.gov/biblio/2432094"
+}

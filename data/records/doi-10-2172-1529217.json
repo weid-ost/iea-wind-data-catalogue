@@ -1,0 +1,143 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Berry, Derek S.\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Murray, Robynne\",\"orcid\":\"0000-0002-7431-3478\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Gaertner, Evan\",\"orcid\":\"0000-0001-6033-2654\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Jenne, Dale S.\",\"orcid\":\"0000-0003-2602-5268\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Damiani, Rick R.\",\"orcid\":\"0000-0002-8199-1373\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Barter, Garrett E.\",\"orcid\":\"0000-0001-7757-8853\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Dykes, Katherine L.\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:05Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1529217\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.2172/1529217"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:05:05Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.2172/1529217"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:05:05Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1529217\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2019-06-18"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1529217\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/TP-5000-73585\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/TP-5000-73585"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "technical-report"
+    },
+    {
+      "key": "source_id",
+      "value": "1529217"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-08-21T11:53:53Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1529217"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1529217\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-2172-1529217",
+  "notes": "This technical report describes a detailed blade cost model for wind turbine blades in the range of 30 to 100 meters in length. The model estimates the bill of materials, the number of labor hours and the cycle time, and the costs related to direct labor, overhead, buildings, tooling, equipment, maintenance, and capital. The model applies to multimegawatt wind turbine blades manufactured via vacuum-assisted resin transfer molding, which is the most commonly adopted manufacturing method for modern wind turbine blades. The model is implemented both in a large Excel file and in Python. The latter is freely available in the repository of the Wind-Plant Integrated System Design and Engineering Model (WISDEM[R]) github.com/WISDEM. WISDEM is a multidisciplinary analysis and optimization design framework developed at the National Renewable Energy Laboratory. This blade cost model represents a valuable tool to run design optimization studies for wind turbines. In this report, the model is first presented with its approach and assumptions and then computes the costs of three blades, namely the 33-meter-long Wind Partnership for Advanced Component Technologies (WindPACT) study blade, the 63-meter-long International Energy Agency (IEA) Wind Task 37 land-based reference wind turbine blade, and the 100-meter-long SNL-100-03 blade developed at Sandia National Laboratories.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1529217"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "blade-cost-model"
+    },
+    {
+      "name": "systems-engineering"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-turbine"
+    },
+    {
+      "name": "wind-turbine-blade"
+    }
+  ],
+  "title": "A Detailed Wind Turbine Blade Cost Model",
+  "url": "https://www.osti.gov/biblio/1529217"
+}

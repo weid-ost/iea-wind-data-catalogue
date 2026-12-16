@@ -1,0 +1,162 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Robertson, Amy N.\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Wendt, Fabian\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Jonkman, Jason M.\"},{\"affiliation\":\"Fraunhofer IWES (Germany)\",\"name\":\"Popko, Wojciech\"},{\"affiliation\":\"Technical Univ. of Denmark (Denmark)\",\"name\":\"Borg, Michael\"},{\"affiliation\":\"Technical Univ. of Denmark (Denmark)\",\"name\":\"Bredmose, Henrik\"},{\"affiliation\":\"Danish Hydraulic Institute (Denmark)\",\"name\":\"Schlutter, Flemming\"},{\"affiliation\":\"4Subsea (Norway)\",\"name\":\"Qvist, Jacob\"},{\"affiliation\":\"GE Renewable Energy (Spain)\",\"name\":\"Bergua, Roger\"},{\"affiliation\":\"DNV GL (England)\",\"name\":\"Harries, Rob\"},{\"affiliation\":\"Technical Univ. of Denmark (Denmark)\",\"name\":\"Yde, Anders\"},{\"affiliation\":\"Institute of Energy Technology (Norway)\",\"name\":\"Nygaard, Tor Anders\"},{\"affiliation\":\"Institute of Energy Technology (Norway)\",\"name\":\"Vaal, Jacobus Bernardus de\"},{\"affiliation\":\"Institute of Energy Technology (Norway)\",\"name\":\"Oggiano, Luca\"},{\"affiliation\":\"IFP Energies nouvelles (France)\",\"name\":\"Bozonnet, Pauline\"},{\"affiliation\":\"PRINCIPIA (France)\",\"name\":\"Bouy, Ludovic\"},{\"affiliation\":\"Univ. de Cantabria - IH Cantabria (Spain)\",\"name\":\"Sanchez, Carlos Barrera\"},{\"affiliation\":\"Univ. de Cantabria - IH Cantabria (Spain)\",\"name\":\"García, Raul Guanche\"},{\"affiliation\":\"MARINTEK (Norway)\",\"name\":\"Bachynski, Erin E.\"},{\"affiliation\":\"Norwegian Univ. of Science and Technology (Norway)\",\"name\":\"Tu, Ying\"},{\"affiliation\":\"Politecnico di Milano (Italy)\",\"name\":\"Bayati, Ilmas\"},{\"affiliation\":\"Univ. of Stuttgart (Germany)\",\"name\":\"Borisade, Friedemann\"},{\"affiliation\":\"Univ. of Ulsan (Korea)\",\"name\":\"Shin, Hyunkyoung\"},{\"affiliation\":\"Knowledge Centre WMC (The Netherlands)\",\"name\":\"van der Zee, Tjeerd\"},{\"affiliation\":\"WavEC Offshore Renewables (Portugal)\",\"name\":\"Guerinel, Matthieu\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “under the International … (IEA) Wind Research Task 30”\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://www.osti.gov/biblio/1329989\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:09Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1329989\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energy Procedia (Online)"
+    },
+    {
+      "key": "doi",
+      "value": "10.1016/j.egypro.2016.09.201"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:05:09Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1016/j.egypro.2016.09.201"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-30\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its description says “under the International … (IEA) Wind Research Task 30”; its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:05:09Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1329989\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2016-10-13"
+    },
+    {
+      "key": "publisher",
+      "value": "Elsevier"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1329989\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/JA-5000-66648\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1329989\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/JA-5000-66648"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "1329989"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-08-21T10:12:50Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1329989"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1329989\",\"https://www.osti.gov/pages/biblio/1329989\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-30"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1016-j-egypro-2016-09-201",
+  "notes": "This paper summarizes the findings from Phase Ib of the Offshore Code Comparison, Collaboration, Continued with Correlation (OC5) project. OC5 is a project run under the International Energy Agency (IEA) Wind Research Task 30, and is focused on validating the tools used for modelling offshore wind systems through the comparison of simulated responses of select offshore wind systems (and components) to physical test data. For Phase Ib of the project, simulated hydrodynamic loads on a flexible cylinder fixed to a sloped bed were validated against test measurements made in the shallow water basin at the Danish Hydraulic Institute (DHI) with support from the Technical University of Denmark (DTU). The first phase of OC5 examined two simple cylinder structures (Phase Ia and Ib) to focus on validation of hydrodynamic models used in the various tools before moving on to more complex offshore wind systems and the associated coupled physics. As a result, verification and validation activities such as these lead to improvement of offshore wind modelling tools, which will enable the development of more innovative and cost-effective offshore wind designs.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1329989"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "cylinder"
+    },
+    {
+      "name": "hydrodynamics"
+    },
+    {
+      "name": "monopile"
+    },
+    {
+      "name": "offshore-wind"
+    },
+    {
+      "name": "validation"
+    },
+    {
+      "name": "verification"
+    }
+  ],
+  "title": "OC5 Project Phase Ib: Validation of hydrodynamic loading on a fixed, flexible cylinder for offshore wind applications",
+  "url": "https://www.osti.gov/biblio/1329989"
+}

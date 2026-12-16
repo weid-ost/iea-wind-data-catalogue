@@ -2,23 +2,15 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and the licence shown, Creative Commons Attribution, was read by way of iea-wind.org, not from the DOI registry."
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
     },
     {
       "key": "access_status",
       "value": "unknown"
     },
     {
-      "key": "authors",
-      "value": "[{\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"family\":\"Bray\",\"given\":\"Andrew\",\"name\":\"Bray, Andrew\"},{\"family\":\"Enevoldsen\",\"given\":\"Peter\",\"name\":\"Enevoldsen, Peter\"},{\"family\":\"Fields\",\"given\":\"Jason\",\"name\":\"Fields, Jason\"},{\"family\":\"Sempreviva\",\"given\":\"Anna Maria\",\"name\":\"Sempreviva, Anna Maria\",\"orcid\":\"0000-0003-4124-9040\"},{\"family\":\"Williams\",\"given\":\"Lindy\",\"name\":\"Williams, Lindy\"},{\"family\":\"Quick\",\"given\":\"Julian\",\"name\":\"Quick, Julian\",\"orcid\":\"0000-0002-1460-9808\"},{\"family\":\"Purdue\",\"given\":\"Mike\",\"name\":\"Purdue, Mike\"},{\"family\":\"Totaro\",\"given\":\"Philip\",\"name\":\"Totaro, Philip\"},{\"family\":\"Ding\",\"given\":\"Yu\",\"name\":\"Ding, Yu\"}]"
-    },
-    {
       "key": "claims",
       "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 66 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-66\",\"system\":\"ieawind\",\"task\":\"task-66\",\"url\":\"https://iea-wind.org/task66/\"}]"
-    },
-    {
-      "key": "container",
-      "value": "Wind Energy Science"
     },
     {
       "key": "doi",
@@ -50,15 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:48:01Z"
-    },
-    {
-      "key": "license_mapped",
-      "value": "true"
-    },
-    {
-      "key": "license_raw",
-      "value": "https://creativecommons.org/licenses/by/4.0/"
+      "value": "2026-12-16T14:18:24Z"
     },
     {
       "key": "lifecycle_state",
@@ -66,15 +50,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Journal paper\",\"listing\":\"https://iea-wind.org/task43/t43-publications/\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
     },
     {
       "key": "published_date",
-      "value": "2023-06-07"
-    },
-    {
-      "key": "publisher",
-      "value": "Copernicus GmbH"
+      "value": "2023"
     },
     {
       "key": "resource_kind",
@@ -82,7 +62,7 @@
     },
     {
       "key": "resource_type",
-      "value": "publication"
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -90,7 +70,7 @@
     },
     {
       "key": "source_key",
-      "value": "9480674c92959710~m2"
+      "value": "9480674c92959710~m5"
     },
     {
       "key": "source_system",
@@ -121,20 +101,14 @@
       "name": "task-66"
     }
   ],
-  "license_id": "cc-by",
+  "license_id": "notspecified",
   "name": "doi-10-5194-wes-8-947-2023",
-  "notes": "The availability of large amounts of data is starting to impact how the\nwind energy community works. From turbine design to plant layout,\nconstruction, commissioning, and maintenance and operations, new\nprocesses and business models are springing up. This is the process of\ndigitalisation, and it promises improved efficiency and greater insight,\nultimately leading to increased energy capture and significant savings\nfor wind plant operators, thus reducing the levelised cost of energy.\nDigitalisation is also impacting research, where it is both easing and\nspeeding up collaboration, as well as making research results more\naccessible. This is the basis for innovations that can be taken up by\nend users. But digitalisation faces barriers. This paper uses a\nliterature survey and the results from an expert elicitation to identify\nthree common industry-wide barriers to the digitalisation of wind\nenergy. Comparison with other networked industries and past and ongoing\ninitiatives to foster digitalisation show that these barriers can only\nbe overcome by wide-reaching strategic efforts, and so we see these as\n“grand challenges” in the digitalisation of wind energy. They are,\nfirst, creating FAIR data frameworks; secondly, connecting people and data to foster innovation; and finally, enabling collaboration and competition between organisations. The grand challenges in the digitalisation of wind energy thus include a mix of technical, cultural, and business aspects that\nwill need collaboration between businesses, academia, and government to\nsolve. Working to mitigate them is the beginning of a dynamic process\nthat will position wind energy as an essential part of a global clean\nenergy future.",
+  "notes": "",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [
-    {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.5194/wes-8-947-2023"
-    }
-  ],
+  "resources": [],
   "state": "active",
   "tags": [],
-  "title": "Grand challenges in the digitalisation of wind energy",
+  "title": "Grand Challenges in the Digitalisation of Wind Energy",
   "url": "https://doi.org/10.5194/wes-8-947-2023"
 }

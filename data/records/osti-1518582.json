@@ -1,0 +1,140 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Ramboll\",\"name\":\"Nielsen, Kim\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Wendt, Fabian F\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Yu, Yi-Hsiang\",\"orcid\":\"0000-0002-1771-5083\"},{\"affiliation\":\"Sandia National Laboratories\",\"name\":\"Ruehl, Kelley\"},{\"affiliation\":\"Tecnalia\",\"name\":\"Touzon, Imanol\"},{\"affiliation\":\"KRISO\",\"name\":\"Nam, Bo Woo\"},{\"affiliation\":\"KRISO\",\"name\":\"Kim, Jeong Seok\"},{\"affiliation\":\"KRISO\",\"name\":\"Kim, Kyong-Hwan\"},{\"affiliation\":\"Wave EC\",\"name\":\"Crowley, Sarah\"},{\"affiliation\":\"University College Cork\",\"name\":\"Sheng, Wanan\"},{\"affiliation\":\"Aalborg University\",\"name\":\"Kurniawan, Adi\"},{\"affiliation\":\"Innosea\",\"name\":\"Ogden, David\"},{\"affiliation\":\"Innosea\",\"name\":\"Girardin, Samuel\"},{\"affiliation\":\"EC Nantes\",\"name\":\"Babarit, Aurelien\"},{\"affiliation\":\"Wave Venture\",\"name\":\"Costello, Ronan\"},{\"affiliation\":\"Wave Venture\",\"name\":\"Giorgi, Simone\"},{\"affiliation\":\"Dynamic Systems Analysis Ltd.\",\"name\":\"Roy, Andre\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Bingham, Harry\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Read, Robert\"},{\"affiliation\":\"Floating Power Plant\",\"name\":\"Kramer, Morten Mejlhede\"},{\"affiliation\":\"Floating Power Plant\",\"name\":\"Thomas, S.\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “as part of the IEA Wind Task 30”\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://www.osti.gov/biblio/1518582\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:56Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1518582\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:04:56Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "osti|1518582"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-30\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its description says “as part of the IEA Wind Task 30”; its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:04:56Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1518582\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2018-09-12"
+    },
+    {
+      "key": "publisher",
+      "value": "London, UK: CRC Press"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1518582\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/CP-5000-71820\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/CP-5000-71820"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "1518582"
+    },
+    {
+      "key": "source_key",
+      "value": "2019-05-29T22:57:39Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1518582"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1518582\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-30"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "osti-1518582",
+  "notes": "OES Task 10 Modelling, Verification and Validation of Wave Energy Converters (WECs) is a task under the IEA Technology Collaboration Program for Ocean Energy Systems (OES). The long-term goals are to assess the accuracy of, and establish confidence in, the use of numerical WEC models. to determine a range of validity of existing computational modelling tools, to identify uncertainty related to simulation methodologies and finally to define future research. To some extent, this project builds on the experience from a similar effort carried out to verify modelling of wind turbines as part of the IEA Wind Task 30 on wind OC3-OC5.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [
+    {
+      "name": "16-tidal-and-wave-power"
+    },
+    {
+      "name": "ocean-energy-systems"
+    },
+    {
+      "name": "wave-energy"
+    },
+    {
+      "name": "wave-energy-converters"
+    }
+  ],
+  "title": "OES Task 10 WEC Heaving Sphere Performance Modelling Verification",
+  "url": "https://www.osti.gov/biblio/1518582"
+}

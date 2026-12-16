@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/876554\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/876554\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:03Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/876554\"}]"
     },
     {
       "key": "doi",
@@ -38,11 +38,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its Crossref title names IEA Wind."
+      "value": "Its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:36:32Z"
+      "value": "2026-12-16T14:05:03Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
@@ -63,6 +63,14 @@
     {
       "key": "publisher",
       "value": "Office of Scientific and Technical Information (OSTI)"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"876554\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/BK-500-29436\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/BK-500-29436"
     },
     {
       "key": "resource_kind",
@@ -86,7 +94,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
@@ -94,7 +102,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.2172/876554\",\"http://www.osti.gov/servlets/purl/876554-gTLCLi/\"]"
+      "value": "[\"https://doi.org/10.2172/876554\",\"https://www.osti.gov/biblio/876554\",\"http://www.osti.gov/servlets/purl/876554-gTLCLi/\"]"
     },
     {
       "key": "withdrawn",
@@ -104,12 +112,45 @@
   "groups": [],
   "license_id": "notspecified",
   "name": "doi-10-2172-876554",
-  "notes": "",
-  "owner_org": "unattributed",
+  "notes": "The twenty-third IEA Wind Energy Annual Report reviews the progress during 2000 of the activities in the Implementing Agreement for Co-operation in the Research and Development on Wind Turbine Systems under the auspices of the International Energy Agency (IEA). The agreement and its program, which is known as IEA R&amp;D Wind, is a collaborative venture among 19 contracting parties from 17 IEA member countries and the European Commission.",
+  "owner_org": "nrel",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/876554"
+    }
+  ],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "29-energy-planning-policy-and-economy"
+    },
+    {
+      "name": "coordinated-research-programs"
+    },
+    {
+      "name": "iea"
+    },
+    {
+      "name": "international-cooperation"
+    },
+    {
+      "name": "international-energy-agency"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-turbine-systems"
+    },
+    {
+      "name": "wind-turbines"
+    }
+  ],
   "title": "IEA Wind Energy Annual Report 2000",
   "url": "https://doi.org/10.2172/876554"
 }

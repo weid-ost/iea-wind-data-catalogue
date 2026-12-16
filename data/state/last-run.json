@@ -1,18 +1,124 @@
 {
   "cache": {
-    "hit_rate": 0.75,
-    "hits": 12,
-    "misses": 4
+    "hit_rate": 0.9412,
+    "hits": 16,
+    "misses": 1
   },
   "dropped_dois": [
     {
       "context": "osti:1843208",
       "doi": "10.32040/2242-122x.2021.t396",
       "reason": "did-not-resolve"
+    },
+    {
+      "context": "NLRWindSystems/WOMBAT",
+      "doi": "10.5281/zenodo.23537986",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task31/t31-publications/",
+      "doi": "10.1002/we.2543",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task40/t40-publications/",
+      "doi": "10.1002/we.2676",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task31/t31-publications/",
+      "doi": "10.1002/wene.214",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task-62/task-62-publications/",
+      "doi": "10.1016/b978-0-12-819515-4.00010-6",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task37/",
+      "doi": "10.1088/1742-6596/1037/4/042004",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task31/t31-publications/",
+      "doi": "10.1088/1742-6596/1037/7/072009",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task31/t31-publications/",
+      "doi": "10.1088/1742-6596/1037/7/072030",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task32/t32-publications/",
+      "doi": "10.1088/1742-6596/1102/1/012010/meta",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task40/t40-publications/",
+      "doi": "10.1088/1742-6596/1618/4/042021",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task37/",
+      "doi": "10.1088/1742-6596/1618/4/042029",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task31/t31-publications/",
+      "doi": "10.1088/1742-6596/1618/6/062044",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task31/t31-publications/",
+      "doi": "10.1088/1742-6596/524/1/012105",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task32/t32-publications/",
+      "doi": "10.1088/1742-6596/524/1/012108",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task31/t31-publications/",
+      "doi": "10.1088/1742-6596/524/1/012185",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task37/",
+      "doi": "10.1088/1742-6596/753/6/062011",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task31/t31-publications/",
+      "doi": "10.1088/1742-6596/854/1/012037",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task37/",
+      "doi": "10.2514/6.2019-0540",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task37/",
+      "doi": "10.2514/6.2021-1412",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task40/t40-publications/",
+      "doi": "10.3390/en13195237",
+      "reason": "did-not-resolve"
+    },
+    {
+      "context": "https://iea-wind.org/task31/t31-publications/",
+      "doi": "10.5194/wes-5-1689-2020",
+      "reason": "did-not-resolve"
     }
   ],
-  "events_appended": 217,
-  "finished_at": "2026-12-15T11:48:03Z",
+  "dry_run": false,
+  "events_appended": 258,
+  "finished_at": "2026-12-16T14:20:15Z",
   "harvest_version": "0.1.0",
   "hosts": {
     "api.crossref.org": {
@@ -24,12 +130,13 @@
       "failed": 0,
       "gave_up": 0,
       "max_seconds_per_run": 300.0,
-      "min_request_interval_seconds": 0.5,
+      "min_request_interval_seconds": 1.0,
+      "not_modified": 0,
       "refused": 0,
-      "request_seconds": 260.1,
-      "requests": 245,
+      "request_seconds": 300.0,
+      "requests": 269,
       "retried": 0,
-      "skipped": 0
+      "skipped": 29
     },
     "api.datacite.org": {
       "advertised_limits": {},
@@ -37,9 +144,10 @@
       "gave_up": 0,
       "max_seconds_per_run": 300.0,
       "min_request_interval_seconds": 0.0,
+      "not_modified": 0,
       "refused": 0,
-      "request_seconds": 68.3,
-      "requests": 223,
+      "request_seconds": 50.8,
+      "requests": 489,
       "retried": 0,
       "skipped": 0
     },
@@ -47,11 +155,25 @@
       "advertised_limits": {},
       "failed": 0,
       "gave_up": 0,
-      "max_seconds_per_run": 300.0,
+      "max_seconds_per_run": 480.0,
       "min_request_interval_seconds": 0.0,
+      "not_modified": 0,
       "refused": 0,
-      "request_seconds": 62.1,
-      "requests": 229,
+      "request_seconds": 314.3,
+      "requests": 942,
+      "retried": 0,
+      "skipped": 0
+    },
+    "export.arxiv.org": {
+      "advertised_limits": {},
+      "failed": 0,
+      "gave_up": 0,
+      "max_seconds_per_run": 60.0,
+      "min_request_interval_seconds": 3.0,
+      "not_modified": 0,
+      "refused": 0,
+      "request_seconds": 0.4,
+      "requests": 1,
       "retried": 0,
       "skipped": 0
     },
@@ -61,9 +183,10 @@
       "gave_up": 0,
       "max_seconds_per_run": 300.0,
       "min_request_interval_seconds": 0.0,
+      "not_modified": 0,
       "refused": 0,
-      "request_seconds": 53.3,
-      "requests": 44,
+      "request_seconds": 65.4,
+      "requests": 74,
       "retried": 0,
       "skipped": 0
     },
@@ -71,8 +194,9 @@
       "advertised_limits": {},
       "failed": 0,
       "gave_up": 0,
-      "max_seconds_per_run": 300.0,
+      "max_seconds_per_run": 60.0,
       "min_request_interval_seconds": 0.0,
+      "not_modified": 0,
       "refused": 0,
       "request_seconds": 0.5,
       "requests": 3,
@@ -81,40 +205,50 @@
     },
     "zenodo.org": {
       "advertised_limits": {},
-      "failed": 1,
+      "failed": 0,
       "gave_up": 0,
       "max_seconds_per_run": 300.0,
       "min_request_interval_seconds": 0.0,
+      "not_modified": 0,
       "refused": 0,
-      "request_seconds": 162.7,
-      "requests": 60,
+      "request_seconds": 35.0,
+      "requests": 102,
       "retried": 0,
       "skipped": 0
     }
   },
   "inclusion": {
-    "cited-by": 3,
+    "cited-by": 4,
     "cites": 6,
-    "direct": 739,
-    "none": 193
+    "direct": 530,
+    "none": 197
+  },
+  "last_read": {
+    "arxiv": "2026-12-16T14:20:15Z",
+    "crossref": "2026-12-15T11:48:03Z",
+    "datacite": "2026-12-16T14:20:15Z",
+    "github": "2026-12-16T14:20:15Z",
+    "ieawind": "2026-12-16T14:20:15Z",
+    "osti": "2026-12-16T14:20:15Z",
+    "zenodo": "2026-12-16T14:20:15Z"
   },
   "max_changes": 50,
   "notices": [
     {
-      "deferred": 41,
-      "detail": "41 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
-      "source": "zenodo",
-      "type": "changes_deferred"
-    },
-    {
-      "deferred": 57,
-      "detail": "57 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "deferred": 9,
+      "detail": "9 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
       "source": "osti",
       "type": "changes_deferred"
     },
     {
-      "deferred": 6,
-      "detail": "6 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "deferred": 363,
+      "detail": "363 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "source": "github",
+      "type": "changes_deferred"
+    },
+    {
+      "deferred": 556,
+      "detail": "556 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
       "source": "ieawind",
       "type": "changes_deferred"
     },
@@ -578,6 +712,389 @@
       "url": "https://iea-wind.org/task55/task-55-publications/"
     },
     {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Survey of Utility-Scale Wind and Solar Developers Report",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Community Engagement in Wind Energy – Innovative Approaches to Achieving a Social License",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Irish National Survey of Households Near New Commercial Wind and Solar Farms: Survey Method and Selected Results",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Co-use in Offshore Windfarms",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Consultation with locals is key for successful windfarm development",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Coexistence between offshore wind power and nature conservation: a synthesis of knowledge about preconditions and measures",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Wind Energy End-of-Service Guide: An informational resource for communities to better understand repowering or decommissioning processes for wind turbines and related infrastructure",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "School District Revenue Shocks, Resource Allocations, and Student Achievement: Evidence from the Universe of US Wind Energy Installations",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Understanding Costs Associated With Wind Energy Opposition and Stakeholder Engagement Briefing Document",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
+      "source": "ieawind",
+      "title": "Coevolution of Technology and Society: Case Study of Offshore Windfarm in Japan",
+      "type": "unresolved_citation",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
+      "source": "ieawind",
+      "type": "title_search_failed",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "publication list appears to live in linked PDFs; PDF parsing is out of scope for v1 (fixture iea-11)",
+      "iea_task": "task-39",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2021/05/Report_IEATask_39-SerrationBenchmark.pdf",
+        "https://iea-wind.org/wp-content/uploads/2021/05/report_WTNCBenchmark.pdf",
+        "https://iea-wind.org/wp-content/uploads/2025/01/IEA_Wind_Task39_Phase2_Final_Technical_Report.pdf"
+      ],
+      "source": "ieawind",
+      "type": "coverage_gap_pdf_only",
+      "url": "https://iea-wind.org/task39/t39-publications/"
+    },
+    {
+      "detail": "HTTP 404",
+      "iea_task": "task-39",
+      "source": "ieawind",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/2021/04/29/annual-report-from-iea-pvps-tcp/"
+    },
+    {
+      "confidence": 0.8,
+      "detail": "classified other via llm (model claude-haiku-5-5 prompt v1)",
+      "iea_task": "task-40",
+      "source": "ieawind",
+      "type": "page_not_record_bearing",
+      "url": "https://iea-wind.org/portfolio-item/task-40-publication-2/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2021/01/IEA-Wind-Task-41-Work-Plan.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task41/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2022/08/IEAWind_ForecastingWeatherDrivenEnerSys_TaskProposal_v8.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task51/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2022/09/WindEuropeTechWorkshop_2022_PO083.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task52/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2024/05/Poster_171_LargeScaleDeploymentOfWindLidar_JGottschall.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task52/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task-52_Working-group-1_TI.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task52/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task-52_Working-group-2_LAC.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task52/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task-52_Working-group-3_CT.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task52/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task-52_Working-group-4_Cold-climate.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task52/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task52_Working-group-8_NacelleMountedLidar_in_ComplexTerrain.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task52/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2022/10/IEA-Wind-Task-52_Working-group-5_Digitalisation.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task52/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task-52_Working-group-6_Offshore-SL.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task52/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2025/06/IEA-Wind-Task-52_Working-group-9_Floating-lidar.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task52/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2022/07/IEA_Wind_TCP_Task_-26_Relaunch_Proposal.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task53/task-53-publications/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2024/12/IEA-Wind-Task-59-Proposal.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task59/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2026/10/IEA_Wind_Task62_BRIDGE_Overview_06Oct2026.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task-62/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2026/12/BRIDGE-Network-Privacy-notice.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task-62/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2026/07/task62_AR25.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2024/03/ExCo-87-Newsletter-June-2021.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2021/08/IEA-Wind-TCP-Social-Science-of-Wind-Energy-Acceptance-Task-28-Work-Plan-2020-2024.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task-62/task-62-publications/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2021/05/Reworked-Work-Programme_V1b.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task39/t39-publications/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2021/05/IEA_Wind_Task39_P2_extension_proposal.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task39/t39-publications/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2021/05/IEA-Wind-TCP-Task-39-Fact-Sheet-Amplitude-Modulation-20181006.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task39/t39-publications/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2022/07/FactSheet_LFN-v6.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task39/t39-publications/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2024/11/FactSheet_Tonalities.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task39/t39-publications/"
+    },
+    {
+      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
+      "pdfs": [
+        "https://iea-wind.org/wp-content/uploads/2021/05/WW2021_IcingNoise_presentation.pdf"
+      ],
+      "source": "ieawind",
+      "type": "pdf_not_a_publication",
+      "url": "https://iea-wind.org/task39/t39-publications/"
+    },
+    {
+      "deferred": 268,
+      "detail": "268 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "source": "datacite",
+      "type": "changes_deferred"
+    },
+    {
+      "deferred": 186,
+      "detail": "186 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "source": "zenodo",
+      "type": "changes_deferred"
+    },
+    {
+      "detail": "api.crossref.org took 300 s over 269 requests, so the run stopped asking it at its 300 s budget; 29 requests were not sent and wait for the next run",
+      "failed": 0,
+      "host": "api.crossref.org",
+      "skipped": 29,
+      "type": "host_time_budget_spent"
+    },
+    {
       "action": "review required — no merge was applied",
       "confidence": 0.9934640522875817,
       "evidence": "title similarity 0.99 with the same first author (honing) and year (2026); no shared DOI — REVIEW REQUIRED",
@@ -585,66 +1102,6 @@
       "kind": "fuzzy-title",
       "observed_at": "2026-09-08T15:35:46Z",
       "other": "10.5194/wes-11-1531-2026",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (schlipf) and year (2024); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.10931629",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.13235189",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (froidevaux) and year (2024); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.14439044",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.14447171",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (monnig) and year (2025); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.15380254",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.17333961",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 0.9552238805970149,
-      "evidence": "title similarity 0.96 with the same first author (bortolotti) and year (2025); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.15778456",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T14:06:27Z",
-      "other": "10.5281/zenodo.15784506",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (schicker) and year (2025); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.17605819",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T14:06:27Z",
-      "other": "10.5281/zenodo.17627028",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (schlipf) and year (2026); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.18988934",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T14:06:27Z",
-      "other": "10.5281/zenodo.19111787",
       "type": "merge_proposal"
     },
     {
@@ -659,186 +1116,6 @@
     },
     {
       "action": "review required — no merge was applied",
-      "confidence": 0.9459459459459459,
-      "evidence": "title similarity 0.95 with the same first author (sirkis) and year (2026); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.19055044",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5194/wes-11-1429-2026",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (lozon) and year (2026); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.20218022",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-01T01:11:28Z",
-      "other": "10.5281/zenodo.20218023",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (rettenmeier) and year (2026); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.21037963",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T14:06:27Z",
-      "other": "10.5281/zenodo.22301650",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (kobayashi) and year (2026); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.21224752",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.21986357",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (barber) and year (2026); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.21870982",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.21873268",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (domagalski) and year (2019); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.2531989",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.2541205",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (domagalski) and year (2019); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.2531989",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.2557500",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (domagalski) and year (2019); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.2541205",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.2557500",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (clifton) and year (2019); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.3374355",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.3515444",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (vasiljevic) and year (2019); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.3475599",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.3475609",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (vasiljevic) and year (2019); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.3475599",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.3475617",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (vasiljevic) and year (2019); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.3475599",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.3476763",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (vasiljevic) and year (2019); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.3475609",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.3475617",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (vasiljevic) and year (2019); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.3475609",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.3476763",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (vasiljevic) and year (2019); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.3475617",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.3476763",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (clifton) and year (2020); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.3727098",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.4040546",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (simley) and year (2020); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.3763079",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.3764556",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (alcayaga) and year (2020); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.3908475",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.3909488",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
       "confidence": 0.9027237354085603,
       "evidence": "title similarity 0.90 with the same first author (barber) and year (2020); no shared DOI — REVIEW REQUIRED",
       "identity_key": "10.5281/zenodo.4094623",
@@ -855,106 +1132,6 @@
       "kind": "fuzzy-title",
       "observed_at": "2026-09-08T15:35:46Z",
       "other": "10.5281/zenodo.4094632",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 0.9027237354085603,
-      "evidence": "title similarity 0.90 with the same first author (barber) and year (2020); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.4094624",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.4094631",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 0.9027237354085603,
-      "evidence": "title similarity 0.90 with the same first author (barber) and year (2020); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.4094624",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.4094632",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (papetta) and year (2020); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.4291936",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.4291978",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (schepers) and year (2021); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.4813068",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.4817875",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (schepers) and year (2021); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.4813068",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.4925963",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (schepers) and year (2021); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.4813068",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.5809137",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (schepers) and year (2021); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.4817875",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.4925963",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (schepers) and year (2021); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.4817875",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.5809137",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (schepers) and year (2021); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.4925963",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.5809137",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (clifton) and year (2021); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.5158571",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.5163487",
       "type": "merge_proposal"
     },
     {
@@ -966,96 +1143,102 @@
       "observed_at": "2026-09-08T14:06:27Z",
       "other": "10.5281/zenodo.5714037",
       "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (gertjan) and year (2023); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.8007754",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.8034397",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (afanasieva) and year (2023); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.8116594",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.8335186",
-      "type": "merge_proposal"
-    },
-    {
-      "action": "review required — no merge was applied",
-      "confidence": 1.0,
-      "evidence": "title similarity 1.00 with the same first author (gottschall) and year (2023); no shared DOI — REVIEW REQUIRED",
-      "identity_key": "10.5281/zenodo.8145113",
-      "kind": "fuzzy-title",
-      "observed_at": "2026-09-08T15:35:46Z",
-      "other": "10.5281/zenodo.8241511",
-      "type": "merge_proposal"
     }
   ],
   "ok": true,
   "pending_extraction": 0,
   "records": {
     "pruned": 0,
-    "total": 941,
-    "unchanged": 734,
-    "written": 207
+    "total": 737,
+    "unchanged": 509,
+    "written": 228
   },
+  "run_url": "https://github.com/weid-ost/iea-wind-data-catalogue/actions/runs/49814776870",
   "sources": {
-    "crossref": {
-      "changed": 47,
+    "arxiv": {
+      "changed": 8,
       "deferred": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
+      "not_modified": 0,
       "reachable": true,
-      "seen": 65,
-      "skipped_unchanged": 18
+      "read": "read-in-full",
+      "seen": 8,
+      "skipped_unchanged": 0,
+      "unread": []
+    },
+    "crossref": {
+      "changed": 0,
+      "deferred": 0,
+      "enabled": true,
+      "errors": [
+        "query:iea-wind-task-by-title offset 0: api.crossref.org has had its 300 s for this run; not asking it again until the next run"
+      ],
+      "implemented": true,
+      "not_modified": 0,
+      "reachable": false,
+      "read": "not-read",
+      "seen": 0,
+      "skipped_unchanged": 0,
+      "unread": [
+        "query:iea-wind-task-by-title offset 0: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
+        "api.crossref.org: 2 request(s) not sent, because the host's time budget for the run was spent"
+      ]
     },
     "datacite": {
-      "changed": 16,
-      "deferred": 0,
+      "changed": 50,
+      "deferred": 268,
       "enabled": true,
       "errors": [],
       "implemented": true,
+      "not_modified": 0,
       "reachable": true,
-      "seen": 472,
-      "skipped_unchanged": 456
+      "read": "read-in-full",
+      "seen": 318,
+      "skipped_unchanged": 0,
+      "unread": []
     },
     "github": {
-      "changed": 4,
-      "deferred": 0,
+      "changed": 50,
+      "deferred": 363,
       "enabled": true,
       "errors": [],
       "implemented": true,
+      "not_modified": 0,
       "reachable": true,
-      "seen": 48,
-      "skipped_unchanged": 44
+      "read": "read-in-full",
+      "seen": 413,
+      "skipped_unchanged": 0,
+      "unread": []
     },
     "ieawind": {
       "changed": 50,
-      "deferred": 6,
+      "deferred": 556,
       "enabled": true,
       "errors": [],
       "implemented": true,
+      "not_modified": 0,
       "reachable": true,
-      "seen": 106,
-      "skipped_unchanged": 50
+      "read": "read-in-part",
+      "seen": 606,
+      "skipped_unchanged": 0,
+      "unread": [
+        "api.crossref.org: 27 request(s) not sent, because the host's time budget for the run was spent"
+      ]
     },
     "osti": {
       "changed": 50,
-      "deferred": 57,
+      "deferred": 9,
       "enabled": true,
       "errors": [],
       "implemented": true,
+      "not_modified": 0,
       "reachable": true,
+      "read": "read-in-full",
       "seen": 107,
-      "skipped_unchanged": 0
+      "skipped_unchanged": 48,
+      "unread": []
     },
     "wdh": {
       "changed": 0,
@@ -1065,22 +1248,239 @@
         "Wind Data Hub listing is not machine-readable without credentials (Spike 4, verified 2026-08-31, re-verified 2026-09-01): /api/info advertises an AWS API Gateway that answers 403 'Missing Authentication Token', and the site's /api/datasets/_search proxy rejects GET with 404 and unauthenticated POST with 419 (CSRF). Set $WDH_API_TOKEN if a credential is ever issued; the adapter is disabling itself for this run and existing records are untouched."
       ],
       "implemented": true,
+      "not_modified": 0,
       "reachable": false,
+      "read": "not-read",
       "seen": 0,
-      "skipped_unchanged": 0
+      "skipped_unchanged": 0,
+      "unread": []
     },
     "zenodo": {
       "changed": 50,
-      "deferred": 41,
+      "deferred": 186,
       "enabled": true,
       "errors": [],
       "implemented": true,
+      "not_modified": 0,
       "reachable": true,
-      "seen": 214,
-      "skipped_unchanged": 123
+      "read": "read-in-full",
+      "seen": 236,
+      "skipped_unchanged": 0,
+      "unread": []
     }
   },
-  "started_at": "2026-12-15T11:36:05Z",
+  "started_at": "2026-12-16T14:04:02Z",
+  "task_tables": [
+    {
+      "held": 3,
+      "held_under_another_doi": [
+        {
+          "doi": "10.5281/zenodo.13376316",
+          "held_as": "10.5281/zenodo.13376315",
+          "matched_by": "version",
+          "title": "Uncertainty and metadata"
+        },
+        {
+          "doi": "10.5281/zenodo.13225353",
+          "held_as": "10.5281/zenodo.13225352",
+          "matched_by": "version",
+          "title": "International Energy Agency Wind Task 43 Digitalization: Data Standards Gap Analysis"
+        },
+        {
+          "doi": "10.5281/zenodo.13367815",
+          "held_as": "10.5281/zenodo.13367814",
+          "matched_by": "version",
+          "title": "An Investigation of the Standards Landscape in the Wind Energy Sector"
+        },
+        {
+          "doi": "10.5281/zenodo.13367875",
+          "held_as": "10.5281/zenodo.13367874",
+          "matched_by": "version",
+          "title": "Overview of IEA Wind Task 43 and Risk-based Blade Maintenance Partnership Opportunities"
+        },
+        {
+          "doi": "10.5281/zenodo.13367892",
+          "held_as": "10.5281/zenodo.13367891",
+          "matched_by": "version",
+          "title": "Schema, Taxonomies, and Wind I/O"
+        },
+        {
+          "doi": "10.5281/zenodo.13367906",
+          "held_as": "10.5281/zenodo.13367905",
+          "matched_by": "version",
+          "title": "IEA Task 43 Data Standards Roadmap: Enhancing the Value of Data in the Wind Energy Sector"
+        },
+        {
+          "doi": "10.5281/zenodo.13259625",
+          "held_as": "10.5281/zenodo.13259624",
+          "matched_by": "version",
+          "title": "Enabling Risk-Based Maintenance for Blades through Digitalisation"
+        },
+        {
+          "doi": "10.5281/zenodo.13225290",
+          "held_as": "10.5281/zenodo.13225289",
+          "matched_by": "version",
+          "title": "Wind O&M Digitalization Maturity Model"
+        },
+        {
+          "doi": "10.5281/zenodo.13222882",
+          "held_as": "10.5281/zenodo.13222881",
+          "matched_by": "version",
+          "title": "Utilizing Digitalization through Heuristic Risk-Based Blade Maintenance for Leading Edge Erosion"
+        },
+        {
+          "doi": "10.5281/zenodo.13223465",
+          "held_as": "10.5281/zenodo.13223464",
+          "matched_by": "version",
+          "title": "Progress in the Development of a Damage Growth Model for Leading Edge Erosion Incorporating Inspection Data"
+        },
+        {
+          "doi": "10.5281/zenodo.11289823",
+          "held_as": "10.5281/zenodo.4549875",
+          "matched_by": "version",
+          "title": "OpenOA: An Open-Source Codebase For Operational Analysis of Wind Farms"
+        },
+        {
+          "doi": "10.5281/zenodo.10818798",
+          "held_as": "10.5281/zenodo.4710168",
+          "matched_by": "version",
+          "title": "IEA-Task-43/digital_wra_data_standard: 1.3.0-2024.03"
+        },
+        {
+          "doi": "10.5281/zenodo.8145289",
+          "held_as": "10.5281/zenodo.8145288",
+          "matched_by": "version",
+          "title": "zEPHYR – Coopetition in Wind Energy: A Strategic Imperative"
+        },
+        {
+          "doi": "10.5281/zenodo.7940068",
+          "held_as": "10.5281/zenodo.7940065",
+          "matched_by": "version",
+          "title": "Powerful Power Curves: A Production-Proven, Open-Source Schema for Wind Turbine Power Curves"
+        },
+        {
+          "doi": "10.5281/zenodo.7776150",
+          "held_as": "10.5281/zenodo.7776149",
+          "matched_by": "version",
+          "title": "Open Source for Technology Transfer"
+        },
+        {
+          "doi": "10.5281/zenodo.7753610",
+          "held_as": "10.5281/zenodo.7753609",
+          "matched_by": "version",
+          "title": "Wind Turbine Reliability Benchmarking to Reduce O&M Costs"
+        },
+        {
+          "doi": "10.5281/zenodo.7753391",
+          "held_as": "10.5281/zenodo.7753390",
+          "matched_by": "version",
+          "title": "Combating WEC Throughout The Drivetrain"
+        },
+        {
+          "doi": "10.5281/zenodo.7753710",
+          "held_as": "10.5281/zenodo.7753709",
+          "matched_by": "version",
+          "title": "Leveraging Complementary Behaviors Between Vibration and Wear Debris Gearbox Condition Monitoring"
+        },
+        {
+          "doi": "10.5281/zenodo.7753415",
+          "held_as": "10.5281/zenodo.7753414",
+          "matched_by": "version",
+          "title": "Review of Pitch Bearing Research Related to the Design Guide Update"
+        },
+        {
+          "doi": "10.5281/zenodo.7753545",
+          "held_as": "10.5281/zenodo.7753544",
+          "matched_by": "version",
+          "title": "Anomaly Detection for Monitoring the Health of Wind Onshore and Offshore Turbine Foundations"
+        },
+        {
+          "doi": "10.5281/zenodo.7753665",
+          "held_as": "10.5281/zenodo.7753664",
+          "matched_by": "version",
+          "title": "Digitalization Strategy & Roadmap – Use Cases"
+        },
+        {
+          "doi": "10.5281/zenodo.7753485",
+          "held_as": "10.5281/zenodo.7753484",
+          "matched_by": "version",
+          "title": "Offshore Wind Condition Monitoring and Data Analytics"
+        },
+        {
+          "doi": "10.5281/zenodo.7753451",
+          "held_as": "10.5281/zenodo.7753450",
+          "matched_by": "version",
+          "title": "ROMEO Project"
+        },
+        {
+          "doi": "10.5281/zenodo.7753751",
+          "held_as": "10.5281/zenodo.7753750",
+          "matched_by": "version",
+          "title": "Leveraging Digitalization to Reduce Blade O&M Costs from IEA Task 43"
+        },
+        {
+          "doi": "10.5281/zenodo.5156672",
+          "held_as": "10.5281/zenodo.5156671",
+          "matched_by": "version",
+          "title": "IEA Wind Task 43 Meeting 3 Proceedings (Virtual)"
+        },
+        {
+          "doi": "10.5281/zenodo.4562392",
+          "held_as": "10.5281/zenodo.4562391",
+          "matched_by": "version",
+          "title": "Wind Energy as a Use Case for General Energy System Integration"
+        },
+        {
+          "doi": "10.5281/zenodo.3923537",
+          "held_as": "10.5281/zenodo.3923536",
+          "matched_by": "version",
+          "title": "e-WindLidar Toolbox"
+        },
+        {
+          "doi": "10.5281/zenodo.3782884",
+          "held_as": "10.5281/zenodo.3782883",
+          "matched_by": "version",
+          "title": "Proceedings of the IEA Wind Topical Expert Meeting #92 on Wind Energy and Digitalization"
+        },
+        {
+          "doi": "10.5281/zenodo.4310031",
+          "held_as": "10.5281/zenodo.4310030",
+          "matched_by": "version",
+          "title": "IEA Wind Task 43 on Wind Energy Digitalization: Task Launch Overview"
+        }
+      ],
+      "iea_task": [
+        "task-43"
+      ],
+      "missing": [],
+      "rows": 37,
+      "rows_with_doi": 32,
+      "rows_with_doi_held": 32,
+      "unmatched": [
+        {
+          "reason": "no DOI, and no listed record has this title",
+          "title": "IEA Wind Task 43 Metadata Challenge webinar series #8"
+        },
+        {
+          "reason": "no DOI, and no listed record has this title",
+          "title": "IEA Wind Task 43 Metadata Challenge webinar series #7"
+        },
+        {
+          "reason": "no DOI, and no listed record has this title",
+          "title": "Update: Risk-Based Maintenance – Inspection & Repair"
+        },
+        {
+          "reason": "no DOI, and no listed record has this title",
+          "title": "IEA Wind Task 43: grand challenges in the digitalisation of wind energy"
+        },
+        {
+          "reason": "no DOI, and no listed record has this title",
+          "title": "IEA Wind Task 43: Enabling risk-based maintenance through digitalisation"
+        }
+      ],
+      "url": "https://iea-wind.org/task43/t43-publications/"
+    }
+  ],
   "unmapped_licenses": [
     {
       "identity_key": "10.1002/we.1588",
@@ -1121,11 +1521,6 @@
       "identity_key": "10.1038/s41560-021-00810-z",
       "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
       "name": "doi-10-1038-s41560-021-00810-z"
-    },
-    {
-      "identity_key": "10.1109/access.2021.3064888",
-      "license_raw": "https://creativecommons.org/licenses/by/4.0/legalcode",
-      "name": "doi-10-1109-access-2021-3064888"
     },
     {
       "identity_key": "10.1109/mim.2023.10146566",
@@ -1178,11 +1573,6 @@
       "name": "doi-10-2314-kxp-1790034779"
     },
     {
-      "identity_key": "10.32604/ee.2021.017464",
-      "license_raw": "https://doi.org/10.32604/TSP-CROSSMARKPOLICY",
-      "name": "doi-10-32604-ee-2021-017464"
-    },
-    {
       "identity_key": "10.34657/21046",
       "license_raw": "Creative Commons Attribution-NonDerivs 3.0 Germany",
       "name": "doi-10-34657-21046"
@@ -1228,19 +1618,9 @@
       "name": "doi-10-48550-arxiv-2612-22140"
     },
     {
-      "identity_key": "10.5281/zenodo.10961974",
-      "license_raw": "NOASSERTION",
-      "name": "doi-10-5281-zenodo-10961974"
-    },
-    {
       "identity_key": "10.5281/zenodo.1284068",
       "license_raw": "Open Access",
       "name": "doi-10-5281-zenodo-1284068"
-    },
-    {
-      "identity_key": "10.5281/zenodo.1284069",
-      "license_raw": "Open Access",
-      "name": "doi-10-5281-zenodo-1284069"
     },
     {
       "identity_key": "10.5281/zenodo.15191296",
@@ -1253,34 +1633,24 @@
       "name": "doi-10-5281-zenodo-3763078"
     },
     {
-      "identity_key": "10.5281/zenodo.3763079",
-      "license_raw": "Open Access",
-      "name": "doi-10-5281-zenodo-3763079"
-    },
-    {
-      "identity_key": "10.5281/zenodo.3764556",
-      "license_raw": "Open Access",
-      "name": "doi-10-5281-zenodo-3764556"
-    },
-    {
       "identity_key": "10.5281/zenodo.5851605",
       "license_raw": "Open Access",
       "name": "doi-10-5281-zenodo-5851605"
     },
     {
-      "identity_key": "10.5281/zenodo.5851606",
-      "license_raw": "Open Access",
-      "name": "doi-10-5281-zenodo-5851606"
-    },
-    {
-      "identity_key": "10.5281/zenodo.6330754",
-      "license_raw": "Open Access",
-      "name": "doi-10-5281-zenodo-6330754"
-    },
-    {
       "identity_key": "github|Energinet-SimTools/MTB",
       "license_raw": "NOASSERTION",
       "name": "github-energinet-simtools-mtb"
+    },
+    {
+      "identity_key": "github|IEA-Wind-Task-32/wind-lidar-ontology",
+      "license_raw": "NOASSERTION",
+      "name": "github-iea-wind-task-32-wind-lidar-ontology"
+    },
+    {
+      "identity_key": "github|Ivancheng7/censored-wind-identifiability",
+      "license_raw": "NOASSERTION",
+      "name": "github-ivancheng7-censored-wind-identifiability"
     },
     {
       "identity_key": "github|Matt1365/wind-blade-erosion-aep",
@@ -1303,6 +1673,11 @@
       "name": "github-efirvida-aeroelast"
     },
     {
+      "identity_key": "github|octue/octue-sdk-python",
+      "license_raw": "NOASSERTION",
+      "name": "github-octue-octue-sdk-python"
+    },
+    {
       "identity_key": "github|seabilwe/wind-site-za",
       "license_raw": "NOASSERTION",
       "name": "github-seabilwe-wind-site-za"
@@ -1314,6 +1689,7 @@
     }
   ],
   "unreachable_sources": [
+    "crossref",
     "wdh"
   ],
   "validation_violations": []

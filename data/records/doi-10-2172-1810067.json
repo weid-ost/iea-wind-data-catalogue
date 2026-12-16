@@ -1,0 +1,152 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Weber, Jochem\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Marquis, Melinda\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Lemke, Alexsandra\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Cooperman, Aubryn\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Draxl, Caroline\",\"orcid\":\"0000-0001-5532-6268\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Lopez, Anthony\",\"orcid\":\"0000-0002-5006-1675\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Roberts, Owen\",\"orcid\":\"0000-0002-8945-3967\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Shields, Matt\",\"orcid\":\"0000-0002-0698-3816\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:13Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1810067\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.2172/1810067"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-16T14:05:13Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.2172/1810067"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-16T14:05:13Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1810067\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2021-07-19"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1810067\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/TP-5000-80017\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/TP-5000-80017"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "technical-report"
+    },
+    {
+      "key": "source_id",
+      "value": "1810067"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-03-03T08:34:44Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1810067"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1810067\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-2172-1810067",
+  "notes": "On March 2-3, 2021, the National Renewable Energy Laboratory (NREL) conducted a virtual workshop to evaluate the status, potential development, and technical viability of AWE systems as a source of energy in the United States. Stakeholder input provided at the workshop will contribute to the report to Congress. This report summarizes key workshop findings, current technology research and development activities in the United States, and opportunities and potential modes of collaboration and coordination for future technology research and development activities. The workshop focused on U.S. stakeholders in AWE, with approximately 100 experts and industry stakeholders from AWE technology developers, operators, engineering firms, consultants, government, national laboratories, and university researchers. The workshop began with an explanation from DOE's Wind Energy Technologies Office (WETO) Technology Manager, Ben Hallissy, of the context and purpose of the workshop, including a request from Congress that the U.S. Department of Energy (DOE) deliver a \"report on the potential for, and technical viability of, airborne wind energy systems to provide a significant source of energy in the United States, including a summary of research, development, demonstration, and commercialization needs, including an estimate of Federal funding requirements, to further examine and validate the technical and economic viability of airborne wind energy concepts over the 10-year period.\" The workshop began with brief introductions from attendees who explained their interest in AWE. Nicolas El Hayek of Planair summarized the proceedings from the AWE workshop held in September 2020 by the International Energy Agency (IEA) Wind Task 11. This was followed by a presentation by Roland Schmehl of TU-Delft summarizing European AWE R&amp;D efforts. Chris Vermillion of North Carolina State University and Jason Jonkman of NREL presented an overview of U.S. R&amp;D efforts. Then five panelists discussed AWE markets, sizes of AWE systems, challenges, and opportunities. Panelists included: Cristina Archer, professor at the College of Earth, Ocean, and Environment and associate director at the Center for Research in Wind (CReW) at the University of Delaware; Stephan Brabeck, chief technology officer at SkySails; Thierry Delahave, innovation and technology development lead at Saipem; Rob Creighton, founder and chief executive officer at WindLift; and David Schaefer, founder and chief executive officer at eWind Solutions. The second day of the workshop began with a brief overview of five key topics that are crucial to enabling AWE in the United States. These topics range from estimates of the U.S. wind resource, technical generation potential, economic analysis, environmental challenges, status of current technology and R&amp;D activities, and needed activities to enable commercialization of AWE. This set the stage for a robust discussion in breakout groups where individuals could offer their opinions on the potential opportunities for AWE in the United States. The following topics were discussed in the breakout groups: resource potential and energy output, technical potential, social and environmental impacts, and permitting, techno-economic analysis and markets, technology assessment and upscaling and demonstration and commercialization needs. The second day concluded with reports by the NREL research team, communicating the key themes and outcomes from each of the breakout group discussions.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1810067"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "29-energy-planning-policy-and-economy"
+    },
+    {
+      "name": "airborne-wind-energy"
+    },
+    {
+      "name": "airborne-wind-energy-demonstration"
+    },
+    {
+      "name": "airborne-wind-energy-technical-potential"
+    },
+    {
+      "name": "airborne-wind-energy-techno-economic-analysis"
+    },
+    {
+      "name": "siting"
+    },
+    {
+      "name": "techno-economic-analysis"
+    },
+    {
+      "name": "workshop-proceedings"
+    }
+  ],
+  "title": "Proceedings of the 2021 Airborne Wind Energy Workshop",
+  "url": "https://www.osti.gov/biblio/1810067"
+}

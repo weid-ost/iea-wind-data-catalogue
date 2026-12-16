@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 26\",\"provenance\":\"pattern\",\"task\":\"task-26\",\"url\":\"https://api.crossref.org/works/10.2172/1215292\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1215292\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 26\",\"provenance\":\"pattern\",\"task\":\"task-26\",\"url\":\"https://api.crossref.org/works/10.2172/1215292\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1215292\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:48Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1215292\"}]"
     },
     {
       "key": "doi",
@@ -42,11 +42,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its title names Task 26; its Crossref title names IEA Wind."
+      "value": "Its title names Task 26; its Crossref title names IEA Wind; its OSTI record names IEA Wind."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:36:32Z"
+      "value": "2026-12-16T14:04:48Z"
     },
     {
       "key": "lifecycle_state",
@@ -54,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
@@ -69,12 +69,20 @@
       "value": "Office of Scientific and Technical Information (OSTI)"
     },
     {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1215292\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/TP-6A20-64332\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/TP-6A20-64332"
+    },
+    {
       "key": "resource_kind",
       "value": "report"
     },
     {
       "key": "resource_type",
-      "value": "report"
+      "value": "technical-report"
     },
     {
       "key": "source_id",
@@ -90,7 +98,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"crossref\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
@@ -98,7 +106,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.2172/1215292\",\"https://www.osti.gov/servlets/purl/1215292/\"]"
+      "value": "[\"https://doi.org/10.2172/1215292\",\"https://www.osti.gov/biblio/1215292\",\"https://www.osti.gov/servlets/purl/1215292/\"]"
     },
     {
       "key": "withdrawn",
@@ -112,12 +120,33 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-2172-1215292",
-  "notes": "",
-  "owner_org": "fraunhofer-iwes",
+  "notes": "This report builds from a similar previous analysis (Schwabe et al., 2011) exploring the differences in cost of wind energy in 2008 among countries participating in IEA Wind Task 26 at that time. The levelized cost of energy (LCOE) is a widely recognized metric for understanding how technology, capital investment, operations, and financing impact the life-cycle cost of building and operating a wind plant. Schwabe et al. (2011) apply a spreadsheet-based cash flow model developed by the Energy Research Centre of the Netherlands (ECN) to estimate LCOE. This model is a detailed, discounted cash flow model used to represent the various cost structures in each of the participating countries from the perspective of a financial investor in a domestic wind energy project. This model is used for the present analysis as well, and comparisons are made for those countries who contributed to both reports, Denmark, Germany, and the United States.",
+  "owner_org": "nrel",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1215292"
+    }
+  ],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "cost-of-wind-energy"
+    },
+    {
+      "name": "international-energy-agency-iea"
+    },
+    {
+      "name": "task-26"
+    },
+    {
+      "name": "wind-energy-economic-analysis"
+    }
+  ],
   "title": "IEA Wind Task 26. Wind Technology, Cost and Performance Trends in Denmark, Germany, Ireland, Norway, the European Union, and the United States. 2007 - 2012",
   "url": "https://doi.org/10.2172/1215292"
 }
