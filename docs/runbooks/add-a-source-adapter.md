@@ -262,7 +262,7 @@ payload rather than inventing one:
 ```sh
 mkdir -p data/fixtures/mysource/raw
 curl -sS -H 'Accept: application/json' \
-  -A 'iea-wind-data-catalogue/0.1 (+https://github.com/weid-ost/iea-wind-data-catalogue; tom@octue.com)' \
+  -A "$(uv run python -c 'import harvest; print(harvest.USER_AGENT)')" \
   https://example.org/api/records/123 \
   | python -m json.tool > data/fixtures/mysource/raw/mys-01-canonical.json
 ```

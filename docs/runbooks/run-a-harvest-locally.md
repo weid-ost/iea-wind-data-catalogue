@@ -197,8 +197,10 @@ and GitHub's READMEs and release lists are asked conditionally
 `harvest.http.HarvestClient` implements all of this for you; use it rather than
 raw `httpx`:
 
-- descriptive **User-Agent with a contact address**:
-  `iea-wind-data-catalogue/0.1 (+https://github.com/weid-ost/iea-wind-data-catalogue; tom@octue.com)`
+- descriptive **User-Agent with a contact address**: `harvest.USER_AGENT`,
+  which names the repository and `harvest.CONTACT_EMAIL`, the project's shared
+  mailbox. That constant is the only place the address is written; Crossref's
+  `mailto` reads it too
 - **`robots.txt` honoured per host**
 - **throttled** to 5 requests/second
 - **conditional GETs**, where the call site can serve a 304: `If-None-Match` /

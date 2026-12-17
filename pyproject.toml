@@ -5,7 +5,7 @@ description = "IEA Wind Data Catalogue harvester — deterministic Tier-1 adapte
 readme = "README.md"
 requires-python = "==3.12.*"
 license = { text = "MIT" }
-authors = [{ name = "Tom Clark", email = "tom@octue.com" }]
+authors = [{ name = "Tom Clark" }]
 
 # ---------------------------------------------------------------------------
 # ADR-0034: pinned everything, no auto-updates.

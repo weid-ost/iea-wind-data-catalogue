@@ -3,8 +3,8 @@
 Source
     ``https://api.crossref.org/works``, the REST listing route, with ``mailto``
     in the query so we land in Crossref's `polite pool
-    <https://api.crossref.org/swagger-ui/index.html>`_. The project User-Agent
-    already carries the same address.
+    <https://api.crossref.org/swagger-ui/index.html>`_. The address is
+    :data:`harvest.CONTACT_EMAIL`, which the project User-Agent also carries.
 
     The queries themselves live in ``sources.yaml`` under ``crossref.queries``
     (see :meth:`CrossrefAdapter._query_urls`). Today there is one:
@@ -126,6 +126,7 @@ import re
 from typing import Any, Iterable, Iterator
 from urllib.parse import urlencode
 
+from harvest import CONTACT_EMAIL
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
 from harvest.describe import ZENODO_DOI, describe
 from harvest.doi import DoiDropLog, normalise_doi
@@ -722,9 +723,7 @@ class CrossrefAdapter(Adapter):
         if offset:
             query["offset"] = str(offset)
         query["select"] = ",".join(SELECT_FIELDS)
-        mailto = str(self.config.get("mailto") or "").strip()
-        if mailto:
-            query["mailto"] = mailto
+        query["mailto"] = CONTACT_EMAIL
         return f"{self._api()}?{urlencode(query)}"
 
     def _query_urls(self, rows: int) -> list[tuple[str, str]]:
@@ -774,8 +773,7 @@ class CrossrefAdapter(Adapter):
         return "datacite" not in described_by and not ZENODO_DOI.match(doi)
 
     def _work_url(self, doi: str) -> str:
-        mailto = str(self.config.get("mailto") or "").strip()
-        return f"{self._api()}/{doi}" + (f"?{urlencode({'mailto': mailto})}" if mailto else "")
+        return f"{self._api()}/{doi}?{urlencode({'mailto': CONTACT_EMAIL})}"
 
     def _work(self, client: HarvestClient, doi: str, url: str) -> RawObservation | None:
         """The describe step's answer: Crossref's record of one DOI, or ``None``

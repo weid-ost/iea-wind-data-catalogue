@@ -106,6 +106,7 @@ import re
 from typing import Any, Iterable
 from urllib.parse import urljoin, urlsplit
 
+from harvest import CONTACT_EMAIL
 from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
 from harvest.doi import DoiDropLog, extract_dois, normalise_doi, resolve_or_drop
@@ -947,7 +948,7 @@ class IeaWindAdapter(Adapter):
             try:
                 response = client.get(
                     TITLE_SEARCH_ENDPOINT,
-                    params={"query.bibliographic": title, "rows": 3, "mailto": "tom@octue.com"},
+                    params={"query.bibliographic": title, "rows": 3, "mailto": CONTACT_EMAIL},
                     timeout=20.0,
                 )
                 status = getattr(response, "status_code", None)

@@ -23,7 +23,6 @@
 version: 1
 
 defaults:
-  user_agent: "iea-wind-data-catalogue/0.1 (+https://github.com/weid-ost/iea-wind-data-catalogue; tom@octue.com)"
   respect_robots: true
   min_request_interval_seconds: 0.2
 
@@ -130,8 +129,8 @@ sources:
     precedence: 20
     source_key: "deposited.date-time — NOT indexed, which churns without content change"
     api: "https://api.crossref.org/works"
-    # Land in the polite pool. The project User-Agent already carries the address.
-    mailto: "tom@octue.com"
+    # Every request carries `mailto=` harvest.CONTACT_EMAIL, the project's
+    # shared mailbox, which lands it in Crossref's polite pool (`hosts` above).
     # All three ISSNs verified live against api.crossref.org on 2026-08-31.
     # `journals` is the register the `filter: issn:` queries below draw on; the
     # adapter reads `queries`, not this list.
