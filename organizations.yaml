@@ -18,6 +18,11 @@
 #             whole text as written: one rule for a family of names, such as
 #             the Task GitHub organisations' logins, which have no separator
 #             an alias could find (IEAWindTask37, IEAWind-Task19)
+#
+# A repository is not an institution. Zenodo, GitHub, OSTI and arXiv hold
+# works; they did not make them. None is an entry here, so a publisher that
+# names only the repository ("Zenodo") matches nothing, and a record whose
+# sources name no institution here is `unattributed`, wherever it is held (#76).
 
 version: 1
 
@@ -97,20 +102,12 @@ organizations:
     country: CH
     unverified: true
 
-  - name: zenodo-community
-    title: Zenodo (community deposit, no institutional attribution)
-    description: >-
-      Fallback owner for records harvested from a Zenodo community where the
-      deposit states no resolvable institutional affiliation. Deliberately
-      explicit rather than leaving `owner_org` null, so "we do not know" is
-      visible on the record page instead of being invisible.
-    aliases: ["Zenodo"]
-
   - name: unattributed
     title: Unattributed
     description: >-
-      Owner of last resort. A record here is a curation task, not a failure —
-      the run report counts them.
+      Owner of last resort: every record whose sources name no institution
+      in this register, whichever repository holds it. A record here is a
+      curation task, not a failure.
 
   - name: iea-wind
     title: IEA Wind TCP (Technology Collaboration Programme)

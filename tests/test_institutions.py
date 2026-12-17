@@ -124,24 +124,21 @@ class TestWhatItRefusesToGuess:
         assert owner == DEFAULT_OWNER_ORG
         assert basis == "fallback"
 
-    def test_the_fallback_is_a_curation_task_not_a_null_in_a_facet(self) -> None:
+    def test_the_fallback_is_a_curation_task_not_a_null(self) -> None:
         assert DEFAULT_OWNER_ORG in config.organization_names()
 
-    def test_a_zenodo_deposit_that_states_no_affiliation_says_so_specifically(self) -> None:
-        """`zenodo-community` is a truer statement than `unattributed`."""
-        owner, _ = infer_owner_org({"title": "T"}, source_systems=["zenodo"])
-        assert owner == "zenodo-community"
+    @pytest.mark.parametrize("repository", ["Zenodo", "GitHub", "OSTI", "arXiv", "Mendeley Data"])
+    def test_a_repository_is_not_an_institution(self, repository: str) -> None:
+        """#76: 147 records named Zenodo as publisher, and an entry's "Zenodo"
+        alias attributed them to it, as if the repository that holds a work had
+        made it. A repository anyone deposits in names no institution."""
+        assert match_organization(repository) is None
+        assert infer_owner_org({"title": "T", "publisher": repository}) == (DEFAULT_OWNER_ORG, "fallback")
 
-    def test_any_system_that_describes_it_on_zenodo_says_so(self) -> None:
-        """Which systems describe a record decides, not which scraped last (#54).
-
-        Four records DataCite and Zenodo both describe carry "DHI Technical
-        Report" as publisher, which names no register entry; they fell back to
-        `zenodo-community` only while Zenodo happened to be the last to scrape.
-        """
-        effective = {"title": "T", "publisher": "DHI Technical Report"}
-        assert infer_owner_org(effective, ["datacite", "zenodo"])[0] == "zenodo-community"
-        assert infer_owner_org(effective, ["datacite", "ieawind"])[0] == DEFAULT_OWNER_ORG
+    def test_a_deposit_naming_only_its_repository_still_finds_its_institution(self) -> None:
+        """The repository is skipped, not the record: a later signal still counts."""
+        effective = {"publisher": "Zenodo", "container": "Technical University of Denmark"}
+        assert infer_owner_org(effective) == ("dtu", "container")
 
     def test_a_copublished_dataset_is_attributed_to_one_of_its_institutions(self) -> None:
         """Stated plainly: this is attribution, not ownership, and it picks one."""
@@ -166,6 +163,28 @@ class TestEveryRecordCarriesOne:
         ):
             owner, _ = infer_owner_org(effective)
             assert owner in known, effective
+
+    def test_a_zenodo_deposit_naming_no_institution_is_unattributed(
+        self, repo: Path, events_dir: Path
+    ) -> None:
+        """#76, end to end: Zenodo holds it and is its publisher; nobody made it there."""
+        record_scrape(
+            KEY, "zenodo", "1234", "rev-1",
+            {"title": "T", "url": "https://zenodo.org/records/1234", "publisher": "Zenodo"},
+            events_dir=events_dir, observed_at="2026-01-01T00:00:00Z",
+        )
+
+        result = materialize_all(root=repo)
+
+        assert result.ok, result.violations
+        package = json.loads(
+            (repo / "data" / "records" / "doi-10-5281-zenodo-1234.json").read_text(encoding="utf-8")
+        )
+        assert package["owner_org"] == DEFAULT_OWNER_ORG
+        extras = {extra["key"]: extra["value"] for extra in package["extras"]}
+        assert json.loads(extras["provenance"])["owner_org"] == {
+            "extraction_method": "pattern", "basis": "fallback",
+        }
 
     def test_a_materialised_record_has_an_owner_and_passes_the_gate(
         self, repo: Path, events_dir: Path

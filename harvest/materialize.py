@@ -434,7 +434,7 @@ def to_ckan_package(
     # ADR-0021: a record CKAN would refuse is not CKAN-compatible, and CKAN
     # refuses an unowned dataset. infer_owner_org always returns a register
     # entry, so owner_org is present on every record (product-e2e-02).
-    institution = infer_owner_org(effective, resolved.source_systems, root)
+    institution = infer_owner_org(effective, root=root)
 
     package: dict[str, Any] = {
         "name": resolved.slug,

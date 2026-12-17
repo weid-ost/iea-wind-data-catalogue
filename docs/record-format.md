@@ -564,5 +564,5 @@ field ever enters the record format
 | sources not read in full | `data/state/last-run.json` → `sources.*.read`, `last_read`, `run_url` | the same card names each source a run had read and the latest could not, with the date it was last read, and each read in part, linked to the term's definition (`r-10` … `r-13`). The About page links the run |
 | notices | `data/state/last-run.json` → `notices` | the curator's short monthly read |
 | tasks | `groups.yaml` | task chips, task pages, facet labels |
-| institutions | `organizations.yaml` | institution facet |
+| institutions | `organizations.yaml` | the record page's Institution row, and the names a search finds it by |
 | hosts | `extras.published_at` (named in the harvest by `vocabulary.yaml` → `hosts`) | the Published at facet and row |

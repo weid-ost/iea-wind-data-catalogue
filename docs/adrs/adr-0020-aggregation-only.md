@@ -14,6 +14,14 @@ tags: [premise, product]
 
 ## Status
 
+> **Amended 2026-12-16 (#76): one fallback owner.** The follow-on below named
+> two deliberately explicit fallback owners, `zenodo-community` and
+> `unattributed`. Zenodo is a repository, not an institution, and the entry's
+> "Zenodo" alias attributed every deposit whose publisher was Zenodo to it: 147
+> records, beside the 2 a per-source fallback gave it. The entry and that
+> fallback are gone. A record whose sources name no institution is
+> `unattributed`, wherever it is held, and its record page says so.
+
 **Accepted.** This is the premise every other decision rests on. Supersedes
 ADR-0009 (org/group taxonomy as a permissions model) and ADR-0010
 (invite-only registration) from the CKAN plan — see [[ckan-promotion-path]] §11.
@@ -92,9 +100,9 @@ people already publish and reflects what it finds.
 
 - Every record page carries a "report an issue at the source" link, so fixes
   flow to where they stick.
-- `organizations.yaml` includes deliberately explicit fallback owners
-  (`zenodo-community`, `unattributed`) so that "we do not know who owns this"
-  is visible on the record page rather than invisible.
+- `organizations.yaml` includes a deliberately explicit fallback owner,
+  `unattributed`, so that "we do not know who owns this" is visible on the
+  record page rather than invisible (as amended, #76).
 
 ## Source
 

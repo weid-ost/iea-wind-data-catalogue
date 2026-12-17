@@ -409,7 +409,9 @@ terms:
     definition: >-
       The organisation the catalogue attributes the record to, resolved against
       organizations.yaml. It is the depositing or publishing organisation, not
-      necessarily every author's affiliation.
+      necessarily every author's affiliation. A repository that holds the work,
+      such as Zenodo or GitHub, is not its institution: a record whose sources
+      name no organisation in the register is Unattributed.
 
   - name: origin
     label: Origin

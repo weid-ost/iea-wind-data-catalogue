@@ -1608,7 +1608,7 @@ const records = defineCollection({
 | sources not read in full | `data/state/last-run.json` → `sources.*.read`, `last_read`, `run_url` | the same card names each source a run had read and the latest could not, with the date it was last read, and each read in part; the phrase links to its definition on the Definitions page. Warning state when it names one that was not read (fixtures `r-10` … `r-13`, #40). A source no run has read is not named: the About page's status table says "never", and its status sentence links `run_url` |
 | notices | `data/state/last-run.json` → `notices` | the curator's short monthly read |
 | tasks | `groups.yaml` | task chips, task pages, facet labels |
-| institutions | `organizations.yaml` | institution facet |
+| institutions | `organizations.yaml` | the record page's Institution row, and the names a search finds it by |
 | hosts | `extras.published_at`, named in the harvest by `vocabulary.yaml` → `hosts` | the Published at facet and row; the site names no host itself |
 | dead links | `data/state/link-check.json` → `dead_by_record` | optional "source link unreachable" note. **Never** in the record: HTTP status would churn byte-stable records |
 | merge proposals | `data/state/merge-proposals.json` | curator review queue; not rendered publicly |
@@ -1701,12 +1701,15 @@ Per-record rendering notes:
   kinds. A kind's generic type ("Dataset", "Report (unspecified)") stands
   without the bracket. A type the vocabulary does not define shows its raw
   value under its stored kind (fixture `r-15`).
-* The facets are task, type (grouped by kind), year, licence, Published at
-  (`host`), institution and availability. The search island filters the
+* The facets are, in this order, task, availability, type (grouped by kind),
+  year and Published at (`host`) (#75). The search island filters the
   embedded listing client-side from `data-*` attributes on each listed record;
-  the query parameters are `task`, `kind`, `type`, `year`, `licence`, `host`,
-  `institution`, `availability`, `q` and `page`, and `kind` and `type` filter
-  as one (a record matches when either is checked). There is no search index.
+  the query parameters are `task`, `availability`, `kind`, `type`, `year`,
+  `host`, `q` and `page`, and `kind` and `type` filter as one (a record
+  matches when either is checked). Licence and institution are not facets:
+  the search text holds every name `organizations.yaml` gives the record's
+  institution, and its licence's id, title and source wording. There is no
+  search index.
 * `/not-included/` (#39, linked from About) lists every record `allEntries()`
   holds and `catalogue()` does not: each with its routes (`routeLabel()` of a
   route claim's label, in `sources.yaml`'s `route_labels` words; linked to its

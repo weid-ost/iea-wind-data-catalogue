@@ -13,6 +13,13 @@ tags: [vocabulary, classification, record-format, site, definitions]
 
 ## Status
 
+> **Amended 2026-12-16 (#75): §2's facets are five, in this order: task,
+> availability, type, year and Published at.** Licence and institution leave
+> the sidebar. The search box finds a record by either instead: by every name
+> `organizations.yaml` gives its institution ("NREL"), and by its licence's id,
+> its title or the wording its source used. `check-render` fails a build whose
+> facets differ or come in another order.
+>
 > **Amended 2026-12-15 (HM-6, final review of #62): the gate covers every
 > term a harvest value is shown by.** `check_vocabulary()` checked the kinds,
 > the types and the access statuses only, so deleting `inclusion-basis`,

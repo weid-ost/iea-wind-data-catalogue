@@ -1,7 +1,7 @@
 /**
  * `groups.yaml` (= the IEA Wind Tasks) and `organizations.yaml`, which are
  * canonical data in the repository rather than site configuration. Task chips,
- * task labels and the institution facet all resolve through here; never
+ * task labels and a record's institution all resolve through here; never
  * string-match a task number, because iea-wind.org renumbered several
  * (19 -> 54, 34 -> 59) and both numbers appear in the wild.
  */
@@ -22,6 +22,8 @@ export interface Organization {
   /** The Research Organization Registry IRI, when the register carries one. */
   ror?: string;
   country?: string;
+  /** Other names the organisation goes by ("NREL"), as the harvest matches them. */
+  aliases?: string[];
 }
 
 export const groups: Group[] = GROUPS as Group[];
@@ -58,3 +60,14 @@ export const organization = (name?: string): Organization | undefined =>
 
 export const organizationTitle = (name?: string): string | undefined =>
   name ? (orgsByName.get(name)?.title ?? name) : undefined;
+
+/**
+ * Every name the register gives an organisation, its title first: what a search
+ * finds a record's institution by (#75), so "NREL" finds the National Renewable
+ * Energy Laboratory's records.
+ */
+export const organizationNames = (name?: string): string[] => {
+  const org = organization(name);
+  if (!org) return name ? [name] : [];
+  return [org.title, ...(org.aliases ?? [])];
+};

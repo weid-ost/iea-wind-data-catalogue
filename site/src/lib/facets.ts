@@ -8,7 +8,6 @@ import type { CatalogueEntry } from './catalogue';
 import {
   publishedAtOf,
   tasksOf,
-  licenseTitleOf,
   yearOf,
   availabilityOf,
   resourceKindOf,
@@ -16,7 +15,7 @@ import {
   ACCESS_LABELS,
 } from './record';
 import { kindLabel, typeLabel, typeEntry } from './vocabulary';
-import { organizationTitle, taskShort } from './registers';
+import { taskShort } from './registers';
 
 export interface FacetValue {
   value: string;
@@ -41,9 +40,9 @@ export interface Facet {
 }
 
 /**
- * The catalogue's facets: Task, Type (grouped by kind), year, licence,
- * Published at, institution and availability (ADR-0040 §2, as amended by #57
- * and #61).
+ * The catalogue's facets, in this order: Task, availability, Type (grouped by
+ * kind), year and Published at (ADR-0040 §2, as amended by #57, #61 and #75).
+ * A record's licence and institution are not facets: the search box finds them.
  */
 export function facetsFor(entries: CatalogueEntry[]): Facet[] {
   // A host's name is the harvest's (`extras.published_at`), the same on every record.
@@ -72,32 +71,22 @@ export function facetsFor(entries: CatalogueEntry[]): Facet[] {
       multi: true,
       values: tally((e) => tasksOf(e.pkg), taskShort, byTaskNumber),
     },
+    {
+      name: 'availability',
+      legend: 'Availability',
+      values: tally((e) => [availabilityOf(e.pkg)], (v) => ACCESS_LABELS[v] ?? v),
+    },
     // One classification (#57): each kind heads its types, and checking it
     // checks them all, so "every report" and "the Recommended Practices" are
     // asked in the same list.
     { name: 'type', legend: 'Type', groupName: 'kind', values: typesByKind(entries) },
     { name: 'year', legend: 'Year', values: tally((e) => [yearOf(e.pkg)], (v) => v) },
-    {
-      name: 'licence',
-      legend: 'Licence',
-      values: tally((e) => [e.pkg.license_id], (v) => licenseTitleOf({ license_id: v } as never)),
-    },
     // Where each work is (#61): a work at two hosts counts under each.
     {
       name: 'host',
       legend: 'Published at',
       multi: true,
       values: tally((e) => publishedAtOf(e.pkg).map((h) => h.host), (v) => hostLabels.get(v) ?? v),
-    },
-    {
-      name: 'institution',
-      legend: 'Institution',
-      values: tally((e) => [e.pkg.owner_org ?? ''], (v) => organizationTitle(v) ?? v),
-    },
-    {
-      name: 'availability',
-      legend: 'Availability',
-      values: tally((e) => [availabilityOf(e.pkg)], (v) => ACCESS_LABELS[v] ?? v),
     },
   ].filter((facet) => facet.values.length > 0);
 }
