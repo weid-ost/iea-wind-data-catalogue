@@ -37,8 +37,15 @@ def origin_fields() -> list[str]:
     return re.findall(r"'([a-z_]+)'", block.group(1))
 
 
+#: The licence id the record page never shows: "not specified" is no statement,
+#: so there is no Licence row, and nothing for an origin to explain.
+UNSHOWN_LICENCE = "notspecified"
+
+
 def shown(package: dict, extras: dict[str, str], field: str) -> bool:
     value = package.get(field) if field in TOP_LEVEL else extras.get(field)
+    if field == "license_id" and value == UNSHOWN_LICENCE:
+        return False
     return value not in (None, "", [], "[]")
 
 
@@ -47,6 +54,12 @@ class TestTheListIsTheRecordPagesList:
         fields = origin_fields()
         assert {"title", "authors", "notes", "published_date", "publisher", "version",
                 "resource_type", "access_status", "owner_org"} <= set(fields)
+
+    def test_the_page_shows_no_licence_row_for_notspecified(self) -> None:
+        """`shown()` skips a `notspecified` licence because the page does: the
+        8 iea-wind.org attachments of 17 December carry one with no origin."""
+        source = ORIGIN_TS.read_text(encoding="utf-8")
+        assert f"pkg.license_id !== '{UNSHOWN_LICENCE}'" in source
 
 
 class TestEveryCommittedRecord:
