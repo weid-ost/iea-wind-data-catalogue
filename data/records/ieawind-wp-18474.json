@@ -1,0 +1,122 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by iea-wind.org, where IEA Wind publishes the work: its library serves the PDF to anyone."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 46 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-46\",\"url\":\"https://iea-wind.org/task46/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T14:10:27Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "ieawind|wp-18474"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-46\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 46 page at iea-wind.org; in IEA Wind's publications, under Technical reports."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T14:10:27Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Technical Reports\",\"listing\":\"https://iea-wind.org/publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iea-wind\",\"label\":\"IEA Wind\",\"url\":\"https://iea-wind.org/wp-content/uploads/2025/03/IEA_Wind_Task_46_ReportWP3.5b_Aerodynamic-Benchmark.pdf\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2025-03-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IEA Wind TCP"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "technical-report"
+    },
+    {
+      "key": "source_id",
+      "value": "wp-18474"
+    },
+    {
+      "key": "source_key",
+      "value": "4043bdfc27c76908~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://iea-wind.org/publications/iea_wind_task_46_reportwp3-5b_aerodynamic-benchmark/"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://iea-wind.org/publications/iea_wind_task_46_reportwp3-5b_aerodynamic-benchmark/\",\"https://iea-wind.org/wp-content/uploads/2025/03/IEA_Wind_Task_46_ReportWP3.5b_Aerodynamic-Benchmark.pdf\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-46"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "ieawind-wp-18474",
+  "notes": "",
+  "owner_org": "iea-wind",
+  "private": false,
+  "resources": [
+    {
+      "description": "Published by IEA Wind on iea-wind.org",
+      "format": "PDF",
+      "name": "PDF",
+      "url": "https://iea-wind.org/wp-content/uploads/2025/03/IEA_Wind_Task_46_ReportWP3.5b_Aerodynamic-Benchmark.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Validation of the Predictive Capabilities of Computational Aerodynamics Codes to Assess Eroded Blade Performance: First Aerodynamic Benchmark",
+  "url": "https://iea-wind.org/publications/iea_wind_task_46_reportwp3-5b_aerodynamic-benchmark/"
+}

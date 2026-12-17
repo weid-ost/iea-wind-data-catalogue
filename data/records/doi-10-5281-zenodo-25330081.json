@@ -1,0 +1,162 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “phg-tec/quantum-advantage-assessment-prompt-Zenodo.zip”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25330082\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Universidad de Alicante\",\"name\":\"Herrero Gómez, Pablo\"},{\"affiliation\":\"Universidad de Alicante\",\"name\":\"Jimeno Morenilla, Antonio\"},{\"affiliation\":\"Universidad de Alicante\",\"name\":\"Pujol-López, Francisco\"},{\"affiliation\":\"Universidad de Alicante\",\"name\":\"Mora, Higinio\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:11:02Z\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:coldclimatewind\",\"system\":\"zenodo\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25330081"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T14:11:02Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25330081"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-54\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 54 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T14:11:02Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25330082\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-17"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"https://github.com/phg-tec/quantum-advantage-assessment-prompt/tree/Zenodo\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "25330082"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.5281/zenodo.25330082~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25330082"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25330082\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-54"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25330081",
+  "notes": "<p>A prompt that writes the end-to-end cost model and assessment framework of the article <em>An End-to-End Cost Model and Evidence Framework for Quantum Advantage</em> as instructions for a language-model agent, with the scripts that run it and the complete study that applied the frozen prompt to the 96 entries of the Quantum Algorithm Zoo and to the 100 records of the authors' manual audit (inputs, every session result, manifests, analysis, prompt versions and SHA-256 hashes).</p><p>The prompt, schema, audit workbook and study results are licensed under CC BY 4.0; the code in scripts/ under the MIT License. The text of the Quantum Algorithm Zoo is not included: scripts/build_zoo_entries.py rebuilds the frozen Zoo inputs from an Internet Archive capture and checks their SHA-256.</p><p>Supported by the project Serverless4HPC (Grant PID2023-152804OB-I00), funded by MICIU/AEI/10.13039/501100011033 and by the European Regional Development Fund (ERDF/EU).</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "zip",
+      "name": "phg-tec/quantum-advantage-assessment-prompt-Zenodo.zip",
+      "url": "https://zenodo.org/records/25330082/files/phg-tec/quantum-advantage-assessment-prompt-Zenodo.zip"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "computational-complexity"
+    },
+    {
+      "name": "end-to-end-cost-model"
+    },
+    {
+      "name": "language-model-agent"
+    },
+    {
+      "name": "quantum-advantage"
+    },
+    {
+      "name": "quantum-algorithms"
+    }
+  ],
+  "title": "Quantum-advantage assessment prompt: frozen prompt, scripts and study",
+  "url": "https://zenodo.org/records/25330082",
+  "version": "1.0.0"
+}

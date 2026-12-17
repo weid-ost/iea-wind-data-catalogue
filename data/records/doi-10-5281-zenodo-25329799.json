@@ -1,0 +1,141 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “dhe-hma.zip”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25329800\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Tsinghua University\",\"name\":\"Zhong, Liangjin\"},{\"affiliation\":\"Tsinghua University\",\"name\":\"Lei, Huimin\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:11:02Z\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:coldclimatewind\",\"system\":\"zenodo\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25329799"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T14:11:02Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25329799"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-54\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 54 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T14:11:02Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25329800\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-17"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "25329800"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.5281/zenodo.25329800~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25329800"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25329800\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-54"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25329799",
+  "notes": "<p><span>DHE-HMA simulates daily runoff by coupling glacier and snow dynamics with soil freeze–thaw, canopy interception, vegetation growth, evapotranspiration and river routing. PyTorch networks estimate process parameters from meteorological forcing and catchment attributes.</span></p>\n<p><span>The model is associated with the study </span><span><em><span>The interplay between meltwater and evapotranspiration shapes runoff sensitivity regimes across High Mountain Asia</span></em></span><span>.</span></p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "zip",
+      "name": "dhe-hma.zip",
+      "url": "https://zenodo.org/records/25329800/files/dhe-hma.zip"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Distributed Hybrid Ecohydrological model for High Mountain Asia",
+  "url": "https://zenodo.org/records/25329800"
+}

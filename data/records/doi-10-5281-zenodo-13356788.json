@@ -10,15 +10,15 @@
     },
     {
       "key": "alias_dois",
-      "value": "[\"10.5281/zenodo.25329568\"]"
+      "value": "[\"10.5281/zenodo.13356789\",\"10.5281/zenodo.13356806\",\"10.5281/zenodo.20008819\",\"10.5281/zenodo.20021390\",\"10.5281/zenodo.20021616\",\"10.5281/zenodo.20022234\",\"10.5281/zenodo.20024123\",\"10.5281/zenodo.20025062\",\"10.5281/zenodo.20446084\",\"10.5281/zenodo.20460474\",\"10.5281/zenodo.20485071\",\"10.5281/zenodo.25329568\"]"
     },
     {
       "key": "authors",
-      "value": "[{\"name\":\"Anand Maurya\"}]"
+      "value": "[{\"family\":\"Anand Maurya\",\"name\":\"Anand Maurya\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T14:10:35Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13356788\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T13:33:21Z"
+      "value": "2026-12-17T14:10:35Z"
     },
     {
       "key": "license_mapped",
@@ -58,7 +58,7 @@
     },
     {
       "key": "license_raw",
-      "value": "mit-license"
+      "value": "mit"
     },
     {
       "key": "lifecycle_state",
@@ -66,15 +66,15 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25329568\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.13356788\"}]"
     },
     {
       "key": "published_date",
-      "value": "2026-12-17"
+      "value": "2026-06-01"
     },
     {
       "key": "publisher",
@@ -82,7 +82,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"https://github.com/maurya-anand/getBamDepth/tree/v2.0.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"}]"
+      "value": "[{\"identifier\":\"https://github.com/maurya-anand/getBamDepth/tree/v2.0.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"},{\"identifier\":\"https://github.com/maurya-anand/getBamDepth/tree/v2.0.0\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.20446084\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.20460474\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.20008819\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.20025062\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.20021616\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.13356789\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.13356806\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.20024123\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.20022234\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.20021390\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.20485071\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -94,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "25329568"
+      "value": "10.5281/zenodo.13356788"
     },
     {
       "key": "source_key",
-      "value": "4@10.5281/zenodo.25329568~m5"
+      "value": "2026-08-17T22:26:08Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/25329568"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.13356788"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/25329568\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.13356788\",\"https://zenodo.org/records/25329568\"]"
     },
     {
       "key": "withdrawn",
@@ -128,7 +128,7 @@
   ],
   "license_id": "mit",
   "name": "doi-10-5281-zenodo-13356788",
-  "notes": "Changelog\n<p>All notable changes to this project will be documented in this file.</p>\n[2.0.1] - 2026-12-17\n<h3>Fixed</h3>\n<ul>\n<li><code>samtools depth</code> failures are now detected. A failed or missing <code>samtools</code> previously produced a full table of zero-coverage rows and exit status 0. The run now stops with an error before any output is written.</li>\n<li>Depth input that is not position-sorted is now rejected. Out-of-order positions were previously discarded without warning, which understated the coverage counts for any interval they belonged to.</li>\n</ul>\n[2.0.0] - 2026-06-01\n<h3>Added</h3>\n<ul>\n<li>Official <a href=\"https://getbamdepth.readthedocs.io\" rel=\"nofollow noopener\">documentation</a>.</li>\n</ul>\n<h3>Changed</h3>\n<ul>\n<li>Reworked coverage calculation to stream depth data instead of loading the full depth file into memory.</li>\n<li>Removed Perl-side region parallelization and <code>Parallel::ForkManager</code> usage.</li>\n<li><code>--threads</code> now controls only the thread count passed to <code>samtools depth</code> for <code>--bam</code> input.</li>\n<li>Default thread count now uses detected CPU count minus two, with a minimum of one thread.</li>\n<li><code>samtools depth</code> now runs with <code>-a</code> and uses the user-provided BED file directly via <code>-b</code>.</li>\n<li><code>avg_depth</code> is now calculated across all bases in each BED interval, including zero-depth positions.</li>\n<li><code>--depth</code> input is now streamed directly and is expected to be a position-sorted tab-delimited file with columns: <code>chrom</code>, <code>position</code>, <code>depth</code>.</li>\n<li>BED input expectations are now documented explicitly: 0-based, end-exclusive, tab-delimited, with column 4 used as the region name when present.</li>\n<li>Runtime logging now reports effective parameters, BED/depth input loading, active BED intervals, and final output location via plain stderr messages.</li>\n<li>Input-source logging now distinguishes precomputed depth input from BAM/CRAM depth generation via <code>samtools depth</code>.</li>\n<li>Test targets now write outputs via <code>getBamDepth --output</code> instead of shell redirection.</li>\n<li>Installation now uses Conda/Mamba-managed dependencies only.</li>\n</ul>\n<h3>Fixed</h3>\n<ul>\n<li>Eliminated false test failures caused by <code>mamba run</code> stdout capture behavior.</li>\n<li>Updated expected example output to match full-region average depth calculation.</li>\n</ul>\n<h3>Removed</h3>\n<ul>\n<li><code>Parallel::ForkManager</code> dependency from the runtime and Conda environment setup.</li>\n<li><code>Log::Log4perl</code> dependency from the runtime and Conda environment setup.</li>\n</ul>\n<h3>Notes</h3>\n<ul>\n<li>This release changes the meaning of <code>avg_depth</code> and updates expected output values accordingly.</li>\n<li>Users relying on the previous covered-positions-only average depth behavior should review downstream assumptions before upgrading.</li>\n</ul>\n[1.1.0] - 2026-04-05\n<h3>Added</h3>\n<ul>\n<li>Optional <code>--output FILE</code> flag to write results to a file instead of stdout.</li>\n<li><code>make install</code> target to create the <code>getbamdepth</code> Conda environment with <code>samtools</code> and <code>perl-sys-cpu</code>.</li>\n<li><code>make tests</code> target with coverage for depth file, BAM, and CRAM inputs.</li>\n</ul>\n<h3>Changed</h3>\n<ul>\n<li>Makefile now detects and prefers <code>mamba</code> over <code>conda</code> automatically.</li>\n<li>Test targets now write outputs via <code>getBamDepth --output</code> instead of shell redirection.</li>\n<li>Installation now uses Conda/Mamba-managed Perl dependencies only.</li>\n<li>Default thread selection now uses detected CPU count minus two, with a minimum of one thread.</li>\n<li>The configured thread count is now passed to <code>samtools depth</code>.</li>\n<li><code>samtools depth</code> now uses the user BED file directly to reduce the calculation time.</li>\n</ul>\n[1.0.0] - 2023-07-04\n<h3>Added</h3>\n<ul>\n<li>Initial release</li>\n<li>Adapted semantic versioning for Zenodo.</li>\n</ul>",
+  "notes": "Changelog\n\nAll notable changes to this project will be documented in this file.\n\n[2.0.0] - 2026-06-01\n\nAdded\n\n\n\nOfficial [documentation] (https://getbamdepth.readthedocs.io).\n\n\nChanged\n\n\n\nReworked coverage calculation to stream depth data instead of loading the full depth file into memory.\n\nRemoved Perl-side region parallelization and Parallel::ForkManager usage.\n\n--threads now controls only the thread count passed to samtools depth for --bam input.\n\nDefault thread count now uses detected CPU count minus two, with a minimum of one thread.\n\nsamtools depth now runs with -a and uses the user-provided BED file directly via -b.\n\navg_depth is now calculated across all bases in each BED interval, including zero-depth positions.\n\n--depth input is now streamed directly and is expected to be a position-sorted tab-delimited file with columns: chrom, position, depth.\n\nBED input expectations are now documented explicitly: 0-based, end-exclusive, tab-delimited, with column 4 used as the region name when present.\n\nRuntime logging now reports effective parameters, BED/depth input loading, active BED intervals, and final output location via plain stderr messages.\n\nInput-source logging now distinguishes precomputed depth input from BAM/CRAM depth generation via samtools depth.\n\nTest targets now write outputs via getBamDepth --output instead of shell redirection.\n\nInstallation now uses Conda/Mamba-managed dependencies only.\n\n\nFixed\n\n\n\nEliminated false test failures caused by mamba run stdout capture behavior.\n\nUpdated expected example output to match full-region average depth calculation.\n\n\nRemoved\n\n\n\nParallel::ForkManager dependency from the runtime and Conda environment setup.\n\nLog::Log4perl dependency from the runtime and Conda environment setup.\n\n\nNotes\n\n\n\nThis release changes the meaning of avg_depth and updates expected output values accordingly.\n\nUsers relying on the previous covered-positions-only average depth behavior should review downstream assumptions before upgrading.\n\n\n[1.1.0] - 2026-04-05\n\nAdded\n\n\n\nOptional --output FILE flag to write results to a file instead of stdout.\n\nmake install target to create the getbamdepth Conda environment with samtools and perl-sys-cpu.\n\nmake tests target with coverage for depth file, BAM, and CRAM inputs.\n\n\nChanged\n\n\n\nMakefile now detects and prefers mamba over conda automatically.\n\nTest targets now write outputs via getBamDepth --output instead of shell redirection.\n\nInstallation now uses Conda/Mamba-managed Perl dependencies only.\n\nDefault thread selection now uses detected CPU count minus two, with a minimum of one thread.\n\nThe configured thread count is now passed to samtools depth.\n\nsamtools depth now uses the user BED file directly to reduce the calculation time.\n\nAverage depth now includes zero-depth positions for full-region accuracy.\n\nCoverage calculation now streams depth data instead of loading the full depth file into memory.\n\n\n[1.0.0] - 2023-07-04\n\nAdded\n\n\n\nInitial release\n\nAdapted semantic versioning for Zenodo.",
   "owner_org": "unattributed",
   "private": false,
   "resources": [
@@ -140,7 +140,7 @@
   ],
   "state": "active",
   "tags": [],
-  "title": "maurya-anand/getBamDepth: v2.0.1",
-  "url": "https://zenodo.org/records/25329568",
-  "version": "v2.0.1"
+  "title": "maurya-anand/getBamDepth: v2.0.0",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.13356788",
+  "version": "v2.0.0"
 }

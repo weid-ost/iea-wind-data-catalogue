@@ -1,0 +1,173 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its 2 files, “SolarHub_Employment_Report_Infographic.pdf” among them."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25327803\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"ODTÜ-GÜNAM\",\"name\":\"Hız, Tayfun\"},{\"affiliation\":\"Middle East Technical University (METU)\",\"name\":\"Güre, Pınar Derin\"},{\"affiliation\":\"GÜNDER – International Solar Energy Society, Türkiye Section\",\"name\":\"Yıldız, Esen Erkan\"},{\"affiliation\":\"GÜNDER – International Solar Energy Society, Türkiye Section\",\"name\":\"Bursalı, Onur\"},{\"affiliation\":\"Middle East Technical University (METU)\",\"name\":\"Terzi, Mithat Göktürk\"},{\"affiliation\":\"ODTÜ-GÜNAM\",\"name\":\"Eryılmaz, Hande\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:11:02Z\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:coldclimatewind\",\"system\":\"zenodo\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25327802"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T14:11:02Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25327802"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-54\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 54 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T14:11:02Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25327803\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-17"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.25329647\",\"identifier_type\":\"DOI\",\"relation\":\"isOriginalFormOf\"},{\"identifier\":\"https://horizonsolarhub.eu/reports/employment-explorer\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementedBy\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "25327803"
+    },
+    {
+      "key": "source_key",
+      "value": "5@10.5281/zenodo.25327803~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25327803"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25327803\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-54"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25327802",
+  "notes": "<p>This public report examines workforce challenges in the Turkish solar energy sector and strategies towards Türkiye's 2035 targets, based on surveys of sector employees and employers. It sets out findings from both perspectives (profile, skills and certification, pay and rights, job security, satisfaction, recruitment, retention and growth expectations) and a 15-item strategic recommendations and stakeholder matrix.</p><p>This record holds the English report (v1.2) and a one-page infographic. The Turkish version is a separate record: https://doi.org/10.5281/zenodo.25329647. An interactive data explorer is available at https://horizonsolarhub.eu/reports/employment-explorer.</p><p>Produced within SolarHub – A Greek-Turkish Solar Energy Excellence Hub to Advance the European Green Deal (Horizon Europe, Grant Agreement No 101086110). Funded by the European Union. Views and opinions expressed are those of the author(s) only and do not necessarily reflect those of the European Union or REA.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "SolarHub_Employment_Report_Infographic.pdf",
+      "url": "https://zenodo.org/records/25327803/files/SolarHub_Employment_Report_Infographic.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "SolarHub_Employment_Report_EN_v1.2.pdf",
+      "url": "https://zenodo.org/records/25327803/files/SolarHub_Employment_Report_EN_v1.2.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "green-skills"
+    },
+    {
+      "name": "horizon-europe"
+    },
+    {
+      "name": "just-transition"
+    },
+    {
+      "name": "solar-employment"
+    },
+    {
+      "name": "solarhub"
+    },
+    {
+      "name": "turkiye"
+    },
+    {
+      "name": "workforce"
+    }
+  ],
+  "title": "Solar Employment Dynamics in Transition: Workforce Challenges and 2035 Strategies in Türkiye",
+  "url": "https://zenodo.org/records/25327803",
+  "version": "1.2"
+}

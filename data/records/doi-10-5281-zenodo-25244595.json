@@ -1,0 +1,162 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its 2 files, “README.txt” among them."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25244596\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"University of Ljubljana, Faculty of Electrical Engineering, Laboratory of Biocybernetics\",\"name\":\"Balentović, Lana\",\"orcid\":\"0009-0009-2893-1732\"},{\"affiliation\":\"University of Ljubljana, Faculty of Electrical Engineering, Laboratory of Biocybernetics\",\"name\":\"Kos, Bor\",\"orcid\":\"0000-0001-6219-7046\"},{\"affiliation\":\"Karlsruhe Institute of Technology, Institute of Biomedical Engineering\",\"name\":\"Barrios Espinosa, Cristian\",\"orcid\":\"0000-0002-2407-5256\"},{\"affiliation\":\"University of Ljubljana, Faculty of Electrical Engineering, Laboratory of Biocybernetics\",\"name\":\"Štublar, Jernej\",\"orcid\":\"0009-0009-0639-3961\"},{\"affiliation\":\"University of Ljubljana, Faculty of Electrical Engineering, Laboratory of Biocybernetics\",\"name\":\"Turk, Tina\",\"orcid\":\"0009-0002-6381-6130\"},{\"affiliation\":\"University of Ljubljana, Faculty of Electrical Engineering, Laboratory of Biocybernetics\",\"name\":\"Jarm, Tomaž\",\"orcid\":\"0000-0002-9218-1755\"},{\"affiliation\":\"University Medical Centre Ljubljana, Department of Cardiovascular Surgery\",\"name\":\"Jan, Matevž\",\"orcid\":\"0000-0002-6379-9986\"},{\"affiliation\":\"University of Ljubljana, Faculty of Electrical Engineering, Laboratory of Biocybernetics\",\"name\":\"Miklavčič, Damijan\",\"orcid\":\"0000-0003-3506-9449\"},{\"affiliation\":\"University of Ljubljana, Faculty of Electrical Engineering, Laboratory of Biocybernetics\",\"name\":\"Rems Mahnič, Lea\",\"orcid\":\"0000-0001-7470-4367\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:11:02Z\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:coldclimatewind\",\"system\":\"zenodo\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25244595"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T14:11:02Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25244595"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-54\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 54 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T14:11:02Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25244596\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-15"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "resource_kind",
+      "value": "model"
+    },
+    {
+      "key": "resource_type",
+      "value": "model"
+    },
+    {
+      "key": "source_id",
+      "value": "25244596"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.5281/zenodo.25244596~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25244596"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25244596\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-54"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25244595",
+  "notes": "<p>Simulation files associated with the article \"Exploring Intracardiac Electrogram Signatures of Pulsed Field Ablation Through Numerical<br />Modeling\". The dataset contains the COMSOL Multiphysics model files for bidomain simulations of intracardiac electrograms in 2D and 3D cardiac tissue<br />geometries, with the Luo-Rudy (1991) and Courtemanche-Ramirez-Nattel (1998) ionic models.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "txt",
+      "name": "README.txt",
+      "url": "https://zenodo.org/records/25244596/files/README.txt"
+    },
+    {
+      "format": "7z",
+      "name": "iEGM_models.7z",
+      "url": "https://zenodo.org/records/25244596/files/iEGM_models.7z"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "comsol"
+    },
+    {
+      "name": "electroporation"
+    },
+    {
+      "name": "intracardiac-electrograms"
+    },
+    {
+      "name": "numerical-modeling"
+    },
+    {
+      "name": "pulsed-field-ablation"
+    }
+  ],
+  "title": "COMSOL Models for \"Exploring intracardiac electrogram signatures of pulsed field ablation through numerical modeling\"",
+  "url": "https://zenodo.org/records/25244596"
+}

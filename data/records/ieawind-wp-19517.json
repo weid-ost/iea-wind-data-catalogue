@@ -1,0 +1,122 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by iea-wind.org, where IEA Wind publishes the work: its library serves the PDF to anyone."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 11 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-11\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Topical expert meeting tem\",\"provenance\":\"api\",\"route\":\"publications:topical-expert-meeting-tem\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T14:10:27Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "ieawind|wp-19517"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-11\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 11 page at iea-wind.org; in IEA Wind's publications, under Topical expert meeting tem."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T14:10:27Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Topical Expert Meeting (TEM)\",\"listing\":\"https://iea-wind.org/publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iea-wind\",\"label\":\"IEA Wind\",\"url\":\"https://iea-wind.org/wp-content/uploads/2023/10/83_Mitigation-of-WT-impacts-on-radar.pdf\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2015-10-06"
+    },
+    {
+      "key": "publisher",
+      "value": "IEA Wind TCP"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "tem-proceedings"
+    },
+    {
+      "key": "source_id",
+      "value": "wp-19517"
+    },
+    {
+      "key": "source_key",
+      "value": "948a7e7098875613~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://iea-wind.org/publications/83_mitigation-of-wt-impacts-on-radar/"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://iea-wind.org/publications/83_mitigation-of-wt-impacts-on-radar/\",\"https://iea-wind.org/wp-content/uploads/2023/10/83_Mitigation-of-WT-impacts-on-radar.pdf\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-11"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "ieawind-wp-19517",
+  "notes": "",
+  "owner_org": "iea-wind",
+  "private": false,
+  "resources": [
+    {
+      "description": "Published by IEA Wind on iea-wind.org",
+      "format": "PDF",
+      "name": "PDF",
+      "url": "https://iea-wind.org/wp-content/uploads/2023/10/83_Mitigation-of-WT-impacts-on-radar.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "TEM 83 – Mitigation of Wind Turbine Impacts on Radar – Proceedings",
+  "url": "https://iea-wind.org/publications/83_mitigation-of-wt-impacts-on-radar/"
+}

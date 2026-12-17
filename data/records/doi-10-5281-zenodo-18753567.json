@@ -1,0 +1,165 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “lode-org/readcon-core-v0.27.1.zip”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25330298\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"TurtleTech ehf\",\"name\":\"Goswami, Rohit\",\"orcid\":\"0000-0002-2393-8056\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:11:02Z\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:coldclimatewind\",\"system\":\"zenodo\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.18753567"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T14:11:02Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.18753567"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-54\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 54 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T14:11:02Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "mit-license"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25330298\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-16"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"https://github.com/lode-org/readcon-core/tree/v0.27.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "25330298"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.5281/zenodo.25330298~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25330298"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25330298\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-54"
+    }
+  ],
+  "license_id": "mit",
+  "name": "doi-10-5281-zenodo-18753567",
+  "notes": "Release Notes\n<h3>Bugfixes</h3>\n<ul>\n<li><p>Reading one field of an <code>AtomView</code> copies that field. It no longer\nbuilds a snapshot of the symbol and every other column.</p>\n<p>An <code>Atom</code> field other than the coordinates is the class field\ngetter when the global interpreter lock is held. <code>x</code>, <code>y</code>, and <code>z</code>\nstill read the live buffer. A free-threaded build waits for a\nwriter. A store through <code>Atom</code>, the view, or <code>xyz</code> is what the\nnext read returns.</p>\n</li>\n<li><p>The Coverage job puts only <code>capnp</code> from the pixi environment on <code>PATH</code>.\nConda <code>cargo</code> no longer hides rustup, so the cxx archive is packaged\nwith toolchain <code>1.88.0</code> and matches the recorded wrap pin.</p>\n</li>\n<li><p>When <code>read_all_frames_phased</code> opens a named pipe, it fills the\nprobe until four bytes or end of file and keeps those bytes on\nthat handle.</p>\n<p>A plain pipe with fewer than two threads goes through the window\nreader. The probed bytes are the prefix and the length passed down\nis zero, matching <code>stream_frames</code> for a plain pipe. Two or more\nthreads read the chained bytes into one buffer. A gzip or zstd\npipe on this path uses that buffer with <code>compressed_bytes_phased</code>.</p>\n<p>A plain file from one byte through 128 MiB is opened three times\nwith <code>O_RDONLY</code> on the serial path. <code>Some(2)</code> opens that file\ntwice. A broken symlink is opened twice, and both opens return\n<code>ENOENT</code>.</p>\n</li>\n<li><p>When <code>read_all_frames</code> holds the rest of a plain CON file over 128 MiB\nin one buffer, such as one frame that runs to EOF, it confirms EOF with\na one-byte read. It no longer zero-fills another 8 MiB window for a\nread that returns nothing, and peak memory is about 4 MB lower.</p>\n</li>\n<li><p>When <code>read_all_frames</code> reads a plain CON file over 128 MiB in windows,\na box-length or angle token that cannot become a number now stops the\nread in the window that holds it.\nIt no longer reads a long run of data after that token.\nAn unfinished token of 256 bytes or more is reported by its shortest\nleading part that cannot become a number, not by the whole run.</p>\n</li>\n<li><p><code>ConFrameReader</code> and <code>readcon.iter_con(path, stream=True)</code> report\n<code>IncompleteFrame</code> for a short legacy tail at EOF when the input ends\nexactly where a read stops, as <code>ConFrameIterator::from_bytes</code> does.\nThey reported <code>InvalidNumberFormat</code> before.</p>\n</li>\n<li><p><code>stream_reader</code> reads the next window when an unfinished box or\nangle line ends in a carriage return. That byte may start a CRLF\npair. The read is one whole window, the same read used for any\nother unfinished line. A carriage return earlier in the line\nleaves the decision in place. A closed token stops in the window\nthat holds it. An open token of 256 bytes stops once its leading\nbytes are already illegal, and the error names that short head.\nA run of carriage returns is read by whole windows. When the next\nwindow finishes the line, the error matches\n<code>frames_from_bytes_located</code>.</p>\n<p><code>read_all_frames</code> uses that reader for an empty file, a plain\npipe, and a plain file over 128 MiB. A gzip or zstd pipe is\nopened again after the four-byte probe. The serial\n<code>read_all_frames_phased</code> path uses the reader for a plain pipe\nunder two threads.</p>\n<p>A plain file from one byte through 128 MiB stays on the\nwhole-file reader. A compressed file is still loaded whole.</p>\n</li>\n</ul>\nDownload readcon-core 0.27.1\n<p>|  File  | Platform | Checksum |\n|--------|----------|----------|\n| <a href=\"https://github.com/lode-org/readcon-core/releases/download/v0.27.1/readcon-core-aarch64-apple-darwin.tar.xz\" rel=\"nofollow noopener\">readcon-core-aarch64-apple-darwin.tar.xz</a> | Apple Silicon macOS | <a href=\"https://github.com/lode-org/readcon-core/releases/download/v0.27.1/readcon-core-aarch64-apple-darwin.tar.xz.sha256\" rel=\"nofollow noopener\">checksum</a> |\n| <a href=\"https://github.com/lode-org/readcon-core/releases/download/v0.27.1/readcon-core-x86_64-apple-darwin.tar.xz\" rel=\"nofollow noopener\">readcon-core-x86_64-apple-darwin.tar.xz</a> | Intel macOS | <a href=\"https://github.com/lode-org/readcon-core/releases/download/v0.27.1/readcon-core-x86_64-apple-darwin.tar.xz.sha256\" rel=\"nofollow noopener\">checksum</a> |\n| <a href=\"https://github.com/lode-org/readcon-core/releases/download/v0.27.1/readcon-core-x86_64-pc-windows-msvc.zip\" rel=\"nofollow noopener\">readcon-core-x86_64-pc-windows-msvc.zip</a> | x64 Windows | <a href=\"https://github.com/lode-org/readcon-core/releases/download/v0.27.1/readcon-core-x86_64-pc-windows-msvc.zip.sha256\" rel=\"nofollow noopener\">checksum</a> |\n| <a href=\"https://github.com/lode-org/readcon-core/releases/download/v0.27.1/readcon-core-aarch64-unknown-linux-gnu.tar.xz\" rel=\"nofollow noopener\">readcon-core-aarch64-unknown-linux-gnu.tar.xz</a> | ARM64 Linux | <a href=\"https://github.com/lode-org/readcon-core/releases/download/v0.27.1/readcon-core-aarch64-unknown-linux-gnu.tar.xz.sha256\" rel=\"nofollow noopener\">checksum</a> |\n| <a href=\"https://github.com/lode-org/readcon-core/releases/download/v0.27.1/readcon-core-x86_64-unknown-linux-gnu.tar.xz\" rel=\"nofollow noopener\">readcon-core-x86_64-unknown-linux-gnu.tar.xz</a> | x64 Linux | <a href=\"https://github.com/lode-org/readcon-core/releases/download/v0.27.1/readcon-core-x86_64-unknown-linux-gnu.tar.xz.sha256\" rel=\"nofollow noopener\">checksum</a> |</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "zip",
+      "name": "lode-org/readcon-core-v0.27.1.zip",
+      "url": "https://zenodo.org/records/25330298/files/lode-org/readcon-core-v0.27.1.zip"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "computational-chemistry"
+    },
+    {
+      "name": "con"
+    },
+    {
+      "name": "convel"
+    },
+    {
+      "name": "file-format"
+    },
+    {
+      "name": "molecular-dynamics"
+    },
+    {
+      "name": "parser"
+    }
+  ],
+  "title": "readcon-core: a CON/convel reader/writer with FFI bindings",
+  "url": "https://zenodo.org/records/25330298",
+  "version": "0.27.1"
+}

@@ -1,0 +1,122 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by iea-wind.org, where IEA Wind publishes the work: its library serves the PDF to anyone."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"On the Task 41 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T14:10:27Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "ieawind|wp-19865"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-41\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 41 page at iea-wind.org."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T14:10:27Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"confidence\":0.7,\"extraction_method\":\"llm\",\"model\":\"claude-haiku-5-5\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"resource_type\":{\"confidence\":0.7,\"extraction_method\":\"llm\",\"model\":\"claude-haiku-5-5\",\"prompt_version\":\"v1\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iea-wind\",\"label\":\"IEA Wind\",\"url\":\"https://iea-wind.org/wp-content/uploads/2025/12/Task_41_Benchmarking_Initiative_for_Distributed_Wind_Energy_WESC2025_062525.pdf\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2025-12-30"
+    },
+    {
+      "key": "publisher",
+      "value": "IEA Wind TCP"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "wp-19865"
+    },
+    {
+      "key": "source_key",
+      "value": "5e3c20398e1e3202~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://iea-wind.org/wp-content/uploads/2025/12/Task_41_Benchmarking_Initiative_for_Distributed_Wind_Energy_WESC2025_062525.pdf"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://iea-wind.org/wp-content/uploads/2025/12/Task_41_Benchmarking_Initiative_for_Distributed_Wind_Energy_WESC2025_062525.pdf\",\"https://iea-wind.org/task41/t41-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-41"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "ieawind-wp-19865",
+  "notes": "",
+  "owner_org": "iea-wind",
+  "private": false,
+  "resources": [
+    {
+      "description": "Published by IEA Wind on iea-wind.org",
+      "format": "PDF",
+      "name": "PDF",
+      "url": "https://iea-wind.org/wp-content/uploads/2025/12/Task_41_Benchmarking_Initiative_for_Distributed_Wind_Energy_WESC2025_062525.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Benchmarking Initiative for Distributed Wind Energy",
+  "url": "https://iea-wind.org/wp-content/uploads/2025/12/Task_41_Benchmarking_Initiative_for_Distributed_Wind_Energy_WESC2025_062525.pdf"
+}

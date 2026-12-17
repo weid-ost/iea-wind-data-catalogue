@@ -10,15 +10,15 @@
     },
     {
       "key": "alias_dois",
-      "value": "[\"10.5281/zenodo.24391499\"]"
+      "value": "[\"10.5281/zenodo.13365560\",\"10.5281/zenodo.19398265\",\"10.5281/zenodo.24391499\"]"
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Brandenburg University of Technology Cottbus-Senftenberg\",\"name\":\"Geyer, Thomas\",\"orcid\":\"0000-0003-2380-1188\"},{\"affiliation\":\"Brandenburg University of Technology Cottbus-Senftenberg\",\"name\":\"Abromeit, Paul\",\"orcid\":\"0009-0004-1707-6084\"},{\"affiliation\":\"Graz University of Technology\",\"name\":\"Wurzinger, Andreas\",\"orcid\":\"0000-0002-8780-4073\"},{\"affiliation\":\"Graz University of Technology\",\"name\":\"Heidegger, Patrick\",\"orcid\":\"0009-0004-8380-6284\"},{\"name\":\"Schoder, Stefan\",\"orcid\":\"0000-0002-2148-6703\"}]"
+      "value": "[{\"affiliation\":\"Brandenburg University of Technology Cottbus-Senftenberg\",\"family\":\"Geyer\",\"given\":\"Thomas\",\"name\":\"Geyer, Thomas\",\"orcid\":\"0000-0003-2380-1188\"},{\"family\":\"Schoder\",\"given\":\"Stefan\",\"name\":\"Schoder, Stefan\",\"orcid\":\"0000-0002-2148-6703\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T14:10:35Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13365559\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T13:33:21Z"
+      "value": "2026-12-17T14:10:35Z"
     },
     {
       "key": "license_mapped",
@@ -66,19 +66,23 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/24391499\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.13365559\"}]"
     },
     {
       "key": "published_date",
-      "value": "2026-11-20"
+      "value": "2026-04-03"
     },
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.13365560\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.19398265\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "24391499"
+      "value": "10.5281/zenodo.13365559"
     },
     {
       "key": "source_key",
-      "value": "4@10.5281/zenodo.24391499~m5"
+      "value": "2026-09-15T11:30:49Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/24391499"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.13365559"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/24391499\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.13365559\",\"https://zenodo.org/records/24391499\"]"
     },
     {
       "key": "withdrawn",
@@ -280,5 +284,5 @@
     }
   ],
   "title": "FLOW-01: A benchmark case for aerodynamic noise and wake flow fields generated by circular cylinders in a crossflow",
-  "url": "https://zenodo.org/records/24391499"
+  "url": "https://zenodo.org/doi/10.5281/zenodo.13365559"
 }

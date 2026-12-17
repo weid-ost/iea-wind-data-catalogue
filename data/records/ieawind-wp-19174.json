@@ -1,0 +1,122 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by iea-wind.org, where IEA Wind publishes the work: its library serves the PDF to anyone."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 48\",\"provenance\":\"pattern\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/publications/task48-annual-report-2024-publish/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Annual reports\",\"provenance\":\"api\",\"route\":\"publications:annual-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T14:10:27Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "ieawind|wp-19174"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-48\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its title names Task 48; in IEA Wind's publications, under Annual reports."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T14:10:27Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Annual Reports\",\"listing\":\"https://iea-wind.org/publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iea-wind\",\"label\":\"IEA Wind\",\"url\":\"https://iea-wind.org/wp-content/uploads/2025/10/Task48.Annual.Report.2024.Publish.pdf\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2025-10-08"
+    },
+    {
+      "key": "publisher",
+      "value": "IEA Wind TCP"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "annual-report"
+    },
+    {
+      "key": "source_id",
+      "value": "wp-19174"
+    },
+    {
+      "key": "source_key",
+      "value": "5f78bb8fa3ab6c2c~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://iea-wind.org/publications/task48-annual-report-2024-publish/"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://iea-wind.org/publications/task48-annual-report-2024-publish/\",\"https://iea-wind.org/wp-content/uploads/2025/10/Task48.Annual.Report.2024.Publish.pdf\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-48"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "ieawind-wp-19174",
+  "notes": "",
+  "owner_org": "iea-wind",
+  "private": false,
+  "resources": [
+    {
+      "description": "Published by IEA Wind on iea-wind.org",
+      "format": "PDF",
+      "name": "PDF",
+      "url": "https://iea-wind.org/wp-content/uploads/2025/10/Task48.Annual.Report.2024.Publish.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Annual Report 2024, Task48, Airborne Wind Energy (AWE)",
+  "url": "https://iea-wind.org/publications/task48-annual-report-2024-publish/"
+}
