@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Ramboll\",\"name\":\"Borisade, Friedemann\"},{\"affiliation\":\"Ramboll\",\"name\":\"Karch, Michael\"},{\"affiliation\":\"Ramboll\",\"name\":\"Wendt, Fabian\"}]"
+      "value": "[{\"affiliation\":\"Ramboll\",\"family\":\"Borisade\",\"given\":\"Friedemann\",\"name\":\"Borisade, Friedemann\"},{\"affiliation\":\"Ramboll\",\"family\":\"Karch\",\"given\":\"Michael\",\"name\":\"Karch, Michael\"},{\"affiliation\":\"Ramboll\",\"family\":\"Wendt\",\"given\":\"Fabian\",\"name\":\"Wendt, Fabian\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:11Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:11Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:26Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.21220819\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-11-2427-2026\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-11-2427-2026\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:11Z"
+      "value": "2026-12-17T13:29:26Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/21220820\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.21220819\"}]"
     },
     {
       "key": "published_date",
@@ -82,7 +82,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.21220819\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.21220820\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -94,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "21220820"
+      "value": "10.5281/zenodo.21220819"
     },
     {
       "key": "source_key",
-      "value": "4@10.5281/zenodo.21220820~m3"
+      "value": "2026-09-16T02:40:27Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/21220820"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.21220819"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/21220820\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.21220819\",\"https://zenodo.org/records/21220820\"]"
     },
     {
       "key": "withdrawn",
@@ -128,7 +128,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-21220819",
-  "notes": "<p>Archive containing the definition document and modelling files of package WP2.2 from the OC7 project Phase II.</p>\n<p>The following files are included:</p>\n<p>.\\01_DEF<br />FE_Output_for_comparison_REV2.pdf: Illustrating panels and cross sections relevant for pressure/stress/load reporting.<br />OC7_WP2p2_ColumnAxialDrag.xlsx: Calculation sheet for drag coefficient for column end plates (based on column bottom area).<br />OC7_WP2p2_Description_REV12.xlsx: Description document covering information on the model and load cases.</p>\n<p>.\\02_CAD<br />Full assembly updated.igs: Floater hull geometry in IGS format.<br />Full assembly updated.scdoc: Floater hull geometry in SpaceClaim format.<br />Full assembly updated.stp: Floater hull geometry in STEP format.</p>\n<p>.\\03_FE<br />ANSYS_FE_MODEL.zip: Model for Ansys Workbench (floater only)<br />ANSYS_FE_MODEL_Subs+tower+RNA.zip: Model for Ansys Workbench (floater, tower and RNA)<br />OC7_FE_MODEL_Subs+tower+RNA.dat: Mesh in Ansys format (floater, tower and RNA)<br />OC7_FE_MODEL_Subs+tower+RNA_modal.bdf: Mesh in Nastran format (floater, tower and RNA)<br />OC7_FE_MODEL_v3.dat: Mesh in Ansys format (floater only).<br />OC7_FE_MODEL_v3_modal.bdf: Mesh in Nastran format (floater only).</p>\n<p>.\\04_OF<br />OrcaFlex_Example_LC7p3.dat: OrcaFlex example model for load case LC7.3.<br />UMaineSemi_SB.GDF: Body mesh file for OrcaWave<br />UMaineSemi_SB.owd: OrcaWave model file (single body)<br />UMaineSemi_SB.owr: Results file from OrcaWave calculation (single body)</p>\n<p>The results are archived separately [<a href=\"https://doi.org/10.5281/zenodo.21222818\" rel=\"nofollow noopener\">https://doi.org/10.5281/zenodo.21222818</a>].</p>",
+  "notes": "Archive containing the definition document and modelling files of package WP2.2 from the OC7 project Phase II.\n\nThe following files are included:\n\n.\\01_DEFFE_Output_for_comparison_REV2.pdf: Illustrating panels and cross sections relevant for pressure/stress/load reporting.OC7_WP2p2_ColumnAxialDrag.xlsx: Calculation sheet for drag coefficient for column end plates (based on column bottom area).OC7_WP2p2_Description_REV12.xlsx: Description document covering information on the model and load cases.\n\n.\\02_CADFull assembly updated.igs: Floater hull geometry in IGS format.Full assembly updated.scdoc: Floater hull geometry in SpaceClaim format.Full assembly updated.stp: Floater hull geometry in STEP format.\n\n.\\03_FEANSYS_FE_MODEL.zip: Model for Ansys Workbench (floater only)ANSYS_FE_MODEL_Subs+tower+RNA.zip: Model for Ansys Workbench (floater, tower and RNA)OC7_FE_MODEL_Subs+tower+RNA.dat: Mesh in Ansys format (floater, tower and RNA)OC7_FE_MODEL_Subs+tower+RNA_modal.bdf: Mesh in Nastran format (floater, tower and RNA)OC7_FE_MODEL_v3.dat: Mesh in Ansys format (floater only).OC7_FE_MODEL_v3_modal.bdf: Mesh in Nastran format (floater only).\n\n.\\04_OFOrcaFlex_Example_LC7p3.dat: OrcaFlex example model for load case LC7.3.UMaineSemi_SB.GDF: Body mesh file for OrcaWaveUMaineSemi_SB.owd: OrcaWave model file (single body)UMaineSemi_SB.owr: Results file from OrcaWave calculation (single body)\n\nThe results are archived separately [https://doi.org/10.5281/zenodo.21222818].",
   "owner_org": "unattributed",
   "private": false,
   "resources": [
@@ -141,6 +141,6 @@
   "state": "active",
   "tags": [],
   "title": "OC7 Project Phase II: Definition Document and Modelling Files for WP2.2 on Global-to-Local Load Transfer Approaches in Floating Structures",
-  "url": "https://zenodo.org/records/21220820",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.21220819",
   "version": "V1.0"
 }

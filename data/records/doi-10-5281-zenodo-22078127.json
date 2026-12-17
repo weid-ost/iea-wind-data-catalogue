@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:08Z\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask52\",\"system\":\"zenodo\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"},{\"basis\":\"direct\",\"label\":\"Its publisher names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22078127\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22078127\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:08Z\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask52\",\"system\":\"zenodo\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 52 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-52\",\"system\":\"ieawind\",\"task\":\"task-52\",\"url\":\"https://iea-wind.org/publications/perspectives-on-wind-lidar-digitalisation/\"},{\"basis\":\"direct\",\"label\":\"Its publisher names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22078127\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22078127\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
     },
     {
       "key": "doi",
@@ -46,11 +46,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 52 Zenodo community; its publisher names Task 52; its DataCite record mentions “IEA Wind Task”."
+      "value": "In the Task 52 Zenodo community; on the Task 52 publications page; its publisher names Task 52; its DataCite record mentions “IEA Wind Task”; in IEA Wind's publications, under Technical reports."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:42:55Z"
+      "value": "2026-12-17T12:03:19Z"
     },
     {
       "key": "license_mapped",
@@ -66,7 +66,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"publisher\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Technical Reports\",\"listing\":\"https://iea-wind.org/publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -86,11 +86,11 @@
     },
     {
       "key": "resource_kind",
-      "value": "publication"
+      "value": "report"
     },
     {
       "key": "resource_type",
-      "value": "working-paper"
+      "value": "technical-report"
     },
     {
       "key": "source_id",
@@ -106,7 +106,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\",\"zenodo\"]"
+      "value": "[\"datacite\",\"ieawind\",\"zenodo\"]"
     },
     {
       "key": "source_url",
@@ -114,7 +114,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.22078127\",\"https://zenodo.org/records/22078128\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.22078127\",\"https://iea-wind.org/publications/perspectives-on-wind-lidar-digitalisation/\",\"https://zenodo.org/records/22078128\"]"
     },
     {
       "key": "withdrawn",

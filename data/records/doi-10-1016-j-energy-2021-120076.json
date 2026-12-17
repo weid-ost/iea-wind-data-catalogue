@@ -9,8 +9,16 @@
       "value": "unknown"
     },
     {
+      "key": "authors",
+      "value": "[{\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\",\"orcid\":\"0000-0001-8052-0441\"},{\"family\":\"Lutz\",\"given\":\"Thorsten\",\"name\":\"Lutz, Thorsten\"}]"
+    },
+    {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:10Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1016/j.energy.2021.120076\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1049/rpg2.12649\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1049/rpg2.12649\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1063/9780735424111_008\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1063/9780735424111_008\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.3390/en15103773\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/en15103773\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energy"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T12:05:10Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://doi.org/10.15223/policy-017"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"elsevier\",\"label\":\"Elsevier\",\"url\":\"https://linkinghub.elsevier.com/retrieve/pii/S036054422100325X\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2021-05"
+    },
+    {
+      "key": "publisher",
+      "value": "Elsevier BV"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "f10c313777b5746d~m5"
+      "value": "2025-10-06T16:10:33Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1016/j.energy.2021.120076\",\"https://iea-wind.org/task47/t47-publications/\"]"
+      "value": "[\"https://doi.org/10.1016/j.energy.2021.120076\",\"https://iea-wind.org/task47/t47-publications/\",\"https://linkinghub.elsevier.com/retrieve/pii/S036054422100325X\"]"
     },
     {
       "key": "withdrawn",
@@ -94,6 +130,6 @@
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.1016/j.energy.2021.120076",
+  "title": "Aerodynamic modeling of wind turbine loads exposed to turbulent inflow and validation with experimental data",
   "url": "https://doi.org/10.1016/j.energy.2021.120076"
 }

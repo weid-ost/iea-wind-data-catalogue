@@ -10,15 +10,15 @@
     },
     {
       "key": "alias_dois",
-      "value": "[\"10.5281/zenodo.5834266\"]"
+      "value": "[\"10.5281/zenodo.5714038\",\"10.5281/zenodo.5834266\"]"
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"DNV\",\"name\":\"Jakob von Eisenhart-Rothe\"},{\"affiliation\":\"OWC\",\"name\":\"Jens Riechert\"},{\"affiliation\":\"DNV\",\"name\":\"Bastian Schmidt\"}]"
+      "value": "[{\"affiliation\":\"DNV\",\"family\":\"Von Eisenhart-Rothe\",\"given\":\"Jakob\",\"name\":\"Von Eisenhart-Rothe, Jakob\"},{\"affiliation\":\"OWC\",\"family\":\"Riechert\",\"given\":\"Jens\",\"name\":\"Riechert, Jens\"},{\"affiliation\":\"DNV\",\"family\":\"Schmidt\",\"given\":\"Bastian\",\"name\":\"Schmidt, Bastian\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:35Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.5714037\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:42:14Z"
+      "value": "2026-12-17T13:29:35Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "Restricted Access"
     },
     {
       "key": "lifecycle_state",
@@ -58,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/5834266\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/5714037\"}]"
     },
     {
       "key": "published_date",
@@ -71,6 +79,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.5714038\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.5834266\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -82,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "5834266"
+      "value": "10.5281/zenodo.5714037"
     },
     {
       "key": "source_key",
-      "value": "2@10.5281/zenodo.5834266~m5"
+      "value": "2022-01-10T16:42:33Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/5834266"
+      "value": "https://zenodo.org/record/5714037"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/5834266\"]"
+      "value": "[\"https://zenodo.org/record/5714037\",\"https://zenodo.org/records/5834266\"]"
     },
     {
       "key": "withdrawn",
@@ -116,7 +128,7 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-5281-zenodo-5714037",
-  "notes": "<p>Datasets for Nacelle lidar TI Round Robin. Documentation see: https://doi.org/10.5281/zenodo.5713972</p>",
+  "notes": "Datasets for Nacelle lidar TI Round Robin. Documentation see: https://doi.org/10.5281/zenodo.5713972",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
@@ -127,5 +139,5 @@
     }
   ],
   "title": "Round Robin on turbulence estimates from nacelle mounted Lidar systems",
-  "url": "https://zenodo.org/records/5834266"
+  "url": "https://zenodo.org/record/5714037"
 }

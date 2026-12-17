@@ -10,11 +10,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"VTT Technical Research Centre of Finland, Espoo (Finland)\",\"name\":\"Holttinen, Hannele\"},{\"affiliation\":\"DTU Risø, Roskilde (Denmark)\",\"name\":\"Meibom, Peter\"},{\"affiliation\":\"Energinet, Erritsø (Denmark)\",\"name\":\"Orths, Antje\"},{\"affiliation\":\"University College Dublin (Ireland)\",\"name\":\"O'Malley, Mark\"},{\"affiliation\":\"Delft Univ. of Technology (Netherlands)\",\"name\":\"Ummels, Bart C.\"},{\"affiliation\":\"SINTEF, Trondheim (Norway)\",\"name\":\"Tande, John Olav\"},{\"affiliation\":\"Instituto Nacional de Engenharia, Tecnologia e Inovação, Lisbon (Portugal)\",\"name\":\"Estanqueiro, Ana\"},{\"affiliation\":\"University of Castilla–La Mancha (Spain)\",\"name\":\"Gomez, Emilio\"},{\"affiliation\":\"Utility Wind Integration Group (UWIG), Reston, VA (United States)\",\"name\":\"Smith, J. Charles\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Ela, Erik\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Parsons, Brian\"}]"
+      "value": "[{\"affiliation\":\"VTT Technical Research Centre of Finland, Espoo (Finland)\",\"family\":\"Holttinen\",\"given\":\"Hannele\",\"name\":\"Holttinen, Hannele\"},{\"affiliation\":\"DTU Risø, Roskilde (Denmark)\",\"family\":\"Meibom\",\"given\":\"Peter\",\"name\":\"Meibom, Peter\"},{\"affiliation\":\"Energinet, Erritsø (Denmark)\",\"family\":\"Orths\",\"given\":\"Antje\",\"name\":\"Orths, Antje\"},{\"affiliation\":\"University College Dublin (Ireland)\",\"family\":\"O'Malley\",\"given\":\"Mark\",\"name\":\"O'Malley, Mark\"},{\"affiliation\":\"Delft Univ. of Technology (Netherlands)\",\"family\":\"Ummels\",\"given\":\"Bart\",\"name\":\"Ummels, Bart\"},{\"affiliation\":\"SINTEF, Trondheim (Norway)\",\"family\":\"Tande\",\"given\":\"John\",\"name\":\"Tande, John\"},{\"affiliation\":\"Instituto Nacional de Engenharia, Tecnologia e Inovação, Lisbon (Portugal)\",\"family\":\"Estanqueiro\",\"given\":\"Ana\",\"name\":\"Estanqueiro, Ana\"},{\"affiliation\":\"University of Castilla–La Mancha (Spain)\",\"family\":\"Gomez\",\"given\":\"Emilio\",\"name\":\"Gomez, Emilio\"},{\"affiliation\":\"Utility Wind Integration Group (UWIG), Reston, VA (United States)\",\"family\":\"Smith\",\"given\":\"J.\",\"name\":\"Smith, J.\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Ela\",\"given\":\"Erik\",\"name\":\"Ela, Erik\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"family\":\"Parsons\",\"given\":\"Brian\",\"name\":\"Parsons, Brian\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T10:25:57Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1218407\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:06Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/1218407\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T10:25:57Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1218407\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:25:57Z"
+      "value": "2026-12-17T13:30:06Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
@@ -59,6 +59,10 @@
     {
       "key": "published_date",
       "value": "2008-06-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Office of Scientific and Technical Information (OSTI)"
     },
     {
       "key": "related_identifiers",
@@ -78,27 +82,27 @@
     },
     {
       "key": "source_id",
-      "value": "1218407"
+      "value": "10.2172/1218407"
     },
     {
       "key": "source_key",
-      "value": "2026-08-21T09:45:04Z~m2"
+      "value": "2026-12-04T00:14:43Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1218407"
+      "value": "https://doi.org/10.2172/1218407"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1218407\"]"
+      "value": "[\"https://doi.org/10.2172/1218407\",\"https://www.osti.gov/biblio/1218407\"]"
     },
     {
       "key": "withdrawn",
@@ -108,7 +112,7 @@
   "groups": [],
   "license_id": "notspecified",
   "name": "doi-10-2172-1218407",
-  "notes": "There are a multitude of studies completed and ongoing related to the cost of wind integration. However, the results are not easy to compare. An international forum for exchange of knowledge of power system impacts of wind power has been formed under the IEA Implementing Agreement on Wind Energy. IEA WIND R&amp;D Task 25 on “Design and Operation of Power Systems with Large Amounts of Wind Power” produced a state-of-the-art report in October 2007, where the most relevant wind-power grid integration studies were analyzed, especially regarding methodologies and input data. This paper summarizes the results from 18 case studies, with discussion on differences in methodology as well as issues that have been identified to impact the cost of wind integration.",
+  "notes": "<p>There are a multitude of studies completed and ongoing related to the cost of wind integration. However, the results are not easy to compare. An international forum for exchange of knowledge of power system impacts of wind power has been formed under the IEA Implementing Agreement on Wind Energy. IEA WIND R&amp;amp;D Task 25 on “Design and Operation of Power Systems with Large Amounts of Wind Power” produced a state-of-the-art report in October 2007, where the most relevant wind-power grid integration studies were analyzed, especially regarding methodologies and input data. This paper summarizes the results from 18 case studies, with discussion on differences in methodology as well as issues that have been identified to impact the cost of wind integration.</p>",
   "owner_org": "nrel",
   "private": false,
   "resources": [
@@ -163,5 +167,5 @@
     }
   ],
   "title": "Impacts of Large Amounts of Wind Power on Design and Operation of Power Systems; Results of IEA Collaboration",
-  "url": "https://www.osti.gov/biblio/1218407"
+  "url": "https://doi.org/10.2172/1218407"
 }

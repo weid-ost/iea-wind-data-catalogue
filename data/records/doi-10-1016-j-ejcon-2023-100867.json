@@ -9,8 +9,16 @@
       "value": "unknown"
     },
     {
+      "key": "authors",
+      "value": "[{\"family\":\"De Schutter\",\"given\":\"Jochem\",\"name\":\"De Schutter, Jochem\",\"orcid\":\"0000-0003-1726-0848\"},{\"family\":\"Harzer\",\"given\":\"Jakob\",\"name\":\"Harzer, Jakob\"},{\"family\":\"Diehl\",\"given\":\"Moritz\",\"name\":\"Diehl, Moritz\"}]"
+    },
+    {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:09Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1016/j.ejcon.2023.100867\"},{\"basis\":\"cites\",\"label\":\"Cites 10.3390/en16041900\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/en16041900\"}]"
+    },
+    {
+      "key": "container",
+      "value": "European Journal of Control"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T12:05:09Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://www.elsevier.com/tdm/userlicense/1.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"elsevier\",\"label\":\"Elsevier\",\"url\":\"https://linkinghub.elsevier.com/retrieve/pii/S0947358023000924\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2023-11"
+    },
+    {
+      "key": "publisher",
+      "value": "Elsevier BV"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "ed00081fd3bc2c6d~m5"
+      "value": "2026-05-11T16:10:17Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1016/j.ejcon.2023.100867\",\"https://iea-wind.org/task48/t48-publications/\"]"
+      "value": "[\"https://doi.org/10.1016/j.ejcon.2023.100867\",\"https://iea-wind.org/task48/t48-publications/\",\"https://linkinghub.elsevier.com/retrieve/pii/S0947358023000924\"]"
     },
     {
       "key": "withdrawn",
@@ -94,6 +130,6 @@
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.1016/j.ejcon.2023.100867",
+  "title": "Vertical Airborne Wind Energy Farms with High Power Density per Ground Area based on Multi-Aircraft Systems",
   "url": "https://doi.org/10.1016/j.ejcon.2023.100867"
 }

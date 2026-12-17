@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://api.crossref.org/works/10.3390/en12040712\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.3390/en12040712\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/en12040712\"},{\"basis\":\"cites\",\"label\":\"Cites 10.3390/rs10030406\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/rs10030406\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 32\",\"provenance\":\"pattern\",\"task\":\"task-32\",\"url\":\"https://api.crossref.org/works/10.3390/en12040712\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 36\",\"provenance\":\"pattern\",\"task\":\"task-36\",\"url\":\"https://api.crossref.org/works/10.3390/en12040712\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/en12040712\"},{\"basis\":\"cites\",\"label\":\"Cites 10.3390/rs10030406\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/rs10030406\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-8-947-2023\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-8-947-2023\"}]"
     },
     {
       "key": "container",

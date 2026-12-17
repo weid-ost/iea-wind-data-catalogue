@@ -10,15 +10,15 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Sinclair, Karin\"},{\"affiliation\":\"Pacific Northwest National Lab. (PNNL), Seattle, WA (United States)\",\"name\":\"Copping, Andrea E.\"},{\"affiliation\":\"Norwegian Inst. for Nature Research, Trondheim (Norway)\",\"name\":\"May, Roel\"},{\"affiliation\":\"Marine Scotland Science, Aberdeen (United Kingdom)\",\"name\":\"Bennet, Finlay\"},{\"affiliation\":\"Rijkswaterstaat, Rijswijk (Netherlands)\",\"name\":\"Warnas, Marijke\"},{\"affiliation\":\"Nateco AG, Gelterkinden (Switzerland)\",\"name\":\"Perron, Muriel\"},{\"affiliation\":\"Swedish Environmental Protection Agency, Stockholm (Sweden)\",\"name\":\"Elmqvist, Åsa\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"DeGeorge, Elise\"}]"
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory Golden Colorado\",\"family\":\"Sinclair\",\"given\":\"Karin\",\"name\":\"Sinclair, Karin\"},{\"affiliation\":\"Pacific Northwest National Laboratory Seattle Washington\",\"family\":\"Copping\",\"given\":\"Andrea E.\",\"name\":\"Copping, Andrea E.\"},{\"affiliation\":\"Norwegian Institute for Nature Research Trondheim Norway\",\"family\":\"May\",\"given\":\"Roel\",\"name\":\"May, Roel\"},{\"affiliation\":\"Marine Scotland Science Aberdeen UK\",\"family\":\"Bennet\",\"given\":\"Finlay\",\"name\":\"Bennet, Finlay\"},{\"affiliation\":\"Rijkswaterstaat Rijswijk The Netherlands\",\"family\":\"Warnas\",\"given\":\"Marijke\",\"name\":\"Warnas, Marijke\"},{\"affiliation\":\"Nateco AG Gelterkinden Switzerland\",\"family\":\"Perron\",\"given\":\"Muriel\",\"name\":\"Perron, Muriel\"},{\"affiliation\":\"Swedish Environmental Protection Agency Stockholm Sweden\",\"family\":\"Elmqvist\",\"given\":\"Åsa\",\"name\":\"Elmqvist, Åsa\"},{\"affiliation\":\"National Renewable Energy Laboratory Golden Colorado\",\"family\":\"DeGeorge\",\"given\":\"Elise\",\"name\":\"DeGeorge, Elise\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:56Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1437561\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:04:59Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1002/wene.291\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:56Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1437561\"}]"
     },
     {
       "key": "container",
-      "value": "Wiley Interdisciplinary Reviews. Energy and Environment"
+      "value": "WIREs Energy and Environment"
     },
     {
       "key": "doi",
@@ -46,7 +46,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:04:56Z"
+      "value": "2026-12-17T12:04:59Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
     },
     {
       "key": "lifecycle_state",
@@ -54,11 +62,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1437561\"}]"
+      "value": "[{\"host\":\"wiley\",\"label\":\"Wiley\",\"url\":\"https://wires.onlinelibrary.wiley.com/doi/10.1002/wene.291\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1437561\"}]"
     },
     {
       "key": "published_date",
@@ -86,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "1437561"
+      "value": "10.1002/wene.291"
     },
     {
       "key": "source_key",
-      "value": "2019-05-17T22:58:07Z~m2"
+      "value": "2025-07-03T22:51:16Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1437561"
+      "value": "https://doi.org/10.1002/wene.291"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1437561\",\"https://www.osti.gov/pages/biblio/1437561\"]"
+      "value": "[\"https://doi.org/10.1002/wene.291\",\"https://www.osti.gov/biblio/1437561\",\"https://www.osti.gov/pages/biblio/1437561\",\"https://wires.onlinelibrary.wiley.com/doi/10.1002/wene.291\"]"
     },
     {
       "key": "withdrawn",
@@ -116,7 +124,7 @@
   "groups": [],
   "license_id": "notspecified",
   "name": "doi-10-1002-wene-291",
-  "notes": "Concerns for potential wildlife impacts resulting from land-based and offshore wind energy have created challenges for wind project development. Research is not always adequately supported, results are neither always readily accessible nor are they satisfactorily disseminated, and so decisions are often made based on the best available information, which may be missing key findings. The potential for high impacts to avian and bat species and marine mammals have been used by wind project opponents to stop, downsize, or severely delay project development. The global nature of the wind industry - combined with the understanding that many affected species cross-national boundaries, and in many cases migrate between continents - also points to the need to collaborate on an international level. The International Energy Agency (IEA) Wind Technology Collaborative Programs facilitates coordination on key research issues. IEA Wind Task 34 - WREN: Working Together to Resolve Environmental Effects of Wind Energy-is a collaborative forum to share lessons gained from field research and modeling, including management methods, wildlife monitoring methods, best practices, study results, and successful approaches to mitigating impacts and addressing the cumulative effects of wind energy on wildlife.",
+  "notes": "<p>Concerns for potential wildlife impacts resulting from land‐based and offshore wind energy have created challenges for wind project development. Research is not always adequately supported, results are neither always readily accessible nor are they satisfactorily disseminated, and so decisions are often made based on the best available information, which may be missing key findings. The potential for high impacts to avian and bat species and marine mammals have been used by wind project opponents to stop, downsize, or severely delay project development. The global nature of the wind industry—combined with the understanding that many affected species cross‐national boundaries, and in many cases migrate between continents—also points to the need to collaborate on an international level. The International Energy Agency (IEA) Wind Technology Collaborative Programs facilitates coordination on key research issues. IEA Wind Task 34—WREN: Working Together to Resolve Environmental Effects of Wind Energy–is a collaborative forum to share lessons gained from field research and modeling, including management methods, wildlife monitoring methods, best practices, study results, and successful approaches to mitigating impacts and addressing the cumulative effects of wind energy on wildlife.</p><p>WREN develops products such as white papers, fact sheets, and short science summaries, and is involved in a number of activities including hosting a webinar series and outreach and information dissemination through participation in meetings, workshops, and conferences to increase and expand the knowledge base pertaining to wildlife challenges at wind energy facilities. This information is available on WREN Hub, hosted on the Tethys website.</p><p>This article is categorized under:<p>Wind Power &gt; Climate and Environment</p></p>",
   "owner_org": "nrel",
   "private": false,
   "resources": [
@@ -153,5 +161,5 @@
     }
   ],
   "title": "Resolving environmental effects of wind energy",
-  "url": "https://www.osti.gov/biblio/1437561"
+  "url": "https://doi.org/10.1002/wene.291"
 }

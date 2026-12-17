@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"DNV\",\"name\":\"Alex Byrne\"},{\"affiliation\":\"Aalborg University\",\"name\":\"Jannie Nielsen\"},{\"affiliation\":\"Sandia National Laboratories\",\"name\":\"Josh Paquette\"},{\"affiliation\":\"ServusNet\",\"name\":\"Des Farren\"},{\"affiliation\":\"WPS\",\"name\":\"Nathan Hoerning\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Nikolay Dimitrov\"},{\"affiliation\":\"Sandia National Laboratories\",\"name\":\"Ryan Clarke\"},{\"affiliation\":\"Electric Power Research Institute\",\"name\":\"Lili Haus\"},{\"affiliation\":\"Electric Power Research Institute\",\"name\":\"Noah Myrent\"},{\"affiliation\":\"Electric Power Research Institute\",\"name\":\"Brandon Fitchett\"},{\"affiliation\":\"DNV\",\"name\":\"Murray Fisher\"},{\"affiliation\":\"SGRE\",\"name\":\"Rasmus Frederiksen\"}]"
+      "value": "[{\"affiliation\":\"DNV\",\"family\":\"Alex Byrne\",\"name\":\"Alex Byrne\"},{\"affiliation\":\"Aalborg University\",\"family\":\"Jannie Nielsen\",\"name\":\"Jannie Nielsen\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Josh Paquette\",\"name\":\"Josh Paquette\"},{\"affiliation\":\"ServusNet\",\"family\":\"Des Farren\",\"name\":\"Des Farren\"},{\"affiliation\":\"WPS\",\"family\":\"Nathan Hoerning\",\"name\":\"Nathan Hoerning\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Nikolay Dimitrov\",\"name\":\"Nikolay Dimitrov\"},{\"affiliation\":\"Sandia National Laboratories\",\"family\":\"Ryan Clarke\",\"name\":\"Ryan Clarke\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Lili Haus\",\"name\":\"Lili Haus\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Noah Myrent\",\"name\":\"Noah Myrent\"},{\"affiliation\":\"Electric Power Research Institute\",\"family\":\"Brandon Fitchett\",\"name\":\"Brandon Fitchett\"},{\"affiliation\":\"DNV\",\"family\":\"Murray Fisher\",\"name\":\"Murray Fisher\"},{\"affiliation\":\"SGRE\",\"family\":\"Rasmus Frederiksen\",\"name\":\"Rasmus Frederiksen\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:38Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:38Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:20Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13259624\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:19:12Z"
+      "value": "2026-12-17T13:29:20Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Presentation\",\"listing\":\"https://iea-wind.org/task43/t43-publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Presentation\",\"listing\":\"https://iea-wind.org/task43/t43-publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/13259625\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.13259624\"}]"
     },
     {
       "key": "published_date",
@@ -79,6 +79,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.13259625\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "13259625"
+      "value": "10.5281/zenodo.13259624"
     },
     {
       "key": "source_key",
-      "value": "4@10.5281/zenodo.13259625~m5"
+      "value": "2024-08-07T22:00:39Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\",\"zenodo\"]"
+      "value": "[\"datacite\",\"ieawind\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/13259625"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.13259624"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/13259625\",\"https://iea-wind.org/task43/t43-publications/\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.13259624\",\"https://iea-wind.org/task43/t43-publications/\",\"https://zenodo.org/records/13259625\"]"
     },
     {
       "key": "withdrawn",
@@ -137,5 +141,5 @@
   "state": "active",
   "tags": [],
   "title": "Enabling Risk-Based Maintenance for Blades through Digitalisation",
-  "url": "https://zenodo.org/records/13259625"
+  "url": "https://zenodo.org/doi/10.5281/zenodo.13259624"
 }

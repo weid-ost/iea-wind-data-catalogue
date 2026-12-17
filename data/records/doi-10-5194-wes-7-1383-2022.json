@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"family\":\"Deparday\",\"given\":\"Julien\",\"name\":\"Deparday, Julien\",\"orcid\":\"0000-0001-8040-546X\"},{\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"family\":\"Chatzi\",\"given\":\"Eleni\",\"name\":\"Chatzi, Eleni\",\"orcid\":\"0000-0002-6870-240X\"},{\"family\":\"Abdallah\",\"given\":\"Imad\",\"name\":\"Abdallah, Imad\",\"orcid\":\"0000-0001-8678-0965\"},{\"family\":\"Duthé\",\"given\":\"Gregory\",\"name\":\"Duthé, Gregory\"},{\"family\":\"Magno\",\"given\":\"Michele\",\"name\":\"Magno, Michele\"},{\"family\":\"Polonelli\",\"given\":\"Tommaso\",\"name\":\"Polonelli, Tommaso\"},{\"family\":\"Fischer\",\"given\":\"Raphael\",\"name\":\"Fischer, Raphael\"},{\"family\":\"Müller\",\"given\":\"Hanna\",\"name\":\"Müller, Hanna\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:58Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-7-1383-2022\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1109/mim.2023.10146566\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1109/mim.2023.10146566\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy Science"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T13:30:58Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,31 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/7/1383/2022/\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-07-08"
+    },
+    {
+      "key": "publisher",
+      "value": "Copernicus GmbH"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5194/wes-2021-157\",\"identifier_type\":\"DOI\",\"relation\":\"HasPreprint\"},{\"identifier\":\"10.5194/wes-2021-157-rc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-157-ac1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-157-rc2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-157-ac2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-157-ec1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2021-157-ac3\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +98,15 @@
     },
     {
       "key": "source_key",
-      "value": "f10c313777b5746d~m5"
+      "value": "2026-11-30T22:31:16Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +114,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.5194/wes-7-1383-2022\",\"https://iea-wind.org/task47/t47-publications/\"]"
+      "value": "[\"https://doi.org/10.5194/wes-7-1383-2022\",\"https://iea-wind.org/task47/t47-publications/\",\"https://wes.copernicus.org/articles/7/1383/2022/\"]"
     },
     {
       "key": "withdrawn",
@@ -86,14 +126,14 @@
       "name": "task-47"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-5194-wes-7-1383-2022",
-  "notes": "",
+  "notes": "<p>As the wind energy industry is maturing and wind turbines are becoming larger, there is an increasing need for cost-effective monitoring and data analysis solutions to understand the complex aerodynamic and acoustic behaviour of the flexible blades. Published measurements on operating rotor blades in real conditions are very scarce due to the complexity of the installation and use of measurement systems. However, recent developments in electronics, wireless communication and MEMS (micro-electromechanical systems) sensors are making it possible to acquire data in a cost-effective and energy-efficient way. In this work, therefore, a cost-effective MEMS-based aerodynamic and acoustic wireless measurement system that is thin, non-intrusive, easy to install, low power and self-sustaining is designed and tested in a wind tunnel. The measurement system does not require an electrical connection to the wind turbine and can be mounted and removed without damaging the blade.The results show that the system is capable of delivering relevant results continuously, although work needs to be done on calibrating and correcting the pressure signals as well as on refining the concept for the attachment sleeve for weather protection in the field. Finally, two methods for using the measurements to provide added value to the wind energy industry are developed and demonstrated: (1) inferring the local angle of attack via stagnation point detection using differential pressure sensors near the leading edge and (2) detecting and classifying leading edge erosion using instantaneous snapshots of the measured pressure fields. Ongoing work involves field tests on a 6 kW operating wind turbine in Switzerland.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.5194/wes-7-1383-2022",
+  "title": "Development of a wireless, non-intrusive, MEMS-based pressure and acoustic measurement system for large-scale operating wind turbine blades",
   "url": "https://doi.org/10.5194/wes-7-1383-2022"
 }

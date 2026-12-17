@@ -2,15 +2,19 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Schepers\",\"given\":\"Gerard\",\"name\":\"Schepers, Gerard\"},{\"family\":\"van Dorp\",\"given\":\"Pim\",\"name\":\"van Dorp, Pim\",\"orcid\":\"0000-0002-8723-2319\"},{\"family\":\"Verzijlbergh\",\"given\":\"Remco\",\"name\":\"Verzijlbergh, Remco\"},{\"family\":\"Baas\",\"given\":\"Peter\",\"name\":\"Baas, Peter\"},{\"family\":\"Jonker\",\"given\":\"Harmen\",\"name\":\"Jonker, Harmen\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 47 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 47 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:56Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-2020-1\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +46,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T13:30:56Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +62,31 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/6/983/2021/wes-6-983-2021-discussion.html\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-02-13"
+    },
+    {
+      "key": "publisher",
+      "value": "Copernicus GmbH"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5194/wes-2020-1-ac1\",\"identifier_type\":\"DOI\",\"relation\":\"HasComment\"},{\"identifier\":\"10.5194/wes-2020-1-rc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2020-1-rc2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-6-983-2021\",\"identifier_type\":\"DOI\",\"relation\":\"IsPreprintOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "preprint"
     },
     {
       "key": "source_id",
@@ -58,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "a14b62e62d76ecb2~m5"
+      "value": "2025-01-23T17:56:14Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.5194/wes-2020-1\",\"https://iea-wind.org/task47/\"]"
+      "value": "[\"https://doi.org/10.5194/wes-2020-1\",\"https://iea-wind.org/task47/\",\"https://wes.copernicus.org/articles/6/983/2021/wes-6-983-2021-discussion.html\"]"
     },
     {
       "key": "withdrawn",
@@ -86,14 +122,14 @@
       "name": "task-47"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-5194-wes-2020-1",
-  "notes": "",
+  "notes": "<p>Abstract. In this article the aero-elastic loads on a 10 MW turbine in response to unconventional wind conditions selected from a year long Large Eddy Simulation on a site at the North Sea are evaluated. Thereto an assessment is made of the practical importance of these wind conditions within an aero-elastic context based on high fidelity wind modelling. Moreover the accuracy of BEM based methods for modelling such wind conditions is assessed. The study is carried out in a joint effort by the Energy Research Centre of the Netherlands ECN part of TNO and the Dutch meteorological consultancy company Whiffle.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.5194/wes-2020-1",
+  "title": "Aero-elastic loads on a 10 MW turbine exposed to extreme events selected from a year-long Large-Eddy Simulation over the North Sea",
   "url": "https://doi.org/10.5194/wes-2020-1"
 }

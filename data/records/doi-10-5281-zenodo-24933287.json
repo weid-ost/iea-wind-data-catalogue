@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+      "value": "Stated by Zenodo, the repository that holds the work."
     },
     {
       "key": "access_status",
-      "value": "open"
+      "value": "restricted"
     },
     {
       "key": "alias_dois",
@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-07T15:24:44Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.22057575\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.22057575\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.23807316\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.23807316\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.24471749\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.24471749\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-07T15:24:44Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24933287\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:10:45Z\",\"label\":\"Its Zenodo keywords name “IEA Wind”\",\"provenance\":\"api\",\"route\":\"subject:IEA Wind\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/24933288\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.22057575\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.22057575\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.23807316\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.23807316\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.24471749\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.24471749\"}]"
     },
     {
       "key": "doi",
@@ -46,11 +46,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its title names Task 57; its keywords name Task 57; its DataCite record mentions “IEA Wind Task”."
+      "value": "Its title names Task 57; its keywords name Task 57; its DataCite record mentions “IEA Wind Task”; its Zenodo keywords name “IEA Wind”."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-07T15:24:44Z"
+      "value": "2026-12-17T12:10:45Z"
     },
     {
       "key": "license_mapped",
@@ -66,7 +66,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -82,7 +82,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.23558825\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.24471750\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.23778805\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.23807317\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"https://wivaldi-benchmark.readthedocs.io\",\"identifier_type\":\"URL\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.24933288\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.23558825\",\"identifier_type\":\"DOI\",\"relation\":\"references\"},{\"identifier\":\"10.5281/zenodo.24471750\",\"identifier_type\":\"DOI\",\"relation\":\"references\"},{\"identifier\":\"10.5281/zenodo.23778805\",\"identifier_type\":\"DOI\",\"relation\":\"references\"},{\"identifier\":\"10.5281/zenodo.23807317\",\"identifier_type\":\"DOI\",\"relation\":\"references\"},{\"identifier\":\"https://wivaldi-benchmark.readthedocs.io\",\"identifier_type\":\"URL\",\"relation\":\"references\"},{\"identifier\":\"10.5281/zenodo.23558825\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.24471750\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.23778805\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.23807317\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"https://wivaldi-benchmark.readthedocs.io\",\"identifier_type\":\"URL\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.24933288\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_key",
-      "value": "2026-12-07T12:59:02Z~m2"
+      "value": "2026-12-07T12:59:02Z~m3"
     },
     {
       "key": "source_system",
@@ -106,7 +106,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
@@ -114,7 +114,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.24933287\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.24933287\",\"https://zenodo.org/records/24933288\"]"
     },
     {
       "key": "withdrawn",

@@ -1,0 +1,132 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T11:53:14Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T11:53:14Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|ahmadouniass/wind-anomaly-detection"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T11:53:14Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/ahmadouniass/wind-anomaly-detection\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-10-12"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "ahmadouniass/wind-anomaly-detection"
+    },
+    {
+      "key": "source_key",
+      "value": ":cee38e07db07c20f2b913c6a7ee7624a944e18f6:dddf56435597c69f~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/ahmadouniass/wind-anomaly-detection"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/ahmadouniass/wind-anomaly-detection\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-ahmadouniass-wind-anomaly-detection",
+  "notes": "Détection et diagnostic d’anomalies de performance sur des éoliennes à partir de données SCADA (10 min) : courbe de puissance, détection d’arrêts, bridages et dérives, estimation des pertes d’énergie, diagnostic par règles et par agent LLM.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/ahmadouniass/wind-anomaly-detection"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "anomaly-detection"
+    },
+    {
+      "name": "data-science"
+    },
+    {
+      "name": "llm-agents"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "time-series"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "ahmadouniass/wind-anomaly-detection",
+  "url": "https://github.com/ahmadouniass/wind-anomaly-detection"
+}

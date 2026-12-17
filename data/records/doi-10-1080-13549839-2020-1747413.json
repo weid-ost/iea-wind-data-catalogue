@@ -1,0 +1,127 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Instituto Universitário de Lisboa (ISCTE-IUL), Cis-IUL, Portugal\",\"family\":\"Batel\",\"given\":\"Susana\",\"name\":\"Batel, Susana\",\"orcid\":\"0000-0002-6586-6716\"},{\"affiliation\":\"Department of Geography, University of Exeter, Exeter, UK\",\"family\":\"Devine-Wright\",\"given\":\"Patrick\",\"name\":\"Devine-Wright, Patrick\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 62 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-62\",\"system\":\"ieawind\",\"task\":\"task-62\",\"url\":\"https://iea-wind.org/task-62/task-62-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:36Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1080/13549839.2020.1747413\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Local Environment"
+    },
+    {
+      "key": "doi",
+      "value": "10.1080/13549839.2020.1747413"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1080/13549839.2020.1747413"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-62\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 62 publications page."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:05:36Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"tandfonline.com\",\"label\":\"Informa UK Limited\",\"url\":\"https://www.tandfonline.com/doi/full/10.1080/13549839.2020.1747413\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-03-28"
+    },
+    {
+      "key": "publisher",
+      "value": "Informa UK Limited"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1080/13549839.2020.1747413"
+    },
+    {
+      "key": "source_key",
+      "value": "2021-04-29T13:12:15Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1080/13549839.2020.1747413"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1080/13549839.2020.1747413\",\"https://iea-wind.org/task-62/task-62-publications/\",\"https://www.tandfonline.com/doi/full/10.1080/13549839.2020.1747413\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-62"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1080-13549839-2020-1747413",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Using NIMBY rhetoric as a political resource to negotiate responses to local energy infrastructure: a power line case study",
+  "url": "https://doi.org/10.1080/13549839.2020.1747413"
+}

@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2629 HS Delft, The Netherlands\",\"family\":\"Eijkelhof\",\"given\":\"Dylan\",\"name\":\"Eijkelhof, Dylan\",\"orcid\":\"0000-0003-4406-3719\"},{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2629 HS Delft, The Netherlands\",\"family\":\"Buendía\",\"given\":\"Gabriel\",\"name\":\"Buendía, Gabriel\",\"orcid\":\"0000-0002-8705-2633\"},{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2629 HS Delft, The Netherlands\",\"family\":\"Schmehl\",\"given\":\"Roland\",\"name\":\"Schmehl, Roland\",\"orcid\":\"0000-0002-4112-841X\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:39Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/en16073008\"},{\"basis\":\"cites\",\"label\":\"Cites 10.3390/en16062603\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/en16062603\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energies"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T13:30:39Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"mdpi\",\"label\":\"MDPI\",\"url\":\"https://www.mdpi.com/1996-1073/16/7/3008\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2023-03-25"
+    },
+    {
+      "key": "publisher",
+      "value": "MDPI AG"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "ed00081fd3bc2c6d~m5"
+      "value": "2025-10-10T19:03:01Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.3390/en16073008\",\"https://iea-wind.org/task48/t48-publications/\"]"
+      "value": "[\"https://doi.org/10.3390/en16073008\",\"https://iea-wind.org/task48/t48-publications/\",\"https://www.mdpi.com/1996-1073/16/7/3008\"]"
     },
     {
       "key": "withdrawn",
@@ -86,14 +122,14 @@
       "name": "task-48"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-3390-en16073008",
-  "notes": "",
+  "notes": "<p>High aerodynamic efficiency is a key design driver for airborne wind energy systems as it strongly affects the achievable energy output. Conventional fixed-wing systems generally use aerofoils with a high thickness-to-chord ratio to achieve high efficiency and wing loading. The box wing concept suits thinner aerofoils as the load distribution can be changed with a lower wing span and structural reinforcements between the upper and lower wings. This paper presents an open-source toolchain for reliable aerodynamic simulations of parameterized box wing configurations, automating the design, meshing, and simulation setup processes. The aerodynamic tools include the steady 3D panel method solver APAME and the CFD-solver OpenFOAM, which use a steady Reynolds-Averaged Navier–Stokes approach with k-ω SST turbulence model. The finite-volume mesh for the CFD-solver is generated automatically with Pointwise using eight physical design parameters, five aerofoil profiles and mesh refinement specifications. The panel method provided accurate and fast results in the linear lift region. For higher angles of attack, CFD simulations with high- to medium-quality meshes were required to obtain good agreement with measured lift and drag coefficients. The CFD simulations showed that the upper wing stall lagged behind the lower wing, increasing the stall angle of attack compared to conventional fixed-wing kites. In addition, the wing tip boundary layer separation was delayed compared to the wing root for the straight rectangular box wing. Choosing the design point and operational envelope wisely can enhance the aerodynamic performance of airborne wind energy kites, which are generally operated at a large angle of attack to maximise the wing loading and tether force, and through that, the power output of the system.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.3390/en16073008",
+  "title": "Low- and High-Fidelity Aerodynamic Simulations of Box Wing Kites for Airborne Wind Energy Applications",
   "url": "https://doi.org/10.3390/en16073008"
 }

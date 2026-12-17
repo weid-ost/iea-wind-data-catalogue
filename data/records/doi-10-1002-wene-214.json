@@ -1,0 +1,135 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Renewable Energy Centre (CENER) Sarriguren Spain\",\"family\":\"Sanz Rodrigo\",\"given\":\"Javier\",\"name\":\"Sanz Rodrigo, Javier\"},{\"affiliation\":\"National Renewable Energy Centre (CENER) Sarriguren Spain\",\"family\":\"Chávez Arroyo\",\"given\":\"Roberto Aurelio\",\"name\":\"Chávez Arroyo, Roberto Aurelio\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL) Golden CO USA\",\"family\":\"Moriarty\",\"given\":\"Patrick\",\"name\":\"Moriarty, Patrick\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL) Golden CO USA\",\"family\":\"Churchfield\",\"given\":\"Matthew\",\"name\":\"Churchfield, Matthew\"},{\"affiliation\":\"National Center for Atmospheric Research (NCAR) Boulder CO USA\",\"family\":\"Kosović\",\"given\":\"Branko\",\"name\":\"Kosović, Branko\"},{\"affiliation\":\"Technical University of Denmark (DTU) Roskilde Denmark\",\"family\":\"Réthoré\",\"given\":\"Pierre‐Elouan\",\"name\":\"Réthoré, Pierre‐Elouan\"},{\"affiliation\":\"Technical University of Denmark (DTU) Lyngby Denmark\",\"family\":\"Hansen\",\"given\":\"Kurt Schaldemose\",\"name\":\"Hansen, Kurt Schaldemose\"},{\"affiliation\":\"Technical University of Denmark (DTU) Roskilde Denmark\",\"family\":\"Hahmann\",\"given\":\"Andrea\",\"name\":\"Hahmann, Andrea\"},{\"affiliation\":\"Lawrence Livermore National Laboratory Livermore CA USA\",\"family\":\"Mirocha\",\"given\":\"Jeffrey D.\",\"name\":\"Mirocha, Jeffrey D.\"},{\"affiliation\":\"DNV GL San Diego CA USA\",\"family\":\"Rife\",\"given\":\"Daran\",\"name\":\"Rife, Daran\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 31 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-31\",\"system\":\"ieawind\",\"task\":\"task-31\",\"url\":\"https://iea-wind.org/task31/t31-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:04:57Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1002/wene.214\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/524/1/012185\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/524/1/012185\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/1037/7/072030\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1037/7/072030\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/1618/6/062044\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1618/6/062044\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/854/1/012037\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/854/1/012037\"}]"
+    },
+    {
+      "key": "container",
+      "value": "WIREs Energy and Environment"
+    },
+    {
+      "key": "doi",
+      "value": "10.1002/wene.214"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1002/wene.214"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-31\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 31 publications page."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:04:57Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"wiley\",\"label\":\"Wiley\",\"url\":\"https://wires.onlinelibrary.wiley.com/doi/10.1002/wene.214\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2016-08-31"
+    },
+    {
+      "key": "publisher",
+      "value": "Wiley"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1002/wene.214"
+    },
+    {
+      "key": "source_key",
+      "value": "2023-08-28T15:28:32Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1002/wene.214"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1002/wene.214\",\"https://iea-wind.org/task31/t31-publications/\",\"https://wires.onlinelibrary.wiley.com/doi/10.1002/wene.214\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-31"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1002-wene-214",
+  "notes": "<p>The increasing size of wind turbines, with rotors already spanning more than 150 m diameter and hub heights above 100 m, requires proper modeling of the atmospheric boundary layer (ABL) from the surface to the free atmosphere. Furthermore, large wind farm arrays create their own boundary layer structure with unique physics. This poses significant challenges to traditional wind engineering models that rely on surface‐layer theories and engineering wind farm models to simulate the flow in and around wind farms. However, adopting an ABL approach offers the opportunity to better integrate wind farm design tools and meteorological models. The challenge is how to build the bridge between atmospheric and wind engineering model communities and how to establish a comprehensive evaluation process that identifies relevant physical phenomena for wind energy applications with modeling and experimental requirements. A framework for model verification, validation, and uncertainty quantification is established to guide this process by a systematic evaluation of the modeling system at increasing levels of complexity. In terms of atmospheric physics, ‘building the bridge’ means developing models for the so‐called ‘terra incognita,’ a term used to designate the turbulent scales that transition from mesoscale to microscale. This range of scales within atmospheric research deals with the transition from parameterized to resolved turbulence and the improvement of surface boundary‐layer parameterizations. The coupling of meteorological and wind engineering flow models and the definition of a formal model evaluation methodology, is a strong area of research for the next generation of wind conditions assessment and wind farm and wind turbine design tools. Some fundamental challenges are identified in order to guide future research in this area. WIREs Energy Environ 2017, 6:e214. doi: 10.1002/wene.214</p><p>This article is categorized under: <p>Wind Power &gt; Climate and Environment</p> <p>Energy and Climate &gt; Climate and Environment</p> <p>Energy Policy and Planning &gt; Climate and Environment</p> </p>",
+  "owner_org": "cener",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Mesoscale to microscale wind farm flow modeling and evaluation",
+  "url": "https://doi.org/10.1002/wene.214"
+}

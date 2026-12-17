@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"CENER\",\"name\":\"Javier Sanz Rodrigo\",\"orcid\":\"0000-0003-0291-6429\"}]"
+      "value": "[{\"affiliation\":\"CENER\",\"family\":\"Rodrigo\",\"given\":\"Javier Sanz\",\"name\":\"Rodrigo, Javier Sanz\",\"orcid\":\"0000-0003-0291-6429\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:14Z\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:wakebench\",\"system\":\"zenodo\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:14Z\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:wakebench\",\"system\":\"zenodo\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:31Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4088314\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:14Z"
+      "value": "2026-12-17T13:29:31Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/4088315\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/4088314\"}]"
     },
     {
       "key": "published_date",
@@ -82,7 +82,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.4088314\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.1088/1742-6596/524/1/012105\",\"identifier_type\":\"DOI\",\"relation\":\"isSupplementedBy\"}]"
+      "value": "[{\"identifier\":\"10.1088/1742-6596/524/1/012105\",\"identifier_type\":\"DOI\",\"relation\":\"isSupplementedBy\"},{\"identifier\":\"10.1088/1742-6596/524/1/012105\",\"identifier_type\":\"DOI\",\"relation\":\"IsSupplementedBy\"},{\"identifier\":\"10.5281/zenodo.4088315\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/wakebench\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -94,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "4088315"
+      "value": "10.5281/zenodo.4088314"
     },
     {
       "key": "source_key",
-      "value": "2@10.5281/zenodo.4088315~m3"
+      "value": "2020-10-14T14:01:01Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/4088315"
+      "value": "https://zenodo.org/record/4088314"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/4088315\"]"
+      "value": "[\"https://zenodo.org/record/4088314\",\"https://zenodo.org/records/4088315\"]"
     },
     {
       "key": "withdrawn",
@@ -128,7 +128,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-4088314",
-  "notes": "<p>This is the input data used in Wakebench MOST benchmark.</p>\n\n<p> </p>",
+  "notes": "This is the input data used in Wakebench MOST benchmark.",
   "owner_org": "cener",
   "private": false,
   "resources": [
@@ -154,6 +154,6 @@
     }
   ],
   "title": "Input data for the Monin-Obukhov Similarity Theory (MOST) benchmark",
-  "url": "https://zenodo.org/records/4088315",
+  "url": "https://zenodo.org/record/4088314",
   "version": "1.0"
 }

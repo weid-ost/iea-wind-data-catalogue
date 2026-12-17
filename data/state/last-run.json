@@ -1,7 +1,7 @@
 {
   "cache": {
-    "hit_rate": 1.0,
-    "hits": 17,
+    "hit_rate": 0.0,
+    "hits": 0,
     "misses": 0
   },
   "dropped_dois": [
@@ -14,16 +14,11 @@
       "context": "NLRWindSystems/WOMBAT",
       "doi": "10.5281/zenodo.23537986",
       "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task32/t32-publications/",
-      "doi": "10.1088/1742-6596/1102/1/012010/meta",
-      "reason": "did-not-resolve"
     }
   ],
   "dry_run": false,
-  "events_appended": 259,
-  "finished_at": "2026-12-17T10:46:41Z",
+  "events_appended": 477,
+  "finished_at": "2026-12-17T13:37:03Z",
   "harvest_version": "0.1.0",
   "hosts": {
     "api.crossref.org": {
@@ -39,8 +34,8 @@
       "min_request_interval_seconds": 1.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 300.1,
-      "requests": 426,
+      "request_seconds": 26.4,
+      "requests": 182,
       "retried": 0,
       "skipped": 0
     },
@@ -52,8 +47,8 @@
       "min_request_interval_seconds": 0.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 83.0,
-      "requests": 496,
+      "request_seconds": 45.8,
+      "requests": 293,
       "retried": 0,
       "skipped": 0
     },
@@ -65,7 +60,7 @@
       "min_request_interval_seconds": 0.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 268.4,
+      "request_seconds": 302.4,
       "requests": 943,
       "retried": 0,
       "skipped": 0
@@ -85,16 +80,16 @@
     },
     "iea-wind.org": {
       "advertised_limits": {},
-      "failed": 0,
+      "failed": 11,
       "gave_up": 0,
       "max_seconds_per_run": 300.0,
       "min_request_interval_seconds": 0.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 76.5,
-      "requests": 74,
+      "request_seconds": 310.4,
+      "requests": 11,
       "retried": 0,
-      "skipped": 0
+      "skipped": 22
     },
     "www.osti.gov": {
       "advertised_limits": {},
@@ -104,7 +99,7 @@
       "min_request_interval_seconds": 0.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 0.8,
+      "request_seconds": 0.6,
       "requests": 3,
       "retried": 0,
       "skipped": 0
@@ -117,852 +112,257 @@
       "min_request_interval_seconds": 0.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 300.5,
-      "requests": 27,
+      "request_seconds": 320.2,
+      "requests": 31,
       "retried": 0,
-      "skipped": 1
+      "skipped": 0
     }
   },
   "inclusion": {
     "cited-by": 4,
-    "cites": 6,
-    "direct": 537,
-    "none": 208
+    "cites": 17,
+    "direct": 615,
+    "none": 422
   },
   "last_read": {
-    "arxiv": "2026-12-17T10:46:41Z",
-    "crossref": "2026-12-17T10:46:41Z",
-    "datacite": "2026-12-17T10:46:41Z",
-    "github": "2026-12-17T10:46:41Z",
-    "ieawind": "2026-12-17T10:46:41Z",
-    "osti": "2026-12-17T10:46:41Z",
-    "zenodo": "2026-12-17T10:46:41Z"
+    "arxiv": "2026-12-17T13:37:03Z",
+    "crossref": "2026-12-17T13:37:03Z",
+    "datacite": "2026-12-17T13:37:03Z",
+    "github": "2026-12-17T13:37:03Z",
+    "ieawind": "2026-12-17T12:12:47Z",
+    "osti": "2026-12-17T13:37:03Z",
+    "zenodo": "2026-12-17T13:37:03Z"
   },
-  "max_changes": 50,
+  "max_changes": 1000,
   "notices": [
     {
-      "deferred": 315,
-      "detail": "315 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
-      "source": "github",
-      "type": "changes_deferred"
-    },
-    {
-      "deferred": 552,
-      "detail": "552 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
-      "source": "ieawind",
-      "type": "changes_deferred"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Benchmarking Initiative for Distributed Wind Energy",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Inflow Conditions and Turbulence for Distributed Wind Energy",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Who, How, and Where? Factors Influencing the Perception of Small-Scale Wind Energy in Austria",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Distributed Wind Data Catalog Development Guide and Instruction Manual",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Investigation of time-dependent turbulence on small wind turbines: a comparison with the turbulence model of IEC 61400",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Research on optimal configuration of wind-solar storage off-grid system based on load demand",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Analysis of the Effect of Building Disturbance on the Performance of Distributed Vertical Axis Wind Turbines",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task41/t41-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Task 42 Report: Procedures for Determining Risk of Failure and Preventive Maintenance",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task42/t42-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Task 45 Guideline on the establishment of Traceability and Value Chains for the recycling of wind turbine blades",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task45/t45-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Task 45 Guideline for Legislation and Policy on End-of-Life Wind Turbine Blade Waste",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task45/t45-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Task 45 Preliminary summary of policies, legislation, guidelines and initiatives that address the end-of-life of wind turbine blades",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task45/t45-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Task 45 Blade End-of-Life Treatments: State of the Art, Challenges, Barriers & Environmental Impacts",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task45/t45-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Task 45 A review of the current state of blade design and novel materials research for improved recyclability of wind turbine blades",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task45/t45-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Development of an aerodynamic measurement system for wind turbines",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task47/t47-publications/"
-    },
-    {
-      "detail": "publication list appears to live in linked PDFs; PDF parsing is out of scope for v1 (fixture iea-11)",
-      "iea_task": "task-48",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2025/10/Task48.Annual.Report.2024.Publish.pdf",
-        "https://iea-wind.org/wp-content/uploads/2025/12/Task-48-Final-Technical-Report-Phase-I_2025-11-03.pdf"
-      ],
-      "source": "ieawind",
-      "type": "coverage_gap_pdf_only",
-      "url": "https://iea-wind.org/task48/"
-    },
-    {
-      "detail": "publication list appears to live in linked PDFs; PDF parsing is out of scope for v1 (fixture iea-11)",
-      "iea_task": "task-48",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2025/10/Task48.Annual.Report.2024.Publish.pdf"
-      ],
-      "source": "ieawind",
-      "type": "coverage_gap_pdf_only",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Noise Annoyance and Sound Quality Metrics for Airborne Wind Energy Systems",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Energy Read: Securing Local Support for Airborne Wind Energy Projects",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Airborne Wind Energy Certification Roadmap",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Business Model Dynamics: A Longitudinal Study of Commercialization Approaches for Airborne Wind Energy Firms",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Power Smoothing by Tether Force Control for Airborne Wind Energy Systems",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Kitepower Wind Energy: Insights from RWE’s Test Site Operations",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Atmospheric Event-Driven Loads for Rigid Airborne Wind Energy Systems",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Standardisation and Certification Pathways for Airborne Wind Energy",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Site Identification for Airborne Wind Energy: Ireland Case Study",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Site Identification for Airborne Wind Energy: Netherlands Case Study",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Reference Economic Model for Airborne Wind Energy Systems",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Power Curve Modelling of Fixed-Wing Airborne Wind Energy Systems",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Swinging Motion of a Kite: Implications for Aerodynamic Modelling",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Community Acceptance of Airborne Wind Energy Versus Conventional Wind Farms",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Preparing Airborne Wind Energy Systems for Deployment: Policy and Regulatory Insights",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Fault-Tolerant Flight Control for Flexible Wing Airborne Wind Energy Systems",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Safety-Aware Hybrid Control for Airborne Wind Energy Systems",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Lifting-Line Aerodynamics for Airborne Wind Energy Wings",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Improved Lifting-Line Aerodynamics for Airborne Wind Energy Applications",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Frequency Response Modelling for Tethered Airborne Wind Energy Systems",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "High-Resolution Time Series for Energy System Modelling with Airborne Wind Energy",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Life-Cycle Assessment of a Soft-Wing Airborne Wind Energy System in a Hybrid Power Plant",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Potential Role of Airborne and Floating Wind in the North Sea Energy Transition",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Policy and Regulatory Outlook for Airborne Wind Energy Deployment",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Aeroacoustics of Airborne Wind Energy Systems",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "A whole-energy system perspective to floating wind turbines and airborne wind energy in The North Sea region",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Site Identification Analysis for AWE Devices. A case study in Germany.",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Eco-conscious design evaluation of Airborne Wind Energy Systems using Life Cycle Assessment",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Europe-wide energy system scenarios for wind deployment areas",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Modelling Aeroelastic Deformation of Flexible Membrane Kites",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Hybrid Power Systems for Oﬀ-grid Applications Using Airborne Wind Energy",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Fast Aeroelastic Model of a Leading-Edge Inﬂatable Kite",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Safe Operation and Airspace Integration of Airborne Wind Energy Systems – White Paper of the AWE industry",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Aero-structural Design and Optimisation of Tethered Composite Wings: Computational Methods for Initial Design of Airborne Wind Energy Systems",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Eco-Conscious Design Evaluation of Airborne Wind Energy Systems using Life Cycle Assessment",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Aeroacoustics of Airborne Wind Energy Systems",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Getting airborne – the need to realise the benefits of airborne wind energy for net zero",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "The Airborne Wind Energy Resource Analysis Tool AWERA",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Life-Cycle Assessment of an Airborne Wind Energy System, Interreg NWE – MegaAWE project",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task48/t48-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "General Meeting 2025",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task52/t52-workplan-deliverables/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "General Meeting 2024",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task52/t52-workplan-deliverables/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "General Meeting 2023",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task52/t52-workplan-deliverables/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "General Meeting 2022",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task52/t52-workplan-deliverables/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Annual Report 2024, Task52, Large-Scale Deployment of Wind Lidar (Wind Lidar) – IEA Wind TCP",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task52/t52-workplan-deliverables/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Market value of wind-battery hybrids in the future European power system",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task53/task-53-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Wind Technology, Cost, and Performance Trends for Denmark, Germany, Ireland, Japan, Norway, Sweden, the European Union, and the United States 2016-2019",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task53/task-53-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Tracking Market Value of Wind: Analysis of the Historical Market Value of Wind in Europe",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task53/task-53-publications/"
-    },
-    {
-      "detail": "publication list appears to live in linked PDFs; PDF parsing is out of scope for v1 (fixture iea-11)",
-      "iea_task": "task-55",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2024/04/The-IEA-Wind-Task-55-Report.pdf",
-        "https://iea-wind.org/wp-content/uploads/2024/04/iea-22-280-rwt-report.pdf"
-      ],
-      "source": "ieawind",
-      "type": "coverage_gap_pdf_only",
-      "url": "https://iea-wind.org/task55/task-55-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Survey of Utility-Scale Wind and Solar Developers Report",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Community Engagement in Wind Energy – Innovative Approaches to Achieving a Social License",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Irish National Survey of Households Near New Commercial Wind and Solar Farms: Survey Method and Selected Results",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Co-use in Offshore Windfarms",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Consultation with locals is key for successful windfarm development",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Coexistence between offshore wind power and nature conservation: a synthesis of knowledge about preconditions and measures",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Wind Energy End-of-Service Guide: An informational resource for communities to better understand repowering or decommissioning processes for wind turbines and related infrastructure",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "School District Revenue Shocks, Resource Allocations, and Student Achievement: Evidence from the Universe of US Wind Energy Installations",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Understanding Costs Associated With Wind Energy Opposition and Stakeholder Engagement Briefing Document",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Coevolution of Technology and Society: Case Study of Offshore Windfarm in Japan",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
-      "source": "ieawind",
-      "title": "Individual or Collective? Community Involvement, Local Taxes, and the Social Acceptance of Wind Energy in Switzerland",
-      "type": "unresolved_citation",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "publication list appears to live in linked PDFs; PDF parsing is out of scope for v1 (fixture iea-11)",
-      "iea_task": "task-39",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2021/05/Report_IEATask_39-SerrationBenchmark.pdf",
-        "https://iea-wind.org/wp-content/uploads/2021/05/report_WTNCBenchmark.pdf",
-        "https://iea-wind.org/wp-content/uploads/2025/01/IEA_Wind_Task39_Phase2_Final_Technical_Report.pdf"
-      ],
-      "source": "ieawind",
-      "type": "coverage_gap_pdf_only",
-      "url": "https://iea-wind.org/task39/t39-publications/"
-    },
-    {
-      "detail": "HTTP 404",
-      "iea_task": "task-39",
+      "detail": "[Errno 101] Network is unreachable",
+      "iea_task": "task-25",
       "source": "ieawind",
       "type": "page_unreachable",
-      "url": "https://iea-wind.org/2021/04/29/annual-report-from-iea-pvps-tcp/"
+      "url": "https://iea-wind.org/task25-63/"
     },
     {
-      "confidence": 0.8,
-      "detail": "classified other via llm (model claude-haiku-5-5 prompt v1)",
-      "iea_task": "task-40",
+      "detail": "[Errno 101] Network is unreachable",
+      "iea_task": "task-41",
       "source": "ieawind",
-      "type": "page_not_record_bearing",
-      "url": "https://iea-wind.org/portfolio-item/task-40-publication-2/"
-    },
-    {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2021/01/IEA-Wind-Task-41-Work-Plan.pdf"
-      ],
-      "source": "ieawind",
-      "type": "pdf_not_a_publication",
+      "type": "page_unreachable",
       "url": "https://iea-wind.org/task41/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2022/08/IEAWind_ForecastingWeatherDrivenEnerSys_TaskProposal_v8.pdf"
-      ],
+      "detail": "[Errno 101] Network is unreachable",
+      "iea_task": "task-42",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task42/"
+    },
+    {
+      "detail": "[Errno 101] Network is unreachable",
+      "iea_task": "task-43",
+      "source": "ieawind",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task43/"
+    },
+    {
+      "detail": "[Errno 101] Network is unreachable",
+      "iea_task": "task-44",
+      "source": "ieawind",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task44/"
+    },
+    {
+      "detail": "[Errno 101] Network is unreachable",
+      "iea_task": "task-45",
+      "source": "ieawind",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task45/"
+    },
+    {
+      "detail": "[Errno 101] Network is unreachable",
+      "iea_task": "task-46",
+      "source": "ieawind",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task46/"
+    },
+    {
+      "detail": "[Errno 101] Network is unreachable",
+      "iea_task": "task-47",
+      "source": "ieawind",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task47/"
+    },
+    {
+      "detail": "[Errno 101] Network is unreachable",
+      "iea_task": "task-48",
+      "source": "ieawind",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task48/"
+    },
+    {
+      "detail": "[Errno 101] Network is unreachable",
+      "iea_task": "task-49",
+      "source": "ieawind",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task49/"
+    },
+    {
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-50",
+      "source": "ieawind",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task50/"
+    },
+    {
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-51",
+      "source": "ieawind",
+      "type": "page_unreachable",
       "url": "https://iea-wind.org/task51/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2022/09/WindEuropeTechWorkshop_2022_PO083.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-52",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
+      "type": "page_unreachable",
       "url": "https://iea-wind.org/task52/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2024/05/Poster_171_LargeScaleDeploymentOfWindLidar_JGottschall.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-53",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task52/"
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task53/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task-52_Working-group-1_TI.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-54",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task52/"
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task54/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task-52_Working-group-2_LAC.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-55",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task52/"
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task55/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task-52_Working-group-3_CT.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-56",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task52/"
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task-56-oc7-project-offshore-code-comparison-collaboration-7/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task-52_Working-group-4_Cold-climate.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-57",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task52/"
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task57/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task52_Working-group-8_NacelleMountedLidar_in_ComplexTerrain.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-58",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task52/"
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task-58/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2022/10/IEA-Wind-Task-52_Working-group-5_Digitalisation.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-59",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task52/"
-    },
-    {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2024/04/IEA-Wind-Task-52_Working-group-6_Offshore-SL.pdf"
-      ],
-      "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task52/"
-    },
-    {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2025/06/IEA-Wind-Task-52_Working-group-9_Floating-lidar.pdf"
-      ],
-      "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task52/"
-    },
-    {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2022/07/IEA_Wind_TCP_Task_-26_Relaunch_Proposal.pdf"
-      ],
-      "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task53/task-53-publications/"
-    },
-    {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2024/12/IEA-Wind-Task-59-Proposal.pdf"
-      ],
-      "source": "ieawind",
-      "type": "pdf_not_a_publication",
+      "type": "page_unreachable",
       "url": "https://iea-wind.org/task59/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2026/10/IEA_Wind_Task62_BRIDGE_Overview_06Oct2026.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-60",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task-60-cyclewind-harmonised-life-cycle-assessment-for-wind-power/"
+    },
+    {
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-61",
+      "source": "ieawind",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task-61/"
+    },
+    {
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-62",
+      "source": "ieawind",
+      "type": "page_unreachable",
       "url": "https://iea-wind.org/task-62/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2026/12/BRIDGE-Network-Privacy-notice.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-65",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task-62/"
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task11/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2026/07/task62_AR25.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-66",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task66/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2024/03/ExCo-87-Newsletter-June-2021.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-31",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task31/t31-publications/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2021/08/IEA-Wind-TCP-Social-Science-of-Wind-Energy-Acceptance-Task-28-Work-Plan-2020-2024.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-32",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task32/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2021/05/Reworked-Work-Programme_V1b.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-36",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task36/"
+    },
+    {
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-37",
+      "source": "ieawind",
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task37/"
+    },
+    {
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-39",
+      "source": "ieawind",
+      "type": "page_unreachable",
       "url": "https://iea-wind.org/task39/t39-publications/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2021/05/IEA_Wind_Task39_P2_extension_proposal.pdf"
-      ],
+      "detail": "iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+      "iea_task": "task-40",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task39/t39-publications/"
+      "type": "page_unreachable",
+      "url": "https://iea-wind.org/task40/t40-publications/"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2021/05/IEA-Wind-TCP-Task-39-Fact-Sheet-Amplitude-Modulation-20181006.pdf"
-      ],
+      "detail": "the publications library: https://iea-wind.org/wp-json/wp/v2/doc_categories?_fields=id%2Cname%2Cslug&per_page=100&page=1: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
       "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task39/t39-publications/"
+      "type": "source_read_in_part",
+      "url": "https://iea-wind.org/wp-json/wp/v2"
     },
     {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2022/07/FactSheet_LFN-v6.pdf"
-      ],
-      "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task39/t39-publications/"
-    },
-    {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2024/11/FactSheet_Tonalities.pdf"
-      ],
-      "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task39/t39-publications/"
-    },
-    {
-      "detail": "a linked PDF whose title, file name and Tier-3 reading state no publication type; not made a record",
-      "pdfs": [
-        "https://iea-wind.org/wp-content/uploads/2021/05/WW2021_IcingNoise_presentation.pdf"
-      ],
-      "source": "ieawind",
-      "type": "pdf_not_a_publication",
-      "url": "https://iea-wind.org/task39/t39-publications/"
-    },
-    {
-      "deferred": 219,
-      "detail": "219 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
-      "source": "datacite",
-      "type": "changes_deferred"
-    },
-    {
-      "deferred": 131,
-      "detail": "131 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
-      "source": "crossref",
-      "type": "changes_deferred"
-    },
-    {
-      "deferred": 83,
-      "detail": "83 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
-      "source": "zenodo",
-      "type": "changes_deferred"
-    },
-    {
-      "detail": "zenodo.org took 300 s over 27 requests, 3 of which failed in transit, so the run stopped asking it at its 300 s budget; 1 requests were not sent and wait for the next run",
-      "failed": 3,
-      "host": "zenodo.org",
-      "skipped": 1,
+      "detail": "iea-wind.org took 310 s over 11 requests, 11 of which failed in transit, so the run stopped asking it at its 300 s budget; 22 requests were not sent and wait for the next run",
+      "failed": 11,
+      "host": "iea-wind.org",
+      "skipped": 22,
       "type": "host_time_budget_spent"
     },
     {
@@ -1020,11 +420,11 @@
   "pending_extraction": 0,
   "records": {
     "pruned": 0,
-    "total": 755,
-    "unchanged": 514,
-    "written": 241
+    "total": 1058,
+    "unchanged": 562,
+    "written": 496
   },
-  "run_url": "https://github.com/weid-ost/iea-wind-data-catalogue/actions/runs/50030955761",
+  "run_url": "https://github.com/weid-ost/iea-wind-data-catalogue/actions/runs/50061826023",
   "sources": {
     "arxiv": {
       "changed": 0,
@@ -1040,36 +440,34 @@
       "unread": []
     },
     "crossref": {
-      "changed": 50,
-      "deferred": 131,
-      "enabled": true,
-      "errors": [],
-      "implemented": true,
-      "not_modified": 0,
-      "reachable": true,
-      "read": "read-in-part",
-      "seen": 181,
-      "skipped_unchanged": 0,
-      "unread": [
-        "describe: 6 DOI(s) wait for the next run, because api.crossref.org has had its time for this run"
-      ]
-    },
-    "datacite": {
-      "changed": 50,
-      "deferred": 219,
+      "changed": 75,
+      "deferred": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "not_modified": 0,
       "reachable": true,
       "read": "read-in-full",
-      "seen": 319,
-      "skipped_unchanged": 50,
+      "seen": 163,
+      "skipped_unchanged": 88,
+      "unread": []
+    },
+    "datacite": {
+      "changed": 134,
+      "deferred": 0,
+      "enabled": true,
+      "errors": [],
+      "implemented": true,
+      "not_modified": 0,
+      "reachable": true,
+      "read": "read-in-full",
+      "seen": 334,
+      "skipped_unchanged": 200,
       "unread": []
     },
     "github": {
-      "changed": 50,
-      "deferred": 315,
+      "changed": 218,
+      "deferred": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
@@ -1077,24 +475,60 @@
       "reachable": true,
       "read": "read-in-full",
       "seen": 414,
-      "skipped_unchanged": 49,
+      "skipped_unchanged": 196,
       "unread": []
     },
     "ieawind": {
-      "changed": 50,
-      "deferred": 552,
+      "changed": 0,
+      "deferred": 0,
       "enabled": true,
-      "errors": [],
+      "errors": [
+        "none of the 31 configured iea-wind.org task pages could be read"
+      ],
       "implemented": true,
       "not_modified": 0,
-      "reachable": true,
-      "read": "read-in-full",
-      "seen": 631,
-      "skipped_unchanged": 29,
-      "unread": []
+      "reachable": false,
+      "read": "not-read",
+      "seen": 0,
+      "skipped_unchanged": 0,
+      "unread": [
+        "https://iea-wind.org/task25-63/: [Errno 101] Network is unreachable",
+        "https://iea-wind.org/task41/: [Errno 101] Network is unreachable",
+        "https://iea-wind.org/task42/: [Errno 101] Network is unreachable",
+        "https://iea-wind.org/task43/: [Errno 101] Network is unreachable",
+        "https://iea-wind.org/task44/: [Errno 101] Network is unreachable",
+        "https://iea-wind.org/task45/: [Errno 101] Network is unreachable",
+        "https://iea-wind.org/task46/: [Errno 101] Network is unreachable",
+        "https://iea-wind.org/task47/: [Errno 101] Network is unreachable",
+        "https://iea-wind.org/task48/: [Errno 101] Network is unreachable",
+        "https://iea-wind.org/task49/: [Errno 101] Network is unreachable",
+        "https://iea-wind.org/task50/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task51/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task52/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task53/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task54/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task55/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task-56-oc7-project-offshore-code-comparison-collaboration-7/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task57/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task-58/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task59/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task-60-cyclewind-harmonised-life-cycle-assessment-for-wind-power/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task-61/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task-62/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task11/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task66/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task31/t31-publications/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task32/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task36/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task37/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task39/t39-publications/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/task40/t40-publications/: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "https://iea-wind.org/wp-json/wp/v2: https://iea-wind.org/wp-json/wp/v2/doc_categories?_fields=id%2Cname%2Cslug&per_page=100&page=1: iea-wind.org has had its 300 s for this run; not asking it again until the next run",
+        "iea-wind.org: 22 request(s) not sent, because the host's time budget for the run was spent"
+      ]
     },
     "osti": {
-      "changed": 9,
+      "changed": 0,
       "deferred": 0,
       "enabled": true,
       "errors": [],
@@ -1103,7 +537,7 @@
       "reachable": true,
       "read": "read-in-full",
       "seen": 107,
-      "skipped_unchanged": 98,
+      "skipped_unchanged": 107,
       "unread": []
     },
     "wdh": {
@@ -1123,237 +557,25 @@
     },
     "zenodo": {
       "changed": 50,
-      "deferred": 83,
+      "deferred": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "not_modified": 0,
       "reachable": true,
       "read": "read-in-part",
-      "seen": 134,
-      "skipped_unchanged": 1,
+      "seen": 136,
+      "skipped_unchanged": 86,
       "unread": [
         "community:iea_wind_task_43 page 1: The read operation timed out",
-        "community:ieawindtask32 page 2: The read operation timed out",
-        "community:ieawindtask56-oc7-wp22 page 1: The read operation timed out",
-        "describe: the Zenodo record of 10.5281/zenodo.23563218: zenodo.org has had its 300 s for this run; not asking it again until the next run",
-        "describe: 53 DOI(s) wait for the next run, because zenodo.org has had its time for this run",
-        "zenodo.org: 1 request(s) not sent, because the host's time budget for the run was spent"
+        "community:ieawindtask32 page 1: The read operation timed out",
+        "describe: the Zenodo record of 10.5281/zenodo.24910770: The read operation timed out",
+        "describe: 62 DOI(s) wait for the next run, because zenodo.org has had its time for this run"
       ]
     }
   },
-  "started_at": "2026-12-17T10:24:42Z",
-  "task_tables": [
-    {
-      "held": 3,
-      "held_under_another_doi": [
-        {
-          "doi": "10.5281/zenodo.13376316",
-          "held_as": "10.5281/zenodo.13376315",
-          "matched_by": "version",
-          "title": "Uncertainty and metadata"
-        },
-        {
-          "doi": "10.5281/zenodo.13225353",
-          "held_as": "10.5281/zenodo.13225352",
-          "matched_by": "version",
-          "title": "International Energy Agency Wind Task 43 Digitalization: Data Standards Gap Analysis"
-        },
-        {
-          "doi": "10.5281/zenodo.13367815",
-          "held_as": "10.5281/zenodo.13367814",
-          "matched_by": "version",
-          "title": "An Investigation of the Standards Landscape in the Wind Energy Sector"
-        },
-        {
-          "doi": "10.5281/zenodo.13367875",
-          "held_as": "10.5281/zenodo.13367874",
-          "matched_by": "version",
-          "title": "Overview of IEA Wind Task 43 and Risk-based Blade Maintenance Partnership Opportunities"
-        },
-        {
-          "doi": "10.5281/zenodo.13367892",
-          "held_as": "10.5281/zenodo.13367891",
-          "matched_by": "version",
-          "title": "Schema, Taxonomies, and Wind I/O"
-        },
-        {
-          "doi": "10.5281/zenodo.13367906",
-          "held_as": "10.5281/zenodo.13367905",
-          "matched_by": "version",
-          "title": "IEA Task 43 Data Standards Roadmap: Enhancing the Value of Data in the Wind Energy Sector"
-        },
-        {
-          "doi": "10.5281/zenodo.13259625",
-          "held_as": "10.5281/zenodo.13259624",
-          "matched_by": "version",
-          "title": "Enabling Risk-Based Maintenance for Blades through Digitalisation"
-        },
-        {
-          "doi": "10.5281/zenodo.13225290",
-          "held_as": "10.5281/zenodo.13225289",
-          "matched_by": "version",
-          "title": "Wind O&M Digitalization Maturity Model"
-        },
-        {
-          "doi": "10.5281/zenodo.13222882",
-          "held_as": "10.5281/zenodo.13222881",
-          "matched_by": "version",
-          "title": "Utilizing Digitalization through Heuristic Risk-Based Blade Maintenance for Leading Edge Erosion"
-        },
-        {
-          "doi": "10.5281/zenodo.13223465",
-          "held_as": "10.5281/zenodo.13223464",
-          "matched_by": "version",
-          "title": "Progress in the Development of a Damage Growth Model for Leading Edge Erosion Incorporating Inspection Data"
-        },
-        {
-          "doi": "10.5281/zenodo.11289823",
-          "held_as": "10.5281/zenodo.4549875",
-          "matched_by": "version",
-          "title": "OpenOA: An Open-Source Codebase For Operational Analysis of Wind Farms"
-        },
-        {
-          "doi": "10.5281/zenodo.10818798",
-          "held_as": "10.5281/zenodo.4710168",
-          "matched_by": "version",
-          "title": "IEA-Task-43/digital_wra_data_standard: 1.3.0-2024.03"
-        },
-        {
-          "doi": "10.5281/zenodo.8145289",
-          "held_as": "10.5281/zenodo.8145288",
-          "matched_by": "version",
-          "title": "zEPHYR – Coopetition in Wind Energy: A Strategic Imperative"
-        },
-        {
-          "doi": "10.5281/zenodo.7940068",
-          "held_as": "10.5281/zenodo.7940065",
-          "matched_by": "version",
-          "title": "Powerful Power Curves: A Production-Proven, Open-Source Schema for Wind Turbine Power Curves"
-        },
-        {
-          "doi": "10.5281/zenodo.7776150",
-          "held_as": "10.5281/zenodo.7776149",
-          "matched_by": "version",
-          "title": "Open Source for Technology Transfer"
-        },
-        {
-          "doi": "10.5281/zenodo.7753610",
-          "held_as": "10.5281/zenodo.7753609",
-          "matched_by": "version",
-          "title": "Wind Turbine Reliability Benchmarking to Reduce O&M Costs"
-        },
-        {
-          "doi": "10.5281/zenodo.7753391",
-          "held_as": "10.5281/zenodo.7753390",
-          "matched_by": "version",
-          "title": "Combating WEC Throughout The Drivetrain"
-        },
-        {
-          "doi": "10.5281/zenodo.7753710",
-          "held_as": "10.5281/zenodo.7753709",
-          "matched_by": "version",
-          "title": "Leveraging Complementary Behaviors Between Vibration and Wear Debris Gearbox Condition Monitoring"
-        },
-        {
-          "doi": "10.5281/zenodo.7753415",
-          "held_as": "10.5281/zenodo.7753414",
-          "matched_by": "version",
-          "title": "Review of Pitch Bearing Research Related to the Design Guide Update"
-        },
-        {
-          "doi": "10.5281/zenodo.7753545",
-          "held_as": "10.5281/zenodo.7753544",
-          "matched_by": "version",
-          "title": "Anomaly Detection for Monitoring the Health of Wind Onshore and Offshore Turbine Foundations"
-        },
-        {
-          "doi": "10.5281/zenodo.7753665",
-          "held_as": "10.5281/zenodo.7753664",
-          "matched_by": "version",
-          "title": "Digitalization Strategy & Roadmap – Use Cases"
-        },
-        {
-          "doi": "10.5281/zenodo.7753485",
-          "held_as": "10.5281/zenodo.7753484",
-          "matched_by": "version",
-          "title": "Offshore Wind Condition Monitoring and Data Analytics"
-        },
-        {
-          "doi": "10.5281/zenodo.7753451",
-          "held_as": "10.5281/zenodo.7753450",
-          "matched_by": "version",
-          "title": "ROMEO Project"
-        },
-        {
-          "doi": "10.5281/zenodo.7753751",
-          "held_as": "10.5281/zenodo.7753750",
-          "matched_by": "version",
-          "title": "Leveraging Digitalization to Reduce Blade O&M Costs from IEA Task 43"
-        },
-        {
-          "doi": "10.5281/zenodo.5156672",
-          "held_as": "10.5281/zenodo.5156671",
-          "matched_by": "version",
-          "title": "IEA Wind Task 43 Meeting 3 Proceedings (Virtual)"
-        },
-        {
-          "doi": "10.5281/zenodo.4562392",
-          "held_as": "10.5281/zenodo.4562391",
-          "matched_by": "version",
-          "title": "Wind Energy as a Use Case for General Energy System Integration"
-        },
-        {
-          "doi": "10.5281/zenodo.3923537",
-          "held_as": "10.5281/zenodo.3923536",
-          "matched_by": "version",
-          "title": "e-WindLidar Toolbox"
-        },
-        {
-          "doi": "10.5281/zenodo.3782884",
-          "held_as": "10.5281/zenodo.3782883",
-          "matched_by": "version",
-          "title": "Proceedings of the IEA Wind Topical Expert Meeting #92 on Wind Energy and Digitalization"
-        },
-        {
-          "doi": "10.5281/zenodo.4310031",
-          "held_as": "10.5281/zenodo.4310030",
-          "matched_by": "version",
-          "title": "IEA Wind Task 43 on Wind Energy Digitalization: Task Launch Overview"
-        }
-      ],
-      "iea_task": [
-        "task-43"
-      ],
-      "missing": [],
-      "rows": 37,
-      "rows_with_doi": 32,
-      "rows_with_doi_held": 32,
-      "unmatched": [
-        {
-          "reason": "no DOI, and no listed record has this title",
-          "title": "IEA Wind Task 43 Metadata Challenge webinar series #8"
-        },
-        {
-          "reason": "no DOI, and no listed record has this title",
-          "title": "IEA Wind Task 43 Metadata Challenge webinar series #7"
-        },
-        {
-          "reason": "no DOI, and no listed record has this title",
-          "title": "Update: Risk-Based Maintenance – Inspection & Repair"
-        },
-        {
-          "reason": "no DOI, and no listed record has this title",
-          "title": "IEA Wind Task 43: grand challenges in the digitalisation of wind energy"
-        },
-        {
-          "reason": "no DOI, and no listed record has this title",
-          "title": "IEA Wind Task 43: Enabling risk-based maintenance through digitalisation"
-        }
-      ],
-      "url": "https://iea-wind.org/task43/t43-publications/"
-    }
-  ],
+  "started_at": "2026-12-17T13:17:12Z",
+  "task_tables": [],
   "unmapped_licenses": [
     {
       "identity_key": "10.1002/we.1588",
@@ -1361,14 +583,99 @@
       "name": "doi-10-1002-we-1588"
     },
     {
+      "identity_key": "10.1002/we.2543",
+      "license_raw": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+      "name": "doi-10-1002-we-2543"
+    },
+    {
+      "identity_key": "10.1002/wene.214",
+      "license_raw": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+      "name": "doi-10-1002-wene-214"
+    },
+    {
+      "identity_key": "10.1002/wene.226",
+      "license_raw": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+      "name": "doi-10-1002-wene-226"
+    },
+    {
+      "identity_key": "10.1002/wene.291",
+      "license_raw": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+      "name": "doi-10-1002-wene-291"
+    },
+    {
       "identity_key": "10.1002/wene.398",
       "license_raw": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
       "name": "doi-10-1002-wene-398"
     },
     {
+      "identity_key": "10.1002/wene.70002",
+      "license_raw": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+      "name": "doi-10-1002-wene-70002"
+    },
+    {
+      "identity_key": "10.1007/978-3-030-05455-7",
+      "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+      "name": "doi-10-1007-978-3-030-05455-7"
+    },
+    {
       "identity_key": "10.1007/978-3-658-44976-6_2",
       "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
       "name": "doi-10-1007-978-3-658-44976-6_2"
+    },
+    {
+      "identity_key": "10.1007/978-981-16-2509-1_10",
+      "license_raw": "https://www.springer.com/tdm",
+      "name": "doi-10-1007-978-981-16-2509-1_10"
+    },
+    {
+      "identity_key": "10.1016/b978-0-12-819515-4.00010-6",
+      "license_raw": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "name": "doi-10-1016-b978-0-12-819515-4-00010-6"
+    },
+    {
+      "identity_key": "10.1016/j.ejcon.2023.100867",
+      "license_raw": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "name": "doi-10-1016-j-ejcon-2023-100867"
+    },
+    {
+      "identity_key": "10.1016/j.energy.2021.120076",
+      "license_raw": "https://doi.org/10.15223/policy-017",
+      "name": "doi-10-1016-j-energy-2021-120076"
+    },
+    {
+      "identity_key": "10.1016/j.enpol.2018.10.019",
+      "license_raw": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "name": "doi-10-1016-j-enpol-2018-10-019"
+    },
+    {
+      "identity_key": "10.1016/j.enpol.2019.111086",
+      "license_raw": "https://doi.org/10.15223/policy-017",
+      "name": "doi-10-1016-j-enpol-2019-111086"
+    },
+    {
+      "identity_key": "10.1016/j.enpol.2021.112437",
+      "license_raw": "https://doi.org/10.15223/policy-017",
+      "name": "doi-10-1016-j-enpol-2021-112437"
+    },
+    {
+      "identity_key": "10.1016/j.enpol.2022.113360",
+      "license_raw": "https://doi.org/10.15223/policy-017",
+      "name": "doi-10-1016-j-enpol-2022-113360"
+    },
+    {
+      "identity_key": "10.1016/j.enpol.2022.113361",
+      "license_raw": "https://doi.org/10.15223/policy-017",
+      "name": "doi-10-1016-j-enpol-2022-113361"
+    },
+    {
+      "identity_key": "10.1016/j.enpol.2022.113362",
+      "license_raw": "https://doi.org/10.15223/policy-017",
+      "name": "doi-10-1016-j-enpol-2022-113362"
+    },
+    {
+      "identity_key": "10.1016/j.erss.2020.101532",
+      "license_raw": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "name": "doi-10-1016-j-erss-2020-101532"
     },
     {
       "identity_key": "10.1038/s41560-020-00717-1",
@@ -1379,6 +686,41 @@
       "identity_key": "10.1038/s41560-021-00810-z",
       "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
       "name": "doi-10-1038-s41560-021-00810-z"
+    },
+    {
+      "identity_key": "10.1038/s41560-023-01266-z",
+      "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+      "name": "doi-10-1038-s41560-023-01266-z"
+    },
+    {
+      "identity_key": "10.1109/access.2021.3064888",
+      "license_raw": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "name": "doi-10-1109-access-2021-3064888"
+    },
+    {
+      "identity_key": "10.1109/eem54602.2022.9921152",
+      "license_raw": "https://doi.org/10.15223/policy-029",
+      "name": "doi-10-1109-eem54602-2022-9921152"
+    },
+    {
+      "identity_key": "10.1109/eem58374.2023.10161990",
+      "license_raw": "https://doi.org/10.15223/policy-029",
+      "name": "doi-10-1109-eem58374-2023-10161990"
+    },
+    {
+      "identity_key": "10.1109/mim.2023.10146566",
+      "license_raw": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+      "name": "doi-10-1109-mim-2023-10146566"
+    },
+    {
+      "identity_key": "10.1109/tcst.2026.3715229",
+      "license_raw": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "name": "doi-10-1109-tcst-2026-3715229"
+    },
+    {
+      "identity_key": "10.1115/iowtc2019-7572",
+      "license_raw": "https://www.asme.org/publications-submissions/publishing-information/legal-policies",
+      "name": "doi-10-1115-iowtc2019-7572"
     },
     {
       "identity_key": "10.1115/iowtc2025-165418",
@@ -1394,6 +736,11 @@
       "identity_key": "10.1115/omae2025-157008",
       "license_raw": "https://www.asme.org/publications-submissions/publishing-information/legal-policies",
       "name": "doi-10-1115-omae2025-157008"
+    },
+    {
+      "identity_key": "10.1175/waf-d-24-0146.1",
+      "license_raw": "http://www.ametsoc.org/PUBSReuseLicenses",
+      "name": "doi-10-1175-waf-d-24-0146-1"
     },
     {
       "identity_key": "10.1260/0309-524x.36.1.1",
@@ -1424,6 +771,11 @@
       "identity_key": "10.2314/kxp:1790034779",
       "license_raw": "Open Access",
       "name": "doi-10-2314-kxp-1790034779"
+    },
+    {
+      "identity_key": "10.32604/ee.2021.017464",
+      "license_raw": "https://doi.org/10.32604/TSP-CROSSMARKPOLICY",
+      "name": "doi-10-32604-ee-2021-017464"
     },
     {
       "identity_key": "10.34657/21046",
@@ -1476,9 +828,24 @@
       "name": "doi-10-5281-zenodo-1284068"
     },
     {
-      "identity_key": "10.5281/zenodo.15191296",
+      "identity_key": "10.5281/zenodo.24750297",
       "license_raw": "apache2.0",
-      "name": "doi-10-5281-zenodo-15191296"
+      "name": "doi-10-5281-zenodo-24750297"
+    },
+    {
+      "identity_key": "10.5281/zenodo.25329178",
+      "license_raw": "apache2.0",
+      "name": "doi-10-5281-zenodo-25329178"
+    },
+    {
+      "identity_key": "10.5281/zenodo.25329403",
+      "license_raw": "apache2.0",
+      "name": "doi-10-5281-zenodo-25329403"
+    },
+    {
+      "identity_key": "10.5281/zenodo.25329407",
+      "license_raw": "apache2.0",
+      "name": "doi-10-5281-zenodo-25329407"
     },
     {
       "identity_key": "10.5281/zenodo.3763078",
@@ -1486,9 +853,39 @@
       "name": "doi-10-5281-zenodo-3763078"
     },
     {
+      "identity_key": "10.5281/zenodo.3773128",
+      "license_raw": "GNU General Public License v2.0 or later",
+      "name": "doi-10-5281-zenodo-3773128"
+    },
+    {
+      "identity_key": "10.5281/zenodo.3823877",
+      "license_raw": "CC-BY-NC-2.0",
+      "name": "doi-10-5281-zenodo-3823877"
+    },
+    {
+      "identity_key": "10.5281/zenodo.4072252",
+      "license_raw": "Open Access",
+      "name": "doi-10-5281-zenodo-4072252"
+    },
+    {
+      "identity_key": "10.5281/zenodo.5714037",
+      "license_raw": "Restricted Access",
+      "name": "doi-10-5281-zenodo-5714037"
+    },
+    {
       "identity_key": "10.5281/zenodo.5851605",
       "license_raw": "Open Access",
       "name": "doi-10-5281-zenodo-5851605"
+    },
+    {
+      "identity_key": "10.5281/zenodo.6421626",
+      "license_raw": "Open Access",
+      "name": "doi-10-5281-zenodo-6421626"
+    },
+    {
+      "identity_key": "github|Aightm8/Kite-Wing-High-Altitude-Wind-Turbine-",
+      "license_raw": "NOASSERTION",
+      "name": "github-aightm8-kite-wing-high-altitude-wind-turbine"
     },
     {
       "identity_key": "github|Energinet-SimTools/MTB",
@@ -1506,9 +903,19 @@
       "name": "github-ivancheng7-censored-wind-identifiability"
     },
     {
+      "identity_key": "github|Lisae04/uk-wind-revenue-forecast",
+      "license_raw": "NOASSERTION",
+      "name": "github-lisae04-uk-wind-revenue-forecast"
+    },
+    {
       "identity_key": "github|Matt1365/wind-blade-erosion-aep",
       "license_raw": "NOASSERTION",
       "name": "github-matt1365-wind-blade-erosion-aep"
+    },
+    {
+      "identity_key": "github|aerosense-ai/data-gateway",
+      "license_raw": "NOASSERTION",
+      "name": "github-aerosense-ai-data-gateway"
     },
     {
       "identity_key": "github|awab-99/rns-hybrid-planning",
@@ -1526,9 +933,49 @@
       "name": "github-efirvida-aeroelast"
     },
     {
+      "identity_key": "github|ffolourenco/automated-report-generation",
+      "license_raw": "NOASSERTION",
+      "name": "github-ffolourenco-automated-report-generation"
+    },
+    {
+      "identity_key": "github|ffolourenco/wind-turbine-etl-pipeline",
+      "license_raw": "NOASSERTION",
+      "name": "github-ffolourenco-wind-turbine-etl-pipeline"
+    },
+    {
+      "identity_key": "github|findmussa/flowurja-studio",
+      "license_raw": "NOASSERTION",
+      "name": "github-findmussa-flowurja-studio"
+    },
+    {
+      "identity_key": "github|fmarrabal/weibull-wind-deconvolution",
+      "license_raw": "NOASSERTION",
+      "name": "github-fmarrabal-weibull-wind-deconvolution"
+    },
+    {
+      "identity_key": "github|kiminbean/kpx-demand-forecast",
+      "license_raw": "NOASSERTION",
+      "name": "github-kiminbean-kpx-demand-forecast"
+    },
+    {
+      "identity_key": "github|kritibhattacharya29-cpu/wind-farm-scada-reliability-analytics",
+      "license_raw": "NOASSERTION",
+      "name": "github-kritibhattacharya29-cpu-wind-farm-scada-reliability-analytics"
+    },
+    {
+      "identity_key": "github|malte-code/VentusFlow",
+      "license_raw": "NOASSERTION",
+      "name": "github-malte-code-ventusflow"
+    },
+    {
       "identity_key": "github|mucacironeilir-stack/airfoil-cfd-naca23012c",
       "license_raw": "NOASSERTION",
       "name": "github-mucacironeilir-stack-airfoil-cfd-naca23012c"
+    },
+    {
+      "identity_key": "github|ocayon/AwesEKF.jl",
+      "license_raw": "NOASSERTION",
+      "name": "github-ocayon-awesekf-jl"
     },
     {
       "identity_key": "github|octue/octue-sdk-python",
@@ -1544,9 +991,20 @@
       "identity_key": "github|tomasz-grzeskowiak/dk-offshore-watch",
       "license_raw": "NOASSERTION",
       "name": "github-tomasz-grzeskowiak-dk-offshore-watch"
+    },
+    {
+      "identity_key": "github|turbinesFoam/turbinesFoam",
+      "license_raw": "NOASSERTION",
+      "name": "github-turbinesfoam-turbinesfoam"
+    },
+    {
+      "identity_key": "github|twinedge-ai/wind-twin",
+      "license_raw": "NOASSERTION",
+      "name": "github-twinedge-ai-wind-twin"
     }
   ],
   "unreachable_sources": [
+    "ieawind",
     "wdh"
   ],
   "validation_violations": []

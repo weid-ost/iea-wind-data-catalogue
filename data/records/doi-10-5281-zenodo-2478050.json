@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"DTU Wind Energy\",\"name\":\"Nikola Vasiljevic\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"Fraunhofer IEE\",\"name\":\"Tobias Klaas\",\"orcid\":\"0000-0002-5437-621X\"},{\"affiliation\":\"Fraunhofer IEE\",\"name\":\"Lukas Pauscher\",\"orcid\":\"0000-0003-3096-5674\"},{\"affiliation\":\"University of Porto\",\"name\":\"João Correia Lopes\",\"orcid\":\"0000-0002-9040-0889\"},{\"affiliation\":\"University of Porto\",\"name\":\"Daniel Fernandes Gomes\"},{\"affiliation\":\"University of Porto\",\"name\":\"Renato Abreuand\"},{\"affiliation\":\"NTNU\",\"name\":\"Lars Morten Bardal\"}]"
+      "value": "[{\"affiliation\":\"DTU Wind Energy\",\"family\":\"Vasiljevic\",\"given\":\"Nikola\",\"name\":\"Vasiljevic, Nikola\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"Fraunhofer IEE\",\"family\":\"Klaas\",\"given\":\"Tobias\",\"name\":\"Klaas, Tobias\",\"orcid\":\"0000-0002-5437-621X\"},{\"affiliation\":\"Fraunhofer IEE\",\"family\":\"Pauscher\",\"given\":\"Lukas\",\"name\":\"Pauscher, Lukas\",\"orcid\":\"0000-0003-3096-5674\"},{\"affiliation\":\"University of Porto\",\"family\":\"Lopes\",\"given\":\"João Correia\",\"name\":\"Lopes, João Correia\",\"orcid\":\"0000-0002-9040-0889\"},{\"affiliation\":\"University of Porto\",\"family\":\"Gomes\",\"given\":\"Daniel Fernandes\",\"name\":\"Gomes, Daniel Fernandes\"},{\"affiliation\":\"University of Porto\",\"family\":\"Abreuand\",\"given\":\"Renato\",\"name\":\"Abreuand, Renato\"},{\"affiliation\":\"NTNU\",\"family\":\"Bardal\",\"given\":\"Lars Morten\",\"name\":\"Bardal, Lars Morten\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:54Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:54Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 32 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-32\",\"system\":\"ieawind\",\"task\":\"task-32\",\"url\":\"https://iea-wind.org/publications/e-windlidar-making-wind-lidar-data-fair/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:28Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.2478050\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
     },
     {
       "key": "doi",
@@ -46,11 +46,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 32 Zenodo community."
+      "value": "In the Task 32 Zenodo community; on the Task 32 publications page; in IEA Wind's publications, under Technical reports."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:36:54Z"
+      "value": "2026-12-17T13:29:28Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Technical Reports\",\"listing\":\"https://iea-wind.org/publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/2478051\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/2478050\"}]"
     },
     {
       "key": "published_date",
@@ -82,7 +82,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.2478050\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.2478050\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.2478051\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"},{\"identifier\":\"https://zenodo.org/communities/wind_energy\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,31 +90,31 @@
     },
     {
       "key": "resource_type",
-      "value": "report"
+      "value": "technical-report"
     },
     {
       "key": "source_id",
-      "value": "2478051"
+      "value": "10.5281/zenodo.2478050"
     },
     {
       "key": "source_key",
-      "value": "11@10.5281/zenodo.2478051~m3"
+      "value": "2020-07-15T21:50:59Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"ieawind\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/2478051"
+      "value": "https://zenodo.org/record/2478050"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/2478051\"]"
+      "value": "[\"https://zenodo.org/record/2478050\",\"https://iea-wind.org/publications/e-windlidar-making-wind-lidar-data-fair/\",\"https://zenodo.org/records/2478051\"]"
     },
     {
       "key": "withdrawn",
@@ -128,7 +128,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-2478050",
-  "notes": "<p>In this report we present results of the e-WindLidar project, which aimed to provide basis for adopting the FAIR data principles in the wind lidar community. We documented the process of applying each guiding principle to wind lidar data. </p>",
+  "notes": "In this report we present results of the e-WindLidar project, which aimed to provide basis for adopting the FAIR data principles in the wind lidar community. We documented the process of applying each guiding principle to wind lidar data.",
   "owner_org": "dtu",
   "private": false,
   "resources": [
@@ -150,6 +150,6 @@
       "name": "wind-lidar"
     }
   ],
-  "title": "e-WindLidar:  making wind lidar data FAIR",
-  "url": "https://zenodo.org/records/2478051"
+  "title": "e-WindLidar: making wind lidar data FAIR",
+  "url": "https://zenodo.org/record/2478050"
 }

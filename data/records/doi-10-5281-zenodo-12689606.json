@@ -1,0 +1,146 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “stocnet/manynet-v2.5.2.zip”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25329491\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Geneva Graduate Institute\",\"name\":\"James Hollway\"},{\"affiliation\":\"Wyss Academy for Nature at the University of Bern\",\"name\":\"Henrique Sposito\"},{\"name\":\"Jael Tan\"},{\"name\":\"Teun van den Brand\"},{\"name\":\"Tomáš Diviák\"},{\"affiliation\":\"cynkra\",\"name\":\"David Schoch\"},{\"name\":\"Leonidas Zhak\"},{\"affiliation\":\"ETH Zürich\",\"name\":\"Alvaro Uzaheta\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.12689606"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.12689606"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-56\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 56 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25329491\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-17"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"https://github.com/stocnet/manynet/tree/v2.5.2\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "25329491"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.5281/zenodo.25329491~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25329491"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25329491\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-56"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-12689606",
+  "notes": "Making\n<ul>\n<li>Improved <code>generate_degree()</code> for two-mode networks and dense networks<ul>\n<li>Fixed returning a two-mode network as directed</li>\n<li>Fixed dropping the labels and attributes of the nodes</li>\n<li>Fixed drawing without end on a dense degree sequence, such as <code>ison_networkers</code></li>\n</ul>\n</li>\n</ul>\nCoercion\n<ul>\n<li>Updated <code>as_missinglist()</code> documentation to name the four types the same way</li>\n</ul>\nModifying\n<ul>\n<li>Improved <code>to_mode()</code> to weight each tie by 1/<code>position</code> where ties are unweighted<ul>\n<li>Counts the first author of a work from <code>collect_bibliography()</code> most (closes #204)</li>\n<li>Fixed returning a weighted two-mode network with a <code>layer</code> column unprojected</li>\n</ul>\n</li>\n<li>Fixed <code>to_blockmodel()</code> failing on a cognitive social structure<ul>\n<li>Blocks its locally aggregated structure, where <code>{netrics}</code> finds memberships</li>\n</ul>\n</li>\n<li>Updated <code>impute_ties()</code> documentation with the sections its arguments cite<ul>\n<li>Added a section on the rules for ties and node attributes</li>\n<li>Added a section on the four types of missing data</li>\n</ul>\n</li>\n</ul>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "zip",
+      "name": "stocnet/manynet-v2.5.2.zip",
+      "url": "https://zenodo.org/records/25329491/files/stocnet/manynet-v2.5.2.zip"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "stocnet/manynet: Release v2.5.2",
+  "url": "https://zenodo.org/records/25329491",
+  "version": "v2.5.2"
+}

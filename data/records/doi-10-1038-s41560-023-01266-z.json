@@ -1,0 +1,135 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Kirkegaard\",\"given\":\"Julia Kirch\",\"name\":\"Kirkegaard, Julia Kirch\",\"orcid\":\"0000-0001-9340-7202\"},{\"family\":\"Rudolph\",\"given\":\"David Philipp\",\"name\":\"Rudolph, David Philipp\",\"orcid\":\"0000-0002-9602-7122\"},{\"family\":\"Nyborg\",\"given\":\"Sophie\",\"name\":\"Nyborg, Sophie\",\"orcid\":\"0000-0001-8182-9280\"},{\"family\":\"Solman\",\"given\":\"Helena\",\"name\":\"Solman, Helena\",\"orcid\":\"0000-0003-0183-7120\"},{\"family\":\"Gill\",\"given\":\"Elizabeth\",\"name\":\"Gill, Elizabeth\"},{\"family\":\"Cronin\",\"given\":\"Tom\",\"name\":\"Cronin, Tom\",\"orcid\":\"0000-0001-7386-7973\"},{\"family\":\"Hallisey\",\"given\":\"Mary\",\"name\":\"Hallisey, Mary\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 62 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-62\",\"system\":\"ieawind\",\"task\":\"task-62\",\"url\":\"https://iea-wind.org/task-62/task-62-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:29Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1038/s41560-023-01266-z\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.erss.2020.101676\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.erss.2020.101676\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/2875/1/012009\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/2875/1/012009\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-9-883-2024\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-9-883-2024\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Nature Energy"
+    },
+    {
+      "key": "doi",
+      "value": "10.1038/s41560-023-01266-z"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1038/s41560-023-01266-z"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-62\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 62 publications page."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:05:29Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"nature.com\",\"label\":\"Springer Science and Business Media LLC\",\"url\":\"https://www.nature.com/articles/s41560-023-01266-z\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2023-06-19"
+    },
+    {
+      "key": "publisher",
+      "value": "Springer Science and Business Media LLC"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1038/s41560-023-01266-z"
+    },
+    {
+      "key": "source_key",
+      "value": "2023-07-24T11:06:13Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1038/s41560-023-01266-z"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1038/s41560-023-01266-z\",\"https://iea-wind.org/task-62/task-62-publications/\",\"https://www.nature.com/articles/s41560-023-01266-z\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-62"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1038-s41560-023-01266-z",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Tackling grand challenges in wind energy through a socio-technical perspective",
+  "url": "https://doi.org/10.1038/s41560-023-01266-z"
+}

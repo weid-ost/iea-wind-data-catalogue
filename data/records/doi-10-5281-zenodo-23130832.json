@@ -1,0 +1,154 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “ishaibu/scr-screen-v0.7.0.zip”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.23130833\",\"10.5281/zenodo.23441700\",\"10.5281/zenodo.23867280\",\"10.5281/zenodo.24025222\",\"10.5281/zenodo.24044098\",\"10.5281/zenodo.24224661\",\"10.5281/zenodo.24243461\",\"10.5281/zenodo.24251704\",\"10.5281/zenodo.25114543\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Ibrahim\",\"given\":\"Shaibu\",\"name\":\"Ibrahim, Shaibu\",\"orcid\":\"0009-0009-5942-9702\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:26Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23130832\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:11:21Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/25114543\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.23130832"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:11:21Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.23130832"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Looked up at DataCite by its DOI; looked up at Zenodo by its DOI. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:29:26Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "mit"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.23130832\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-12"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"https://github.com/ishaibu/scr-screen/tree/v0.7.0\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"},{\"identifier\":\"https://github.com/ishaibu/scr-screen/tree/v0.7.0\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.23130833\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.24044098\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.24224661\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.24243461\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.24025222\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.23867280\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.23441700\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.25114543\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.24251704\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.23130832"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-12-12T06:36:39Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\",\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.23130832"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23130832\",\"https://zenodo.org/records/25114543\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "mit",
+  "name": "doi-10-5281-zenodo-23130832",
+  "notes": "[0.7.0] - 2026-12-12\n\nTheme switch, citation footer and shared network drawing. No calculation changed: every result is the same as in v0.6.1.\n\nAdded\n\n\n\nAuto / Light / Dark switch at the top of the dashboard (also on phones). Auto follows the device setting; Light and Dark are remembered in that browser. Printing always uses the light theme.\n\nCitation footer on the dashboard (at the foot of every view), the HTML report, the EMT triage report and SCR-Screen Lite: \"Screening only · SCR-Screen v0.7.0 · Developed by Shaibu Ibrahim, P.E. · Cite: doi:10.5281/zenodo.23130832 · MIT\", with the DOI as a link to the Zenodo record.\n\nPyPI badge in the README.\n\nRelease workflow (.github/workflows/release.yml): publishing a GitHub release checks the tag against the package version, runs the tests, builds the package and uploads it to PyPI with Trusted Publishing (no stored token).\n\n\nChanged\n\n\n\nNetwork map of the IEEE 39-bus system: when a network is the IEEE 39-bus system (bus names 1–39 and its 46 branches) and does not carry its own one-line drawing, the map uses the shared one-line drawing (data/layout_ieee39.yaml) instead of the network's coordinates or an automatic layout. The bundled examples already used it, so their maps do not change; a case loaded straight from pandapower (pandapower.networks.case39()) is now drawn the same way.\n\nPhones: summary cards two per row, all visible, instead of a row to swipe (the cards off-screen were easy to miss).\n\nThe HTML reports print in the light theme even when the device is in dark mode.\n\nDesign notes: EMT model wording now says NERC's March 2023 guideline recommends equipment-specific EMT models (a reliability guideline is not a requirement).\n\n\nTry it: interactive demo · same scan as a one-page report\n\nScreening only: results do not replace interconnection studies or the requirements of the applicable transmission provider.\n\nUpgrade: pip install --upgrade scr-screen",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "zip",
+      "name": "ishaibu/scr-screen-v0.7.0.zip",
+      "url": "https://zenodo.org/records/25114543/files/ishaibu/scr-screen-v0.7.0.zip"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "grid-interconnection"
+    },
+    {
+      "name": "inverter-based-resources"
+    },
+    {
+      "name": "power-systems"
+    },
+    {
+      "name": "short-circuit-ratio"
+    },
+    {
+      "name": "system-strength"
+    }
+  ],
+  "title": "SCR-Screen: open-source short-circuit ratio screening for inverter-based resource interconnection",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.23130832",
+  "version": "v0.7.0"
+}

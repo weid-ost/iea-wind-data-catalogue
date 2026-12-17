@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Vasiljevic, Nikola\",\"orcid\":\"0000-0002-9381-9693\"}]"
+      "value": "[{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Vasiljevic\",\"given\":\"Nikola\",\"name\":\"Vasiljevic, Nikola\",\"orcid\":\"0000-0002-9381-9693\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:31Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3823877\"}]"
     },
     {
       "key": "doi",
@@ -50,15 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:42:14Z"
+      "value": "2026-12-17T13:29:31Z"
     },
     {
       "key": "license_mapped",
-      "value": "true"
+      "value": "false"
     },
     {
       "key": "license_raw",
-      "value": "cc-nc"
+      "value": "CC-BY-NC-2.0"
     },
     {
       "key": "lifecycle_state",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/3823878\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/3823877\"}]"
     },
     {
       "key": "published_date",
@@ -79,6 +79,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.3823878\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"},{\"identifier\":\"https://zenodo.org/communities/oswec\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"},{\"identifier\":\"https://zenodo.org/communities/wind_energy\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "3823878"
+      "value": "10.5281/zenodo.3823877"
     },
     {
       "key": "source_key",
-      "value": "9@10.5281/zenodo.3823878~m5"
+      "value": "2020-07-13T11:54:15Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/3823878"
+      "value": "https://zenodo.org/record/3823877"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/3823878\"]"
+      "value": "[\"https://zenodo.org/record/3823877\",\"https://zenodo.org/records/3823878\"]"
     },
     {
       "key": "withdrawn",
@@ -122,9 +126,9 @@
       "name": "task-32"
     }
   ],
-  "license_id": "cc-nc",
+  "license_id": "notspecified",
   "name": "doi-10-5281-zenodo-3823877",
-  "notes": "<p>This is a presentation about <code>mocalum</code><em>: </em></p>\n\n<p><a href=\"https://github.com/niva83/mocalum\" rel=\"nofollow noopener\">https://github.com/niva83/mocalum</a></p>\n\n<p><code>mocalum</code> is a python package for Monte Carlo based lidar uncertainty modeling. It has the following features:</p>\n\n<ul>\n\t<li>Fast Monte Carlo uncertainty modeling</li>\n\t<li>Simulation of single or multi lidar configurations</li>\n\t<li>Configuration of arbitrary trajectories for single and multi lidars</li>\n\t<li>Configuration of <a href=\"https://journals.ametsoc.org/doi/10.1175/JTECH2047.1\" rel=\"nofollow noopener\">IVAP</a> (sector-scan) trajectory for single lidar</li>\n\t<li>3D or 4D / uniform or turbulent flow field generation</li>\n\t<li>Sampling of correlated or uncorrelated uncertainty terms</li>\n\t<li>Built-in 2nd order kinematic model for calculation of trajectory timing</li>\n\t<li>3D or 4D interpolation/projection of flow on lidar(s) line-of-sight(s)</li>\n\t<li><a href=\"http://xarray.pydata.org/en/stable/#\" rel=\"nofollow noopener\">xarray</a> datasets enriched with metadata</li>\n</ul>\n\n<p> </p>",
+  "notes": "This is a presentation about <code>mocalum</code><em>: </em> https://github.com/niva83/mocalum <code>mocalum</code> is a python package for Monte Carlo based lidar uncertainty modeling. It has the following features: Fast Monte Carlo uncertainty modeling Simulation of single or multi lidar configurations Configuration of arbitrary trajectories for single and multi lidars Configuration of IVAP (sector-scan) trajectory for single lidar 3D or 4D / uniform or turbulent flow field generation Sampling of correlated or uncorrelated uncertainty terms Built-in 2nd order kinematic model for calculation of trajectory timing 3D or 4D interpolation/projection of flow on lidar(s) line-of-sight(s) xarray datasets enriched with metadata",
   "owner_org": "dtu",
   "private": false,
   "resources": [
@@ -144,5 +148,5 @@
     }
   ],
   "title": "mocalum: python package for Monte-Carlo lidar uncertainty modeling",
-  "url": "https://zenodo.org/records/3823878"
+  "url": "https://zenodo.org/record/3823877"
 }

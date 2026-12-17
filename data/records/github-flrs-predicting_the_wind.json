@@ -1,0 +1,161 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as MIT License, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:23:25Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:23:25Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|flrs/predicting_the_wind"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:23:25Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "MIT"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/flrs/predicting_the_wind\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-03-11"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "flrs/predicting_the_wind"
+    },
+    {
+      "key": "source_key",
+      "value": ":03641dd61cd767e43f19e2e3e9c5fbb30129dfbc:fc67c23b6265f3aa~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/flrs/predicting_the_wind"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/flrs/predicting_the_wind\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "mit",
+  "name": "github-flrs-predicting_the_wind",
+  "notes": "Data Science in Wind Resource Assessment Tutorial at PyData San Diego, March 2020",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/flrs/predicting_the_wind"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "binder"
+    },
+    {
+      "name": "binder-ready"
+    },
+    {
+      "name": "data-science"
+    },
+    {
+      "name": "gis"
+    },
+    {
+      "name": "jupyter-notebook"
+    },
+    {
+      "name": "presentation"
+    },
+    {
+      "name": "renewables"
+    },
+    {
+      "name": "tutorial"
+    },
+    {
+      "name": "wind"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-energy-analytics"
+    },
+    {
+      "name": "wind-estimate"
+    },
+    {
+      "name": "wind-resource-assessment"
+    }
+  ],
+  "title": "flrs/predicting_the_wind",
+  "url": "https://github.com/flrs/predicting_the_wind"
+}

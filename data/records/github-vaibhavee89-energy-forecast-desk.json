@@ -1,0 +1,156 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T11:53:05Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T11:53:05Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|Vaibhavee89/Energy-Forecast-Desk"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T11:53:05Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/Vaibhavee89/Energy-Forecast-Desk\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-10-23"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "Vaibhavee89/Energy-Forecast-Desk"
+    },
+    {
+      "key": "source_key",
+      "value": ":49a9b020af73a8b1fb33d1aa35d755879365358a:541b7de10ae41757~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/Vaibhavee89/Energy-Forecast-Desk"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/Vaibhavee89/Energy-Forecast-Desk\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-vaibhavee89-energy-forecast-desk",
+  "notes": "Day-ahead wind forecast decision-support tool for GB power buyers. Replays the Elexon WINDFOR forecast available at the 09:20 gate closure, compares it with metered actuals, and sizes a P90 safety buffer from January 2026 errors.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/Vaibhavee89/Energy-Forecast-Desk"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "bmrs"
+    },
+    {
+      "name": "day-ahead"
+    },
+    {
+      "name": "decision-support"
+    },
+    {
+      "name": "elexon"
+    },
+    {
+      "name": "energy-forecasting"
+    },
+    {
+      "name": "fastapi"
+    },
+    {
+      "name": "forecast-accuracy"
+    },
+    {
+      "name": "gb-power-market"
+    },
+    {
+      "name": "pandas"
+    },
+    {
+      "name": "pyarrow"
+    },
+    {
+      "name": "react"
+    },
+    {
+      "name": "vercel"
+    },
+    {
+      "name": "vite"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "Vaibhavee89/Energy-Forecast-Desk",
+  "url": "https://github.com/Vaibhavee89/Energy-Forecast-Desk"
+}

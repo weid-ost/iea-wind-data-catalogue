@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"CENER\",\"name\":\"Javier Sanz Rodrigo\",\"orcid\":\"0000-0003-0291-6429\"},{\"affiliation\":\"KU-Leuven\",\"name\":\"Dries Allaerts\"},{\"affiliation\":\"BSC\",\"name\":\"Matias Avila\"},{\"affiliation\":\"BSC\",\"name\":\"Jordi Barcons\"},{\"affiliation\":\"DTU\",\"name\":\"Dalivor Cavar\"},{\"affiliation\":\"CENER\",\"name\":\"Roberto Aurelio Chávez Arroyo\"},{\"affiliation\":\"NREL\",\"name\":\"Matthiew Churchfield\"},{\"affiliation\":\"NCAR\",\"name\":\"Branko Kosovic\"},{\"affiliation\":\"CU-Boulder\",\"name\":\"Julie K Lundquist\"},{\"affiliation\":\"KU-Leuven\",\"name\":\"Johan Meyers\"},{\"affiliation\":\"NCAR\",\"name\":\"Domingo Muñoz Esparza\"},{\"affiliation\":\"FEUP-Porto\",\"name\":\"José M L M Palma\"},{\"affiliation\":\"CU-Boulder\",\"name\":\"Jessica M Tomaszewski\"},{\"affiliation\":\"DTU\",\"name\":\"Niels Troldborg\"},{\"affiliation\":\"DTU\",\"name\":\"Paul van der Laan\"},{\"affiliation\":\"FEUP-Porto\",\"name\":\"Carlos Veiga Rodrigues\"}]"
+      "value": "[{\"affiliation\":\"CENER\",\"family\":\"Rodrigo\",\"given\":\"Javier Sanz\",\"name\":\"Rodrigo, Javier Sanz\",\"orcid\":\"0000-0003-0291-6429\"},{\"affiliation\":\"KU-Leuven\",\"family\":\"Allaerts\",\"given\":\"Dries\",\"name\":\"Allaerts, Dries\"},{\"affiliation\":\"BSC\",\"family\":\"Avila\",\"given\":\"Matias\",\"name\":\"Avila, Matias\"},{\"affiliation\":\"BSC\",\"family\":\"Barcons\",\"given\":\"Jordi\",\"name\":\"Barcons, Jordi\"},{\"affiliation\":\"DTU\",\"name\":\"Dalivor Cavar\"},{\"affiliation\":\"CENER\",\"family\":\"Arroyo\",\"given\":\"Roberto Aurelio Chávez\",\"name\":\"Arroyo, Roberto Aurelio Chávez\"},{\"affiliation\":\"NREL\",\"name\":\"Matthiew Churchfield\"},{\"affiliation\":\"NCAR\",\"family\":\"Kosovic\",\"given\":\"Branko\",\"name\":\"Kosovic, Branko\"},{\"affiliation\":\"CU-Boulder\",\"family\":\"Lundquist\",\"given\":\"Julie K\",\"name\":\"Lundquist, Julie K\"},{\"affiliation\":\"KU-Leuven\",\"family\":\"Meyers\",\"given\":\"Johan\",\"name\":\"Meyers, Johan\"},{\"affiliation\":\"NCAR\",\"family\":\"Esparza\",\"given\":\"Domingo Muñoz\",\"name\":\"Esparza, Domingo Muñoz\"},{\"affiliation\":\"FEUP-Porto\",\"family\":\"Palma\",\"given\":\"José M L M\",\"name\":\"Palma, José M L M\"},{\"affiliation\":\"CU-Boulder\",\"family\":\"Tomaszewski\",\"given\":\"Jessica M\",\"name\":\"Tomaszewski, Jessica M\"},{\"affiliation\":\"DTU\",\"family\":\"Troldborg\",\"given\":\"Niels\",\"name\":\"Troldborg, Niels\"},{\"affiliation\":\"DTU\",\"family\":\"Laan\",\"given\":\"Paul Van Der\",\"name\":\"Laan, Paul Van Der\"},{\"affiliation\":\"FEUP-Porto\",\"family\":\"Rodrigues\",\"given\":\"Carlos Veiga\",\"name\":\"Rodrigues, Carlos Veiga\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:14Z\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:wakebench\",\"system\":\"zenodo\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:14Z\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:wakebench\",\"system\":\"zenodo\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:32Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4090657\"}]"
     },
     {
       "key": "container",
@@ -54,7 +54,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:14Z"
+      "value": "2026-12-17T13:29:32Z"
     },
     {
       "key": "license_mapped",
@@ -70,11 +70,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/4090658\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/4090657\"}]"
     },
     {
       "key": "published_date",
@@ -86,7 +86,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.4090657\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.1088/1742-6596/854/1/012037\",\"identifier_type\":\"DOI\",\"relation\":\"isSupplementedBy\"}]"
+      "value": "[{\"identifier\":\"10.1088/1742-6596/854/1/012037\",\"identifier_type\":\"DOI\",\"relation\":\"isSupplementedBy\"},{\"identifier\":\"10.1088/1742-6596/854/1/012037\",\"identifier_type\":\"DOI\",\"relation\":\"IsSupplementedBy\"},{\"identifier\":\"10.5281/zenodo.4090658\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/wakebench\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -98,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "4090658"
+      "value": "10.5281/zenodo.4090657"
     },
     {
       "key": "source_key",
-      "value": "5@10.5281/zenodo.4090658~m3"
+      "value": "2020-10-15T10:29:24Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/4090658"
+      "value": "https://zenodo.org/record/4090657"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/4090658\"]"
+      "value": "[\"https://zenodo.org/record/4090657\",\"https://zenodo.org/records/4090658\"]"
     },
     {
       "key": "withdrawn",
@@ -132,7 +132,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-4090657",
-  "notes": "<p>Presentation at the Wake Conference, Visby, 1 June 2017. The associated paper can be found at: <a href=\"http://iopscience.iop.org/article/10.1088/1742-6596/854/1/012037\" rel=\"nofollow noopener\">http://iopscience.iop.org/article/10.1088/1742-6596/854/1/012037</a></p>\n\n<p><strong>Abstract</strong></p>\n\n<p>We present results of the GABLS3 model intercomparison benchmark revisited for wind energy applications. The case consists of a diurnal cycle, measured at the 200-m tall Cabauw tower in the Netherlands, including a nocturnal low-level jet. The benchmark includes a sensitivity analysis of WRF simulations using two input meteorological databases and five planetary boundary-layer schemes. A reference set of mesoscale tendencies is used to drive microscale simulations using RANS k-ε and LES turbulence models. The validation is based on rotor-based quantities of interest. Cycle-integrated mean absolute errors are used to quantify<br />\nmodel performance. The results of the benchmark are used to discuss input uncertainties from mesoscale modelling, different meso-micro coupling strategies (online vs offline) and consistency between RANS and LES codes when dealing with boundary-layer mean flow quantities. Overall, all the microscale simulations produce a consistent coupling with mesoscale forcings.</p>",
+  "notes": "Presentation at the Wake Conference, Visby, 1 June 2017. The associated paper can be found at: http://iopscience.iop.org/article/10.1088/1742-6596/854/1/012037 <strong>Abstract</strong> We present results of the GABLS3 model intercomparison benchmark revisited for wind energy applications. The case consists of a diurnal cycle, measured at the 200-m tall Cabauw tower in the Netherlands, including a nocturnal low-level jet. The benchmark includes a sensitivity analysis of WRF simulations using two input meteorological databases and five planetary boundary-layer schemes. A reference set of mesoscale tendencies is used to drive microscale simulations using RANS k-ε and LES turbulence models. The validation is based on rotor-based quantities of interest. Cycle-integrated mean absolute errors are used to quantify<br /> model performance. The results of the benchmark are used to discuss input uncertainties from mesoscale modelling, different meso-micro coupling strategies (online vs offline) and consistency between RANS and LES codes when dealing with boundary-layer mean flow quantities. Overall, all the microscale simulations produce a consistent coupling with mesoscale forcings.",
   "owner_org": "cener",
   "private": false,
   "resources": [
@@ -161,5 +161,5 @@
     }
   ],
   "title": "Results of the GABLS3 diurnal-cycle benchmark for wind energy applications",
-  "url": "https://zenodo.org/records/4090658"
+  "url": "https://zenodo.org/record/4090657"
 }

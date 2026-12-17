@@ -1,0 +1,141 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “_CAI_2026__A_Hierarchical_Framework_for_the_Management_of_Carpooling_Using_Autonomous_Vehicles (1).pdf”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Volpe, Gaetano\",\"orcid\":\"0000-0002-3939-9915\"},{\"affiliation\":\"Polytechnic University of Bari\",\"name\":\"Salcuni, Antonio\",\"orcid\":\"0009-0003-8285-9491\"},{\"affiliation\":\"Polytechnic University of Bari\",\"name\":\"Liu, Ruotian\",\"orcid\":\"0009-0000-1823-1542\"},{\"affiliation\":\"Polytechnic University of Bari\",\"name\":\"Mangini, Agostino Marcello\",\"orcid\":\"0000-0001-6850-6153\"},{\"affiliation\":\"Polytechnic University of Bari\",\"name\":\"FANTI, Maria Pia\",\"orcid\":\"0000-0002-8612-1852\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+    },
+    {
+      "key": "container",
+      "value": "2026 IEEE Conference on Artificial Intelligence"
+    },
+    {
+      "key": "doi",
+      "value": "10.1109/cai68641.2026.11536376"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1109/cai68641.2026.11536376"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-56\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 56 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25327192\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-06-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
+    },
+    {
+      "key": "source_id",
+      "value": "25327192"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.1109/cai68641.2026.11536376~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25327192"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25327192\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-56"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-1109-cai68641-2026-11536376",
+  "notes": "\n\n\nThe growing diffusion of Autonomous Vehicles (AVs) is reshaping urban mobility by enabling new forms of intelligent transportation, such as shared and on-demand services. Among these, carpooling with AVs represents a promising solution to reduce traffic congestion, emissions, and operational costs.This paper presents a Hierarchical framework for carpooling management based on two strategies: i) a Deep Reinforcement Learning (DRL) model to optimize the sequence of pick-ups and drop-offs performed by AVs, and ii) a rerouting algorithm for selecting the best route considering dynamic traffic conditions. The carpooling problem is formalized using the Markov Decision Process framework. The proposed approach is implemented using the Proximal Policy Optimization algorithm and validated through simulations in the Simulation of Urban Mobility (SUMO) environment.As a case study, the cities of Bari (Italy) and Tampere (Finland) are analyzed to assess model performance in real urban scenarios. Results show that the proposed method improves route efficiency and supports the development of intelligent and sustainable mobility systems.\n\n\n",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "_CAI_2026__A_Hierarchical_Framework_for_the_Management_of_Carpooling_Using_Autonomous_Vehicles (1).pdf",
+      "url": "https://zenodo.org/records/25327192/files/_CAI_2026__A_Hierarchical_Framework_for_the_Management_of_Carpooling_Using_Autonomous_Vehicles%20%281%29.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "A Hierarchical Framework for the Management of Carpooling Using Autonomous Vehicles",
+  "url": "https://zenodo.org/records/25327192"
+}

@@ -1,0 +1,160 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “kwwaleszczynski-del/scada-schema-v0.1.1.zip”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.24004702\",\"10.5281/zenodo.24164280\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Waleszczyński\",\"given\":\"Konrad\",\"name\":\"Waleszczyński, Konrad\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:27Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24004701\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:36:14Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/24164280\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.24004701"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:29:27Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.24004701"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Looked up at DataCite by its DOI; looked up at Zenodo by its DOI. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:36:14Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "mit"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.24004701\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-11-12"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"https://kwwaleszczynski-del.github.io/scada-schema/\",\"identifier_type\":\"URL\",\"relation\":\"isDocumentedBy\"},{\"identifier\":\"https://pypi.org/project/scada-schema/\",\"identifier_type\":\"URL\",\"relation\":\"isIdenticalTo\"},{\"identifier\":\"https://github.com/kwwaleszczynski-del/scada-schema\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"},{\"identifier\":\"10.5281/zenodo.23742958\",\"identifier_type\":\"DOI\",\"relation\":\"requires\"},{\"identifier\":\"10.5281/zenodo.5841833\",\"identifier_type\":\"DOI\",\"relation\":\"references\"},{\"identifier\":\"10.5281/zenodo.5946807\",\"identifier_type\":\"DOI\",\"relation\":\"references\"},{\"identifier\":\"10.5281/zenodo.14870021\",\"identifier_type\":\"DOI\",\"relation\":\"references\"},{\"identifier\":\"10.5281/zenodo.15846963\",\"identifier_type\":\"DOI\",\"relation\":\"references\"},{\"identifier\":\"10.25984/1846021\",\"identifier_type\":\"DOI\",\"relation\":\"references\"},{\"identifier\":\"https://kwwaleszczynski-del.github.io/scada-schema/\",\"identifier_type\":\"URL\",\"relation\":\"IsDocumentedBy\"},{\"identifier\":\"https://pypi.org/project/scada-schema/\",\"identifier_type\":\"URL\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://github.com/kwwaleszczynski-del/scada-schema\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.23742958\",\"identifier_type\":\"DOI\",\"relation\":\"Requires\"},{\"identifier\":\"10.5281/zenodo.5841833\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.5946807\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.14870021\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.15846963\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.25984/1846021\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.24164280\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.24004702\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.24004701"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-11-12T14:04:58Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\",\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.24004701"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.24004701\",\"https://zenodo.org/records/24164280\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "mit",
+  "name": "doi-10-5281-zenodo-24004701",
+  "notes": "One table schema for wind turbine and PV SCADA (canonical signal names, units, sign and angle conventions, UTC interval start, device types), loaders that read open datasets from their original files (Kelmarsh, Penmanshiel, Hill of Towie, La Haute Borne, CARE to Compare, NREL PVDAQ), a loader driven by a YAML mapping for other exports, resampling, 15 data quality checks with a self-contained HTML report, a mapping of status codes to IEC 61400-26 categories, and converters to wind-up, OpenOA and pvlib with parity checks. The formulas and category names follow public descriptions; nothing here is a certified implementation of an IEC standard. The package does not redistribute the datasets; CARE to Compare is licensed CC BY-SA 4.0.\nDocumentation: https://kwwaleszczynski-del.github.io/scada-schema/",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "zip",
+      "name": "kwwaleszczynski-del/scada-schema-v0.1.1.zip",
+      "url": "https://zenodo.org/records/24164280/files/kwwaleszczynski-del/scada-schema-v0.1.1.zip"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "data-quality"
+    },
+    {
+      "name": "data-schema"
+    },
+    {
+      "name": "iec-61400-26"
+    },
+    {
+      "name": "open-data"
+    },
+    {
+      "name": "photovoltaics"
+    },
+    {
+      "name": "scada"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "scada-schema: an open data standard for wind and PV SCADA",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.24004701",
+  "version": "v0.1.1"
+}

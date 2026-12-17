@@ -2,19 +2,19 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and the licence shown, Creative Commons Attribution, was read by way of iea-wind.org, not from the DOI registry."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Beiter\",\"given\":\"Philipp\",\"name\":\"Beiter, Philipp\",\"orcid\":\"0000-0002-9339-7398\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory  Berkeley California USA\",\"family\":\"Rand\",\"given\":\"Joseph T.\",\"name\":\"Rand, Joseph T.\",\"orcid\":\"0000-0002-6398-2473\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory  Berkeley California USA\",\"family\":\"Seel\",\"given\":\"Joachim\",\"name\":\"Seel, Joachim\",\"orcid\":\"0000-0002-2188-4218\"},{\"affiliation\":\"National Renewable Energy Laboratory  Golden Colorado USA\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\",\"orcid\":\"0000-0001-8901-6620\"},{\"affiliation\":\"U.S. Department of Energy  Washington D.C. USA\",\"family\":\"Gilman\",\"given\":\"Patrick\",\"name\":\"Gilman, Patrick\",\"orcid\":\"0000-0001-7653-4701\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory  Berkeley California USA\",\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\",\"orcid\":\"0000-0002-2540-1092\"}]"
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Beiter\",\"given\":\"Philipp\",\"name\":\"Beiter, Philipp\",\"orcid\":\"0000-0002-9339-7398\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory Berkeley California USA\",\"family\":\"Rand\",\"given\":\"Joseph T.\",\"name\":\"Rand, Joseph T.\",\"orcid\":\"0000-0002-6398-2473\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory Berkeley California USA\",\"family\":\"Seel\",\"given\":\"Joachim\",\"name\":\"Seel, Joachim\",\"orcid\":\"0000-0002-2188-4218\"},{\"affiliation\":\"National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\",\"orcid\":\"0000-0001-8901-6620\"},{\"affiliation\":\"U.S. Department of Energy Washington D.C. USA\",\"family\":\"Gilman\",\"given\":\"Patrick\",\"name\":\"Gilman, Patrick\",\"orcid\":\"0000-0001-7653-4701\"},{\"affiliation\":\"Lawrence Berkeley National Laboratory Berkeley California USA\",\"family\":\"Wiser\",\"given\":\"Ryan\",\"name\":\"Wiser, Ryan\",\"orcid\":\"0000-0002-2540-1092\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 53 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-53\",\"system\":\"ieawind\",\"task\":\"task-53\",\"url\":\"https://iea-wind.org/task53/task-53-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 53 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-53\",\"system\":\"ieawind\",\"task\":\"task-53\",\"url\":\"https://iea-wind.org/task53/task-53-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:04:52Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1002/we.2735\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1002/wene.398\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1002/wene.398\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1038/s41560-021-00810-z\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1038/s41560-021-00810-z\"}]"
     },
     {
       "key": "container",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:48:01Z"
+      "value": "2026-12-17T12:04:52Z"
     },
     {
       "key": "license_mapped",
@@ -66,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"wiley\",\"label\":\"Wiley\",\"url\":\"https://onlinelibrary.wiley.com/doi/10.1002/we.2735\"}]"
     },
     {
       "key": "published_date",
@@ -77,12 +81,16 @@
       "value": "Wiley"
     },
     {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.1002/we.2735/v2/response1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2735/v2/decision1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2735/v1/review1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2735/v1/review2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2735/v1/decision1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2735/v2/review2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2735/v2/review1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"}]"
+    },
+    {
       "key": "resource_kind",
       "value": "publication"
     },
     {
       "key": "resource_type",
-      "value": "publication"
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -90,15 +98,15 @@
     },
     {
       "key": "source_key",
-      "value": "8384c8d3523c2aaa~m2"
+      "value": "2023-08-23T19:18:35Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -106,7 +114,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1002/we.2735\",\"https://iea-wind.org/task53/task-53-publications/\"]"
+      "value": "[\"https://doi.org/10.1002/we.2735\",\"https://iea-wind.org/task53/task-53-publications/\",\"https://onlinelibrary.wiley.com/doi/10.1002/we.2735\"]"
     },
     {
       "key": "withdrawn",
@@ -120,16 +128,10 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-1002-we-2735",
-  "notes": "Abstract\n                  Wind power technology has changed rapidly in recent years. Technology innovation, evolving power markets, and competing land and ocean uses continue to influence the design and operation of wind turbines and plants. Anticipating these trends and their impact on future facilities can inform commercial strategies and research priorities. Drawing from a recent survey of 140 of the world's foremost wind experts, we identify expectations of future wind plant design in 2035, both for onshore and offshore wind. Experts anticipate continued growth in turbine size, to 5.5 (onshore) and 17 MW (offshore), with plants located in increasingly less favorable wind and siting regimes. They expect plant sizes of 1,100 MW for fixed‐bottom and 600 MW for floating offshore wind. Experts forecast enhanced grid‐system value from wind through significant to widespread use of larger rotors, hybrid projects with batteries and hydrogen production, and more. To explain experts' perspectives on future plant design and operation, we identify five mechanisms: economies of unit, plant, and resource scale; grid‐system value economies; and production efficiencies. We characterize learning effects as a moderating influence on the strength of these mechanisms. In combination, experts predict that these design choices support levelized cost of energy reductions of 27% (onshore) and 17%–35% (floating and fixed‐bottom offshore) by 2035 compared to today, while enhancing wind energy's grid service offerings. Our findings provide a much‐needed benchmark for representing future wind technologies in power sector models and address a critical research gap by explaining the economics behind wind energy design choices.",
+  "notes": "Abstract <p>Wind power technology has changed rapidly in recent years. Technology innovation, evolving power markets, and competing land and ocean uses continue to influence the design and operation of wind turbines and plants. Anticipating these trends and their impact on future facilities can inform commercial strategies and research priorities. Drawing from a recent survey of 140 of the world's foremost wind experts, we identify expectations of future wind plant design in 2035, both for onshore and offshore wind. Experts anticipate continued growth in turbine size, to 5.5 (onshore) and 17 MW (offshore), with plants located in increasingly less favorable wind and siting regimes. They expect plant sizes of 1,100 MW for fixed‐bottom and 600 MW for floating offshore wind. Experts forecast enhanced grid‐system value from wind through significant to widespread use of larger rotors, hybrid projects with batteries and hydrogen production, and more. To explain experts' perspectives on future plant design and operation, we identify five mechanisms: economies of unit, plant, and resource scale; grid‐system value economies; and production efficiencies. We characterize learning effects as a moderating influence on the strength of these mechanisms. In combination, experts predict that these design choices support levelized cost of energy reductions of 27% (onshore) and 17%–35% (floating and fixed‐bottom offshore) by 2035 compared to today, while enhancing wind energy's grid service offerings. Our findings provide a much‐needed benchmark for representing future wind technologies in power sector models and address a critical research gap by explaining the economics behind wind energy design choices.</p>",
   "owner_org": "nrel",
   "private": false,
-  "resources": [
-    {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.1002/we.2735"
-    }
-  ],
+  "resources": [],
   "state": "active",
   "tags": [],
   "title": "Expert perspectives on the wind plant of the future",

@@ -10,11 +10,15 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Tom, Nathan M\",\"orcid\":\"0000-0002-8489-312X\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Robertson, Amy N\",\"orcid\":\"0000-0001-7448-4632\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Jonkman, Jason\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Wendt, Fabian F\",\"orcid\":\"0000-0003-0219-8703\"},{\"affiliation\":\"Leibniz Universitat Hannover\",\"name\":\"Bohm, Manuela\"}]"
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory, Golden, CO\",\"family\":\"Tom\",\"given\":\"Nathan\",\"name\":\"Tom, Nathan\"},{\"affiliation\":\"National Renewable Energy Laboratory, Golden, CO\",\"family\":\"Robertson\",\"given\":\"Amy\",\"name\":\"Robertson, Amy\"},{\"affiliation\":\"National Renewable Energy Laboratory, Golden, CO\",\"family\":\"Jonkman\",\"given\":\"Jason\",\"name\":\"Jonkman, Jason\"},{\"affiliation\":\"National Renewable Energy Laboratory, Golden, CO\",\"family\":\"Wendt\",\"given\":\"Fabian\",\"name\":\"Wendt, Fabian\"},{\"affiliation\":\"Leibniz Universität Hannover, Hannover, Germany\",\"family\":\"Böhm\",\"given\":\"Manuela\",\"name\":\"Böhm, Manuela\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “under the International Energy Agency (IEA) Wind Task 30”\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://www.osti.gov/biblio/1581950\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:01Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1581950\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “under the International Energy Agency (IEA) Wind Task 30”\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://www.osti.gov/biblio/1581950\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:06:13Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1115/iowtc2019-7572\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:01Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1581950\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.3390/su13010064\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/su13010064\"}]"
+    },
+    {
+      "key": "container",
+      "value": "ASME 2019 2nd International Offshore Wind Technical Conference"
     },
     {
       "key": "doi",
@@ -46,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:05:01Z"
+      "value": "2026-12-17T12:06:13Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://www.asme.org/publications-submissions/publishing-information/legal-policies"
     },
     {
       "key": "lifecycle_state",
@@ -54,15 +66,19 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1581950\"}]"
+      "value": "[{\"host\":\"asme\",\"label\":\"ASME\",\"url\":\"https://asmedigitalcollection.asme.org/OMAE/proceedings/IOWTC2019/59353/St.%20Julian%E2%80%99s,%20Malta/1071988\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1581950\"}]"
     },
     {
       "key": "published_date",
-      "value": "2020-01-02"
+      "value": "2019-11-03"
+    },
+    {
+      "key": "publisher",
+      "value": "American Society of Mechanical Engineers"
     },
     {
       "key": "related_identifiers",
@@ -82,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "1581950"
+      "value": "10.1115/iowtc2019-7572"
     },
     {
       "key": "source_key",
-      "value": "2026-03-03T08:34:41Z~m2"
+      "value": "2019-12-13T15:13:29Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1581950"
+      "value": "https://doi.org/10.1115/iowtc2019-7572"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1581950\"]"
+      "value": "[\"https://doi.org/10.1115/iowtc2019-7572\",\"https://www.osti.gov/biblio/1581950\",\"https://asmedigitalcollection.asme.org/OMAE/proceedings/IOWTC2019/59353/St.%20Julian%E2%80%99s,%20Malta/1071988\"]"
     },
     {
       "key": "withdrawn",
@@ -116,7 +132,7 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-1115-iowtc2019-7572",
-  "notes": "The focus of the Offshore Code Comparison Collaboration, Continuation, with Correlation and unCertainity (OC6) project, which operates under the International Energy Agency (IEA) Wind Task 30, is to refine the accuracy of engineering tools used to design offshore wind turbines. In support of this work, a new validation campaign is being developed that seeks to better understand the nonlinear wave loading that excites floating wind systems at their low-frequency, rigid-body modes in surge and pitch. The validation data will be used in a three-way validation between simplified engineering tools and higher-fidelity tools, such as computational fluid dynamics (CFD). Irregular wave spectrums, which are traditionally used to examine the nonlinear wave interaction with offshore structures, are too computationally expensive to be simulated in CFD tools, and so bichromatic wave cases will be used instead. This paper reviews the process used to choose the bichromatic wave pairs to be used in the campaign to validate the second-order difference-frequency quadratic and potential loads at the surge and pitch natural frequencies of a floating semisubmersible.",
+  "notes": "Abstract <p>The focus of the Offshore Code Comparison Collaboration, Continuation, with Correlation and unCertainity (OC6) project, which operates under the International Energy Agency Wind Task 30, is to refine the accuracy of engineering tools used to design offshore wind turbines. In support of this work, a new validation campaign is being developed that seeks to better understand the nonlinear wave loading that excites floating wind systems at their low-frequency, rigid-body modes in surge and pitch. The validation data will be employed in a three-way validation between simplified engineering tools and higher-fidelity tools, such as computational fluid dynamics (CFD). Irregular wave spectrums, which are traditionally used to examine the nonlinear wave interaction with offshore structures, are too computationally expensive to be simulated in CFD tools, and so we will employ bichromatic wave cases instead. This paper reviews the process used to choose the bichromatic wave pairs to be applied in the campaign to validate the second-order difference-frequency quadratic and potential loads at the surge and pitch natural frequencies of a floating semisubmersible.</p>",
   "owner_org": "nrel",
   "private": false,
   "resources": [
@@ -143,6 +159,6 @@
       "name": "second-order-difference-frequency"
     }
   ],
-  "title": "Bichromatic Wave Selection for Validation of the Difference-Frequency Transfer Function for the OC6 Validation Campaign: Preprint",
-  "url": "https://www.osti.gov/biblio/1581950"
+  "title": "Bichromatic Wave Selection for Validation of the Difference-Frequency Transfer Function for the OC6 Validation Campaign",
+  "url": "https://doi.org/10.1115/iowtc2019-7572"
 }

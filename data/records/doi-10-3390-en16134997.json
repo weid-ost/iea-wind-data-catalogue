@@ -1,0 +1,135 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Department of Planning, Aalborg University, Rendsburggade 14, DK-9000 Aalborg, Denmark\",\"family\":\"Arler\",\"given\":\"Finn\",\"name\":\"Arler, Finn\",\"orcid\":\"0000-0003-1274-9505\"},{\"affiliation\":\"Department of Planning, Aalborg University, Rendsburggade 14, DK-9000 Aalborg, Denmark\",\"family\":\"Sperling\",\"given\":\"Karl\",\"name\":\"Sperling, Karl\"},{\"affiliation\":\"Ruralis—Institute for Rural and Regional Research, N-7491 Trondheim, Norway; Department of Planning, Aalborg University, A. C. Meyers Vænge 15, DK-2450 København SV, Denmark\",\"family\":\"Borch\",\"given\":\"Kristian\",\"name\":\"Borch, Kristian\",\"orcid\":\"0000-0001-8628-3491\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 62 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-62\",\"system\":\"ieawind\",\"task\":\"task-62\",\"url\":\"https://iea-wind.org/task-62/task-62-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:42Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/en16134997\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energies"
+    },
+    {
+      "key": "doi",
+      "value": "10.3390/en16134997"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.3390/en16134997"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-62\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 62 publications page."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:30:42Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"mdpi\",\"label\":\"MDPI\",\"url\":\"https://www.mdpi.com/1996-1073/16/13/4997\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2023-06-27"
+    },
+    {
+      "key": "publisher",
+      "value": "MDPI AG"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.3390/en16134997"
+    },
+    {
+      "key": "source_key",
+      "value": "2025-10-10T20:02:11Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.3390/en16134997"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.3390/en16134997\",\"https://iea-wind.org/task-62/task-62-publications/\",\"https://www.mdpi.com/1996-1073/16/13/4997\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-62"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-3390-en16134997",
+  "notes": "<p>The internationally accepted goal of eliminating climate gas emissions implies substantial investments in renewable energy (RE) facilities. This will inevitably lead to major impacts on landscapes. Landscape concerns linked to RE facilities are already leading to controversies in many local communities. In this article, we focus on the question of landscape democracy related to the establishment of RE facilities. Based on recommendations from the European Landscape Convention, an analytical framework is presented identifying three main dimensions of landscape democracy, followed by an overview of arrangements, procedures, and methods that are or may be used to encourage democracy. The procedures and methods are analyzed based on examples from Denmark and Norway. This is followed by an analysis of decision levels with a special focus on the principle of subsidiarity. Finally, recommendations are presented to strengthen landscape democracy in relation to the installation of RE facilities.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Landscape Democracy and the Implementation of Renewable Energy Facilities",
+  "url": "https://doi.org/10.3390/en16134997"
+}

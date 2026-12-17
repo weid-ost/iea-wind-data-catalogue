@@ -10,11 +10,15 @@
     },
     {
       "key": "authors",
-      "value": "[{\"name\":\"Vrana, Til Kristian\"},{\"name\":\"Svendsen, Harald G.\"},{\"name\":\"Korpas, Magnus\"},{\"name\":\"Couto, Antonio\"},{\"name\":\"Estanqueiro, Ana\"},{\"name\":\"Flynn, Damian\"},{\"name\":\"Holttinen, Hannele\"},{\"name\":\"Hartel, Philipp\"},{\"name\":\"Koivisto, Matti\"},{\"name\":\"Lantz, Eric\",\"orcid\":\"0000-0001-8901-6620\"},{\"name\":\"Frew, Bethany\"}]"
+      "value": "[{\"affiliation\":\"SINTEF Energi,Norway\",\"family\":\"Vrana\",\"given\":\"Til Kristian\",\"name\":\"Vrana, Til Kristian\"},{\"affiliation\":\"SINTEF Energi,Norway\",\"family\":\"Svendsen\",\"given\":\"Harald G.\",\"name\":\"Svendsen, Harald G.\"},{\"affiliation\":\"NTNU,Norway\",\"family\":\"Korpås\",\"given\":\"Magnus\",\"name\":\"Korpås, Magnus\"},{\"affiliation\":\"LNEG,Portugal\",\"family\":\"Couto\",\"given\":\"António\",\"name\":\"Couto, António\"},{\"affiliation\":\"LNEG,Portugal\",\"family\":\"Estanqueiro\",\"given\":\"Ana\",\"name\":\"Estanqueiro, Ana\"},{\"affiliation\":\"UCD,Ireland\",\"family\":\"Flynn\",\"given\":\"Damian\",\"name\":\"Flynn, Damian\"},{\"affiliation\":\"Recognis Oy,Finland\",\"family\":\"Holttinen\",\"given\":\"Hannele\",\"name\":\"Holttinen, Hannele\"},{\"affiliation\":\"Fraunhofer IEE,Germany\",\"family\":\"Härtel\",\"given\":\"Philipp\",\"name\":\"Härtel, Philipp\"},{\"affiliation\":\"DTU,Denmark\",\"family\":\"Koivisto\",\"given\":\"Matti\",\"name\":\"Koivisto, Matti\"},{\"family\":\"Lantz\",\"given\":\"Eric\",\"name\":\"Lantz, Eric\"},{\"affiliation\":\"NREL,Colorado,USA\",\"family\":\"Frew\",\"given\":\"Bethany\",\"name\":\"Frew, Bethany\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “under IEA Wind TCP Tasks 25 and 53”\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://www.osti.gov/biblio/1991208\"},{\"basis\":\"direct\",\"label\":\"Its description says “under IEA Wind TCP Tasks 25 and 53”\",\"provenance\":\"pattern\",\"task\":\"task-53\",\"url\":\"https://www.osti.gov/biblio/1991208\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:42Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1991208\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “under IEA Wind TCP Tasks 25 and 53”\",\"provenance\":\"pattern\",\"task\":\"task-25\",\"url\":\"https://www.osti.gov/biblio/1991208\"},{\"basis\":\"direct\",\"label\":\"Its description says “under IEA Wind TCP Tasks 25 and 53”\",\"provenance\":\"pattern\",\"task\":\"task-53\",\"url\":\"https://www.osti.gov/biblio/1991208\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:06:09Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1109/eem58374.2023.10161990\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:42Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1991208\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1109/eem54602.2022.9921152\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1109/eem54602.2022.9921152\"}]"
+    },
+    {
+      "key": "container",
+      "value": "2023 19th International Conference on the European Energy Market (EEM)"
     },
     {
       "key": "doi",
@@ -46,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:39:42Z"
+      "value": "2026-12-17T12:06:09Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://doi.org/10.15223/policy-029"
     },
     {
       "key": "lifecycle_state",
@@ -54,15 +66,19 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"osti\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"osti\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1991208\"}]"
+      "value": "[{\"host\":\"ieee\",\"label\":\"IEEE\",\"url\":\"https://ieeexplore.ieee.org/document/10161990/\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1991208\"}]"
     },
     {
       "key": "published_date",
-      "value": "2023-07-13"
+      "value": "2023-06-06"
+    },
+    {
+      "key": "publisher",
+      "value": "IEEE"
     },
     {
       "key": "related_identifiers",
@@ -82,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "1991208"
+      "value": "10.1109/eem58374.2023.10161990"
     },
     {
       "key": "source_key",
-      "value": "2026-03-03T08:34:50Z~m2"
+      "value": "2025-09-30T13:36:59Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1991208"
+      "value": "https://doi.org/10.1109/eem58374.2023.10161990"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1991208\"]"
+      "value": "[\"https://doi.org/10.1109/eem58374.2023.10161990\",\"https://www.osti.gov/biblio/1991208\",\"https://ieeexplore.ieee.org/document/10161990/\"]"
     },
     {
       "key": "withdrawn",
@@ -143,6 +159,6 @@
       "name": "wind-energy"
     }
   ],
-  "title": "Improving Wind Power Market Value with Various Aspects of Diversification: Preprint",
-  "url": "https://www.osti.gov/biblio/1991208"
+  "title": "Improving wind power market value with various aspects of diversification",
+  "url": "https://doi.org/10.1109/eem58374.2023.10161990"
 }

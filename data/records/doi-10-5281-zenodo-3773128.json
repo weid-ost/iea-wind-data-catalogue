@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"CENER\",\"name\":\"Sanz Rodrigo, Javier\",\"orcid\":\"0000-0003-0291-6429\"},{\"affiliation\":\"CENER\",\"name\":\"Gancarski, Pawel\",\"orcid\":\"0000-0001-9198-8429\"},{\"affiliation\":\"CENER\",\"name\":\"Fernandes Correia, Pedro Miguel\"}]"
+      "value": "[{\"affiliation\":\"CENER\",\"family\":\"Sanz Rodrigo\",\"given\":\"Javier\",\"name\":\"Sanz Rodrigo, Javier\",\"orcid\":\"0000-0003-0291-6429\"},{\"affiliation\":\"CENER\",\"family\":\"Gancarski\",\"given\":\"Pawel\",\"name\":\"Gancarski, Pawel\",\"orcid\":\"0000-0001-9198-8429\"},{\"affiliation\":\"CENER\",\"family\":\"Fernandes Correia\",\"given\":\"Pedro Miguel\",\"name\":\"Fernandes Correia, Pedro Miguel\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:14Z\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:wakebench\",\"system\":\"zenodo\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.3715197\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.3715197\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.4321053\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4321053\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:14Z\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:wakebench\",\"system\":\"zenodo\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:30Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3773128\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.3715197\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.3715197\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/1618/6/062044\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1618/6/062044\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.4321053\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4321053\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T15:28:14Z"
+      "value": "2026-12-17T13:29:30Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "GNU General Public License v2.0 or later"
     },
     {
       "key": "lifecycle_state",
@@ -58,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/3773129\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/3773128\"}]"
     },
     {
       "key": "published_date",
@@ -74,7 +82,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.3773128\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://github.com/CENER-EPR/OWAbench/tree/v2.0.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"},{\"identifier\":\"10.5281/zenodo.3715198\",\"identifier_type\":\"DOI\",\"relation\":\"references\"}]"
+      "value": "[{\"identifier\":\"https://github.com/CENER-EPR/OWAbench/tree/v2.0.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"},{\"identifier\":\"10.5281/zenodo.3715198\",\"identifier_type\":\"DOI\",\"relation\":\"references\"},{\"identifier\":\"https://github.com/CENER-EPR/OWAbench/tree/v2.0.1\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.3715198\",\"identifier_type\":\"DOI\",\"relation\":\"References\"},{\"identifier\":\"10.5281/zenodo.3773129\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/oswec\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"},{\"identifier\":\"https://zenodo.org/communities/wakebench\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"},{\"identifier\":\"https://zenodo.org/communities/wind_energy\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -86,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "3773129"
+      "value": "10.5281/zenodo.3773128"
     },
     {
       "key": "source_key",
-      "value": "11@10.5281/zenodo.3773129~m3"
+      "value": "2020-06-19T20:25:23Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/3773129"
+      "value": "https://zenodo.org/record/3773128"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/3773129\"]"
+      "value": "[\"https://zenodo.org/record/3773128\",\"https://zenodo.org/records/3773129\"]"
     },
     {
       "key": "withdrawn",
@@ -120,7 +128,7 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-5281-zenodo-3773128",
-  "notes": "<p>This repository contains the model evaluation scripts developed in the Offshore Wind Accelerator (OWA) Wake Modelling Challenge. A benchmarking process comprising 5 wind farms allows wake model developers and end-users test their array efficiency prediction methodologies over a wide range of wind climate and wind farm layout conditions.</p>\n\n<p>The project is integrated in the Phase 3 of the IEA Task 31 Wakebench international framework for wind farm modeling and evaluation.</p>\n\n<p>The dataset can be found here:</p>\n\n<p>Sanz Rodrigo, Javier, et al. (2020). OWA Wake Modelling Challenge Dataset (Version 1.0). Zenodo. <a href=\"http://doi.org/10.5281/zenodo.3715198\" rel=\"nofollow noopener\">http://doi.org/10.5281/zenodo.3715198</a></p>\n\n<p>The results of the Challenge are published here:</p>\n\n<p>Sanz Rodrigo J, Borbón Guillén F, Fernandes Correia P M, García Hevia B, Schlez W, Schmidt S, Basu S, Li B, Nielsen P, Cathelain M, Dall’Ozzo C, Grignon L, Pullinger D (2020) Validation of Meso-Wake Models for Array Efficiency Prediction Using Operational Data from Five Offshore Wind Farms. J. Phys.: Conf. Ser., under review</p>\n\n<p>Acknowledgements: The authors would like to thank Carbon Trust and the OWA Technical Working Group for their support providing funding, operational data and guidance throughout the project. We would like to thank all the benchmark participants for their simulations and in-kind support in fine-tuning the benchmark set-up and evaluation methodology.</p>",
+  "notes": "This repository contains the model evaluation scripts developed in the Offshore Wind Accelerator (OWA) Wake Modelling Challenge. A benchmarking process comprising 5 wind farms allows wake model developers and end-users test their array efficiency prediction methodologies over a wide range of wind climate and wind farm layout conditions. The project is integrated in the Phase 3 of the IEA Task 31 Wakebench international framework for wind farm modeling and evaluation. The dataset can be found here: Sanz Rodrigo, Javier, et al. (2020). OWA Wake Modelling Challenge Dataset (Version 1.0). Zenodo. http://doi.org/10.5281/zenodo.3715198 The results of the Challenge are published here: Sanz Rodrigo J, Borbón Guillén F, Fernandes Correia P M, García Hevia B, Schlez W, Schmidt S, Basu S, Li B, Nielsen P, Cathelain M, Dall’Ozzo C, Grignon L, Pullinger D (2020) Validation of Meso-Wake Models for Array Efficiency Prediction Using Operational Data from Five Offshore Wind Farms. J. Phys.: Conf. Ser., under review Acknowledgements: The authors would like to thank Carbon Trust and the OWA Technical Working Group for their support providing funding, operational data and guidance throughout the project. We would like to thank all the benchmark participants for their simulations and in-kind support in fine-tuning the benchmark set-up and evaluation methodology.",
   "owner_org": "cener",
   "private": false,
   "resources": [
@@ -146,6 +154,6 @@
     }
   ],
   "title": "OWA Wake Modelling Challenge Scripts",
-  "url": "https://zenodo.org/records/3773129",
+  "url": "https://zenodo.org/record/3773128",
   "version": "v2.0.1"
 }

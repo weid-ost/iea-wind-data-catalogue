@@ -10,11 +10,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"name\":\"Frederik, Joeri A.\",\"orcid\":\"0000-0002-4455-2777\"}]"
+      "value": "[{\"affiliation\":\"National Wind Technology Center (NWTC), National Laboratory of the Rockies (NLR)\",\"family\":\"Frederik\",\"given\":\"Joeri A.\",\"name\":\"Frederik, Joeri A.\",\"orcid\":\"0000-0002-4455-2777\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:06Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/3484706\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:06:12Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1109/tcst.2026.3715229\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:06Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/3484706\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/1603478\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/1603478\"}]"
     },
     {
       "key": "container",
@@ -38,15 +38,23 @@
     },
     {
       "key": "inclusion_basis",
-      "value": "none"
+      "value": "cites"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its OSTI full text mentions IEA Wind, which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Cites 10.2172/1603478, which the catalogue holds."
     },
     {
       "key": "last_seen",
-      "value": "2026-10-12T12:21:01Z"
+      "value": "2026-12-17T12:06:12Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/legalcode"
     },
     {
       "key": "lifecycle_state",
@@ -54,19 +62,19 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/3484706\"}]"
+      "value": "[{\"host\":\"ieee\",\"label\":\"IEEE\",\"url\":\"https://ieeexplore.ieee.org/document/11625971/\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/3484706\"}]"
     },
     {
       "key": "published_date",
-      "value": "2026-09-01"
+      "value": "2026-09"
     },
     {
       "key": "publisher",
-      "value": "IEEE"
+      "value": "Institute of Electrical and Electronics Engineers (IEEE)"
     },
     {
       "key": "related_identifiers",
@@ -86,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "3484706"
+      "value": "10.1109/tcst.2026.3715229"
     },
     {
       "key": "source_key",
-      "value": "2026-10-07T15:24:38Z~m2"
+      "value": "2026-08-20T04:48:03Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/3484706"
+      "value": "https://doi.org/10.1109/tcst.2026.3715229"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/3484706\",\"https://www.osti.gov/pages/biblio/3484706\"]"
+      "value": "[\"https://doi.org/10.1109/tcst.2026.3715229\",\"https://www.osti.gov/biblio/3484706\",\"https://www.osti.gov/pages/biblio/3484706\",\"https://ieeexplore.ieee.org/document/11625971/\"]"
     },
     {
       "key": "withdrawn",
@@ -150,5 +158,5 @@
     }
   ],
   "title": "Closed-Loop Wind Turbine Controllers for Active Wake Mixing Strategies",
-  "url": "https://www.osti.gov/biblio/3484706"
+  "url": "https://doi.org/10.1109/tcst.2026.3715229"
 }

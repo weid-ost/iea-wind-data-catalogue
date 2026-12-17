@@ -1,0 +1,138 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “Schlipf2020b - Lidar-based Estimation of Turbulence Intensity for Controller Scheduling.pdf”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Schlipf\",\"given\":\"David\",\"name\":\"Schlipf, David\"},{\"family\":\"Guo\",\"given\":\"Feng\",\"name\":\"Guo, Feng\"},{\"family\":\"Raach\",\"given\":\"Steffen\",\"name\":\"Raach, Steffen\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:59Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/1618/3/032053\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:10:45Z\",\"label\":\"Its Zenodo keywords name “IEA Wind”\",\"provenance\":\"api\",\"route\":\"subject:IEA Wind\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/6555905\"},{\"basis\":\"cites\",\"label\":\"Cites 10.3390/rs10030406\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/rs10030406\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics: Conference Series"
+    },
+    {
+      "key": "doi",
+      "value": "10.1088/1742-6596/1618/3/032053"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:10:45Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1088/1742-6596/1618/3/032053"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its Zenodo keywords name “IEA Wind”."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:29:59Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/1618/3/032053\"},{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/6555905\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-09-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1088/1742-6596/1618/3/032053"
+    },
+    {
+      "key": "source_key",
+      "value": "2022-01-07T13:43:42Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1088/1742-6596/1618/3/032053"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1088/1742-6596/1618/3/032053\",\"https://zenodo.org/records/6555905\",\"https://iopscience.iop.org/article/10.1088/1742-6596/1618/3/032053\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "cc-by",
+  "name": "doi-10-1088-1742-6596-1618-3-032053",
+  "notes": "Abstract <p>Lidar-assisted wind turbine control is a promising technology and various concepts have been developed. This paper aims to add another concept to the list by describing how turbulence intensity can be estimated and used for controller scheduling to reduce structural loads. The turbulence intensity estimation is applied to lidar data from aero-elastic simulations and good agreement with the turbulence intensity calculation from wind fields is obtained. Further, a controller scheduling scheme is proposed to adjust the power level based on the estimated turbulence intensity. In a first simulation study, the scheduling scheme is able to reduce the power and extreme loads on the tower during severe turbulence conditions while keeping a similar level of power production and fatigue loads for normal turbulent conditions.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "Schlipf2020b - Lidar-based Estimation of Turbulence Intensity for Controller Scheduling.pdf",
+      "url": "https://zenodo.org/records/6555905/files/Schlipf2020b%20-%20Lidar-based%20Estimation%20of%20Turbulence%20Intensity%20for%20Controller%20Scheduling.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "lidar-turbulence-intensity-iea-wind-lidar-assisted-control-extreme-loads"
+    }
+  ],
+  "title": "Lidar-based Estimation of Turbulence Intensity for Controller Scheduling",
+  "url": "https://doi.org/10.1088/1742-6596/1618/3/032053",
+  "version": "final"
+}

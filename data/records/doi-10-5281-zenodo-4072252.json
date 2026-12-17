@@ -1,0 +1,132 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by DataCite, the DOI registry: its record for this DOI gives the access as “Open Access”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.4072253\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Eindhoven University of technology\",\"family\":\"Quaeghebeur\",\"given\":\"Erik\",\"name\":\"Quaeghebeur, Erik\",\"orcid\":\"0000-0003-1462-401X\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:31Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4072252\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-8-865-2023\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-8-865-2023\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.4072252"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:29:31Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.4072252"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "cited-by"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Cited by 10.5194/wes-8-865-2023, which the catalogue holds."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:29:31Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "Open Access"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/4072252\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-10-07"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"https://github.com/equaeghe/wflopg/tree/v0.1.0\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.4072253\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.4072252"
+    },
+    {
+      "key": "source_key",
+      "value": "2020-10-07T20:48:59Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/record/4072252"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/record/4072252\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-5281-zenodo-4072252",
+  "notes": "Initial release made in preparation for submission of the corresponding paper on pseudo-gradient based wind farm layout optimization.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "equaeghe/wflopg: Initial release",
+  "url": "https://zenodo.org/record/4072252",
+  "version": "v0.1.0"
+}

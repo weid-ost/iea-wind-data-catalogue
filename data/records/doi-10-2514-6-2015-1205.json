@@ -10,11 +10,15 @@
     },
     {
       "key": "authors",
-      "value": "[{\"name\":\"Barahona, B.\"},{\"name\":\"Jonkman, J.\"},{\"name\":\"Damiani, R.\"},{\"name\":\"Robertson, A.\"},{\"name\":\"Hayman, G.\"}]"
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Barahona\",\"given\":\"Braulio\",\"name\":\"Barahona, Braulio\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Jonkman\",\"given\":\"Jason M.\",\"name\":\"Jonkman, Jason M.\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Damiani\",\"given\":\"Rick\",\"name\":\"Damiani, Rick\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Robertson\",\"given\":\"Amy\",\"name\":\"Robertson, Amy\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Hayman\",\"given\":\"Gregory\",\"name\":\"Hayman, Gregory\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:08Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1166670\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:26Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2514/6.2015-1205\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:08Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1166670\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1002/we.1588\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1002/we.1588\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/75/1/012071\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/75/1/012071\"}]"
+    },
+    {
+      "key": "container",
+      "value": "33rd Wind Energy Symposium"
     },
     {
       "key": "doi",
@@ -42,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:05:08Z"
+      "value": "2026-12-17T13:30:26Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,15 +54,19 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1166670\"}]"
+      "value": "[{\"host\":\"aiaa\",\"label\":\"AIAA\",\"url\":\"https://arc.aiaa.org/doi/10.2514/6.2015-1205\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1166670\"}]"
     },
     {
       "key": "published_date",
-      "value": "2014-12-01"
+      "value": "2015-01-02"
+    },
+    {
+      "key": "publisher",
+      "value": "American Institute of Aeronautics and Astronautics"
     },
     {
       "key": "related_identifiers",
@@ -78,27 +86,27 @@
     },
     {
       "key": "source_id",
-      "value": "1166670"
+      "value": "10.2514/6.2015-1205"
     },
     {
       "key": "source_key",
-      "value": "2026-03-03T08:34:32Z~m2"
+      "value": "2021-05-07T17:04:25Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1166670"
+      "value": "https://doi.org/10.2514/6.2015-1205"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1166670\"]"
+      "value": "[\"https://doi.org/10.2514/6.2015-1205\",\"https://www.osti.gov/biblio/1166670\",\"https://arc.aiaa.org/doi/10.2514/6.2015-1205\"]"
     },
     {
       "key": "withdrawn",
@@ -135,6 +143,6 @@
       "name": "wind-energy"
     }
   ],
-  "title": "Verification of the New FAST v8 Capabilities for the Modeling of Fixed-Bottom Offshore Wind Turbines: Preprint",
-  "url": "https://www.osti.gov/biblio/1166670"
+  "title": "Verification of the new FAST v8 Capabilities for the Modeling of Fixed-Bottom Offshore Wind Turbines",
+  "url": "https://doi.org/10.2514/6.2015-1205"
 }

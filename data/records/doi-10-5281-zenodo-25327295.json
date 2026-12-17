@@ -1,0 +1,194 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its 10 files, “references.bib” among them."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25327296\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Human Body Calculator\",\"name\":\"Arman\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25327295"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25327295"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-56\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 56 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25327296\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-17"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"https://humanbodycalculator.com/research/winter-virus-trends/\",\"identifier_type\":\"URL\",\"relation\":\"isDocumentedBy\"},{\"identifier\":\"https://humanbodycalculator.com/blogs/winter-virus-peaks/\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementedBy\"},{\"identifier\":\"https://data.cdc.gov/Public-Health-Surveillance/RESP-NET-Rates-and-Clinical-Data/kvib-3txy\",\"identifier_type\":\"URL\",\"relation\":\"isDerivedFrom\"},{\"identifier\":\"https://data.cdc.gov/Laboratory-Surveillance/Percent-positivity-of-respiratory-viruses-by-nucle/rgnm-fkqb\",\"identifier_type\":\"URL\",\"relation\":\"isDerivedFrom\"},{\"identifier\":\"https://gis.cdc.gov/GRASP/Fluview/FluHospRates.html\",\"identifier_type\":\"URL\",\"relation\":\"isDerivedFrom\"},{\"identifier\":\"https://www.ncei.noaa.gov/access/search/datasets/daily-summaries/\",\"identifier_type\":\"URL\",\"relation\":\"isDerivedFrom\"},{\"identifier\":\"https://www.ncei.noaa.gov/access/search/datasets/normals-daily-1991-2020/\",\"identifier_type\":\"URL\",\"relation\":\"isDerivedFrom\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "25327296"
+    },
+    {
+      "key": "source_key",
+      "value": "3@10.5281/zenodo.25327296~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25327296"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25327296\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-56"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25327295",
+  "notes": "<p>This independent study examines when hospitalizations associated with influenza, COVID-19, and respiratory syncytial virus (RSV) peaked and how often their busiest four-week periods overlapped in participating U.S. surveillance areas. CDC estimates that its RESP-NET surveillance networks cover approximately <strong>12% of the U.S. population</strong>.</p>\n<p>The analysis used <strong>Python 3.12</strong> and publicly available CDC and NOAA data. Observations extend through <strong>December 5, 2026 (MMWR Week 48)</strong>. The 2026–27 season was still underway, so its preliminary observations were excluded from comparisons of complete winters.</p>\n<h3>Key Findings</h3>\n<ul>\n<li>The busiest four-week hospitalization periods for all three viruses overlapped in <strong>1 of 4 complete winters</strong> from 2022–23 through 2025–26. In 2023–24, they shared three weeks ending December 23, December 30, and January 6. There was no three-way overlap in the other three winters.</li>\n<li>Across those four winters, the shortest period accounting for 50% of each winter’s summed weekly hospitalization rates was <strong>5–7 consecutive weeks for influenza</strong> and <strong>11–12 weeks for COVID-19</strong>.</li>\n<li>Across nine influenza winters from 2016–17 through 2025–26, the corresponding range was <strong>5–8 weeks</strong>. The analysis excluded 2020–21 because influenza hospitalization rates were exceptionally low. Among those nine winters, the highest four-week share was <strong>47.64% in 2025–26</strong>.</li>\n<li>In each of the four recent winters, national human metapneumovirus (HMPV) test positivity was higher eight weeks after the influenza hospitalization peak than during the peak week. The differences ranged from <strong>2.29 to 4.15 percentage points</strong>.</li>\n<li><strong>None of the 48 exploratory tests</strong> of associations between temperature and hospitalization rates reached statistical significance after adjustment for multiple comparisons. This result does not rule out a weather effect.</li>\n</ul>\n<h3>Data Sources</h3>\n<ul>\n<li>CDC Respiratory Virus Hospitalization Surveillance Network (RESP-NET), including FluSurv-NET, COVID-NET, and RSV-NET</li>\n<li>CDC FluView Interactive (FluSurv-NET historical hospitalization rates)</li>\n<li>CDC National Respiratory and Enteric Virus Surveillance System (NREVSS)</li>\n<li>NOAA National Centers for Environmental Information (NCEI), including daily weather observations and 1991–2020 climate normals</li>\n</ul>\n<h3>Research Availability</h3>\n<p><a href=\"https://humanbodycalculator.com/research/winter-virus-trends/\" rel=\"nofollow noopener\"><strong>Technical report, methods, interactive charts, Python source code, and data tables</strong></a></p>\n<p><a href=\"https://humanbodycalculator.com/blogs/winter-virus-peaks/\" rel=\"nofollow noopener\"><strong>Public research summary</strong></a></p>\n<h3>Author and Disclosures</h3>\n<p><strong>Arman</strong>, Human Body Calculator</p>\n<p>This independent, self-funded report <strong>has not undergone external peer review</strong>. The findings describe participating surveillance areas and may not represent the entire United States. Overlap refers to shared calendar weeks and does not measure infections with multiple viruses in the same person. The findings do not predict future peaks or establish causal relationships.</p>\n<p>CDC, NCHS, FDA, and NOAA did not sponsor or endorse this research.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "bib",
+      "name": "references.bib",
+      "url": "https://zenodo.org/records/25327296/files/references.bib"
+    },
+    {
+      "name": "LICENSE",
+      "url": "https://zenodo.org/records/25327296/files/LICENSE"
+    },
+    {
+      "format": "md",
+      "name": "protocol.md",
+      "url": "https://zenodo.org/records/25327296/files/protocol.md"
+    },
+    {
+      "format": "cff",
+      "name": "CITATION.cff",
+      "url": "https://zenodo.org/records/25327296/files/CITATION.cff"
+    },
+    {
+      "format": "pdf",
+      "name": "supplementary-material.pdf",
+      "url": "https://zenodo.org/records/25327296/files/supplementary-material.pdf"
+    },
+    {
+      "format": "pdf",
+      "name": "research-paper.pdf",
+      "url": "https://zenodo.org/records/25327296/files/research-paper.pdf"
+    },
+    {
+      "format": "zip",
+      "name": "research-data.zip",
+      "url": "https://zenodo.org/records/25327296/files/research-data.zip"
+    },
+    {
+      "format": "json",
+      "name": "source_manifest.json",
+      "url": "https://zenodo.org/records/25327296/files/source_manifest.json"
+    },
+    {
+      "format": "zip",
+      "name": "scientific-figures.zip",
+      "url": "https://zenodo.org/records/25327296/files/scientific-figures.zip"
+    },
+    {
+      "format": "xlsx",
+      "name": "research_tables.xlsx",
+      "url": "https://zenodo.org/records/25327296/files/research_tables.xlsx"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "resp-net-flusurv-net-covid-net-rsv-net-nrevss-epidemiology-seasonal-concentration-winter-hospitaliza"
+    }
+  ],
+  "title": "When Do Winter Virus Hospitalizations Overlap? Timing and Concentration of Influenza, COVID-19 and RSV in U.S. Surveillance Areas (Observations Ending December 5, 2026)",
+  "url": "https://zenodo.org/records/25327296",
+  "version": "1.0.0-draft"
+}

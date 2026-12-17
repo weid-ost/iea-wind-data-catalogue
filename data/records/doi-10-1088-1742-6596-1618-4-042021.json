@@ -1,0 +1,135 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Namura\",\"given\":\"Nobuo\",\"name\":\"Namura, Nobuo\"},{\"family\":\"Shinozaki\",\"given\":\"Yosuke\",\"name\":\"Shinozaki, Yosuke\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 40 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-40\",\"system\":\"ieawind\",\"task\":\"task-40\",\"url\":\"https://iea-wind.org/task40/t40-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:45Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/1618/4/042021\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1002/we.2676\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1002/we.2676\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics: Conference Series"
+    },
+    {
+      "key": "doi",
+      "value": "10.1088/1742-6596/1618/4/042021"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1088/1742-6596/1618/4/042021"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-40\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 40 publications page."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:05:45Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/1618/4/042021\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-09-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1088/1742-6596/1618/4/042021"
+    },
+    {
+      "key": "source_key",
+      "value": "2023-10-07T17:31:10Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1088/1742-6596/1618/4/042021"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1088/1742-6596/1618/4/042021\",\"https://iea-wind.org/task40/t40-publications/\",\"https://iopscience.iop.org/article/10.1088/1742-6596/1618/4/042021\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-40"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-1088-1742-6596-1618-4-042021",
+  "notes": "Abstract<p>Downwind turbines can adopt light and flexible blades because of limited risk of tower-strike. We investigate superiority of a downwind configuration in large-scale wind turbines with high extreme wind speed through comparison of optimized 10 MW downwind and upwind turbines. Blades and towers of these turbines are optimized to minimize their levelized cost of energy (LCoE) with steady state aero-structural analyses considering tower shadow and potential flow effects on power production and fatigue damage. Comparison shows that the optimized downwind turbines have an advantage in LCoE due to their lighter and more flexible blades than the upwind turbines with conventional prebend of 6 [m]. This advantage is derived from smaller thrust force, lighter rotor-nacelle-assembly, and a small distance between a tower axis and center of gravity of the rotor-nacelle-assembly. The upwind turbine requires 11 [m] prebend to obtain the comparable LCoE to the downwind turbine.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Design Optimization of 10MW Downwind Turbines with Flexible Blades and Comparison with Upwind Turbines",
+  "url": "https://doi.org/10.1088/1742-6596/1618/4/042021"
+}

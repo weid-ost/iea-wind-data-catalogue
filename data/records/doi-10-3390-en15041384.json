@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2629 HS Delft, The Netherlands\",\"family\":\"Schmidt\",\"given\":\"Helena\",\"name\":\"Schmidt, Helena\",\"orcid\":\"0000-0002-2458-9329\"},{\"affiliation\":\"Faculty of Technology, Policy and Management, Delft University of Technology, 2628 BX Delft, The Netherlands\",\"family\":\"de Vries\",\"given\":\"Gerdien\",\"name\":\"de Vries, Gerdien\",\"orcid\":\"0000-0002-9486-7347\"},{\"affiliation\":\"Faculty of Applied Social Sciences and Law, Amsterdam University of Applied Sciences, 1091 GH Amsterdam, The Netherlands\",\"family\":\"Renes\",\"given\":\"Reint Jan\",\"name\":\"Renes, Reint Jan\",\"orcid\":\"0000-0003-2448-9480\"},{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2629 HS Delft, The Netherlands\",\"family\":\"Schmehl\",\"given\":\"Roland\",\"name\":\"Schmehl, Roland\",\"orcid\":\"0000-0002-4112-841X\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:34Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/en15041384\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.enpol.2021.112437\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2021.112437\"},{\"basis\":\"cites\",\"label\":\"Cites 10.3390/en16041750\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/en16041750\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.erss.2024.103447\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.erss.2024.103447\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.3390/en16042075\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/en16042075\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.3390/en16073264\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/en16073264\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energies"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T13:30:34Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,31 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"mdpi\",\"label\":\"MDPI\",\"url\":\"https://www.mdpi.com/1996-1073/15/4/1384\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-02-14"
+    },
+    {
+      "key": "publisher",
+      "value": "MDPI AG"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.20944/preprints202111.0120.v1\",\"identifier_type\":\"DOI\",\"relation\":\"HasPreprint\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +98,15 @@
     },
     {
       "key": "source_key",
-      "value": "ed00081fd3bc2c6d~m5"
+      "value": "2025-10-10T22:19:21Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +114,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.3390/en15041384\",\"https://iea-wind.org/task48/t48-publications/\"]"
+      "value": "[\"https://doi.org/10.3390/en15041384\",\"https://iea-wind.org/task48/t48-publications/\",\"https://www.mdpi.com/1996-1073/15/4/1384\"]"
     },
     {
       "key": "withdrawn",
@@ -86,14 +126,14 @@
       "name": "task-48"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-3390-en15041384",
-  "notes": "",
+  "notes": "<p>Airborne wind energy (AWE) systems use tethered flying devices to harvest higher-altitude winds to produce electricity. For the success of the technology, it is crucial to understand how people perceive and respond to it. If concerns about the technology are not taken seriously, it could delay or prevent implementation, resulting in increased costs for project developers and a lower contribution to renewable energy targets. This literature review assessed the current state of knowledge on the social acceptance of AWE. A systematic literature search led to the identification of 40 relevant publications that were reviewed. The literature expected that the safety, visibility, acoustic emissions, ecological impacts, and the siting of AWE systems impact to which extent the technology will be accepted. The reviewed literature viewed the social acceptance of AWE optimistically but lacked scientific evidence to back up its claims. It seemed to overlook the fact that the impact of AWE’s characteristics (e.g., visibility) on people’s responses will also depend on a range of situational and psychological factors (e.g., the planning process, the community’s trust in project developers). Therefore, empirical social science research is needed to increase the field’s understanding of the acceptance of AWE and thereby facilitate development and deployment.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.3390/en15041384",
+  "title": "The Social Acceptance of Airborne Wind Energy: A Literature Review",
   "url": "https://doi.org/10.3390/en15041384"
 }

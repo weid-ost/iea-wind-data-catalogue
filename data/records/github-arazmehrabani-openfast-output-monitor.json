@@ -1,0 +1,143 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as MIT License, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:22:30Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:22:30Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|arazmehrabani/OpenFAST-Output-Monitor"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:22:30Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "MIT"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/arazmehrabani/OpenFAST-Output-Monitor\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2025-02-01"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "arazmehrabani/OpenFAST-Output-Monitor"
+    },
+    {
+      "key": "source_key",
+      "value": ":0fff84a7e60492b1890612052340fcd4d3aa578a:f07a7f1034c8326e~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/arazmehrabani/OpenFAST-Output-Monitor"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/arazmehrabani/OpenFAST-Output-Monitor\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "mit",
+  "name": "github-arazmehrabani-openfast-output-monitor",
+  "notes": "Real-time monitoring and visualization tool for OpenFAST simulations.  Dynamically plots wind turbine parameters (wind speed, pitch angles, loads, etc.) from .out files, either during live simulations or for post-processing analysis. Eliminates manual Excel charting and handles thousands of data points automatically.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/arazmehrabani/OpenFAST-Output-Monitor"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "automation"
+    },
+    {
+      "name": "excel"
+    },
+    {
+      "name": "load-cases"
+    },
+    {
+      "name": "openfast"
+    },
+    {
+      "name": "openfast-toolbox"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "arazmehrabani/OpenFAST-Output-Monitor",
+  "url": "https://github.com/arazmehrabani/OpenFAST-Output-Monitor"
+}

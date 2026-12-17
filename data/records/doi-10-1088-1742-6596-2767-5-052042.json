@@ -10,15 +10,15 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"DNV Services UK Limited (United Kingdom)\",\"name\":\"Collier, W.\"},{\"affiliation\":\"DNV Services UK Limited (United Kingdom)\",\"name\":\"Ors, D.\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Barlas, T.\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Zahle, F.\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Bortolotti, P.\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"Technical Univ. of Berlin (Germany)\",\"name\":\"Marten, D.\"},{\"affiliation\":\"DNV Services UK Limited (United Kingdom)\",\"name\":\"Jensen, C. S. L.\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Branlard, E.\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Zalkind, D.\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Lønbæk, K.\"}]"
+      "value": "[{\"family\":\"Collier\",\"given\":\"W\",\"name\":\"Collier, W\"},{\"family\":\"Ors\",\"given\":\"D\",\"name\":\"Ors, D\"},{\"family\":\"Barlas\",\"given\":\"T\",\"name\":\"Barlas, T\"},{\"family\":\"Zahle\",\"given\":\"F\",\"name\":\"Zahle, F\"},{\"family\":\"Bortolotti\",\"given\":\"P\",\"name\":\"Bortolotti, P\"},{\"family\":\"Marten\",\"given\":\"D\",\"name\":\"Marten, D\"},{\"family\":\"Jensen\",\"given\":\"C S L\",\"name\":\"Jensen, C S L\"},{\"family\":\"Branlard\",\"given\":\"E\",\"name\":\"Branlard, E\"},{\"family\":\"Zalkind\",\"given\":\"D\",\"name\":\"Zalkind, D\"},{\"family\":\"Lønbæk\",\"given\":\"K\",\"name\":\"Lønbæk, K\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “as part of … Agency (IEA) Wind Task 55”\",\"provenance\":\"pattern\",\"task\":\"task-55\",\"url\":\"https://www.osti.gov/biblio/2395895\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:15Z\",\"label\":\"Its OSTI full text mentions “IEA Wind Task”, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2395895\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:43Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2395895\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “as part of … Agency (IEA) Wind Task 55”\",\"provenance\":\"pattern\",\"task\":\"task-55\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2767/5/052042\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:51Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2767/5/052042\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:15Z\",\"label\":\"Its OSTI full text mentions “IEA Wind Task”, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2395895\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:43Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2395895\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5194/wes-8-211-2023\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-8-211-2023\"}]"
     },
     {
       "key": "container",
-      "value": "Journal of Physics. Conference Series"
+      "value": "Journal of Physics: Conference Series"
     },
     {
       "key": "doi",
@@ -50,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:39:43Z"
+      "value": "2026-12-17T12:05:51Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -58,15 +66,15 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"osti\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"osti\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/2395895\"}]"
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/2767/5/052042\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/2395895\"}]"
     },
     {
       "key": "published_date",
-      "value": "2024-06-10"
+      "value": "2024-06-01"
     },
     {
       "key": "publisher",
@@ -90,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "2395895"
+      "value": "10.1088/1742-6596/2767/5/052042"
     },
     {
       "key": "source_key",
-      "value": "2026-08-21T14:59:04Z~m2"
+      "value": "2024-06-10T15:27:01Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/2395895"
+      "value": "https://doi.org/10.1088/1742-6596/2767/5/052042"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/2395895\",\"https://www.osti.gov/pages/biblio/2395895\"]"
+      "value": "[\"https://doi.org/10.1088/1742-6596/2767/5/052042\",\"https://www.osti.gov/biblio/2395895\",\"https://www.osti.gov/pages/biblio/2395895\",\"https://iopscience.iop.org/article/10.1088/1742-6596/2767/5/052042\"]"
     },
     {
       "key": "withdrawn",
@@ -122,9 +130,9 @@
       "name": "task-55"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-1088-1742-6596-2767-5-052042",
-  "notes": "Reference wind turbine designs and the associated aeroelastic models are widely used in both research and industry. Reference models representing future concepts are of particular interest. Current state of the art aeroelastic tools are relied upon to design the next generation of large wind turbines. However, modelling assumptions may be invalidated by upcoming very large turbines, and different aeroelastic tools may give inconsistent results. A 22MW turbine model has been defined as part of International Energy Agency (IEA) Wind Task 55 on Reference Wind Turbines and Farms to represent future turbines to be deployed in the 2030s. In this study, an aeroelastic model of this turbine has been created in four tools; Bladed, HAWC2, OpenFAST, and QBlade. Code comparisons are presented for steady state operation, linear stability analysis, and time domain power production simulations in steady and turbulent wind. Generally, the codes show a good agreement, but with some differences present in the linear stability analysis, periodic azimuthal variation, and time domain simulations. The models are a good basis for further study with the IEA 22MW turbine, and further code comparison exercises.",
+  "notes": "Abstract <p>Reference wind turbine designs and the associated aeroelastic models are widely used in both research and industry. Reference models representing future concepts are of particular interest. Current state of the art aeroelastic tools are relied upon to design the next generation of large wind turbines. However, modelling assumptions may be invalidated by upcoming very large turbines, and different aeroelastic tools may give inconsistent results. A 22MW turbine model has been defined as part of International Energy Agency (IEA) Wind Task 55 on Reference Wind Turbines and Farms to represent future turbines to be deployed in the 2030s. In this study, an aeroelastic model of this turbine has been created in four tools; Bladed, HAWC2, OpenFAST, and QBlade. Code comparisons are presented for steady state operation, linear stability analysis, and time domain power production simulations in steady and turbulent wind. Generally, the codes show a good agreement, but with some differences present in the linear stability analysis, periodic azimuthal variation, and time domain simulations. The models are a good basis for further study with the IEA 22MW turbine, and further code comparison exercises.</p>",
   "owner_org": "nrel",
   "private": false,
   "resources": [
@@ -167,5 +175,5 @@
     }
   ],
   "title": "Aeroelastic code comparison using the IEA 22MW reference turbine",
-  "url": "https://www.osti.gov/biblio/2395895"
+  "url": "https://doi.org/10.1088/1742-6596/2767/5/052042"
 }

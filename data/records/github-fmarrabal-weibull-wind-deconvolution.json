@@ -1,0 +1,164 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub finds a licence file it cannot identify, so the catalogue cannot tell whether it is open, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:21:12Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:21:12Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|fmarrabal/weibull-wind-deconvolution"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:21:12Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "NOASSERTION"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/fmarrabal/weibull-wind-deconvolution\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-08-21"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "fmarrabal/weibull-wind-deconvolution"
+    },
+    {
+      "key": "source_key",
+      "value": "v1.1.0:642ed94806843c5ba5f73144e8e39e168ea899a2:1aace4fc2a82067d~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/fmarrabal/weibull-wind-deconvolution"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/fmarrabal/weibull-wind-deconvolution\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-fmarrabal-weibull-wind-deconvolution",
+  "notes": "Sparse non-negative Weibull deconvolution of offshore wind-speed distributions — FISTA and trust-region (TRAIn) solvers, in MATLAB and Python.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/fmarrabal/weibull-wind-deconvolution"
+    },
+    {
+      "format": "release",
+      "name": "Release v1.1.0",
+      "url": "https://github.com/fmarrabal/weibull-wind-deconvolution/releases/tag/v1.1.0"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "deconvolution"
+    },
+    {
+      "name": "fista"
+    },
+    {
+      "name": "inverse-problems"
+    },
+    {
+      "name": "matlab"
+    },
+    {
+      "name": "merra-2"
+    },
+    {
+      "name": "offshore-wind"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "sparse-optimization"
+    },
+    {
+      "name": "trust-region"
+    },
+    {
+      "name": "weibull-distribution"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-resource-assessment"
+    }
+  ],
+  "title": "fmarrabal/weibull-wind-deconvolution",
+  "url": "https://github.com/fmarrabal/weibull-wind-deconvolution",
+  "version": "v1.1.0"
+}

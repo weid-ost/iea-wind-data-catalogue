@@ -2,7 +2,7 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “wes-11-2427-2026.pdf”."
     },
     {
       "key": "access_status",
@@ -10,15 +10,15 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Ramboll, Kassel (Germany)\",\"name\":\"Karch, Michael\"},{\"affiliation\":\"Ramboll, Kassel (Germany)\",\"name\":\"Borisade, Friedemann\"},{\"affiliation\":\"Ramboll, Kassel (Germany)\",\"name\":\"Wendt, Fabian\"},{\"affiliation\":\"Akselos S.A., Lausanne (Switzerland)\",\"name\":\"Pinguet, Romain\"},{\"affiliation\":\"Akselos S.A., Lausanne (Switzerland)\",\"name\":\"Do, Thang\"},{\"affiliation\":\"Bureau Veritas Marine & Offshore, Paris (France)\",\"name\":\"de Lauzon, Jérôme\"},{\"affiliation\":\"Bureau Veritas Marine & Offshore, Paris (France)\",\"name\":\"Tessier, Lucas\"},{\"affiliation\":\"Centro Nacional de Energías Renovables, Sarriguren (Spain)\",\"name\":\"Cerrada-Garcés, Jon\"},{\"affiliation\":\"Centro Nacional de Energías Renovables, Sarriguren (Spain)\",\"name\":\"Olcoz-Alonso, Alvaro\",\"orcid\":\"0000-0002-8016-7171\"},{\"affiliation\":\"Centro Nacional de Energías Renovables, Sarriguren (Spain)\",\"name\":\"Artal, Jesús\"},{\"affiliation\":\"Centre Internacional de Mètodes Numèrics en Enginyeria, Barcelona (Spain)\",\"name\":\"Servan-Camas, Borja\"},{\"affiliation\":\"Universidad Politécnica de Madrid (Spain)\",\"name\":\"García-Espinosa, Julio\"},{\"affiliation\":\"DNV, Shainghai (China)\",\"name\":\"Sun, Cai Wei\"},{\"affiliation\":\"Japan Marine United Corporation, Yokohama (Japan)\",\"name\":\"Yoshimoto, Haruki\"},{\"affiliation\":\"Japan Marine United Corporation, Yokohama (Japan)\",\"name\":\"Nagumo, Takaya\"},{\"affiliation\":\"NIHON SHIPYARD CO., LTD., Yokohama (Japan)\",\"name\":\"Tsuneto, Go\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"name\":\"Bergua, Roger\",\"orcid\":\"0000-0003-4703-4729\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"name\":\"Wang, Lu\",\"orcid\":\"0000-0001-6739-8998\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"name\":\"Jonkman, Jason\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"National Laboratory of the Rockies (NLR), Golden, CO (United States)\",\"name\":\"Robertson, Amy\",\"orcid\":\"0000-0001-7448-4632\"},{\"affiliation\":\"PRINCIPIA, La Ciotat (France)\",\"name\":\"Clement, Constance\"},{\"affiliation\":\"PRINCIPIA, La Ciotat (France)\",\"name\":\"Potier, Guillaume\"}]"
+      "value": "[{\"affiliation\":\"Ramboll (Kassel, Germany)\",\"family\":\"Karch\",\"given\":\"Michael\",\"name\":\"Karch, Michael\"},{\"family\":\"Borisade\",\"given\":\"Friedemann\",\"name\":\"Borisade, Friedemann\"},{\"family\":\"Wendt\",\"given\":\"Fabian\",\"name\":\"Wendt, Fabian\"},{\"family\":\"Pinguet\",\"given\":\"Romain\",\"name\":\"Pinguet, Romain\"},{\"family\":\"Do\",\"given\":\"Thang\",\"name\":\"Do, Thang\"},{\"family\":\"de Lauzon\",\"given\":\"Jérôme\",\"name\":\"de Lauzon, Jérôme\"},{\"family\":\"Tessier\",\"given\":\"Lucas\",\"name\":\"Tessier, Lucas\"},{\"family\":\"Cerrada-Garcés\",\"given\":\"Jon\",\"name\":\"Cerrada-Garcés, Jon\"},{\"family\":\"Olcoz-Alonso\",\"given\":\"Alvaro\",\"name\":\"Olcoz-Alonso, Alvaro\",\"orcid\":\"0000-0002-8016-7171\"},{\"family\":\"Artal\",\"given\":\"Jesús\",\"name\":\"Artal, Jesús\"},{\"family\":\"Servan-Camas\",\"given\":\"Borja\",\"name\":\"Servan-Camas, Borja\"},{\"family\":\"García-Espinosa\",\"given\":\"Julio\",\"name\":\"García-Espinosa, Julio\"},{\"family\":\"Sun\",\"given\":\"Cai Wei\",\"name\":\"Sun, Cai Wei\"},{\"family\":\"Yoshimoto\",\"given\":\"Haruki\",\"name\":\"Yoshimoto, Haruki\"},{\"family\":\"Nagumo\",\"given\":\"Takaya\",\"name\":\"Nagumo, Takaya\"},{\"family\":\"Tsuneto\",\"given\":\"Go\",\"name\":\"Tsuneto, Go\"},{\"family\":\"Bergua\",\"given\":\"Roger\",\"name\":\"Bergua, Roger\"},{\"family\":\"Wang\",\"given\":\"Lu\",\"name\":\"Wang, Lu\",\"orcid\":\"0000-0001-6739-8998\"},{\"family\":\"Jonkman\",\"given\":\"Jason\",\"name\":\"Jonkman, Jason\",\"orcid\":\"0000-0003-2990-7362\"},{\"family\":\"Robertson\",\"given\":\"Amy\",\"name\":\"Robertson, Amy\",\"orcid\":\"0000-0001-7448-4632\"},{\"family\":\"Clement\",\"given\":\"Constance\",\"name\":\"Clement, Constance\"},{\"family\":\"Potier\",\"given\":\"Guillaume\",\"name\":\"Potier, Guillaume\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-10-05T11:31:02Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17011005\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:09:35Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:53Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-11-2427-2026\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-10-05T11:31:02Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17011005\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/1603478\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/1603478\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/1660012\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/1660012\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.21220819\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.21220819\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.21222817\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.21222817\"}]"
     },
     {
       "key": "container",
-      "value": "Wind Energy Science (Online)"
+      "value": "Wind Energy Science"
     },
     {
       "key": "doi",
@@ -37,16 +37,28 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-56\"]"
+    },
+    {
       "key": "inclusion_basis",
-      "value": "none"
+      "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its OSTI full text mentions IEA Wind, which no longer counts. No IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "In the Task 56 Zenodo community."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-07T15:24:55Z"
+      "value": "2026-12-17T13:30:53Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -54,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"zenodo\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/17011005\"}]"
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/11/2427/2026/\"},{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/22958205\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/17011005\"}]"
     },
     {
       "key": "published_date",
@@ -66,11 +78,11 @@
     },
     {
       "key": "publisher",
-      "value": "Copernicus Publications"
+      "value": "Copernicus GmbH"
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"17011005\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NLR/JA-5000-100233\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/17011005\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+      "value": "[{\"identifier\":\"17011005\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NLR/JA-5000-100233\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/17011005\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"},{\"identifier\":\"10.5194/wes-2026-78\",\"identifier_type\":\"DOI\",\"relation\":\"HasPreprint\"},{\"identifier\":\"10.5194/wes-2026-78-rc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2026-78-ac1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2026-78-rc2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2026-78-ac2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5281/zenodo.21220820\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"},{\"identifier\":\"10.5281/zenodo.21222818\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "report_number",
@@ -86,43 +98,48 @@
     },
     {
       "key": "source_id",
-      "value": "17011005"
+      "value": "10.5194/wes-11-2427-2026"
     },
     {
       "key": "source_key",
-      "value": "2026-12-04T13:43:30Z~m2"
+      "value": "2026-09-12T12:37:40Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/17011005"
+      "value": "https://doi.org/10.5194/wes-11-2427-2026"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/17011005\",\"https://www.osti.gov/pages/biblio/17011005\"]"
+      "value": "[\"https://doi.org/10.5194/wes-11-2427-2026\",\"https://www.osti.gov/biblio/17011005\",\"https://www.osti.gov/pages/biblio/17011005\",\"https://zenodo.org/records/22958205\",\"https://wes.copernicus.org/articles/11/2427/2026/\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [],
-  "license_id": "notspecified",
+  "groups": [
+    {
+      "name": "task-56"
+    }
+  ],
+  "license_id": "cc-by",
   "name": "doi-10-5194-wes-11-2427-2026",
-  "notes": "Global-to-local load transfer remains a critical – yet largely unstandardized – step in the structural assessment of floating structures. This paper presents the results of package WP2.2 from the OC7 project Phase II, which establishes a cross-industry benchmark for the workflows connecting global performance analysis (based on integrated loads analysis, ILA) and the local structural assessment (based on finite-element analysis, FEA). The study evaluates a spectrum of industry practices, including sequential approaches with the FEA following the ILA, fully integrated time-domain approaches with hydro-structural coupling, and simplified ILA-only approaches. Using the VolturnUS-S reference semi-submersible, the models were first harmonized through mass and inertia, static, and modal verifications. Structural responses were then compared across three primary scenarios: topside-only excitation, irregular waves, and combined wind and wave loading. The results establish a structured comparison framework, highlighting how specific modelling choices and load transfer techniques directly influence confidence in design processes. The findings offer practical guidance to reduce uncertainty in “global-to-local” design workflows.",
-  "owner_org": "cener",
+  "notes": "<p>Global-to-local load transfer remains a critical – yet largely unstandardized – step in the structural assessment of floating structures. This paper presents the results of package WP2.2 from the OC7 project Phase II, which establishes a cross-industry benchmark for the workflows connecting global performance analysis (based on integrated loads analysis, ILA) and the local structural assessment (based on finite-element analysis, FEA). The study evaluates a spectrum of industry practices, including sequential approaches with the FEA following the ILA, fully integrated time-domain approaches with hydro-structural coupling, and simplified ILA-only approaches. Using the VolturnUS-S reference semi-submersible, the models were first harmonized through mass and inertia, static, and modal verifications. Structural responses were then compared across three primary scenarios: topside-only excitation, irregular waves, and combined wind and wave loading. The results establish a structured comparison framework, highlighting how specific modelling choices and load transfer techniques directly influence confidence in design processes. The findings offer practical guidance to reduce uncertainty in “global-to-local” design workflows.</p>",
+  "owner_org": "unattributed",
   "private": false,
   "resources": [
     {
-      "name": "Full text at OSTI",
-      "url": "https://www.osti.gov/servlets/purl/17011005"
+      "format": "pdf",
+      "name": "wes-11-2427-2026.pdf",
+      "url": "https://zenodo.org/records/22958205/files/wes-11-2427-2026.pdf"
     }
   ],
   "state": "active",
@@ -132,6 +149,9 @@
     },
     {
       "name": "floating-structures"
+    },
+    {
+      "name": "floating-wind"
     },
     {
       "name": "global-to-local-load-mapping"
@@ -144,5 +164,6 @@
     }
   ],
   "title": "OC7 project Phase II: comparison of global-to-local load transfer approaches in floating structures",
-  "url": "https://www.osti.gov/biblio/17011005"
+  "url": "https://doi.org/10.5194/wes-11-2427-2026",
+  "version": "1.0"
 }

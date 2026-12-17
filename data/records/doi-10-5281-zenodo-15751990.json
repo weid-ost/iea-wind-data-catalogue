@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"name\":\"Bigger, Renato\"},{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"affiliation\":\"Tipspeed\",\"name\":\"Davoust, Samuel\"},{\"affiliation\":\"KUDO Software\",\"name\":\"Jonsson, Christian\"}]"
+      "value": "[{\"affiliation\":\"Ostschweizer Fachhochschule OST\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"affiliation\":\"Ostschweizer Fachhochschule OST\",\"family\":\"Bigger\",\"given\":\"Renato\",\"name\":\"Bigger, Renato\"},{\"affiliation\":\"Ostschweizer Fachhochschule OST\",\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Marykovskiy, Yuriy\",\"orcid\":\"0000-0002-6570-6966\"},{\"affiliation\":\"Tipspeed\",\"family\":\"Davoust\",\"given\":\"Samuel\",\"name\":\"Davoust, Samuel\"},{\"affiliation\":\"KUDO Software\",\"family\":\"Jonsson\",\"given\":\"Christian\",\"name\":\"Jonsson, Christian\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:23Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15751990\"}]"
     },
     {
       "key": "container",
@@ -54,7 +54,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:19:11Z"
+      "value": "2026-12-17T13:29:23Z"
     },
     {
       "key": "license_mapped",
@@ -70,11 +70,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/15751991\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.15751990\"}]"
     },
     {
       "key": "published_date",
@@ -83,6 +83,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.15751991\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -94,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "15751991"
+      "value": "10.5281/zenodo.15751990"
     },
     {
       "key": "source_key",
-      "value": "6@10.5281/zenodo.15751991~m5"
+      "value": "2025-06-27T06:05:25Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/15751991"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.15751990"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/15751991\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.15751990\",\"https://zenodo.org/records/15751991\"]"
     },
     {
       "key": "withdrawn",
@@ -128,7 +132,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-15751990",
-  "notes": "<p>1 Introduction<br />Open innovation describes the opening of innovation processes in order to involve external stakeholders such<br />as customers, experts and partner organisations in the development of new products, services or technologies.<br />Digital platforms play a decisive role here by overcoming geographical and organisational boundaries, and enabling<br />the exchange of knowledge in global networks. Digital open innovation platforms use digital technologies to<br />promote collaborative processes. They make it easier for companies and projects to develop innovative ideas,<br />collect data and implement solutions. The effectiveness of such platforms has been proven by various studies.<br />For example, one study showed that 64-77% of companies that use open innovation approaches profit from a<br />combination of internal and external stimuli to successfully implement their innovative projects. Companies<br />that combine external and internal sources of knowledge increase the success rate of new products by up to 19%<br />compared to purely internal approaches. Another example of the efficiency of digital open innovation platforms is<br />Kaggle, a platform that organises data science competitions. Studies show that a high level of engagement can be<br />achieved through competition formats and targeted incentives. Crowd-funding platforms such as Kickstarter<br />are similarly successful, with projects that interact with their target group at an early stage achieving up to 65%<br />higher success rates. This illustrates the importance of interaction and transparency in the innovation process.<br />Despite these successes, digital platforms face specific challenges. The protection of intellectual property, longterm<br />user loyalty and the continuous further development of technological standards are decisive factors. Statistics<br />show that up to 50% of newly founded platforms fail within the first five years, often due to a lack of user loyalty<br />or ineffective monetisation strategies. In the wind energy industry, it is well known that a lack of data and<br />knowledge sharing is an issue. The lack of data maturity in the sector results in inefficiencies in handling<br />and creating insights from the large volume of data produced throughout the lifecycle of a wind energy project.<br />For example, operational data formats are not consistent across different software solutions used to monitor and<br />operate wind farms, and key metadata are often lacking. The goal of the work presented here is to assess the overall<br />feasibility of a digital open innovation platform for the wind energy sector, based on a concrete case study.</p>",
+  "notes": "1 IntroductionOpen innovation describes the opening of innovation processes in order to involve external stakeholders suchas customers, experts and partner organisations in the development of new products, services or technologies.Digital platforms play a decisive role here by overcoming geographical and organisational boundaries, and enablingthe exchange of knowledge in global networks. Digital open innovation platforms use digital technologies topromote collaborative processes. They make it easier for companies and projects to develop innovative ideas,collect data and implement solutions. The effectiveness of such platforms has been proven by various studies.For example, one study showed that 64-77% of companies that use open innovation approaches profit from acombination of internal and external stimuli to successfully implement their innovative projects. Companiesthat combine external and internal sources of knowledge increase the success rate of new products by up to 19%compared to purely internal approaches. Another example of the efficiency of digital open innovation platforms isKaggle, a platform that organises data science competitions. Studies show that a high level of engagement can beachieved through competition formats and targeted incentives. Crowd-funding platforms such as Kickstarterare similarly successful, with projects that interact with their target group at an early stage achieving up to 65%higher success rates. This illustrates the importance of interaction and transparency in the innovation process.Despite these successes, digital platforms face specific challenges. The protection of intellectual property, longtermuser loyalty and the continuous further development of technological standards are decisive factors. Statisticsshow that up to 50% of newly founded platforms fail within the first five years, often due to a lack of user loyaltyor ineffective monetisation strategies. In the wind energy industry, it is well known that a lack of data andknowledge sharing is an issue. The lack of data maturity in the sector results in inefficiencies in handlingand creating insights from the large volume of data produced throughout the lifecycle of a wind energy project.For example, operational data formats are not consistent across different software solutions used to monitor andoperate wind farms, and key metadata are often lacking. The goal of the work presented here is to assess the overallfeasibility of a digital open innovation platform for the wind energy sector, based on a concrete case study.",
   "owner_org": "ost",
   "private": false,
   "resources": [
@@ -156,5 +160,5 @@
     }
   ],
   "title": "Assessing the feasibility of a digital open innovation platform for the wind energy sector",
-  "url": "https://zenodo.org/records/15751991"
+  "url": "https://zenodo.org/doi/10.5281/zenodo.15751990"
 }

@@ -10,11 +10,15 @@
     },
     {
       "key": "authors",
-      "value": "[{\"name\":\"Holttinen, Hannele\"},{\"name\":\"O'Malley, Mark\"},{\"name\":\"Smith, J. C.\"},{\"name\":\"Milligan, Michael\"},{\"name\":\"Flynn, Damian\"}]"
+      "value": "[{\"family\":\"Holttinen\",\"given\":\"Hannele\",\"name\":\"Holttinen, Hannele\"},{\"family\":\"O'Malley\",\"given\":\"Mark\",\"name\":\"O'Malley, Mark\"},{\"family\":\"Milligan\",\"given\":\"Michael\",\"name\":\"Milligan, Michael\"},{\"family\":\"Smith\",\"given\":\"J. C.\",\"name\":\"Smith, J. C.\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:10Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1669373\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:06:11Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1109/pesgm.2014.6939402\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:10Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1669373\"}]"
+    },
+    {
+      "key": "container",
+      "value": "2014 IEEE PES General Meeting | Conference & Exposition"
     },
     {
       "key": "doi",
@@ -42,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:05:10Z"
+      "value": "2026-12-17T12:06:11Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,19 +54,19 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1669373\"}]"
+      "value": "[{\"host\":\"ieee\",\"label\":\"IEEE\",\"url\":\"http://ieeexplore.ieee.org/document/6939402/\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1669373\"}]"
     },
     {
       "key": "published_date",
-      "value": "2014-07-27"
+      "value": "2014-07"
     },
     {
       "key": "publisher",
-      "value": "Piscataway, NJ: Institute of Electrical and Electronics Engineers (IEEE)"
+      "value": "IEEE"
     },
     {
       "key": "related_identifiers",
@@ -82,27 +86,27 @@
     },
     {
       "key": "source_id",
-      "value": "1669373"
+      "value": "10.1109/pesgm.2014.6939402"
     },
     {
       "key": "source_key",
-      "value": "2020-10-03T00:22:29Z~m2"
+      "value": "2017-03-24T03:25:22Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1669373"
+      "value": "https://doi.org/10.1109/pesgm.2014.6939402"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1669373\"]"
+      "value": "[\"https://doi.org/10.1109/pesgm.2014.6939402\",\"https://www.osti.gov/biblio/1669373\",\"http://ieeexplore.ieee.org/document/6939402/\"]"
     },
     {
       "key": "withdrawn",
@@ -134,6 +138,6 @@
       "name": "wind-energy"
     }
   ],
-  "title": "Recommended Practices for Wind Integration Studies",
-  "url": "https://www.osti.gov/biblio/1669373"
+  "title": "Recommended Practices for wind integration studies",
+  "url": "https://doi.org/10.1109/pesgm.2014.6939402"
 }

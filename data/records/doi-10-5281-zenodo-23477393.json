@@ -2,7 +2,7 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “Presentation.pdf”."
     },
     {
       "key": "access_status",
@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-10-26T10:08:59Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23477393\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-10-26T10:08:59Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23477393\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:12:13Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/23477394\"}]"
     },
     {
       "key": "doi",
@@ -46,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-10-26T10:08:59Z"
+      "value": "2026-12-17T12:12:13Z"
     },
     {
       "key": "license_mapped",
@@ -62,7 +62,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -78,7 +78,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.21728616\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"},{\"identifier\":\"10.5281/zenodo.23477394\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.21728616\",\"identifier_type\":\"DOI\",\"relation\":\"isPartOf\"},{\"identifier\":\"10.5281/zenodo.21728616\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"},{\"identifier\":\"10.5281/zenodo.23477394\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -94,7 +94,7 @@
     },
     {
       "key": "source_key",
-      "value": "2026-10-19T15:51:33Z~m2"
+      "value": "2026-10-19T15:51:33Z~m3"
     },
     {
       "key": "source_system",
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
@@ -110,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23477393\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23477393\",\"https://zenodo.org/records/23477394\"]"
     },
     {
       "key": "withdrawn",
@@ -123,7 +123,13 @@
   "notes": "This presentation summarizes the contribution of Team Photon-Confetti to the Ultra Marathon of the LAC Summer Games 2026 (IEA Wind Task 52). Based on 12 h of real nacelle lidar measurements, we developed a multi-distance lidar data processing (MD-LDP) that uses all 10 range gates and all 4 beams instead of a single gate.\n\nThe key ideas are:\n\n\n\nblade-ghost-free cross sections that always represent all beams\n\nprocessing in rotor time, where every measurement is stored with its arrival time at the rotor\n\na transport speed estimated from the measured volume rather than from a time average\n\none buffer with two outputs: an unfiltered signal for preview quality and a preview-shifted, adaptively filtered signal for feedforward control\n\n\nCompared to the baseline, the smallest detectable eddy size improves from 1.738 D to 1.155 D. With the simple feedforward controller of the example, the tower damage equivalent load drops from 94.96 % to 84.49 % of the feedback-only case, with all constraints fulfilled. The presentation also discusses lessons learned on the evaluation metric, the importance of punctuality for control, and tilted turbulent structures.\n\nThis shows the contribution to the task one of the SummerGames2026 challenge. The Team will also work on a control algorithm utilizing the processed lidar data\n\nAI use: Code, analyses and draft figures were created with the assistance of Claude Opus 5.5 (Claude Code, Anthropic); see the declaration on the last slide. The authors remain fully responsible for the code, the results and this presentation.",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "Presentation.pdf",
+      "url": "https://zenodo.org/records/23477394/files/Presentation.pdf"
+    }
+  ],
   "state": "active",
   "tags": [],
   "title": "How to Achieve a Wind Preview Quality with a Smallest Detectable Eddy Size Below 1.2 D - Team Photon-Confetti, LAC Summer Games 2026",

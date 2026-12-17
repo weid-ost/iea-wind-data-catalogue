@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Bianchini\",\"given\":\"Alessandro\",\"name\":\"Bianchini, Alessandro\",\"orcid\":\"0000-0002-8042-5863\"},{\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\",\"orcid\":\"0000-0001-8052-0441\"},{\"family\":\"Baring-Gould\",\"given\":\"Ian\",\"name\":\"Baring-Gould, Ian\"},{\"family\":\"Croce\",\"given\":\"Alessandro\",\"name\":\"Croce, Alessandro\",\"orcid\":\"0000-0002-7640-5253\"},{\"family\":\"Cruz\",\"given\":\"José Ignacio\",\"name\":\"Cruz, José Ignacio\"},{\"family\":\"Damiani\",\"given\":\"Rick\",\"name\":\"Damiani, Rick\"},{\"family\":\"Erfort\",\"given\":\"Gareth\",\"name\":\"Erfort, Gareth\"},{\"family\":\"Simao Ferreira\",\"given\":\"Carlos\",\"name\":\"Simao Ferreira, Carlos\",\"orcid\":\"0000-0003-0192-3651\"},{\"family\":\"Infield\",\"given\":\"David\",\"name\":\"Infield, David\"},{\"family\":\"Nayeri\",\"given\":\"Christian Navid\",\"name\":\"Nayeri, Christian Navid\"},{\"family\":\"Pechlivanoglou\",\"given\":\"George\",\"name\":\"Pechlivanoglou, George\"},{\"family\":\"Runacres\",\"given\":\"Mark\",\"name\":\"Runacres, Mark\"},{\"family\":\"Schepers\",\"given\":\"Gerard\",\"name\":\"Schepers, Gerard\"},{\"family\":\"Summerville\",\"given\":\"Brent\",\"name\":\"Summerville, Brent\"},{\"family\":\"Wood\",\"given\":\"David\",\"name\":\"Wood, David\"},{\"family\":\"Orrell\",\"given\":\"Alice\",\"name\":\"Orrell, Alice\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:59Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-7-2003-2022\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1002/we.2676\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1002/we.2676\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.esd.2022.08.011\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.esd.2022.08.011\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.4813067\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4813067\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1002/we.70033\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1002/we.70033\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.cles.2025.100186\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.cles.2025.100186\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy Science"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T13:30:59Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,31 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/7/2003/2022/\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-10-12"
+    },
+    {
+      "key": "publisher",
+      "value": "Copernicus GmbH"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5194/wes-2022-34\",\"identifier_type\":\"DOI\",\"relation\":\"HasPreprint\"},{\"identifier\":\"10.5194/wes-2022-34-rc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-34-ac1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-34-rc2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-34-ac2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-34-cc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-34-ac3\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +98,15 @@
     },
     {
       "key": "source_key",
-      "value": "60ec74f8e1473c7a~m5"
+      "value": "2026-09-15T06:44:48Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +114,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.5194/wes-7-2003-2022\",\"https://iea-wind.org/task41/t41-publications/\"]"
+      "value": "[\"https://doi.org/10.5194/wes-7-2003-2022\",\"https://iea-wind.org/task41/t41-publications/\",\"https://wes.copernicus.org/articles/7/2003/2022/\"]"
     },
     {
       "key": "withdrawn",
@@ -86,14 +126,14 @@
       "name": "task-41"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-5194-wes-7-2003-2022",
-  "notes": "",
+  "notes": "<p>While modern wind turbines have become by far the largest rotating machines on Earth with further upscaling planned for the future, a renewed interest in small wind turbines (SWTs) is fostering energy transition and smart grid development. Small machines have traditionally not received the same level of aerodynamic refinement as their larger counterparts, resulting in lower efficiency, lower capacity factors, and therefore a higher cost of energy. In an effort to reduce this gap, research programs are developing worldwide. With this background, the scope of the present study is 2-fold. In the first part of this paper, an overview of the current status of the technology is presented in terms of technical maturity, diffusion, and cost. The second part of the study proposes five grand challenges that are thought to be key to fostering the development of small wind turbine technology in the near future, i.e. (1) improving energy conversion of modern SWTs through better design and control, especially in the case of turbulent wind; (2) better predicting long-term turbine performance with limited resource measurements and proving reliability; (3) improving the economic viability of small wind energy; (4) facilitating the contribution of SWTs to the energy demand and electrical system integration; (5) fostering engagement, social acceptance, and deployment for global distributed wind markets. To tackle these challenges, a series of unknowns and gaps are first identified and discussed. Based on them, improvement areas are suggested, for which 10 key enabling actions are finally proposed.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.5194/wes-7-2003-2022",
+  "title": "Current status and grand challenges for small wind turbine technology",
   "url": "https://doi.org/10.5194/wes-7-2003-2022"
 }

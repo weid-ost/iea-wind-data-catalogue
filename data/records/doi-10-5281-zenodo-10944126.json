@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Zahle, Frederik\",\"orcid\":\"0000-0002-3890-7519\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Barlas, Thanasis\",\"orcid\":\"0000-0003-4415-926X\"},{\"affiliation\":\"Technical University of Denmark\",\"name\":\"Lønbæk, Kenneth\",\"orcid\":\"0000-0003-0185-1248\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Zalkind, Daniel\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Lu Wang\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Labuschagne, Casper\",\"orcid\":\"0000-0002-1962-6260\"},{\"affiliation\":\"National Laboratory of the Rockies\",\"name\":\"Sethuraman, Latha\",\"orcid\":\"0000-0001-6270-0430\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"name\":\"Garrett Barter\"},{\"affiliation\":\"Technische Universität Berlin\",\"name\":\"Marten, David\"}]"
+      "value": "[{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Zahle\",\"given\":\"Frederik\",\"name\":\"Zahle, Frederik\",\"orcid\":\"0000-0002-3890-7519\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Barlas\",\"given\":\"Thanasis\",\"name\":\"Barlas, Thanasis\",\"orcid\":\"0000-0003-4415-926X\"},{\"affiliation\":\"Technical University of Denmark\",\"family\":\"Lønbæk\",\"given\":\"Kenneth\",\"name\":\"Lønbæk, Kenneth\",\"orcid\":\"0000-0003-0185-1248\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Bortolotti\",\"given\":\"Pietro\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Zalkind\",\"given\":\"Daniel\",\"name\":\"Zalkind, Daniel\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Lu Wang\",\"name\":\"Lu Wang\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Labuschagne\",\"given\":\"Casper\",\"name\":\"Labuschagne, Casper\",\"orcid\":\"0000-0002-1962-6260\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Sethuraman\",\"given\":\"Latha\",\"name\":\"Sethuraman, Latha\",\"orcid\":\"0000-0001-6270-0430\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Garrett Barter\",\"name\":\"Garrett Barter\"},{\"affiliation\":\"Technische Universität Berlin\",\"family\":\"Marten\",\"given\":\"David\",\"name\":\"Marten, David\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://zenodo.org/records/10944127\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository IEAWindSystems/IEA-22-280-RWT\",\"provenance\":\"api\",\"url\":\"https://github.com/IEAWindSystems/IEA-22-280-RWT\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10944126\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:19Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10944126\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository IEAWindSystems/IEA-22-280-RWT\",\"provenance\":\"api\",\"url\":\"https://github.com/IEAWindSystems/IEA-22-280-RWT\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-08T14:04:52Z"
+      "value": "2026-12-17T13:29:19Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/10944127\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.10944126\"}]"
     },
     {
       "key": "published_date",
@@ -82,7 +82,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.10944126\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://github.com/IEAWindTask37/IEA-22-280-RWT/tree/v1.0.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.10944126\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"https://github.com/IEAWindTask37/IEA-22-280-RWT/tree/v1.0.1\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"},{\"identifier\":\"https://github.com/IEAWindTask37/IEA-22-280-RWT/tree/v1.0.1\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.10944127\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -94,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "10944127"
+      "value": "10.5281/zenodo.10944126"
     },
     {
       "key": "source_key",
-      "value": "6@10.5281/zenodo.10944127~m2"
+      "value": "2024-04-08T14:53:19Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/10944127"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.10944126"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/10944127\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.10944126\",\"https://zenodo.org/records/10944127\"]"
     },
     {
       "key": "withdrawn",
@@ -128,7 +128,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-10944126",
-  "notes": "v1.0.1\n<p>This release corresponds to the version used in the technical report available at https://doi.org/10.11581/DTU.00000317. The release contains minor fixes to the HAWC2 and OpenFAST model definitions and includes additional outputs for these two codes. Additionally, the release contains a complete turbine model for the aeroelastic code QBlade.</p>",
+  "notes": "v1.0.1\n\nThis release corresponds to the version used in the technical report available at https://doi.org/10.11581/DTU.00000317. The release contains minor fixes to the HAWC2 and OpenFAST model definitions and includes additional outputs for these two codes. Additionally, the release contains a complete turbine model for the aeroelastic code QBlade.",
   "owner_org": "dtu",
   "private": false,
   "resources": [
@@ -141,6 +141,6 @@
   "state": "active",
   "tags": [],
   "title": "IEAWindTask37/IEA-22-280-RWT: v1.0.1",
-  "url": "https://zenodo.org/records/10944127",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.10944126",
   "version": "v1.0.1"
 }

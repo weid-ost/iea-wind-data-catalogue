@@ -1,0 +1,163 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “mpb-detectability-v1.0.0.zip”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25299262\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"University of East Anglia\",\"name\":\"Rimmer, James\",\"orcid\":\"0000-0002-4225-8881\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25299261"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25299261"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-56\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 56 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25299262\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-16"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "25299262"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.5281/zenodo.25299262~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25299262"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25299262\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-56"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25299261",
+  "notes": "<p>R scripts accompanying the manuscript “Environmental heterogeneity constrains detection of multiple stressor effects on intertidal microphytobenthos” by James E. V. Rimmer, Andrew J. Blight, Sophie C. Smout, and David M. Paterson.</p>\n<p>The analyses examine how environmental variability, independent replication, covariate adjustment, and spatial blocking influence the detection of main and interaction effects in multiple stressor field experiments. Environmental models fitted to observations from Essex and Morecambe Bay mudflats are used to simulate factorial experiments, with pre-treatment observations from the Eden Estuary providing an empirical comparison. Additional scripts calculate minimum detectable effects across combinations of background variability and replication.</p>\n<p>The archive contains the R scripts, an RStudio project file, and a README describing the required datasets, software dependencies, and order of execution. Original observations are not redistributed. Links to the relevant CBESS datasets and the previously archived Eden experimental data are provided in the README.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "zip",
+      "name": "mpb-detectability-v1.0.0.zip",
+      "url": "https://zenodo.org/records/25299262/files/mpb-detectability-v1.0.0.zip"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "experimental-design"
+    },
+    {
+      "name": "intertidal-ecology"
+    },
+    {
+      "name": "microphytobenthos"
+    },
+    {
+      "name": "minimum-detectable-effect"
+    },
+    {
+      "name": "multiple-stressors"
+    },
+    {
+      "name": "simulation"
+    },
+    {
+      "name": "statistical-power"
+    }
+  ],
+  "title": "Analysis code for Environmental heterogeneity constrains detection of multiple stressor effects on intertidal microphytobenthos",
+  "url": "https://zenodo.org/records/25299262"
+}

@@ -1,0 +1,177 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “Tesis_2.1_Zenodo.pdf”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25328196\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Rojas Sánchez, Jorge Enrique\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25328195"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25328195"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-56\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 56 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25328196\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-17"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"https://github.com/jorgerojas89/hidroeconomia-deforestacion/tree/tesis-2.0\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementedBy\"},{\"identifier\":\"https://repository.urosario.edu.co/bitstreams/16f45fd3-c4e6-470c-acac-4c41f81ac0c7/download\",\"identifier_type\":\"URL\",\"relation\":\"isDerivedFrom\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "working-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "25328196"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.5281/zenodo.25328196~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25328196"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25328196\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-56"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25328195",
+  "notes": "<p><strong>Resumen</strong></p>\n<p>Versión revisada de la tesis de Maestría en Economía presentada en 2019 en la Universidad del Rosario. Documento de trabajo sin revisión por pares. Sus resultados sustituyen los de 2019.</p>\n<p>El objetivo de esta investigación es establecer si la deforestación de las cuencas hidrográficas afecta la generación de energía de las centrales a filo de agua en Colombia y si esta relación difiere en las centrales con embalse. Con las cuencas certificadas por el Instituto Geográfico Agustín Codazzi se construyó un panel de 26 unidades de generación entre 2001 y 2024, de las cuales 12 son a filo de agua y 14 cuentan con regulación por embalse.</p>\n<p>Al estimar un modelo con efectos fijos por unidad y año, se encuentra que, por cada punto porcentual de la cobertura arbórea de 2000 que se pierde, el factor de capacidad de las centrales a filo de agua disminuye en promedio 1,07 puntos porcentuales. Esta asociación es significativa con errores agrupados por sistema hídrico (p = 0,032), pero pierde significancia al aplicar el wild cluster bootstrap (p = 0,294). La diferencia entre los dos tipos de central tampoco es estadísticamente significativa.</p>\n<p>Al utilizar la pérdida anual de cobertura, la medida más cercana a la empleada en 2019, las estimaciones son imprecisas. Por lo tanto, los resultados no permiten confirmar la conclusión de ese estudio ni descartar que la deforestación afecte la generación. De igual forma, la evidencia es insuficiente para asignar un valor económico a la energía que dejaría de producirse por hectárea deforestada.</p>\n<p><strong>Abstract</strong></p>\n<p>Revised version of a Master's thesis in Economics submitted in 2019 to Universidad del Rosario. Working paper, not peer reviewed. Its results supersede those of 2019.</p>\n<p>This study examines whether deforestation in Colombian catchments affects electricity generation at run-of-river hydropower plants and whether this relationship differs for plants regulated by reservoirs. Using catchment boundaries certified by Colombia's national mapping agency (IGAC), I constructed a panel of 26 generating units covering 2001–2024, including 12 run-of-river units and 14 regulated by reservoirs.</p>\n<p>In a model with unit and year fixed effects, each additional percentage point of cumulative tree cover loss relative to tree cover in 2000 is associated with a 1.07 percentage point decrease in the capacity factor of run-of-river plants. The association is statistically significant with standard errors clustered by hydrological system (p = 0.032), but not with a wild cluster bootstrap (p = 0.294). The difference between the two types of plants is also statistically insignificant.</p>\n<p>Estimates based on annual tree cover loss, the measure closest to that used in the 2019 study, are imprecise. The results neither confirm the earlier finding nor rule out an effect of deforestation on generation. The evidence is insufficient to assign a monetary value to electricity forgone per hectare of forest lost.</p>\n<p>JEL: C23, Q23, Q25, Q42.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "Tesis_2.1_Zenodo.pdf",
+      "url": "https://zenodo.org/records/25328196/files/Tesis_2.1_Zenodo.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "centrales-a-filo-de-agua"
+    },
+    {
+      "name": "colombia"
+    },
+    {
+      "name": "datos-de-panel"
+    },
+    {
+      "name": "deforestacion"
+    },
+    {
+      "name": "deforestation"
+    },
+    {
+      "name": "generacion-hidroelectrica"
+    },
+    {
+      "name": "hydropower"
+    },
+    {
+      "name": "panel-data"
+    },
+    {
+      "name": "run-of-river-plants"
+    },
+    {
+      "name": "servicios-ecosistemicos"
+    }
+  ],
+  "title": "Deforestación y generación hidroeléctrica en Colombia: una reevaluación con cuencas oficiales, 2001–2024",
+  "url": "https://zenodo.org/records/25328196",
+  "version": "2.1"
+}
