@@ -40,10 +40,12 @@ cd iea-wind-data-catalogue
 make sync
 ```
 
-`make sync` runs `uv sync --frozen --dev`. **`--frozen` is deliberate**: a stale
-`uv.lock` fails loudly instead of being silently rewritten. If it fails, the
-lockfile and `pyproject.toml` genuinely disagree and that is a change someone
-must make on purpose — do not "fix" it by dropping `--frozen`.
+`make sync` runs `uv sync --locked --dev`. **`--locked` is deliberate**: a
+`uv.lock` that no longer matches `pyproject.toml` fails loudly, instead of
+being silently rewritten (plain `uv sync`) or installed as it stands
+(`--frozen`, which never checks it). If it fails, the lockfile and
+`pyproject.toml` genuinely disagree, and that is a change someone must make on
+purpose with `uv lock` — do not "fix" it by dropping `--locked`.
 
 This creates `.venv/` with CPython 3.12.8 and exactly five packages' worth of
 direct dependencies: `httpx`, `trafilatura`, `pydantic`, `pyyaml`, plus `pytest`
@@ -109,7 +111,7 @@ make            # the help target — lists every command with its description
 
 | Command | Does |
 |---|---|
-| `make sync` | install the pinned environment (`uv sync --frozen --dev`) |
+| `make sync` | install the pinned environment (`uv sync --locked --dev`) |
 | `make harvest` | run the four harvest stages over every enabled source (`MAX_RECORDS=N` overrides the cap per source) and materialise |
 | `make materialize` | replay `data/events/` into `data/records/` |
 | `make validate` | the CKAN-compat gate alone |

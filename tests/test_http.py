@@ -518,7 +518,7 @@ class TestKeepingAUrl:
 class TestTheFetchStateFile:
     """``data/state/fetch-state.json``, and the event log it was saved beside."""
 
-    STATES = {"datacite": {"urls": {LISTING: {"etag": ETAG, "memo": 1}}, "code": "c0de"}}
+    STATES = {"datacite": {"urls": {LISTING: {"etag": ETAG, "memo": 1}}, "mapping_version": 3}}
 
     def test_a_missing_file_is_an_empty_state(self, tmp_path) -> None:  # noqa: ANN001
         assert load_fetch_states(tmp_path / "fetch-state.json", beside="log") == {}
@@ -532,7 +532,7 @@ class TestTheFetchStateFile:
         path = save_fetch_states(self.STATES, tmp_path / "state" / "fetch-state.json", beside="log")
         text = path.read_text(encoding="utf-8")
         assert text.endswith("}\n")
-        assert text.index('"code"') < text.index('"urls"')
+        assert text.index('"mapping_version"') < text.index('"urls"')
         assert load_fetch_states(path, beside="log") == self.STATES
 
     def test_it_holds_only_beside_the_event_log_it_was_saved_with(self, tmp_path) -> None:  # noqa: ANN001

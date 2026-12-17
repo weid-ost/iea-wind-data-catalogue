@@ -19,13 +19,11 @@
 #
 # All endpoints, communities, orgs and task URLs below were verified live on
 # 2026-08-31. Anything unverified is marked `unverified: true`.
-
-version: 1
-
-defaults:
-  user_agent: "iea-wind-data-catalogue/0.1 (+https://github.com/weid-ost/iea-wind-data-catalogue; tom@octue.com)"
-  respect_robots: true
-  min_request_interval_seconds: 0.2
+#
+# Top-level keys are `pipeline`, `hosts` and `sources`, and nothing else:
+# tests/test_repository_rules.py fails on a key no code reads. The User-Agent
+# is `harvest.USER_AGENT`; robots.txt is always obeyed (`harvest.http`); a
+# host's request spacing is its `hosts:` entry.
 
 # The harvest's stages and their limits (ADR-0044). Each stage is one workflow
 # step (.github/workflows/catalogue.yml): `deadline_minutes` is when the stage

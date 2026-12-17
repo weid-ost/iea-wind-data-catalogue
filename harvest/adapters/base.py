@@ -66,7 +66,6 @@ to the rules here; each adapter's own tests hold its listing to this.
 from __future__ import annotations
 
 import dataclasses
-import functools
 import hashlib
 import importlib
 import json
@@ -456,121 +455,30 @@ def is_unchanged(
     return not routes or routes <= recorded_routes(identity_key, source_system, events_dir)
 
 
-#: The harvester's own package, ``harvest/``: the code that reads the pages.
-HARVEST_PACKAGE = Path(__file__).resolve().parent.parent
+def mapping_version(adapter: Adapter) -> int | None:
+    """The ``MAPPING_VERSION`` the adapter's module declares (ADR-0041); ``None`` if it declares none."""
+    import sys
 
-
-def _module_file(package: Path, dotted: str) -> list[Path]:
-    """The files ``import <dotted>`` runs inside ``package``: each package's ``__init__.py`` and the module."""
-    parts = dotted.split(".")
-    if parts[0] != package.name:
-        return []
-    files: list[Path] = []
-    here = package
-    for part in parts[1:]:
-        if (here / "__init__.py").exists():
-            files.append(here / "__init__.py")
-        if (here / part).is_dir():
-            here = here / part
-        elif (here / f"{part}.py").exists():
-            return [*files, here / f"{part}.py"]
-        else:
-            return files  # a name the package defines, not a module
-    return [*files, here / "__init__.py"] if (here / "__init__.py").exists() else files
-
-
-#: Modules a harvest never runs, though an import inside a function names
-#: them: ``events.replay`` shapes a record by way of the materialiser, which
-#: reads the claims, the inclusion rule and the rest of the derivation. What
-#: they derive is re-derived at every materialise, so a change to them needs
-#: no page read again (ADR-0040). The inclusion rule, and the claims it reads,
-#: is that derivation too, though the vocabulary gate names its bases.
-MATERIALISE_SIDE = frozenset({"materialize.py", "inclusion.py"})
-
-
-def imported_modules(package: Path, entry: Path) -> set[Path]:
-    """``entry`` and every module of ``package`` it imports, transitively.
-
-    Read statically with :mod:`ast`, an import inside a function included, so
-    the set is what the module could run, whichever path a run takes. The
-    materialiser (:data:`MATERIALISE_SIDE`) is not followed.
-    """
-    import ast
-
-    package = package.resolve()
-    skip = {package / name for name in MATERIALISE_SIDE}
-    seen: set[Path] = set()
-    todo = [entry.resolve()]
-    while todo:
-        path = todo.pop()
-        if path in seen or path in skip or not path.exists():
-            continue
-        seen.add(path)
-        try:
-            tree = ast.parse(path.read_text(encoding="utf-8"))
-        except SyntaxError:
-            continue
-        if path.is_relative_to(package):
-            own = [package.name, *path.relative_to(package).with_suffix("").parts]
-            if own[-1] == "__init__":
-                own.pop()
-            here = own if path.name == "__init__.py" else own[:-1]
-        else:
-            here = []
-        for node in ast.walk(tree):
-            names: list[str] = []
-            if isinstance(node, ast.Import):
-                names = [alias.name for alias in node.names]
-            elif isinstance(node, ast.ImportFrom):
-                base = ".".join(here[: len(here) - node.level + 1]) if node.level else ""
-                module = ".".join(part for part in (base, node.module or "") if part)
-                # `from harvest import config` imports a module when there is one.
-                names = [module, *(f"{module}.{alias.name}" for alias in node.names)]
-            for name in names:
-                todo.extend(_module_file(package, name))
-    return seen
-
-
-@functools.lru_cache(maxsize=None)
-def code_fingerprint(package: Path = HARVEST_PACKAGE, entry: Path | None = None) -> str:
-    """A hash of the harvester's code, names and bytes.
-
-    With ``entry``, only that module and the modules of ``package`` it imports,
-    transitively: the code that shapes what one adapter's fetch state and
-    memos hold. Without it, every ``.py`` file in the package.
-    """
-    package = package.resolve()
-    files = sorted(imported_modules(package, entry)) if entry is not None else sorted(package.rglob("*.py"))
-    digest = hashlib.sha256()
-    for path in files:
-        name = path.relative_to(package).as_posix() if path.is_relative_to(package) else path.name
-        digest.update(name.encode("utf-8") + b"\0")
-        digest.update(path.read_bytes() + b"\0")
-    return digest.hexdigest()[:16]
+    version = getattr(sys.modules.get(type(adapter).__module__), "MAPPING_VERSION", None)
+    return int(version) if version is not None else None
 
 
 def fetch_state_scope(adapter: Adapter) -> dict[str, Any]:
-    """What a source's fetch state was kept by: the adapter's code and the source's configuration.
+    """What a source's fetch state was kept by: its ``MAPPING_VERSION`` and its configuration.
 
     A 304 says the page is what it was, not that the code reading it is. A page
     that answers 304 yields nothing, so a change to what ``harvest()`` yields
-    for a page (a route, a DOI's spelling) or to what ``map()`` makes of it (a
-    ``MAPPING_VERSION`` bump, ADR-0041) would reach only the pages that
-    happened to move. So a change to the adapter's module or to any harvest
-    module it imports, transitively, or to the source's ``sources.yaml``
-    entry, discards the source's fetch state, and the next run reads every
-    page in full. Nobody has to remember to. A change elsewhere in
-    ``harvest/`` (the claims, the materialiser) keeps it: GitHub's cold read
-    costs more requests than the Actions token leaves.
+    for a page (a route, a DOI's spelling) or to what ``map()`` makes of it
+    would reach only the pages that happened to move. Such a change is the one
+    ADR-0041 already requires a ``MAPPING_VERSION`` bump for, and the bump is
+    what discards the source's fetch state, as it changes every source key:
+    the next run reads every page in full. So does a change to the source's
+    ``sources.yaml`` entry. Any other change to the code (a comment, a
+    docstring, a refactor that changes no output) keeps it: a full read costs
+    GitHub more requests than the Actions token allows in an hour.
     """
-    import inspect
-
-    try:
-        entry: Path | None = Path(inspect.getfile(type(adapter)))
-    except (TypeError, OSError):
-        entry = None
     return {
-        "code": code_fingerprint(HARVEST_PACKAGE, entry),
+        "mapping_version": mapping_version(adapter),
         "config": payload_hash(dataclasses.asdict(adapter.config)),
     }
 

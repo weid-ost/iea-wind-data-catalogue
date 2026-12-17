@@ -200,10 +200,10 @@ read and why it stopped. The next run starts with what this one did not reach
   of them counted against the hour, which took 344 s from a laptop. Once
   `data/state/fetch-state.json` holds GitHub's validators it is about 840,
   812 of them `304`s, which counted 22 and took 267 s (#67,
-  `sources.yaml`). A change to the adapter's module, or to any
-  `harvest/` module it imports, discards its fetch state, so the first run
-  after one is the expensive kind; a change to the claims, the materialiser
-  or another adapter does not. GitHub's turn of the fetch deadline is
+  `sources.yaml`). Bumping the adapter's `MAPPING_VERSION`, or editing its
+  `sources.yaml` entry, discards its fetch state, so the first run after one
+  is the expensive kind; any other code change (a comment, a docstring, a
+  refactor) does not (ADR-0041 as amended, #86). GitHub's turn of the fetch deadline is
   weighted (`pipeline.fetch_weights -> github`); a slower connection runs
   out of it first, and a `deadline_passed` notice comes with the other.
 - `max_records` stops it too: a read that finds more than `max_records`

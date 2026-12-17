@@ -23,7 +23,7 @@
 #             returns None and the page queues to data/state/pending-extraction.json.
 #             Only validate-ckan-compat fails the run.
 #   ADR-0034  Pinned everything: ubuntu-24.04 (never a floating runner label),
-#             actions pinned to commit SHAs, uv pinned, `uv sync --frozen`,
+#             actions pinned to commit SHAs, uv pinned, `uv sync --locked`,
 #             Node pinned exactly, `npm ci`.
 #   ADR-0044  The harvest is four stages, one step each, each stopping itself
 #             at its deadline (sources.yaml -> pipeline) inside its step's
@@ -133,8 +133,9 @@ jobs:
         run: uv python install
 
       - name: Install the pinned environment
-        # --frozen: a stale uv.lock fails loudly instead of being rewritten.
-        run: uv sync --frozen --dev
+        # --locked: a uv.lock that no longer matches pyproject.toml fails
+        # loudly, instead of being rewritten or installed unchecked.
+        run: uv sync --locked --dev
 
       - name: Check the inputs
         id: inputs

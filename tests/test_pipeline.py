@@ -616,7 +616,7 @@ def test_the_record_stage_keeps_a_source_s_fetch_state_only_if_it_finished(repo:
 
     work = WorkDir(repo / ".harvest")
     for source in ("datacite", "zenodo", "github"):
-        work.put_fetch_state(source, {"code": "c", "config": "c",
+        work.put_fetch_state(source, {"mapping_version": 1, "config": "c",
                                       "urls": {f"https://{source}.example/": {"etag": '"e"'}}})
     work.write_report("infer", {"sources": {
         "datacite": {"deferred": [], "errors": []},

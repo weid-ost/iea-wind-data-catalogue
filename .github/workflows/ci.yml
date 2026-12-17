@@ -65,8 +65,9 @@ jobs:
         run: uv python install
 
       - name: Install the pinned environment
-        # --frozen: a stale lockfile must fail loudly, not be silently rewritten.
-        run: uv sync --frozen --dev
+        # --locked: a lockfile that no longer matches pyproject.toml must fail
+        # loudly, not be silently rewritten or installed unchecked.
+        run: uv sync --locked --dev
 
       - name: Gate 1 — tests
         run: uv run pytest

@@ -2,8 +2,9 @@
 #
 # Everything Python goes through `uv run` so it uses the pinned interpreter in
 # .python-version and the pinned lockfile — never whatever `python` happens to
-# be on PATH (ADR-0034). CI uses `uv sync --frozen`; `make sync` here uses
-# --frozen too, so a stale lockfile fails loudly instead of being rewritten.
+# be on PATH (ADR-0034). CI uses `uv sync --locked`; `make sync` here uses
+# --locked too, so a lockfile that no longer matches pyproject.toml fails
+# loudly instead of being rewritten or installed as it stands.
 
 .DEFAULT_GOAL := help
 .PHONY: help sync harvest materialize validate annotations dedupe linkcheck test extract \
@@ -21,8 +22,8 @@ help:  ## show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
 
-sync:  ## install the pinned Python environment (uv sync --frozen)
-	$(UV) sync --frozen --dev
+sync:  ## install the pinned Python environment (uv sync --locked)
+	$(UV) sync --locked --dev
 
 harvest:  ## run the four harvest stages over every enabled source (MAX_RECORDS=N overrides the cap per source) and materialize
 	$(UV) run python -m harvest run $(if $(MAX_RECORDS),--max-records $(MAX_RECORDS))

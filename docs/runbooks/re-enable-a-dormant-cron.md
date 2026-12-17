@@ -84,7 +84,7 @@ to verify after any change to it:
 - **`schedule:` weekly** *and* **`workflow_dispatch:`**.
 - **`runs-on: ubuntu-24.04`** — never `ubuntu-latest`
   ([[adr-0034-toolchain-pinning-and-no-auto-updates]]).
-- `uv sync --frozen --dev`, then the four stages as four steps — Fetch
+- `uv sync --locked --dev`, then the four stages as four steps — Fetch
   (`harvest fetch`), Describe, Infer and Record — each with its own
   `timeout-minutes`, and `--max-records N` passed to `fetch` and `infer` when
   the `max_records` dispatch input is set. Describe, Infer and Record run

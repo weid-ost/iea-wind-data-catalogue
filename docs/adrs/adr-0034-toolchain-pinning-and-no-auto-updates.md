@@ -45,9 +45,12 @@ Python:
 - `pyproject.toml` pins every direct dependency to an exact version
   (`httpx==0.28.1`, `trafilatura==2.2.0`, `pydantic==2.13.5`, `pyyaml==6.0.3`,
   dev `pytest==9.1.1`).
-- `uv.lock` is **committed**. Installation is `uv sync --frozen --dev`, in CI
-  and locally — `make sync` uses `--frozen` too, so a stale lockfile fails
-  loudly instead of being silently rewritten.
+- `uv.lock` is **committed**. Installation is `uv sync --locked --dev`, in CI
+  and locally — `make sync` uses `--locked` too, so a lockfile that no longer
+  matches `pyproject.toml` fails loudly instead of being silently rewritten.
+  (Amended 2026-12-17, #86: this said `--frozen`, which installs the lock
+  without checking it against `pyproject.toml` at all; `--locked` is the flag
+  that does what this bullet always meant.)
 - Direct runtime dependencies are capped at four
   ([[adr-0033-harvester-language-python]]).
 
@@ -85,7 +88,7 @@ Policy:
   not generalise to a project with a runtime.
 - The residual real risk is **supply-chain compromise of a build-time
   dependency**, because the build runs with a write-capable token. Mitigations:
-  minimal dependencies, `npm ci` and `uv sync --frozen` from committed
+  minimal dependencies, `npm ci` and `uv sync --locked` from committed
   lockfiles, and scoped workflow permissions — `contents: write` only where the
   harvest commits, `pages: write` and `id-token: write` only on deploy.
 - Upgrades, when they eventually happen, are larger and riskier than a stream of
@@ -94,7 +97,7 @@ Policy:
   dependency accepted, and it is pinned like everything else. It is justified
   because it is a **gate**, not advice ([[adr-0039-design-system]]).
 
-**Checkable.** `uv sync --frozen --dev` must succeed on a clean clone;
+**Checkable.** `uv sync --locked --dev` must succeed on a clean clone;
 `uv run pytest` must be green; `.github/workflows/*` must contain no
 `ubuntu-latest` and no `lts/*`.
 

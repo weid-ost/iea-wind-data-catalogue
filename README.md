@@ -15,7 +15,7 @@ Requires [`uv`](https://docs.astral.sh/uv/) — it fetches the pinned CPython, s
 you do not need Python 3.12 installed.
 
 ```sh
-make sync        # install the pinned environment (uv sync --frozen --dev)
+make sync        # install the pinned environment (uv sync --locked --dev)
 make test        # run the test suite
 make harvest     # harvest every enabled source (MAX_CHANGES=N to override the cap on writes) → events → records → validate → report
 make materialize # replay data/annotations/ + data/events/ into data/records/ (derived; delete it freely)

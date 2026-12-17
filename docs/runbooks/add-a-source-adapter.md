@@ -432,8 +432,12 @@ your source key includes something that churns — go back to §1.3.
       semantics and a `precedence:`
 - [ ] `MAPPING_VERSION` at the top of the module, folded into the source key
       with `harvest.adapters.base.stamp`, and **bumped whenever the adapter
-      starts recording something new** — otherwise the change never reaches the
-      records already harvested ([[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]])
+      starts recording something new, or yields something different for a
+      page it has already read** — otherwise the change never reaches the
+      records already harvested, and pages that answer 304 keep yielding the
+      old result ([[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]]).
+      Nothing else discards the source's fetch state: a comment or a refactor
+      costs no full read
 - [ ] every observation carries `discovered_via`, and any route that is not an
       IEA Wind attribution is listed in `generic_routes`
       ([[adr-0043-what-belongs-in-the-catalogue]])

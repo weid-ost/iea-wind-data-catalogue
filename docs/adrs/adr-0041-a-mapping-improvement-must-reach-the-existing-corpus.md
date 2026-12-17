@@ -13,6 +13,20 @@ tags: [harvest, adapters, change-detection, backfill]
 
 ## Status
 
+> **Amended 2026-12-17 (#86): the bump is also what discards a source's fetch
+> state, and it covers `harvest()` as well as `map()`.** A source's
+> conditional-GET validators (#29) were discarded whenever the bytes of the
+> adapter's module, or of any harvest module it imports, changed, so a comment
+> or docstring edit cost a full read of every source; GitHub's is more requests
+> than an hour's Actions token allows. They are now kept by the source's
+> `MAPPING_VERSION` and its `sources.yaml` entry only
+> (`harvest.adapters.base.fetch_state_scope`). So bump it whenever a change
+> should reach what the source has already read: `map()` preserving something
+> new, as before, and now also `harvest()` yielding something different for a
+> page it has read (a route, a DOI's spelling), including such a change made
+> in a module the adapter imports. A change that alters no output needs no
+> bump and costs no read.
+>
 > **Amended 2026-12-16 (#80, [[adr-0044-the-harvest-is-a-staged-pipeline]]):
 > the describe step is a stage, and the cap is `max_records`.** Describing is
 > the pipeline's second stage, with its own deadline: a DOI the catalogue holds
@@ -201,7 +215,8 @@ Each adapter may declare a `MAPPING_VERSION`, folded into the source key:
 "<revision>@<version DOI>~m2"
 ```
 
-Bump it when `map()` starts preserving something it did not preserve before, and
+Bump it when `map()` starts preserving something it did not preserve before (or,
+since #86, when `harvest()` yields something different for a page it has read), and
 the next run re-scrapes every record of that source **exactly once**, then
 resumes ordinary change detection. Zenodo is at `2`: preserve
 `metadata.resource_type` as `extra.zenodo_resource_type`.

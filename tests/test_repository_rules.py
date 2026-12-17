@@ -62,7 +62,7 @@ class TestDependencies:
         assert locked & LLM_SDKS == set()
 
     def test_the_lockfile_is_the_one_pyproject_describes(self) -> None:
-        """``uv sync --frozen`` installs the lock without checking it, so check it here."""
+        """What ``uv sync --locked`` checks, held here too, so a stale lock fails the suite and not only the install."""
         metadata = harvest_lock_entry()["metadata"]
         locked = {f'{d["name"]}{d["specifier"]}' for d in metadata["requires-dist"]}
         assert locked == set(PYPROJECT["project"]["dependencies"])
@@ -75,12 +75,14 @@ class TestDependencies:
         assert re.fullmatch(r"3\.12\.\d+", pinned), pinned
         assert PYPROJECT["project"]["requires-python"] == "==3.12.*"
 
-    def test_every_environment_install_is_frozen(self) -> None:
-        installs = [line for text in (MAKEFILE, WORKFLOW_PATH.read_text(encoding="utf-8"))
+    def test_every_environment_install_checks_the_lockfile(self) -> None:
+        """``--locked``, never ``--frozen``: ``--frozen`` installs a stale lock unchecked."""
+        workflows = [path.read_text(encoding="utf-8") for path in (ROOT / ".github" / "workflows").glob("*.yml")]
+        installs = [line for text in (MAKEFILE, *workflows)
                     for line in text.splitlines() if re.search(r"\buv sync\b", line)
                     and not line.lstrip().startswith("#")]
         assert installs, "the Makefile and the workflow install with uv sync"
-        assert all("--frozen" in line for line in installs), installs
+        assert all("--locked" in line and "--frozen" not in line for line in installs), installs
 
 
 # ---------------------------------------------------------------------------
@@ -190,3 +192,30 @@ class TestTheWorkflow:
         failed = re.split(r"^\s*fi\s*$", failed, maxsplit=1, flags=re.M)[0]
         assert "git checkout HEAD -- data/events data/records" in failed
         assert "data/state/fetch-state.json" in failed
+
+
+# ---------------------------------------------------------------------------
+# sources.yaml holds nothing the code ignores
+# ---------------------------------------------------------------------------
+
+
+class TestTheSourceRegister:
+    """A key in ``sources.yaml`` that no code reads looks like configuration and
+    changes nothing: the ``defaults:`` block held a second User-Agent and a
+    request spacing that nothing read (#86)."""
+
+    #: Each top-level key, and the code that reads it.
+    READ = {
+        "pipeline": ("harvest/pipeline.py", 'doc.get("pipeline")'),
+        "hosts": ("harvest/config.py", 'doc.get("hosts")'),
+        "sources": ("harvest/config.py", 'doc.get("sources"'),
+    }
+
+    def test_every_top_level_key_is_one_the_code_reads(self) -> None:
+        document = yaml.safe_load((ROOT / "sources.yaml").read_text(encoding="utf-8"))
+        assert set(document) - set(self.READ) == set()
+
+    @pytest.mark.parametrize("key", sorted(READ))
+    def test_the_code_reads_it_where_this_says(self, key: str) -> None:
+        path, reader = self.READ[key]
+        assert reader in (ROOT / path).read_text(encoding="utf-8"), f"{path} no longer reads {key!r}"

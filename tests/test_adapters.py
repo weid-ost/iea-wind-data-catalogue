@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import sys
 from pathlib import Path
 from typing import Iterable
 
@@ -14,7 +15,6 @@ from harvest.adapters.base import (
     Adapter,
     SourceConfig,
     SourceUnreachable,
-    code_fingerprint,
     fetch_state_scope,
     get_adapter,
     load_adapters,
@@ -360,18 +360,36 @@ class TestTheFetchStateIsKeptWithItsEvents:
         run_adapter(adapter, max_records=5, events_dir=events_dir, fetch_states=states)
         assert adapter.asked_with == {"https://example.org/old": {"etag": '"old"'}}
 
-    def test_a_change_to_the_harvester_s_code_reads_every_page_in_full(
-        self, events_dir: Path
+    def test_a_new_mapping_version_reads_every_page_in_full(
+        self, events_dir: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """A page that answers 304 yields nothing, so a new MAPPING_VERSION
-        (ADR-0041), a renamed route or a respelled DOI would reach only the
-        pages that moved."""
+        """A page that answers 304 yields nothing, so a change to what the
+        adapter makes of a page would reach only the pages that moved. The
+        change ADR-0041 requires a bump for is that change, and the bump
+        discards the fetch state."""
         adapter = Paged(records(1))
         states = self._committed(adapter)
-        states["fake"]["code"] = "the code before"
+        monkeypatch.setattr(sys.modules[type(adapter).__module__], "MAPPING_VERSION", 99, raising=False)
         run_adapter(adapter, max_records=5, events_dir=events_dir, fetch_states=states)
         assert adapter.asked_with == {}
-        assert states["fake"]["code"] == fetch_state_scope(adapter)["code"]
+        assert states["fake"]["mapping_version"] == 99
+
+    def test_the_same_mapping_version_keeps_it_whatever_else_the_code_says(self) -> None:
+        """A comment, a docstring or a refactor that changes no output costs
+        no full read: the scope is the declared version and the configuration,
+        never the code's bytes."""
+        assert set(fetch_state_scope(Paged())) == {"mapping_version", "config"}
+
+    def test_every_real_adapter_is_scoped_by_its_declared_mapping_version(self) -> None:
+        import importlib
+
+        from harvest.adapters import load_adapters
+        from harvest.adapters.base import available_adapters
+
+        load_adapters()
+        for name, cls in available_adapters().items():
+            declared = importlib.import_module(f"harvest.adapters.{name}").MAPPING_VERSION
+            assert fetch_state_scope(cls(SourceConfig(name=name)))["mapping_version"] == declared, name
 
     def test_an_edited_sources_yaml_entry_reads_every_page_in_full(
         self, events_dir: Path
@@ -395,72 +413,6 @@ class TestTheFetchStateIsKeptWithItsEvents:
         states = {"other": {"urls": {"https://example.org/x": {"etag": '"x"'}}}}
         run_adapter(Paged(records(1)), max_records=5, events_dir=events_dir, fetch_states=states)
         assert states["other"] == {"urls": {"https://example.org/x": {"etag": '"x"'}}}
-
-
-class TestTheCodeFingerprint:
-    def _package(self, directory: Path, **files: str) -> Path:
-        for name, text in files.items():
-            path = directory / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf-8")
-        return directory
-
-    def test_the_same_code_has_the_same_fingerprint(self, tmp_path: Path) -> None:
-        one = self._package(tmp_path / "one", **{"a.py": "x = 1\n", "adapters/b.py": "y = 2\n"})
-        two = self._package(tmp_path / "two", **{"adapters/b.py": "y = 2\n", "a.py": "x = 1\n"})
-        assert code_fingerprint(one) == code_fingerprint(two)
-
-    def test_a_change_to_any_module_changes_it(self, tmp_path: Path) -> None:
-        one = self._package(tmp_path / "one", **{"a.py": "x = 1\n", "adapters/b.py": "y = 2\n"})
-        two = self._package(tmp_path / "two", **{"a.py": "x = 1\n", "adapters/b.py": "y = 3\n"})
-        assert code_fingerprint(one) != code_fingerprint(two)
-
-    def test_only_code_counts(self, tmp_path: Path) -> None:
-        one = self._package(tmp_path / "one", **{"a.py": "x = 1\n"})
-        two = self._package(tmp_path / "two", **{"a.py": "x = 1\n", "NOTES.md": "words\n"})
-        assert code_fingerprint(one) == code_fingerprint(two)
-
-    #: An adapter that imports a helper, a helper's own import, and a module
-    #: neither imports (follow-up to #67: one adapter's fetch state is kept by
-    #: the code that shapes it, not by every file in harvest/).
-    SCOPED = {
-        "__init__.py": "",
-        "adapters/__init__.py": "",
-        "adapters/one.py": "from harvest import helper\nimport harvest.adapters.base\n",
-        "adapters/base.py": "def f():\n    from harvest.deep import x\n",
-        "adapters/two.py": "from harvest import unrelated\n",
-        "helper.py": "y = 1\n",
-        "deep.py": "x = 1\n",
-        "unrelated.py": "z = 1\n",
-    }
-
-    def scoped(self, directory: Path, **changes: str) -> str:
-        package = self._package(directory / "harvest", **{**self.SCOPED, **changes})
-        return code_fingerprint(package, package / "adapters" / "one.py")
-
-    def test_a_change_to_a_module_the_adapter_does_not_import_keeps_its_fetch_state(
-        self, tmp_path: Path
-    ) -> None:
-        assert self.scoped(tmp_path / "a") == self.scoped(tmp_path / "b", **{"unrelated.py": "z = 2\n"})
-        assert self.scoped(tmp_path / "a") == self.scoped(tmp_path / "c", **{"adapters/two.py": "\n"})
-
-    @pytest.mark.parametrize("module", ["adapters/one.py", "helper.py", "deep.py", "__init__.py",
-                                        "adapters/__init__.py"])
-    def test_a_change_to_its_own_module_or_what_it_imports_discards_it(
-        self, tmp_path: Path, module: str
-    ) -> None:
-        """Transitively, and a lazy import inside a function counts too."""
-        assert self.scoped(tmp_path / "a") != self.scoped(tmp_path / "b", **{module: "# changed\n"})
-
-    def test_each_real_adapter_is_scoped_to_its_own_imports(self) -> None:
-        from harvest.adapters import load_adapters
-        from harvest.adapters.base import HARVEST_PACKAGE, available_adapters, imported_modules
-
-        load_adapters()
-        for name, adapter in available_adapters().items():
-            modules = imported_modules(HARVEST_PACKAGE, HARVEST_PACKAGE / "adapters" / f"{name}.py")
-            assert HARVEST_PACKAGE / "adapters" / f"{name}.py" in modules, name
-            assert HARVEST_PACKAGE / "claims.py" not in modules, f"{name} does not read claims"
 
 
 class TestDegradation:

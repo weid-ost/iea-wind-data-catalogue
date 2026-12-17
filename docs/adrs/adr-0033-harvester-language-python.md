@@ -75,7 +75,7 @@ decorators, no metaclasses.
 | `pyyaml` | the YAML registers |
 
 Dev adds `pytest`. All pinned exactly in `pyproject.toml`; `.python-version`
-pins CPython 3.12.8; `uv.lock` is committed; CI runs `uv sync --frozen`.
+pins CPython 3.12.8; `uv.lock` is committed; CI runs `uv sync --locked` (`--frozen` until 2026-12-17, #86).
 
 **No fifth dependency.** Not `beautifulsoup4` (the sanitiser is stdlib
 `html.parser`), not `requests`, not `python-dateutil`, and above all **no LLM
