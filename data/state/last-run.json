@@ -1,8 +1,8 @@
 {
   "cache": {
-    "hit_rate": 0.9412,
-    "hits": 16,
-    "misses": 1
+    "hit_rate": 1.0,
+    "hits": 17,
+    "misses": 0
   },
   "dropped_dois": [
     {
@@ -16,114 +16,20 @@
       "reason": "did-not-resolve"
     },
     {
-      "context": "https://iea-wind.org/task31/t31-publications/",
-      "doi": "10.1002/we.2543",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task40/t40-publications/",
-      "doi": "10.1002/we.2676",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task31/t31-publications/",
-      "doi": "10.1002/wene.214",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task-62/task-62-publications/",
-      "doi": "10.1016/b978-0-12-819515-4.00010-6",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task37/",
-      "doi": "10.1088/1742-6596/1037/4/042004",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task31/t31-publications/",
-      "doi": "10.1088/1742-6596/1037/7/072009",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task31/t31-publications/",
-      "doi": "10.1088/1742-6596/1037/7/072030",
-      "reason": "did-not-resolve"
-    },
-    {
       "context": "https://iea-wind.org/task32/t32-publications/",
       "doi": "10.1088/1742-6596/1102/1/012010/meta",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task40/t40-publications/",
-      "doi": "10.1088/1742-6596/1618/4/042021",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task37/",
-      "doi": "10.1088/1742-6596/1618/4/042029",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task31/t31-publications/",
-      "doi": "10.1088/1742-6596/1618/6/062044",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task31/t31-publications/",
-      "doi": "10.1088/1742-6596/524/1/012105",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task32/t32-publications/",
-      "doi": "10.1088/1742-6596/524/1/012108",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task31/t31-publications/",
-      "doi": "10.1088/1742-6596/524/1/012185",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task37/",
-      "doi": "10.1088/1742-6596/753/6/062011",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task31/t31-publications/",
-      "doi": "10.1088/1742-6596/854/1/012037",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task37/",
-      "doi": "10.2514/6.2019-0540",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task37/",
-      "doi": "10.2514/6.2021-1412",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task40/t40-publications/",
-      "doi": "10.3390/en13195237",
-      "reason": "did-not-resolve"
-    },
-    {
-      "context": "https://iea-wind.org/task31/t31-publications/",
-      "doi": "10.5194/wes-5-1689-2020",
       "reason": "did-not-resolve"
     }
   ],
   "dry_run": false,
-  "events_appended": 258,
-  "finished_at": "2026-12-16T14:20:15Z",
+  "events_appended": 259,
+  "finished_at": "2026-12-17T10:46:41Z",
   "harvest_version": "0.1.0",
   "hosts": {
     "api.crossref.org": {
       "advertised_limits": {
         "polite-array": "3 per 1s",
+        "polite-single": "10 per 1s",
         "public-array": "1 per 1s",
         "public-single": "5 per 1s"
       },
@@ -133,10 +39,10 @@
       "min_request_interval_seconds": 1.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 300.0,
-      "requests": 269,
+      "request_seconds": 300.1,
+      "requests": 426,
       "retried": 0,
-      "skipped": 29
+      "skipped": 0
     },
     "api.datacite.org": {
       "advertised_limits": {},
@@ -146,8 +52,8 @@
       "min_request_interval_seconds": 0.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 50.8,
-      "requests": 489,
+      "request_seconds": 83.0,
+      "requests": 496,
       "retried": 0,
       "skipped": 0
     },
@@ -159,8 +65,8 @@
       "min_request_interval_seconds": 0.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 314.3,
-      "requests": 942,
+      "request_seconds": 268.4,
+      "requests": 943,
       "retried": 0,
       "skipped": 0
     },
@@ -172,7 +78,7 @@
       "min_request_interval_seconds": 3.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 0.4,
+      "request_seconds": 0.2,
       "requests": 1,
       "retried": 0,
       "skipped": 0
@@ -185,7 +91,7 @@
       "min_request_interval_seconds": 0.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 65.4,
+      "request_seconds": 76.5,
       "requests": 74,
       "retried": 0,
       "skipped": 0
@@ -198,57 +104,51 @@
       "min_request_interval_seconds": 0.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 0.5,
+      "request_seconds": 0.8,
       "requests": 3,
       "retried": 0,
       "skipped": 0
     },
     "zenodo.org": {
       "advertised_limits": {},
-      "failed": 0,
+      "failed": 3,
       "gave_up": 0,
       "max_seconds_per_run": 300.0,
       "min_request_interval_seconds": 0.0,
       "not_modified": 0,
       "refused": 0,
-      "request_seconds": 35.0,
-      "requests": 102,
+      "request_seconds": 300.5,
+      "requests": 27,
       "retried": 0,
-      "skipped": 0
+      "skipped": 1
     }
   },
   "inclusion": {
     "cited-by": 4,
     "cites": 6,
-    "direct": 530,
-    "none": 197
+    "direct": 537,
+    "none": 208
   },
   "last_read": {
-    "arxiv": "2026-12-16T14:20:15Z",
-    "crossref": "2026-12-15T11:48:03Z",
-    "datacite": "2026-12-16T14:20:15Z",
-    "github": "2026-12-16T14:20:15Z",
-    "ieawind": "2026-12-16T14:20:15Z",
-    "osti": "2026-12-16T14:20:15Z",
-    "zenodo": "2026-12-16T14:20:15Z"
+    "arxiv": "2026-12-17T10:46:41Z",
+    "crossref": "2026-12-17T10:46:41Z",
+    "datacite": "2026-12-17T10:46:41Z",
+    "github": "2026-12-17T10:46:41Z",
+    "ieawind": "2026-12-17T10:46:41Z",
+    "osti": "2026-12-17T10:46:41Z",
+    "zenodo": "2026-12-17T10:46:41Z"
   },
   "max_changes": 50,
   "notices": [
     {
-      "deferred": 9,
-      "detail": "9 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
-      "source": "osti",
-      "type": "changes_deferred"
-    },
-    {
-      "deferred": 363,
-      "detail": "363 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "deferred": 315,
+      "detail": "315 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
       "source": "github",
       "type": "changes_deferred"
     },
     {
-      "deferred": 556,
-      "detail": "556 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "deferred": 552,
+      "detail": "552 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
       "source": "ieawind",
       "type": "changes_deferred"
     },
@@ -782,45 +682,10 @@
       "url": "https://iea-wind.org/task-62/task-62-publications/"
     },
     {
-      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
+      "detail": "no high-confidence Crossref match for a citation with no DOI (fixture iea-07); flagged rather than guessed",
       "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
-      "source": "ieawind",
-      "type": "title_search_failed",
-      "url": "https://iea-wind.org/task-62/task-62-publications/"
-    },
-    {
-      "detail": "HostBudgetSpent: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
-      "source": "ieawind",
-      "type": "title_search_failed",
+      "title": "Individual or Collective? Community Involvement, Local Taxes, and the Social Acceptance of Wind Energy in Switzerland",
+      "type": "unresolved_citation",
       "url": "https://iea-wind.org/task-62/task-62-publications/"
     },
     {
@@ -1076,22 +941,28 @@
       "url": "https://iea-wind.org/task39/t39-publications/"
     },
     {
-      "deferred": 268,
-      "detail": "268 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "deferred": 219,
+      "detail": "219 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
       "source": "datacite",
       "type": "changes_deferred"
     },
     {
-      "deferred": 186,
-      "detail": "186 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "deferred": 131,
+      "detail": "131 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
+      "source": "crossref",
+      "type": "changes_deferred"
+    },
+    {
+      "deferred": 83,
+      "detail": "83 changed record(s) over this run's cap of 50 were read but not written; the next run writes them",
       "source": "zenodo",
       "type": "changes_deferred"
     },
     {
-      "detail": "api.crossref.org took 300 s over 269 requests, so the run stopped asking it at its 300 s budget; 29 requests were not sent and wait for the next run",
-      "failed": 0,
-      "host": "api.crossref.org",
-      "skipped": 29,
+      "detail": "zenodo.org took 300 s over 27 requests, 3 of which failed in transit, so the run stopped asking it at its 300 s budget; 1 requests were not sent and wait for the next run",
+      "failed": 3,
+      "host": "zenodo.org",
+      "skipped": 1,
       "type": "host_time_budget_spent"
     },
     {
@@ -1149,87 +1020,82 @@
   "pending_extraction": 0,
   "records": {
     "pruned": 0,
-    "total": 737,
-    "unchanged": 509,
-    "written": 228
+    "total": 755,
+    "unchanged": 514,
+    "written": 241
   },
-  "run_url": "https://github.com/weid-ost/iea-wind-data-catalogue/actions/runs/49814776870",
+  "run_url": "https://github.com/weid-ost/iea-wind-data-catalogue/actions/runs/50030955761",
   "sources": {
     "arxiv": {
-      "changed": 8,
-      "deferred": 0,
-      "enabled": true,
-      "errors": [],
-      "implemented": true,
-      "not_modified": 0,
-      "reachable": true,
-      "read": "read-in-full",
-      "seen": 8,
-      "skipped_unchanged": 0,
-      "unread": []
-    },
-    "crossref": {
       "changed": 0,
       "deferred": 0,
       "enabled": true,
-      "errors": [
-        "query:iea-wind-task-by-title offset 0: api.crossref.org has had its 300 s for this run; not asking it again until the next run"
-      ],
-      "implemented": true,
-      "not_modified": 0,
-      "reachable": false,
-      "read": "not-read",
-      "seen": 0,
-      "skipped_unchanged": 0,
-      "unread": [
-        "query:iea-wind-task-by-title offset 0: api.crossref.org has had its 300 s for this run; not asking it again until the next run",
-        "api.crossref.org: 2 request(s) not sent, because the host's time budget for the run was spent"
-      ]
-    },
-    "datacite": {
-      "changed": 50,
-      "deferred": 268,
-      "enabled": true,
       "errors": [],
       "implemented": true,
       "not_modified": 0,
       "reachable": true,
       "read": "read-in-full",
-      "seen": 318,
-      "skipped_unchanged": 0,
+      "seen": 1,
+      "skipped_unchanged": 1,
       "unread": []
     },
-    "github": {
+    "crossref": {
       "changed": 50,
-      "deferred": 363,
-      "enabled": true,
-      "errors": [],
-      "implemented": true,
-      "not_modified": 0,
-      "reachable": true,
-      "read": "read-in-full",
-      "seen": 413,
-      "skipped_unchanged": 0,
-      "unread": []
-    },
-    "ieawind": {
-      "changed": 50,
-      "deferred": 556,
+      "deferred": 131,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "not_modified": 0,
       "reachable": true,
       "read": "read-in-part",
-      "seen": 606,
+      "seen": 181,
       "skipped_unchanged": 0,
       "unread": [
-        "api.crossref.org: 27 request(s) not sent, because the host's time budget for the run was spent"
+        "describe: 6 DOI(s) wait for the next run, because api.crossref.org has had its time for this run"
       ]
     },
-    "osti": {
+    "datacite": {
       "changed": 50,
-      "deferred": 9,
+      "deferred": 219,
+      "enabled": true,
+      "errors": [],
+      "implemented": true,
+      "not_modified": 0,
+      "reachable": true,
+      "read": "read-in-full",
+      "seen": 319,
+      "skipped_unchanged": 50,
+      "unread": []
+    },
+    "github": {
+      "changed": 50,
+      "deferred": 315,
+      "enabled": true,
+      "errors": [],
+      "implemented": true,
+      "not_modified": 0,
+      "reachable": true,
+      "read": "read-in-full",
+      "seen": 414,
+      "skipped_unchanged": 49,
+      "unread": []
+    },
+    "ieawind": {
+      "changed": 50,
+      "deferred": 552,
+      "enabled": true,
+      "errors": [],
+      "implemented": true,
+      "not_modified": 0,
+      "reachable": true,
+      "read": "read-in-full",
+      "seen": 631,
+      "skipped_unchanged": 29,
+      "unread": []
+    },
+    "osti": {
+      "changed": 9,
+      "deferred": 0,
       "enabled": true,
       "errors": [],
       "implemented": true,
@@ -1237,7 +1103,7 @@
       "reachable": true,
       "read": "read-in-full",
       "seen": 107,
-      "skipped_unchanged": 48,
+      "skipped_unchanged": 98,
       "unread": []
     },
     "wdh": {
@@ -1257,19 +1123,26 @@
     },
     "zenodo": {
       "changed": 50,
-      "deferred": 186,
+      "deferred": 83,
       "enabled": true,
       "errors": [],
       "implemented": true,
       "not_modified": 0,
       "reachable": true,
-      "read": "read-in-full",
-      "seen": 236,
-      "skipped_unchanged": 0,
-      "unread": []
+      "read": "read-in-part",
+      "seen": 134,
+      "skipped_unchanged": 1,
+      "unread": [
+        "community:iea_wind_task_43 page 1: The read operation timed out",
+        "community:ieawindtask32 page 2: The read operation timed out",
+        "community:ieawindtask56-oc7-wp22 page 1: The read operation timed out",
+        "describe: the Zenodo record of 10.5281/zenodo.23563218: zenodo.org has had its 300 s for this run; not asking it again until the next run",
+        "describe: 53 DOI(s) wait for the next run, because zenodo.org has had its time for this run",
+        "zenodo.org: 1 request(s) not sent, because the host's time budget for the run was spent"
+      ]
     }
   },
-  "started_at": "2026-12-16T14:04:02Z",
+  "started_at": "2026-12-17T10:24:42Z",
   "task_tables": [
     {
       "held": 3,
@@ -1493,24 +1366,9 @@
       "name": "doi-10-1002-wene-398"
     },
     {
-      "identity_key": "10.1007/978-3-030-05455-7",
-      "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
-      "name": "doi-10-1007-978-3-030-05455-7"
-    },
-    {
       "identity_key": "10.1007/978-3-658-44976-6_2",
       "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
       "name": "doi-10-1007-978-3-658-44976-6_2"
-    },
-    {
-      "identity_key": "10.1016/j.ejcon.2023.100867",
-      "license_raw": "https://www.elsevier.com/legal/tdmrep-license",
-      "name": "doi-10-1016-j-ejcon-2023-100867"
-    },
-    {
-      "identity_key": "10.1016/j.energy.2021.120076",
-      "license_raw": "https://doi.org/10.15223/policy-004",
-      "name": "doi-10-1016-j-energy-2021-120076"
     },
     {
       "identity_key": "10.1038/s41560-020-00717-1",
@@ -1521,11 +1379,6 @@
       "identity_key": "10.1038/s41560-021-00810-z",
       "license_raw": "https://www.springernature.com/gp/researchers/text-and-data-mining",
       "name": "doi-10-1038-s41560-021-00810-z"
-    },
-    {
-      "identity_key": "10.1109/mim.2023.10146566",
-      "license_raw": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
-      "name": "doi-10-1109-mim-2023-10146566"
     },
     {
       "identity_key": "10.1115/iowtc2025-165418",
@@ -1673,6 +1526,11 @@
       "name": "github-efirvida-aeroelast"
     },
     {
+      "identity_key": "github|mucacironeilir-stack/airfoil-cfd-naca23012c",
+      "license_raw": "NOASSERTION",
+      "name": "github-mucacironeilir-stack-airfoil-cfd-naca23012c"
+    },
+    {
       "identity_key": "github|octue/octue-sdk-python",
       "license_raw": "NOASSERTION",
       "name": "github-octue-octue-sdk-python"
@@ -1689,7 +1547,6 @@
     }
   ],
   "unreachable_sources": [
-    "crossref",
     "wdh"
   ],
   "validation_violations": []

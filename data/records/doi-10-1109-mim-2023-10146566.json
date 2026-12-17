@@ -9,16 +9,8 @@
       "value": "unknown"
     },
     {
-      "key": "authors",
-      "value": "[{\"family\":\"Polonelli\",\"given\":\"Tommaso\",\"name\":\"Polonelli, Tommaso\"},{\"family\":\"Deparday\",\"given\":\"Julien\",\"name\":\"Deparday, Julien\"},{\"family\":\"Abdallah\",\"given\":\"Imad\",\"name\":\"Abdallah, Imad\"},{\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\"},{\"family\":\"Chatzi\",\"given\":\"Eleni\",\"name\":\"Chatzi, Eleni\"},{\"family\":\"Magno\",\"given\":\"Michele\",\"name\":\"Magno, Michele\"}]"
-    },
-    {
       "key": "claims",
       "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
-    },
-    {
-      "key": "container",
-      "value": "IEEE Instrumentation &amp; Measurement Magazine"
     },
     {
       "key": "doi",
@@ -50,15 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-14T23:27:40Z"
-    },
-    {
-      "key": "license_mapped",
-      "value": "false"
-    },
-    {
-      "key": "license_raw",
-      "value": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+      "value": "2026-12-17T10:38:37Z"
     },
     {
       "key": "lifecycle_state",
@@ -66,23 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
-    },
-    {
-      "key": "published_date",
-      "value": "2023-06"
-    },
-    {
-      "key": "publisher",
-      "value": "Institute of Electrical and Electronics Engineers (IEEE)"
-    },
-    {
-      "key": "resource_kind",
-      "value": "publication"
-    },
-    {
-      "key": "resource_type",
-      "value": "publication"
+      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
     },
     {
       "key": "source_id",
@@ -90,7 +58,7 @@
     },
     {
       "key": "source_key",
-      "value": "f10c313777b5746d~m2"
+      "value": "f10c313777b5746d~m5"
     },
     {
       "key": "source_system",
@@ -123,15 +91,9 @@
   "notes": "",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [
-    {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.1109/mim.2023.10146566"
-    }
-  ],
+  "resources": [],
   "state": "active",
   "tags": [],
-  "title": "Instrumentation and Measurement Systems: Aerosense: A Wireless, Non-Intrusive, Flexible, and MEMS-Based Aerodynamic and Acoustic Measurement System for Operating Wind Turbines",
+  "title": "10.1109/mim.2023.10146566",
   "url": "https://doi.org/10.1109/mim.2023.10146566"
 }

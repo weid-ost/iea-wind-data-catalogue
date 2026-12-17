@@ -9,16 +9,8 @@
       "value": "unknown"
     },
     {
-      "key": "authors",
-      "value": "[{\"family\":\"De Schutter\",\"given\":\"Jochem\",\"name\":\"De Schutter, Jochem\",\"orcid\":\"0000-0003-1726-0848\"},{\"family\":\"Harzer\",\"given\":\"Jakob\",\"name\":\"Harzer, Jakob\"},{\"family\":\"Diehl\",\"given\":\"Moritz\",\"name\":\"Diehl, Moritz\"}]"
-    },
-    {
       "key": "claims",
       "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"}]"
-    },
-    {
-      "key": "container",
-      "value": "European Journal of Control"
     },
     {
       "key": "doi",
@@ -50,15 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:48:01Z"
-    },
-    {
-      "key": "license_mapped",
-      "value": "false"
-    },
-    {
-      "key": "license_raw",
-      "value": "https://www.elsevier.com/legal/tdmrep-license"
+      "value": "2026-12-17T10:38:37Z"
     },
     {
       "key": "lifecycle_state",
@@ -66,23 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
-    },
-    {
-      "key": "published_date",
-      "value": "2023-11"
-    },
-    {
-      "key": "publisher",
-      "value": "Elsevier BV"
-    },
-    {
-      "key": "resource_kind",
-      "value": "publication"
-    },
-    {
-      "key": "resource_type",
-      "value": "publication"
+      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
     },
     {
       "key": "source_id",
@@ -90,7 +58,7 @@
     },
     {
       "key": "source_key",
-      "value": "ed00081fd3bc2c6d~m2"
+      "value": "ed00081fd3bc2c6d~m5"
     },
     {
       "key": "source_system",
@@ -123,15 +91,9 @@
   "notes": "",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [
-    {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.1016/j.ejcon.2023.100867"
-    }
-  ],
+  "resources": [],
   "state": "active",
   "tags": [],
-  "title": "Vertical Airborne Wind Energy Farms with High Power Density per Ground Area based on Multi-Aircraft Systems",
+  "title": "10.1016/j.ejcon.2023.100867",
   "url": "https://doi.org/10.1016/j.ejcon.2023.100867"
 }

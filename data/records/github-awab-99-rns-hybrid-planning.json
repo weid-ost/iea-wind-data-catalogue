@@ -34,7 +34,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-07T15:25:51Z"
+      "value": "2026-12-17T10:26:57Z"
     },
     {
       "key": "license_mapped",
@@ -50,7 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"related_identifiers\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"github\"]},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
     },
     {
       "key": "published_at",
@@ -63,6 +63,10 @@
     {
       "key": "publisher",
       "value": "GitHub"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.24910770\",\"identifier_type\":\"DOI\",\"relation\":\"Cites\"}]"
     },
     {
       "key": "resource_kind",
@@ -78,7 +82,7 @@
     },
     {
       "key": "source_key",
-      "value": "2b1809e0bbbb72c008123132fb2048922ad0c930:v1.0.0:656866ae9abbbb5d~m2"
+      "value": "v1.0.0:d9c2bc5ce9a1c2403c596357abae93b4f68f3e89:4cf5e0be93c750f5~m5"
     },
     {
       "key": "source_system",

@@ -1,0 +1,183 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Jonkman, J\"},{\"name\":\"Larsen, T\"},{\"name\":\"Hansen, A\"},{\"name\":\"Nygaard, T\"},{\"name\":\"Maus, K\"},{\"name\":\"Karimirad, M\"},{\"name\":\"Gao, Z\"},{\"name\":\"Moan, T\"},{\"name\":\"Fylling, I\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 23\",\"provenance\":\"pattern\",\"task\":\"task-23\",\"url\":\"https://www.osti.gov/biblio/979463\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T10:25:58Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/979463\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T10:25:58Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "osti|979463"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-23\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its title names Task 23; its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T10:25:58Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/979463\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2010-04-01"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"979463\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/CP-500-47534\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/CP-500-47534"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "979463"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-03-03T08:34:27Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/979463"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/979463\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-23"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "osti-979463",
+  "notes": "Offshore wind turbines are designed and analyzed using comprehensive simulation codes that account for the coupled dynamics of the wind inflow, aerodynamics, elasticity, and controls of the turbine, along with the incident waves, sea current, hydrodynamics, and foundation dynamics of the support structure. This paper describes the latest findings of the code-to-code verification activities of the Offshore Code Comparison Collaboration, which operates under Subtask 2 of the International Energy Agency Wind Task 23. In the latest phase of the project, participants used an assortment of codes to model the coupled dynamic response of a 5-MW wind turbine installed on a floating spar buoy in 320 m of water. Code predictions were compared from load-case simulations selected to test different model features. The comparisons have resulted in a greater understanding of offshore floating wind turbine dynamics and modeling techniques, and better knowledge of the validity of various approximations. The lessons learned from this exercise have improved the participants' codes, thus improving the standard of offshore wind turbine modeling.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/979463"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "aero-hydro-servo-elastic-analysis"
+    },
+    {
+      "name": "aerodynamics"
+    },
+    {
+      "name": "approximations"
+    },
+    {
+      "name": "buoys"
+    },
+    {
+      "name": "code-verification"
+    },
+    {
+      "name": "elasticity"
+    },
+    {
+      "name": "floating"
+    },
+    {
+      "name": "hydrodynamics"
+    },
+    {
+      "name": "international-energy-agency"
+    },
+    {
+      "name": "offshore-wind-turbine"
+    },
+    {
+      "name": "seas"
+    },
+    {
+      "name": "simulation"
+    },
+    {
+      "name": "spar-buoy"
+    },
+    {
+      "name": "verification"
+    },
+    {
+      "name": "water"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-turbines"
+    }
+  ],
+  "title": "Offshore Code Comparison Collaboration within IEA Wind Task 23: Phase IV Results Regarding Floating Wind Turbine Modeling; Preprint",
+  "url": "https://www.osti.gov/biblio/979463"
+}

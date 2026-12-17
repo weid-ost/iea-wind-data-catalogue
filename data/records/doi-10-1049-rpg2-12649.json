@@ -2,23 +2,15 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and the licence shown, Creative Commons Attribution, was read by way of iea-wind.org, not from the DOI registry."
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
     },
     {
       "key": "access_status",
       "value": "unknown"
     },
     {
-      "key": "authors",
-      "value": "[{\"affiliation\":\"University of Stuttgart, Institute of Aerodynamics and Gas Dynamics (IAG) Stuttgart Germany\",\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\",\"orcid\":\"0000-0001-8052-0441\"},{\"affiliation\":\"DNV Services UK, One Linear Park Bristol United Kingdom\",\"family\":\"Parkinson\",\"given\":\"Steven\",\"name\":\"Parkinson, Steven\"},{\"affiliation\":\"University of Stuttgart, Institute of Aerodynamics and Gas Dynamics (IAG) Stuttgart Germany\",\"family\":\"Lutz\",\"given\":\"Thorsten\",\"name\":\"Lutz, Thorsten\"}]"
-    },
-    {
       "key": "claims",
       "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
-    },
-    {
-      "key": "container",
-      "value": "IET Renewable Power Generation"
     },
     {
       "key": "doi",
@@ -50,15 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-14T23:27:40Z"
-    },
-    {
-      "key": "license_mapped",
-      "value": "true"
-    },
-    {
-      "key": "license_raw",
-      "value": "http://creativecommons.org/licenses/by/4.0/"
+      "value": "2026-12-17T10:38:37Z"
     },
     {
       "key": "lifecycle_state",
@@ -66,23 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
-    },
-    {
-      "key": "published_date",
-      "value": "2022-12-03"
-    },
-    {
-      "key": "publisher",
-      "value": "Institution of Engineering and Technology (IET)"
-    },
-    {
-      "key": "resource_kind",
-      "value": "publication"
-    },
-    {
-      "key": "resource_type",
-      "value": "publication"
+      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
     },
     {
       "key": "source_id",
@@ -90,7 +58,7 @@
     },
     {
       "key": "source_key",
-      "value": "f10c313777b5746d~m2"
+      "value": "f10c313777b5746d~m5"
     },
     {
       "key": "source_system",
@@ -118,20 +86,14 @@
       "name": "task-47"
     }
   ],
-  "license_id": "cc-by",
+  "license_id": "notspecified",
   "name": "doi-10-1049-rpg2-12649",
-  "notes": "Abstract\n                  Wind turbines often have lower performance and experience higher loading in real operation compared to the original design performance. The reasons stem from the influences of complex atmospheric turbulence, blade contamination, surface imperfection and airfoil‐shape changes. Engineering models used for designing wind turbines are limited to information derived from blade sectional datasets, while details on the three‐dimensional blade characteristics are not captured. In these studies, a dedicated strategy to improve the prediction accuracy of engineering model calculations will be presented. The main aim is to present an elaborated effort to obtain a better estimate of the turbine loads in realistic operating conditions. The present studies are carried out by carefully utilizing data from high fidelity Computational Fluid Dynamics (CFD) computations into Blade Element Momentum (BEM) and Vortexline methods. The results are in a good agreement with detailed field measurement data of a 2.3 MW turbine. The studies are further extended to a large turbine having a rated power of 10 MW to provide an overview of its suitability for large turbines. Finally, calculations of the wind turbine under a realistic IEC design load case are demonstrated. The studies highlight important considerations for engineering modeling using BEM and Vortexline methods.",
+  "notes": "",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [
-    {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.1049/rpg2.12649"
-    }
-  ],
+  "resources": [],
   "state": "active",
   "tags": [],
-  "title": "Utilizing high fidelity data into engineering model calculations for accurate wind turbine performance and load assessments under design load cases",
+  "title": "10.1049/rpg2.12649",
   "url": "https://doi.org/10.1049/rpg2.12649"
 }

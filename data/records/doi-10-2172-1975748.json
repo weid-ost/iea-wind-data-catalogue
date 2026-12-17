@@ -9,10 +9,6 @@
       "value": "unknown"
     },
     {
-      "key": "authors",
-      "value": "[{\"name\":\"Pacific Northwest National Laboratory (PNNL), Richland, WA (United States)\"},{\"affiliation\":\"Pacific Northwest National Laboratory (PNNL), Richland, WA (United States)\",\"family\":\"Preziuso\",\"given\":\"Danielle\",\"name\":\"Preziuso, Danielle\"},{\"name\":\"USDOE\"},{\"affiliation\":\"Pacific Northwest National Laboratory (PNNL), Richland, WA (United States)\",\"family\":\"Orrell\",\"given\":\"Alice\",\"name\":\"Orrell, Alice\",\"orcid\":\"0000-0002-9418-9451\"},{\"affiliation\":\"Nergica, Gaspé, QC (Canada)\",\"family\":\"Godreau\",\"given\":\"Charles\",\"name\":\"Godreau, Charles\"}]"
-    },
-    {
       "key": "claims",
       "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"}]"
     },
@@ -46,7 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:48:01Z"
+      "value": "2026-12-17T10:38:37Z"
     },
     {
       "key": "lifecycle_state",
@@ -54,23 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
-    },
-    {
-      "key": "published_date",
-      "value": "2022-09-01"
-    },
-    {
-      "key": "publisher",
-      "value": "Office of Scientific and Technical Information (OSTI)"
-    },
-    {
-      "key": "resource_kind",
-      "value": "report"
-    },
-    {
-      "key": "resource_type",
-      "value": "report"
+      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
     },
     {
       "key": "source_id",
@@ -78,7 +58,7 @@
     },
     {
       "key": "source_key",
-      "value": "60ec74f8e1473c7a~m2"
+      "value": "60ec74f8e1473c7a~m5"
     },
     {
       "key": "source_system",
@@ -109,17 +89,11 @@
   "license_id": "notspecified",
   "name": "doi-10-2172-1975748",
   "notes": "",
-  "owner_org": "pnnl",
+  "owner_org": "unattributed",
   "private": false,
-  "resources": [
-    {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.2172/1975748"
-    }
-  ],
+  "resources": [],
   "state": "active",
   "tags": [],
-  "title": "A Framework for Characterizing the Risk of Ice Fall and Ice Throw from Small Wind Turbines",
+  "title": "10.2172/1975748",
   "url": "https://doi.org/10.2172/1975748"
 }

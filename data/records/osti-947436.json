@@ -1,0 +1,151 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Nichols, J\"},{\"name\":\"Camp, T\"},{\"name\":\"Jonkman, J\"},{\"name\":\"Butterfield, S\"},{\"name\":\"Larsen, T\"},{\"name\":\"Hansen, A\"},{\"name\":\"Azcona, J\"},{\"name\":\"Martinez, A\"},{\"name\":\"Munduate, X\"},{\"name\":\"Vorpahl, F\"},{\"name\":\"Kleinhansl, S\"},{\"name\":\"Kohlmeier, M\"},{\"name\":\"Kossel, T\"},{\"name\":\"Boker, C\"},{\"name\":\"Kaufer, D\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T10:25:58Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/947436\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T10:25:58Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "osti|947436"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T10:25:58Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/947436\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2009-01-01"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"947436\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/CP-500-44810\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/CP-500-44810"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "947436"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-03-03T08:34:27Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/947436"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/947436\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "osti-947436",
+  "notes": "Offshore wind turbines are designed and analyzed using comprehensive simulation codes. This paper describes the findings of code-to-code verification activities of the IEA Offshore Code Comparison Collaboration.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/947436"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "offshore-operations"
+    },
+    {
+      "name": "offshore-sites"
+    },
+    {
+      "name": "offshore-wind-development"
+    },
+    {
+      "name": "simulation"
+    },
+    {
+      "name": "verification"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-turbine-aerodynamics"
+    },
+    {
+      "name": "wind-turbine-design-codes"
+    },
+    {
+      "name": "wind-turbines"
+    }
+  ],
+  "title": "Offshore Code Comparison Collaboration within IEA Wind Annex XXIII: Phase III Results Regarding Tripod Support Structure Modeling",
+  "url": "https://www.osti.gov/biblio/947436"
+}

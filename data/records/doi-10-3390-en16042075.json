@@ -2,23 +2,15 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and the licence shown, Creative Commons Attribution, was read by way of iea-wind.org, not from the DOI registry."
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
     },
     {
       "key": "access_status",
       "value": "unknown"
     },
     {
-      "key": "authors",
-      "value": "[{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2628 CD Delft, The Netherlands\",\"family\":\"Joshi\",\"given\":\"Rishikesh\",\"name\":\"Joshi, Rishikesh\",\"orcid\":\"0000-0003-1401-9127\"},{\"affiliation\":\"Ampyx Power B.V., 2521 AL The Hague, The Netherlands\",\"family\":\"Kruijff\",\"given\":\"Michiel\",\"name\":\"Kruijff, Michiel\",\"orcid\":\"0000-0003-0482-3568\"},{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2628 CD Delft, The Netherlands\",\"family\":\"Schmehl\",\"given\":\"Roland\",\"name\":\"Schmehl, Roland\",\"orcid\":\"0000-0002-4112-841X\"}]"
-    },
-    {
       "key": "claims",
       "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"}]"
-    },
-    {
-      "key": "container",
-      "value": "Energies"
     },
     {
       "key": "doi",
@@ -50,15 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:48:01Z"
-    },
-    {
-      "key": "license_mapped",
-      "value": "true"
-    },
-    {
-      "key": "license_raw",
-      "value": "https://creativecommons.org/licenses/by/4.0/"
+      "value": "2026-12-17T10:38:37Z"
     },
     {
       "key": "lifecycle_state",
@@ -66,23 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
-    },
-    {
-      "key": "published_date",
-      "value": "2023-02-20"
-    },
-    {
-      "key": "publisher",
-      "value": "MDPI AG"
-    },
-    {
-      "key": "resource_kind",
-      "value": "publication"
-    },
-    {
-      "key": "resource_type",
-      "value": "publication"
+      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
     },
     {
       "key": "source_id",
@@ -90,7 +58,7 @@
     },
     {
       "key": "source_key",
-      "value": "ed00081fd3bc2c6d~m2"
+      "value": "ed00081fd3bc2c6d~m5"
     },
     {
       "key": "source_system",
@@ -118,20 +86,14 @@
       "name": "task-48"
     }
   ],
-  "license_id": "cc-by",
+  "license_id": "notspecified",
   "name": "doi-10-3390-en16042075",
-  "notes": "In the current auction-based electricity market, the design of utility-scale renewable energy systems has traditionally been driven by the levelised cost of energy (LCoE). However, the market is gradually moving towards a subsidy-free era, which will expose the power plant owners to the fluctuating prices of electricity. This paper presents a computational approach to account for the influence of time-varying electricity prices on the design of airborne wind energy (AWE) systems. The framework combines an analytical performance model, providing the power curve of the system, with a wind resource characterisation based on ERA5 reanalysis data. The resulting annual energy production (AEP) model is coupled with a parametric cost model based on reference prototype data from Ampyx Power B.V. extended by scaling laws. Ultimately, an energy price model using real-life data from the ENTSO-E platform maintained by the association of EU transmission system operators was used to estimate the revenue profile. This framework was then used to compare the performance of systems based on multiple economic metrics within a chosen design space. The simulation results confirmed the expected behaviour that the electricity produced at lower wind speeds has a higher value than that produced at higher wind speeds. To account for this electricity price dependency on wind speeds in the design process, we propose an economic metric defined as the levelised profit of energy (LPoE). This approach determines the trade-offs between designing a system that minimises cost and designing a system that maximises value.",
+  "notes": "",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [
-    {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.3390/en16042075"
-    }
-  ],
+  "resources": [],
   "state": "active",
   "tags": [],
-  "title": "Value-Driven System Design of Utility-Scale Airborne Wind Energy",
+  "title": "10.3390/en16042075",
   "url": "https://doi.org/10.3390/en16042075"
 }

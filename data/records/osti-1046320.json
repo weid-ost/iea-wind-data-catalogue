@@ -1,0 +1,168 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Milligan, Michael\"},{\"name\":\"Donohoo, Pearl\"},{\"name\":\"Lew, Debra\"},{\"name\":\"Ela, Erik\"},{\"name\":\"Kirby, Brendan\"},{\"name\":\"Holttinen, Hannele\"},{\"name\":\"Lannoye, Eamonn\"},{\"name\":\"Flynn, Damian\"},{\"name\":\"O'Malley, Mark\"},{\"name\":\"Miller, Nicholas\"},{\"name\":\"Ericksen, Peter B.\"},{\"name\":\"Gottig, Allan\"},{\"name\":\"Rawn, Barry\"},{\"name\":\"Frunt, Jasper\"},{\"name\":\"Kling, W. L.\"},{\"name\":\"Gibescu, Madeleine\"},{\"name\":\"Gomez-Lazaro, Emilio\"},{\"name\":\"Robitaille, Andre\"},{\"name\":\"Kamwa, Innocent\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T10:25:56Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1046320\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T10:25:56Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "osti|1046320"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T10:25:56Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1046320\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2010-01-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Langen, Germany: Energynautics GmbH"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1046320\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/CP-5500-54612\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/CP-5500-54612"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
+    },
+    {
+      "key": "source_id",
+      "value": "1046320"
+    },
+    {
+      "key": "source_key",
+      "value": "2020-01-17T22:29:18Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1046320"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1046320\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "osti-1046320",
+  "notes": "The determination of additional operating reserves in power systems with high wind penetration is attracting a significant amount of attention and research. Wind integration analysis over the past several years has shown that the level of operating reserve that is induced by wind is not a constant function of the installed capacity. Observations and analysis of actual wind plant operating data has shown that wind does not change its output fast enough to be considered as a contingency event. However, the variability that wind adds to the system does require the activation or deactivation of additional operating reserves. This paper provides a high-level international comparison of methods and key results from both operating practice and integration analysis, based on the work in International Energy Agency IEA WIND Task 25 on Large-scale Wind Integration. The paper concludes with an assessment of the common themes and important differences, along with recent emerging trends.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "capacity"
+    },
+    {
+      "name": "data"
+    },
+    {
+      "name": "deactivation"
+    },
+    {
+      "name": "international-energy-agency"
+    },
+    {
+      "name": "operating-reserves"
+    },
+    {
+      "name": "power-system-operation"
+    },
+    {
+      "name": "power-systems"
+    },
+    {
+      "name": "proceedings"
+    },
+    {
+      "name": "production"
+    },
+    {
+      "name": "reserves"
+    },
+    {
+      "name": "transmission"
+    },
+    {
+      "name": "wind"
+    },
+    {
+      "name": "wind-power"
+    },
+    {
+      "name": "wind-power-generation"
+    },
+    {
+      "name": "wind-power-plants"
+    }
+  ],
+  "title": "Operating Reserves and Wind Power Integration: An International Comparison",
+  "url": "https://www.osti.gov/biblio/1046320"
+}

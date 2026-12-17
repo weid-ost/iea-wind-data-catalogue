@@ -2,23 +2,15 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and the licence shown, Creative Commons Attribution, was read by way of iea-wind.org, not from the DOI registry."
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
     },
     {
       "key": "access_status",
       "value": "unknown"
     },
     {
-      "key": "authors",
-      "value": "[{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2629 HS Delft, The Netherlands\",\"family\":\"Hagen\",\"given\":\"Luuk van\",\"name\":\"Hagen, Luuk van\",\"orcid\":\"0000-0003-0921-7508\"},{\"affiliation\":\"Airborne Wind Europe, Avenue de la Renaissance 1, 1000 Brussels, Belgium\",\"family\":\"Petrick\",\"given\":\"Kristian\",\"name\":\"Petrick, Kristian\",\"orcid\":\"0000-0001-8443-3556\"},{\"affiliation\":\"Ampyx Power B.V., Lulofsstraat 55, Unit 13, 2521 AL The Hague, The Netherlands\",\"family\":\"Wilhelm\",\"given\":\"Stefan\",\"name\":\"Wilhelm, Stefan\",\"orcid\":\"0000-0002-9338-2313\"},{\"affiliation\":\"Faculty of Aerospace Engineering, Delft University of Technology, 2629 HS Delft, The Netherlands\",\"family\":\"Schmehl\",\"given\":\"Roland\",\"name\":\"Schmehl, Roland\",\"orcid\":\"0000-0002-4112-841X\"}]"
-    },
-    {
       "key": "claims",
       "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-8-1153-2023\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-8-1153-2023\"}]"
-    },
-    {
-      "key": "container",
-      "value": "Energies"
     },
     {
       "key": "doi",
@@ -50,15 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:48:01Z"
-    },
-    {
-      "key": "license_mapped",
-      "value": "true"
-    },
-    {
-      "key": "license_raw",
-      "value": "https://creativecommons.org/licenses/by/4.0/"
+      "value": "2026-12-17T10:38:37Z"
     },
     {
       "key": "lifecycle_state",
@@ -66,23 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
-    },
-    {
-      "key": "published_date",
-      "value": "2023-02-09"
-    },
-    {
-      "key": "publisher",
-      "value": "MDPI AG"
-    },
-    {
-      "key": "resource_kind",
-      "value": "publication"
-    },
-    {
-      "key": "resource_type",
-      "value": "publication"
+      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
     },
     {
       "key": "source_id",
@@ -90,7 +58,7 @@
     },
     {
       "key": "source_key",
-      "value": "ed00081fd3bc2c6d~m2"
+      "value": "ed00081fd3bc2c6d~m5"
     },
     {
       "key": "source_system",
@@ -118,20 +86,14 @@
       "name": "task-48"
     }
   ],
-  "license_id": "cc-by",
+  "license_id": "notspecified",
   "name": "doi-10-3390-en16041750",
-  "notes": "A key motivation for airborne wind energy is its potential to reduce the amount of material required for the generation of renewable energy. On the other hand, the materials used for airborne systems’ components are generally linked to higher environmental impacts. This study presents comparative life-cycle analyses for future multi-megawatt airborne wind energy systems and conventional wind turbines, with both technologies operating in the same farm configuration and under matching environmental conditions. The analyses quantify the global warming potential and cumulative energy demand of the emerging and established wind energy technologies. The cumulative energy demand is subsequently also used to determine the energy payback time and the energy return on investment. The selected airborne wind energy system is based on the design of Ampyx Power, using a fixed-wing aircraft that is tethered to a generator on the ground. The conventional wind turbine is primarily based on the NREL 5 MW reference turbine. The results confirm that an airborne wind energy system uses significantly less material and generates electricity at notably lower impacts than the conventional wind turbine. Furthermore, the impacts of the wind turbine depend strongly on the local environmental conditions, while the impacts of the airborne wind energy system show only a minimal dependency. Airborne wind energy is most advantageous for operation at unfavourable environmental conditions for conventional systems, where the turbines require a large hub height.",
+  "notes": "",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [
-    {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.3390/en16041750"
-    }
-  ],
+  "resources": [],
   "state": "active",
   "tags": [],
-  "title": "Life-Cycle Assessment of a Multi-Megawatt Airborne Wind Energy System",
+  "title": "10.3390/en16041750",
   "url": "https://doi.org/10.3390/en16041750"
 }

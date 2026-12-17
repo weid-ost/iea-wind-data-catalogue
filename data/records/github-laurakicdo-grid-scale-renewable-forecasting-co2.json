@@ -1,0 +1,150 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T10:27:00Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T10:27:00Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|laurakicdo/grid-scale-renewable-forecasting-co2"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T10:27:00Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/laurakicdo/grid-scale-renewable-forecasting-co2\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-01"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "laurakicdo/grid-scale-renewable-forecasting-co2"
+    },
+    {
+      "key": "source_key",
+      "value": ":757fe2178cdd71295f75be1a564ce2229a08c5ef:b546d9ec494442e7~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/laurakicdo/grid-scale-renewable-forecasting-co2"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/laurakicdo/grid-scale-renewable-forecasting-co2\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-laurakicdo-grid-scale-renewable-forecasting-co2",
+  "notes": "Python grid analytics and machine learning project modeling German wind and solar generation (2015–2020), short-term forecasting with gradient boosting, and avoided CO₂ emissions (365.40 MtCO₂ baseline at 0.45 tCO₂/MWh) with full notebook code and PDF report.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/laurakicdo/grid-scale-renewable-forecasting-co2"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "co2-emissions"
+    },
+    {
+      "name": "data-analytics"
+    },
+    {
+      "name": "data-visualization"
+    },
+    {
+      "name": "energy-analytics"
+    },
+    {
+      "name": "machine-learning"
+    },
+    {
+      "name": "pandas"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "scikit-learn"
+    },
+    {
+      "name": "solar-energy"
+    },
+    {
+      "name": "time-series-forecasting"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "laurakicdo/grid-scale-renewable-forecasting-co2",
+  "url": "https://github.com/laurakicdo/grid-scale-renewable-forecasting-co2"
+}

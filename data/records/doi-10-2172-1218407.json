@@ -1,0 +1,167 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by OSTI, the repository that holds the work, which serves its full text."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"VTT Technical Research Centre of Finland, Espoo (Finland)\",\"name\":\"Holttinen, Hannele\"},{\"affiliation\":\"DTU Risø, Roskilde (Denmark)\",\"name\":\"Meibom, Peter\"},{\"affiliation\":\"Energinet, Erritsø (Denmark)\",\"name\":\"Orths, Antje\"},{\"affiliation\":\"University College Dublin (Ireland)\",\"name\":\"O'Malley, Mark\"},{\"affiliation\":\"Delft Univ. of Technology (Netherlands)\",\"name\":\"Ummels, Bart C.\"},{\"affiliation\":\"SINTEF, Trondheim (Norway)\",\"name\":\"Tande, John Olav\"},{\"affiliation\":\"Instituto Nacional de Engenharia, Tecnologia e Inovação, Lisbon (Portugal)\",\"name\":\"Estanqueiro, Ana\"},{\"affiliation\":\"University of Castilla–La Mancha (Spain)\",\"name\":\"Gomez, Emilio\"},{\"affiliation\":\"Utility Wind Integration Group (UWIG), Reston, VA (United States)\",\"name\":\"Smith, J. Charles\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Ela, Erik\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Parsons, Brian\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T10:25:57Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1218407\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.2172/1218407"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T10:25:57Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.2172/1218407"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Its OSTI record names IEA Wind."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T10:25:57Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1218407\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2008-06-01"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"1218407\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/CP-500-43540\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"}]"
+    },
+    {
+      "key": "report_number",
+      "value": "NREL/CP-500-43540"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "technical-report"
+    },
+    {
+      "key": "source_id",
+      "value": "1218407"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-08-21T09:45:04Z~m2"
+    },
+    {
+      "key": "source_system",
+      "value": "osti"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"osti\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://www.osti.gov/biblio/1218407"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://www.osti.gov/biblio/1218407\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "doi-10-2172-1218407",
+  "notes": "There are a multitude of studies completed and ongoing related to the cost of wind integration. However, the results are not easy to compare. An international forum for exchange of knowledge of power system impacts of wind power has been formed under the IEA Implementing Agreement on Wind Energy. IEA WIND R&amp;D Task 25 on “Design and Operation of Power Systems with Large Amounts of Wind Power” produced a state-of-the-art report in October 2007, where the most relevant wind-power grid integration studies were analyzed, especially regarding methodologies and input data. This paper summarizes the results from 18 case studies, with discussion on differences in methodology as well as issues that have been identified to impact the cost of wind integration.",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [
+    {
+      "name": "Full text at OSTI",
+      "url": "https://www.osti.gov/servlets/purl/1218407"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "17-wind-energy"
+    },
+    {
+      "name": "electric-utilities"
+    },
+    {
+      "name": "europe"
+    },
+    {
+      "name": "grid-integration"
+    },
+    {
+      "name": "iea"
+    },
+    {
+      "name": "iea-collaboration"
+    },
+    {
+      "name": "integration"
+    },
+    {
+      "name": "power-system-operation"
+    },
+    {
+      "name": "power-systems"
+    },
+    {
+      "name": "reserve-requirements"
+    },
+    {
+      "name": "task-25"
+    },
+    {
+      "name": "wind"
+    },
+    {
+      "name": "wind-integration"
+    },
+    {
+      "name": "wind-power"
+    }
+  ],
+  "title": "Impacts of Large Amounts of Wind Power on Design and Operation of Power Systems; Results of IEA Collaboration",
+  "url": "https://www.osti.gov/biblio/1218407"
+}
