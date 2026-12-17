@@ -9,3 +9,7 @@ node_modules/
 dist/
 .astro/
 slides/
+
+# The harvest stages hand each other files here (ADR-0044); carried between
+# runs by the Actions cache, never committed.
+.harvest/

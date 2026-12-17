@@ -98,5 +98,5 @@ rather than side effects:
 
 ## Source
 
-`design/design-system.md` §6; `harvest/CONTRACT.md` §11; [[decision-history]]
+`design/design-system.md` §6; `tests/test_site_rendering_promises.py`; [[decision-history]]
 §2 turns 2–3.

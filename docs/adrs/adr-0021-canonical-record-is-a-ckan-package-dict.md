@@ -91,4 +91,4 @@ per record in `data/records/<slug>.json`, directly POSTable to `package_create`
 
 ## Source
 
-`harvest/CONTRACT.md` §§7–8; [[decision-history]] §2 turn 3.
+`harvest/record_schema.py`, `harvest/ckan_compat.py` and `tests/test_record_rules.py`; [[decision-history]] §2 turn 3.

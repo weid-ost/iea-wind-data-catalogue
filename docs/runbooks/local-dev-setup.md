@@ -40,10 +40,12 @@ cd iea-wind-data-catalogue
 make sync
 ```
 
-`make sync` runs `uv sync --frozen --dev`. **`--frozen` is deliberate**: a stale
-`uv.lock` fails loudly instead of being silently rewritten. If it fails, the
-lockfile and `pyproject.toml` genuinely disagree and that is a change someone
-must make on purpose — do not "fix" it by dropping `--frozen`.
+`make sync` runs `uv sync --locked --dev`. **`--locked` is deliberate**: a
+`uv.lock` that no longer matches `pyproject.toml` fails loudly, instead of
+being silently rewritten (plain `uv sync`) or installed as it stands
+(`--frozen`, which never checks it). If it fails, the lockfile and
+`pyproject.toml` genuinely disagree, and that is a change someone must make on
+purpose with `uv lock` — do not "fix" it by dropping `--locked`.
 
 This creates `.venv/` with CPython 3.12.8 and exactly five packages' worth of
 direct dependencies: `httpx`, `trafilatura`, `pydantic`, `pyyaml`, plus `pytest`
@@ -79,11 +81,13 @@ wdh        tier 2  enabled  harvest.adapters.wdh.WindDataHubAdapter
 zenodo     tier 1  enabled  harvest.adapters.zenodo.ZenodoAdapter
 ```
 
-Eight sources. Every one is read in full; the only cap is on what a run
-writes, `--max-changes`, and it is not a per-source setting
+Eight sources. The only cap is `max_records`, the changed observations one
+source may have pending (`sources.yaml -> pipeline`, `--max-records`), one
+value for every source; there is no per-source setting
 ([[run-a-harvest-locally]] §2). arXiv has no listing of its own: it only
-describes the arXiv DOIs the catalogue holds (#65), so on a clone with no
-events it asks nothing.
+describes, in the describe stage, the arXiv DOIs the catalogue holds or a
+fetched observation cites (#65), so on a clone with no events it asks
+nothing.
 
 Finally, confirm the gate runs:
 
@@ -107,8 +111,8 @@ make            # the help target — lists every command with its description
 
 | Command | Does |
 |---|---|
-| `make sync` | install the pinned environment (`uv sync --frozen --dev`) |
-| `make harvest` | harvest every enabled source (`MAX_CHANGES=N` overrides the cap on writes) and materialise |
+| `make sync` | install the pinned environment (`uv sync --locked --dev`) |
+| `make harvest` | run the four harvest stages over every enabled source (`MAX_RECORDS=N` overrides the cap per source) and materialise |
 | `make materialize` | replay `data/events/` into `data/records/` |
 | `make validate` | the CKAN-compat gate alone |
 | `make test` | `uv run pytest` |
@@ -121,7 +125,8 @@ make            # the help target — lists every command with its description
 The underlying CLI, if you prefer it:
 
 ```sh
-uv run python -m harvest run [--source X] [--max-changes N] [--dry-run] [--no-materialize]
+uv run python -m harvest run [--source X] [--max-records N] [--dry-run] [--no-materialize]
+uv run python -m harvest fetch | describe | infer | record    # one stage at a time (run-a-harvest-locally §1)
 uv run python -m harvest materialize [--no-prune]
 uv run python -m harvest validate
 uv run python -m harvest extract [--limit N]

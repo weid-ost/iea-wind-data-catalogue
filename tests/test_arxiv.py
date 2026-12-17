@@ -14,11 +14,11 @@ from pathlib import Path
 import pytest
 
 from harvest import config
-from harvest import http as harvest_http
 from harvest.adapters import get_adapter
 from harvest.adapters.arxiv import ArxivAdapter, entries, full_text, withdrawn
-from harvest.adapters.base import SourceConfig, SourceUnreachable
-from harvest.describe import DESCRIBE_ROUTE
+from harvest.adapters.base import SourceConfig
+from harvest.describe import DESCRIBE_ROUTE, describe_stage
+from harvest.pipeline import Settings, WorkDir
 from harvest.events import record_scrape, resolve
 from harvest.http import FetchResult
 from harvest.access import derive_access
@@ -191,11 +191,29 @@ class TestAccess:
 # ---------------------------------------------------------------------------
 
 
+def described(adapter: ArxivAdapter, events: Path, seconds: float | None = None
+              ) -> tuple[list[RawObservation], dict]:
+    """What the describe stage stored from arXiv, and its report of arXiv's turn."""
+    work = WorkDir(events / "work")
+    report = describe_stage(work, deadline_seconds=seconds, settings=Settings(),
+                            events_dir=events, adapters={"arxiv": adapter})
+    raws = [RawObservation.model_validate(entry["raw"])
+            for entry in work.described_entries("arxiv") if entry.get("raw")]
+    return raws, report["authorities"].get("arxiv", {})
+
+
 class TestHarvest:
+    def test_its_own_routes_read_nothing(self, tmp_path: Path) -> None:
+        """arXiv only describes: the fetch stage asks it nothing (ADR-0044)."""
+        hold(tmp_path, CANONICAL)
+        client = Answers({})
+        assert list(adapter_with(client, tmp_path).harvest()) == []
+        assert client.urls == []
+
     def test_it_asks_about_every_arxiv_doi_in_one_request(self, tmp_path: Path) -> None:
         hold(tmp_path, CANONICAL, WITHDRAWN, "10.5281/zenodo.1")
         client = Answers({"id_list=": (200, feed("arx-02-withdrawn-no-files", "arx-01-canonical"))})
-        observations = list(adapter_with(client, tmp_path).harvest())
+        observations, _ = described(adapter_with(client, tmp_path), tmp_path)
         assert client.urls == [
             "https://export.arxiv.org/api/query?id_list=0910.4008%2C2006.07598&max_results=2"
         ]
@@ -209,7 +227,7 @@ class TestHarvest:
             "id_list=0910.4008&": (200, atom("arx-02-withdrawn-no-files")),
             "id_list=2006.07598&": (200, atom("arx-01-canonical")),
         })
-        observations = list(adapter_with(client, tmp_path, batch=1).harvest())
+        observations, _ = described(adapter_with(client, tmp_path, batch=1), tmp_path)
         assert len(client.urls) == 2
         assert len(observations) == 2
 
@@ -217,48 +235,33 @@ class TestHarvest:
         payload = entries(atom("arx-01-canonical"))[0]
         assert ArxivAdapter.source_key_for(payload) == "2006.07598v2|2020-06-16T11:55:05Z~m1"
 
-    def test_a_failed_request_is_unread_and_the_source_unreachable_if_all_failed(
-        self, tmp_path: Path
-    ) -> None:
+    def test_a_failed_request_is_unread_and_not_reached(self, tmp_path: Path) -> None:
         hold(tmp_path, CANONICAL)
         adapter = adapter_with(Answers({"id_list=": (429, "Rate exceeded.")}), tmp_path)
-        with pytest.raises(SourceUnreachable):
-            list(adapter.harvest())
-        assert adapter.unread == [
+        observations, turn = described(adapter, tmp_path)
+        assert observations == []
+        assert (turn["failed"], turn["not_found"]) == (1, 0)
+        assert turn["unread"] == [
             f"describe: arXiv's record of 1 DOI(s) from {CANONICAL}: HTTP 429"
         ]
 
     def test_an_answer_that_is_not_atom_is_unread(self, tmp_path: Path) -> None:
         hold(tmp_path, CANONICAL)
         adapter = adapter_with(Answers({"id_list=": (200, "<html>maintenance</html>")}), tmp_path)
-        with pytest.raises(SourceUnreachable):
-            list(adapter.harvest())
-        assert "unexpected response" in adapter.unread[0]
+        _, turn = described(adapter, tmp_path)
+        assert "unexpected response" in turn["unread"][0]
 
     def test_nothing_held_asks_nothing_and_is_not_a_failure(self, tmp_path: Path) -> None:
         client = Answers({})
-        assert list(adapter_with(client, tmp_path).harvest()) == []
-        assert client.urls == []
+        observations, turn = described(adapter_with(client, tmp_path), tmp_path)
+        assert (observations, client.urls, turn["unread"]) == ([], [], [])
 
-    def test_it_stops_when_its_hosts_time_is_spent(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_it_stops_at_the_stage_s_deadline_and_says_what_waits(self, tmp_path: Path) -> None:
         hold(tmp_path, CANONICAL, WITHDRAWN)
-        monkeypatch.setattr(harvest_http.PACER, "spent", lambda url: "export.arxiv.org" in url)
         client = Answers({})
-        adapter = adapter_with(client, tmp_path, batch=1)
-        assert list(adapter.harvest()) == []
+        _, turn = described(adapter_with(client, tmp_path, batch=1), tmp_path, seconds=0)
         assert client.urls == []
-        assert adapter.unread == [
-            "describe: 2 DOI(s) wait for the next run, because export.arxiv.org has had its "
-            "time for this run"
-        ]
-
-    def test_an_adapter_not_told_where_the_log_is_asks_nothing(self) -> None:
-        client = Answers({})
-        adapter = ArxivAdapter(client=client)
-        assert list(adapter.harvest()) == []
-        assert client.urls == []
+        assert turn["not_reached"] == 2
 
 
 class TestRegistration:

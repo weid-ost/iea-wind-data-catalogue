@@ -33,12 +33,13 @@ first test that tells the two apart wins (ADR-0042 as amended by #63, fixture
    among its ``alias_dois``; else a ``HasVersion`` / ``IsVersionOf`` statement
    says which, and no statement says the opposite;
 2. **the published version beats its preprint**, and a newer version an older
-   one, by ``IsPreprintOf`` / ``IsNewVersionOf`` and their inverses;
+   one, by ``IsPreprintOf``, ``IsPreviousVersionOf``, ``IsObsoletedBy``,
+   ``IsSupersededBy`` and their inverses (:data:`SUPERSEDED_BY_RELATIONS`);
 3. **the publishing site beats a listing of it**: a record with a DOI of its own
    beats one keyed on a source's id, which beats one keyed on a title hash;
 4. **the original beats a copy of it**: the record that declares itself
-   ``IsIdenticalTo`` or ``IsVariantFormOf`` the other is the
-   copy;
+   ``IsIdenticalTo`` or ``IsVariantFormOf`` the other is the copy, and so is
+   the other of one declaring ``IsOriginalFormOf`` or ``IsSourceOf``;
 5. otherwise the identity keys in order, only so that the same pair always
    comes out the same way. That is no judgement, and a person confirming a
    pair it decided may turn it round. Two DOI records that no statement
@@ -46,6 +47,13 @@ first test that tells the two apart wins (ADR-0042 as amended by #63, fixture
 
 Which source describes a record best (``sources.yaml`` precedence) is not a
 test: it ranks a description, not the place a work was published.
+
+A merge the first two tests decided ends its evidence with what decided it
+("…; the concept DOI is listed and the version DOI is linked from it"). A
+candidate whose primary is already merged into its secondary, which a rule
+change can leave behind, is reported as a ``dedupe_error`` and not applied:
+applying it too would suppress both records, and reversing the old merge is a
+person's decision ([[correct-a-record]] §6).
 
 ### What "merge" means here, given an append-only log
 

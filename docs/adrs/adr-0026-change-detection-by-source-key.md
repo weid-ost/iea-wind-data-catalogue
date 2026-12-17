@@ -6,13 +6,23 @@ status: accepted
 date: 2026-08-31
 deciders: [project author (OST)]
 supersedes: ["ADR-0026 (rev 1, turn 11: value-comparison event stream)"]
-related: [adr-0037-events-are-the-source-of-truth, adr-0038-source-metadata-is-never-updated-only-annotated, adr-0025-the-extraction-cache-is-committed, add-a-source-adapter, adr-0042-the-concept-doi-is-the-record, adr-0041-a-mapping-improvement-must-reach-the-existing-corpus, adr-0043-what-belongs-in-the-catalogue]
+related: [adr-0044-the-harvest-is-a-staged-pipeline, adr-0037-events-are-the-source-of-truth, adr-0038-source-metadata-is-never-updated-only-annotated, adr-0025-the-extraction-cache-is-committed, add-a-source-adapter, adr-0042-the-concept-doi-is-the-record, adr-0041-a-mapping-improvement-must-reach-the-existing-corpus, adr-0043-what-belongs-in-the-catalogue]
 tags: [harvest, reconciliation, events]
 ---
 
 # ADR-0026 — Change detection: a per-adapter record-level source key
 
 ## Status
+
+> **Amended 2026-12-16 (#80, [[adr-0044-the-harvest-is-a-staged-pipeline]]):
+> the source key is compared twice, and the cap counts what is pending.** The
+> harvest is now four stages. The fetch stage skips an observation whose key the
+> log already holds for its `(source_system, source_id)`, and the record stage
+> writes only what changed, by the same rule (with #28's new-route rule). The
+> cap is `max_records`, the changed observations pending per source from fetch
+> until recorded, and it stops the fetch, not the write; unchanged observations
+> never count. `run_adapter` stays, for one source in memory, as the stages'
+> composition.
 
 > **Amended 2026-12-15 (#28): a new discovery route is also a change.** The
 > source key says whether the source's metadata changed. It cannot say that a
@@ -31,11 +41,12 @@ tags: [harvest, reconciliation, events]
 > count as seen and unchanged without their keys being compared, because the
 > page is the one whose changes were all written. Validators are kept only by
 > a run that wrote every change it found, and only beside the event log they
-> stand for; any change to the code the adapter runs (a `MAPPING_VERSION` bump,
-> [[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]], included:
-> its module and every harvest module it imports, since the final review of
-> #62, not the materialiser's)
-> or to the source's `sources.yaml` entry discards them. So no change can hide
+> stand for; a `MAPPING_VERSION` bump
+> ([[adr-0041-a-mapping-improvement-must-reach-the-existing-corpus]]) or a
+> change to the source's `sources.yaml` entry discards them. (Until #86 any
+> change to the bytes of the adapter's module or of a harvest module it
+> imported did too, comments included; a change that should reach the pages
+> already read is now declared by the bump.) So no change can hide
 > behind a 304. The run report counts these records as `not_modified`, and a
 > no-op run now also changes `data/state/fetch-state.json` wherever a page
 > moved. Fixture `x-34`.
@@ -170,5 +181,5 @@ done at record granularity where it is cheap. The two models from turns 11 and
 
 ## Source
 
-`harvest/CONTRACT.md` §3; `harvest/adapters/base.py`; `harvest/events.py`
+`tests/test_source_keys.py`; `harvest/adapters/base.py`; `harvest/events.py`
 `has_changed`; [[decision-history]] §2 turns 11–12.

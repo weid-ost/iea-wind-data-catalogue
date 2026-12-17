@@ -65,8 +65,9 @@ jobs:
         run: uv python install
 
       - name: Install the pinned environment
-        # --frozen: a stale lockfile must fail loudly, not be silently rewritten.
-        run: uv sync --frozen --dev
+        # --locked: a lockfile that no longer matches pyproject.toml must fail
+        # loudly, not be silently rewritten or installed unchecked.
+        run: uv sync --locked --dev
 
       - name: Gate 1 — tests
         run: uv run pytest
@@ -88,6 +89,21 @@ jobs:
             exit 1
           fi
           echo "replay: byte-stable"
+
+      - name: Gate 3b — the event log only grows
+        # ADR-0037 §1: data/events/ is append-only. Against the pull request's
+        # base, or the commit before a push, no log may lose or change a line.
+        # tests/test_event_log_shape.py holds the rule; this gives it the base.
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BASE_SHA}" ] || [ "${BASE_SHA}" = "0000000000000000000000000000000000000000" ]; then
+            echo "no base to compare with (a new branch): nothing to check"; exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "${BASE_SHA}"
+          EVENTS_BASE="${BASE_SHA}" uv run pytest -q -o addopts="" -p no:cacheprovider \
+            "tests/test_event_log_shape.py" -k test_nothing_committed_is_rewritten_or_deleted
 
       - name: Gate 4 — palette reproducibility and WCAG contrast table
         # design/gen.py rewrites design/palette.json IN PLACE (it resolves the

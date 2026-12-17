@@ -1,8 +1,8 @@
 # ==============================================================================
 # catalogue.yml — THE workflow.
 #
-# harvest -> materialize -> validate -> commit heartbeat -> build site -> deploy
-# Pages, all in ONE workflow run.
+# fetch -> describe -> infer -> record (materialize, validate) -> commit
+# heartbeat -> build site -> deploy Pages, all in ONE workflow run.
 #
 # Why one workflow and not three: pushes made with GITHUB_TOKEN deliberately do
 # not trigger further workflows, so a separate workflow listening for the
@@ -23,8 +23,13 @@
 #             returns None and the page queues to data/state/pending-extraction.json.
 #             Only validate-ckan-compat fails the run.
 #   ADR-0034  Pinned everything: ubuntu-24.04 (never a floating runner label),
-#             actions pinned to commit SHAs, uv pinned, `uv sync --frozen`,
+#             actions pinned to commit SHAs, uv pinned, `uv sync --locked`,
 #             Node pinned exactly, `npm ci`.
+#   ADR-0044  The harvest is four stages, one step each, each stopping itself
+#             at its deadline (sources.yaml -> pipeline) inside its step's
+#             timeout. They hand each other files in .harvest/, which the
+#             Actions cache carries to the next run. Nothing reaches data/events
+#             or data/records unless the Record step succeeded.
 #
 # NEVER runs on pull_request. See ci.yml for the PR gates.
 #
@@ -32,10 +37,10 @@
 # the current head of main. Use it to (re)publish the site without a harvest,
 # e.g. after a site-only change. It makes no commit, so it is NOT a keepalive.
 #
-# >>> UNTESTED: this file has never executed. It cannot be run locally and has
-# >>> deliberately not been pushed. Its YAML parses and every command it invokes
-# >>> is cross-checked against the Makefile / `python -m harvest` CLI, but the
-# >>> first real run is the first proof. Watch it. <<<
+# >>> The four-step harvest (ADR-0044) has not yet run in Actions. Its YAML
+# >>> parses, tests/test_pipeline.py holds its timeouts to sources.yaml, and
+# >>> every stage has run locally, but its first dispatch is the first proof
+# >>> of the steps, the cache and the commit condition together. Watch it. <<<
 # ==============================================================================
 
 name: catalogue
@@ -47,8 +52,8 @@ on:
     - cron: "17 4 * * 1"
   workflow_dispatch:
     inputs:
-      max_changes:
-        description: "Most new or changed records one source may write in this run. Blank = the harvester's default (50). Every source is read in full either way; raise this to write a backlog in one go."
+      max_records:
+        description: "Most changed observations one source may have pending, fetched this run or carried from an earlier one. Blank = sources.yaml's (50). Raise it to work through a backlog in one go."
         required: false
         default: ""
       source:
@@ -81,7 +86,7 @@ jobs:
   # 1. Harvest. The only job with write access to the repository.
   # ---------------------------------------------------------------------------
   harvest:
-    name: harvest, materialize, validate, commit
+    name: fetch, describe, infer, record, commit
     runs-on: ubuntu-24.04
     # Guardrail: the write-capable job only ever runs on main. Stated literally
     # rather than derived from the event payload — an expression that evaluates
@@ -93,13 +98,12 @@ jobs:
     # inputs context is empty and the whole clause is false, so the heartbeat
     # path is untouched.
     if: github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.skip_harvest == true)
-    # The hosts' request-time budgets (sources.yaml -> hosts) add up to 30
-    # minutes; pacing and 429 waits add about 7 more on a bad day, and the run's
-    # deadline (harvest.http.MAX_SECONDS_PER_RUN, 40 minutes) stops all asking
-    # before that can run on. The 10 left cover setup, materialise, the gate and
-    # the commit. A cold read measured 13 minutes from a laptop on 2026-12-15.
-    # tests/test_http.py holds the deadline to this number.
-    timeout-minutes: 50
+    # Every step's timeout (sources.yaml -> pipeline -> stages), plus setup,
+    # the commit and a margin. Each stage stops itself at its deadline, minutes
+    # inside its step's timeout; the step timeout is the backstop for a stage
+    # that hangs, and the steps after it still run on what it wrote.
+    # tests/test_pipeline.py holds these numbers to sources.yaml.
+    timeout-minutes: 65
     permissions:
       contents: write # the heartbeat commit, and only here
       # Workload Identity Federation to Claude's API (ADR-0030 as amended): the
@@ -129,16 +133,75 @@ jobs:
         run: uv python install
 
       - name: Install the pinned environment
-        # --frozen: a stale uv.lock fails loudly instead of being rewritten.
-        run: uv sync --frozen --dev
+        # --locked: a uv.lock that no longer matches pyproject.toml fails
+        # loudly, instead of being rewritten or installed unchecked.
+        run: uv sync --locked --dev
 
-      - name: Harvest
-        id: harvest
+      - name: Check the inputs
+        id: inputs
         env:
           # Inputs are read through the environment, never interpolated into the
           # shell, so a dispatch input cannot become a command.
-          INPUT_MAX_CHANGES: ${{ inputs.max_changes }}
+          INPUT_MAX_RECORDS: ${{ inputs.max_records }}
           INPUT_SOURCE: ${{ inputs.source }}
+        run: |
+          set -euo pipefail
+          max_records="${INPUT_MAX_RECORDS:-}"
+          case "$max_records" in
+            '') ;;  # no override: sources.yaml's applies
+            *[!0-9]*) echo "::error::max_records must be a non-negative integer, got '$max_records'"; exit 2 ;;
+          esac
+          source_name="${INPUT_SOURCE:-}"
+          case "$source_name" in
+            '') ;;
+            *[!a-z0-9_-]*) echo "::error::source must match [a-z0-9_-]+, got '$source_name'"; exit 2 ;;
+          esac
+          echo "max_records=${max_records}" >> "$GITHUB_OUTPUT"
+          echo "source=${source_name}" >> "$GITHUB_OUTPUT"
+          echo "::notice::harvest ${max_records:+--max-records $max_records} ${source_name:+--source $source_name}"
+
+      - name: Restore the work directory
+        # What earlier runs fetched or were told and did not record yet: it
+        # counts against max_records, so a backlog never grows past it. Only
+        # saves work: with no cache (eviction, the first run) the run fetches
+        # again and records the same.
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .harvest
+          key: harvest-work-${{ github.run_id }}
+          restore-keys: harvest-work-
+
+      # Each stage stops itself at its deadline (sources.yaml -> pipeline),
+      # keeping every file it has written whole. `timeout-minutes` is the
+      # backstop, at least 3 minutes later. The stages after one that failed
+      # or timed out still run (`!cancelled()`), on whatever it wrote.
+      - name: Fetch
+        id: fetch
+        timeout-minutes: 21
+        env:
+          MAX_RECORDS: ${{ steps.inputs.outputs.max_records }}
+          SOURCE: ${{ steps.inputs.outputs.source }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          args=(fetch)
+          if [ -n "${MAX_RECORDS}" ]; then args+=(--max-records "${MAX_RECORDS}"); fi
+          if [ -n "${SOURCE}" ]; then args+=(--source "${SOURCE}"); fi
+          uv run python -m harvest "${args[@]}"
+
+      - name: Describe
+        id: describe
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
+        timeout-minutes: 13
+        run: uv run python -m harvest describe
+
+      - name: Infer
+        id: infer
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
+        timeout-minutes: 9
+        env:
+          MAX_RECORDS: ${{ steps.inputs.outputs.max_records }}
+          SOURCE: ${{ steps.inputs.outputs.source }}
           # ADR-0030 / ADR-0035 (as amended): Claude's Messages API over plain
           # httpx, no vendor SDK. The credential is minted per run from this
           # job's GitHub identity (id-token: write above); the four IDs are
@@ -148,34 +211,41 @@ jobs:
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-
-          max_changes="${INPUT_MAX_CHANGES:-}"
-          case "$max_changes" in
-            '') ;;  # no override: the harvester's default applies
-            *[!0-9]*) echo "::error::max_changes must be a non-negative integer, got '$max_changes'"; exit 2 ;;
-          esac
-
-          args=(run)
-          if [ -n "$max_changes" ]; then args+=(--max-changes "$max_changes"); fi
-
-          source_name="${INPUT_SOURCE:-}"
-          if [ -n "$source_name" ]; then
-            case "$source_name" in
-              *[!a-z0-9_-]*) echo "::error::source must match [a-z0-9_-]+, got '$source_name'"; exit 2 ;;
-            esac
-            args+=(--source "$source_name")
-          fi
-
-          echo "::notice::harvest run ${max_changes:+--max-changes $max_changes} ${source_name:+--source $source_name}"
-
-          # Exit 0 = the run completed and the CKAN gate passed.
-          # Exit 1 = validate-ckan-compat FAILED. That is the ONE thing allowed
-          #          to fail the run (ADR-0031). An unreachable source, an auth
-          #          wall or an unavailable model are reported, not fatal.
+          args=(infer)
+          if [ -n "${MAX_RECORDS}" ]; then args+=(--max-records "${MAX_RECORDS}"); fi
+          if [ -n "${SOURCE}" ]; then args+=(--source "${SOURCE}"); fi
           uv run python -m harvest "${args[@]}"
+
+      - name: Record
+        id: record
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
+        timeout-minutes: 8
+        # The only step that writes data/events/ and data/records/. Exit 1 =
+        # validate-ckan-compat FAILED, or recording itself failed: the ONE
+        # thing allowed to fail the run (ADR-0031). An unreachable source, an
+        # auth wall, an unavailable model or a passed deadline are reported in
+        # data/state/last-run.json, not fatal.
+        run: uv run python -m harvest record
+
+      - name: Save the work directory
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .harvest
+          key: harvest-work-${{ github.run_id }}
+
+      - name: Upload the work directory
+        # What each stage read and decided, for debugging a run (14 days).
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: harvest-work
+          path: .harvest
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Commit the heartbeat
         # ALWAYS. Including when nothing changed upstream, and including when
@@ -187,17 +257,17 @@ jobs:
         # would skip exactly the no-op runs the keepalive exists for. Do not add
         # one (re-enable-a-dormant-cron §3.3).
         #
-        # But never commit events without their records (#48). A harvest that
-        # failed or was cancelled can stop after appending events and before
-        # materialising them: on 15 December 2026 the job hit its time limit
-        # inside the Harvest step, and this step committed 33 event files and
-        # no records (c75fb23), which left data/records/ stale against
-        # data/events/ and failed the replay gate on every branch. So unless
-        # the harvest succeeded, its events and records are put back as they
-        # were, and only data/state/ and data/cache/ are committed: the run's
-        # state and the paid-for extraction cache, which is keyed by content
-        # and holds no record. Upstream still has what was put back, so the
-        # next run finds the same changes and writes them.
+        # But never commit events without their records (#48). Only the
+        # Record step writes either, and it can stop after appending events and
+        # before materialising them: on 15 December 2026 the job hit its time
+        # limit mid-harvest, and this step committed 33 event files and no
+        # records (c75fb23). So unless the Record step succeeded, its events
+        # and records are put back as they were, and only data/state/ and
+        # data/cache/ are committed: the run's state and the paid-for
+        # extraction cache, which is keyed by content and holds no record. The
+        # Record step removes what it fetched from .harvest/ only once the
+        # gate has passed, so what it could not keep stays pending, and the
+        # next run records it.
         #
         # The fetch state (data/state/fetch-state.json, #29) goes back with
         # them. Its validators stand for pages whose changes are in the events,
@@ -209,7 +279,7 @@ jobs:
         # put back here too.
         if: always()
         env:
-          HARVEST_OUTCOME: ${{ steps.harvest.outcome }}
+          HARVEST_OUTCOME: ${{ steps.record.outcome }}
         run: |
           set -euo pipefail
 
@@ -217,7 +287,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if [ "${HARVEST_OUTCOME}" != "success" ]; then
-            echo "::warning::the Harvest step ended '${HARVEST_OUTCOME}', so its events, records and fetch state are not committed (#48, #29)"
+            echo "::warning::the Record step ended '${HARVEST_OUTCOME}', so its events, records and fetch state are not committed (#48, #29)"
             git checkout HEAD -- data/events data/records
             git clean -fdq -- data/events data/records
             # Not in HEAD before the first successful run: then remove it.
@@ -277,7 +347,7 @@ jobs:
               echo '</details>'
             else
               echo "**No run report was written.** That is a bug: "
-              echo "\`RunReport.write\` is called unconditionally in \`cmd_run\`."
+              echo "\`RunReport.write\` is called unconditionally in \`cmd_record\`."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -356,7 +426,7 @@ jobs:
         if: steps.detect.outputs.present == 'true'
         working-directory: site
         # A malformed record fails this build — the Zod collection schema is the
-        # validate-ckan-compat gate restated (CONTRACT §11, fixture x-08).
+        # validate-ckan-compat gate restated (tests/test_ckan_compat.py, fixture x-08).
         run: npm run build
 
       - name: Upload the Pages artifact

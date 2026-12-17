@@ -5,13 +5,35 @@ title: A mapping improvement must reach the records already harvested
 status: accepted
 date: 2026-09-08
 deciders: [project author (OST)]
-related: [adr-0026-change-detection-by-source-key, adr-0037-events-are-the-source-of-truth, adr-0038-source-metadata-is-never-updated-only-annotated, adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels, adr-0042-the-concept-doi-is-the-record, run-a-harvest-locally, adr-0043-what-belongs-in-the-catalogue, correct-a-record]
+related: [adr-0044-the-harvest-is-a-staged-pipeline, adr-0026-change-detection-by-source-key, adr-0037-events-are-the-source-of-truth, adr-0038-source-metadata-is-never-updated-only-annotated, adr-0040-vocabulary-is-defined-once-and-shown-at-two-levels, adr-0042-the-concept-doi-is-the-record, run-a-harvest-locally, adr-0043-what-belongs-in-the-catalogue, correct-a-record]
 tags: [harvest, adapters, change-detection, backfill]
 ---
 
 # ADR-0041 — A mapping improvement must reach the records already harvested
 
 ## Status
+
+> **Amended 2026-12-17 (#86): the bump is also what discards a source's fetch
+> state, and it covers `harvest()` as well as `map()`.** A source's
+> conditional-GET validators (#29) were discarded whenever the bytes of the
+> adapter's module, or of any harvest module it imports, changed, so a comment
+> or docstring edit cost a full read of every source; GitHub's is more requests
+> than an hour's Actions token allows. They are now kept by the source's
+> `MAPPING_VERSION` and its `sources.yaml` entry only
+> (`harvest.adapters.base.fetch_state_scope`). So bump it whenever a change
+> should reach what the source has already read: `map()` preserving something
+> new, as before, and now also `harvest()` yielding something different for a
+> page it has read (a route, a DOI's spelling), including such a change made
+> in a module the adapter imports. A change that alters no output needs no
+> bump and costs no read.
+>
+> **Amended 2026-12-16 (#80, [[adr-0044-the-harvest-is-a-staged-pipeline]]):
+> the describe step is a stage, and the cap is `max_records`.** Describing is
+> the pipeline's second stage, with its own deadline: a DOI the catalogue holds
+> and its authority has not described is asked first, and the four-weekly
+> refresh comes after, in the time left. "Within each host's time budget" now
+> reads "within the describe stage's deadline". A bump's re-writes are spread
+> under `max_records` (formerly `max_changes`), 50 per source.
 
 > **Amended 2026-12-15 (#18, #65): IEA Wind's own library serving a
 > publication's file states it open, after every other source.** The live
@@ -145,7 +167,7 @@ tags: [harvest, adapters, change-detection, backfill]
 > describe step, and `identity_override` (§4) is gone.** Every DOI the catalogue
 > holds is now described by its authority, the registry that minted it (DataCite
 > or Crossref) and Zenodo for a Zenodo DOI, each payload mapped by that adapter's
-> own `map()` under its own `source_system` (`harvest/describe.py`, CONTRACT §3).
+> own `map()` under its own `source_system` (`harvest/describe.py`).
 > The "never re-fetches" queue of §3 becomes: a DOI that lacks the authority's
 > description is asked every run, and one already described is refreshed once
 > every four weeks, within each host's time budget. Since #52 every adapter keys
@@ -193,7 +215,8 @@ Each adapter may declare a `MAPPING_VERSION`, folded into the source key:
 "<revision>@<version DOI>~m2"
 ```
 
-Bump it when `map()` starts preserving something it did not preserve before, and
+Bump it when `map()` starts preserving something it did not preserve before (or,
+since #86, when `harvest()` yields something different for a page it has read), and
 the next run re-scrapes every record of that source **exactly once**, then
 resumes ordinary change detection. Zenodo is at `2`: preserve
 `metadata.resource_type` as `extra.zenodo_resource_type`.
@@ -288,7 +311,7 @@ merges belong to the reconciler — [[adr-0042-the-concept-doi-is-the-record]].
   schedule question rather than a correctness one.
   *(Amended 2026-12-15: it did not drain. The cap counted records read, the
   community sweep spent all of it every week, and the backfill's budget was
-  zero. The cap now counts records written (`max_changes`, CONTRACT §1), the
+  zero. The cap now counts records written (`max_changes`, since ADR-0044 `max_records`), the
   backfill reads its whole queue every run, and a bump's re-writes are spread
   over weekly runs at 50 per source, or written in one dispatch with a larger
   `max_changes`.)*

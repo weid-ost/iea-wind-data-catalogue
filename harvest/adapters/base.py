@@ -1,48 +1,71 @@
 """The adapter contract.
 
-An adapter does exactly two things, and deliberately not a third:
+An adapter is the one place that knows a source. It does three things, each in
+its own stage of the harvest (ADR-0044, :mod:`harvest.pipeline`), and
+deliberately not a fourth:
 
-``harvest() -> Iterable[RawObservation]``
-    Talk to the source. Yield what it said, **verbatim**, wrapped with the
-    identifiers and the change token. No interpretation, no cleaning.
+``harvest() -> Iterable[RawObservation]`` — the **fetch** stage
+    Talk to the source, and only the source. Yield what it said, **verbatim**,
+    wrapped with the identifiers and the change token. No interpretation, no
+    cleaning, and no request to anybody else: a DOI the source names is
+    resolved by the describe stage, never here.
 
-``map(raw) -> MappedObservation``
+``assemble(raws, registry)`` — the **infer** stage
+    Turn what was fetched into the observations to record, reading DOIs only
+    through the :class:`harvest.registry.Registry` the describe stage filled.
+    The default passes each fetched observation through once every DOI it
+    :meth:`~Adapter.cites` is resolved, drops it if one is not found, and
+    defers it (:class:`Deferral`) if one was not reached. An adapter whose
+    records are built from a whole crawl (iea-wind.org) overrides it.
+
+``map(raw) -> MappedObservation`` — the **infer** stage
     Interpret one raw payload into the ``source.*`` namespace plus per-field
     provenance. **Pure** — no network, no clock, no filesystem. This is what
     the fixture tests call, and it is why they can run offline.
 
 It does not write events, materialise records, resolve DOIs against the
-network, or decide whether something changed. :func:`run_adapter` does all of
-that, once, for every adapter, so those rules cannot be implemented
-inconsistently seven times.
+network, or decide whether something changed. :mod:`harvest.stages` does all
+of that, once, for every adapter, so those rules cannot be implemented
+inconsistently seven times. :func:`run_adapter` runs the stages for one
+source in memory, for the tests and for a curator's one-off check.
 
 **Three rules an adapter must not break.**
 
-1. **Read every route, every run.** ``harvest()`` yields everything its
-   configured routes list, unchanged records included. It never stops early to
-   save a budget: the only cap is on what :func:`run_adapter` *writes*
-   (:data:`harvest.DEFAULT_MAX_CHANGES`), and unchanged records never count
-   against it, so a cap on reads would re-read the same first rows every week.
+1. **Fetch stops when it is told to.** ``harvest()`` reads its routes in
+   order and yields as it goes; the fetch stage stops taking observations
+   once the source has ``max_records`` changed ones pending, or its turn's
+   deadline passes (:class:`harvest.http.DeadlinePassed` then fails every
+   request). Unchanged observations never count, so the next run's first
+   changed observations are new ones, and whatever was not fetched is still
+   upstream for the next run.
 2. **Change detection is the source key** (ADR-0026). The adapter chooses the
-   token and owns its semantics; ``run_adapter`` compares it and skips
-   unchanged records **writing no event at all**. Where no trustworthy token
-   exists, use :func:`payload_hash` — the universal fallback.
+   token and owns its semantics; the stages compare it and skip unchanged
+   records **writing no event at all**. Where no trustworthy token exists,
+   use :func:`payload_hash` — the universal fallback.
 3. **It degrades, it does not crash.** Network failure, auth wall, schema
-   change, 500 from upstream: log it, let :func:`run_adapter` mark the source
-   unreachable in the run report, and let the other six sources finish
-   (fixtures ``wdh-07``, ``iea-12``). Raising out of ``run_adapter`` is a bug.
-   A page that fails while the source answers otherwise is not a reason to
-   stop: append it to :attr:`Adapter.unread` and carry on, so the run report
-   says the source was read in part (#40).
+   change, 500 from upstream: log it, let the fetch stage mark the source
+   unreachable in the run report, and let the other sources finish (fixtures
+   ``wdh-07``, ``iea-12``). Raising out of a stage is a bug. A page that fails
+   while the source answers otherwise is not a reason to stop: append it to
+   :attr:`Adapter.unread` and carry on, so the run report says the source was
+   read in part (#40).
 
 A page that answers 304 is still read, from what the last committed run kept
-about it (#29, ``harvest/CONTRACT.md`` §2): see :class:`harvest.http.FetchState`.
+about it (#29): see :class:`harvest.http.FetchState`.
+
+**Reading a listing.** A listing is read to its last page every run, unless
+the cap or the deadline stops it first. A short page, the total the source
+states, or a page whose records the listing already returned ends it (the
+last, so a server that ignores the page number cannot loop the run). A failed
+later page keeps the pages already read, and goes in :attr:`Adapter.unread`.
+Withdrawal is read from the payload, never inferred from absence, so stopping
+early loses nothing. ``tests/test_adapter_conformance.py`` holds every adapter
+to the rules here; each adapter's own tests hold its listing to this.
 """
 
 from __future__ import annotations
 
 import dataclasses
-import functools
 import hashlib
 import importlib
 import json
@@ -50,18 +73,19 @@ import logging
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, ClassVar, Iterable
+from typing import Any, ClassVar, Iterable, Iterator
 
-from harvest import DEFAULT_MAX_CHANGES
+from harvest import DEFAULT_MAX_RECORDS
 from harvest import config as _config
-from harvest import http as _http
-from harvest.events import has_changed, record_scrape, recorded_routes
+from harvest.doi import DoiDropLog
+from harvest.events import has_changed, recorded_routes
 from harvest.http import FetchState
 from harvest.models import MappedObservation, RawObservation
 
 __all__ = [
     "ADAPTERS",
     "AdapterError",
+    "Deferral",
     "SourceUnreachable",
     "SourceConfig",
     "stamp",
@@ -153,8 +177,8 @@ class SourceResult:
     seen: int = 0
     changed: int = 0
     skipped_unchanged: int = 0
-    #: Changed records found over the run's ``max_changes`` and not written.
-    #: They are still changed next run, so the next run writes them.
+    #: Observations the run could not finish (awaiting a description, over
+    #: ``max_records``): still pending, so a later run records them.
     deferred: int = 0
     #: Records on pages that answered 304 (#29): unchanged since the last
     #: committed run read them, so not read again. Counted in ``seen`` and
@@ -193,6 +217,23 @@ class SourceResult:
         )
 
 
+@dataclass
+class Deferral:
+    """An observation the infer stage could not finish this run, and why.
+
+    It is not written and not dropped: what it was assembled from stays
+    pending in the work directory, and counts against the source's
+    ``max_records`` until a later run records it.
+    """
+
+    source_id: str
+    reason: str
+    dois: list[str] = field(default_factory=list)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {"source_id": self.source_id, "reason": self.reason, "dois": list(self.dois)}
+
+
 class Adapter(ABC):
     """Base class for every source adapter."""
 
@@ -214,7 +255,7 @@ class Adapter(ABC):
     #: The source's conditional-GET state (#29), set by :func:`run_adapter` from
     #: ``data/state/fetch-state.json`` before ``harvest()`` is called. A call
     #: site that can serve a 304 passes it to its ``HarvestClient`` and keeps
-    #: each URL once it has dealt with the response (``CONTRACT.md`` §2). An
+    #: each URL once it has dealt with the response (``harvest/http.py``). An
     #: adapter constructed directly gets an empty one, so nothing it asks is
     #: conditional.
     fetch_state: FetchState
@@ -223,7 +264,26 @@ class Adapter(ABC):
     #: answered, as one line saying which and why. ``harvest()`` appends to it
     #: and goes on to the next page; :func:`run_adapter` empties it before the
     #: run and reports it after, which makes the source read in part (#40).
+    #: A link followed from a page is content, not a route: one that fails is a
+    #: ``page_unreachable`` notice (iea-wind.org's link rot), not a line here.
     unread: list[str]
+
+    #: ``"record"``: each fetched observation is one record, and the fetch stage
+    #: counts it against ``max_records``. ``"crawl"``: the source's records are
+    #: built from everything one crawl read (iea-wind.org), so the crawl is
+    #: fetched whole and its records are counted when they are assembled.
+    fetch_unit: ClassVar[str] = "record"
+
+    #: False for a source whose observation of a DOI record says only that a
+    #: page cites it (its Task, its link), not what the work is: iea-wind.org.
+    #: The infer stage records such an observation only once an authority
+    #: (DataCite, Crossref, Zenodo, arXiv) has described the record, so a
+    #: record can never be all page and no description (#78, ADR-0044).
+    describes_work: ClassVar[bool] = True
+
+    #: The DOIs an authority has described in an earlier run, which the infer
+    #: stage sets: a DOI among them resolves, whether or not this run asked.
+    described_before: frozenset[str] | set[str] = frozenset()
 
     def __init__(self, config: SourceConfig | None = None, client: Any = None) -> None:
         self.config = config or SourceConfig(name=self.source_name)
@@ -231,6 +291,10 @@ class Adapter(ABC):
         self.events_dir = None
         self.fetch_state = FetchState()
         self.unread = []
+        if not hasattr(self, "drop_log"):
+            #: Every DOI dropped because its registry has no such DOI, for
+            #: ``data/state/last-run.json -> dropped_dois`` (ADR-0024 rule 3).
+            self.drop_log = DoiDropLog()
 
     # -- the two methods every adapter implements --------------------------
     @abstractmethod
@@ -239,7 +303,82 @@ class Adapter(ABC):
 
     @abstractmethod
     def map(self, raw: RawObservation) -> MappedObservation:
-        """Map one raw payload to the source namespace. Pure; offline; total."""
+        """Map one raw payload to the source namespace. Pure; offline; total.
+
+        It states only what the source states. An absent licence is
+        ``notspecified`` and an unrecognised one ``notspecified`` too, never a
+        guess. A Task is stated only by a source that names it (an iea-wind.org
+        Task page); one a title, keyword, community or org implies is derived
+        at materialise time (ADR-0040), so editing the register needs no
+        re-harvest.
+        """
+
+    # -- the infer stage (ADR-0044) ----------------------------------------
+    def cites(self, raw: RawObservation) -> list[str]:
+        """The DOIs ``raw`` names that must resolve before it can be recorded.
+
+        The describe stage asks their registries; :meth:`assemble` reads the
+        answers. Default: none.
+        """
+        return []
+
+    def title_queries(self, raw: RawObservation) -> list[str]:
+        """Citations ``raw`` names by title alone, for Crossref's title search. Default: none."""
+        return []
+
+    def assemble(
+        self, raws: Iterable[RawObservation], registry: Any
+    ) -> Iterator["RawObservation | Deferral"]:
+        """The observations to record, from what the fetch stage wrote.
+
+        Default: each fetched observation, once every DOI it :meth:`cites` has
+        resolved (:meth:`complete`).
+        """
+        for raw in raws:
+            yield from self.complete(raw, registry)
+
+    def complete(self, raw: RawObservation, registry: Any) -> Iterator["RawObservation | Deferral"]:
+        """``raw``, if every DOI it cites resolves; nothing if one does not; a
+        :class:`Deferral` if one was not reached.
+
+        A DOI its registry does not know drops the record, loudly: resolve or
+        drop (fixture ``iea-05``). One the describe stage did not get to says
+        nothing about the record, which waits for the next run, unless an
+        authority described it in an earlier run (:attr:`described_before`).
+        """
+        waiting: list[str] = []
+        for doi in self.cites(raw):
+            resolution = registry.resolve(doi)
+            if resolution is None and doi in self.described_before:
+                continue  # an authority described it in an earlier run: it resolves
+            if resolution is None:
+                waiting.append(doi)
+            elif not resolution.resolved:
+                self.drop_log.record(doi, resolution.reason or "did-not-resolve",
+                                     f"{self.source_name}:{raw.source_id}")
+                return
+        if waiting:
+            yield Deferral(raw.source_id, "awaiting description", waiting)
+            return
+        yield raw
+
+    def recorded(self, raw: RawObservation, events_dir: Path | None) -> bool:
+        """Would recording ``raw`` write nothing? The fetch stage asks, so that an
+        unchanged observation is neither fetched again nor counted."""
+        try:
+            mapped = self.map(raw)
+        except Exception:
+            return False
+        routes = mapped.discovered_via or raw.discovered_via
+        return is_unchanged(mapped.identity_key, mapped.source_system, mapped.source_key,
+                            routes, events_dir)
+
+    def registry_client(self) -> Any:
+        """The client :func:`run_adapter` asks DOI registries with, when it is not
+        given a registry. The scheduled harvest never uses it."""
+        from harvest.http import build_client
+
+        return build_client()
 
     # -- optional hooks ----------------------------------------------------
     def close(self) -> None:
@@ -305,7 +444,8 @@ def is_unchanged(
     """Would this observation write nothing? Its source key has not moved (ADR-0026),
     and every route it carries is one its source has recorded for it (``x-30``).
 
-    :func:`run_adapter` asks it of every observation; an adapter that can tell
+    The stages ask it of every observation (the fetch stage, to skip what is
+    recorded; infer and record, to write only what changed); an adapter that can tell
     from 304s alone that a record is unchanged asks it before serving the
     record from its memos instead of yielding it (#29, #67).
     """
@@ -315,275 +455,55 @@ def is_unchanged(
     return not routes or routes <= recorded_routes(identity_key, source_system, events_dir)
 
 
-#: The harvester's own package, ``harvest/``: the code that reads the pages.
-HARVEST_PACKAGE = Path(__file__).resolve().parent.parent
+def mapping_version(adapter: Adapter) -> int | None:
+    """The ``MAPPING_VERSION`` the adapter's module declares (ADR-0041); ``None`` if it declares none."""
+    import sys
 
-
-def _module_file(package: Path, dotted: str) -> list[Path]:
-    """The files ``import <dotted>`` runs inside ``package``: each package's ``__init__.py`` and the module."""
-    parts = dotted.split(".")
-    if parts[0] != package.name:
-        return []
-    files: list[Path] = []
-    here = package
-    for part in parts[1:]:
-        if (here / "__init__.py").exists():
-            files.append(here / "__init__.py")
-        if (here / part).is_dir():
-            here = here / part
-        elif (here / f"{part}.py").exists():
-            return [*files, here / f"{part}.py"]
-        else:
-            return files  # a name the package defines, not a module
-    return [*files, here / "__init__.py"] if (here / "__init__.py").exists() else files
-
-
-#: Modules a harvest never runs, though an import inside a function names
-#: them: ``events.replay`` shapes a record by way of the materialiser, which
-#: reads the claims, the inclusion rule and the rest of the derivation. What
-#: they derive is re-derived at every materialise, so a change to them needs
-#: no page read again (ADR-0040). The inclusion rule, and the claims it reads,
-#: is that derivation too, though the vocabulary gate names its bases.
-MATERIALISE_SIDE = frozenset({"materialize.py", "inclusion.py"})
-
-
-def imported_modules(package: Path, entry: Path) -> set[Path]:
-    """``entry`` and every module of ``package`` it imports, transitively.
-
-    Read statically with :mod:`ast`, an import inside a function included, so
-    the set is what the module could run, whichever path a run takes. The
-    materialiser (:data:`MATERIALISE_SIDE`) is not followed.
-    """
-    import ast
-
-    package = package.resolve()
-    skip = {package / name for name in MATERIALISE_SIDE}
-    seen: set[Path] = set()
-    todo = [entry.resolve()]
-    while todo:
-        path = todo.pop()
-        if path in seen or path in skip or not path.exists():
-            continue
-        seen.add(path)
-        try:
-            tree = ast.parse(path.read_text(encoding="utf-8"))
-        except SyntaxError:
-            continue
-        if path.is_relative_to(package):
-            own = [package.name, *path.relative_to(package).with_suffix("").parts]
-            if own[-1] == "__init__":
-                own.pop()
-            here = own if path.name == "__init__.py" else own[:-1]
-        else:
-            here = []
-        for node in ast.walk(tree):
-            names: list[str] = []
-            if isinstance(node, ast.Import):
-                names = [alias.name for alias in node.names]
-            elif isinstance(node, ast.ImportFrom):
-                base = ".".join(here[: len(here) - node.level + 1]) if node.level else ""
-                module = ".".join(part for part in (base, node.module or "") if part)
-                # `from harvest import config` imports a module when there is one.
-                names = [module, *(f"{module}.{alias.name}" for alias in node.names)]
-            for name in names:
-                todo.extend(_module_file(package, name))
-    return seen
-
-
-@functools.lru_cache(maxsize=None)
-def code_fingerprint(package: Path = HARVEST_PACKAGE, entry: Path | None = None) -> str:
-    """A hash of the harvester's code, names and bytes.
-
-    With ``entry``, only that module and the modules of ``package`` it imports,
-    transitively: the code that shapes what one adapter's fetch state and
-    memos hold. Without it, every ``.py`` file in the package.
-    """
-    package = package.resolve()
-    files = sorted(imported_modules(package, entry)) if entry is not None else sorted(package.rglob("*.py"))
-    digest = hashlib.sha256()
-    for path in files:
-        name = path.relative_to(package).as_posix() if path.is_relative_to(package) else path.name
-        digest.update(name.encode("utf-8") + b"\0")
-        digest.update(path.read_bytes() + b"\0")
-    return digest.hexdigest()[:16]
+    version = getattr(sys.modules.get(type(adapter).__module__), "MAPPING_VERSION", None)
+    return int(version) if version is not None else None
 
 
 def fetch_state_scope(adapter: Adapter) -> dict[str, Any]:
-    """What a source's fetch state was kept by: the adapter's code and the source's configuration.
+    """What a source's fetch state was kept by: its ``MAPPING_VERSION`` and its configuration.
 
     A 304 says the page is what it was, not that the code reading it is. A page
     that answers 304 yields nothing, so a change to what ``harvest()`` yields
-    for a page (a route, a DOI's spelling) or to what ``map()`` makes of it (a
-    ``MAPPING_VERSION`` bump, ADR-0041) would reach only the pages that
-    happened to move. So a change to the adapter's module or to any harvest
-    module it imports, transitively, or to the source's ``sources.yaml``
-    entry, discards the source's fetch state, and the next run reads every
-    page in full. Nobody has to remember to. A change elsewhere in
-    ``harvest/`` (the claims, the materialiser) keeps it: GitHub's cold read
-    costs more requests than the Actions token leaves.
+    for a page (a route, a DOI's spelling) or to what ``map()`` makes of it
+    would reach only the pages that happened to move. Such a change is the one
+    ADR-0041 already requires a ``MAPPING_VERSION`` bump for, and the bump is
+    what discards the source's fetch state, as it changes every source key:
+    the next run reads every page in full. So does a change to the source's
+    ``sources.yaml`` entry. Any other change to the code (a comment, a
+    docstring, a refactor that changes no output) keeps it: a full read costs
+    GitHub more requests than the Actions token allows in an hour.
     """
-    import inspect
-
-    try:
-        entry: Path | None = Path(inspect.getfile(type(adapter)))
-    except (TypeError, OSError):
-        entry = None
     return {
-        "code": code_fingerprint(HARVEST_PACKAGE, entry),
+        "mapping_version": mapping_version(adapter),
         "config": payload_hash(dataclasses.asdict(adapter.config)),
     }
 
 
 def run_adapter(
     adapter: Adapter,
-    max_changes: int = DEFAULT_MAX_CHANGES,
+    max_records: int = DEFAULT_MAX_RECORDS,
     events_dir: Path | None = None,
     dry_run: bool = False,
     fetch_states: dict[str, Any] | None = None,
+    registry: Any = None,
 ) -> SourceResult:
-    """Harvest one source: map, detect change, append events. Never raises.
+    """Run every stage for one source, in memory: fetch, infer, record. Never raises.
 
-    Every failure mode becomes a line in the returned :class:`SourceResult`,
-    which becomes a line in ``data/state/last-run.json``. That is the whole
-    degradation story (fixture ``wdh-07``).
+    The tests' and a curator's way to harvest one source. The scheduled harvest
+    runs the stages as separate steps (:mod:`harvest.stages`); this composes
+    the same functions, over a work directory that lives only as long as the
+    call. ``registry`` answers for the describe stage; when it is not given,
+    the adapter's own :meth:`~Adapter.registry_client` asks the registries
+    directly (:class:`harvest.registry.LiveRegistry`).
 
-    **The cap is on writes, not reads** (fixture ``x-26``). Everything the
-    adapter yields is read and compared; at most ``max_changes`` changed
-    records are written, and the changed records over that are counted as
-    ``deferred``. An unchanged record costs nothing, so nothing has to remember
-    where a run stopped: the records written this run are unchanged next run,
-    and the deferred ones are next in line.
-
-    **A new route is a change** (fixture ``x-30``). A record reached by a
-    discovery route its source has never recorded for it gets an event even
-    when its source key has not moved, because the route is the evidence the
-    scope rule decides on (ADR-0043). Without this, a record already held
-    when a route is added (a new query, a new Task org) would never carry it.
-
-    **A page that answers 304 is not read again** (#29). ``fetch_states`` holds
-    ``data/state/fetch-state.json``. This source's entry in it is replaced by
-    what the run kept only if the run wrote every change it found. After a
-    deferral, an error or a dry run the entry stays as it was: the next run
-    sends the older validators, so every page whose changes are still unwritten
-    has changed since them, and is read in full. The records a call site
-    served from 304s count as seen and unchanged.
-
-    **What could not be read is said** (#40). The pages ``harvest()`` lists in
-    :attr:`Adapter.unread`, and every request a host's spent time budget
-    stopped while this source was being read (x-28), whichever part of the
-    source asked, become ``unread``: the source was read in part.
+    ``max_records`` caps the changed observations fetched, as in the fetch
+    stage; when it stops the fetch, ``deferred`` counts one more.
     """
-    result = SourceResult(source=adapter.source_name, enabled=adapter.config.enabled)
+    from harvest.stages import run_one
 
-    if not adapter.config.enabled:
-        log.info("source %s disabled in sources.yaml; skipping", adapter.source_name)
-        return result
-
-    # An adapter that backfills needs to know what the catalogue already holds;
-    # nothing else may assume a default (see Adapter.events_dir).
-    adapter.events_dir = events_dir if events_dir is not None else _config.events_dir()
-    adapter.unread = []
-    # The harvest is one thread and reads one source at a time, so a request
-    # the pacer refuses to send while this source is read is this source's.
-    skipped_before = {host: pace.skipped for host, pace in _http.PACER.hosts.items()}
-
-    scope = fetch_state_scope(adapter)
-    if fetch_states is not None:
-        saved = fetch_states.get(adapter.source_name)
-        current = isinstance(saved, dict) and all(saved.get(k) == v for k, v in scope.items())
-        adapter.fetch_state = FetchState(previous=dict(saved.get("urls") or {}) if current else {})
-
-    try:
-        for raw in adapter.harvest():
-            result.seen += 1
-            try:
-                mapped = adapter.map(raw)
-            except NotImplementedError:
-                raise
-            except Exception as exc:
-                log.exception("map() failed for %s:%s", raw.source_system, raw.source_id)
-                result.errors.append(f"map failed for {raw.source_system}:{raw.source_id}: {exc}")
-                continue
-
-            routes = mapped.discovered_via or raw.discovered_via
-            if is_unchanged(
-                mapped.identity_key, mapped.source_system, mapped.source_key, routes, events_dir
-            ):
-                result.skipped_unchanged += 1
-                continue  # ADR-0026: unchanged writes NO event
-
-            if result.changed >= max_changes:
-                result.deferred += 1
-                result.deferred_keys.append(mapped.identity_key)
-                continue
-
-            if not dry_run:
-                try:
-                    record_scrape(
-                        identity_key=mapped.identity_key,
-                        source_system=mapped.source_system,
-                        source_id=mapped.source_id,
-                        source_key=mapped.source_key,
-                        source=mapped.source.model_dump(mode="json", exclude_none=True),
-                        provenance=mapped.provenance,
-                        # The route travels on the RAW observation, because
-                        # `harvest()` is what knows it and `map()` is pure — no
-                        # adapter's map() has to remember to copy it across, and
-                        # the one that did forget wrote 574 routeless events.
-                        discovered_via=routes,
-                        events_dir=events_dir,
-                    )
-                except ValueError as exc:
-                    # e.g. a slug collision. One record's problem, not the run's.
-                    log.error("could not record %s: %s", mapped.identity_key, exc)
-                    result.errors.append(f"{mapped.identity_key}: {exc}")
-                    continue
-            result.changed += 1
-            result.identity_keys.append(mapped.identity_key)
-
-    except NotImplementedError as exc:
-        result.implemented = False
-        result.errors.append(f"not implemented: {exc}")
-        log.warning("adapter %s is a stub: %s", adapter.source_name, exc)
-    except SourceUnreachable as exc:
-        result.reachable = False
-        result.errors.append(str(exc))
-        log.warning("source %s unreachable: %s", adapter.source_name, exc)
-    except Exception as exc:  # the run must survive anything an adapter does
-        result.reachable = False
-        result.errors.append(f"{type(exc).__name__}: {exc}")
-        log.exception("adapter %s failed", adapter.source_name)
-    finally:
-        try:
-            adapter.close()
-        except Exception:  # pragma: no cover - defensive
-            log.debug("adapter %s close() failed", adapter.source_name, exc_info=True)
-
-    result.not_modified = adapter.fetch_state.not_modified
-    result.seen += result.not_modified
-    result.skipped_unchanged += result.not_modified
-    if result.not_modified:
-        log.info(
-            "source %s: %s unchanged record(s) on pages that answered 304 were not read again",
-            adapter.source_name, result.not_modified,
-        )
-    if fetch_states is not None and not dry_run and result.wrote_everything:
-        fetch_states[adapter.source_name] = {**scope, "urls": adapter.fetch_state.kept}
-
-    result.unread = list(adapter.unread)
-    for host, pace in sorted(_http.PACER.hosts.items()):
-        skipped = pace.skipped - skipped_before.get(host, 0)
-        if skipped:
-            result.unread.append(
-                f"{host}: {skipped} request(s) not sent, because the host's time budget "
-                "for the run was spent"
-            )
-    if result.reachable and result.unread:
-        log.warning("source %s read in part: %s", adapter.source_name, "; ".join(result.unread))
-
-    if result.deferred:
-        log.warning(
-            "source %s: %s changed record(s) over max_changes=%s wait for the next run",
-            adapter.source_name, result.deferred, max_changes,
-        )
-    return result
+    return run_one(adapter, max_records=max_records, events_dir=events_dir, dry_run=dry_run,
+                   fetch_states=fetch_states, registry=registry)

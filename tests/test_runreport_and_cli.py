@@ -54,7 +54,7 @@ class TestRunReport:
         assert payload["started_at"] and payload["finished_at"]
 
     def test_shape(self, repo: Path) -> None:
-        report = RunReport(max_changes=5)
+        report = RunReport(max_records=5)
         report.add_source("zenodo", SourceResult("zenodo", seen=5, changed=2,
                                                  skipped_unchanged=3))
         report.add_source("wdh", SourceResult("wdh", reachable=False,
@@ -82,19 +82,22 @@ class TestRunReport:
         report.add_source("wdh", SourceResult("wdh", enabled=False, reachable=True))
         assert json.loads(report.write(root=repo).read_text())["unreachable_sources"] == []
 
-    def test_deferred_changes_are_counted_and_noticed(self) -> None:
-        """x-26: a source over the cap says so where the curator reads."""
-        report = RunReport(max_changes=50)
-        report.add_source("zenodo", SourceResult("zenodo", seen=300, changed=50, deferred=128))
+    def test_deferred_records_are_counted_and_noticed(self) -> None:
+        """ADR-0044: a source with a backlog says so where the curator reads."""
+        report = RunReport(max_records=50)
+        report.add_source("zenodo", {"seen": 50, "changed": 40, "deferred": 10, "pending": 50,
+                                     "stopped": "max_records",
+                                     "deferred_reasons": {"awaiting description": 10}})
         report.add_source("crossref", SourceResult("crossref", seen=40, changed=3))
         payload = report.as_dict()
-        assert payload["max_changes"] == 50
-        assert payload["sources"]["zenodo"]["deferred"] == 128
-        assert payload["events_appended"] == 53
-        assert [(n["type"], n["source"], n["deferred"]) for n in payload["notices"]] == [
-            ("changes_deferred", "zenodo", 128)
+        assert payload["max_records"] == 50
+        assert payload["sources"]["zenodo"]["deferred"] == 10
+        assert payload["events_appended"] == 43
+        assert [(n["type"], n["source"], n["pending"]) for n in payload["notices"]] == [
+            ("records_deferred", "zenodo", 50)
         ]
-        assert "cap of 50" in payload["notices"][0]["detail"]
+        assert "max_records of 50" in payload["notices"][0]["detail"]
+        assert "10 awaiting description" in payload["notices"][0]["detail"]
 
     def test_x27_paced_hosts_are_reported_and_a_refusal_is_noticed(self) -> None:
         report = RunReport()
@@ -118,23 +121,22 @@ class TestRunReport:
         report.add_hosts({"api.crossref.org": {"requests": 140, "refused": 0}})
         assert report.as_dict()["notices"] == []
 
-    def test_x28_a_host_that_spent_its_time_budget_is_noticed(self) -> None:
+    def test_a_host_a_deadline_stopped_is_noticed(self) -> None:
         report = RunReport()
         report.add_hosts({
             "zenodo.org": {
                 "min_request_interval_seconds": 0.0, "requests": 14, "refused": 0,
-                "request_seconds": 300.4, "max_seconds_per_run": 300.0,
-                "failed": 9, "skipped": 112,
+                "request_seconds": 300.4, "failed": 9, "skipped": 112,
             },
         })
         [notice] = report.as_dict()["notices"]
         assert (notice["type"], notice["host"], notice["skipped"], notice["failed"]) == (
-            "host_time_budget_spent", "zenodo.org", 112, 9,
+            "deadline_passed", "zenodo.org", 112, 9,
         )
-        assert "took 300 s over 14 requests, 9 of which failed in transit" in notice["detail"]
-        assert "wait for the next run" in notice["detail"]
+        assert "14 were, taking 300 s" in notice["detail"]
+        assert "waits for the next run" in notice["detail"]
 
-    def test_x28_a_host_within_its_budget_raises_no_notice(self) -> None:
+    def test_a_host_no_deadline_stopped_raises_no_notice(self) -> None:
         report = RunReport()
         report.add_hosts({"zenodo.org": {"requests": 40, "request_seconds": 41.0, "skipped": 0}})
         assert report.as_dict()["notices"] == []
@@ -338,7 +340,7 @@ class TestCli:
         column to the second and this test keeps meaning what it means.
         """
         stubs = set(stub_sources())
-        assert main(["--root", str(repo), "run", "--max-changes", "5"]) == 0
+        assert main(["--root", str(repo), "run", "--max-records", "5"]) == 0
         payload = read_run_report(root=repo)
         assert set(payload["sources"]) == set(EVERY_SOURCE)
         for name, source in payload["sources"].items():
@@ -350,18 +352,18 @@ class TestCli:
             elif name not in stubs:
                 assert source["reachable"] is False, name
             assert source["changed"] == 0, name
-        assert payload["max_changes"] == 5
+        assert payload["max_records"] == 5
         assert payload["ok"] is True
 
     def test_run_writes_the_heartbeat_even_when_nothing_happens(self, repo: Path) -> None:
         main(["--root", str(repo), "run", *only_stubs()])
         assert (repo / "data" / "state" / "last-run.json").exists()
 
-    def test_run_defaults_to_the_default_max_changes(self, repo: Path) -> None:
-        from harvest import DEFAULT_MAX_CHANGES
+    def test_run_defaults_to_the_default_max_records(self, repo: Path) -> None:
+        from harvest import DEFAULT_MAX_RECORDS
 
         main(["--root", str(repo), "run", *only_stubs()])
-        assert read_run_report(root=repo)["max_changes"] == DEFAULT_MAX_CHANGES
+        assert read_run_report(root=repo)["max_records"] == DEFAULT_MAX_RECORDS
 
     def test_run_can_target_one_source(self, repo: Path) -> None:
         main(["--root", str(repo), "run", "--source", "zenodo"])
@@ -441,7 +443,7 @@ class TestTheRunCarriesTheLastReadDates:
 
 
 class TestTheHeartbeatSurvivesTheRunFailing:
-    """eventlog-02 / compliance-04 / CONTRACT rule 5, at the CLI boundary.
+    """eventlog-02 / compliance-04 / ADR-0031 (nothing fails the run), at the CLI boundary.
 
     ``data/state/last-run.json`` is the cron keepalive: GitHub disables a scheduled
     workflow after 60 days with no commits, and this file is what every run
@@ -501,13 +503,16 @@ class TestTheHeartbeatSurvivesTheRunFailing:
     def test_an_unexpected_crash_still_leaves_a_report_behind(
         self, repo: Path, monkeypatch
     ) -> None:  # noqa: ANN001
-        """Belt and braces: whatever breaks, the cron must not go dormant."""
-        import harvest.cli as cli
+        """Belt and braces: whatever breaks, the cron must not go dormant.
+
+        The record stage is the one that writes the heartbeat (ADR-0044), so
+        it is the one whose crash must still leave a report behind."""
+        import harvest.stages as stages
 
         def explode(*args, **kwargs):  # noqa: ANN002, ANN003
             raise RuntimeError("upstream changed everything at once")
 
-        monkeypatch.setattr(cli, "_run_pipeline", explode)
+        monkeypatch.setattr(stages, "record_stage", explode)
 
         assert main(["--root", str(repo), "run", *only_stubs()]) == 1
         payload = read_run_report(root=repo)

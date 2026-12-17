@@ -7,7 +7,7 @@ acceptable **only** while something fails when the copies disagree. That is what
 these tests are.
 
 If one of them fails, the fix is to add the id or key to *both* sides, exactly
-as ``harvest/CONTRACT.md`` §7 requires for ``EXTRA_KEYS`` and
+as ``harvest/record_schema.py`` requires for ``EXTRA_KEYS`` and
 ``schema/ckan-scheming.json``.
 """
 

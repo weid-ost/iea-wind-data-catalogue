@@ -14,7 +14,7 @@ inference drawn from an HTTP status by a link checker. Fixture ``iea-12`` is the
 shape of it: *existing records retained; source marked unreachable*.
 
 **Why the result is not written into ``data/records/``.** Records are byte-stable by
-contract (``harvest/CONTRACT.md`` §7): a run in which nothing changed produces
+rule (``tests/test_record_rules.py``, ``test_materialize.py::TestByteStability``): a run in which nothing changed produces
 no diff. HTTP status is the least stable thing in the system — one flaky 503
 would rewrite a record, and a weekly run would churn ``data/records/`` forever for no
 change in what any source said. So link status lives in

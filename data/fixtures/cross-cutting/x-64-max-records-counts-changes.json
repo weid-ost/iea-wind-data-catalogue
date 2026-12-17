@@ -1,0 +1,27 @@
+{
+  "fixture_id": "x-64-max-records-counts-changes",
+  "fixture_kind": "pipeline",
+  "case": "INVENTED. A source with more changed observations than max_records, some unchanged since they were recorded, some carried over (ADR-0044 §5).",
+  "note": "INVENTED, on the reserved 10.5072 prefix.",
+  "scenario": {
+    "prefix": "10.5072/x-64.",
+    "listed": 10,
+    "max_records": 3,
+    "recorded_unchanged": 4,
+    "listed_after": 6,
+    "cap_after": 2,
+    "carried": 3,
+    "cap_with_carried": 5
+  },
+  "expected": {
+    "fetched_at_cap": 3,
+    "asked_at_cap": 3,
+    "stopped": "max_records",
+    "unchanged_skipped": 4,
+    "fetched_past_unchanged": 2,
+    "already_pending": 3,
+    "fetched_beside_carried": 2,
+    "pending_after": 5,
+    "full_backlog_fetches": 0
+  }
+}

@@ -57,6 +57,8 @@ from harvest.resource_types import KIND_OF_TYPE, document_name_type, listing_typ
 
 __all__ = [
     "Library",
+    "library_from_dict",
+    "library_to_dict",
     "read_library",
     "linked_pdfs",
     "publications",
@@ -106,6 +108,26 @@ class Library:
     media: dict[str, dict[str, Any]] = field(default_factory=dict)
     #: Every URL this route read about, for the extraction queue to forget (#37).
     urls: set[str] = field(default_factory=set)
+
+
+def library_to_dict(library: Library) -> dict[str, Any]:
+    """The library as JSON, for the fetch stage to store whole (ADR-0044)."""
+    return {
+        "sections": {str(k): [name, slug] for k, (name, slug) in library.sections.items()},
+        "tags": {str(k): name for k, name in library.tags.items()},
+        "documents": library.documents,
+        "media": library.media,
+    }
+
+
+def library_from_dict(data: Mapping[str, Any]) -> Library:
+    """:func:`library_to_dict` read back."""
+    return Library(
+        sections={int(k): (str(v[0]), str(v[1])) for k, v in (data.get("sections") or {}).items()},
+        tags={int(k): str(v) for k, v in (data.get("tags") or {}).items()},
+        documents=list(data.get("documents") or []),
+        media=dict(data.get("media") or {}),
+    )
 
 
 def _read_all(

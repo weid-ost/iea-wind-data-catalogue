@@ -204,7 +204,7 @@ def append_event(identity_key: str, event: Event, events_dir: Path | None = None
 #: Every event line this process refused to read, as ``{path, line, reason}``.
 #: Collected rather than raised: one truncated line — the residue of a killed
 #: append — must not stop the other 29 identities materialising, and must not
-#: stop ``data/state/last-run.json`` being written (CONTRACT rule 5, ADR-0029).
+#: stop ``data/state/last-run.json`` being written (ADR-0029, ADR-0031).
 #: ``cmd_run`` drains this into the run report so a skipped line is loud.
 LOG_PROBLEMS: list[dict[str, Any]] = []
 

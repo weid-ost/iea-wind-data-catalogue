@@ -2,7 +2,7 @@
  * Reading a CKAN package dict, which is all the site ever does with data.
  *
  * `extras` is CKAN's string-valued custom-field block: lists and objects are
- * JSON *inside* the string (harvest/CONTRACT.md §7). Every accessor below
+ * JSON *inside* the string (harvest/record_schema.py, EXTRA_TYPES). Every accessor below
  * decodes that, and every one of them tolerates absence — an absent extra and
  * an empty one mean different things on a record page, so nothing here invents
  * a default that would make "we don't know" look like "no".

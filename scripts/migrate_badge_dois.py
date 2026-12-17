@@ -7,7 +7,7 @@ as its GitHub block (IEA-Wind-Task-32's white-paper-openLidar and
 wind-lidar-ontology, two events every run), and a repository that gained a
 badge left its old log behind (IEAWindSystems/IEA-Wind-2200-22-ROWP). Since
 #53 the GitHub adapter keys every repository on ``github|<owner>/<repo>`` and
-its record ``Cites`` the badge's concept DOI (CONTRACT §4). This script moves
+its record ``Cites`` the badge's concept DOI (ADR-0043). This script moves
 the logs written before then to match, once:
 
 * Every GitHub scrape in a log keyed on a DOI moves to ``github|<source_id>``,

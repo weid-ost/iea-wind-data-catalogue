@@ -55,8 +55,7 @@ import xml.etree.ElementTree as ElementTree
 from typing import Any, Iterable
 from urllib.parse import urlencode
 
-from harvest.adapters.base import Adapter, SourceUnreachable, register, stamp
-from harvest.describe import describe_in_batches
+from harvest.adapters.base import Adapter, register, stamp
 from harvest.doi import normalise_doi
 from harvest.http import HarvestClient
 from harvest.identity import identity_key
@@ -185,8 +184,6 @@ class ArxivAdapter(Adapter):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self._client: HarvestClient | None = None
-        self._asked = 0
-        self._answered = 0
 
     @staticmethod
     def describes(doi: str, described_by: frozenset[str]) -> bool:
@@ -216,21 +213,25 @@ class ArxivAdapter(Adapter):
             self._client = None
 
     def harvest(self) -> Iterable[RawObservation]:
-        """Describe every arXiv DOI the catalogue holds, :data:`BATCH` at a time.
+        """arXiv has no routes of its own: it only describes, in the describe
+        stage (#65, ADR-0044). The fetch stage reads nothing from it."""
+        return iter(())
 
-        A request that fails is noted in :attr:`unread` and its DOIs are asked
-        again next run. Only when every request failed is the source unreachable.
-        """
-        self._asked = self._answered = 0
-        yield from describe_in_batches(
-            self, self.describes, (), int(self.config.get("batch") or BATCH), self._url,
-            self._observe,
-        )
-        if self._asked and not self._answered:
-            raise SourceUnreachable("; ".join(self.unread) or "arXiv's API answered no request")
+    # -- the describe stage (#65, ADR-0044) ----------------------------------
+    @property
+    def describe_batch(self) -> int:
+        """DOIs per request: arXiv's API takes a list of ids (:data:`BATCH`)."""
+        return int(self.config.get("batch") or BATCH)
+
+    def describe_url(self, dois: list[str]) -> str:
+        return self._url(dois)
+
+    def describe_observe(self, dois: list[str], url: str) -> list[RawObservation]:
+        """arXiv's entries for ``dois``. A request that fails is noted in
+        :attr:`unread`, and its DOIs are asked again next run."""
+        return self._observe(dois, url)
 
     def _observe(self, dois: list[str], url: str) -> list[RawObservation]:
-        self._asked += 1
         where = f"describe: arXiv's record of {len(dois)} DOI(s) from {dois[0]}"
         result = self._ensure_client().get(url)
         if not result.ok:
@@ -241,7 +242,6 @@ class ArxivAdapter(Adapter):
         except ValueError as exc:
             self.unread.append(f"{where}: unexpected response: {exc}")
             return []
-        self._answered += 1
         asked = {ARXIV_DOI.match(doi).group(1).lower(): doi for doi in dois}
         observations: list[RawObservation] = []
         for payload in found:

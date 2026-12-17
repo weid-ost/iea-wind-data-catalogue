@@ -3,7 +3,7 @@ type: runbook
 id: RUN-re-enable-a-dormant-cron
 status: current
 date: 2026-08-31
-related: [adr-0029-scheduling-and-the-heartbeat-commit, adr-0022-hosting-and-automation, run-a-harvest-locally]
+related: [adr-0029-scheduling-and-the-heartbeat-commit, adr-0022-hosting-and-automation, adr-0044-the-harvest-is-a-staged-pipeline, run-a-harvest-locally]
 tags: [runbook, operations, dormancy]
 last_executed: never
 ---
@@ -84,11 +84,23 @@ to verify after any change to it:
 - **`schedule:` weekly** *and* **`workflow_dispatch:`**.
 - **`runs-on: ubuntu-24.04`** — never `ubuntu-latest`
   ([[adr-0034-toolchain-pinning-and-no-auto-updates]]).
-- `uv sync --frozen --dev`, then `uv run python -m harvest run`, with `--max-changes N` when the dispatch input is set.
+- `uv sync --locked --dev`, then the four stages as four steps — Fetch
+  (`harvest fetch`), Describe, Infer and Record — each with its own
+  `timeout-minutes`, and `--max-records N` passed to `fetch` and `infer` when
+  the `max_records` dispatch input is set. Describe, Infer and Record run
+  `if: !cancelled()`, so a stage that timed out leaves the next its files. The
+  job's `timeout-minutes` spans every step plus a margin; `sources.yaml ->
+  pipeline` and `tests/test_pipeline.py` hold the numbers
+  ([[adr-0044-the-harvest-is-a-staged-pipeline]]).
+- The work directory `.harvest/` restored from the Actions cache before Fetch,
+  and saved (and uploaded as an artifact) after Record, `if: always()`.
 - **Commit `data/state/last-run.json` on every run, unconditionally**, including when
   a source failed and including when nothing changed. Inline `git` commands —
   **never a Marketplace keepalive action**, which would put a third party inside
-  a workflow that has repository write permissions.
+  a workflow that has repository write permissions. `data/events/` and
+  `data/records/` are committed only when the Record step succeeded; otherwise
+  the step puts them (and `data/state/fetch-state.json`) back and commits the
+  heartbeat alone.
 - **Build and deploy in the same workflow run as the harvest.** Pushes made with
   `GITHUB_TOKEN` deliberately do not trigger further workflows, so a separate
   workflow listening for the harvest commit **will never fire**. This one
@@ -117,16 +129,18 @@ to verify after any change to it:
 ## 6. Catch up
 
 Nothing special is required. The harvest is idempotent: the next run re-scrapes,
-detects changed source keys, appends only what changed, and materialises. See
-[[run-a-harvest-locally]].
+detects changed source keys, appends only what changed, and materialises. A
+large backlog drains over several runs, at most `max_records` changed
+observations a source at a time; to take it in one, run the workflow by hand
+with a higher `max_records`. See [[run-a-harvest-locally]] §2.
 
 ---
 
-**Last executed:** never — and it stays `never` until the workflow runs for real.
-`.github/workflows/catalogue.yml` **does exist** (§4 describes it accurately);
-what does not exist is a run of it. A workflow cannot be executed locally and
-this one has deliberately not been pushed, so its own header says so too. The
-local half of §3.2 was verified on 2026-08-31: `harvest run` writes
-`data/state/last-run.json` unconditionally, and a no-op run leaves everything else
+**Last executed:** never — and it stays `never` until a dormant schedule is
+re-enabled for real. `.github/workflows/catalogue.yml` exists (§4 describes
+it, as staged by ADR-0044, which no scheduled run has yet exercised: the
+scheduled run of 16 December 2026, `97f62e7`, was the one-pass harvest). The
+local half of §3.2 was verified on 2026-08-31, when the harvest was one pass: `harvest run` wrote
+`data/state/last-run.json` unconditionally, and a no-op run left everything else
 untouched. §2 — the "re-enable the dormant schedule" steps — is the part that
 has never been exercised, because nothing has yet been dormant.

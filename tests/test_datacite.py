@@ -421,7 +421,7 @@ class TestDoiCaseNormalisation:
         events = tmp_path / "data" / "events"
         for fixture_id in ("dc-01-canonical", "dc-05-case-variant"):
             adapter = adapter_with([listing(fixture_id)])
-            run_adapter(adapter, max_changes=5, events_dir=events)
+            run_adapter(adapter, max_records=5, events_dir=events)
         identity = fixture_by_id("dc-01-canonical")["identity_key"]
         assert len(read_events(identity, events)) == 1
         assert len(list(events.glob("*.jsonl"))) == 1
@@ -515,7 +515,7 @@ class TestOneRecordPerArtifact:
 
     def test_a_record_held_by_every_route_is_not_fetched_again(self, tmp_path: Path) -> None:
         events = tmp_path / "events"
-        run_adapter(self.adapter([listing("dc-06-related-identifiers")]), max_changes=5,
+        run_adapter(self.adapter([listing("dc-06-related-identifiers")]), max_records=5,
                     events_dir=events)
         adapter = self.adapter([listing("dc-06-related-identifiers")])
         adapter.events_dir = events
@@ -528,12 +528,17 @@ class TestOneRecordPerArtifact:
         from harvest.describe import DESCRIBE_ROUTE, due
 
         events = tmp_path / "events"
-        run_adapter(self.adapter([listing("dc-06-related-identifiers")]), max_changes=5,
+        run_adapter(self.adapter([listing("dc-06-related-identifiers")]), max_records=5,
                     events_dir=events)
+        from harvest.describe import describe_stage
+        from harvest.models import RawObservation
+        from harvest.pipeline import Settings, WorkDir
+
         adapter = self.adapter([listing("dc-06-related-identifiers")])
-        adapter.events_dir = events
-        adapter.today = next(day for day in WEEKS if due(CONCEPT, 4, day))
-        (raw,) = list(adapter.harvest())
+        work = WorkDir(tmp_path / "work")
+        describe_stage(work, settings=Settings(), events_dir=events, adapters={"datacite": adapter},
+                       today=next(day for day in WEEKS if due(CONCEPT, 4, day)))
+        raw = RawObservation.model_validate(work.described_entry("datacite", CONCEPT)["raw"])
         assert (raw.source_id, raw.discovered_via) == (CONCEPT, [DESCRIBE_ROUTE])
 
     def test_a_new_route_to_a_version_reaches_its_record(self, tmp_path: Path) -> None:
@@ -544,7 +549,7 @@ class TestOneRecordPerArtifact:
         for query in ("first", "second"):
             result = run_adapter(
                 self.adapter([listing("dc-06-related-identifiers")], queries=[query]),
-                max_changes=5, events_dir=events,
+                max_records=5, events_dir=events,
             )
             assert result.changed == 1
         assert recorded_routes(CONCEPT, "datacite", events) == {"query:first", "query:second"}
@@ -560,7 +565,7 @@ class TestOneRecordPerArtifact:
             return run_adapter(
                 self.adapter([listing("dc-06-related-identifiers"), concept_page], records={},
                              queries=["first", "second"]),
-                max_changes=5, events_dir=events,
+                max_records=5, events_dir=events,
             )
 
         assert (run().changed, run().changed) == (1, 0)
@@ -643,7 +648,7 @@ class TestEveryRepositorysVersions:
     ) -> None:
         """The concept's page answered 304, or another query listed it last run."""
         events = tmp_path / "events"
-        run_adapter(adapter_with([items_page(four_tu())]), max_changes=5, events_dir=events)
+        run_adapter(adapter_with([items_page(four_tu())]), max_records=5, events_dir=events)
 
         adapter = adapter_with([items_page(four_tu_v1())])
         adapter.events_dir = events
@@ -742,7 +747,7 @@ class TestRights:
         events = tmp_path / "data" / "events"
         records = tmp_path / "data" / "records"
         run_adapter(adapter_with([listing("dc-09-nonstandard-rights")]),
-                    max_changes=5, events_dir=events)
+                    max_records=5, events_dir=events)
         outcome = materialize_all(events_directory=events, records_directory=records,
                                   validate=False)
         assert any("Open Access" in str(entry) for entry in outcome.unmapped_licenses)
@@ -818,7 +823,7 @@ class TestHarvest:
         with pytest.raises(SourceUnreachable):
             list(adapter.harvest())
 
-        result = run_adapter(adapter_with([broken]), max_changes=5)
+        result = run_adapter(adapter_with([broken]), max_records=5)
         assert result.reachable is False
         assert result.errors and "connection reset" in result.errors[0]
 
@@ -875,7 +880,7 @@ class TestEndToEnd:
 
     def _run(self, tmp_path: Path, fixture_ids: list[str]):
         events = tmp_path / "data" / "events"
-        return run_adapter(adapter_with([listing(*fixture_ids)]), max_changes=5, events_dir=events)
+        return run_adapter(adapter_with([listing(*fixture_ids)]), max_records=5, events_dir=events)
 
     def test_a_second_identical_run_writes_no_event(self, tmp_path: Path) -> None:
         first = self._run(tmp_path, self.CAPPED)
@@ -894,7 +899,7 @@ class TestEndToEnd:
 
     def test_a_new_source_key_appends_exactly_one_event(self, tmp_path: Path) -> None:
         events = tmp_path / "data" / "events"
-        run_adapter(adapter_with([listing("dc-01-canonical")]), max_changes=5, events_dir=events)
+        run_adapter(adapter_with([listing("dc-01-canonical")]), max_records=5, events_dir=events)
 
         bumped = copy.deepcopy(raw_payload(fixture_by_id("dc-01-canonical")))
         bumped["attributes"]["updated"] = "2026-09-01T00:00:00Z"
@@ -902,7 +907,7 @@ class TestEndToEnd:
                                                    "Array Design (corrected)"}]
         response = FetchResult(url="fake", status_code=200, changed=True,
                                text=json.dumps({"data": [bumped]}))
-        run_adapter(adapter_with([response]), max_changes=5, events_dir=events)
+        run_adapter(adapter_with([response]), max_records=5, events_dir=events)
 
         identity = fixture_by_id("dc-01-canonical")["identity_key"]
         events_written = read_events(identity, events)
@@ -913,7 +918,7 @@ class TestEndToEnd:
     def test_records_pass_the_ckan_gate(self, tmp_path: Path) -> None:
         events = tmp_path / "data" / "events"
         records = tmp_path / "data" / "records"
-        run_adapter(adapter_with([listing(*self.CAPPED)]), max_changes=5, events_dir=events)
+        run_adapter(adapter_with([listing(*self.CAPPED)]), max_records=5, events_dir=events)
 
         outcome = materialize_all(events_directory=events, records_directory=records)
         assert outcome.violations == [], [str(v) for v in outcome.violations]
@@ -938,7 +943,7 @@ class TestEndToEnd:
     def test_materialisation_is_byte_stable(self, tmp_path: Path) -> None:
         events = tmp_path / "data" / "events"
         records = tmp_path / "data" / "records"
-        run_adapter(adapter_with([listing("dc-01-canonical")]), max_changes=5, events_dir=events)
+        run_adapter(adapter_with([listing("dc-01-canonical")]), max_records=5, events_dir=events)
         materialize_all(events_directory=events, records_directory=records)
         first = {p.name: p.read_bytes() for p in records.glob("*.json")}
         outcome = materialize_all(events_directory=events, records_directory=records)
@@ -1229,9 +1234,9 @@ class TestASecondRunAnswers304:
 
     CONFIG = {"queries": ["a", "b"], "page_size": 25, "state": REQUIRED_STATE}
 
-    def _run(self, events: Path, states: dict, max_changes: int = 50):
+    def _run(self, events: Path, states: dict, max_records: int = 50):
         adapter = DataCiteAdapter(config=SourceConfig.from_mapping("datacite", self.CONFIG))
-        return run_adapter(adapter, max_changes=max_changes, events_dir=events, fetch_states=states)
+        return run_adapter(adapter, max_records=max_records, events_dir=events, fetch_states=states)
 
     def test_unchanged_pages_answer_304_and_write_nothing(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
@@ -1270,8 +1275,8 @@ class TestASecondRunAnswers304:
         server = FakeDataCite(monkeypatch, {"a": ["dc-01-canonical", "dc-07-publisher-object"],
                                             "b": ["dc-03-type-mismatch"]})
         events, states = tmp_path / "events", {}
-        first = self._run(events, states, max_changes=1)
-        assert (first.changed, first.deferred, states) == (1, 2, {})
+        first = self._run(events, states, max_records=1)
+        assert (first.changed, first.deferred, states) == (1, 1, {})
 
         second = self._run(events, states)
         third = self._run(events, states)
