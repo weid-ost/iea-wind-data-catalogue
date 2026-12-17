@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "No repository or DOI registry states the access conditions, and the licence shown, Creative Commons Attribution, was read by way of iea-wind.org, not from the DOI registry."
     },
     {
       "key": "access_status",
       "value": "unknown"
     },
     {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Department of Engineering, University of Perugia, Via G. Duranti 93, 06125 Perugia, Italy\",\"family\":\"Astolfi\",\"given\":\"Davide\",\"name\":\"Astolfi, Davide\"},{\"affiliation\":\"Centre for Renewables and Energy-Dundalk Institute of Technology, Dublin Road, A91 V5XR Louth, Ireland\",\"family\":\"Byrne\",\"given\":\"Raymond\",\"name\":\"Byrne, Raymond\"},{\"affiliation\":\"Department of Engineering, University of Perugia, Via G. Duranti 93, 06125 Perugia, Italy\",\"family\":\"Castellani\",\"given\":\"Francesco\",\"name\":\"Castellani, Francesco\",\"orcid\":\"0000-0002-4748-8256\"}]"
+    },
+    {
       "key": "claims",
       "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energies"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:18:24Z"
+      "value": "2026-12-15T11:48:01Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,23 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "published_date",
+      "value": "2021-02-09"
+    },
+    {
+      "key": "publisher",
+      "value": "MDPI AG"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "publication"
     },
     {
       "key": "source_id",
@@ -58,7 +90,7 @@
     },
     {
       "key": "source_key",
-      "value": "60ec74f8e1473c7a~m5"
+      "value": "60ec74f8e1473c7a~m2"
     },
     {
       "key": "source_system",
@@ -86,14 +118,20 @@
       "name": "task-41"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-3390-en14040915",
-  "notes": "",
+  "notes": "It is a common sense expectation that the efficiency of wind turbines should decline with age, similarly to what happens with most technical systems. Due to the complexity of this kind of machine and the environmental conditions to which it is subjected, it is far from obvious how to reliably estimate the impact of aging. In this work, the aging of five Vestas V52 wind turbines is analyzed. The test cases belong to two different sites: one is at the Dundalk Institute of Technology in Ireland, and four are sited in an industrial wind farm in a mountainous area in Italy. Innovative data analysis techniques are employed: the general idea consists of considering appropriate operation curves depending on the working control region of the wind turbines. When the wind turbine operates at fixed pitch and variable rotational speed, the generator speed-power curve is studied; for higher wind speed, when the rotational speed has saturated and the blade pitch is variable, the blade pitch-power curve is considered. The operation curves of interest are studied through the binning method and through a support vector regression with a Gaussian kernel. The wind turbine test cases are analyzed vertically (each in its own history) and horizontally, by comparing the behavior at the two sites for the given wind turbine age. The main result of this study is that an evident effect of aging is the worsening of generator efficiency: progressively, less power is extracted for the given generator rotational speed. Nevertheless, this effect is observed to be lower for the wind turbines in Italy (order of −1.5% at 12 years of age with respect to seven years of age) with respect to the Dundalk wind turbine, which shows a sharp decline at 12 years of age (−8.8%). One wind turbine sited in Italy underwent a generator replacement in 2018: through the use of the same kind of data analysis methods, it was possible to observe that an average performance recovery of the order of 2% occurs after the component replacement. It also arises that for all the test cases, a slight aging effect is visible for higher wind speed, which can likely be interpreted as due to declining gearbox efficiency. In general, it is confirmed that the aging of wind turbines is strongly dependent on the history of each machine, and it is likely confirmed that the technology development mitigates the effect of aging.",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "description": "Resolved landing page",
+      "name": "DOI",
+      "url": "https://doi.org/10.3390/en14040915"
+    }
+  ],
   "state": "active",
   "tags": [],
-  "title": "10.3390/en14040915",
+  "title": "Estimation of the Performance Aging of the Vestas V52 Wind Turbine through Comparative Test Case Analysis",
   "url": "https://doi.org/10.3390/en14040915"
 }
