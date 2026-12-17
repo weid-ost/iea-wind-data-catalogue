@@ -34,7 +34,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-07T15:26:05Z"
+      "value": "2026-12-17T13:22:57Z"
     },
     {
       "key": "license_mapped",
@@ -78,7 +78,7 @@
     },
     {
       "key": "source_key",
-      "value": "3e3a49ccdf1a5f9c88ced3f58a5b3598e785e82f:v0.6.0:58e5e5584449f0df~m2"
+      "value": "v0.6.0:c13df2bb4838e9c64c8485f4c60f0f2a9be9faa0:ef35afd498d23315~m5"
     },
     {
       "key": "source_system",
@@ -128,13 +128,25 @@
       "name": "claude-code"
     },
     {
+      "name": "energy-system-modelling"
+    },
+    {
       "name": "era5"
+    },
+    {
+      "name": "python"
     },
     {
       "name": "reanalysis"
     },
     {
+      "name": "renewable-energy"
+    },
+    {
       "name": "wind-energy"
+    },
+    {
+      "name": "xarray"
     }
   ],
   "title": "ellyess/PyVWF",

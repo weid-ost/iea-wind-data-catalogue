@@ -1,0 +1,149 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as GNU Affero General Public License v3.0, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:23:00Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:23:00Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|mj-xmr/SolOptXMR"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:23:00Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "AGPL-3.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/mj-xmr/SolOptXMR\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-11-24"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "mj-xmr/SolOptXMR"
+    },
+    {
+      "key": "source_key",
+      "value": "v0.4.1:ef2a66c7ccbeb02023467edca15621bd5725b80b:87755c31824e42e2~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/mj-xmr/SolOptXMR"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/mj-xmr/SolOptXMR\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "agpl-3.0",
+  "name": "github-mj-xmr-soloptxmr",
+  "notes": "Solar Optimal mining of XMR",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/mj-xmr/SolOptXMR"
+    },
+    {
+      "format": "release",
+      "name": "Release v0.4.1",
+      "url": "https://github.com/mj-xmr/SolOptXMR/releases/tag/v0.4.1"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "mining"
+    },
+    {
+      "name": "photovoltaics"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "renewables"
+    },
+    {
+      "name": "smart-home"
+    },
+    {
+      "name": "solar-energy"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "mj-xmr/SolOptXMR",
+  "url": "https://github.com/mj-xmr/SolOptXMR",
+  "version": "v0.4.1"
+}

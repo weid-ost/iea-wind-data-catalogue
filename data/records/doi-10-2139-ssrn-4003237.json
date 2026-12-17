@@ -9,8 +9,12 @@
       "value": "unknown"
     },
     {
+      "key": "authors",
+      "value": "[{\"family\":\"Eijkelhof\",\"given\":\"Dylan\",\"name\":\"Eijkelhof, Dylan\",\"orcid\":\"0000-0003-4406-3719\"},{\"family\":\"Schmehl\",\"given\":\"Roland\",\"name\":\"Schmehl, Roland\",\"orcid\":\"0000-0002-4112-841X\"}]"
+    },
+    {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:05Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2139/ssrn.4003237\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T13:30:05Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +54,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"ssrn.com\",\"label\":\"Elsevier BV\",\"url\":\"https://www.ssrn.com/abstract=4003237\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2022"
+    },
+    {
+      "key": "publisher",
+      "value": "Elsevier BV"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "preprint"
     },
     {
       "key": "source_id",
@@ -58,15 +82,15 @@
     },
     {
       "key": "source_key",
-      "value": "ed00081fd3bc2c6d~m5"
+      "value": "2026-08-14T10:39:07Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.2139/ssrn.4003237\",\"https://iea-wind.org/task48/t48-publications/\"]"
+      "value": "[\"https://doi.org/10.2139/ssrn.4003237\",\"https://iea-wind.org/task48/t48-publications/\",\"https://www.ssrn.com/abstract=4003237\"]"
     },
     {
       "key": "withdrawn",
@@ -88,12 +112,12 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-2139-ssrn-4003237",
-  "notes": "",
+  "notes": "<p>Currently developed airborne wind energy systems have reached sizes of up to several hundred kilowatts. This paper presents the high-level design, and a six-degrees-of- freedom model of a future fixed-wing airborne wind energy system operated in pumping cycles. This framework is intended to be used as an open-source reference system. The fixed-wing aircraft has a span of 42.5 m and produces a nominal electrical power of 3 MW. The ground station is modelled as a winch with a rotational degree of freedom describing the reel-in and reel-out motion, constant drum diameter and drive train inertia. A quasi-static approach is used to model the relatively stiff tether. The tether is discretised by 16 segments with variable length to account for reeling. A tracking controller ensures the flight path of the kite during the autonomous pumping cycle operation. The controller alternates between crosswind figure-of-eight manoeuvres while reeling out and gliding on an arc-shaped path towards the ground station during retraction. The operational and controller parameters are determined using a CMA-ES evolution algorithm to maximise the average cycle power of a specific kite design at different wind speeds and given operational constraints.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.2139/ssrn.4003237",
+  "title": "Six-Degrees-Of-Freedom Simulation Model for Future Multi-Megawatt Airborne Wind Energy Systems",
   "url": "https://doi.org/10.2139/ssrn.4003237"
 }

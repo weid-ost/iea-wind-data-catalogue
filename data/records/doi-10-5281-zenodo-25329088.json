@@ -1,0 +1,146 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its 2 files, “CoBra_Zenodo_Code.zip” among them."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25329089\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Sascha, Voekler\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25329088"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25329088"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-56\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 56 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25329089\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-17"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "25329089"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.5281/zenodo.25329089~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25329089"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25329089\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-56"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25329088",
+  "notes": "<p>Code, replication, data and results.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "zip",
+      "name": "CoBra_Zenodo_Code.zip",
+      "url": "https://zenodo.org/records/25329089/files/CoBra_Zenodo_Code.zip"
+    },
+    {
+      "format": "zip",
+      "name": "CoBra_Zenodo_Data.zip",
+      "url": "https://zenodo.org/records/25329089/files/CoBra_Zenodo_Data.zip"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Forecasting Heat Delivery from an Industrial High-Temperature Heat Pump without Direct Heat Measurements",
+  "url": "https://zenodo.org/records/25329089"
+}

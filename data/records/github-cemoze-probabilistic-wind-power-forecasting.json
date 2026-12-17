@@ -1,0 +1,135 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:23:18Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:23:18Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|cemoze/probabilistic-wind-power-forecasting"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:23:18Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/cemoze/probabilistic-wind-power-forecasting\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-10-18"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "cemoze/probabilistic-wind-power-forecasting"
+    },
+    {
+      "key": "source_key",
+      "value": ":7c0867adb9d1c5f0a186ff53000ae26a6caa1c28:d26e4713e1d5bfe2~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/cemoze/probabilistic-wind-power-forecasting"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/cemoze/probabilistic-wind-power-forecasting\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-cemoze-probabilistic-wind-power-forecasting",
+  "notes": "Probabilistic Wind Power Forecasting with R",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/cemoze/probabilistic-wind-power-forecasting"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "forecast"
+    },
+    {
+      "name": "probabilistic-forecasting"
+    },
+    {
+      "name": "probability"
+    },
+    {
+      "name": "wind"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-power"
+    },
+    {
+      "name": "wind-power-forecasting"
+    }
+  ],
+  "title": "cemoze/probabilistic-wind-power-forecasting",
+  "url": "https://github.com/cemoze/probabilistic-wind-power-forecasting"
+}

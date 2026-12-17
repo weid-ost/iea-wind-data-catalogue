@@ -1,0 +1,145 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “11.docx”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25329464\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Ranjan Kumar* Anisha Raj  Virendra Jangid and Ravendra Singh Sikarwar\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Trends in Agriculture Science"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25329463"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25329463"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-56\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 56 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25329464\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-17"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "25329464"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.5281/zenodo.25329464~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25329464"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25329464\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-56"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25329463",
+  "notes": "<p><span>Over the past 60 decades, increased exploitation of nutrients from soil has led to significant deterioration of soil quality and reduced nutritional value of crops. Moderately to severely degraded soils now affect about 33% of the world's soils. By 2050 it is predicted that &gt;90% of soils will be degraded if current agricultural practices continue. Additionally, agriculture is experiencing a net loss of 8-10 million metric tonnes of nutrients per year. In addition, there is poor nutrient use efficiency in agriculture, significant losses of SOC and reduced concentrations of essential minerals, vitamins and proteins in grain. These have resulted in ‘hidden hunger,’, with ~2 billion people suffering globally. This includes 1 in 2 pre-school children, and 2/3 of non-pregnant fertile-aged women. Implementation of Integrated Nutrient Management in agriculture, incorporating organic sources, biostimulants, retention of plant residues, and biofortification strategies can increase soil fertility and improve nutrient use efficiency, micronutrient content of crops and provide sustainable nutrition for humans.</span></p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "docx",
+      "name": "11.docx",
+      "url": "https://zenodo.org/records/25329464/files/11.docx"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Agricultural Soil Depletion and the Cascading Micronutrient Crisis:  A Comprehensive Review of Soil Degradation, Crop Nutritional Dilution, and Integrated Management Solutions",
+  "url": "https://zenodo.org/records/25329464"
+}

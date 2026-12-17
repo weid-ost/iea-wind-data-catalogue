@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"name\":\"Julian Quick\"},{\"name\":\"Anna Maria Sempreviva\"},{\"name\":\"Berthold Hahn\"},{\"name\":\"Volker Berkhout\"},{\"name\":\"Mike Kelly\"},{\"name\":\"Yu Ding\"},{\"name\":\"Fiona Lüdecke\"},{\"name\":\"Sarah Barber\"},{\"name\":\"Mike Purdue\"}]"
+      "value": "[{\"family\":\"Julian Quick\",\"name\":\"Julian Quick\"},{\"family\":\"Anna Maria Sempreviva\",\"name\":\"Anna Maria Sempreviva\"},{\"family\":\"Berthold Hahn\",\"name\":\"Berthold Hahn\"},{\"family\":\"Volker Berkhout\",\"name\":\"Volker Berkhout\"},{\"family\":\"Mike Kelly\",\"name\":\"Mike Kelly\"},{\"family\":\"Yu Ding\",\"name\":\"Yu Ding\"},{\"family\":\"Fiona Lüdecke\",\"name\":\"Fiona Lüdecke\"},{\"family\":\"Sarah Barber\",\"name\":\"Sarah Barber\"},{\"family\":\"Mike Purdue\",\"name\":\"Mike Purdue\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/records/13367906\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13367905\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:21Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13367905\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:19:12Z"
+      "value": "2026-12-17T13:29:21Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Poster\",\"listing\":\"https://iea-wind.org/task43/t43-publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Poster\",\"listing\":\"https://iea-wind.org/task43/t43-publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/13367906\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.13367905\"}]"
     },
     {
       "key": "published_date",
@@ -79,6 +79,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.13367906\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "13367906"
+      "value": "10.5281/zenodo.13367905"
     },
     {
       "key": "source_key",
-      "value": "4@10.5281/zenodo.13367906~m5"
+      "value": "2024-08-26T06:05:21Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\",\"zenodo\"]"
+      "value": "[\"datacite\",\"ieawind\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/13367906"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.13367905"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/13367906\",\"https://iea-wind.org/task43/t43-publications/\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.13367905\",\"https://iea-wind.org/task43/t43-publications/\",\"https://zenodo.org/records/13367906\"]"
     },
     {
       "key": "withdrawn",
@@ -137,5 +141,5 @@
   "state": "active",
   "tags": [],
   "title": "IEA Task 43 Data Standards Roadmap: Enhancing the Value of Data in the Wind Energy Sector",
-  "url": "https://zenodo.org/records/13367906"
+  "url": "https://zenodo.org/doi/10.5281/zenodo.13367905"
 }

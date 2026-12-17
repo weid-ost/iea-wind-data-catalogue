@@ -9,8 +9,16 @@
       "value": "unknown"
     },
     {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Brigham Young University\",\"family\":\"Baker\",\"given\":\"Nicholas F.\",\"name\":\"Baker, Nicholas F.\"},{\"affiliation\":\"Brigham Young University\",\"family\":\"Stanley\",\"given\":\"Andrew P.\",\"name\":\"Stanley, Andrew P.\"},{\"affiliation\":\"Brigham Young University\",\"family\":\"Thomas\",\"given\":\"Jared J.\",\"name\":\"Thomas, Jared J.\"},{\"affiliation\":\"Brigham Young University\",\"family\":\"Ning\",\"given\":\"Andrew\",\"name\":\"Ning, Andrew\"},{\"affiliation\":\"National Renewable Energy Laboratory\",\"family\":\"Dykes\",\"given\":\"Katherine\",\"name\":\"Dykes, Katherine\"}]"
+    },
+    {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 37 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-37\",\"system\":\"ieawind\",\"task\":\"task-37\",\"url\":\"https://iea-wind.org/task37/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 37 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-37\",\"system\":\"ieawind\",\"task\":\"task-37\",\"url\":\"https://iea-wind.org/task37/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:27Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2514/6.2019-0540\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-8-865-2023\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-8-865-2023\"}]"
+    },
+    {
+      "key": "container",
+      "value": "AIAA Scitech 2019 Forum"
     },
     {
       "key": "doi",
@@ -42,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:03:19Z"
+      "value": "2026-12-17T13:30:27Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +58,31 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"aiaa\",\"label\":\"AIAA\",\"url\":\"https://arc.aiaa.org/doi/10.2514/6.2019-0540\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2019-01-06"
+    },
+    {
+      "key": "publisher",
+      "value": "American Institute of Aeronautics and Astronautics"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.2514/6.2019-0540.c1\",\"identifier_type\":\"DOI\",\"relation\":\"IsCorrectionBy\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "conference-paper"
     },
     {
       "key": "source_id",
@@ -58,15 +90,15 @@
     },
     {
       "key": "source_key",
-      "value": "35589b914bf228d5~m5"
+      "value": "2021-05-08T18:47:36Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +106,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.2514/6.2019-0540\",\"https://iea-wind.org/task37/\"]"
+      "value": "[\"https://doi.org/10.2514/6.2019-0540\",\"https://iea-wind.org/task37/\",\"https://arc.aiaa.org/doi/10.2514/6.2019-0540\"]"
     },
     {
       "key": "withdrawn",
@@ -89,11 +121,11 @@
   "license_id": "notspecified",
   "name": "doi-10-2514-6-2019-0540",
   "notes": "",
-  "owner_org": "unattributed",
+  "owner_org": "nrel",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.2514/6.2019-0540",
+  "title": "Best Practices for Wake Model and Optimization Algorithm Selection in Wind Farm Layout Optimization",
   "url": "https://doi.org/10.2514/6.2019-0540"
 }

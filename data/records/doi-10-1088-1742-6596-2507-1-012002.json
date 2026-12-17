@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:49Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2507/1/012002\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:49Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2507/1/012002\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-9-883-2024\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-9-883-2024\"}]"
     },
     {
       "key": "container",

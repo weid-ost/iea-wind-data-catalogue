@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"KUDO Software\",\"name\":\"Jonsson, Christian\",\"orcid\":\"0009-0001-8891-1276\"},{\"affiliation\":\"BrightWind\",\"name\":\"Holleran, Stephen\"},{\"affiliation\":\"Octue\",\"name\":\"Clark, Thomas\"}]"
+      "value": "[{\"affiliation\":\"KUDO Software\",\"family\":\"Jonsson\",\"given\":\"Christian\",\"name\":\"Jonsson, Christian\",\"orcid\":\"0009-0001-8891-1276\"},{\"affiliation\":\"BrightWind\",\"family\":\"Holleran\",\"given\":\"Stephen\",\"name\":\"Holleran, Stephen\"},{\"affiliation\":\"Octue\",\"family\":\"Clark\",\"given\":\"Thomas\",\"name\":\"Clark, Thomas\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:44Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:44Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:23Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15784088\"}]"
     },
     {
       "key": "container",
@@ -54,7 +54,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:08:10Z"
+      "value": "2026-12-17T13:29:23Z"
     },
     {
       "key": "license_mapped",
@@ -70,11 +70,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/15784089\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.15784088\"}]"
     },
     {
       "key": "published_date",
@@ -83,6 +83,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.15784089\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -94,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "15784089"
+      "value": "10.5281/zenodo.15784088"
     },
     {
       "key": "source_key",
-      "value": "4@10.5281/zenodo.15784089~m5"
+      "value": "2025-07-01T14:34:25Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/15784089"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.15784088"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/15784089\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.15784088\",\"https://zenodo.org/records/15784089\"]"
     },
     {
       "key": "withdrawn",
@@ -128,7 +132,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-15784088",
-  "notes": "<p>We review how recent efforts to establish standard schemata for data exchange in the wind energy industry are starting to transform the speed and accuracy with which information can flow between stakeholders. It is one of the most immediately accessible and achievable undertakings on the wind energy industry’s digitalisation journey.</p>",
+  "notes": "We review how recent efforts to establish standard schemata for data exchange in the wind energy industry are starting to transform the speed and accuracy with which information can flow between stakeholders. It is one of the most immediately accessible and achievable undertakings on the wind energy industry’s digitalisation journey.",
   "owner_org": "unattributed",
   "private": false,
   "resources": [
@@ -159,5 +163,5 @@
     }
   ],
   "title": "Towards seamless data exchange in the wind energy industry through schema standardisation",
-  "url": "https://zenodo.org/records/15784089"
+  "url": "https://zenodo.org/doi/10.5281/zenodo.15784088"
 }

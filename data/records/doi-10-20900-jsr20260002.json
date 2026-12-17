@@ -10,7 +10,11 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:03Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.20900/jsr20260002\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Sustainability Research"
     },
     {
       "key": "doi",
@@ -42,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T13:30:03Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +54,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"sustainability.hapres.com\",\"label\":\"Hapres\",\"url\":\"https://sustainability.hapres.com/htmls/JSR_1835_Detail.html\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-01-05"
+    },
+    {
+      "key": "publisher",
+      "value": "Hapres"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +82,15 @@
     },
     {
       "key": "source_key",
-      "value": "60ec74f8e1473c7a~m5"
+      "value": "2026-01-05T06:29:22Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +98,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.20900/jsr20260002\",\"https://iea-wind.org/task41/t41-publications/\"]"
+      "value": "[\"https://doi.org/10.20900/jsr20260002\",\"https://iea-wind.org/task41/t41-publications/\",\"https://sustainability.hapres.com/htmls/JSR_1835_Detail.html\"]"
     },
     {
       "key": "withdrawn",
@@ -94,6 +118,6 @@
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.20900/jsr20260002",
+  "title": "Loss Factors for Small Distributed Wind Turbines Based on Field Data in the United States",
   "url": "https://doi.org/10.20900/jsr20260002"
 }

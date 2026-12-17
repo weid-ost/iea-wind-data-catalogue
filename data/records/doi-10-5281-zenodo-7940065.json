@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Octue\",\"name\":\"Clark, Thomas\",\"orcid\":\"0000-0002-6436-8651\"}]"
+      "value": "[{\"affiliation\":\"Octue\",\"family\":\"Clark\",\"given\":\"Thomas\",\"name\":\"Clark, Thomas\",\"orcid\":\"0000-0002-6436-8651\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:38Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:38Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:38Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.7940065\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-9-883-2024\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-9-883-2024\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:19:12Z"
+      "value": "2026-12-17T13:29:38Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Poster\",\"listing\":\"https://iea-wind.org/task43/t43-publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Poster\",\"listing\":\"https://iea-wind.org/task43/t43-publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/7940068\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/7940065\"}]"
     },
     {
       "key": "published_date",
@@ -79,6 +79,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.7940068\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/iea_wind_task_43\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "7940068"
+      "value": "10.5281/zenodo.7940065"
     },
     {
       "key": "source_key",
-      "value": "6@10.5281/zenodo.7940068~m5"
+      "value": "2023-05-16T14:56:46Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\",\"zenodo\"]"
+      "value": "[\"datacite\",\"ieawind\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/7940068"
+      "value": "https://zenodo.org/record/7940065"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/7940068\",\"https://iea-wind.org/task43/t43-publications/\"]"
+      "value": "[\"https://zenodo.org/record/7940065\",\"https://iea-wind.org/task43/t43-publications/\",\"https://zenodo.org/records/7940068\"]"
     },
     {
       "key": "withdrawn",
@@ -124,7 +128,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-7940065",
-  "notes": "<p>Digitalisation and seamless data exchange are vital for reducing</p>\n\n<ul>\n\t<li>time-to-market for new wind turbines,</li>\n\t<li>time-to-development of new wind farms, and</li>\n\t<li>workflow friction in collaboration between internal and external teams.</li>\n</ul>\n\n<p>However, power curve documents contain highly sensitive data - access to which should be carefully managed for good commercial and technical reasons.</p>\n\n<p>These seemingly opposed considerations can be reconciled by adopting a so-called schema - a publicly available description of the data and its structure - and (pending appropriate access and permissions) delivering power curve data to other stakeholders which conforms to the schema.</p>\n\n<p>Using a schema, which is essentially a promise that “once it’s appropriate, we will give you data that looks like this”, stakeholders external to turbine OEMs such as researchers, consultants and wind farm engineers can proceed to develop and test automated tools, analyses and integrations which will reliably work, without being initially given access to large quantities of sensitive data.</p>\n\n<p>This poster introduces an open-source JSONSchema to do exactly this. The schema has evolved over two years in production and has described a wide variety of power curves from 8 major turbine manufacturers. It handles many corner cases involving metadata, multiple operation modes, different kinds of cut in/out, and variable parameters like air density.</p>\n\n<p>The talk will demonstrate some uses and benefits of the approach, including automated reporting, human-based QC, and generation of web forms for data entry.</p>",
+  "notes": "Digitalisation and seamless data exchange are vital for reducing time-to-market for new wind turbines, time-to-development of new wind farms, and workflow friction in collaboration between internal and external teams. However, power curve documents contain highly sensitive data - access to which should be carefully managed for good commercial and technical reasons. These seemingly opposed considerations can be reconciled by adopting a so-called schema - a publicly available description of the data and its structure - and (pending appropriate access and permissions) delivering power curve data to other stakeholders which conforms to the schema. Using a schema, which is essentially a promise that “once it’s appropriate, we will give you data that looks like this”, stakeholders external to turbine OEMs such as researchers, consultants and wind farm engineers can proceed to develop and test automated tools, analyses and integrations which will reliably work, without being initially given access to large quantities of sensitive data. This poster introduces an open-source JSONSchema to do exactly this. The schema has evolved over two years in production and has described a wide variety of power curves from 8 major turbine manufacturers. It handles many corner cases involving metadata, multiple operation modes, different kinds of cut in/out, and variable parameters like air density. The talk will demonstrate some uses and benefits of the approach, including automated reporting, human-based QC, and generation of web forms for data entry.",
   "owner_org": "unattributed",
   "private": false,
   "resources": [
@@ -141,5 +145,5 @@
     }
   ],
   "title": "Powerful Power Curves: A production-proven, open-source schema for wind turbine power curves",
-  "url": "https://zenodo.org/records/7940068"
+  "url": "https://zenodo.org/record/7940065"
 }

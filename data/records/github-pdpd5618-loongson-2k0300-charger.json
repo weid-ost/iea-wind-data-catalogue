@@ -1,0 +1,188 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as GNU General Public License v3.0, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:21:09Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:21:09Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|pdpd5618/-loongson-2k0300-charger"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:21:09Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "GPL-3.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/pdpd5618/-loongson-2k0300-charger\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-08-04"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "pdpd5618/-loongson-2k0300-charger"
+    },
+    {
+      "key": "source_key",
+      "value": "v1.0.0:25e31a71d8bb6bd76139e0ce7f189fbb8949958d:c66c393a8b2af673~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/pdpd5618/-loongson-2k0300-charger"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/pdpd5618/-loongson-2k0300-charger\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "gpl-3.0",
+  "name": "github-pdpd5618-loongson-2k0300-charger",
+  "notes": "龙辰星曜 · 智能万能充 — 基于国产龙芯2K0300的三源融合（太阳能/风能/动能）智能充电管理系统 | MPPT · QC3+快充 · 手机APP远程控制 · OTA预留",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/pdpd5618/-loongson-2k0300-charger"
+    },
+    {
+      "format": "release",
+      "name": "Release v1.0.0",
+      "url": "https://github.com/pdpd5618/-loongson-2k0300-charger/releases/tag/v1.0.0"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "battery-charger"
+    },
+    {
+      "name": "battery-management"
+    },
+    {
+      "name": "cpp"
+    },
+    {
+      "name": "embedded-linux"
+    },
+    {
+      "name": "embedded-systems"
+    },
+    {
+      "name": "iot"
+    },
+    {
+      "name": "loongarch"
+    },
+    {
+      "name": "loongarch64"
+    },
+    {
+      "name": "loongson"
+    },
+    {
+      "name": "mppt"
+    },
+    {
+      "name": "mppt-controller"
+    },
+    {
+      "name": "open-source"
+    },
+    {
+      "name": "open-source-hardware"
+    },
+    {
+      "name": "qc3"
+    },
+    {
+      "name": "qt"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "smart-charger"
+    },
+    {
+      "name": "solar-charger"
+    },
+    {
+      "name": "solar-energy"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "pdpd5618/-loongson-2k0300-charger",
+  "url": "https://github.com/pdpd5618/-loongson-2k0300-charger",
+  "version": "v1.0.0"
+}

@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"CENER\",\"name\":\"Sanz Rodrigo, Javier\",\"orcid\":\"0000-0003-0291-6429\"}]"
+      "value": "[{\"affiliation\":\"CENER\",\"family\":\"Sanz Rodrigo\",\"given\":\"Javier\",\"name\":\"Sanz Rodrigo, Javier\",\"orcid\":\"0000-0003-0291-6429\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:14Z\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:wakebench\",\"system\":\"zenodo\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:14Z\",\"label\":\"In the Task 31 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:wakebench\",\"system\":\"zenodo\",\"task\":\"task-31\",\"url\":\"https://zenodo.org/communities/wakebench\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:32Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.4195066\"}]"
     },
     {
       "key": "container",
@@ -54,7 +54,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:10:08Z"
+      "value": "2026-12-17T13:29:32Z"
     },
     {
       "key": "license_mapped",
@@ -70,11 +70,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/4195067\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/4195066\"}]"
     },
     {
       "key": "published_date",
@@ -83,6 +83,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.4195067\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/wakebench\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -94,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "4195067"
+      "value": "10.5281/zenodo.4195066"
     },
     {
       "key": "source_key",
-      "value": "6@10.5281/zenodo.4195067~m5"
+      "value": "2020-11-02T15:13:38Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/4195067"
+      "value": "https://zenodo.org/record/4195066"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/4195067\"]"
+      "value": "[\"https://zenodo.org/record/4195066\",\"https://zenodo.org/records/4195067\"]"
     },
     {
       "key": "withdrawn",
@@ -128,7 +132,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-4195066",
-  "notes": "<p>The vertical structure of the stable atmospheric boundary layer (ABL) in open-sea offshore conditions is characterized based on flux-profile measurements at the Fino1 met mast, 45 km off the coast of Germany, during the first six months of 2006. The large data availability of flux measurements at three height levels (40, 60 and 80 m) allow a careful selection of profiles for which the most important ABL parameters of CFDWind model are obtained in non-dimensional form: velocity gradient, mixing-length, turbulent kinetic energy and eddy viscosity.</p>\n\n<p>Similar to onshore conditions, the non-dimensional ABL parameters show local scaling behaviour based on local Obukhov length and friction velocity scales. Functional relationships are extracted and compared to classical functions used over land. The non-dimensional wind shear is larger than the classical Dyer's function at moderate stabilities probably due to the presence of low-level jets. A weak dependency of the non-dimensional turbulent kinetic energy on stability is noticed at moderate to high stabilities. Using a calibrated stability function, it is possible to match the mean wind shear and mixing length profiles with CFDWind mixing-length model in the same way as it is done in onshore conditions. Nevertheless, the large spread of the flux-profile data reveals that ABL scaling might be not only dependent on local <em>z/L</em> but also on other parameters like the wave age.</p>\n\n<p>Ensemble-averaged profiles are reasonably well reproduced with quasy-steady simulations allowing to extend traditional CFD-based wind resource assessment methodologies to account for stability without the need to run costly unstable simulations.</p>",
+  "notes": "The vertical structure of the stable atmospheric boundary layer (ABL) in open-sea offshore conditions is characterized based on flux-profile measurements at the Fino1 met mast, 45 km off the coast of Germany, during the first six months of 2006. The large data availability of flux measurements at three height levels (40, 60 and 80 m) allow a careful selection of profiles for which the most important ABL parameters of CFDWind model are obtained in non-dimensional form: velocity gradient, mixing-length, turbulent kinetic energy and eddy viscosity. Similar to onshore conditions, the non-dimensional ABL parameters show local scaling behaviour based on local Obukhov length and friction velocity scales. Functional relationships are extracted and compared to classical functions used over land. The non-dimensional wind shear is larger than the classical Dyer's function at moderate stabilities probably due to the presence of low-level jets. A weak dependency of the non-dimensional turbulent kinetic energy on stability is noticed at moderate to high stabilities. Using a calibrated stability function, it is possible to match the mean wind shear and mixing length profiles with CFDWind mixing-length model in the same way as it is done in onshore conditions. Nevertheless, the large spread of the flux-profile data reveals that ABL scaling might be not only dependent on local <em>z/L</em> but also on other parameters like the wave age. Ensemble-averaged profiles are reasonably well reproduced with quasy-steady simulations allowing to extend traditional CFD-based wind resource assessment methodologies to account for stability without the need to run costly unstable simulations.",
   "owner_org": "cener",
   "private": false,
   "resources": [
@@ -154,5 +158,5 @@
     }
   ],
   "title": "Flux-profile characterization of the offshore ABL for the parameterization of CFD models",
-  "url": "https://zenodo.org/records/4195067"
+  "url": "https://zenodo.org/record/4195066"
 }

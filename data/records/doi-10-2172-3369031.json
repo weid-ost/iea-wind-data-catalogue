@@ -10,11 +10,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Cornell Univ., Ithaca, NY (United States)\",\"name\":\"Pryor, Sara C.\"},{\"affiliation\":\"Cornell Univ., Ithaca, NY (United States)\",\"name\":\"Barthelmie, Rebecca J.\"},{\"affiliation\":\"Technical Univ. of Denmark, Roskilde (Denmark)\",\"name\":\"Hasager, Charlotte B.\"}]"
+      "value": "[{\"affiliation\":\"Cornell Univ., Ithaca, NY (United States)\",\"family\":\"Pryor\",\"given\":\"Sara\",\"name\":\"Pryor, Sara\"},{\"affiliation\":\"Cornell Univ., Ithaca, NY (United States)\",\"family\":\"Barthelmie\",\"given\":\"Rebecca\",\"name\":\"Barthelmie, Rebecca\"},{\"affiliation\":\"Technical Univ. of Denmark, Roskilde (Denmark)\",\"family\":\"Hasager\",\"given\":\"Charlotte\",\"name\":\"Hasager, Charlotte\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:04Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/3369031\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:31Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/3369031\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:23Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/3369031\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:04Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/3369031\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:31Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/3369031\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:39:31Z"
+      "value": "2026-12-17T13:30:23Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
@@ -59,6 +59,10 @@
     {
       "key": "published_date",
       "value": "2026-02-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Office of Scientific and Technical Information (OSTI)"
     },
     {
       "key": "related_identifiers",
@@ -78,27 +82,27 @@
     },
     {
       "key": "source_id",
-      "value": "3369031"
+      "value": "10.2172/3369031"
     },
     {
       "key": "source_key",
-      "value": "2026-08-06T09:23:48Z~m2"
+      "value": "2026-12-02T17:30:03Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/3369031"
+      "value": "https://doi.org/10.2172/3369031"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/3369031\"]"
+      "value": "[\"https://doi.org/10.2172/3369031\",\"https://www.osti.gov/biblio/3369031\"]"
     },
     {
       "key": "withdrawn",
@@ -108,7 +112,7 @@
   "groups": [],
   "license_id": "notspecified",
   "name": "doi-10-2172-3369031",
-  "notes": "Leading edge erosion (LEE) of wind turbine blades has been identified as a major factor in decreased wind turbine blade lifetimes and energy output over time. Accordingly, the International Energy Agency Wind Technology Collaboration Programme (IEA Wind TCP) has created the Task 46 Phase 2 to undertake cooperative research in the key topic of blade erosion. The purpose of Task 46 Erosion Phase 2 is to further improve understanding of erosion driving factors, develop datasets and model tools to enhance prediction of leading-edge erosion likelihood, identify damage at the earliest possible stage and advance potential solutions. The scope of work covers several technical areas, reflecting the multidisciplinary nature of the challenge. Participants in the task are given in Table 1.",
+  "notes": "<p>Leading edge erosion (LEE) of wind turbine blades has been identified as a major factor in decreased wind turbine blade lifetimes and energy output over time. Accordingly, the International Energy Agency Wind Technology Collaboration Programme (IEA Wind TCP) has created the Task 46 Phase 2 to undertake cooperative research in the key topic of blade erosion. The purpose of Task 46 Erosion Phase 2 is to further improve understanding of erosion driving factors, develop datasets and model tools to enhance prediction of leading-edge erosion likelihood, identify damage at the earliest possible stage and advance potential solutions. The scope of work covers several technical areas, reflecting the multidisciplinary nature of the challenge. Participants in the task are given in Table 1.</p>",
   "owner_org": "sandia",
   "private": false,
   "resources": [
@@ -127,5 +131,5 @@
     }
   ],
   "title": "Phenomena Identification and Ranking Tables (PIRT) analysis of wind turbine blade leading edge erosion",
-  "url": "https://www.osti.gov/biblio/3369031"
+  "url": "https://doi.org/10.2172/3369031"
 }

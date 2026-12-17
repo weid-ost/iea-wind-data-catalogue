@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Clifton\",\"given\":\"Andrew\",\"name\":\"Clifton, Andrew\",\"orcid\":\"0000-0001-9698-5083\"},{\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"family\":\"Bray\",\"given\":\"Andrew\",\"name\":\"Bray, Andrew\"},{\"family\":\"Enevoldsen\",\"given\":\"Peter\",\"name\":\"Enevoldsen, Peter\"},{\"family\":\"Fields\",\"given\":\"Jason\",\"name\":\"Fields, Jason\"},{\"family\":\"Sempreviva\",\"given\":\"Anna Maria\",\"name\":\"Sempreviva, Anna Maria\",\"orcid\":\"0000-0003-4124-9040\"},{\"family\":\"Williams\",\"given\":\"Lindy\",\"name\":\"Williams, Lindy\"},{\"family\":\"Quick\",\"given\":\"Julian\",\"name\":\"Quick, Julian\",\"orcid\":\"0000-0002-1460-9808\"},{\"family\":\"Purdue\",\"given\":\"Mike\",\"name\":\"Purdue, Mike\"},{\"family\":\"Totaro\",\"given\":\"Philip\",\"name\":\"Totaro, Philip\"},{\"family\":\"Ding\",\"given\":\"Yu\",\"name\":\"Ding, Yu\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 66 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-66\",\"system\":\"ieawind\",\"task\":\"task-66\",\"url\":\"https://iea-wind.org/task66/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:34:55Z\",\"label\":\"On the Task 43 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-43\",\"system\":\"ieawind\",\"task\":\"task-43\",\"url\":\"https://iea-wind.org/task43/t43-publications/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 66 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-66\",\"system\":\"ieawind\",\"task\":\"task-66\",\"url\":\"https://iea-wind.org/task66/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:31:03Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-8-947-2023\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.apenergy.2020.114777\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.apenergy.2020.114777\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1038/s41560-021-00810-z\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1038/s41560-021-00810-z\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/1102/1/012010\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1102/1/012010\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/524/1/012105\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/524/1/012105\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/524/1/012185\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/524/1/012185\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/1508509\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/1508509\"},{\"basis\":\"cites\",\"label\":\"Cites 10.3390/en12040712\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/en12040712\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.4710168\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4710168\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-9-883-2024\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-9-883-2024\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy Science"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T13:31:03Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,11 +66,23 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Journal paper\",\"listing\":\"https://iea-wind.org/task43/t43-publications/\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Journal paper\",\"listing\":\"https://iea-wind.org/task43/t43-publications/\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/8/947/2023/\"}]"
     },
     {
       "key": "published_date",
-      "value": "2023"
+      "value": "2023-06-07"
+    },
+    {
+      "key": "publisher",
+      "value": "Copernicus GmbH"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5194/wes-2022-29\",\"identifier_type\":\"DOI\",\"relation\":\"HasPreprint\"},{\"identifier\":\"10.5194/wes-2022-29-rc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-29-rc2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-29-ac1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"}]"
     },
     {
       "key": "resource_kind",
@@ -70,15 +98,15 @@
     },
     {
       "key": "source_key",
-      "value": "9480674c92959710~m5"
+      "value": "2026-09-15T08:31:14Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -86,7 +114,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.5194/wes-8-947-2023\",\"https://iea-wind.org/task43/t43-publications/\",\"https://iea-wind.org/task66/\"]"
+      "value": "[\"https://doi.org/10.5194/wes-8-947-2023\",\"https://iea-wind.org/task43/t43-publications/\",\"https://iea-wind.org/task66/\",\"https://wes.copernicus.org/articles/8/947/2023/\"]"
     },
     {
       "key": "withdrawn",
@@ -101,14 +129,14 @@
       "name": "task-66"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-5194-wes-8-947-2023",
-  "notes": "",
+  "notes": "<p>The availability of large amounts of data is starting to impact how the wind energy community works. From turbine design to plant layout, construction, commissioning, and maintenance and operations, new processes and business models are springing up. This is the process of digitalisation, and it promises improved efficiency and greater insight, ultimately leading to increased energy capture and significant savings for wind plant operators, thus reducing the levelised cost of energy. Digitalisation is also impacting research, where it is both easing and speeding up collaboration, as well as making research results more accessible. This is the basis for innovations that can be taken up by end users. But digitalisation faces barriers. This paper uses a literature survey and the results from an expert elicitation to identify three common industry-wide barriers to the digitalisation of wind energy. Comparison with other networked industries and past and ongoing initiatives to foster digitalisation show that these barriers can only be overcome by wide-reaching strategic efforts, and so we see these as “grand challenges” in the digitalisation of wind energy. They are, first, creating FAIR data frameworks; secondly, connecting people and data to foster innovation; and finally, enabling collaboration and competition between organisations. The grand challenges in the digitalisation of wind energy thus include a mix of technical, cultural, and business aspects that will need collaboration between businesses, academia, and government to solve. Working to mitigate them is the beginning of a dynamic process that will position wind energy as an essential part of a global clean energy future.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "Grand Challenges in the Digitalisation of Wind Energy",
+  "title": "Grand challenges in the digitalisation of wind energy",
   "url": "https://doi.org/10.5194/wes-8-947-2023"
 }

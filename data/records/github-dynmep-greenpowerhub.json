@@ -1,0 +1,155 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as MIT License, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:22:14Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:22:14Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|DynMEP/GreenPowerHub"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:22:14Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "MIT"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/DynMEP/GreenPowerHub\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2025-10-07"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "DynMEP/GreenPowerHub"
+    },
+    {
+      "key": "source_key",
+      "value": ":28ea938b7076b652f645012d9be251ffeeb62a1a:831bf9f045c2d3f3~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/DynMEP/GreenPowerHub"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/DynMEP/GreenPowerHub\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "mit",
+  "name": "github-dynmep-greenpowerhub",
+  "notes": "MATLAB simulator for integrating hybrid solar PV and wind generation into power distribution grids. Computes output from irradiance, temperature and wind speed with an MPPT approximation, and exports daily energy yield to CSV.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/DynMEP/GreenPowerHub"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "electrical-engineering"
+    },
+    {
+      "name": "hybrid-energy-system"
+    },
+    {
+      "name": "matlab"
+    },
+    {
+      "name": "mppt"
+    },
+    {
+      "name": "power-distribution"
+    },
+    {
+      "name": "power-systems"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "simulation"
+    },
+    {
+      "name": "solar-pv"
+    },
+    {
+      "name": "sustainable-energy"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "DynMEP/GreenPowerHub",
+  "url": "https://github.com/DynMEP/GreenPowerHub"
+}

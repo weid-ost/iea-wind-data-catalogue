@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"CENER\",\"name\":\"Sanz Rodrigo, Javier\"},{\"affiliation\":\"CENER\",\"name\":\"Chávez Arroyo, Roberto A.\"},{\"affiliation\":\"CENER\",\"name\":\"Moya, Iván\"},{\"affiliation\":\"UCM\",\"name\":\"González-Rouco, Fidel\"},{\"affiliation\":\"UCM\",\"name\":\"Fernández, Sergio\"},{\"affiliation\":\"DTU\",\"name\":\"Hahmann, Andrea\"},{\"affiliation\":\"BSC\",\"name\":\"Soret, Albert\"},{\"affiliation\":\"BSC\",\"name\":\"Avila, Matias\"},{\"affiliation\":\"UU\",\"name\":\"Ivanell, Stefan\"},{\"affiliation\":\"ForWind\",\"name\":\"Witha, Björn\"},{\"affiliation\":\"Fraunhofer IWES\",\"name\":\"Gottschall, Julia\"},{\"affiliation\":\"Fraunhofer IWES\",\"name\":\"Chang, Chi-Yao\"},{\"affiliation\":\"University of Porto\",\"name\":\"Palma, Jose L\"},{\"affiliation\":\"ITU\",\"name\":\"Mentes, Sibel\"},{\"affiliation\":\"ATM-Pro\",\"name\":\"Dutreux, Alexis\"},{\"affiliation\":\"CENAERO\",\"name\":\"Candaele, Arnaud\"},{\"affiliation\":\"3E\",\"name\":\"Donnelly, Rory\"},{\"affiliation\":\"KUL\",\"name\":\"Meyers, Johan\"}]"
+      "value": "[{\"affiliation\":\"CENER\",\"family\":\"Sanz Rodrigo\",\"given\":\"Javier\",\"name\":\"Sanz Rodrigo, Javier\"},{\"affiliation\":\"CENER\",\"family\":\"Chávez Arroyo\",\"given\":\"Roberto A.\",\"name\":\"Chávez Arroyo, Roberto A.\"},{\"affiliation\":\"CENER\",\"family\":\"Moya\",\"given\":\"Iván\",\"name\":\"Moya, Iván\"},{\"affiliation\":\"UCM\",\"family\":\"González-Rouco\",\"given\":\"Fidel\",\"name\":\"González-Rouco, Fidel\"},{\"affiliation\":\"UCM\",\"family\":\"Fernández\",\"given\":\"Sergio\",\"name\":\"Fernández, Sergio\"},{\"affiliation\":\"DTU\",\"family\":\"Hahmann\",\"given\":\"Andrea\",\"name\":\"Hahmann, Andrea\"},{\"affiliation\":\"BSC\",\"family\":\"Soret\",\"given\":\"Albert\",\"name\":\"Soret, Albert\"},{\"affiliation\":\"BSC\",\"family\":\"Avila\",\"given\":\"Matias\",\"name\":\"Avila, Matias\"},{\"affiliation\":\"UU\",\"family\":\"Ivanell\",\"given\":\"Stefan\",\"name\":\"Ivanell, Stefan\"},{\"affiliation\":\"ForWind\",\"family\":\"Witha\",\"given\":\"Björn\",\"name\":\"Witha, Björn\"},{\"affiliation\":\"Fraunhofer IWES\",\"family\":\"Gottschall\",\"given\":\"Julia\",\"name\":\"Gottschall, Julia\"},{\"affiliation\":\"Fraunhofer IWES\",\"family\":\"Chang\",\"given\":\"Chi-Yao\",\"name\":\"Chang, Chi-Yao\"},{\"affiliation\":\"University of Porto\",\"family\":\"Palma\",\"given\":\"Jose L\",\"name\":\"Palma, Jose L\"},{\"affiliation\":\"ITU\",\"family\":\"Mentes\",\"given\":\"Sibel\",\"name\":\"Mentes, Sibel\"},{\"affiliation\":\"ATM-Pro\",\"family\":\"Dutreux\",\"given\":\"Alexis\",\"name\":\"Dutreux, Alexis\"},{\"affiliation\":\"CENAERO\",\"family\":\"Candaele\",\"given\":\"Arnaud\",\"name\":\"Candaele, Arnaud\"},{\"affiliation\":\"3E\",\"family\":\"Donnelly\",\"given\":\"Rory\",\"name\":\"Donnelly, Rory\"},{\"affiliation\":\"KUL\",\"family\":\"Meyers\",\"given\":\"Johan\",\"name\":\"Meyers, Johan\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 31 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-31\",\"system\":\"ieawind\",\"task\":\"task-31\",\"url\":\"https://iea-wind.org/task31/t31-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:11:01Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/1194744\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 31 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-31\",\"system\":\"ieawind\",\"task\":\"task-31\",\"url\":\"https://iea-wind.org/task31/t31-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:20Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.1194743\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:11:01Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/1194744\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:11:01Z"
+      "value": "2026-12-17T13:29:20Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/1194744\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/1194743\"}]"
     },
     {
       "key": "published_date",
@@ -79,6 +79,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.1194744\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/newa\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"},{\"identifier\":\"https://zenodo.org/communities/wind_energy\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "1194744"
+      "value": "10.5281/zenodo.1194743"
     },
     {
       "key": "source_key",
-      "value": "12@10.5281/zenodo.1194744~m5"
+      "value": "2020-09-19T23:51:26Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\",\"zenodo\"]"
+      "value": "[\"datacite\",\"ieawind\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/1194744"
+      "value": "https://zenodo.org/record/1194743"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/1194744\",\"https://iea-wind.org/task31/t31-publications/\"]"
+      "value": "[\"https://zenodo.org/record/1194743\",\"https://iea-wind.org/task31/t31-publications/\",\"https://zenodo.org/records/1194744\"]"
     },
     {
       "key": "withdrawn",
@@ -124,7 +128,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-1194743",
-  "notes": "<p>This report describes the validation directed program that will guide the planning of experiments and model development activities of NEWA.  <br />\nThe program follows a formal verification and validation (V&amp;V) framework originally developed by Sandia National Laboratory. It has two phases: the integrated planning and the experimental and modeling planning and execution. This report deals with the first phase where the aim is the identification of the relevant phenomena of the model-chain that will be necessary to meet the application objectives, and the hierarchy of validation exercises (also called benchmarks) that will be done in order to demonstrate how the model-chain actually integrates those phenomena. <br />\nThe benchmarks hierarchy is defined in terms of three dimensions: the observational dataset from which the validation data is extracted, the part of the model-chain that is being addressed and the validation objectives. These objectives are related to the phenomena of interest for the given application, in this case, with the development of a mesoscale to microscale model-chain for wind conditions assessment.<br />\nThe result is a planning instrument that will provide guidance to the data gathering activities in WP2, and help with the coordination of the work within WP3 to deliver a validated methodology for the production of the New European Wind Atlas and associated modeling tools. This initial planning is subject to change depending on the success of the observational data collection from the experiments and the call for wind data. <br />\n </p>",
+  "notes": "This report describes the validation directed program that will guide the planning of experiments and model development activities of NEWA.  <br />\nThe program follows a formal verification and validation (V&amp;V) framework originally developed by Sandia National Laboratory. It has two phases: the integrated planning and the experimental and modeling planning and execution. This report deals with the first phase where the aim is the identification of the relevant phenomena of the model-chain that will be necessary to meet the application objectives, and the hierarchy of validation exercises (also called benchmarks) that will be done in order to demonstrate how the model-chain actually integrates those phenomena. <br />\nThe benchmarks hierarchy is defined in terms of three dimensions: the observational dataset from which the validation data is extracted, the part of the model-chain that is being addressed and the validation objectives. These objectives are related to the phenomena of interest for the given application, in this case, with the development of a mesoscale to microscale model-chain for wind conditions assessment.<br />\nThe result is a planning instrument that will provide guidance to the data gathering activities in WP2, and help with the coordination of the work within WP3 to deliver a validated methodology for the production of the New European Wind Atlas and associated modeling tools. This initial planning is subject to change depending on the success of the observational data collection from the experiments and the call for wind data. <br />",
   "owner_org": "cener",
   "private": false,
   "resources": [
@@ -141,6 +145,6 @@
     }
   ],
   "title": "Report on hierarchy of benchmarks",
-  "url": "https://zenodo.org/records/1194744",
+  "url": "https://zenodo.org/record/1194743",
   "version": "2.1"
 }

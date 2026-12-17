@@ -10,15 +10,15 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Wang, Lu\",\"orcid\":\"0000-0001-6739-8998\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Robertson, Amy\",\"orcid\":\"0000-0001-7448-4632\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Jonkman, Jason\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Yu, Yi-Hsiang\",\"orcid\":\"0000-0002-1771-5083\"}]"
+      "value": "[{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO 80401, USA\",\"family\":\"Wang\",\"given\":\"Lu\",\"name\":\"Wang, Lu\",\"orcid\":\"0000-0001-6739-8998\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO 80401, USA\",\"family\":\"Robertson\",\"given\":\"Amy\",\"name\":\"Robertson, Amy\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO 80401, USA\",\"family\":\"Jonkman\",\"given\":\"Jason\",\"name\":\"Jonkman, Jason\",\"orcid\":\"0000-0003-2990-7362\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO 80401, USA\",\"family\":\"Yu\",\"given\":\"Yi-Hsiang\",\"name\":\"Yu, Yi-Hsiang\",\"orcid\":\"0000-0002-1771-5083\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:46Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1766870\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:44Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/su13010064\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:46Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1766870\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.egypro.2017.10.333\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.egypro.2017.10.333\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1115/iowtc2019-7572\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1115/iowtc2019-7572\"}]"
     },
     {
       "key": "container",
-      "value": "Sustainability (Basel)"
+      "value": "Sustainability"
     },
     {
       "key": "doi",
@@ -46,7 +46,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:04:46Z"
+      "value": "2026-12-17T13:30:44Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -54,11 +62,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1766870\"}]"
+      "value": "[{\"host\":\"mdpi\",\"label\":\"MDPI\",\"url\":\"https://www.mdpi.com/2071-1050/13/1/64\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1766870\"}]"
     },
     {
       "key": "published_date",
@@ -66,7 +74,7 @@
     },
     {
       "key": "publisher",
-      "value": "MDPI"
+      "value": "MDPI AG"
     },
     {
       "key": "related_identifiers",
@@ -86,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "1766870"
+      "value": "10.3390/su13010064"
     },
     {
       "key": "source_key",
-      "value": "2026-08-21T13:07:47Z~m2"
+      "value": "2025-10-11T10:48:49Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1766870"
+      "value": "https://doi.org/10.3390/su13010064"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1766870\",\"https://www.osti.gov/pages/biblio/1766870\"]"
+      "value": "[\"https://doi.org/10.3390/su13010064\",\"https://www.osti.gov/biblio/1766870\",\"https://www.osti.gov/pages/biblio/1766870\",\"https://www.mdpi.com/2071-1050/13/1/64\"]"
     },
     {
       "key": "withdrawn",
@@ -114,9 +122,9 @@
     }
   ],
   "groups": [],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-3390-su13010064",
-  "notes": "Current mid-fidelity modeling approaches for floating offshore wind turbines (FOWTs) have been found to underpredict the nonlinear, low-frequency wave excitation and the response of semisubmersible FOWTs. To examine the cause of this underprediction, the OC6 project is using computational fluid dynamics (CFD) tools to investigate the wave loads on the OC5-DeepCwind semisubmersible, with a focus on the nonlinear difference-frequency excitation. This paper focuses on assessing the uncertainty of the CFD predictions from simulations of the semisubmersible in a fixed condition under bichromatic wave loading and on establishing confidence in the results for use in improving mid-fidelity models. The uncertainty for the nonlinear wave excitation is found to be acceptable but larger than that for the wave-frequency excitation, with the spatial discretization error being the dominant contributor. Further, unwanted free waves at the difference frequency have been identified in the CFD solution. A wave-splitting and wave load-correction procedure are presented to remove the contamination from the free waves in the results. A preliminary comparison to second-order potential-flow theory shows that the CFD model predicted significantly higher difference-frequency wave excitations, especially in surge, suggesting that the CFD results can be used to better calibrate the mid-fidelity tools.",
+  "notes": "<p>Current mid-fidelity modeling approaches for floating offshore wind turbines (FOWTs) have been found to underpredict the nonlinear, low-frequency wave excitation and the response of semisubmersible FOWTs. To examine the cause of this underprediction, the OC6 project is using computational fluid dynamics (CFD) tools to investigate the wave loads on the OC5-DeepCwind semisubmersible, with a focus on the nonlinear difference-frequency excitation. This paper focuses on assessing the uncertainty of the CFD predictions from simulations of the semisubmersible in a fixed condition under bichromatic wave loading and on establishing confidence in the results for use in improving mid-fidelity models. The uncertainty for the nonlinear wave excitation is found to be acceptable but larger than that for the wave-frequency excitation, with the spatial discretization error being the dominant contributor. Further, unwanted free waves at the difference frequency have been identified in the CFD solution. A wave-splitting and wave load-correction procedure are presented to remove the contamination from the free waves in the results. A preliminary comparison to second-order potential-flow theory shows that the CFD model predicted significantly higher difference-frequency wave excitations, especially in surge, suggesting that the CFD results can be used to better calibrate the mid-fidelity tools.</p>",
   "owner_org": "nrel",
   "private": false,
   "resources": [
@@ -162,5 +170,5 @@
     }
   ],
   "title": "Uncertainty Assessment of CFD Investigation of the Nonlinear Difference-Frequency Wave Loads on a Semisubmersible FOWT Platform",
-  "url": "https://www.osti.gov/biblio/1766870"
+  "url": "https://doi.org/10.3390/su13010064"
 }

@@ -1,0 +1,182 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: GitHub gives the repository's licence as MIT License, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:22:24Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:22:24Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|arshc0der/Wind_Power_Generation_Forecasting"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:22:24Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "MIT"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/arshc0der/Wind_Power_Generation_Forecasting\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2025-04-03"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "arshc0der/Wind_Power_Generation_Forecasting"
+    },
+    {
+      "key": "source_key",
+      "value": ":c1337398a5a5c1164aceedfd9ec769c03326e0d4:b882cf4b875d2107~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/arshc0der/Wind_Power_Generation_Forecasting"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/arshc0der/Wind_Power_Generation_Forecasting\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "mit",
+  "name": "github-arshc0der-wind_power_generation_forecasting",
+  "notes": "Wind Power Generation Forecasting using Machine Learning A data-driven forecasting project that uses machine learning models to predict wind power generation based on historical energy and weather data. Includes preprocessing, EDA, model training, and performance evaluation—all inside a well-documented Jupyter Notebook.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/arshc0der/Wind_Power_Generation_Forecasting"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "climate-data"
+    },
+    {
+      "name": "data-science"
+    },
+    {
+      "name": "eda"
+    },
+    {
+      "name": "energy-efficiency"
+    },
+    {
+      "name": "energy-prediction"
+    },
+    {
+      "name": "environmental-data"
+    },
+    {
+      "name": "feature-engineering"
+    },
+    {
+      "name": "forecasting-models"
+    },
+    {
+      "name": "green-energy"
+    },
+    {
+      "name": "jupyter-notebook"
+    },
+    {
+      "name": "machine-learning"
+    },
+    {
+      "name": "ml-project"
+    },
+    {
+      "name": "power-generation"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "regression-models"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "scikit-learn"
+    },
+    {
+      "name": "time-series-analysis"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "wind-power-forecasting"
+    }
+  ],
+  "title": "arshc0der/Wind_Power_Generation_Forecasting",
+  "url": "https://github.com/arshc0der/Wind_Power_Generation_Forecasting"
+}

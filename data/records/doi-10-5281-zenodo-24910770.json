@@ -1,0 +1,148 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as MIT License, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.24910771\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Department of Electrical and Electronic Engineering, Faculty of Engineering and Technology, Nile Valley University, Atbara, Sudan\",\"family\":\"Abbas\",\"given\":\"Awab Hashim Ahmed\",\"name\":\"Abbas, Awab Hashim Ahmed\"},{\"affiliation\":\"Nile Valley University, Sudan\",\"family\":\"Mohamed\",\"given\":\"Esraa Haj Ahmed Siddig\",\"name\":\"Mohamed, Esraa Haj Ahmed Siddig\"},{\"affiliation\":\"Nile Valley University, Sudan\",\"family\":\"Ali\",\"given\":\"Omnia Hamid Alamin\",\"name\":\"Ali, Omnia Hamid Alamin\"},{\"affiliation\":\"Nile Valley University, Sudan\",\"family\":\"Aldabi\",\"given\":\"Alzubair Hassan Karamallah\",\"name\":\"Aldabi, Alzubair Hassan Karamallah\"},{\"affiliation\":\"Nile Valley University, Sudan\",\"family\":\"Rabbah\",\"given\":\"Mashaair Elsir\",\"name\":\"Rabbah, Mashaair Elsir\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:28Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24910770\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.24910770"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:29:28Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.24910770"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Looked up at DataCite by its DOI. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:29:28Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "mit"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.24910770\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-07"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"https://github.com/awab-99/rns-hybrid-planning./tree/v1.0.0\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.24910771\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.24910770"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-12-07T16:43:07Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.24910770"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.24910770\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "mit",
+  "name": "doi-10-5281-zenodo-24910770",
+  "notes": "Code and data supporting a planning study of a decentralised PV-wind-BESS hybrid system for River Nile State, Sudan, 2025-2055: a reconstructed monthly baseline (calibrated, not measured), a NARX-type demand projection, scenario and adequacy analyses, and summaries of ETAP load-flow and short-circuit studies.\n\nNote: Minor documentation updates (updated README and author name spelling) are maintained in the live GitHub repository (https://github.com/awab-99/rns-hybrid-planning); all underlying code, data, and results are identical to this v1.0.0 archive.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [
+    {
+      "name": "data-scarce-grids"
+    },
+    {
+      "name": "etap"
+    },
+    {
+      "name": "hybrid-pv-wind-bess"
+    },
+    {
+      "name": "load-projection"
+    },
+    {
+      "name": "sudan"
+    }
+  ],
+  "title": "River Nile State PV-wind-BESS planning: reconstructed baseline, demand projection, adequacy and load-flow summaries (code and data)",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.24910770",
+  "version": "v1.0.0"
+}

@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Vasiljević, Nikola\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"ZX Lidars\",\"name\":\"Harris, Michael\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Pedersen, Anders Tegtmeier\",\"orcid\":\"0000-0002-9132-1357\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Thorsen, Gunhild Rolighed\",\"orcid\":\"0000-0003-1708-4215\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Rassmusen , Michael\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Pedersen, Claus Brian Munk\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Hansen, Per\"},{\"affiliation\":\"ZX Lidars\",\"name\":\"Pitter, Mark\"},{\"affiliation\":\"University of Exeter, Department of Physics\",\"name\":\"Harris, Jane\"},{\"affiliation\":\"University of Exeter, Department of Physics\",\"name\":\"Bajpai, Kieran\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"name\":\"Courtney, Michael\",\"orcid\":\"0000-0001-6286-5235\"}]"
+      "value": "[{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"family\":\"Vasiljević\",\"given\":\"Nikola\",\"name\":\"Vasiljević, Nikola\",\"orcid\":\"0000-0002-9381-9693\"},{\"affiliation\":\"ZX Lidars\",\"family\":\"Harris\",\"given\":\"Michael\",\"name\":\"Harris, Michael\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"family\":\"Pedersen\",\"given\":\"Anders Tegtmeier\",\"name\":\"Pedersen, Anders Tegtmeier\",\"orcid\":\"0000-0002-9132-1357\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"family\":\"Thorsen\",\"given\":\"Gunhild Rolighed\",\"name\":\"Thorsen, Gunhild Rolighed\",\"orcid\":\"0000-0003-1708-4215\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"family\":\"Rassmusen\",\"given\":\"Michael\",\"name\":\"Rassmusen, Michael\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"family\":\"Pedersen\",\"given\":\"Claus Brian Munk\",\"name\":\"Pedersen, Claus Brian Munk\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"family\":\"Hansen\",\"given\":\"Per\",\"name\":\"Hansen, Per\"},{\"affiliation\":\"ZX Lidars\",\"family\":\"Pitter\",\"given\":\"Mark\",\"name\":\"Pitter, Mark\"},{\"affiliation\":\"University of Exeter, Department of Physics\",\"family\":\"Harris\",\"given\":\"Jane\",\"name\":\"Harris, Jane\"},{\"affiliation\":\"University of Exeter, Department of Physics\",\"family\":\"Bajpai\",\"given\":\"Kieran\",\"name\":\"Bajpai, Kieran\"},{\"affiliation\":\"Technical University of Denmark, DTU Wind Energy\",\"family\":\"Courtney\",\"given\":\"Michael\",\"name\":\"Courtney, Michael\",\"orcid\":\"0000-0001-6286-5235\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:54Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:54Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:28Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3249998\"}]"
     },
     {
       "key": "container",
@@ -54,7 +54,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:36:54Z"
+      "value": "2026-12-17T13:29:28Z"
     },
     {
       "key": "license_mapped",
@@ -70,11 +70,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/3249999\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/3249998\"}]"
     },
     {
       "key": "published_date",
@@ -86,7 +86,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.3249998\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.3249998\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.3249999\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"},{\"identifier\":\"https://zenodo.org/communities/oswec\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"},{\"identifier\":\"https://zenodo.org/communities/remote-sensing\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"},{\"identifier\":\"https://zenodo.org/communities/wesc2019\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"},{\"identifier\":\"https://zenodo.org/communities/wind_energy\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -98,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "3249999"
+      "value": "10.5281/zenodo.3249998"
     },
     {
       "key": "source_key",
-      "value": "19@10.5281/zenodo.3249999~m3"
+      "value": "2020-07-29T17:45:10Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/3249999"
+      "value": "https://zenodo.org/record/3249998"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/3249999\"]"
+      "value": "[\"https://zenodo.org/record/3249998\",\"https://zenodo.org/records/3249999\"]"
     },
     {
       "key": "withdrawn",
@@ -132,7 +132,7 @@
   ],
   "license_id": "cc-by-sa",
   "name": "doi-10-5281-zenodo-3249998",
-  "notes": "<p>In this talk we present the preliminary results of the proof of concept (POC) stage of a drone-based wind lidar system development. For many years, the wind energy community has been in the quest for cost-effective alternatives to wind measurements from tall masts.  A potential solution lays in the application of drones as platforms for wind lidars in which the drone would be used to position the lidar in vicinity of the measurement points and steer the outgoing laser beam. By doing this, the wind lidar can be significantly simplified leading to the overall cost reductions. </p>\n\n<p>To put on trial the proposed solution we have built a proof of concept (POC) drone-lidar system. The system consisted of a dual-telescope CW lidar system built by ZX Lidars, and off-the-shelf drone and gimbal system. The selected drone and gimbal system are typically used in the motion picture industry, while the lidar was optimized for wind tunnel measurements or for turbine blade mounting, thus the telescopes are separated from the rest of the lidar. For the POC we mounted only the telescopes to the gimbal which were placed orthogonal to each other (i.e., 90 degrees opening angle). The telescopes were connected to the lidar located on the ground using 100-m long optical fibers. </p>\n\n<p>To test the POC drone-lidar system we hovered the drone next to mast-mounted sonic anemometers at the Risø test center.  The preliminary results of the intercomparison between the measurements derived from the POC system and one of the sonic anemometers show good agreement. The POC stage results confirmed that the drone-lidar systems could be a potential measurement solution that the community has been looking for. </p>",
+  "notes": "In this talk we present the preliminary results of the proof of concept (POC) stage of a drone-based wind lidar system development. For many years, the wind energy community has been in the quest for cost-effective alternatives to wind measurements from tall masts. A potential solution lays in the application of drones as platforms for wind lidars in which the drone would be used to position the lidar in vicinity of the measurement points and steer the outgoing laser beam. By doing this, the wind lidar can be significantly simplified leading to the overall cost reductions. To put on trial the proposed solution we have built a proof of concept (POC) drone-lidar system. The system consisted of a dual-telescope CW lidar system built by ZX Lidars, and off-the-shelf drone and gimbal system. The selected drone and gimbal system are typically used in the motion picture industry, while the lidar was optimized for wind tunnel measurements or for turbine blade mounting, thus the telescopes are separated from the rest of the lidar. For the POC we mounted only the telescopes to the gimbal which were placed orthogonal to each other (i.e., 90 degrees opening angle). The telescopes were connected to the lidar located on the ground using 100-m long optical fibers. To test the POC drone-lidar system we hovered the drone next to mast-mounted sonic anemometers at the Risø test center. The preliminary results of the intercomparison between the measurements derived from the POC system and one of the sonic anemometers show good agreement. The POC stage results confirmed that the drone-lidar systems could be a potential measurement solution that the community has been looking for.",
   "owner_org": "dtu",
   "private": false,
   "resources": [
@@ -160,5 +160,5 @@
     }
   ],
   "title": "Wind measurements with drone-based wind lidars",
-  "url": "https://zenodo.org/records/3249999"
+  "url": "https://zenodo.org/record/3249998"
 }

@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Fraunhofer Institute for Manufacturing Technology and Advanced Materials\",\"name\":\"Rehfeld, Nadine\"},{\"affiliation\":\"Nergica\",\"name\":\"Godreau, Charles\",\"orcid\":\"0000-0002-3889-878X\"},{\"affiliation\":\"University of Nottingham\",\"name\":\"Hou, Xianghui\"},{\"affiliation\":\"Danmarks Tekniske Universitetet\",\"name\":\"Kim, Taeseong\"},{\"affiliation\":\"Danmarks Tekniske Universitetet\",\"name\":\"Koss, Holger\"},{\"affiliation\":\"Norwegian University of Science and Technology\",\"name\":\"He, Jianying\"},{\"affiliation\":\"Energiewerkstatt (Austria)\",\"name\":\"Rittinghaus, Claas\"}]"
+      "value": "[{\"affiliation\":\"Fraunhofer Institute for Manufacturing Technology and Advanced Materials\",\"family\":\"Rehfeld\",\"given\":\"Nadine\",\"name\":\"Rehfeld, Nadine\"},{\"affiliation\":\"Nergica\",\"family\":\"Godreau\",\"given\":\"Charles\",\"name\":\"Godreau, Charles\",\"orcid\":\"0000-0002-3889-878X\"},{\"affiliation\":\"University of Nottingham\",\"family\":\"Hou\",\"given\":\"Xianghui\",\"name\":\"Hou, Xianghui\"},{\"affiliation\":\"Danmarks Tekniske Universitetet\",\"family\":\"Kim\",\"given\":\"Taeseong\",\"name\":\"Kim, Taeseong\"},{\"affiliation\":\"Danmarks Tekniske Universitetet\",\"family\":\"Koss\",\"given\":\"Holger\",\"name\":\"Koss, Holger\"},{\"affiliation\":\"Norwegian University of Science and Technology\",\"family\":\"He\",\"given\":\"Jianying\",\"name\":\"He, Jianying\"},{\"affiliation\":\"Energiewerkstatt (Austria)\",\"family\":\"Rittinghaus\",\"given\":\"Claas\",\"name\":\"Rittinghaus, Claas\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:09Z\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:coldclimatewind\",\"system\":\"zenodo\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 54 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-54\",\"system\":\"ieawind\",\"task\":\"task-54\",\"url\":\"https://iea-wind.org/publications/definition-of-best-practice-for-testing-icephobic-surfaces/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:09Z\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:coldclimatewind\",\"system\":\"zenodo\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 54 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-54\",\"system\":\"ieawind\",\"task\":\"task-54\",\"url\":\"https://iea-wind.org/publications/definition-of-best-practice-for-testing-icephobic-surfaces/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:22Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15281459\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:09:20Z"
+      "value": "2026-12-17T13:29:22Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Technical Reports\",\"listing\":\"https://iea-wind.org/publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Technical Reports\",\"listing\":\"https://iea-wind.org/publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/15281460\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.15281459\"}]"
     },
     {
       "key": "published_date",
@@ -79,6 +79,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.15281460\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "15281460"
+      "value": "10.5281/zenodo.15281459"
     },
     {
       "key": "source_key",
-      "value": "4@10.5281/zenodo.15281460~m5"
+      "value": "2025-04-25T10:41:28Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\",\"zenodo\"]"
+      "value": "[\"datacite\",\"ieawind\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/15281460"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.15281459"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/15281460\",\"https://iea-wind.org/publications/definition-of-best-practice-for-testing-icephobic-surfaces/\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.15281459\",\"https://iea-wind.org/publications/definition-of-best-practice-for-testing-icephobic-surfaces/\",\"https://zenodo.org/records/15281460\"]"
     },
     {
       "key": "withdrawn",
@@ -137,5 +141,5 @@
   "state": "active",
   "tags": [],
   "title": "Definition of Best Practice for Testing Icephobic Surfaces",
-  "url": "https://zenodo.org/records/15281460"
+  "url": "https://zenodo.org/doi/10.5281/zenodo.15281459"
 }

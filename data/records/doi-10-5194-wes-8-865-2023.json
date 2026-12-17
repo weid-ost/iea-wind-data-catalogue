@@ -2,23 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
-      "value": "[{\"name\":\"Thomas, Jared J.\",\"orcid\":\"0000-0001-6668-2276\"},{\"name\":\"Baker, Nicholas F.\"},{\"name\":\"Malisani, Paul\"},{\"name\":\"Quaeghebeur, Erik\",\"orcid\":\"0000-0003-1462-401X\"},{\"name\":\"Sanchez Perez-Moreno, Sebastian\"},{\"name\":\"Jasa, John\"},{\"name\":\"Bay, Christopher\",\"orcid\":\"0000-0002-2658-5559\"},{\"name\":\"Tilli, Federico\",\"orcid\":\"0000-0002-2602-9851\"},{\"name\":\"Bieniek, David\"},{\"name\":\"Robinson, Nick\"},{\"name\":\"Stanley, Andrew P. J.\"},{\"name\":\"Holt, Wesley\"},{\"name\":\"Ning, Andrew\",\"orcid\":\"0000-0003-2190-823X\"}]"
+      "value": "[{\"family\":\"Thomas\",\"given\":\"Jared J.\",\"name\":\"Thomas, Jared J.\",\"orcid\":\"0000-0001-6668-2276\"},{\"family\":\"Baker\",\"given\":\"Nicholas F.\",\"name\":\"Baker, Nicholas F.\"},{\"family\":\"Malisani\",\"given\":\"Paul\",\"name\":\"Malisani, Paul\",\"orcid\":\"0000-0002-7073-155X\"},{\"family\":\"Quaeghebeur\",\"given\":\"Erik\",\"name\":\"Quaeghebeur, Erik\",\"orcid\":\"0000-0003-1462-401X\"},{\"family\":\"Sanchez Perez-Moreno\",\"given\":\"Sebastian\",\"name\":\"Sanchez Perez-Moreno, Sebastian\"},{\"family\":\"Jasa\",\"given\":\"John\",\"name\":\"Jasa, John\"},{\"family\":\"Bay\",\"given\":\"Christopher\",\"name\":\"Bay, Christopher\",\"orcid\":\"0000-0002-2658-5559\"},{\"family\":\"Tilli\",\"given\":\"Federico\",\"name\":\"Tilli, Federico\",\"orcid\":\"0000-0002-2602-9851\"},{\"family\":\"Bieniek\",\"given\":\"David\",\"name\":\"Bieniek, David\"},{\"family\":\"Robinson\",\"given\":\"Nick\",\"name\":\"Robinson, Nick\"},{\"family\":\"Stanley\",\"given\":\"Andrew P. J.\",\"name\":\"Stanley, Andrew P. J.\"},{\"family\":\"Holt\",\"given\":\"Wesley\",\"name\":\"Holt, Wesley\"},{\"family\":\"Ning\",\"given\":\"Andrew\",\"name\":\"Ning, Andrew\",\"orcid\":\"0000-0003-2190-823X\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:00Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1975992\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:31:02Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-8-865-2023\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:05:00Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1975992\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/1529216\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/1529216\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2514/6.2019-0540\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2514/6.2019-0540\"}]"
     },
     {
       "key": "container",
-      "value": "Wind Energy Science (Online)"
+      "value": "Wind Energy Science"
     },
     {
       "key": "doi",
@@ -46,7 +46,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:05:00Z"
+      "value": "2026-12-17T13:31:02Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -54,11 +62,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1975992\"}]"
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/8/865/2023/\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1975992\"}]"
     },
     {
       "key": "published_date",
@@ -70,7 +78,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"1975992\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/JA-5000-87010\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1975992\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"}]"
+      "value": "[{\"identifier\":\"1975992\",\"identifier_type\":\"OSTI\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"NREL/JA-5000-87010\",\"identifier_type\":\"Report-Number\",\"relation\":\"IsIdenticalTo\"},{\"identifier\":\"https://www.osti.gov/biblio/1975992\",\"identifier_type\":\"URL\",\"relation\":\"IsVariantFormOf\"},{\"identifier\":\"10.5194/wes-2022-90\",\"identifier_type\":\"DOI\",\"relation\":\"HasPreprint\"},{\"identifier\":\"10.5194/wes-2022-90-rc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-90-ac1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-90-ec2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-90-ec1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-90-rc2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2022-90-ac2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5281/zenodo.7125349\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"},{\"identifier\":\"10.5281/zenodo.7125827\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"},{\"identifier\":\"10.5281/zenodo.4072253\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"},{\"identifier\":\"10.1007/s11227-025-08028-6\",\"identifier_type\":\"DOI\",\"relation\":\"IsReferencedBy\"}]"
     },
     {
       "key": "report_number",
@@ -86,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "1975992"
+      "value": "10.5194/wes-8-865-2023"
     },
     {
       "key": "source_key",
-      "value": "2024-03-22T16:40:57Z~m2"
+      "value": "2026-09-15T08:28:14Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1975992"
+      "value": "https://doi.org/10.5194/wes-8-865-2023"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1975992\",\"https://www.osti.gov/pages/biblio/1975992\"]"
+      "value": "[\"https://doi.org/10.5194/wes-8-865-2023\",\"https://www.osti.gov/biblio/1975992\",\"https://www.osti.gov/pages/biblio/1975992\",\"https://wes.copernicus.org/articles/8/865/2023/\"]"
     },
     {
       "key": "withdrawn",
@@ -114,9 +122,9 @@
     }
   ],
   "groups": [],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-5194-wes-8-865-2023",
-  "notes": "<p>Abstract. Selecting a wind farm layout optimization method is difficult. Comparisons between optimization methods in different papers can be uncertain due to the difficulty of exactly reproducing the objective function. Comparisons by just a few authors in one paper can be uncertain if the authors do not have experience using each algorithm. In this work we provide an algorithm comparison for a wind farm layout optimization case study between eight optimization methods applied, or directed, by researchers who developed those algorithms or who had other experience using them. We provided the objective function to each researcher to avoid ambiguity about relative performance due to a difference in objective function. While these comparisons are not perfect, we try to treat each algorithm more fairly by having researchers with experience using each algorithm apply each algorithm and by having a common objective function provided for analysis. The case study is from the International Energy Association (IEA) Wind Task 37, based on the Borssele III and IV wind farms with 81 turbines. Of particular interest in this case study is the presence of disconnected boundary regions and concave boundary features. The optimization methods studied represent a wide range of approaches, including gradient-free, gradient-based, and hybrid methods; discrete and continuous problem formulations; single-run and multi-start approaches; and mathematical and heuristic algorithms. We provide descriptions and references (where applicable) for each optimization method, as well as lists of pros and cons, to help readers determine an appropriate method for their use case. All the optimization methods perform similarly, with optimized wake loss values between 15.48 % and 15.70 % as compared to 17.28 % for the unoptimized provided layout. Each of the layouts found were different, but all layouts exhibited similar characteristics. Strong similarities across all the layouts include tightly packing wind turbines along the outer borders, loosely spacing turbines in the internal regions, and allocating similar numbers of turbines to each discrete boundary region. The best layout by annual energy production (AEP) was found using a new sequential allocation method, discrete exploration-based optimization (DEBO). Based on the results in this study, it appears that using an optimization algorithm can significantly improve wind farm performance, but there are many optimization methods that can perform well on the wind farm layout optimization problem, given that they are applied correctly.</p>",
+  "notes": "<p>Selecting a wind farm layout optimization method is difficult. Comparisons between optimization methods in different papers can be uncertain due to the difficulty of exactly reproducing the objective function. Comparisons by just a few authors in one paper can be uncertain if the authors do not have experience using each algorithm. In this work we provide an algorithm comparison for a wind farm layout optimization case study between eight optimization methods applied, or directed, by researchers who developed those algorithms or who had other experience using them. We provided the objective function to each researcher to avoid ambiguity about relative performance due to a difference in objective function. While these comparisons are not perfect, we try to treat each algorithm more fairly by having researchers with experience using each algorithm apply each algorithm and by having a common objective function provided for analysis. The case study is from the International Energy Association (IEA) Wind Task 37, based on the Borssele III and IV wind farms with 81 turbines. Of particular interest in this case study is the presence of disconnected boundary regions and concave boundary features. The optimization methods studied represent a wide range of approaches, including gradient-free, gradient-based, and hybrid methods; discrete and continuous problem formulations; single-run and multi-start approaches; and mathematical and heuristic algorithms. We provide descriptions and references (where applicable) for each optimization method, as well as lists of pros and cons, to help readers determine an appropriate method for their use case. All the optimization methods perform similarly, with optimized wake loss values between 15.48 % and 15.70 % as compared to 17.28 % for the unoptimized provided layout. Each of the layouts found were different, but all layouts exhibited similar characteristics. Strong similarities across all the layouts include tightly packing wind turbines along the outer borders, loosely spacing turbines in the internal regions, and allocating similar numbers of turbines to each discrete boundary region. The best layout by annual energy production (AEP) was found using a new sequential allocation method, discrete exploration-based optimization (DEBO). Based on the results in this study, it appears that using an optimization algorithm can significantly improve wind farm performance, but there are many optimization methods that can perform well on the wind farm layout optimization problem, given that they are applied correctly.</p>",
   "owner_org": "nrel",
   "private": false,
   "resources": [],
@@ -136,5 +144,5 @@
     }
   ],
   "title": "A comparison of eight optimization methods applied to a wind farm layout optimization problem",
-  "url": "https://www.osti.gov/biblio/1975992"
+  "url": "https://doi.org/10.5194/wes-8-865-2023"
 }

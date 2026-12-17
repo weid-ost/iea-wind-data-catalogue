@@ -1,0 +1,127 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and Crossref does not say that its licence, Creative Commons Attribution, covers the published version from the day of publication."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Institute for Energy Systems School of Engineering The University of Edinburgh Edinburgh UK\",\"family\":\"Malyi\",\"given\":\"Max\",\"name\":\"Malyi, Max\",\"orcid\":\"0000-0002-1503-9798\"},{\"affiliation\":\"Institute for Energy Systems School of Engineering The University of Edinburgh Edinburgh UK\",\"family\":\"Shek\",\"given\":\"Jonathan\",\"name\":\"Shek, Jonathan\",\"orcid\":\"0000-0001-5734-2907\"},{\"affiliation\":\"Nadara Lisbon Portugal\",\"family\":\"Biscaya\",\"given\":\"André\",\"name\":\"Biscaya, André\",\"orcid\":\"0000-0002-8158-4284\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:58Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1049/rpg2.70327\"}]"
+    },
+    {
+      "key": "container",
+      "value": "IET Renewable Power Generation"
+    },
+    {
+      "key": "doi",
+      "value": "10.1049/rpg2.70327"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:29:58Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1049/rpg2.70327"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Looked up at Crossref by its DOI. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:29:58Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"wiley\",\"label\":\"Wiley\",\"url\":\"https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/rpg2.70327\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Institution of Engineering and Technology (IET)"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1049/rpg2.70327"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-12-16T18:12:58Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1049/rpg2.70327"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1049/rpg2.70327\",\"https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/rpg2.70327\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "cc-by",
+  "name": "doi-10-1049-rpg2-70327",
+  "notes": "ABSTRACT <p>A wealth of operational intelligence is locked within the unstructured free‐text of wind turbine maintenance logs, a resource largely inaccessible to traditional quantitative reliability analysis. While machine learning has been applied to this data, existing approaches typically stop at classification, categorising text into predefined labels. This paper addresses the gap in leveraging modern large language models (LLMs) for more complex reasoning tasks. We introduce an exploratory framework that uses LLMs to move beyond classification and perform deep semantic analysis. We apply this framework to a large industrial dataset to execute four analytical workflows: failure mode identification, causal chain inference, comparative site analysis and data quality auditing. The results demonstrate that LLMs can function as powerful “reliability co‐pilots,” moving beyond labelling to synthesise textual information and generate actionable, expert‐level hypotheses. This work contributes a novel and reproducible methodology for using LLMs as a reasoning tool, offering a new pathway to enhance operational intelligence in the wind energy sector by unlocking insights previously obscured in unstructured data.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Exploratory Semantic Reliability Analysis of Wind Turbine Maintenance Logs Using Large Language Models",
+  "url": "https://doi.org/10.1049/rpg2.70327"
+}

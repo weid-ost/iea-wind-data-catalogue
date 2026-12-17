@@ -1,0 +1,163 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “03_El_Multiverso_Electoral_Espanol_MARZO_2026_ES3546.pdf”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25328492\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Universidad de Alicante\",\"name\":\"Alaminos, Antonio\"},{\"affiliation\":\"IUDESP - Universidad de Alicante\",\"name\":\"Alaminos-Fernández, Paloma\"},{\"affiliation\":\"Centro de Investigaciones Sociológicas (CIS)\",\"name\":\"Alaminos-Fernández, Antonio Fº\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25328491"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25328491"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-56\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 56 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:33:21Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25328492\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-03-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "book-chapter"
+    },
+    {
+      "key": "source_id",
+      "value": "25328492"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.5281/zenodo.25328492~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25328492"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25328492\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-56"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25328491",
+  "notes": "<p>Monografía analítica basada en el Modelo Bifactorial de Inercia e Incertidumbre aplicado al Barómetro del Centro de Investigaciones Sociológicas (ES3546, MARZO 2026). La arquitectura editorial integra cuatro módulos secuenciales sobre una matriz común de 63 escenarios: I. Medición, II. Sistema de Indicadores, III. Análisis Multicriterio (MCDA) y IV. Teoría de Juegos (GAME).</p><p>Publicación de <strong>OBETS Ciencia Abierta (Universidad de Alicante)</strong>.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "03_El_Multiverso_Electoral_Espanol_MARZO_2026_ES3546.pdf",
+      "url": "https://zenodo.org/records/25328492/files/03_El_Multiverso_Electoral_Espanol_MARZO_2026_ES3546.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "analisis-composicional"
+    },
+    {
+      "name": "cis"
+    },
+    {
+      "name": "es3546"
+    },
+    {
+      "name": "mcda"
+    },
+    {
+      "name": "modelo-bifactorial-inercia-incertidumbre"
+    },
+    {
+      "name": "multiverso-electoral"
+    },
+    {
+      "name": "teoria-de-juegos"
+    }
+  ],
+  "title": "El Multiverso Electoral Español. Modelización Bifactorial, Análisis Multicriterio y Dinámicas de Juego (MARZO 2026 - ES3546)",
+  "url": "https://zenodo.org/records/25328492"
+}

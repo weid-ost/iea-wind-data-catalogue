@@ -1,0 +1,168 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:21:54Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:21:54Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|DHAMMADEEPRAMTEKE30/microgrid-controller"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:21:54Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/DHAMMADEEPRAMTEKE30/microgrid-controller\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-03-28"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "DHAMMADEEPRAMTEKE30/microgrid-controller"
+    },
+    {
+      "key": "source_key",
+      "value": ":4635f37f48afff5301287906b54d4c5b2dd1fb25:722b0891d2b09ebb~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/DHAMMADEEPRAMTEKE30/microgrid-controller"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/DHAMMADEEPRAMTEKE30/microgrid-controller\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-dhammadeepramteke30-microgrid-controller",
+  "notes": "AI-powered smart controller for a hybrid solar-wind microgrid — predicts energy output, manages battery decisions, and explains actions in plain English using XGBoost and Groq LLaMA 3.3 70B.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/DHAMMADEEPRAMTEKE30/microgrid-controller"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "aicte-internship"
+    },
+    {
+      "name": "energy-forecasting"
+    },
+    {
+      "name": "generative-ai"
+    },
+    {
+      "name": "green-ai"
+    },
+    {
+      "name": "groq"
+    },
+    {
+      "name": "llama"
+    },
+    {
+      "name": "llm"
+    },
+    {
+      "name": "machine-learning"
+    },
+    {
+      "name": "microgrid"
+    },
+    {
+      "name": "plotly"
+    },
+    {
+      "name": "predictive-analytics"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "shell-edunet"
+    },
+    {
+      "name": "solar-energy"
+    },
+    {
+      "name": "streamlit"
+    },
+    {
+      "name": "wind-energy"
+    },
+    {
+      "name": "xgboost"
+    }
+  ],
+  "title": "DHAMMADEEPRAMTEKE30/microgrid-controller",
+  "url": "https://github.com/DHAMMADEEPRAMTEKE30/microgrid-controller"
+}

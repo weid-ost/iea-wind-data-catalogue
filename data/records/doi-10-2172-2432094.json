@@ -10,11 +10,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Maniaci, David Charles\"},{\"affiliation\":\"ORE Catapult (United Kingdom)\",\"name\":\"MacDonald, Hamish\"},{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Paquette, Joshua\"},{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"name\":\"Clarke, Ryan James\"}]"
+      "value": "[{\"name\":\"Sandia National Laboratories (SNL-NM), Albuquerque, NM (United States)\"},{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"family\":\"Maniaci\",\"given\":\"David\",\"name\":\"Maniaci, David\"},{\"name\":\"USDOE Office of Energy Efficiency and Renewable Energy (EERE), Renewable Power Office. Wind Energy Technologies Office\"},{\"affiliation\":\"ORE Catapult (United Kingdom)\",\"family\":\"MacDonald\",\"given\":\"Hamish\",\"name\":\"MacDonald, Hamish\"},{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"family\":\"Paquette\",\"given\":\"Joshua\",\"name\":\"Paquette, Joshua\"},{\"affiliation\":\"Sandia National Lab. (SNL-NM), Albuquerque, NM (United States)\",\"family\":\"Clarke\",\"given\":\"Ryan\",\"name\":\"Clarke, Ryan\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:44Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2432094\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:16Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.2172/2432094\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:44Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2432094\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:04:44Z"
+      "value": "2026-12-17T13:30:16Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +50,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
@@ -59,6 +59,10 @@
     {
       "key": "published_date",
       "value": "2022-12-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Office of Scientific and Technical Information (OSTI)"
     },
     {
       "key": "related_identifiers",
@@ -78,27 +82,27 @@
     },
     {
       "key": "source_id",
-      "value": "2432094"
+      "value": "10.2172/2432094"
     },
     {
       "key": "source_key",
-      "value": "2026-08-21T15:03:12Z~m2"
+      "value": "2026-08-21T19:04:09Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/2432094"
+      "value": "https://doi.org/10.2172/2432094"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/2432094\"]"
+      "value": "[\"https://doi.org/10.2172/2432094\",\"https://www.osti.gov/biblio/2432094\"]"
     },
     {
       "key": "withdrawn",
@@ -124,5 +128,5 @@
     }
   ],
   "title": "Leading Edge Erosion Classification System",
-  "url": "https://www.osti.gov/biblio/2432094"
+  "url": "https://doi.org/10.2172/2432094"
 }

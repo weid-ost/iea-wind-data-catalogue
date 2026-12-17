@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Research Institute for Applied Mechanics, Kyushu University, 6-1 Kasugakoen, Kasuga, Fukuoka 816-8580, Japan\",\"family\":\"Yoshida\",\"given\":\"Shigeo\",\"name\":\"Yoshida, Shigeo\",\"orcid\":\"0000-0003-0595-8691\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 40 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-40\",\"system\":\"ieawind\",\"task\":\"task-40\",\"url\":\"https://iea-wind.org/task40/t40-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 40 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-40\",\"system\":\"ieawind\",\"task\":\"task-40\",\"url\":\"https://iea-wind.org/task40/t40-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:30Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/en13195237\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energies"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:03:19Z"
+      "value": "2026-12-17T13:30:30Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"mdpi\",\"label\":\"MDPI\",\"url\":\"https://www.mdpi.com/1996-1073/13/19/5237\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-10-08"
+    },
+    {
+      "key": "publisher",
+      "value": "MDPI AG"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "e87c8335f599d400~m5"
+      "value": "2025-10-11T10:17:34Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.3390/en13195237\",\"https://iea-wind.org/task40/t40-publications/\"]"
+      "value": "[\"https://doi.org/10.3390/en13195237\",\"https://iea-wind.org/task40/t40-publications/\",\"https://www.mdpi.com/1996-1073/13/19/5237\"]"
     },
     {
       "key": "withdrawn",
@@ -86,14 +122,14 @@
       "name": "task-40"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-3390-en13195237",
-  "notes": "",
+  "notes": "<p>A dynamic stall model for tower shadow effects is developed for downwind turbines. Although Munduate’s model shows good agreement with a 1.0 m wind tunnel test model, two problems exist: (1) it does not express load increase before the entrance of the tower wake, and (2) it uses the empirical tower wake model to determine the wind speed profile behind the tower. The present research solves these problems by combining Moriarty’s tower wake model and the entrance condition of the tower wake. Moriarty’s model does not require any empirical parameter other than tower drag coefficient and it expresses positive wind speed around the tower also. Positive wind speed change is also allowed as the tower wake entrance condition in addition to the negative change observed in the previous model. It demonstrates better agreement with a wind tunnel test and contributes to the accuracy of the fatigue load, as it expresses a slight increase in load around the entrance of the tower wake. Furthermore, the scale effects are also evaluated; lift deviation becomes smaller as the scale increases, i.e., lower rotor speed.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.3390/en13195237",
+  "title": "Dynamic Stall Model for Tower Shadow Effects on Downwind Turbines and Its Scale Effects",
   "url": "https://doi.org/10.3390/en13195237"
 }

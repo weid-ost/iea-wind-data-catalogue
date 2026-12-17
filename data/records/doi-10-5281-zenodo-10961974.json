@@ -10,15 +10,15 @@
     },
     {
       "key": "alias_dois",
-      "value": "[\"10.5281/zenodo.23955796\"]"
+      "value": "[\"10.5281/zenodo.10961975\",\"10.5281/zenodo.11047588\",\"10.5281/zenodo.11099299\",\"10.5281/zenodo.11128097\",\"10.5281/zenodo.12744659\",\"10.5281/zenodo.12751921\",\"10.5281/zenodo.12760392\",\"10.5281/zenodo.12805986\",\"10.5281/zenodo.13310936\",\"10.5281/zenodo.13327600\",\"10.5281/zenodo.13332375\",\"10.5281/zenodo.13379289\",\"10.5281/zenodo.13784718\",\"10.5281/zenodo.13991941\",\"10.5281/zenodo.14450211\",\"10.5281/zenodo.14501041\",\"10.5281/zenodo.14508003\",\"10.5281/zenodo.15097116\",\"10.5281/zenodo.15098060\",\"10.5281/zenodo.15390236\",\"10.5281/zenodo.15407990\",\"10.5281/zenodo.15554175\",\"10.5281/zenodo.16701093\",\"10.5281/zenodo.16708250\",\"10.5281/zenodo.16748455\",\"10.5281/zenodo.16907076\",\"10.5281/zenodo.17575839\",\"10.5281/zenodo.21506359\",\"10.5281/zenodo.23955796\"]"
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"@RTDT-LABORATORIES\",\"name\":\"cortadocodes\"},{\"affiliation\":\"@octue\",\"name\":\"Tom Clark\"},{\"name\":\"Anusha G\"}]"
+      "value": "[{\"affiliation\":\"@RTDT-LABORATORIES\",\"family\":\"cortadocodes\",\"name\":\"cortadocodes\"},{\"affiliation\":\"@octue\",\"family\":\"Tom Clark\",\"name\":\"Tom Clark\"},{\"family\":\"Anusha G\",\"name\":\"Anusha G\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:10:51Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/23955796\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:20Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10961974\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:10:51Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/23955796\"}]"
     },
     {
       "key": "doi",
@@ -42,11 +42,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Looked up at Zenodo by its DOI. No IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Looked up at DataCite by its DOI; looked up at Zenodo by its DOI. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:10:51Z"
+      "value": "2026-12-17T13:29:20Z"
     },
     {
       "key": "license_mapped",
@@ -62,11 +62,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/23955796\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.10961974\"}]"
     },
     {
       "key": "published_date",
@@ -78,7 +78,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"https://github.com/octue/octue-sdk-python/tree/0.69.2\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"}]"
+      "value": "[{\"identifier\":\"https://github.com/octue/octue-sdk-python/tree/0.69.2\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"},{\"identifier\":\"https://github.com/octue/octue-sdk-python/tree/0.69.2\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.15554175\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.13310936\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.15407990\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.16907076\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.15098060\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.11047588\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.16701093\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.12805986\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.12744659\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.10961975\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.17575839\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.12751921\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.14508003\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.13991941\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.16708250\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.13327600\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.11128097\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.11099299\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.15097116\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.14501041\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.16748455\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.13379289\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.13784718\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.14450211\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.12760392\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.13332375\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.15390236\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.21506359\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.23955796\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,27 +90,27 @@
     },
     {
       "key": "source_id",
-      "value": "23955796"
+      "value": "10.5281/zenodo.10961974"
     },
     {
       "key": "source_key",
-      "value": "4@10.5281/zenodo.23955796~m5"
+      "value": "2026-11-04T16:09:07Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/23955796"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.10961974"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/23955796\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.10961974\",\"https://zenodo.org/records/23955796\"]"
     },
     {
       "key": "withdrawn",
@@ -120,7 +120,7 @@
   "groups": [],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-10961974",
-  "notes": "<p>&lt;!-- PRs into main are released as soon as they are merged. Their descriptions will be used directly to create release notes, so make sure they contain everything! --&gt;</p>\n<p>&lt;!-- Anything added between the auto-generation marker comments will be replaced on every pushed commit, so make sure to add anything you want to add outside of them. --&gt;</p>\n<p>&lt;!-- However, any part of the final PR description (i.e. the description at the point of the final commit to the PR) can be changed in release notes after release if required --&gt;</p>\n<p>&lt;!-- Change \"START\" to \"SKIP\" in the autogeneration marker to stop any further automatic changes to the description. ---&gt;</p>\n<p>&lt;!--- START AUTOGENERATED NOTES ---&gt;</p>\nContents (<a href=\"https://github.com/octue/octue-sdk-python/pull/745\" rel=\"nofollow noopener\">#745</a>)\n<h3>Fixes</h3>\n<ul>\n<li>Serialise question event attributes so ask-local passes schema validation</li>\n</ul>\n<h3>Chores</h3>\n<ul>\n<li>Add version compatibility metadata for 0.69.1 and 0.69.2</li>\n</ul>\n<p>&lt;!--- END AUTOGENERATED NOTES ---&gt;</p>",
+  "notes": "\n\n\n\n\n\n\n\n\n\nContents (#745)\n\nFixes\n\n\n\nSerialise question event attributes so ask-local passes schema validation\n\n\nChores\n\n\n\nAdd version compatibility metadata for 0.69.1 and 0.69.2\n\n\n",
   "owner_org": "unattributed",
   "private": false,
   "resources": [
@@ -133,6 +133,6 @@
   "state": "active",
   "tags": [],
   "title": "octue/octue-sdk-python: FIX: Serialise question event attributes so ask-local passes schema v…",
-  "url": "https://zenodo.org/records/23955796",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.10961974",
   "version": "0.69.2"
 }

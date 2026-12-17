@@ -9,8 +9,12 @@
       "value": "unknown"
     },
     {
+      "key": "authors",
+      "value": "[{\"family\":\"Marykovskiy\",\"given\":\"Yuriy\",\"name\":\"Yuriy Marykovskiy\",\"orcid\":\"0000-0002-6570-6966\"}]"
+    },
+    {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:15Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.34808/ypae-8684\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T13:29:15Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +54,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"most-wiedzy\",\"label\":\"MOST Wiedzy\",\"url\":\"https://mostwiedzy.pl/en/open-research-data/aerosense-measurements-aventa-av-7-taggenberg-winter-2022-2023-campaign,609073823623542-0\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2023"
+    },
+    {
+      "key": "publisher",
+      "value": "Gdańsk University of Technology"
+    },
+    {
+      "key": "resource_kind",
+      "value": "dataset"
+    },
+    {
+      "key": "resource_type",
+      "value": "dataset"
     },
     {
       "key": "source_id",
@@ -58,23 +82,23 @@
     },
     {
       "key": "source_key",
-      "value": "f10c313777b5746d~m5"
+      "value": "2025-03-29T16:59:38Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"datacite\",\"ieawind\"]"
     },
     {
       "key": "source_url",
-      "value": "https://doi.org/10.34808/ypae-8684"
+      "value": "https://mostwiedzy.pl/en/open-research-data/aerosense-measurements-aventa-av-7-taggenberg-winter-2022-2023-campaign,609073823623542-0"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.34808/ypae-8684\",\"https://iea-wind.org/task47/t47-publications/\"]"
+      "value": "[\"https://mostwiedzy.pl/en/open-research-data/aerosense-measurements-aventa-av-7-taggenberg-winter-2022-2023-campaign,609073823623542-0\",\"https://iea-wind.org/task47/t47-publications/\"]"
     },
     {
       "key": "withdrawn",
@@ -88,12 +112,28 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-34808-ypae-8684",
-  "notes": "",
+  "notes": "Data from field tests of Aerosesne measurement system installed on Avneta AV-7 wind turbine, located in Taggenberg (ZH), Switzerland. Dataset contains intermittent 10 minute long measurement sessions from 40 barometers, and IMU system installed on the wind turbine blade at r/R = 0.740625. The measurement campaign was performed  between 01.DEC.2022 and 01.APR.2023. All the samples are timestamped with UTC time. Wind turbine, sensor location and sensor properties metadata is provided as JSON files.\nWind turbine metadata follows WindIO schema.Pressure sensor locations metadata follows AeroSense sensor geometry schema.",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
-  "tags": [],
-  "title": "10.34808/ypae-8684",
-  "url": "https://doi.org/10.34808/ypae-8684"
+  "tags": [
+    {
+      "name": "aerodynamics"
+    },
+    {
+      "name": "fluid-structure-interaction"
+    },
+    {
+      "name": "measurement"
+    },
+    {
+      "name": "sensors"
+    },
+    {
+      "name": "wind-turbine"
+    }
+  ],
+  "title": "AeroSense Measurements: Aventa AV-7 Taggenberg Winter 2022-2023 Campaign",
+  "url": "https://mostwiedzy.pl/en/open-research-data/aerosense-measurements-aventa-av-7-taggenberg-winter-2022-2023-campaign,609073823623542-0"
 }

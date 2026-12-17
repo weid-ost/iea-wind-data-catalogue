@@ -1,0 +1,143 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub finds a licence file it cannot identify, so the catalogue cannot tell whether it is open, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:21:26Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T13:21:26Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|ffolourenco/automated-report-generation"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T13:21:26Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "NOASSERTION"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/ffolourenco/automated-report-generation\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-06-23"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "ffolourenco/automated-report-generation"
+    },
+    {
+      "key": "source_key",
+      "value": ":03a8c78735159278ea02f60b64dcc1cd254621ae:ad125fdf060c6965~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/ffolourenco/automated-report-generation"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/ffolourenco/automated-report-generation\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-ffolourenco-automated-report-generation",
+  "notes": "Python system that automatically generates professional PDF reports for wind turbine fleet operations: daily ops report and weekly executive report, with APScheduler, structured logging and 10 unit tests.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/ffolourenco/automated-report-generation"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "automation"
+    },
+    {
+      "name": "data-engineering"
+    },
+    {
+      "name": "pdf"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "reportlab"
+    },
+    {
+      "name": "scheduling"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "ffolourenco/automated-report-generation",
+  "url": "https://github.com/ffolourenco/automated-report-generation"
+}

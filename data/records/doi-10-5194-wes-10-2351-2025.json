@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Pacific Northwest National Laboratory (Richland, United States of America)\",\"family\":\"Parker\",\"given\":\"Kendall\",\"name\":\"Parker, Kendall\",\"orcid\":\"0000-0002-6020-7367\"},{\"family\":\"Kazimierczuk\",\"given\":\"Kamila\",\"name\":\"Kazimierczuk, Kamila\"},{\"family\":\"Taylor\",\"given\":\"Micah\",\"name\":\"Taylor, Micah\"},{\"family\":\"Preziuso\",\"given\":\"Danielle\",\"name\":\"Preziuso, Danielle\"},{\"family\":\"White\",\"given\":\"Andrew\",\"name\":\"White, Andrew\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:49Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-10-2351-2025\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/2462815\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/2462815\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy Science"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T13:30:49Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,31 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"copernicus\",\"label\":\"Copernicus Publications\",\"url\":\"https://wes.copernicus.org/articles/10/2351/2025/\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2025-10-24"
+    },
+    {
+      "key": "publisher",
+      "value": "Copernicus GmbH"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5194/wes-2024-145\",\"identifier_type\":\"DOI\",\"relation\":\"HasPreprint\"},{\"identifier\":\"10.5194/wes-2024-145-rc1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2024-145-ac1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2024-145-rc2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5194/wes-2024-145-ac2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.5281/zenodo.17371486\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +98,15 @@
     },
     {
       "key": "source_key",
-      "value": "60ec74f8e1473c7a~m5"
+      "value": "2026-09-11T14:12:39Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +114,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.5194/wes-10-2351-2025\",\"https://iea-wind.org/task41/t41-publications/\"]"
+      "value": "[\"https://doi.org/10.5194/wes-10-2351-2025\",\"https://iea-wind.org/task41/t41-publications/\",\"https://wes.copernicus.org/articles/10/2351/2025/\"]"
     },
     {
       "key": "withdrawn",
@@ -86,14 +126,14 @@
       "name": "task-41"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-5194-wes-10-2351-2025",
-  "notes": "",
-  "owner_org": "unattributed",
+  "notes": "<p>The demand for a skilled distributed wind (DW) workforce is rising with industry growth and recent federal support for technology adoption. However, challenges persist in scaling the industry. For example, DW installers have reported difficulties in hiring, and workforce development opportunities have not been fully realized in rural and remote disadvantaged communities with economically viable DW potential. According to the US Energy and Employment Report (USEER), the wind energy workforce continues to have below-average representation of women, people of color, and other marginalized groups. The transition to a cleaner energy future is an opportunity to change that. As more renewables, including DW, come online, scaling workforce capacity can be done in tandem with supporting workforce diversity. Moreover, to promote fair and equitable outcomes in workforce development, efforts to address limited workforce capacity should encourage participation from under-resourced and underrepresented populations. Engaging underrepresented populations helps close skill gaps and ensures that the wind energy sector benefits from diverse perspectives, driving innovation and more effective solutions. Additionally, prioritizing workforce diversity ensures that marginalized communities share in the benefits of the clean energy transition, ultimately supporting the long-term sustainability and inclusivity of the industry. This work presents a replicable equity-driven rubric to identify potential industry and academic collaborators for workforce development programming. The rubric identifies and considers workforce partners outside of traditional networks across locational, institutional, and socioeconomic criteria to advance new partnership-building opportunities in areas favorable for DW. These collaborative opportunities can serve as case studies for improving the future scale-up of equitable clean energy workforce partnerships.</p>",
+  "owner_org": "pnnl",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.5194/wes-10-2351-2025",
+  "title": "Building a diverse and equitable distributed wind workforce: a strategic approach to collaborator selection",
   "url": "https://doi.org/10.5194/wes-10-2351-2025"
 }

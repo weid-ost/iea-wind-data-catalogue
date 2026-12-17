@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Energiewerkstatt Verein\",\"name\":\"Krenn, Andreas\"},{\"affiliation\":\"Energiewerkstatt Verein\",\"name\":\"Stökl, Alexander\"},{\"affiliation\":\"Energiewerkstatt Verein\",\"name\":\"Rittinghaus, Claas\"},{\"affiliation\":\"Enercon (Germany)\",\"name\":\"Rodriguez, Hector\"},{\"affiliation\":\"Enercon (Germany)\",\"name\":\"Schürmann, Gregor\"},{\"affiliation\":\"TÜV SÜD (Germany)\",\"name\":\"Weidl, Thorsten\"},{\"affiliation\":\"TÜV SÜD (Germany)\",\"name\":\"Jenssen, Ullrich\"},{\"affiliation\":\"Norconsult (Norway)\",\"name\":\"Bredesen, Rolv\"},{\"affiliation\":\"Norconsult (Norway)\",\"name\":\"Ingebrigsten, Karl-Ove\"},{\"affiliation\":\"Renewable Energy Systems Limited\",\"name\":\"Derrick, Alan\"},{\"affiliation\":\"Fluid & Energy Engineering GmbH & Co. KG\",\"name\":\"Hahm, Thomas\"},{\"name\":\"Mäusling, Sliva\"},{\"affiliation\":\"TÜV Nord (Germany)\",\"name\":\"Cromm, Nikolas\"},{\"affiliation\":\"TÜV Nord (Germany)\",\"name\":\"Lautenschalger, Frederik\"}]"
+      "value": "[{\"affiliation\":\"Energiewerkstatt Verein\",\"family\":\"Krenn\",\"given\":\"Andreas\",\"name\":\"Krenn, Andreas\"},{\"affiliation\":\"Energiewerkstatt Verein\",\"family\":\"Stökl\",\"given\":\"Alexander\",\"name\":\"Stökl, Alexander\"},{\"affiliation\":\"Energiewerkstatt Verein\",\"family\":\"Rittinghaus\",\"given\":\"Claas\",\"name\":\"Rittinghaus, Claas\"},{\"affiliation\":\"Enercon (Germany)\",\"family\":\"Rodriguez\",\"given\":\"Hector\",\"name\":\"Rodriguez, Hector\"},{\"affiliation\":\"Enercon (Germany)\",\"family\":\"Schürmann\",\"given\":\"Gregor\",\"name\":\"Schürmann, Gregor\"},{\"affiliation\":\"TÜV SÜD (Germany)\",\"family\":\"Weidl\",\"given\":\"Thorsten\",\"name\":\"Weidl, Thorsten\"},{\"affiliation\":\"TÜV SÜD (Germany)\",\"family\":\"Jenssen\",\"given\":\"Ullrich\",\"name\":\"Jenssen, Ullrich\"},{\"affiliation\":\"Norconsult (Norway)\",\"family\":\"Bredesen\",\"given\":\"Rolv\",\"name\":\"Bredesen, Rolv\"},{\"affiliation\":\"Norconsult (Norway)\",\"family\":\"Ingebrigsten\",\"given\":\"Karl-Ove\",\"name\":\"Ingebrigsten, Karl-Ove\"},{\"affiliation\":\"Renewable Energy Systems Limited\",\"family\":\"Derrick\",\"given\":\"Alan\",\"name\":\"Derrick, Alan\"},{\"affiliation\":\"Fluid & Energy Engineering GmbH & Co. KG\",\"family\":\"Hahm\",\"given\":\"Thomas\",\"name\":\"Hahm, Thomas\"},{\"family\":\"Mäusling\",\"given\":\"Sliva\",\"name\":\"Mäusling, Sliva\"},{\"affiliation\":\"TÜV Nord (Germany)\",\"family\":\"Cromm\",\"given\":\"Nikolas\",\"name\":\"Cromm, Nikolas\"},{\"affiliation\":\"TÜV Nord (Germany)\",\"family\":\"Lautenschalger\",\"given\":\"Frederik\",\"name\":\"Lautenschalger, Frederik\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:09Z\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:coldclimatewind\",\"system\":\"zenodo\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:09Z\",\"label\":\"In the Task 54 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:coldclimatewind\",\"system\":\"zenodo\",\"task\":\"task-54\",\"url\":\"https://zenodo.org/communities/coldclimatewind\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:22Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15050461\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:09:20Z"
+      "value": "2026-12-17T13:29:22Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/15050462\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.15050461\"}]"
     },
     {
       "key": "published_date",
@@ -79,6 +79,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.15050462\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "15050462"
+      "value": "10.5281/zenodo.15050461"
     },
     {
       "key": "source_key",
-      "value": "4@10.5281/zenodo.15050462~m5"
+      "value": "2025-03-19T09:58:08Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/15050462"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.15050461"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/15050462\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.15050461\",\"https://zenodo.org/records/15050462\"]"
     },
     {
       "key": "withdrawn",
@@ -124,7 +128,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-15050461",
-  "notes": "<p>The aim of these recommendations is to collect the current knowledge of ice fall and ice throw from wind turbines and best-practices from the industry in order to lay the foundation to a more uniform approach and methodologies in the creation of ice fall and ice throw risk assessments internationally. The document at hand therefore covers the main building blocks required to assess the risk of ice fragments to cause harm to persons under or near the wind turbine. This comprises suitable numerical procedures, observational data (in particular on the number and properties and of ice fragments), conceptual approaches for the definition of acceptable risk levels, and possible risk reduction measures.<br />In terms of applicable information and conclusions, the contents of these international recommendations includes the following points:</p>\n<ul>\n<li>The spatial distribution of ice fragments falling or being thrown from the turbine shall be computed from a statistical model.</li>\n<li>The model for calculating the trajectories of ice fragments shall include gravity and aerodynamic drag and consider turbine parameters, operational mode, and site topography.</li>\n<li>Site-specific wind data in at least 10 minutes intervals shall be used.</li>\n<li>The total amount of ice and the number of ice pieces shall be determined from either: scaling of site observations, ice load distribution formulae, or ice accretion simulations.</li>\n<li>The size and mass distributions of the ice pieces need to be considered.</li>\n<li>Long term representativeness of the icing conditions shall be ensured.</li>\n<li>Societal and individual risks shall be considered and taken into account for defining measures.</li>\n<li>The exposure of persons and road traffic to ice fall shall be considered.</li>\n<li>The treatment of uncertainties shall be clearly discussed in the assessment.</li>\n<li>The selection and adoption of risk reduction measures shall be decided on a site-specific basis.</li>\n</ul>",
+  "notes": "The aim of these recommendations is to collect the current knowledge of ice fall and ice throw from wind turbines and best-practices from the industry in order to lay the foundation to a more uniform approach and methodologies in the creation of ice fall and ice throw risk assessments internationally. The document at hand therefore covers the main building blocks required to assess the risk of ice fragments to cause harm to persons under or near the wind turbine. This comprises suitable numerical procedures, observational data (in particular on the number and properties and of ice fragments), conceptual approaches for the definition of acceptable risk levels, and possible risk reduction measures.In terms of applicable information and conclusions, the contents of these international recommendations includes the following points:\n\n\n\nThe spatial distribution of ice fragments falling or being thrown from the turbine shall be computed from a statistical model.\n\nThe model for calculating the trajectories of ice fragments shall include gravity and aerodynamic drag and consider turbine parameters, operational mode, and site topography.\n\nSite-specific wind data in at least 10 minutes intervals shall be used.\n\nThe total amount of ice and the number of ice pieces shall be determined from either: scaling of site observations, ice load distribution formulae, or ice accretion simulations.\n\nThe size and mass distributions of the ice pieces need to be considered.\n\nLong term representativeness of the icing conditions shall be ensured.\n\nSocietal and individual risks shall be considered and taken into account for defining measures.\n\nThe exposure of persons and road traffic to ice fall shall be considered.\n\nThe treatment of uncertainties shall be clearly discussed in the assessment.\n\nThe selection and adoption of risk reduction measures shall be decided on a site-specific basis.",
   "owner_org": "unattributed",
   "private": false,
   "resources": [
@@ -137,10 +141,25 @@
   "state": "active",
   "tags": [
     {
+      "name": "cold-climate"
+    },
+    {
+      "name": "cold-climate-adverse-effects"
+    },
+    {
+      "name": "risk-assessment"
+    },
+    {
+      "name": "risk-management"
+    },
+    {
       "name": "wind-energy"
+    },
+    {
+      "name": "wind-power"
     }
   ],
   "title": "International Recommendations for Ice Fall and Ice Throw Risk Assessments",
-  "url": "https://zenodo.org/records/15050462",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.15050461",
   "version": "2022"
 }

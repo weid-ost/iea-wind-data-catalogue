@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"name\":\"Gottschall, Julia\"}]"
+      "value": "[{\"family\":\"Gottschall\",\"given\":\"Julia\",\"name\":\"Gottschall, Julia\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:08Z\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask52\",\"system\":\"zenodo\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/records/16173523\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://zenodo.org/records/16173523\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:08Z\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask52\",\"system\":\"zenodo\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 52\",\"provenance\":\"pattern\",\"task\":\"task-52\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.16173522\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.16173522\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:23Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.16173522\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:42:55Z"
+      "value": "2026-12-17T13:29:23Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/16173523\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.16173522\"}]"
     },
     {
       "key": "published_date",
@@ -79,6 +79,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.16173523\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "16173523"
+      "value": "10.5281/zenodo.16173522"
     },
     {
       "key": "source_key",
-      "value": "6@10.5281/zenodo.16173523~m5"
+      "value": "2025-07-23T09:07:00Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/16173523"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.16173522"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/16173523\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.16173522\",\"https://zenodo.org/records/16173523\"]"
     },
     {
       "key": "withdrawn",
@@ -127,7 +131,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-16173522",
-  "notes": "<p>The mini-symposium (co-chaired by Stefano Letizia and Julia Gottschall) was held on 25 June 2025, and comprised the following individual presentations:</p>\n<ul>\n<li>\"Sensitivity of the turbulence measurements from ground-based lidars to the beam orientation\" by Abdul H. Syed (a)</li>\n<li>\"A Comprehensive Sensitivity Analysis of Wind Lidar Uncertainty Using a Fiber Optic Bench and Monte Carlo Simulation\" ny Andrew Black (b)</li>\n<li>\"LARGE-EDDY-SIMULATION-BASED PERFORMANCE EVALUATION OF FLOATING LIDARS - MOTION CORRECTION &amp; WIND PROPERTIES RECONSTRUCTION\" by Benjamin Bouvier (c)</li>\n<li>\"Wind Field Reconstruction Using Single Doppler Lidar: A Lagrangian Approach\" by Ignace Ransquin (d)</li>\n</ul>\n<p>Please note that each document or presentation may have its own license. If in doubt about reusing or citing any of the material presented here, please contact the authors.</p>",
+  "notes": "The mini-symposium (co-chaired by Stefano Letizia and Julia Gottschall) was held on 25 June 2025, and comprised the following individual presentations:\n\n\n\n\"Sensitivity of the turbulence measurements from ground-based lidars to the beam orientation\" by Abdul H. Syed (a)\n\n\"A Comprehensive Sensitivity Analysis of Wind Lidar Uncertainty Using a Fiber Optic Bench and Monte Carlo Simulation\" ny Andrew Black (b)\n\n\"LARGE-EDDY-SIMULATION-BASED PERFORMANCE EVALUATION OF FLOATING LIDARS - MOTION CORRECTION &amp; WIND PROPERTIES RECONSTRUCTION\" by Benjamin Bouvier (c)\n\n\"Wind Field Reconstruction Using Single Doppler Lidar: A Lagrangian Approach\" by Ignace Ransquin (d)\n\n\nPlease note that each document or presentation may have its own license. If in doubt about reusing or citing any of the material presented here, please contact the authors.",
   "owner_org": "unattributed",
   "private": false,
   "resources": [
@@ -155,5 +159,5 @@
   "state": "active",
   "tags": [],
   "title": "WESC 2025 Mini-Symposium MS#01.8 \"Lidars In and Out of Simulations – a collaboration between IEA Tasks 52 and 57\"",
-  "url": "https://zenodo.org/records/16173523"
+  "url": "https://zenodo.org/doi/10.5281/zenodo.16173522"
 }

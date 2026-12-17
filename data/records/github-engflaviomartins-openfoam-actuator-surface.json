@@ -34,7 +34,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-09-21T09:58:46Z"
+      "value": "2026-12-17T13:22:35Z"
     },
     {
       "key": "license_mapped",
@@ -78,7 +78,7 @@
     },
     {
       "key": "source_key",
-      "value": "2803280a178bb9eb78143e24a4b49e7e0b5a454b:v0.1.2:baeec010a3a2896f~m2"
+      "value": "v0.1.2:f2ec60e16c64d5ae820f19da19de88f0a5b71602:83834e65bada6c0f~m5"
     },
     {
       "key": "source_system",
@@ -104,7 +104,7 @@
   "groups": [],
   "license_id": "apache",
   "name": "github-engflaviomartins-openfoam-actuator-surface",
-  "notes": "OpenFOAM actuator-surface cases for rotor thrust, wing loading and wake-control studies.",
+  "notes": "OpenFOAM actuator-surface model of a rotor with lift-producing wings: momentum sources for multirotor wake-recovery and wind-farm studies (Martins et al., Wind Energy Science 2025).",
   "owner_org": "unattributed",
   "private": false,
   "resources": [
@@ -122,16 +122,46 @@
   "state": "active",
   "tags": [
     {
+      "name": "actuator-disk"
+    },
+    {
       "name": "actuator-surface"
     },
     {
       "name": "cfd"
     },
     {
+      "name": "multirotor"
+    },
+    {
       "name": "openfoam"
     },
     {
+      "name": "rans"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "rotor-wake"
+    },
+    {
+      "name": "simplefoam"
+    },
+    {
+      "name": "turbulence-modelling"
+    },
+    {
+      "name": "vortex-generators"
+    },
+    {
+      "name": "wake-recovery"
+    },
+    {
       "name": "wind-energy"
+    },
+    {
+      "name": "wind-farm"
     }
   ],
   "title": "EngFlavioMartins/openfoam-actuator-surface",

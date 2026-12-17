@@ -10,15 +10,15 @@
     },
     {
       "key": "alias_dois",
-      "value": "[\"10.5281/zenodo.3378547\"]"
+      "value": "[\"10.5281/zenodo.3378381\",\"10.5281/zenodo.3378547\"]"
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Black & Veatch\",\"name\":\"Clive, Peter J M\"}]"
+      "value": "[{\"affiliation\":\"Black & Veatch\",\"family\":\"Clive\",\"given\":\"Peter J M\",\"name\":\"Clive, Peter J M\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:54Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:54Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:29Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3378380\"}]"
     },
     {
       "key": "container",
@@ -54,7 +54,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:36:54Z"
+      "value": "2026-12-17T13:29:29Z"
     },
     {
       "key": "license_mapped",
@@ -70,11 +70,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/3378547\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/3378380\"}]"
     },
     {
       "key": "published_date",
@@ -86,7 +86,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.3378380\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.3378380\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.3378381\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.3378547\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -98,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "3378547"
+      "value": "10.5281/zenodo.3378380"
     },
     {
       "key": "source_key",
-      "value": "9@10.5281/zenodo.3378547~m3"
+      "value": "2020-07-29T23:10:24Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/3378547"
+      "value": "https://zenodo.org/record/3378380"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/3378547\"]"
+      "value": "[\"https://zenodo.org/record/3378380\",\"https://zenodo.org/records/3378547\"]"
     },
     {
       "key": "withdrawn",
@@ -132,7 +132,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-3378380",
-  "notes": "<p>Lidar is a versatile wind measurement instrument that can both emulate the capabilities of conventional met mast mounted anemometry and go beyond those capabilities to acquire data that would not otherwise be available. While these additional data may be useless for the purposes of strict implementation of wind resource assessment procedures based on met mast capabilities, they give us a pathway to full digitisation of wind data during the earliest stages wind power projects, such as resource assessment, and their integration into digital workflows that achieve a lifetime of successful project performance.</p>\n\n<p>The limitations of met mast methodologies are now apparent. We are confronting issues such as global blockage effects. The real implications of this are that we can no longer apply simple terrain approximations or distinguish between pre- and post- construction phases of project delivery: the circumstances that determine wind conditions on which project performance is based only arise once the wind farm is constructed. Therefore, we need new measurement and analysis methodologies that can be applied consistently both pre- and post-construction to accommodate this.</p>\n\n<p>Met mast measurements are used to initiate computational fluid dynamics (CFD) models coupled to aeroelastic models (AEM) coupled to wind turbine models using finite element methods (FEM) to predict, for example, fatigue loads. Similarly, met mast data are coupled to long term reference data using measure-correlate-predict (MCP) methods to allow long term correction of wind resource estimates.</p>\n\n<p>Where lidars replace met masts they must emulate their functionality. However, lidars operate in a fundamentally different manner. Their primary measurements (so-called intermediate variables such as radial wind speed, time-of-flight, and beam azimuth and elevation angles) must be processed using a wind field reconstruction (WFR) algorithm based on a model of the relationship between wind conditions and intermediate variables, to produce final variables that fulfil the same data requirements as met masts.</p>\n\n<p>There are two problems. The WFR model is typically inadequate under all but the simplest circumstances. This can result in measurement ambiguity and uncertainty. Secondly, the met masts themselves, as emulated by the lidar, do not uniquely determine CFD predictions, introducing uncertainty in any analysis that relies on them. The solution lies in going beyond the capabilities of met masts. There is no need to replicate the limitations of met masts with WFR. Minimum uncertainty is achieved by directly validating CFD with intermediate variables, eliminating two major sources of uncertainty: the WFR algorithm and CFD validation.</p>\n\n<p>This is compatible with the procedures that cope with our inability to neatly distinguish between pre- and post-construction scenarios. The same instruments and methods can be applied in a consistent manner during any phase of project delivery. One consequence is that the data requirements arising at every phase of project delivery becomes aligned. Wind resource assessment should be a telescope which one uses to try to see the completion of a successful project while standing at its commencement. Lidar, its digitisation of wind data, and their integration into a coherent digital workflow, makes this possible.</p>",
+  "notes": "Lidar is a versatile wind measurement instrument that can both emulate the capabilities of conventional met mast mounted anemometry and go beyond those capabilities to acquire data that would not otherwise be available. While these additional data may be useless for the purposes of strict implementation of wind resource assessment procedures based on met mast capabilities, they give us a pathway to full digitisation of wind data during the earliest stages wind power projects, such as resource assessment, and their integration into digital workflows that achieve a lifetime of successful project performance. The limitations of met mast methodologies are now apparent. We are confronting issues such as global blockage effects. The real implications of this are that we can no longer apply simple terrain approximations or distinguish between pre- and post- construction phases of project delivery: the circumstances that determine wind conditions on which project performance is based only arise once the wind farm is constructed. Therefore, we need new measurement and analysis methodologies that can be applied consistently both pre- and post-construction to accommodate this. Met mast measurements are used to initiate computational fluid dynamics (CFD) models coupled to aeroelastic models (AEM) coupled to wind turbine models using finite element methods (FEM) to predict, for example, fatigue loads. Similarly, met mast data are coupled to long term reference data using measure-correlate-predict (MCP) methods to allow long term correction of wind resource estimates. Where lidars replace met masts they must emulate their functionality. However, lidars operate in a fundamentally different manner. Their primary measurements (so-called intermediate variables such as radial wind speed, time-of-flight, and beam azimuth and elevation angles) must be processed using a wind field reconstruction (WFR) algorithm based on a model of the relationship between wind conditions and intermediate variables, to produce final variables that fulfil the same data requirements as met masts. There are two problems. The WFR model is typically inadequate under all but the simplest circumstances. This can result in measurement ambiguity and uncertainty. Secondly, the met masts themselves, as emulated by the lidar, do not uniquely determine CFD predictions, introducing uncertainty in any analysis that relies on them. The solution lies in going beyond the capabilities of met masts. There is no need to replicate the limitations of met masts with WFR. Minimum uncertainty is achieved by directly validating CFD with intermediate variables, eliminating two major sources of uncertainty: the WFR algorithm and CFD validation. This is compatible with the procedures that cope with our inability to neatly distinguish between pre- and post-construction scenarios. The same instruments and methods can be applied in a consistent manner during any phase of project delivery. One consequence is that the data requirements arising at every phase of project delivery becomes aligned. Wind resource assessment should be a telescope which one uses to try to see the completion of a successful project while standing at its commencement. Lidar, its digitisation of wind data, and their integration into a coherent digital workflow, makes this possible.",
   "owner_org": "unattributed",
   "private": false,
   "resources": [
@@ -150,5 +150,5 @@
   "state": "active",
   "tags": [],
   "title": "1.29_Clive: Lidar and the integration of wind data into digital workflows",
-  "url": "https://zenodo.org/records/3378547"
+  "url": "https://zenodo.org/record/3378380"
 }

@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"University of Stuttgart\",\"name\":\"Vasilis Pettas\",\"orcid\":\"0000-0001-9985-9031\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Ines Würth\",\"orcid\":\"0000-0002-1365-0243\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Oliver Bischoff\",\"orcid\":\"0000-0003-2557-9226\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Yiyin Chen\",\"orcid\":\"0000-0002-1343-0654\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Francisco Costa Garcia\",\"orcid\":\"0000-0001-7822-3317\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Holger Fürst\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Martin Hofsäß\",\"orcid\":\"0000-0002-0607-6589\"},{\"affiliation\":\"University of Stuttgart\",\"name\":\"Po Wen Cheng\",\"orcid\":\"0000-0002-3764-3363\"}]"
+      "value": "[{\"affiliation\":\"University of Stuttgart\",\"family\":\"Pettas\",\"given\":\"Vasilis\",\"name\":\"Pettas, Vasilis\",\"orcid\":\"0000-0001-9985-9031\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Würth\",\"given\":\"Ines\",\"name\":\"Würth, Ines\",\"orcid\":\"0000-0002-1365-0243\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Bischoff\",\"given\":\"Oliver\",\"name\":\"Bischoff, Oliver\",\"orcid\":\"0000-0003-2557-9226\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Chen\",\"given\":\"Yiyin\",\"name\":\"Chen, Yiyin\",\"orcid\":\"0000-0002-1343-0654\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Garcia\",\"given\":\"Francisco Costa\",\"name\":\"Garcia, Francisco Costa\",\"orcid\":\"0000-0001-7822-3317\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Fürst\",\"given\":\"Holger\",\"name\":\"Fürst, Holger\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Hofsäß\",\"given\":\"Martin\",\"name\":\"Hofsäß, Martin\",\"orcid\":\"0000-0002-0607-6589\"},{\"affiliation\":\"University of Stuttgart\",\"family\":\"Cheng\",\"given\":\"Po Wen\",\"name\":\"Cheng, Po Wen\",\"orcid\":\"0000-0002-3764-3363\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:54Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:54Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:34Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.5017688\"}]"
     },
     {
       "key": "container",
@@ -54,7 +54,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:36:54Z"
+      "value": "2026-12-17T13:29:34Z"
     },
     {
       "key": "license_mapped",
@@ -70,11 +70,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/5017689\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/record/5017688\"}]"
     },
     {
       "key": "published_date",
@@ -86,7 +86,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"10.5281/zenodo.5017688\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"}]"
+      "value": "[{\"identifier\":\"10.5281/zenodo.5017688\",\"identifier_type\":\"DOI\",\"relation\":\"IsVersionOf\"},{\"identifier\":\"10.5281/zenodo.5017689\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"https://zenodo.org/communities/ieawindtask32\",\"identifier_type\":\"URL\",\"relation\":\"IsPartOf\"}]"
     },
     {
       "key": "resource_kind",
@@ -98,27 +98,27 @@
     },
     {
       "key": "source_id",
-      "value": "5017689"
+      "value": "10.5281/zenodo.5017688"
     },
     {
       "key": "source_key",
-      "value": "7@10.5281/zenodo.5017689~m3"
+      "value": "2021-06-23T12:25:15Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/5017689"
+      "value": "https://zenodo.org/record/5017688"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/5017689\"]"
+      "value": "[\"https://zenodo.org/record/5017688\",\"https://zenodo.org/records/5017689\"]"
     },
     {
       "key": "withdrawn",
@@ -132,7 +132,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-5017688",
-  "notes": "<p>Stuttgart Wind Energy (SWE) is a research institute at the University of Stuttgart dedicated to wind energy research. The research carried out covers a wide spectrum of topics including simulations, controls, floating and wind sensing in the turbine and farm level. One of the core topics is research on wind lidar, ranging from lidar hardware/software developments to diverse measurement campaigns and the development of application methods. This contribution aims to present to the community the lidar applications and methods we are working on in order to enhance knowledge exchange and enable future collaborations. For each application or method, we demonstrate what they do and how they can be included in other researchers’ workflows and invite constructive feedback. </p>",
+  "notes": "Stuttgart Wind Energy (SWE) is a research institute at the University of Stuttgart dedicated to wind energy research. The research carried out covers a wide spectrum of topics including simulations, controls, floating and wind sensing in the turbine and farm level. One of the core topics is research on wind lidar, ranging from lidar hardware/software developments to diverse measurement campaigns and the development of application methods. This contribution aims to present to the community the lidar applications and methods we are working on in order to enhance knowledge exchange and enable future collaborations. For each application or method, we demonstrate what they do and how they can be included in other researchers’ workflows and invite constructive feedback.",
   "owner_org": "unattributed",
   "private": false,
   "resources": [
@@ -158,5 +158,5 @@
     }
   ],
   "title": "Lidar applications and methods - where next?",
-  "url": "https://zenodo.org/records/5017689"
+  "url": "https://zenodo.org/record/5017688"
 }

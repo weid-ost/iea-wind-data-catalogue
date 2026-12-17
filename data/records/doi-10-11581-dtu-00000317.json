@@ -10,11 +10,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Zahle, Frederik\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Barlas, Thanasis\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Lonbaek, Kenneth\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Zalkind, Daniel\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Wang, Lu\",\"orcid\":\"0000-0001-6739-8998\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Labuschagne, Casper\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Sethuraman, Latha\",\"orcid\":\"0000-0001-6270-0430\"},{\"affiliation\":\"National Renewable Energy Laboratory (NREL), Golden, CO (United States)\",\"name\":\"Barter, Garrett\",\"orcid\":\"0000-0001-7757-8853\"}]"
+      "value": "[{\"family\":\"Zahle\",\"given\":\"Frederik\",\"name\":\"Zahle, Frederik\",\"orcid\":\"0000-0002-3890-7519\"},{\"family\":\"Barlas\",\"given\":\"Athanasios\",\"name\":\"Barlas, Athanasios\",\"orcid\":\"0000-0003-4415-926X\"},{\"family\":\"Loenbaek\",\"given\":\"Kenneth\",\"name\":\"Loenbaek, Kenneth\",\"orcid\":\"0000-0003-0185-1248\"},{\"family\":\"Bortolotti\",\"given\":\"Pietro\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"family\":\"Zalkind\",\"given\":\"Daniel\",\"name\":\"Zalkind, Daniel\"},{\"family\":\"Wang\",\"given\":\"Lu\",\"name\":\"Wang, Lu\"},{\"family\":\"Labuschagne\",\"given\":\"Casper\",\"name\":\"Labuschagne, Casper\",\"orcid\":\"0000-0002-1962-6260\"},{\"family\":\"Sethuraman\",\"given\":\"Latha\",\"name\":\"Sethuraman, Latha\",\"orcid\":\"0000-0001-6270-0430\"},{\"family\":\"Barter\",\"given\":\"Garrett\",\"name\":\"Barter, Garrett\",\"orcid\":\"0000-0001-7757-8853\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:28Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2337779\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.23562859\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.23562859\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.23563218\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.23563218\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:06Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.11581/dtu.00000317\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:28Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2337779\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.23562859\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.23562859\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5281/zenodo.23563218\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.23563218\"}]"
     },
     {
       "key": "doi",
@@ -42,7 +42,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:39:28Z"
+      "value": "2026-12-17T13:29:06Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,19 +50,19 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/2337779\"}]"
+      "value": "[{\"host\":\"dtu-orbit\",\"label\":\"DTU Orbit\",\"url\":\"https://orbit.dtu.dk/en/publications/definition-of-the-iea-wind-22-megawatt-offshore-reference-wind-tu\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/2337779\"}]"
     },
     {
       "key": "published_date",
-      "value": "2024-04-05"
+      "value": "2024"
     },
     {
       "key": "publisher",
-      "value": "Roskilde, Denmark: Technical University of Denmark (DTU)"
+      "value": "Technical University of Denmark"
     },
     {
       "key": "related_identifiers",
@@ -82,27 +82,27 @@
     },
     {
       "key": "source_id",
-      "value": "2337779"
+      "value": "10.11581/dtu.00000317"
     },
     {
       "key": "source_key",
-      "value": "2026-08-21T14:53:36Z~m2"
+      "value": "2024-04-05T13:40:45Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"datacite\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/2337779"
+      "value": "https://orbit.dtu.dk/en/publications/definition-of-the-iea-wind-22-megawatt-offshore-reference-wind-tu"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/2337779\"]"
+      "value": "[\"https://orbit.dtu.dk/en/publications/definition-of-the-iea-wind-22-megawatt-offshore-reference-wind-tu\",\"https://www.osti.gov/biblio/2337779\"]"
     },
     {
       "key": "withdrawn",
@@ -143,5 +143,5 @@
     }
   ],
   "title": "Definition of the IEA Wind 22-Megawatt Offshore Reference Wind Turbine",
-  "url": "https://www.osti.gov/biblio/2337779"
+  "url": "https://orbit.dtu.dk/en/publications/definition-of-the-iea-wind-22-megawatt-offshore-reference-wind-tu"
 }

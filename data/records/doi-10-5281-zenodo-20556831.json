@@ -14,11 +14,11 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"affiliation\":\"Renewable Energy Systems (United Kingdom)\",\"name\":\"Clerc, Alex\"},{\"affiliation\":\"Durham University\",\"name\":\"Matthews, Peter\",\"orcid\":\"0000-0002-4180-350X\"},{\"affiliation\":\"Chalmers University of Technology\",\"name\":\"Klein, Korin\"},{\"affiliation\":\"Chalmers University of Technology\",\"name\":\"Johansson, Håkan\"}]"
+      "value": "[{\"affiliation\":\"OST - Ostschweizer Fachhochschule\",\"family\":\"Barber\",\"given\":\"Sarah\",\"name\":\"Barber, Sarah\",\"orcid\":\"0000-0002-7329-6434\"},{\"affiliation\":\"Renewable Energy Systems (United Kingdom)\",\"family\":\"Clerc\",\"given\":\"Alex\",\"name\":\"Clerc, Alex\"},{\"affiliation\":\"Durham University\",\"family\":\"Matthews\",\"given\":\"Peter\",\"name\":\"Matthews, Peter\",\"orcid\":\"0000-0002-4180-350X\"},{\"affiliation\":\"Chalmers University of Technology\",\"family\":\"Klein\",\"given\":\"Korin\",\"name\":\"Klein, Korin\"},{\"affiliation\":\"Chalmers University of Technology\",\"family\":\"Johansson\",\"given\":\"Håkan\",\"name\":\"Johansson, Håkan\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:25Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.20556831\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:19:11Z"
+      "value": "2026-12-17T13:29:25Z"
     },
     {
       "key": "license_mapped",
@@ -66,11 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/20556832\"}]"
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.20556831\"}]"
     },
     {
       "key": "published_date",
@@ -79,6 +79,10 @@
     {
       "key": "publisher",
       "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.20556832\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -90,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "20556832"
+      "value": "10.5281/zenodo.20556831"
     },
     {
       "key": "source_key",
-      "value": "4@10.5281/zenodo.20556832~m5"
+      "value": "2026-09-15T12:44:53Z~m3"
     },
     {
       "key": "source_system",
-      "value": "zenodo"
+      "value": "datacite"
     },
     {
       "key": "source_systems",
-      "value": "[\"zenodo\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
-      "value": "https://zenodo.org/records/20556832"
+      "value": "https://zenodo.org/doi/10.5281/zenodo.20556831"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/records/20556832\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.20556831\",\"https://zenodo.org/records/20556832\"]"
     },
     {
       "key": "withdrawn",
@@ -124,7 +128,7 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-20556831",
-  "notes": "\n<p>Digitalisation has emerged as a “megatrend” in wind energy [1], accelerated by advances in AI technologies and Intelligent Digital Twins [2, 3]. These developments highlight the growing need for interoperability and data sharing across stakeholders. Common, community-adopted information models make data AI-ready by providing a shared vocabulary that defines relationships and semantics, allowing machines to interpret and integrate information consistently. Open innovation [4] is vital for addressing the complex challenges of the energy transition [5] and can be enabled through digital platforms that overcome geographical and organisational boundaries [6]. Such platforms support knowledge exchange in global networks. In wind energy, the WeDoWind open innovation ecosystem provides such a platform, connecting diverse stakeholders to share data, knowledge, and experience openly [4]. WeDoWind brings together four overlapping communities: (1) Information Modelling Community – developing data models, schemas, taxonomies, and ontologies; (2) Collaborative Problem-Solving Community – exchanging knowledge through WeDoWind challenges and sharing teaching materials; (3) Open Data and Code Community – creating guidelines and best practices for publishing open code and data; (4) Data Users’ Community – developing resources and best practices for applying data and code. Several WeDoWind challenges have already been documented in the literature, showing the ecosystem’s potential to reduce costs and increase the value of wind energy [4, 7, 8].  This work introduces the WeDoWind EAWE Test Turbines Committee Space, which hosts new datasets from EAWE Test Turbines Committee members alongside the EAWE Data Science Challenge 2024–2025. We show how these initiatives strengthen open innovation, open science, and open data practices in wind energy, demonstrating how collaborative digital platforms can accelerate the sector’s digital transformation.</p>\n\n",
+  "notes": "Digitalisation has emerged as a “megatrend” in wind energy [1], accelerated by advances in AI technologies and Intelligent Digital Twins [2, 3]. These developments highlight the growing need for interoperability and data sharing across stakeholders. Common, community-adopted information models make data AI-ready by providing a shared vocabulary that defines relationships and semantics, allowing machines to interpret and integrate information consistently. Open innovation [4] is vital for addressing the complex challenges of the energy transition [5] and can be enabled through digital platforms that overcome geographical and organisational boundaries [6]. Such platforms support knowledge exchange in global networks. In wind energy, the WeDoWind open innovation ecosystem provides such a platform, connecting diverse stakeholders to share data, knowledge, and experience openly [4]. WeDoWind brings together four overlapping communities: (1) Information Modelling Community – developing data models, schemas, taxonomies, and ontologies; (2) Collaborative Problem-Solving Community – exchanging knowledge through WeDoWind challenges and sharing teaching materials; (3) Open Data and Code Community – creating guidelines and best practices for publishing open code and data; (4) Data Users’ Community – developing resources and best practices for applying data and code. Several WeDoWind challenges have already been documented in the literature, showing the ecosystem’s potential to reduce costs and increase the value of wind energy [4, 7, 8].  This work introduces the WeDoWind EAWE Test Turbines Committee Space, which hosts new datasets from EAWE Test Turbines Committee members alongside the EAWE Data Science Challenge 2024–2025. We show how these initiatives strengthen open innovation, open science, and open data practices in wind energy, demonstrating how collaborative digital platforms can accelerate the sector’s digital transformation.",
   "owner_org": "ost",
   "private": false,
   "resources": [
@@ -135,7 +139,11 @@
     }
   ],
   "state": "active",
-  "tags": [],
+  "tags": [
+    {
+      "name": "wind-power"
+    }
+  ],
   "title": "Accelerating open innovation in wind energy: the WeDoWind EAWE Test Turbines Committee Space",
-  "url": "https://zenodo.org/records/20556832"
+  "url": "https://zenodo.org/doi/10.5281/zenodo.20556831"
 }
