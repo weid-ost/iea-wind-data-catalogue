@@ -1,0 +1,135 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Pohl\",\"given\":\"Johannes\",\"name\":\"Pohl, Johannes\"},{\"family\":\"Rudolph\",\"given\":\"David\",\"name\":\"Rudolph, David\"},{\"family\":\"Lyhne\",\"given\":\"Ivar\",\"name\":\"Lyhne, Ivar\"},{\"family\":\"Clausen\",\"given\":\"Niels-Erik\",\"name\":\"Clausen, Niels-Erik\",\"orcid\":\"0000-0003-2251-4865\"},{\"family\":\"Aaen\",\"given\":\"Sara Bjørn\",\"name\":\"Aaen, Sara Bjørn\"},{\"family\":\"Hübner\",\"given\":\"Gundula\",\"name\":\"Hübner, Gundula\"},{\"family\":\"Kørnøv\",\"given\":\"Lone\",\"name\":\"Kørnøv, Lone\"},{\"family\":\"Kirkegaard\",\"given\":\"Julia K.\",\"name\":\"Kirkegaard, Julia K.\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 62 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-62\",\"system\":\"ieawind\",\"task\":\"task-62\",\"url\":\"https://iea-wind.org/task-62/task-62-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:13Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1016/j.enpol.2021.112437\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.apenergy.2020.114777\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.apenergy.2020.114777\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.enpol.2022.113360\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113360\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.enpol.2022.113361\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113361\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.erss.2024.103447\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.erss.2024.103447\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energy Policy"
+    },
+    {
+      "key": "doi",
+      "value": "10.1016/j.enpol.2021.112437"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1016/j.enpol.2021.112437"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-62\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 62 publications page."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:05:13Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://doi.org/10.15223/policy-017"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"elsevier\",\"label\":\"Elsevier\",\"url\":\"https://linkinghub.elsevier.com/retrieve/pii/S0301421521003074\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2021-09"
+    },
+    {
+      "key": "publisher",
+      "value": "Elsevier BV"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1016/j.enpol.2021.112437"
+    },
+    {
+      "key": "source_key",
+      "value": "2025-10-04T07:39:26Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1016/j.enpol.2021.112437"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1016/j.enpol.2021.112437\",\"https://iea-wind.org/task-62/task-62-publications/\",\"https://linkinghub.elsevier.com/retrieve/pii/S0301421521003074\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-62"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1016-j-enpol-2021-112437",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Annoyance of residents induced by wind turbine obstruction lights: A cross-country comparison of impact factors",
+  "url": "https://doi.org/10.1016/j.enpol.2021.112437"
+}

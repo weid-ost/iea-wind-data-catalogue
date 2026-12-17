@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and the licence shown, Creative Commons Attribution, was read by way of iea-wind.org, not from the DOI registry."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-49\",\"system\":\"ieawind\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-49\",\"system\":\"ieawind\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:55Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2875/1/012039\"}]"
     },
     {
       "key": "container",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:48:01Z"
+      "value": "2026-12-17T12:05:55Z"
     },
     {
       "key": "license_mapped",
@@ -66,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/2875/1/012039\"}]"
     },
     {
       "key": "published_date",
@@ -82,7 +86,7 @@
     },
     {
       "key": "resource_type",
-      "value": "publication"
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -90,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "b8a40cf359a2b215~m2"
+      "value": "2024-11-05T13:44:07Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -106,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1088/1742-6596/2875/1/012039\",\"https://iea-wind.org/task49/\"]"
+      "value": "[\"https://doi.org/10.1088/1742-6596/2875/1/012039\",\"https://iea-wind.org/task49/\",\"https://iopscience.iop.org/article/10.1088/1742-6596/2875/1/012039\"]"
     },
     {
       "key": "withdrawn",
@@ -120,16 +124,10 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-1088-1742-6596-2875-1-012039",
-  "notes": "Abstract\n               In this study, we demonstrate how to carry out the design optimization of floating offshore wind farms by considering the impacts brought by the movements of the floating wind turbines. A steady state movement and flow model is applied in the modelling process. This model is developed by building a turbine surrogate model for estimating the steady state movement and power production of floating wind turbines and incorporating it in an open-source static wind farm simulator, PyWake. Using this modelling methodology, layout optimization problems of floating offshore wind farms are solved by using algorithms like Random Search to maximize the energy yield while satisfying certain constraints. Case studies are carried out for two wind farms with met-ocean conditions from a real planned site in Scottland to show the potential of layout optimization for floating wind farms.",
+  "notes": "Abstract <p>In this study, we demonstrate how to carry out the design optimization of floating offshore wind farms by considering the impacts brought by the movements of the floating wind turbines. A steady state movement and flow model is applied in the modelling process. This model is developed by building a turbine surrogate model for estimating the steady state movement and power production of floating wind turbines and incorporating it in an open-source static wind farm simulator, PyWake. Using this modelling methodology, layout optimization problems of floating offshore wind farms are solved by using algorithms like Random Search to maximize the energy yield while satisfying certain constraints. Case studies are carried out for two wind farms with met-ocean conditions from a real planned site in Scottland to show the potential of layout optimization for floating wind farms.</p>",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [
-    {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.1088/1742-6596/2875/1/012039"
-    }
-  ],
+  "resources": [],
   "state": "active",
   "tags": [],
   "title": "Design optimization of floating offshore wind farms using a steady state movement and flow model",

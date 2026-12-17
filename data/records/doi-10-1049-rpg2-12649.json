@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"University of Stuttgart, Institute of Aerodynamics and Gas Dynamics (IAG) Stuttgart Germany; DNV Services UK, One Linear Park Bristol United Kingdom\",\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\",\"orcid\":\"0000-0001-8052-0441\"},{\"affiliation\":\"DNV Services UK, One Linear Park Bristol United Kingdom\",\"family\":\"Parkinson\",\"given\":\"Steven\",\"name\":\"Parkinson, Steven\"},{\"affiliation\":\"University of Stuttgart, Institute of Aerodynamics and Gas Dynamics (IAG) Stuttgart Germany\",\"family\":\"Lutz\",\"given\":\"Thorsten\",\"name\":\"Lutz, Thorsten\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:31Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1049/rpg2.12649\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.egypro.2017.10.333\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.egypro.2017.10.333\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.energy.2021.120076\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.energy.2021.120076\"}]"
+    },
+    {
+      "key": "container",
+      "value": "IET Renewable Power Generation"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T12:05:31Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"wiley\",\"label\":\"Wiley\",\"url\":\"https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/rpg2.12649\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-12-03"
+    },
+    {
+      "key": "publisher",
+      "value": "Institution of Engineering and Technology (IET)"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "f10c313777b5746d~m5"
+      "value": "2025-10-28T18:52:13Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1049/rpg2.12649\",\"https://iea-wind.org/task47/t47-publications/\"]"
+      "value": "[\"https://doi.org/10.1049/rpg2.12649\",\"https://iea-wind.org/task47/t47-publications/\",\"https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/rpg2.12649\"]"
     },
     {
       "key": "withdrawn",
@@ -86,14 +122,14 @@
       "name": "task-47"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-1049-rpg2-12649",
-  "notes": "",
+  "notes": "Abstract <p>Wind turbines often have lower performance and experience higher loading in real operation compared to the original design performance. The reasons stem from the influences of complex atmospheric turbulence, blade contamination, surface imperfection and airfoil‐shape changes. Engineering models used for designing wind turbines are limited to information derived from blade sectional datasets, while details on the three‐dimensional blade characteristics are not captured. In these studies, a dedicated strategy to improve the prediction accuracy of engineering model calculations will be presented. The main aim is to present an elaborated effort to obtain a better estimate of the turbine loads in realistic operating conditions. The present studies are carried out by carefully utilizing data from high fidelity Computational Fluid Dynamics (CFD) computations into Blade Element Momentum (BEM) and Vortexline methods. The results are in a good agreement with detailed field measurement data of a 2.3 MW turbine. The studies are further extended to a large turbine having a rated power of 10 MW to provide an overview of its suitability for large turbines. Finally, calculations of the wind turbine under a realistic IEC design load case are demonstrated. The studies highlight important considerations for engineering modeling using BEM and Vortexline methods.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.1049/rpg2.12649",
+  "title": "Utilizing high fidelity data into engineering model calculations for accurate wind turbine performance and load assessments under design load cases",
   "url": "https://doi.org/10.1049/rpg2.12649"
 }

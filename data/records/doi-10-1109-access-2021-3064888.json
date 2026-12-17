@@ -9,8 +9,16 @@
       "value": "unknown"
     },
     {
+      "key": "authors",
+      "value": "[{\"family\":\"Wang\",\"given\":\"Zekun\",\"name\":\"Wang, Zekun\",\"orcid\":\"0000-0002-4760-3074\"},{\"family\":\"Jia\",\"given\":\"Yan\",\"name\":\"Jia, Yan\",\"orcid\":\"0000-0001-5510-4622\"},{\"family\":\"Cai\",\"given\":\"Chang\",\"name\":\"Cai, Chang\",\"orcid\":\"0000-0003-1079-1021\"},{\"family\":\"Chen\",\"given\":\"Yinpeng\",\"name\":\"Chen, Yinpeng\",\"orcid\":\"0000-0001-6681-5059\"},{\"family\":\"Li\",\"given\":\"Na\",\"name\":\"Li, Na\",\"orcid\":\"0000-0002-5227-106X\"},{\"family\":\"Yang\",\"given\":\"Miao\",\"name\":\"Yang, Miao\",\"orcid\":\"0000-0002-4345-6652\"},{\"family\":\"Li\",\"given\":\"Qing'an\",\"name\":\"Li, Qing'an\",\"orcid\":\"0000-0003-2012-7888\"}]"
+    },
+    {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 41 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-41\",\"system\":\"ieawind\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/t41-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:06:07Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1109/access.2021.3064888\"}]"
+    },
+    {
+      "key": "container",
+      "value": "IEEE Access"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T12:06:07Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/legalcode"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"ieee\",\"label\":\"IEEE\",\"url\":\"https://ieeexplore.ieee.org/document/9374458/\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2021"
+    },
+    {
+      "key": "publisher",
+      "value": "Institute of Electrical and Electronics Engineers (IEEE)"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "60ec74f8e1473c7a~m5"
+      "value": "2021-12-17T19:55:03Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1109/access.2021.3064888\",\"https://iea-wind.org/task41/t41-publications/\"]"
+      "value": "[\"https://doi.org/10.1109/access.2021.3064888\",\"https://iea-wind.org/task41/t41-publications/\",\"https://ieeexplore.ieee.org/document/9374458/\"]"
     },
     {
       "key": "withdrawn",
@@ -94,6 +130,6 @@
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.1109/access.2021.3064888",
+  "title": "Study on the Optimal Configuration of a Wind-Solar-Battery-Fuel Cell System Based on a Regional Power Supply",
   "url": "https://doi.org/10.1109/access.2021.3064888"
 }

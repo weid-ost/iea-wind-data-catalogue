@@ -10,11 +10,15 @@
     },
     {
       "key": "authors",
-      "value": "[{\"name\":\"Korpas, Magnus\"},{\"name\":\"Holttinen, Hannele\"},{\"name\":\"Helisto, Niina\"},{\"name\":\"Girard, Robin\"},{\"name\":\"Koivisto, Matti\"},{\"name\":\"Frew, Bethany\"},{\"name\":\"Dobschinski, Jan\"},{\"name\":\"Smith, J. Charles\"},{\"name\":\"Vrana, Til Kristian\"},{\"name\":\"Flynn, Damian\"},{\"name\":\"Orths, Antje\"},{\"name\":\"Soder, Lennart\"}]"
+      "value": "[{\"affiliation\":\"NTNU,Trondheim,Norway\",\"family\":\"Korpas\",\"given\":\"Magnus\",\"name\":\"Korpas, Magnus\"},{\"affiliation\":\"Recognis,Vantaa,Finland\",\"family\":\"Holttinen\",\"given\":\"Hannele\",\"name\":\"Holttinen, Hannele\"},{\"affiliation\":\"Juha Kiviluoma VTT,Espoo,Finland\",\"family\":\"Helisto\",\"given\":\"Niina\",\"name\":\"Helisto, Niina\"},{\"affiliation\":\"Paris MinesTech,Paris,France\",\"family\":\"Girard\",\"given\":\"Robin\",\"name\":\"Girard, Robin\"},{\"affiliation\":\"DTU,Roskilde,Denmark\",\"family\":\"Koivisto\",\"given\":\"Matti\",\"name\":\"Koivisto, Matti\"},{\"affiliation\":\"NREL Golden,CO,US\",\"family\":\"Frew\",\"given\":\"Bethany\",\"name\":\"Frew, Bethany\"},{\"affiliation\":\"Fraunhofer IEE,Kassel,Germany\",\"family\":\"Dobschinski\",\"given\":\"Jan\",\"name\":\"Dobschinski, Jan\"},{\"affiliation\":\"ESIG Kitty Hawk,NC,US\",\"family\":\"Smith\",\"given\":\"J. Charles\",\"name\":\"Smith, J. Charles\"},{\"affiliation\":\"SINTEF,Trondheim,Norway\",\"family\":\"Vrana\",\"given\":\"Til Kristian\",\"name\":\"Vrana, Til Kristian\"},{\"affiliation\":\"UCD,Dublin,Ireland\",\"family\":\"Flynn\",\"given\":\"Damian\",\"name\":\"Flynn, Damian\"},{\"affiliation\":\"Energinet,Fredericia,Denmark\",\"family\":\"Orths\",\"given\":\"Antje\",\"name\":\"Orths, Antje\"},{\"affiliation\":\"KTH,Stockholm,Sweden\",\"family\":\"Soder\",\"given\":\"Lennart\",\"name\":\"Soder, Lennart\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:45Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2202640\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:06:08Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1109/eem54602.2022.9921152\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:45Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2202640\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1109/eem58374.2023.10161990\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1109/eem58374.2023.10161990\"}]"
+    },
+    {
+      "key": "container",
+      "value": "2022 18th International Conference on the European Energy Market (EEM)"
     },
     {
       "key": "doi",
@@ -42,7 +46,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:04:45Z"
+      "value": "2026-12-17T12:06:08Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://doi.org/10.15223/policy-029"
     },
     {
       "key": "lifecycle_state",
@@ -50,19 +62,19 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/2202640\"}]"
+      "value": "[{\"host\":\"ieee\",\"label\":\"IEEE\",\"url\":\"https://ieeexplore.ieee.org/document/9921152/\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/2202640\"}]"
     },
     {
       "key": "published_date",
-      "value": "2022-10-20"
+      "value": "2022-09-13"
     },
     {
       "key": "publisher",
-      "value": "Piscataway, NJ: Institute of Electrical and Electronics Engineers (IEEE)"
+      "value": "IEEE"
     },
     {
       "key": "related_identifiers",
@@ -82,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "2202640"
+      "value": "10.1109/eem54602.2022.9921152"
     },
     {
       "key": "source_key",
-      "value": "2024-01-23T22:07:31Z~m2"
+      "value": "2024-01-24T06:07:18Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/2202640"
+      "value": "https://doi.org/10.1109/eem54602.2022.9921152"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/2202640\"]"
+      "value": "[\"https://doi.org/10.1109/eem54602.2022.9921152\",\"https://www.osti.gov/biblio/2202640\",\"https://ieeexplore.ieee.org/document/9921152/\"]"
     },
     {
       "key": "withdrawn",
@@ -138,5 +150,5 @@
     }
   ],
   "title": "Addressing Market Issues in Electrical Power Systems with Large Shares of Variable Renewable Energy",
-  "url": "https://www.osti.gov/biblio/2202640"
+  "url": "https://doi.org/10.1109/eem54602.2022.9921152"
 }

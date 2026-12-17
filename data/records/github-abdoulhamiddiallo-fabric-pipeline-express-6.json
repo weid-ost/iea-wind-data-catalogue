@@ -1,0 +1,150 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T11:53:13Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T11:53:13Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|abdoulhamiddiallo/fabric-pipeline-express-6"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T11:53:13Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/abdoulhamiddiallo/fabric-pipeline-express-6\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-10-13"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "abdoulhamiddiallo/fabric-pipeline-express-6"
+    },
+    {
+      "key": "source_key",
+      "value": ":6dbde38fbda219d414246c2542a5441bf61c177c:984d1f5c18fe7ea3~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/abdoulhamiddiallo/fabric-pipeline-express-6"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/abdoulhamiddiallo/fabric-pipeline-express-6\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-abdoulhamiddiallo-fabric-pipeline-express-6",
+  "notes": "Pipeline Microsoft Fabric Real-Time Intelligence : ingestion dans un Eventhouse, analyse KQL de six éoliennes, seuils pilotés par une bibliothèque de variables et alerte Microsoft Teams. Guide PDF de 7 pages inclus.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/abdoulhamiddiallo/fabric-pipeline-express-6"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "anomaly-detection"
+    },
+    {
+      "name": "data-engineering"
+    },
+    {
+      "name": "data-factory"
+    },
+    {
+      "name": "data-pipeline"
+    },
+    {
+      "name": "eventhouse"
+    },
+    {
+      "name": "iot"
+    },
+    {
+      "name": "kql"
+    },
+    {
+      "name": "kusto"
+    },
+    {
+      "name": "microsoft-fabric"
+    },
+    {
+      "name": "microsoft-teams"
+    },
+    {
+      "name": "real-time-intelligence"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "abdoulhamiddiallo/fabric-pipeline-express-6",
+  "url": "https://github.com/abdoulhamiddiallo/fabric-pipeline-express-6"
+}

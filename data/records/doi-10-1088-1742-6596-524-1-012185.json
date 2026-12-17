@@ -1,0 +1,135 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Moriarty\",\"given\":\"Patrick\",\"name\":\"Moriarty, Patrick\"},{\"family\":\"Rodrigo\",\"given\":\"Javier Sanz\",\"name\":\"Rodrigo, Javier Sanz\"},{\"family\":\"Gancarski\",\"given\":\"Pawel\",\"name\":\"Gancarski, Pawel\"},{\"family\":\"Chuchfield\",\"given\":\"Matthew\",\"name\":\"Chuchfield, Matthew\"},{\"family\":\"Naughton\",\"given\":\"Jonathan W\",\"name\":\"Naughton, Jonathan W\"},{\"family\":\"Hansen\",\"given\":\"Kurt S\",\"name\":\"Hansen, Kurt S\"},{\"family\":\"Machefaux\",\"given\":\"Ewan\",\"name\":\"Machefaux, Ewan\"},{\"family\":\"Maguire\",\"given\":\"Eoghan\",\"name\":\"Maguire, Eoghan\"},{\"family\":\"Castellani\",\"given\":\"Francesco\",\"name\":\"Castellani, Francesco\"},{\"family\":\"Terzi\",\"given\":\"Ludovico\",\"name\":\"Terzi, Ludovico\"},{\"family\":\"Breton\",\"given\":\"Simon-Philippe\",\"name\":\"Breton, Simon-Philippe\"},{\"family\":\"Ueda\",\"given\":\"Yuko\",\"name\":\"Ueda, Yuko\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 31 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-31\",\"system\":\"ieawind\",\"task\":\"task-31\",\"url\":\"https://iea-wind.org/task31/t31-publications/\"},{\"basis\":\"direct\",\"label\":\"Its title names Task 31\",\"provenance\":\"pattern\",\"task\":\"task-31\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/524/1/012185\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:06:03Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/524/1/012185\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1002/we.2543\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1002/we.2543\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1002/wene.214\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1002/wene.214\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics: Conference Series"
+    },
+    {
+      "key": "doi",
+      "value": "10.1088/1742-6596/524/1/012185"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1088/1742-6596/524/1/012185"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-31\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 31 publications page; its title names Task 31."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:06:03Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/524/1/012185\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2014-06-16"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1088/1742-6596/524/1/012185"
+    },
+    {
+      "key": "source_key",
+      "value": "2020-04-11T02:14:34Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1088/1742-6596/524/1/012185"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1088/1742-6596/524/1/012185\",\"https://iea-wind.org/task31/t31-publications/\",\"https://iopscience.iop.org/article/10.1088/1742-6596/524/1/012185\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-31"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-1088-1742-6596-524-1-012185",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "IEA-Task 31 WAKEBENCH: Towards a protocol for wind farm flow model evaluation. Part 2: Wind farm wake models",
+  "url": "https://doi.org/10.1088/1742-6596/524/1/012185"
+}

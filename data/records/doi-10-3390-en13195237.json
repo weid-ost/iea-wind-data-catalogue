@@ -1,0 +1,99 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 40 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-40\",\"system\":\"ieawind\",\"task\":\"task-40\",\"url\":\"https://iea-wind.org/task40/t40-publications/\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.3390/en13195237"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.3390/en13195237"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-40\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 40 publications page."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+    },
+    {
+      "key": "source_id",
+      "value": "10.3390/en13195237"
+    },
+    {
+      "key": "source_key",
+      "value": "e87c8335f599d400~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "ieawind"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.3390/en13195237"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.3390/en13195237\",\"https://iea-wind.org/task40/t40-publications/\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-40"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-3390-en13195237",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "10.3390/en13195237",
+  "url": "https://doi.org/10.3390/en13195237"
+}

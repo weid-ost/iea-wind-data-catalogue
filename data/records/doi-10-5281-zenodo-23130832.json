@@ -1,0 +1,154 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “ishaibu/scr-screen-v0.7.0.zip”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25114543\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Ibrahim, Shaibu\",\"orcid\":\"0009-0009-5942-9702\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:11:21Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/25114543\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.23130832"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:11:21Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.23130832"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Looked up at Zenodo by its DOI. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:11:21Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "mit-license"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/25114543\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-12"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"https://github.com/ishaibu/scr-screen/tree/v0.7.0\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "research-software"
+    },
+    {
+      "key": "source_id",
+      "value": "25114543"
+    },
+    {
+      "key": "source_key",
+      "value": "3@10.5281/zenodo.25114543~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/25114543"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/25114543\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "mit",
+  "name": "doi-10-5281-zenodo-23130832",
+  "notes": "[0.7.0] - 2026-12-12\n<p>Theme switch, citation footer and shared network drawing. No calculation changed: every result is the same as in v0.6.1.</p>\n<h3>Added</h3>\n<ul>\n<li><strong>Auto / Light / Dark switch</strong> at the top of the dashboard (also on phones). Auto follows the device setting; Light and Dark are remembered in that browser. Printing always uses the light theme.</li>\n<li><strong>Citation footer</strong> on the dashboard (at the foot of every view), the HTML report, the EMT triage report and SCR-Screen Lite: \"Screening only · SCR-Screen v0.7.0 · Developed by Shaibu Ibrahim, P.E. · Cite: doi:10.5281/zenodo.23130832 · MIT\", with the DOI as a link to the Zenodo record.</li>\n<li><strong>PyPI badge</strong> in the README.</li>\n<li><strong>Release workflow</strong> (<code>.github/workflows/release.yml</code>): publishing a GitHub release checks the tag against the package version, runs the tests, builds the package and uploads it to PyPI with Trusted Publishing (no stored token).</li>\n</ul>\n<h3>Changed</h3>\n<ul>\n<li><strong>Network map of the IEEE 39-bus system:</strong> when a network is the IEEE 39-bus system (bus names 1–39 and its 46 branches) and does not carry its own one-line drawing, the map uses the shared one-line drawing (<code>data/layout_ieee39.yaml</code>) instead of the network's coordinates or an automatic layout. The bundled examples already used it, so their maps do not change; a case loaded straight from pandapower (<code>pandapower.networks.case39()</code>) is now drawn the same way.</li>\n<li><strong>Phones: summary cards two per row</strong>, all visible, instead of a row to swipe (the cards off-screen were easy to miss).</li>\n<li>The HTML reports print in the light theme even when the device is in dark mode.</li>\n<li>Design notes: EMT model wording now says NERC's March 2023 guideline <em>recommends</em> equipment-specific EMT models (a reliability guideline is not a requirement).</li>\n</ul>\n<p>Try it: <a href=\"https://ishaibu.github.io/scr-screen/demo/\" rel=\"nofollow noopener\">interactive demo</a> · <a href=\"https://ishaibu.github.io/scr-screen/demo/report/\" rel=\"nofollow noopener\">same scan as a one-page report</a></p>\n<p>Screening only: results do not replace interconnection studies or the requirements of the applicable transmission provider.</p>\n<p><strong>Upgrade:</strong> <code>pip install --upgrade scr-screen</code></p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "zip",
+      "name": "ishaibu/scr-screen-v0.7.0.zip",
+      "url": "https://zenodo.org/records/25114543/files/ishaibu/scr-screen-v0.7.0.zip"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "grid-interconnection"
+    },
+    {
+      "name": "inverter-based-resources"
+    },
+    {
+      "name": "power-systems"
+    },
+    {
+      "name": "short-circuit-ratio"
+    },
+    {
+      "name": "system-strength"
+    }
+  ],
+  "title": "SCR-Screen: open-source short-circuit ratio screening for inverter-based resource interconnection",
+  "url": "https://zenodo.org/records/25114543",
+  "version": "v0.7.0"
+}

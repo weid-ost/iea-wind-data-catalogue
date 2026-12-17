@@ -10,15 +10,15 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Robertson, Amy N.\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Wendt, Fabian\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Jonkman, Jason M.\"},{\"affiliation\":\"Fraunhofer Inst. for Wind Energy and Energy System Technology, Bremerhaven (Germany)\",\"name\":\"Popko, Wojciech\"},{\"affiliation\":\"Univ. of Maine, Orono, ME (United States)\",\"name\":\"Dagher, Habib\"},{\"affiliation\":\"Maritime Research Inst., Wageningen (Netherlands)\",\"name\":\"Gueydon, Sebastien\"},{\"affiliation\":\"4Subsea, Nesbru (Norway)\",\"name\":\"Qvist, Jacob\"},{\"affiliation\":\"National Renewable Energy Centre (CENER), Navarra (Spain)\",\"name\":\"Vittori, Felipe\"},{\"affiliation\":\"National Renewable Energy Centre (CENER), Navarra (Spain)\",\"name\":\"Azcona, José\"},{\"affiliation\":\"Centre for Marine Technology and Ocean Engineering (CENTEC), Lisbon (Portugal)\",\"name\":\"Uzunoglu, Emre\"},{\"affiliation\":\"Centre for Marine Technology and Ocean Engineering (CENTEC), Lisbon (Portugal)\",\"name\":\"Soares, Carlos Guedes\"},{\"affiliation\":\"DNV GL, Bristol (United Kingdom)\",\"name\":\"Harries, Rob\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Yde, Anders\"},{\"affiliation\":\"Technical Univ. of Denmark, Lyngby (Denmark)\",\"name\":\"Galinos, Christos\"},{\"affiliation\":\"European Centre of the Netherlands, Petten (Netherlands)\",\"name\":\"Hermans, Koen\"},{\"affiliation\":\"Inst. for Energy Technology (IFE), Kjeller (Norway)\",\"name\":\"de Vaal, Jacobus Bernardus\"},{\"affiliation\":\"IFP Energies nouvelles, Rueil-Malmaison (France)\",\"name\":\"Bozonnet, Pauline\"},{\"affiliation\":\"PRINCIPIA, Nantes (France)\",\"name\":\"Bouy, Ludovic\"},{\"affiliation\":\"Politecnico di Milano (Italy)\",\"name\":\"Bayati, Ilmas\"},{\"affiliation\":\"Siemens PLM, Barcelona (Spain)\",\"name\":\"Bergua, Roger\"},{\"affiliation\":\"Tecnalia, San Sebastian (Spain)\",\"name\":\"Galvan, Josean\"},{\"affiliation\":\"Tecnalia, San Sebastian (Spain)\",\"name\":\"Mendikoa, Iñigo\"},{\"affiliation\":\"Univ. de Cantabria, Cantabria (Spain). IH Cantabria\",\"name\":\"Sanchez, Carlos Barrera\"},{\"affiliation\":\"Univ. of Ulsan, Ulsan (South Korea)\",\"name\":\"Shin, Hyunkyoung\"},{\"affiliation\":\"Univ. of Tokyo (Japan)\",\"name\":\"Oh, Sho\"},{\"affiliation\":\"Univ. Politecnica de Catalunya (Spain)\",\"name\":\"Molins, Climent\"},{\"affiliation\":\"WavEC Offshore Renewables, Lisbon (Portugal)\",\"name\":\"Debruyne, Yannick\"}]"
+      "value": "[{\"family\":\"Robertson\",\"given\":\"Amy N.\",\"name\":\"Robertson, Amy N.\"},{\"family\":\"Wendt\",\"given\":\"Fabian\",\"name\":\"Wendt, Fabian\"},{\"family\":\"Jonkman\",\"given\":\"Jason M.\",\"name\":\"Jonkman, Jason M.\"},{\"family\":\"Popko\",\"given\":\"Wojciech\",\"name\":\"Popko, Wojciech\"},{\"family\":\"Dagher\",\"given\":\"Habib\",\"name\":\"Dagher, Habib\"},{\"family\":\"Gueydon\",\"given\":\"Sebastien\",\"name\":\"Gueydon, Sebastien\"},{\"family\":\"Qvist\",\"given\":\"Jacob\",\"name\":\"Qvist, Jacob\"},{\"family\":\"Vittori\",\"given\":\"Felipe\",\"name\":\"Vittori, Felipe\"},{\"family\":\"Azcona\",\"given\":\"José\",\"name\":\"Azcona, José\"},{\"family\":\"Uzunoglu\",\"given\":\"Emre\",\"name\":\"Uzunoglu, Emre\"},{\"family\":\"Soares\",\"given\":\"Carlos Guedes\",\"name\":\"Soares, Carlos Guedes\"},{\"family\":\"Harries\",\"given\":\"Rob\",\"name\":\"Harries, Rob\"},{\"family\":\"Yde\",\"given\":\"Anders\",\"name\":\"Yde, Anders\"},{\"family\":\"Galinos\",\"given\":\"Christos\",\"name\":\"Galinos, Christos\"},{\"family\":\"Hermans\",\"given\":\"Koen\",\"name\":\"Hermans, Koen\"},{\"family\":\"de Vaal\",\"given\":\"Jacobus Bernardus\",\"name\":\"de Vaal, Jacobus Bernardus\"},{\"family\":\"Bozonnet\",\"given\":\"Pauline\",\"name\":\"Bozonnet, Pauline\"},{\"family\":\"Bouy\",\"given\":\"Ludovic\",\"name\":\"Bouy, Ludovic\"},{\"family\":\"Bayati\",\"given\":\"Ilmas\",\"name\":\"Bayati, Ilmas\"},{\"family\":\"Bergua\",\"given\":\"Roger\",\"name\":\"Bergua, Roger\"},{\"family\":\"Galvan\",\"given\":\"Josean\",\"name\":\"Galvan, Josean\"},{\"family\":\"Mendikoa\",\"given\":\"Iñigo\",\"name\":\"Mendikoa, Iñigo\"},{\"family\":\"Sanchez\",\"given\":\"Carlos Barrera\",\"name\":\"Sanchez, Carlos Barrera\"},{\"family\":\"Shin\",\"given\":\"Hyunkyoung\",\"name\":\"Shin, Hyunkyoung\"},{\"family\":\"Oh\",\"given\":\"Sho\",\"name\":\"Oh, Sho\"},{\"family\":\"Molins\",\"given\":\"Climent\",\"name\":\"Molins, Climent\"},{\"family\":\"Debruyne\",\"given\":\"Yannick\",\"name\":\"Debruyne, Yannick\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:59Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1416253\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/1618/5/052052\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1618/5/052052\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:08Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1016/j.egypro.2017.10.333\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:59Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1416253\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1115/omae2014-24040\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1115/omae2014-24040\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1049/rpg2.12649\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1049/rpg2.12649\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/1618/5/052052\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1618/5/052052\"}]"
     },
     {
       "key": "container",
-      "value": "Energy Procedia (Online)"
+      "value": "Energy Procedia"
     },
     {
       "key": "doi",
@@ -46,7 +46,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:04:59Z"
+      "value": "2026-12-17T12:05:08Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -54,19 +62,19 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1416253\"}]"
+      "value": "[{\"host\":\"elsevier\",\"label\":\"Elsevier\",\"url\":\"https://linkinghub.elsevier.com/retrieve/pii/S1876610217352931\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1416253\"}]"
     },
     {
       "key": "published_date",
-      "value": "2017-10-01"
+      "value": "2017-10"
     },
     {
       "key": "publisher",
-      "value": "Elsevier"
+      "value": "Elsevier BV"
     },
     {
       "key": "related_identifiers",
@@ -86,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "1416253"
+      "value": "10.1016/j.egypro.2017.10.333"
     },
     {
       "key": "source_key",
-      "value": "2026-08-21T11:02:16Z~m2"
+      "value": "2025-10-29T19:17:37Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1416253"
+      "value": "https://doi.org/10.1016/j.egypro.2017.10.333"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1416253\",\"https://www.osti.gov/pages/biblio/1416253\"]"
+      "value": "[\"https://doi.org/10.1016/j.egypro.2017.10.333\",\"https://www.osti.gov/biblio/1416253\",\"https://www.osti.gov/pages/biblio/1416253\",\"https://linkinghub.elsevier.com/retrieve/pii/S1876610217352931\"]"
     },
     {
       "key": "withdrawn",
@@ -114,7 +122,7 @@
     }
   ],
   "groups": [],
-  "license_id": "notspecified",
+  "license_id": "cc-nc-nd",
   "name": "doi-10-1016-j-egypro-2017-10-333",
   "notes": "This paper summarizes the findings from Phase II of the Offshore Code Comparison, Collaboration, Continued, with Correlation project. The project is run under the International Energy Agency Wind Research Task 30, and is focused on validating the tools used for modeling offshore wind systems through the comparison of simulated responses of select system designs to physical test data. Validation activities such as these lead to improvement of offshore wind modeling tools, which will enable the development of more innovative and cost-effective offshore wind designs. For Phase II of the project, numerical models of the DeepCwind floating semisubmersible wind system were validated using measurement data from a 1/50th-scale validation campaign performed at the Maritime Research Institute Netherlands offshore wave basin. Validation of the models was performed by comparing the calculated ultimate and fatigue loads for eight different wave-only and combined wind/wave test cases against the measured data, after calibration was performed using free-decay, wind-only, and wave-only tests. The results show a decent estimation of both the ultimate and fatigue loads for the simulated results, but with a fairly consistent underestimation in the tower and upwind mooring line loads that can be attributed to an underestimation of wave-excitation forces outside the linear wave-excitation region, and the presence of broadband frequency excitation in the experimental measurements from wind. Participant results showed varied agreement with the experimental measurements based on the modeling approach used. Modeling attributes that enabled better agreement included: the use of a dynamic mooring model; wave stretching, or some other hydrodynamic modeling approach that excites frequencies outside the linear wave region; nonlinear wave kinematics models; and unsteady aerodynamics models. Also, it was observed that a Morison-only hydrodynamic modeling approach could create excessive pitch excitation and resulting tower loads in some frequency bands.",
   "owner_org": "nrel",
@@ -153,5 +161,5 @@
     }
   ],
   "title": "OC5 Project Phase II: Validation of Global Loads of the DeepCwind Floating Semisubmersible Wind Turbine",
-  "url": "https://www.osti.gov/biblio/1416253"
+  "url": "https://doi.org/10.1016/j.egypro.2017.10.333"
 }

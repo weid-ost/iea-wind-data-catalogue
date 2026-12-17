@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Schmidt\",\"given\":\"Helena\",\"name\":\"Schmidt, Helena\"},{\"family\":\"Leschinger\",\"given\":\"Valentin\",\"name\":\"Leschinger, Valentin\"},{\"family\":\"Müller\",\"given\":\"Florian J.Y.\",\"name\":\"Müller, Florian J.Y.\"},{\"family\":\"de Vries\",\"given\":\"Gerdien\",\"name\":\"de Vries, Gerdien\"},{\"family\":\"Renes\",\"given\":\"Reint Jan\",\"name\":\"Renes, Reint Jan\"},{\"family\":\"Schmehl\",\"given\":\"Roland\",\"name\":\"Schmehl, Roland\"},{\"family\":\"Hübner\",\"given\":\"Gundula\",\"name\":\"Hübner, Gundula\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:22Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1016/j.erss.2024.103447\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.enpol.2021.112437\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2021.112437\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.enpol.2022.113360\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113360\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.enpol.2022.113361\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113361\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.erss.2020.101532\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.erss.2020.101532\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.erss.2021.102471\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.erss.2021.102471\"},{\"basis\":\"cites\",\"label\":\"Cites 10.3390/en15041384\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.3390/en15041384\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Energy Research & Social Science"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T12:05:22Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"elsevier\",\"label\":\"Elsevier\",\"url\":\"https://linkinghub.elsevier.com/retrieve/pii/S2214629624000380\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-04"
+    },
+    {
+      "key": "publisher",
+      "value": "Elsevier BV"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "ed00081fd3bc2c6d~m5"
+      "value": "2025-11-01T14:37:37Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1016/j.erss.2024.103447\",\"https://iea-wind.org/task48/t48-publications/\"]"
+      "value": "[\"https://doi.org/10.1016/j.erss.2024.103447\",\"https://iea-wind.org/task48/t48-publications/\",\"https://linkinghub.elsevier.com/retrieve/pii/S2214629624000380\"]"
     },
     {
       "key": "withdrawn",
@@ -86,7 +122,7 @@
       "name": "task-48"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-1016-j-erss-2024-103447",
   "notes": "",
   "owner_org": "unattributed",
@@ -94,6 +130,6 @@
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.1016/j.erss.2024.103447",
+  "title": "How do residents perceive energy-producing kites? Comparing the community acceptance of an airborne wind energy system and a wind farm in Germany",
   "url": "https://doi.org/10.1016/j.erss.2024.103447"
 }

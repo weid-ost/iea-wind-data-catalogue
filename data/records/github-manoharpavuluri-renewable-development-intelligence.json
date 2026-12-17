@@ -1,0 +1,171 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub states no licence for this repository, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T11:53:42Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T11:53:42Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|manoharpavuluri/renewable-development-intelligence"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T11:53:42Z"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/manoharpavuluri/renewable-development-intelligence\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-08-17"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "manoharpavuluri/renewable-development-intelligence"
+    },
+    {
+      "key": "source_key",
+      "value": ":7682e380cf615fb2a9c35a4ffcbaee7af98ae7c0:81ae433f4d7660c2~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/manoharpavuluri/renewable-development-intelligence"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/manoharpavuluri/renewable-development-intelligence\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-manoharpavuluri-renewable-development-intelligence",
+  "notes": "Governed agentic screening system for early-stage renewable-development investment diligence",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/manoharpavuluri/renewable-development-intelligence"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "agentic-ai"
+    },
+    {
+      "name": "azure-ai-foundry"
+    },
+    {
+      "name": "azure-openai"
+    },
+    {
+      "name": "energy-infrastructure"
+    },
+    {
+      "name": "evaluation"
+    },
+    {
+      "name": "evidence-grounded-ai"
+    },
+    {
+      "name": "geospatial"
+    },
+    {
+      "name": "geospatial-analysis"
+    },
+    {
+      "name": "gis"
+    },
+    {
+      "name": "human-in-the-loop"
+    },
+    {
+      "name": "langchain"
+    },
+    {
+      "name": "langgraph"
+    },
+    {
+      "name": "llm-agents"
+    },
+    {
+      "name": "mlflow"
+    },
+    {
+      "name": "project-screening"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "responsible-ai"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "manoharpavuluri/renewable-development-intelligence",
+  "url": "https://github.com/manoharpavuluri/renewable-development-intelligence"
+}

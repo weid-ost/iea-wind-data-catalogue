@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Trevisi\",\"given\":\"Filippo\",\"name\":\"Trevisi, Filippo\"},{\"family\":\"Croce\",\"given\":\"Alessandro\",\"name\":\"Croce, Alessandro\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:53Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2767/7/072014\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5194/wes-8-1639-2023\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-8-1639-2023\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics: Conference Series"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T12:05:53Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/2767/7/072014\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-06-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "ed00081fd3bc2c6d~m5"
+      "value": "2024-06-10T15:32:52Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1088/1742-6596/2767/7/072014\",\"https://iea-wind.org/task48/t48-publications/\"]"
+      "value": "[\"https://doi.org/10.1088/1742-6596/2767/7/072014\",\"https://iea-wind.org/task48/t48-publications/\",\"https://iopscience.iop.org/article/10.1088/1742-6596/2767/7/072014\"]"
     },
     {
       "key": "withdrawn",
@@ -86,14 +122,14 @@
       "name": "task-48"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-1088-1742-6596-2767-7-072014",
-  "notes": "",
+  "notes": "Abstract <p>Windplanes (i.e. Fly-Gen airborne wind energy systems) harvest wind power via the turbines placed on the tethered wing, which flies crosswind trajectories. In this paper, the optimal design of windplanes is investigated with simplified models, enabling an intuitive understanding of their physical characteristics. The windplane is then idealized as a point mass flying circular fully crosswind trajectories. If the gravity is neglected, the dynamic problem is axial symmetric and the solution is steady. The generated power can be expressed in non-dimensional form by normalizing it with the wind power passing by a disk with radius the wingspan. Since the reference area is taken to be a function of just the wingspan, looking for the design which maximizes this power coefficient addresses the question ”Given a wingspan, which design maximizes power?”. This is different from the literature, where the design problem is formulated per wing area and not per wingspan. The optimal designs have a finite aspect ratio and operate at the maximum lift-to-drag ratio of the airfoil. Airfoils maximizing the lift-to-drag ratio are then optimal for windplanes. If gravity is included in the model, gravitational potential energy is being exchanged over one revolution. Since this exchange comes with an associated efficiency, the plane mass and the related trajectory radius are designed to reduce the potential energy fluctuating over the loop. However, for decreasing turning radii, the available wind power decreases because the windplane sweeps a lower area. For these two conflicting reasons, the optimal mass is finite.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.1088/1742-6596/2767/7/072014",
+  "title": "Given a wingspan, which windplane design maximizes power?",
   "url": "https://doi.org/10.1088/1742-6596/2767/7/072014"
 }

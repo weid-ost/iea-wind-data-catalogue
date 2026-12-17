@@ -1,0 +1,135 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"le Maitre\",\"given\":\"Julia\",\"name\":\"le Maitre, Julia\",\"orcid\":\"0000-0002-0637-8755\"},{\"family\":\"Ryan\",\"given\":\"Geraldine\",\"name\":\"Ryan, Geraldine\",\"orcid\":\"0000-0003-1014-9514\"},{\"family\":\"Power\",\"given\":\"Bernadette\",\"name\":\"Power, Bernadette\",\"orcid\":\"0000-0003-0565-6108\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 62 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-62\",\"system\":\"ieawind\",\"task\":\"task-62\",\"url\":\"https://iea-wind.org/task-62/task-62-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:25Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1016/j.rser.2023.113839\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.enpol.2022.113360\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113360\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.enpol.2022.113361\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113361\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.enpol.2022.113362\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113362\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.erss.2020.101532\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.erss.2020.101532\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.erss.2020.101676\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.erss.2020.101676\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Renewable and Sustainable Energy Reviews"
+    },
+    {
+      "key": "doi",
+      "value": "10.1016/j.rser.2023.113839"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1016/j.rser.2023.113839"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-62\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 62 publications page."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:05:25Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"elsevier\",\"label\":\"Elsevier\",\"url\":\"https://linkinghub.elsevier.com/retrieve/pii/S1364032123006962\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2024-01"
+    },
+    {
+      "key": "publisher",
+      "value": "Elsevier BV"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1016/j.rser.2023.113839"
+    },
+    {
+      "key": "source_key",
+      "value": "2025-11-05T20:06:55Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1016/j.rser.2023.113839"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1016/j.rser.2023.113839\",\"https://iea-wind.org/task-62/task-62-publications/\",\"https://linkinghub.elsevier.com/retrieve/pii/S1364032123006962\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-62"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-1016-j-rser-2023-113839",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Do concerns about wind farms blow over with time? Residents’ acceptance over phases of project development and proximity",
+  "url": "https://doi.org/10.1016/j.rser.2023.113839"
+}

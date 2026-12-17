@@ -2,15 +2,23 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"family\":\"Eijkelhof\",\"given\":\"Dylan\",\"name\":\"Eijkelhof, Dylan\"},{\"family\":\"Rapp\",\"given\":\"Sebastian\",\"name\":\"Rapp, Sebastian\"},{\"family\":\"Fasel\",\"given\":\"Urban\",\"name\":\"Fasel, Urban\"},{\"family\":\"Gaunaa\",\"given\":\"Mac\",\"name\":\"Gaunaa, Mac\"},{\"family\":\"Schmehl\",\"given\":\"Roland\",\"name\":\"Schmehl, Roland\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-8-1153-2023\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-8-1153-2023\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:43Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/1618/3/032020\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.5194/wes-8-1153-2023\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5194/wes-8-1153-2023\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Journal of Physics: Conference Series"
     },
     {
       "key": "doi",
@@ -42,7 +50,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T12:05:43Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/3.0/"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +66,27 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/1618/3/032020\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-09-01"
+    },
+    {
+      "key": "publisher",
+      "value": "IOP Publishing"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -58,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "ed00081fd3bc2c6d~m5"
+      "value": "2022-01-04T12:35:34Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1088/1742-6596/1618/3/032020\",\"https://iea-wind.org/task48/t48-publications/\"]"
+      "value": "[\"https://doi.org/10.1088/1742-6596/1618/3/032020\",\"https://iea-wind.org/task48/t48-publications/\",\"https://iopscience.iop.org/article/10.1088/1742-6596/1618/3/032020\"]"
     },
     {
       "key": "withdrawn",
@@ -86,14 +122,14 @@
       "name": "task-48"
     }
   ],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-1088-1742-6596-1618-3-032020",
-  "notes": "",
+  "notes": "Abstract <p>In this paper, we present the design and computational model of a representative multi-megawatt airborne wind energy (AWE) system, together with a simulation framework that accounts for the flight dynamics of the fixed-wing aircraft and the sagging of the tether, combining this with flight control and optimisation strategies to derive the power curve of the system. The computational model is based on a point mass approximation of the aircraft, a discretisation of the tether by five elastic segments and a rotational degree of freedom of the winch. The aircraft has a wing surface area of 150 m<sup>2</sup> and is operated in pumping cycles, alternating between crosswind flight manoeuvres during reel out of the tether, and rapid decent towards the ground station during reel in. To maximise the net cycle power, we keep the design parameters of the aircraft constant, while tuning the operational and controller parameters for different wind speeds and given contraints. We find that the presented design can generate a net cycle power of up to 3.8 megawatts.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.1088/1742-6596/1618/3/032020",
+  "title": "Reference Design and Simulation Framework of a Multi-Megawatt Airborne Wind Energy System",
   "url": "https://doi.org/10.1088/1742-6596/1618/3/032020"
 }

@@ -2,7 +2,7 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “CHORD-IEA_Results_Publishing-Tasks_20261027.pdf”."
     },
     {
       "key": "access_status",
@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-11-02T12:26:15Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23691368\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:10:20Z\",\"label\":\"In the Task 66 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawind-digitalisation\",\"system\":\"zenodo\",\"task\":\"task-66\",\"url\":\"https://zenodo.org/communities/ieawind-digitalisation\"},{\"basis\":\"direct\",\"first_seen\":\"2026-11-02T12:26:15Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23691368\"}]"
     },
     {
       "key": "doi",
@@ -37,16 +37,20 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-66\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its DataCite record mentions “IEA Wind Task”."
+      "value": "In the Task 66 Zenodo community; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
-      "value": "2026-11-23T14:40:57Z"
+      "value": "2026-12-17T12:10:20Z"
     },
     {
       "key": "license_mapped",
@@ -62,7 +66,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -94,7 +98,7 @@
     },
     {
       "key": "source_key",
-      "value": "2026-11-18T20:21:23Z~m2"
+      "value": "2026-11-18T20:21:23Z~m3"
     },
     {
       "key": "source_system",
@@ -102,7 +106,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
@@ -110,20 +114,30 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23691368\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23691368\",\"https://zenodo.org/records/23691369\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-66"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-23691368",
   "notes": "These \"FAIR publishing recommendations for IEA Wind TCP Tasks\" were devloped as part of the CHORD-IEA funded by the swissuniversities Open Science Programme II and in collaboration with IEA Wind Task 43 on Digitalisation. We recommend the following:\n\n\n\nWe recommend to publish data, reports and other Task outputs on Zenodo, unless they are already published somewhere else with a DOI (Digital Object Identifier), such as journal publications or in university repositories. Example: IEA Wind Task 43 report -A guide to improving digital organisationalculture in wind energy\n\nWhen publishing a record, we recommend to exhaust all the available upload fields, populating every provided field whether required or not. Clearly state the procedure to access the data and any terms of use in the description field (use a CC license where possible). Add relevant keywords that describe your work (e.g.based on WEAVE), and “IEA Wind TCP”, “IEA Wind Task xx” and “Wind power” (EuroSciVoc/ GEMET). Example: OC6 Phase III: Validation of Wind Turbine Aerodynamic Loading During Surge/Pitch Motion\n\nTo improve discoverability and community reach, we recommend using ZenodoCommunities: submit each Zenodorecord to the “IEA Wind TCP Community”, as well as your own task-specific ZenodoCommunity, which you can create yourself (“IEA Wind Task xx SHORT NAME”). Example: IEA Wind Task 43 ZenodoCommunity\n\nIf the record is required to be published on a platform that doesn’t support DOIs or Google Dataset Search, then you can create a new Zenodorecord that contains a metadata file, in which it is clearly stated how to access the data, including any terms of use or licensing conditions. Example: Croissant metadata for the Danish Energy Agency monthly electricity supply statistics (2000 to present)\n\nFor code, we recommend to use a Git platform for code versioning, sharing and publishing. In GitHub, you can create an “organisation” for your Task in order toorganisedifferent repositories, and you can consolidate your repositories the “IEA Wind TCP” GitHub organisation. Once the project has finished, you should archive the repository on Zenodo using the in-built GitHub integration attached to your Zenodo account. Example: The WRA Data Model archive",
   "owner_org": "ost",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "CHORD-IEA_Results_Publishing-Tasks_20261027.pdf",
+      "url": "https://zenodo.org/records/23691369/files/CHORD-IEA_Results_Publishing-Tasks_20261027.pdf"
+    }
+  ],
   "state": "active",
   "tags": [
     {

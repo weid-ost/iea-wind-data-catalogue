@@ -1,0 +1,141 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “Hurdles_Report.pdf”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.19769654\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"name\":\"Venkatachalapathy, Aravind\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:08:46Z\",\"label\":\"In the Task 52 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask52\",\"system\":\"zenodo\",\"task\":\"task-52\",\"url\":\"https://zenodo.org/communities/ieawindtask52\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.19769653"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:08:46Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.19769653"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-52\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 52 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:08:46Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/19769654\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-04-25"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "19769654"
+    },
+    {
+      "key": "source_key",
+      "value": "3@10.5281/zenodo.19769654~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/19769654"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/19769654\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-52"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-19769653",
+  "notes": "",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "Hurdles_Report.pdf",
+      "url": "https://zenodo.org/records/19769654/files/Hurdles_Report.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Implementation of A Kalman–LSTM Ensemble for Lidar Assisted Summer Games",
+  "url": "https://zenodo.org/records/19769654"
+}

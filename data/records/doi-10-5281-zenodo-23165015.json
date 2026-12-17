@@ -1,0 +1,141 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “IDEA-IRL_cost_and_logistics_inputs.xlsx”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.23165016\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"University College Cork\",\"name\":\"Coughlan, Katherine\",\"orcid\":\"0009-0008-1511-8470\"},{\"affiliation\":\"University College Cork\",\"name\":\"Devoy McAuliffe, Fiona\",\"orcid\":\"0000-0001-6602-9883\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:10:34Z\",\"label\":\"In the Task 49 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:idea-irl\",\"system\":\"zenodo\",\"task\":\"task-49\",\"url\":\"https://zenodo.org/communities/idea-irl\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.23165015"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:10:34Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.23165015"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-49\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 49 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:10:34Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/records/23165016\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-10-05"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "resource_kind",
+      "value": "dataset"
+    },
+    {
+      "key": "resource_type",
+      "value": "dataset"
+    },
+    {
+      "key": "source_id",
+      "value": "23165016"
+    },
+    {
+      "key": "source_key",
+      "value": "4@10.5281/zenodo.23165016~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "zenodo"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/records/23165016"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/records/23165016\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-49"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-23165015",
+  "notes": "<p>Inputs used in the techno-economic analysis of several floating wind farms for the IDEA-IRL project. The excel sheet includes CapEx coefficients, installation, and operation and maintenance (O&amp;M) assumptions.  The corresponding report (IDEA-IRL WP2 D2B) will be linked when published.</p>\n<p>More information about the project can be found at: <a title=\"IDEA-IRL\" href=\"https://www.marei.ie/project/idea-irl-integrated-design-floating-wind/\" rel=\"nofollow noopener\">https://www.marei.ie/project/idea-irl-integrated-design-floating-wind/</a>, including all of the published deliverables from the project so far.</p>",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "xlsx",
+      "name": "IDEA-IRL_cost_and_logistics_inputs.xlsx",
+      "url": "https://zenodo.org/records/23165016/files/IDEA-IRL_cost_and_logistics_inputs.xlsx"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "IDEA-IRL: Cost and logistics inputs for WP2 D2B (Definition of the IDEA-IRL Reference Floating Wind Farm Designs)",
+  "url": "https://zenodo.org/records/23165016"
+}

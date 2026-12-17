@@ -1,0 +1,182 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub finds a licence file it cannot identify, so the catalogue cannot tell whether it is open, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T11:53:36Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T11:53:36Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|kritibhattacharya29-cpu/wind-farm-scada-reliability-analytics"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T11:53:36Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "NOASSERTION"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/kritibhattacharya29-cpu/wind-farm-scada-reliability-analytics\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-08-24"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "kritibhattacharya29-cpu/wind-farm-scada-reliability-analytics"
+    },
+    {
+      "key": "source_key",
+      "value": ":cbfffcf86298cf96ac2576f45da5f9155e3f1244:035658359fdd75d9~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/kritibhattacharya29-cpu/wind-farm-scada-reliability-analytics"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/kritibhattacharya29-cpu/wind-farm-scada-reliability-analytics\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-kritibhattacharya29-cpu-wind-farm-scada-reliability-analytics",
+  "notes": "Analytics warehouse for nine years of real-world wind-turbine SCADA telemetry and operational events — DuckDB, dbt, Dagster",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/kritibhattacharya29-cpu/wind-farm-scada-reliability-analytics"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "analytics-engineering"
+    },
+    {
+      "name": "condition-monitoring"
+    },
+    {
+      "name": "dagster"
+    },
+    {
+      "name": "data-engineering"
+    },
+    {
+      "name": "data-pipeline"
+    },
+    {
+      "name": "data-quality"
+    },
+    {
+      "name": "data-warehouse"
+    },
+    {
+      "name": "dbt"
+    },
+    {
+      "name": "dimensional-modeling"
+    },
+    {
+      "name": "duckdb"
+    },
+    {
+      "name": "elt"
+    },
+    {
+      "name": "paraquet"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "reliability-engineering"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "scada"
+    },
+    {
+      "name": "sql"
+    },
+    {
+      "name": "streamlit"
+    },
+    {
+      "name": "time-series"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "kritibhattacharya29-cpu/wind-farm-scada-reliability-analytics",
+  "url": "https://github.com/kritibhattacharya29-cpu/wind-farm-scada-reliability-analytics"
+}

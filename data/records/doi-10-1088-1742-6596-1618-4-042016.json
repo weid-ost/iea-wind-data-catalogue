@@ -10,15 +10,15 @@
     },
     {
       "key": "authors",
-      "value": "[{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"Envision Energy, Boulder, CO (United States). Global Blade Innovation Center\",\"name\":\"Dixon, Kristian\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Gaertner, Evan\",\"orcid\":\"0000-0001-6033-2654\"},{\"affiliation\":\"Envision Energy, Boulder, CO (United States). Global Blade Innovation Center\",\"name\":\"Rotondo, Megan\"},{\"affiliation\":\"National Renewable Energy Lab. (NREL), Golden, CO (United States)\",\"name\":\"Barter, Garrett\",\"orcid\":\"0000-0001-7757-8853\"}]"
+      "value": "[{\"family\":\"Bortolotti\",\"given\":\"Pietro\",\"name\":\"Bortolotti, Pietro\"},{\"family\":\"Dixon\",\"given\":\"Kristian\",\"name\":\"Dixon, Kristian\"},{\"family\":\"Gaertner\",\"given\":\"Evan\",\"name\":\"Gaertner, Evan\"},{\"family\":\"Rotondo\",\"given\":\"Megan\",\"name\":\"Rotondo, Megan\"},{\"family\":\"Barter\",\"given\":\"Garrett\",\"name\":\"Barter, Garrett\"}]"
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:51Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1665792\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:44Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/1618/4/042016\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:51Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1665792\"}]"
     },
     {
       "key": "container",
-      "value": "Journal of Physics. Conference Series"
+      "value": "Journal of Physics: Conference Series"
     },
     {
       "key": "doi",
@@ -46,7 +46,15 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-16T14:04:51Z"
+      "value": "2026-12-17T12:05:44Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by/3.0/"
     },
     {
       "key": "lifecycle_state",
@@ -54,15 +62,15 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"osti\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",
-      "value": "[{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1665792\"}]"
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/1618/4/042016\"},{\"host\":\"osti\",\"label\":\"OSTI\",\"url\":\"https://www.osti.gov/biblio/1665792\"}]"
     },
     {
       "key": "published_date",
-      "value": "2020-09-22"
+      "value": "2020-09-01"
     },
     {
       "key": "publisher",
@@ -86,27 +94,27 @@
     },
     {
       "key": "source_id",
-      "value": "1665792"
+      "value": "10.1088/1742-6596/1618/4/042016"
     },
     {
       "key": "source_key",
-      "value": "2026-08-21T12:48:27Z~m2"
+      "value": "2022-02-08T02:14:57Z~m3"
     },
     {
       "key": "source_system",
-      "value": "osti"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"osti\"]"
+      "value": "[\"crossref\",\"osti\"]"
     },
     {
       "key": "source_url",
-      "value": "https://www.osti.gov/biblio/1665792"
+      "value": "https://doi.org/10.1088/1742-6596/1618/4/042016"
     },
     {
       "key": "source_urls",
-      "value": "[\"https://www.osti.gov/biblio/1665792\",\"https://www.osti.gov/pages/biblio/1665792\"]"
+      "value": "[\"https://doi.org/10.1088/1742-6596/1618/4/042016\",\"https://www.osti.gov/biblio/1665792\",\"https://www.osti.gov/pages/biblio/1665792\",\"https://iopscience.iop.org/article/10.1088/1742-6596/1618/4/042016\"]"
     },
     {
       "key": "withdrawn",
@@ -114,9 +122,9 @@
     }
   ],
   "groups": [],
-  "license_id": "notspecified",
+  "license_id": "cc-by",
   "name": "doi-10-1088-1742-6596-1618-4-042016",
-  "notes": "This study proposes a novel approach to explore the solution space of a wind turbine rotor design process. The goal is to offer to blade designers the possibility to select an optimal rotor for given market conditions, assessing trade-offs and alternatives in a matter of minutes. The design process consists of sequential aerodynamic-structural optimizations, where the two loops are linked via a blade-loading parameter that can be varied by the user. A design study is performed starting from the IEA Wind Task 37 land-based reference wind turbine. The solution space is characterized for rotor diameters in the range of 130–160 m, rated generator power values in the range of 3.0–6.0 MW, and tip-speed ratios in the range of 7.5–12.5. Results are discussed highlighting optimal design decisions and trade-offs.",
+  "notes": "Abstract <p>This study proposes a novel approach to explore the solution space of a wind turbine rotor design process. The goal is to offer to blade designers the possibility to select an optimal rotor for given market conditions, assessing trade-offs and alternatives in a matter of minutes. The design process consists of sequential aerodynamic-structural optimizations, where the two loops are linked via a blade-loading parameter that can be varied by the user. A design study is performed starting from the IEA Wind Task 37 land-based reference wind turbine. The solution space is characterized for rotor diameters in the range of 130–160 m, rated generator power values in the range of 3.0–6.0 MW, and tip-speed ratios in the range of 7.5–12.5. Results are discussed highlighting optimal design decisions and trade-offs.</p>",
   "owner_org": "nrel",
   "private": false,
   "resources": [
@@ -141,5 +149,5 @@
     }
   ],
   "title": "An efficient approach to explore the solution space of a wind turbine rotor design process",
-  "url": "https://www.osti.gov/biblio/1665792"
+  "url": "https://doi.org/10.1088/1742-6596/1618/4/042016"
 }

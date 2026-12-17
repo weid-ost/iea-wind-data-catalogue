@@ -1,0 +1,143 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "GitHub finds a licence file it cannot identify, so the catalogue cannot tell whether it is open, and the catalogue takes a repository's access from its licence, not from its being public."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T11:53:16Z\",\"label\":\"Tagged wind-energy on GitHub\",\"provenance\":\"api\",\"route\":\"topic:wind-energy\",\"system\":\"github\",\"url\":\"https://github.com/topics/wind-energy\"}]"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T11:53:16Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "github|Lisae04/uk-wind-revenue-forecast"
+    },
+    {
+      "key": "identity_kind",
+      "value": "source"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "none"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "Tagged wind-energy on GitHub. No IEA Wind attribution, and no citation link to anything in the catalogue."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T11:53:16Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "NOASSERTION"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/Lisae04/uk-wind-revenue-forecast\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-10-09"
+    },
+    {
+      "key": "publisher",
+      "value": "GitHub"
+    },
+    {
+      "key": "resource_kind",
+      "value": "software"
+    },
+    {
+      "key": "resource_type",
+      "value": "other-software"
+    },
+    {
+      "key": "source_id",
+      "value": "Lisae04/uk-wind-revenue-forecast"
+    },
+    {
+      "key": "source_key",
+      "value": ":3bae00dfd65c4ad9fb20bb06a3b1f0c5ba3c7050:6006d96ad7965957~m5"
+    },
+    {
+      "key": "source_system",
+      "value": "github"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"github\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://github.com/Lisae04/uk-wind-revenue-forecast"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://github.com/Lisae04/uk-wind-revenue-forecast\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [],
+  "license_id": "notspecified",
+  "name": "github-lisae04-uk-wind-revenue-forecast",
+  "notes": "Day-ahead generation, price and revenue forecasting for a 156 MW UK onshore wind portfolio: physical power curve + LightGBM correction, LEAR/LightGBM price models, SHAP, Diebold-Mariano.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "git",
+      "name": "Source repository",
+      "url": "https://github.com/Lisae04/uk-wind-revenue-forecast"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "electricity-price-forecasting"
+    },
+    {
+      "name": "energy-forecasting"
+    },
+    {
+      "name": "lightgbm"
+    },
+    {
+      "name": "python"
+    },
+    {
+      "name": "renewable-energy"
+    },
+    {
+      "name": "shap"
+    },
+    {
+      "name": "wind-energy"
+    }
+  ],
+  "title": "Lisae04/uk-wind-revenue-forecast",
+  "url": "https://github.com/Lisae04/uk-wind-revenue-forecast"
+}

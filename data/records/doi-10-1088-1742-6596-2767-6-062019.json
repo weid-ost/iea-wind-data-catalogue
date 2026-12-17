@@ -2,11 +2,11 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "No repository or DOI registry states the access conditions, and the licence shown, Creative Commons Attribution, was read by way of iea-wind.org, not from the DOI registry."
+      "value": "Derived by the catalogue from the licence: Crossref, the DOI registry, gives the licence of the published version, from the day of publication, as Creative Commons Attribution, which is an open licence, so anyone may read the work."
     },
     {
       "key": "access_status",
-      "value": "unknown"
+      "value": "open"
     },
     {
       "key": "authors",
@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-49\",\"system\":\"ieawind\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 49 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-49\",\"system\":\"ieawind\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/task49/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:52Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/2767/6/062019\"}]"
     },
     {
       "key": "container",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:48:01Z"
+      "value": "2026-12-17T12:05:52Z"
     },
     {
       "key": "license_mapped",
@@ -66,7 +66,11 @@
     },
     {
       "key": "provenance",
-      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"iop\",\"label\":\"IOP Publishing\",\"url\":\"https://iopscience.iop.org/article/10.1088/1742-6596/2767/6/062019\"}]"
     },
     {
       "key": "published_date",
@@ -82,7 +86,7 @@
     },
     {
       "key": "resource_type",
-      "value": "publication"
+      "value": "journal-article"
     },
     {
       "key": "source_id",
@@ -90,15 +94,15 @@
     },
     {
       "key": "source_key",
-      "value": "b8a40cf359a2b215~m2"
+      "value": "2024-06-10T15:24:36Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -106,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1088/1742-6596/2767/6/062019\",\"https://iea-wind.org/task49/\"]"
+      "value": "[\"https://doi.org/10.1088/1742-6596/2767/6/062019\",\"https://iea-wind.org/task49/\",\"https://iopscience.iop.org/article/10.1088/1742-6596/2767/6/062019\"]"
     },
     {
       "key": "withdrawn",
@@ -120,16 +124,10 @@
   ],
   "license_id": "cc-by",
   "name": "doi-10-1088-1742-6596-2767-6-062019",
-  "notes": "Abstract\n               Thanks to the development of several wake models, recent years have seen a huge development of static wind farm simulators. As new wind farms are planned for deep waters, there is a need to extend these tools to account for the floater rotation and displacement. In this work, we have addressed this task by selecting a reduced set of environmental conditions and generating a database from medium-fidelity simulations, whose computational cost has been reduced by developing a new static solver. Then, we trained neural networks and embedded them in PyWake via a model-agnostic interface. Finally, the wake deflection due to rotor tilt has been modeled by extending a state-of-the-art model. The results indicate that the rotor can move downwind by up to 10% of the diameter and rotate in tilt by 3° at rated wind speed.",
+  "notes": "Abstract <p>Thanks to the development of several wake models, recent years have seen a huge development of static wind farm simulators. As new wind farms are planned for deep waters, there is a need to extend these tools to account for the floater rotation and displacement. In this work, we have addressed this task by selecting a reduced set of environmental conditions and generating a database from medium-fidelity simulations, whose computational cost has been reduced by developing a new static solver. Then, we trained neural networks and embedded them in PyWake via a model-agnostic interface. Finally, the wake deflection due to rotor tilt has been modeled by extending a state-of-the-art model. The results indicate that the rotor can move downwind by up to 10% of the diameter and rotate in tilt by 3° at rated wind speed.</p>",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [
-    {
-      "description": "Resolved landing page",
-      "name": "DOI",
-      "url": "https://doi.org/10.1088/1742-6596/2767/6/062019"
-    }
-  ],
+  "resources": [],
   "state": "active",
   "tags": [],
   "title": "Incorporation of floater rotation and displacement in a static wind farm simulator",

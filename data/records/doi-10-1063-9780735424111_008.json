@@ -9,8 +9,16 @@
       "value": "unknown"
     },
     {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"University of Stuttgart, Institute of Aerodynamics and Gas Dynamics , Stuttgart 70569, Germany; DNV Services UK, Bristol BS2 0PS, United Kingdom\",\"family\":\"Bangga\",\"given\":\"Galih\",\"name\":\"Bangga, Galih\"}]"
+    },
+    {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T23:27:40Z\",\"label\":\"On the Task 47 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-47\",\"system\":\"ieawind\",\"task\":\"task-47\",\"url\":\"https://iea-wind.org/task47/t47-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:35Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1063/9780735424111_008\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1016/j.energy.2021.120076\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.energy.2021.120076\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Turbine Aerodynamics Modeling Using CFD Approaches"
     },
     {
       "key": "doi",
@@ -42,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:38:37Z"
+      "value": "2026-12-17T12:05:35Z"
     },
     {
       "key": "lifecycle_state",
@@ -50,7 +58,31 @@
     },
     {
       "key": "provenance",
-      "value": "{\"doi\":{\"extraction_method\":\"pattern\",\"source_system\":\"ieawind\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"ieawind\"]},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"ieawind\"}}"
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"aip\",\"label\":\"AIP Publishing\",\"url\":\"https://pubs.aip.org/books/book/103/chapter/55261545/Consistency-between-Engineering-Models-and-High\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2022-11-01"
+    },
+    {
+      "key": "publisher",
+      "value": "AIP Publishing LLCMelville, New York"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.1063/9780735424111\",\"identifier_type\":\"DOI\",\"relation\":\"IsPartOf\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "book-chapter"
     },
     {
       "key": "source_id",
@@ -58,15 +90,15 @@
     },
     {
       "key": "source_key",
-      "value": "f10c313777b5746d~m5"
+      "value": "2023-05-03T13:54:32Z~m3"
     },
     {
       "key": "source_system",
-      "value": "ieawind"
+      "value": "crossref"
     },
     {
       "key": "source_systems",
-      "value": "[\"ieawind\"]"
+      "value": "[\"crossref\",\"ieawind\"]"
     },
     {
       "key": "source_url",
@@ -74,7 +106,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://doi.org/10.1063/9780735424111_008\",\"https://iea-wind.org/task47/t47-publications/\"]"
+      "value": "[\"https://doi.org/10.1063/9780735424111_008\",\"https://iea-wind.org/task47/t47-publications/\",\"https://pubs.aip.org/books/book/103/chapter/55261545/Consistency-between-Engineering-Models-and-High\"]"
     },
     {
       "key": "withdrawn",
@@ -88,12 +120,12 @@
   ],
   "license_id": "notspecified",
   "name": "doi-10-1063-9780735424111_008",
-  "notes": "",
+  "notes": "<p>This chapter is dedicated to highlight the results consistency between engineering models and high-fidelity computations such as computational fluid dynamics (CFD). This arises from the fact that engineering models rely on many assumptions, which are not always correct. Reliable polar data and consistent inflow conditions are identified as two major factors that could be improved to enable consistent computational results. This includes the usage of CFD synthesized polar and inflow turbulence field. Systematic guidance on how to prepare such approaches will be presented in this chapter.</p>",
   "owner_org": "unattributed",
   "private": false,
   "resources": [],
   "state": "active",
   "tags": [],
-  "title": "10.1063/9780735424111_008",
+  "title": "Consistency between Engineering Models and High Order Methods",
   "url": "https://doi.org/10.1063/9780735424111_008"
 }

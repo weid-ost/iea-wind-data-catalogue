@@ -2,7 +2,7 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “iea37-layout64-v1.zip”."
     },
     {
       "key": "access_status",
@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23448032\"},{\"basis\":\"direct\",\"first_seen\":\"2026-10-19T09:55:27Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23448032\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 37\",\"provenance\":\"pattern\",\"task\":\"task-37\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23448032\"},{\"basis\":\"direct\",\"first_seen\":\"2026-10-19T09:55:27Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23448032\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:11:59Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/23448033\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-10-19T09:55:27Z"
+      "value": "2026-12-17T12:11:59Z"
     },
     {
       "key": "license_mapped",
@@ -66,7 +66,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -86,11 +86,11 @@
     },
     {
       "key": "resource_kind",
-      "value": "publication"
+      "value": "report"
     },
     {
       "key": "resource_type",
-      "value": "publication"
+      "value": "technical-report"
     },
     {
       "key": "source_id",
@@ -98,7 +98,7 @@
     },
     {
       "key": "source_key",
-      "value": "2026-10-18T07:08:37Z~m2"
+      "value": "2026-10-18T07:08:37Z~m3"
     },
     {
       "key": "source_system",
@@ -106,7 +106,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
@@ -114,7 +114,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23448032\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23448032\",\"https://zenodo.org/records/23448033\"]"
     },
     {
       "key": "withdrawn",
@@ -131,7 +131,13 @@
   "notes": "Jim Stewart, Independent researcher\n\nThis technical note presents an explicit 64-turbine layout for IEA Wind Task 37 case study 1. The unmodified official evaluator, with the official turbine and wind-rose inputs, returns an annual energy production of 1,539,447.11737 MWh. The coordinates satisfy the 3,000 m circular boundary and 260 m minimum spacing requirements in float64 without tolerance: maximum radius 2,999.999999000001 m; minimum spacing 567.6913085779892 m.\n\nThe score is 0.85% above the highest comparable published entry identified by the source research run (participant 12, 1,526,474.80248 MWh), and 1.73% above the reported 2019 winner. These comparator scores and the literature search have not been independently re-established during publication preparation. No global-optimality or exhaustive world-record claim is made.\n\nThe reported method combines ruin-and-recreate large-neighbourhood search, gradient-based SLSQP polishing, and annealed acceptance. The winning search was warm-started from participant 12's repaired layout.\n\nThis release contains the technical note, original full-precision coordinate data in JSON, a licence statement, and file checksums. Research code, internal AI reviews, benchmark YAML templates, and upstream evaluator/input files are not redistributed. The note links to the upstream tools and explains how to evaluate the coordinates using a local copy of the official template. That reproduction path was exercised during release preparation and returned 1,539,447.11737 MWh. The release supports verification of the final object, not reproduction of the full optimisation history.\n\nThis is a simplified-model benchmark result, not a site-ready design or a prediction of commercial energy gains. The source run reports substantial sensitivity to wind-direction perturbations. Full coordinate precision must be retained.\n\nThe research and original reviews were performed by AI sessions; publication-preparation checks were also tool-executed by an AI assistant. These are not independent human peer review. No endorsement by the benchmark authors is claimed. Current status: numerical score reproduced; float64 constraints checked; novelty and external scientific review pending.\n\nThe report and the author's original coordinate contributions are released under CC BY 4.0, to the extent the author holds rights in those contributions. No rights in linked third-party resources are granted. Credits include the IEA Wind Task 37 case-study authors and participants, the Bastankhah–Porté-Agel wake model, and the cited ruin-and-recreate search literature.",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "format": "zip",
+      "name": "iea37-layout64-v1.zip",
+      "url": "https://zenodo.org/records/23448033/files/iea37-layout64-v1.zip"
+    }
+  ],
   "state": "active",
   "tags": [],
   "title": "An improved 64-turbine layout for IEA Wind Task 37 case study 1 using ruin-and-recreate search",

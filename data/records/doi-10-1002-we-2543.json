@@ -1,0 +1,139 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Doubrawa\",\"given\":\"Paula\",\"name\":\"Doubrawa, Paula\",\"orcid\":\"0000-0002-0660-7212\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Quon\",\"given\":\"Eliot W.\",\"name\":\"Quon, Eliot W.\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Martinez‐Tossas\",\"given\":\"Luis A.\",\"name\":\"Martinez‐Tossas, Luis A.\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Shaler\",\"given\":\"Kelsey\",\"name\":\"Shaler, Kelsey\",\"orcid\":\"0000-0002-7563-3377\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Debnath\",\"given\":\"Mithu\",\"name\":\"Debnath, Mithu\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Hamilton\",\"given\":\"Nicholas\",\"name\":\"Hamilton, Nicholas\",\"orcid\":\"0000-0003-3462-341X\"},{\"affiliation\":\"Wind Energy Technologies Sandia National Laboratories Albuquerque New Mexico USA\",\"family\":\"Herges\",\"given\":\"Thomas G.\",\"name\":\"Herges, Thomas G.\"},{\"affiliation\":\"Wind Energy Technologies Sandia National Laboratories Albuquerque New Mexico USA\",\"family\":\"Maniaci\",\"given\":\"Dave\",\"name\":\"Maniaci, Dave\"},{\"affiliation\":\"Wind Energy Technologies Sandia National Laboratories Albuquerque New Mexico USA\",\"family\":\"Kelley\",\"given\":\"Christopher L.\",\"name\":\"Kelley, Christopher L.\"},{\"affiliation\":\"Wind Energy Technologies Sandia National Laboratories Albuquerque New Mexico USA\",\"family\":\"Hsieh\",\"given\":\"Alan S.\",\"name\":\"Hsieh, Alan S.\"},{\"affiliation\":\"Thermal/Fluids Science &amp; Engineering Sandia National Laboratories Livermore California USA\",\"family\":\"Blaylock\",\"given\":\"Myra L.\",\"name\":\"Blaylock, Myra L.\"},{\"affiliation\":\"DTU Wind Energy, Risø Campus Technical University of Denmark Roskilde Denmark\",\"family\":\"van der Laan\",\"given\":\"Paul\",\"name\":\"van der Laan, Paul\"},{\"affiliation\":\"DTU Wind Energy, Lyngby Campus Technical University of Denmark Lyngby Denmark\",\"family\":\"Andersen\",\"given\":\"Søren Juhl\",\"name\":\"Andersen, Søren Juhl\",\"orcid\":\"0000-0002-5935-751X\"},{\"affiliation\":\"ForWind—Center for Wind Energy Research Carl von Ossietzky University Oldenburg Oldenburg Germany\",\"family\":\"Krueger\",\"given\":\"Sonja\",\"name\":\"Krueger, Sonja\"},{\"affiliation\":\"Fluid Mechanics Department IFP Energies Nouvelles Rueil‐Malmaison France\",\"family\":\"Cathelain\",\"given\":\"Marie\",\"name\":\"Cathelain, Marie\"},{\"affiliation\":\"Wind Energy Consultancy ProPlanEn GmbH Heidelberg Germany\",\"family\":\"Schlez\",\"given\":\"Wolfgang\",\"name\":\"Schlez, Wolfgang\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Jonkman\",\"given\":\"Jason\",\"name\":\"Jonkman, Jason\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Branlard\",\"given\":\"Emmanuel\",\"name\":\"Branlard, Emmanuel\"},{\"affiliation\":\"ForWind—Center for Wind Energy Research Carl von Ossietzky University Oldenburg Oldenburg Germany\",\"family\":\"Steinfeld\",\"given\":\"Gerald\",\"name\":\"Steinfeld, Gerald\"},{\"affiliation\":\"Wind Energy Consultancy ProPlanEn GmbH Heidelberg Germany\",\"family\":\"Schmidt\",\"given\":\"Sascha\",\"name\":\"Schmidt, Sascha\"},{\"affiliation\":\"Fluid Mechanics Department IFP Energies Nouvelles Rueil‐Malmaison France\",\"family\":\"Blondel\",\"given\":\"Frédéric\",\"name\":\"Blondel, Frédéric\",\"orcid\":\"0000-0002-3252-2781\"},{\"affiliation\":\"ForWind—Center for Wind Energy Research Carl von Ossietzky University Oldenburg Oldenburg Germany\",\"family\":\"Lukassen\",\"given\":\"Laura J.\",\"name\":\"Lukassen, Laura J.\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Moriarty\",\"given\":\"Patrick\",\"name\":\"Moriarty, Patrick\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 31 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-31\",\"system\":\"ieawind\",\"task\":\"task-31\",\"url\":\"https://iea-wind.org/task31/t31-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:04:50Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1002/we.2543\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/1256/1/012008\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1256/1/012008\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/524/1/012185\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/524/1/012185\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy"
+    },
+    {
+      "key": "doi",
+      "value": "10.1002/we.2543"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1002/we.2543"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-31\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 31 publications page."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:04:50Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "false"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"wiley\",\"label\":\"Wiley\",\"url\":\"https://onlinelibrary.wiley.com/doi/10.1002/we.2543\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2020-07-16"
+    },
+    {
+      "key": "publisher",
+      "value": "Wiley"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.1002/we.2543/v2/review1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2543/v1/decision1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2543/v2/review2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2543/v1/review1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2543/v1/review2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2543/v2/response1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2543/v2/decision1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1002/we.2543"
+    },
+    {
+      "key": "source_key",
+      "value": "2023-09-04T07:45:46Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1002/we.2543"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1002/we.2543\",\"https://iea-wind.org/task31/t31-publications/\",\"https://onlinelibrary.wiley.com/doi/10.1002/we.2543\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-31"
+    }
+  ],
+  "license_id": "notspecified",
+  "name": "doi-10-1002-we-2543",
+  "notes": "Abstract <p>Previous research has revealed the need for a validation study that considers several wake quantities and code types so that decisions on the trade‐off between accuracy and computational cost can be well informed and appropriate to the intended application. In addition to guiding code choice and setup, rigorous model validation exercises are needed to identify weaknesses and strengths of specific models and guide future improvements. Here, we consider 13 approaches to simulating wakes observed with a nacelle‐mounted lidar at the Scaled Wind Technology Facility (SWiFT) under varying atmospheric conditions. We find that some of the main challenges in wind turbine wake modeling are related to simulating the inflow. In the neutral benchmark, model performance tracked as expected with model fidelity, with large‐eddy simulations performing the best. In the more challenging stable case, steady‐state Reynolds‐averaged Navier–Stokes simulations were found to outperform other model alternatives because they provide the ability to more easily prescribe noncanonical inflows and their low cost allows for simulations to be repeated as needed. Dynamic measurements were only available for the unstable benchmark at a single downstream distance. These dynamic analyses revealed that differences in the performance of time‐stepping models come largely from differences in wake meandering. This highlights the need for more validation exercises that take into account wake dynamics and are able to identify where these differences come from: mesh setup, inflow, turbulence models, or wake‐meandering parameterizations. In addition to model validation findings, we summarize lessons learned and provide recommendations for future benchmark exercises.</p>",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Multimodel validation of single wakes in neutral and stratified atmospheric conditions",
+  "url": "https://doi.org/10.1002/we.2543"
+}

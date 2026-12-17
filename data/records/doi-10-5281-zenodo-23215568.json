@@ -2,7 +2,7 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “IDEA-IRL_WP2_D2B.pdf”."
     },
     {
       "key": "access_status",
@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:19Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23215568\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:10:34Z\",\"label\":\"In the Task 49 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:idea-irl\",\"system\":\"zenodo\",\"task\":\"task-49\",\"url\":\"https://zenodo.org/communities/idea-irl\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 49 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-49\",\"system\":\"ieawind\",\"task\":\"task-49\",\"url\":\"https://iea-wind.org/publications/definition-of-the-idea-irl-reference-floating-wind-farm-designs-part-b-cost-and-logistics/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:19Z\",\"label\":\"Its DataCite record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:creators.affiliation.name:\\\"IEA Wind\\\" OR descriptions.description:\\\"IEA Wind\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.23215568\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
     },
     {
       "key": "doi",
@@ -37,16 +37,20 @@
       "value": "doi"
     },
     {
+      "key": "iea_task",
+      "value": "[\"task-49\"]"
+    },
+    {
       "key": "inclusion_basis",
       "value": "direct"
     },
     {
       "key": "inclusion_evidence",
-      "value": "Its DataCite record names IEA Wind."
+      "value": "In the Task 49 Zenodo community; on the Task 49 publications page; its DataCite record names IEA Wind; in IEA Wind's publications, under Technical reports."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-15T11:36:19Z"
+      "value": "2026-12-17T12:10:34Z"
     },
     {
       "key": "license_mapped",
@@ -62,7 +66,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"pattern\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\",\"ieawind\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\",\"listed_as\":\"Technical Reports\",\"listing\":\"https://iea-wind.org/publications/\",\"source_system\":\"ieawind\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -86,7 +90,7 @@
     },
     {
       "key": "resource_type",
-      "value": "report"
+      "value": "technical-report"
     },
     {
       "key": "source_id",
@@ -102,7 +106,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"datacite\",\"ieawind\",\"zenodo\"]"
     },
     {
       "key": "source_url",
@@ -110,20 +114,30 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23215568\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.23215568\",\"https://iea-wind.org/publications/definition-of-the-idea-irl-reference-floating-wind-farm-designs-part-b-cost-and-logistics/\",\"https://zenodo.org/records/23215569\"]"
     },
     {
       "key": "withdrawn",
       "value": "false"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "name": "task-49"
+    }
+  ],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-23215568",
   "notes": "This report has been prepared by the IDEA-IRL (the Integrated Design of Floating Wind Arrays –Ireland) project team as the third deliverable for Work Package-2 (WP2). WP2 focuses on the design,logistics and cost modelling of the reference floating wind farms, with each reference farm designedto suit the metocean and ground conditions at one of the reference sites identified and described inprevious project reports [1]. Part A of this report (WP2-D2A) [2] provides the engineering design ofthe reference farms, while this report (WP2-D2B) provides the cost and logistics modelling for thesites.\n\nThis report presents a cost, logistics, and energy analysis of seven 1 GW reference floating offshorewind farms across four sites: M5, Kinsale, and Moneypoint in Ireland, and Ulsan in South Korea. Theanalysis considers different farm capacities and configurations, including a phased development atM5 (200 MW initially, growing to 800 MW), and low- and high-density layouts at Moneypoint. Part Aof this report included the design of moorings, anchors, dynamic cables, array layouts, and interarraycabling. All reference farms consider the IEA Wind 15 MW reference wind turbine [3], and usethe VolturnUS-S semisubmersible platform [4] with the exception of Ulsan, which uses the IDEA-IRLTension Leg Platform (TLP).",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "IDEA-IRL_WP2_D2B.pdf",
+      "url": "https://zenodo.org/records/23215569/files/IDEA-IRL_WP2_D2B.pdf"
+    }
+  ],
   "state": "active",
   "tags": [],
   "title": "Definition of the IDEA-IRL Reference Floating Wind Farm Designs, Part B: Cost and Logistics",

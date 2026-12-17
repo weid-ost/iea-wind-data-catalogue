@@ -1,0 +1,139 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "No repository or DOI registry states the access conditions, and none states an open licence for the work."
+    },
+    {
+      "key": "access_status",
+      "value": "unknown"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Bortolotti\",\"given\":\"Pietro\",\"name\":\"Bortolotti, Pietro\",\"orcid\":\"0000-0002-8515-9488\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Ivanov\",\"given\":\"Hristo\",\"name\":\"Ivanov, Hristo\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Johnson\",\"given\":\"Nick\",\"name\":\"Johnson, Nick\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Barter\",\"given\":\"Garrett E.\",\"name\":\"Barter, Garrett E.\"},{\"affiliation\":\"National Wind Technology Center National Renewable Energy Laboratory Golden Colorado USA\",\"family\":\"Veers\",\"given\":\"Paul\",\"name\":\"Veers, Paul\"},{\"affiliation\":\"Research &amp; Development Group Hitachi, Ltd., Hitachi Ibaraki Japan\",\"family\":\"Namura\",\"given\":\"Nobuo\",\"name\":\"Namura, Nobuo\",\"orcid\":\"0000-0002-3523-0389\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 40 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-40\",\"system\":\"ieawind\",\"task\":\"task-40\",\"url\":\"https://iea-wind.org/task40/t40-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:04:51Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1002/we.2676\"},{\"basis\":\"cites\",\"label\":\"Cites 10.1088/1742-6596/1618/4/042021\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/1618/4/042021\"}]"
+    },
+    {
+      "key": "container",
+      "value": "Wind Energy"
+    },
+    {
+      "key": "doi",
+      "value": "10.1002/we.2676"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-17T12:03:19Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.1002/we.2676"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-40\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "On the Task 40 publications page."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-17T12:04:51Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"ieawind\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"first-author-affiliation\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"ieawind\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"wiley\",\"label\":\"Wiley\",\"url\":\"https://onlinelibrary.wiley.com/doi/10.1002/we.2676\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2021-09-18"
+    },
+    {
+      "key": "publisher",
+      "value": "Wiley"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.1002/we.2676/v2/decision1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2676/v2/response1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2676/v1/review3\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2676/v2/review1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2676/v1/decision1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2676/v1/review1\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2676/v1/review2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"},{\"identifier\":\"10.1002/we.2676/v2/review2\",\"identifier_type\":\"DOI\",\"relation\":\"HasReview\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "publication"
+    },
+    {
+      "key": "resource_type",
+      "value": "journal-article"
+    },
+    {
+      "key": "source_id",
+      "value": "10.1002/we.2676"
+    },
+    {
+      "key": "source_key",
+      "value": "2023-08-27T22:41:25Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "crossref"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"crossref\",\"ieawind\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://doi.org/10.1002/we.2676"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://doi.org/10.1002/we.2676\",\"https://iea-wind.org/task40/t40-publications/\",\"https://onlinelibrary.wiley.com/doi/10.1002/we.2676\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-40"
+    }
+  ],
+  "license_id": "cc-nc-nd",
+  "name": "doi-10-1002-we-2676",
+  "notes": "Abstract <p>This study investigates the challenges and opportunities presented by downwind wind turbines and offers a roadmap of future research pathways to maximize their potential. Multidisciplinary design, analysis, and optimization comparison studies between upwind and downwind configurations on a modern 10‐MW offshore wind turbine are presented to support the discussion. On one hand, the downwind rotor is found to consistently have a smaller swept area under loading. As a result, the downwind design produces less annual energy production (−1.2%). On the other hand, lighter blades for the downwind configuration lead to lower capital costs (−1.7%), so there is little difference in the levelized cost of energy between the two. Key ultimate and fatigue loads are compared, with some values increasing in the downwind configuration, while others decrease. The impact of a downwind configuration on the tower and the impacts of cone and tilt angles and free‐yaw system on the levelized cost of energy are also investigated. The results show a mix of some advantages and disadvantages. Given these results, four areas of research in advanced controls, highly tilted rotors, higher fidelity aerodynamic models, and floating wind are proposed for downwind wind turbines.</p>",
+  "owner_org": "nrel",
+  "private": false,
+  "resources": [],
+  "state": "active",
+  "tags": [],
+  "title": "Challenges, opportunities, and a research roadmap for downwind wind turbines",
+  "url": "https://doi.org/10.1002/we.2676"
+}
