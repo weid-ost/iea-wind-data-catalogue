@@ -18,11 +18,12 @@ import json
 from html import escape
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import httpx
 import pytest
 
-from harvest import config
+from harvest import CONTACT_EMAIL, config
 from harvest.adapters.base import SourceConfig, SourceUnreachable, get_adapter, run_adapter
 from harvest.adapters.crossref import (
     MAPPING_VERSION,
@@ -831,7 +832,6 @@ def _mock_adapter(
     )
     options = {
         "api": "https://api.crossref.org/works",
-        "mailto": "tom@octue.com",
         # Every fixture's title names "wind", and most don't name "IEA Wind":
         # these tests are about mapping and etiquette, so the phrase the query
         # keeps titles by is one they all pass. TestReadingDownTheRanking
@@ -871,7 +871,7 @@ class TestHarvest:
     def test_the_request_lands_in_the_polite_pool(self) -> None:
         adapter, seen = _mock_adapter(["cr-01-canonical"])
         list(adapter.harvest())
-        assert "mailto=tom%40octue.com" in seen[0]
+        assert f"mailto={quote(CONTACT_EMAIL)}" in seen[0]
 
     def test_the_request_selects_only_the_fields_we_map(self) -> None:
         """`select` keeps everything this adapter does not map off the wire."""
@@ -947,7 +947,7 @@ class TestHarvest:
         urls = adapter._query_urls(rows=5)
         assert len(urls) == 1
         assert all(url.startswith("https://api.crossref.org/works?") for _, url in urls)
-        assert all("mailto=tom%40octue.com" in url for _, url in urls)
+        assert all(f"mailto={quote(CONTACT_EMAIL)}" in url for _, url in urls)
         # Each URL carries the discovery route that produced it (ADR-0043),
         # named from `sources.yaml` rather than reconstructed from the params.
         assert [route for route, _ in urls] == ["query:iea-wind-task-by-title"]

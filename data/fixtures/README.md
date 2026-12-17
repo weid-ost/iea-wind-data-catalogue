@@ -57,7 +57,7 @@ Capture with the real client so the shape is honest:
 
 ```sh
 curl -sS -H 'Accept: application/json' \
-  -A 'iea-wind-data-catalogue/0.1 (+https://github.com/weid-ost/iea-wind-data-catalogue; tom@octue.com)' \
+  -A "$(uv run python -c 'import harvest; print(harvest.USER_AGENT)')" \
   https://sandbox.zenodo.org/api/records/1234567 \
   | python -m json.tool > data/fixtures/zenodo/raw/zen-01-canonical.json
 ```

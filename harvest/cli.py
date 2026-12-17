@@ -117,6 +117,12 @@ def _configure_logging(verbose: bool) -> None:
         format="%(levelname)-8s %(name)s: %(message)s",
         stream=sys.stderr,
     )
+    # httpx logs every request URL at INFO: hundreds of lines a run, and each
+    # Crossref URL carries the contact address in its query string. A failed
+    # request is reported by the harvest's own logging. --verbose keeps them,
+    # for debugging a source.
+    if not verbose:
+        logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 # ---------------------------------------------------------------------------

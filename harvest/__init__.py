@@ -26,13 +26,20 @@ from __future__ import annotations
 # ===========================================================================
 DEFAULT_MAX_CHANGES = 50
 
+#: The one address the harvester gives the sites it reads: in the User-Agent of
+#: every request, and as the ``mailto`` that puts Crossref requests in its
+#: polite pool. A shared project mailbox, not a person's, because it outlives
+#: whoever maintains the catalogue and every request publishes it. It is
+#: written here and nowhere else.
+CONTACT_EMAIL = "iet-weid@ost.ch"
+
 #: HTTP User-Agent for every outbound request. Descriptive, with a contact
 #: address, per the harvesting etiquette in CLAUDE.md.
 USER_AGENT = (
     "iea-wind-data-catalogue/0.1 "
-    "(+https://github.com/weid-ost/iea-wind-data-catalogue; tom@octue.com)"
+    f"(+https://github.com/weid-ost/iea-wind-data-catalogue; {CONTACT_EMAIL})"
 )
 
 __version__ = "0.1.0"
 
-__all__ = ["DEFAULT_MAX_CHANGES", "USER_AGENT", "__version__"]
+__all__ = ["CONTACT_EMAIL", "DEFAULT_MAX_CHANGES", "USER_AGENT", "__version__"]

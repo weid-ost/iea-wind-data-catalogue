@@ -202,8 +202,8 @@ with HarvestClient() as client:
         raise SourceUnreachable(result.error or f"HTTP {result.status_code}")
 ```
 
-`HarvestClient` sends the project User-Agent
-(`iea-wind-data-catalogue/0.1 (+https://github.com/weid-ost/iea-wind-data-catalogue; tom@octue.com)`),
+`HarvestClient` sends the project User-Agent (`harvest.USER_AGENT`, which
+names the repository and the shared contact mailbox `harvest.CONTACT_EMAIL`),
 honours `robots.txt` per host, throttles to 5 req/s, asks conditionally only
 for a URL its source kept in the last committed run (below), and **never
 raises** on a transport error — it returns a `FetchResult` with `error` set.
