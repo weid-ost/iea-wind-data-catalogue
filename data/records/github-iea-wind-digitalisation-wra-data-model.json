@@ -10,7 +10,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:07:46Z\",\"label\":\"In the Task 66 GitHub organisation iea-wind-digitalisation\",\"provenance\":\"api\",\"route\":\"org:iea-wind-digitalisation\",\"system\":\"github\",\"task\":\"task-66\",\"url\":\"https://github.com/iea-wind-digitalisation\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:07:46Z\",\"label\":\"In the Task 66 GitHub organisation iea-wind-digitalisation\",\"provenance\":\"api\",\"route\":\"org:iea-wind-digitalisation\",\"system\":\"github\",\"task\":\"task-66\",\"url\":\"https://github.com/iea-wind-digitalisation\"},{\"basis\":\"direct\",\"label\":\"A curator attributes it to Task 43\",\"provenance\":\"curator\",\"task\":\"task-43\",\"url\":\"https://github.com/weid-ost/iea-wind-data-catalogue/blob/main/data/annotations/github-iea-wind-digitalisation-wra-data-model.yaml\"}]"
     },
     {
       "key": "first_seen",
@@ -26,7 +26,7 @@
     },
     {
       "key": "iea_task",
-      "value": "[\"task-66\"]"
+      "value": "[\"task-43\",\"task-66\"]"
     },
     {
       "key": "inclusion_basis",
@@ -34,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 66 GitHub organisation iea-wind-digitalisation."
+      "value": "In the Task 66 GitHub organisation iea-wind-digitalisation; a curator attributes it to Task 43."
     },
     {
       "key": "last_seen",
@@ -54,7 +54,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"github-owner\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"iea_task\":{\"extraction_method\":\"curator\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"owner_org\":{\"basis\":\"github-owner\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"resource_kind\":{\"extraction_method\":\"pattern\",\"source_system\":\"github\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"github\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"github\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"github\"}}"
     },
     {
       "key": "published_at",
@@ -106,6 +106,9 @@
     }
   ],
   "groups": [
+    {
+      "name": "task-43"
+    },
     {
       "name": "task-66"
     }
