@@ -171,8 +171,14 @@ class TestEachLog:
         and deleted lines; an appended line deletes none, and a deleted log
         deletes all of its lines. A migration that has to rewrite the log is a
         decision that relitigates ADR-0037, and fails here.
+
+        The one such decision so far is the rebuild of #90 (:data:`REBUILT_AT`).
+        A base from before it is compared with the rebuild instead: from there
+        on, every log only grew.
         """
         base = os.environ.get("EVENTS_BASE") or "HEAD"
+        if _is_ancestor(REBUILT_AT, "HEAD") and _is_ancestor(REBUILT_AT, base) is False:
+            base = REBUILT_AT
         result = subprocess.run(
             ["git", "diff", "--numstat", base, "--", "data/events/*.jsonl"],
             cwd=REPO, capture_output=True, text=True, check=False,
@@ -184,6 +190,18 @@ class TestEachLog:
             if row.split("\t")[1] not in ("0", "-")
         ]
         assert rewritten == []
+
+
+#: The commit that purged the event log and re-harvested it from scratch (#90):
+#: the one rewrite of the log, decided by the maintainer.
+REBUILT_AT = "f6a56bb432adbbc7f8dce3c2d717da5e61466764"
+
+
+def _is_ancestor(commit: str, of: str) -> bool | None:
+    """Is ``commit`` in ``of``'s history? ``None`` when git cannot say (a shallow clone)."""
+    result = subprocess.run(["git", "merge-base", "--is-ancestor", commit, of],
+                            cwd=REPO, capture_output=True, check=False)
+    return {0: True, 1: False}.get(result.returncode)
 
 
 # ---------------------------------------------------------------------------

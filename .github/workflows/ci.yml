@@ -101,7 +101,9 @@ jobs:
           if [ -z "${BASE_SHA}" ] || [ "${BASE_SHA}" = "0000000000000000000000000000000000000000" ]; then
             echo "no base to compare with (a new branch): nothing to check"; exit 0
           fi
-          git fetch --no-tags --depth=1 origin "${BASE_SHA}"
+          # Whole history, so the test can tell a base from before the rebuild
+          # of #90 (tests/test_event_log_shape.py REBUILT_AT).
+          git fetch --no-tags --unshallow origin "${BASE_SHA}" || git fetch --no-tags origin "${BASE_SHA}"
           EVENTS_BASE="${BASE_SHA}" uv run pytest -q -o addopts="" -p no:cacheprovider \
             "tests/test_event_log_shape.py" -k test_nothing_committed_is_rewritten_or_deleted
 
