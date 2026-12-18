@@ -429,6 +429,30 @@ class TestAContradictedListing:
         assert "contradicted: 'contradicted-route'" in site
 
 
+class TestALibraryTagIsTheEvidence:
+    """#91: IEA Wind's publications library tags an entry with its Task (iea-21).
+    With no Task page behind it, the library entry is the evidence, linked."""
+
+    def claims(self, tmp_path: Path, extra: dict) -> list[dict]:
+        key = "ieawind|wp-18442"
+        record_scrape(key, "ieawind", "wp-18442", "k1",
+                      {"title": "RP 17", "iea_task": ["task-33"], "extra": extra},
+                      discovered_via=["publications:recommended-practices"], events_dir=tmp_path,
+                      observed_at="2026-12-17T14:10:27Z")
+        return [c for c in collect(key, resolve(key, events_dir=tmp_path)) if c.get("task")]
+
+    def test_the_tag_is_claimed_and_linked_to_the_entry(self, tmp_path: Path) -> None:
+        page = "https://iea-wind.org/publications/iea-wind-tcp-rp-17-reliability-data-20171/"
+        [claim] = self.claims(tmp_path, {"listed_on": [page]})
+        assert claim == {"label": "Tagged Task 33 in IEA Wind's publications", "url": page,
+                         "task": "task-33", "provenance": "api", "basis": "direct"}
+
+    def test_a_task_page_that_lists_it_is_still_the_task_page_s_claim(self, tmp_path: Path) -> None:
+        [claim] = self.claims(tmp_path, {"listed_on": ["https://iea-wind.org/publications/x/"],
+                                         "cited_on": ["https://iea-wind.org/task33/"]})
+        assert claim["label"].startswith("On the Task 33 ")
+
+
 class TestATaskPageClaimLinksItsOwnTasksPage:
     def test_a_doi_cited_on_two_task_pages_links_each_claim_to_its_task_s_page(
         self, tmp_path: Path

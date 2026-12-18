@@ -10,7 +10,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 51 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-51\",\"url\":\"https://iea-wind.org/task51/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Tagged Task 51 in IEA Wind's publications\",\"provenance\":\"api\",\"task\":\"task-51\",\"url\":\"https://iea-wind.org/publications/wind-forecasts-for-operation-of-energy-hubs-with-ptx/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
     },
     {
       "key": "first_seen",
@@ -34,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "On the Task 51 page at iea-wind.org; in IEA Wind's publications, under Technical reports."
+      "value": "Tagged Task 51 in IEA Wind's publications; in IEA Wind's publications, under Technical reports."
     },
     {
       "key": "last_seen",

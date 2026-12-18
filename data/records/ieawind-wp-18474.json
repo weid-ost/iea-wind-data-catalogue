@@ -10,7 +10,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 46 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-46\",\"url\":\"https://iea-wind.org/task46/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Tagged Task 46 in IEA Wind's publications\",\"provenance\":\"api\",\"task\":\"task-46\",\"url\":\"https://iea-wind.org/publications/iea_wind_task_46_reportwp3-5b_aerodynamic-benchmark/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
     },
     {
       "key": "first_seen",
@@ -34,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "On the Task 46 page at iea-wind.org; in IEA Wind's publications, under Technical reports."
+      "value": "Tagged Task 46 in IEA Wind's publications; in IEA Wind's publications, under Technical reports."
     },
     {
       "key": "last_seen",

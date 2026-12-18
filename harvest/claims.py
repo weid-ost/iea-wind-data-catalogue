@@ -494,6 +494,13 @@ def _stated_task_claim(
                 "url": registry_url(system, block, resolved), "task": task,
                 "provenance": "api", "basis": "direct"}
     if system == "ieawind":
+        extra = (block.get("source") or {}).get("extra") or {}
+        listed_on = [str(url) for url in extra.get("listed_on") or [] if url]
+        if listed_on and not extra.get("cited_on"):
+            # #91: IEA Wind's publications library tags the entry with the
+            # Task; no Task page lists it, so it is the library entry that says so.
+            return {"label": f"Tagged {_task_label(task)} in IEA Wind's publications",
+                    "url": listed_on[0], "task": task, "provenance": "api", "basis": "direct"}
         return _task_page_claim(task, block, register, "direct")
     return {"label": f"Stated as {_task_label(task)} by {source_name(system, article=True)}",
             "url": registry_url(system, block, resolved), "task": task,

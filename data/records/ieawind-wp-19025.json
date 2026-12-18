@@ -10,7 +10,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 41 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/task41/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Recommended practices\",\"provenance\":\"api\",\"route\":\"publications:recommended-practices\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Tagged Task 41 in IEA Wind's publications\",\"provenance\":\"api\",\"task\":\"task-41\",\"url\":\"https://iea-wind.org/publications/iea-task-41-report-with-recommendations-on-potential-standards-changes-for-dw/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Recommended practices\",\"provenance\":\"api\",\"route\":\"publications:recommended-practices\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
     },
     {
       "key": "first_seen",
@@ -34,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "On the Task 41 page at iea-wind.org; in IEA Wind's publications, under Recommended practices."
+      "value": "Tagged Task 41 in IEA Wind's publications; in IEA Wind's publications, under Recommended practices."
     },
     {
       "key": "last_seen",
