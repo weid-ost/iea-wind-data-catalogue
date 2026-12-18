@@ -27,7 +27,7 @@ export interface RouteClaim extends Claim {
   route: string;
   system?: string;
   first_seen?: string;
-  discounted?: 'generic' | 'retired';
+  discounted?: 'generic' | 'retired' | 'contradicted';
 }
 
 /** One route that found a record: the first claim it made for it. */
@@ -39,21 +39,25 @@ export interface Route {
   label: string;
   url?: string;
   firstSeen?: string;
-  discounted?: 'generic' | 'retired';
+  discounted?: 'generic' | 'retired' | 'contradicted';
 }
 
 /**
  * Why a record is not listed: each is a term in `vocabulary.yaml`. Out of scope
- * under the inclusion rule (ADR-0043): every route that found it is generic or
- * retired — each route says which — and it cites nothing in the catalogue, nor
- * is cited by anything in it. Or a curator removed it, or it was merged into
- * another record. #16's relevance verdict joins these as one more reason.
+ * under the inclusion rule (ADR-0043): every route that found it is generic,
+ * retired or contradicted — each route says which — and it cites nothing in
+ * the catalogue, nor is cited by anything in it. Or a curator removed it, or it
+ * was merged into another record. #16's relevance verdict joins these as one more reason.
  */
 export const REASONS = ['out-of-scope', 'suppressed-record', 'merged-record'] as const;
 export type Reason = (typeof REASONS)[number];
 
 /** The vocabulary term a discounted route carries as its tag. */
-export const DISCOUNT_TERMS = { generic: 'generic-route', retired: 'retired-route' } as const;
+export const DISCOUNT_TERMS = {
+  generic: 'generic-route',
+  retired: 'retired-route',
+  contradicted: 'contradicted-route',
+} as const;
 
 const routeClaimsOf = (pkg: CkanPackage): RouteClaim[] =>
   claimsOf(pkg).filter((claim): claim is RouteClaim => Boolean((claim as RouteClaim).route));

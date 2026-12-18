@@ -621,6 +621,15 @@ terms:
       IEA Wind's. The records it found keep it as their route, but it no longer
       attributes them to IEA Wind.
 
+  - name: contradicted-route
+    label: Contradicted listing
+    group: catalogue
+    definition: >-
+      A Zenodo community that listed a work whose own Zenodo record does not
+      name that community. A work is in a community only when both say so, so
+      the listing does not attribute the work to IEA Wind or place it in a
+      Task.
+
   - name: withdrawn
     label: Withdrawn
     definition: >-

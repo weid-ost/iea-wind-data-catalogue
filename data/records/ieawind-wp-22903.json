@@ -10,7 +10,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"On the Task 62 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-62\",\"system\":\"ieawind\",\"task\":\"task-62\",\"url\":\"https://iea-wind.org/task-62/\"},{\"basis\":\"direct\",\"label\":\"On the Task 28 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-28\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"On the Task 62 page at iea-wind.org\",\"provenance\":\"api\",\"route\":\"task-page:task-62\",\"system\":\"ieawind\",\"task\":\"task-62\",\"url\":\"https://iea-wind.org/task-62/\"},{\"basis\":\"direct\",\"label\":\"Tagged Task 28 in IEA Wind's publications\",\"provenance\":\"api\",\"task\":\"task-28\",\"url\":\"https://iea-wind.org/publications/understanding-costs-associated-with-wind-energy-opposition-and-stakeholder-engagement-briefing-document/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
     },
     {
       "key": "first_seen",
@@ -34,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "On the Task 62 page at iea-wind.org; on the Task 28 page at iea-wind.org; in IEA Wind's publications, under Technical reports."
+      "value": "On the Task 62 page at iea-wind.org; tagged Task 28 in IEA Wind's publications; in IEA Wind's publications, under Technical reports."
     },
     {
       "key": "last_seen",

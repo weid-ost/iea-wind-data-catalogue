@@ -17,6 +17,11 @@ tables against the records, keep the conditional-GET state beside the events
 ``data/state/last-run.json`` — **always**, including when a source failed,
 because that file is the cron keepalive (ADR-0029).
 
+``run`` exits 0 when the run completed and passed the CKAN gate; 1 when the gate
+failed or the run crashed; and 3 (:data:`ALARM_EXIT`) when it completed and
+passed, but a source answered something it refused to believe and a human has
+to look: ``data/state/last-run.json -> alarms`` says what, and why (#89).
+
 ``materialize`` and ``run`` both replay ``data/annotations/`` first, idempotently, so
 a curator writes one YAML file and runs one command
 ([[correct-a-record]] §2). ``dedupe`` and ``linkcheck`` are separate verbs
@@ -28,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -131,7 +137,7 @@ def _configure_logging(verbose: bool) -> None:
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    """The whole pipeline. Returns non-zero on a validation violation.
+    """The whole pipeline. Returns 1 on a validation violation, 3 on an alarm.
 
     **``data/state/last-run.json`` is written whatever happens** (ADR-0029 §1,
     CONTRACT rule 5). It is the cron keepalive and the site's freshness
@@ -241,6 +247,7 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
         if drop_log is not None and len(drop_log):
             report.dropped_dois.extend(drop_log.as_notices())
         report.add_notices(getattr(adapter, "notices", []) or [])
+        report.add_alarms(getattr(adapter, "alarms", []) or [])
         tables.extend(getattr(adapter, "tables", []) or [])
         deferred.extend(result.deferred_keys)
 
@@ -306,12 +313,46 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
     path = report.write(root=root)
     log.info("wrote %s", path)
 
+    if report.alarms:
+        print_alarms(report.alarms)
     if report.validation_violations:
         print("validate-ckan-compat: FAIL", file=sys.stderr)
         for violation in report.validation_violations:
             print(f"  - {violation}", file=sys.stderr)
         return 1
-    return 0
+    return ALARM_EXIT if report.alarms else 0
+
+
+#: ``harvest run``'s exit status when the run completed, passed the CKAN gate
+#: and was written, but a source answered something it refused to believe
+#: (#89). The workflow commits and deploys such a run like any other, then
+#: fails its ``alarm`` job so that a human looks (ADR-0031 as amended).
+ALARM_EXIT = 3
+
+
+def print_alarms(alarms: list[dict]) -> None:
+    """Each alarm, as a GitHub Actions error annotation and in plain words.
+
+    The annotation puts it on the workflow run's summary page; the plain lines
+    are for a local run. Both say what was seen, why it was refused, and what
+    to do.
+    """
+    for alarm in alarms:
+        title = f"{alarm.get('source', 'harvest')}: {alarm.get('type', 'alarm')} ({alarm.get('route', '')})"
+        message = f"{alarm.get('detail', '')} What to do: {alarm.get('action', '')}"
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::error title={_escape_property(title)}::{_escape_data(message)}")
+        print(f"harvest run: ALARM — {title}\n  {alarm.get('detail', '')}\n"
+              f"  What to do: {alarm.get('action', '')}", file=sys.stderr)
+
+
+def _escape_data(text: str) -> str:
+    """A workflow command's message, escaped as the Actions runner reads it."""
+    return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def _escape_property(text: str) -> str:
+    return _escape_data(text).replace(":", "%3A").replace(",", "%2C")
 
 
 def cmd_materialize(args: argparse.Namespace) -> int:

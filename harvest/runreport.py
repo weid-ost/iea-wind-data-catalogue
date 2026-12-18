@@ -82,6 +82,10 @@ class RunReport:
     records_pruned: int = 0
     events_appended: int = 0
     notices: list[dict] = field(default_factory=list)
+    #: What a human has to look at (#89): each source's ``Adapter.alarms``.
+    #: Non-empty makes ``harvest run`` exit 3, and the workflow fail its
+    #: ``alarm`` job after the run is committed and deployed.
+    alarms: list[dict] = field(default_factory=list)
     dropped_dois: list[dict] = field(default_factory=list)
     unmapped_licenses: list[dict] = field(default_factory=list)
     #: ``{inclusion_basis: count}``; ``unassessed`` should always be zero.
@@ -134,6 +138,10 @@ class RunReport:
         if payload.get("enabled", True) and not payload.get("reachable", True):
             if name not in self.unreachable_sources:
                 self.unreachable_sources.append(name)
+
+    def add_alarms(self, alarms: Iterable[Mapping[str, Any]]) -> None:
+        for alarm in alarms:
+            self.alarms.append(dict(alarm))
 
     def add_notices(self, notices: Iterable[Mapping[str, Any]]) -> None:
         for notice in notices:
@@ -262,6 +270,7 @@ class RunReport:
             },
             "events_appended": self.events_appended,
             "notices": self.notices,
+            "alarms": self.alarms,
             "dropped_dois": self.dropped_dois,
             "unmapped_licenses": self.unmapped_licenses,
             "inclusion": {name: self.inclusion[name] for name in sorted(self.inclusion)},

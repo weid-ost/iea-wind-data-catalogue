@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"contradicted\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"Listed by Zenodo under the Task 56 community, which its Zenodo record does not name\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
     },
     {
       "key": "container",
@@ -37,16 +37,12 @@
       "value": "doi"
     },
     {
-      "key": "iea_task",
-      "value": "[\"task-56\"]"
-    },
-    {
       "key": "inclusion_basis",
-      "value": "direct"
+      "value": "none"
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 56 Zenodo community."
+      "value": "Listed by Zenodo under the Task 56 community, which its Zenodo record does not name. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",
@@ -66,7 +62,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
     {
       "key": "published_at",
@@ -121,11 +117,7 @@
       "value": "false"
     }
   ],
-  "groups": [
-    {
-      "name": "task-56"
-    }
-  ],
+  "groups": [],
   "license_id": "cc-by",
   "name": "doi-10-83842-w1dhtj11",
   "notes": "<p>For practitioners and decision-makers in South Korea, the analysis identifies actionable priorities: clarify accountability, strengthen evidence routines, and sequence interventions so learning remains possible. Where information is incomplete, the paper relies on transparent assumptions and bounded claims, distinguishing what the evidence supports from what remains plausible but untested. A recurring pattern is that implementation quality mediates the relationship between formal design and practical results, so apparently similar policies can generate different outcomes (National Bureau of Statistics 1980; National Bureau of Statistics South Korea 2000). The argument is intentionally specific to South Korea and public health, because generic prescriptions risk hiding the mechanisms that matter most in practice. Attention is given to resilience, which serves as the main evaluative lens for interpreting the evidence and organizing the argument. The central objective is to explain how heat-related illness prevention is shaped by local institutions, resource conditions, and practical implementation choices in South Korea. Prior work offers useful starting points, but it often leaves local mechanisms under-specified; this study therefore emphasizes the setting in which decisions are actually made (Wright and Novak 1973). Capacity constraints remain important, but the study shows that they interact with incentives, professional routines, and stakeholder expectations rather than operating in isolation. Overall, the study provides a large, context-sensitive account of heat-related illness prevention that can inform future research, policy refinement, and professional practice in comparable settings. The analysis finds that outcomes for heat-related illness prevention in South Korea are uneven rather than uniform, with performance shaped by coordination quality, technical capacity, and the reliability of information systems. By comparing observed patterns with documented expectations, the study identifies where progress is plausible in the short term and where deeper structural change would be required. For researchers, the study offers a reproducible account of how heat-related illness prevention can be investigated in a setting where data are partial and context is consequential. The findings contribute to postdoctoral scholarship by linking detailed country-specific evidence to a broader argument about implementation, institutional fit, and applied research value. The evidence base combines technical reports spanning 1998-2002 with around 75 schools, allowing the analysis to connect documented patterns with interpretive judgement. The research design uses routine data review, chosen because it permits a structured reading of evidence under the conditions that characterize South Korea. This postdoctoral study examines heat-related illness prevention in South Korea, situating the problem within the broader field of public health.</p>",

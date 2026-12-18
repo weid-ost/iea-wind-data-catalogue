@@ -21,7 +21,9 @@ from harvest import config
 from harvest.adapters.base import SourceConfig, SourceUnreachable, run_adapter
 from harvest.adapters.zenodo import (
     MAPPING_VERSION,
+    MAX_COMMUNITY_RECORDS,
     ZENODO_API,
+    ZENODO_COMMUNITIES_API,
     ZenodoAdapter,
     access_status_for,
     names_subject,
@@ -134,6 +136,8 @@ class FakeClient:
             return FetchResult(url=url, status_code=None, changed=False, error=error)
         status = self._match(url, self.statuses)
         body = self._match(url, self.pages)
+        if callable(body):
+            body = body(url)
         if status is not None:
             return FetchResult(url=url, status_code=status, changed=True,
                                text=json.dumps(body) if body is not None else "")
@@ -151,6 +155,37 @@ SUBJECT = "metadata.subjects.subject"
 
 def listing(*payloads: dict[str, Any]) -> dict[str, Any]:
     return {"hits": {"total": len(payloads), "hits": list(payloads)}}
+
+
+#: What every community listing's URL carries, and nothing else's (#89).
+COMMUNITY = "/api/communities/"
+
+
+def community(slug: str) -> str:
+    """The token for one community's listing."""
+    return f"{COMMUNITY}{slug}/records"
+
+
+def slug_of(url: str) -> str:
+    return url.split(COMMUNITY, 1)[1].split("/", 1)[0]
+
+
+def members(*payloads: dict[str, Any]) -> Any:
+    """Each community's listing as Zenodo serves it: the records that name it."""
+    def answer(url: str) -> dict[str, Any]:
+        slug = slug_of(url)
+        return listing(*[
+            payload for payload in payloads
+            if slug in [c.get("id") for c in (payload.get("metadata") or {}).get("communities") or []]
+        ])
+    return answer
+
+
+def in_community(payload: dict[str, Any], *slugs: str) -> dict[str, Any]:
+    """A copy of ``payload`` that names ``slugs`` as its communities."""
+    copy = json.loads(json.dumps(payload))
+    copy["metadata"]["communities"] = [{"id": slug} for slug in slugs]
+    return copy
 
 
 # ---------------------------------------------------------------------------
@@ -652,8 +687,8 @@ class TestCommunitiesAndTasks:
         """The record is in two configured communities; both listings return it."""
         payload = raw_payload(fixture_by_id("zen-11-multi-community"))
         client = FakeClient(pages={
-            "communities=ieawindtask32": listing(payload),
-            "communities=iea_wind_task_43": listing(payload),
+            community("ieawindtask32"): listing(payload),
+            community("iea_wind_task_43"): listing(payload),
         })
         result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
         assert (result.seen, result.changed) == (1, 1)
@@ -755,7 +790,7 @@ class TestTombstone:
     ) -> None:
         good = raw_payload(fixture_by_id("zen-05-restricted-access"))
         dead = dict(self.tombstone, id=5890532)
-        client = FakeClient(pages={"communities=": listing(dead, good)})
+        client = FakeClient(pages={community("jam"): listing(dead, good), COMMUNITY: listing()})
         result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
         assert result.seen == 1
         assert result.identity_keys == ["10.5281/zenodo.18967947"]
@@ -896,7 +931,7 @@ class TestDescribe:
         payload = raw_payload(fixture_by_id(self.fixture_id))
         # The communities and the subject search (#31) list nothing; the
         # deposit is reached only by the describe step.
-        client = FakeClient(pages={"communities=": listing(), "?q=": listing(),
+        client = FakeClient(pages={COMMUNITY: listing(), "?q=": listing(),
                                    "/records/21619014": payload})
         adapter = configured_adapter(client)
         adapter.events_dir, adapter.today = events_dir, today
@@ -925,7 +960,7 @@ class TestDescribe:
     ) -> None:
         payload = raw_payload(fixture_by_id(self.fixture_id))
         self.held(events_dir, "datacite")
-        client = FakeClient(pages={"communities=": listing(payload)})
+        client = FakeClient(pages={COMMUNITY: members(payload)})
         adapter = configured_adapter(client)
         adapter.events_dir, adapter.today = events_dir, WEEKS[0]
         (raw,) = list(adapter.harvest())
@@ -943,7 +978,7 @@ class TestDescribe:
         )
         adapter, observations = self.harvest(events_dir, WEEKS[0])
         assert observations == []
-        assert all("communities=" in url or "?q=" in url for url in adapter.client.calls)
+        assert all(COMMUNITY in url or "?q=" in url for url in adapter.client.calls)
 
     def test_it_stops_when_the_hosts_time_is_spent_and_says_what_waits(
         self, events_dir: Path, monkeypatch: pytest.MonkeyPatch
@@ -953,7 +988,7 @@ class TestDescribe:
 
         self.held(events_dir, "datacite")
         monkeypatch.setattr(harvest_http.PACER, "spent", lambda url: "/records/" in url
-                            and "communities=" not in url)
+                            and COMMUNITY not in url)
         adapter, observations = self.harvest(events_dir, WEEKS[0])
         assert observations == []
         assert adapter.unread == [
@@ -971,14 +1006,14 @@ class TestDescribe:
     def test_a_record_that_does_not_answer_is_reported_unread(self, events_dir: Path) -> None:
         """H3: read-in-full means every DOI the catalogue asked about was answered (#40)."""
         adapter = self.describe_with(events_dir, FakeClient(
-            pages={"communities=": listing(), "?q=": listing()},
+            pages={COMMUNITY: listing(), "?q=": listing()},
             failures={"/records/21619014": "timed out"},
         ))
         assert adapter.unread == [f"describe: the Zenodo record of {self.CONCEPT}: timed out"]
 
     def test_an_unreadable_record_is_reported_unread(self, events_dir: Path) -> None:
         adapter = self.describe_with(events_dir, FakeClient(
-            pages={"communities=": listing(), "?q=": listing()},
+            pages={COMMUNITY: listing(), "?q=": listing()},
             statuses={"/records/21619014": 502},
         ))
         assert adapter.unread == [f"describe: the Zenodo record of {self.CONCEPT}: HTTP 502"]
@@ -986,7 +1021,7 @@ class TestDescribe:
     def test_a_record_zenodo_does_not_serve_is_no_failure(self, events_dir: Path) -> None:
         """A 404 is an answer: Zenodo does not hold it, and the run read what it asked."""
         adapter = self.describe_with(events_dir, FakeClient(
-            pages={"communities=": listing(), "?q=": listing()},
+            pages={COMMUNITY: listing(), "?q=": listing()},
         ))
         assert adapter.unread == []
 
@@ -994,17 +1029,17 @@ class TestDescribe:
         """`events_dir` is None for a directly-constructed adapter, and a
         describe step that reached for the default would read the live
         repository from inside a unit test."""
-        adapter = configured_adapter(FakeClient(pages={"communities=": listing()}))
+        adapter = configured_adapter(FakeClient(pages={COMMUNITY: listing()}))
         assert adapter.events_dir is None
         list(adapter.harvest())
-        assert all("/records/" not in url or "communities=" in url
+        assert all("/records/" not in url or COMMUNITY in url
                    for url in adapter.client.calls)
 
 
 class TestHarvest:
     def test_it_yields_verbatim_payloads(self, events_dir: Path) -> None:
         payload = raw_payload(fixture_by_id("zen-05-restricted-access"))
-        adapter = configured_adapter(FakeClient(pages={"communities=": listing(payload)}))
+        adapter = configured_adapter(FakeClient(pages={COMMUNITY: members(payload)}))
         observations = list(adapter.harvest())
         assert len(observations) == 1
         assert observations[0].payload == payload          # verbatim, no cleaning
@@ -1020,15 +1055,15 @@ class TestHarvest:
             payload["doi"] = f"10.5281/zenodo.{90000000 + index}"
             payload["conceptdoi"] = f"10.5281/zenodo.{80000000 + index}"
             payloads.append(payload)
-        adapter = configured_adapter(FakeClient(pages={"communities=": listing(*payloads)}))
+        adapter = configured_adapter(FakeClient(pages={COMMUNITY: members(*payloads)}))
         assert len(list(adapter.harvest())) == 12
 
     def test_it_asks_for_the_latest_version_of_each_concept_only(self) -> None:
-        adapter = configured_adapter(FakeClient(pages={"communities=": listing()}))
+        adapter = configured_adapter(FakeClient(pages={COMMUNITY: listing()}))
         list(adapter.harvest())
         assert adapter.client.calls
         for url in adapter.client.calls:
-            assert url.startswith(ZENODO_API)
+            assert url.startswith(ZENODO_COMMUNITIES_API if COMMUNITY in url else ZENODO_API)
             assert "all_versions=false" in url
             assert "size=25" in url
 
@@ -1036,7 +1071,7 @@ class TestHarvest:
         """x-26. Under the old cap on reads, the first community or two filled
         the budget and the other seven were never read at all."""
         payload = raw_payload(fixture_by_id("zen-05-restricted-access"))
-        client = FakeClient(pages={"communities=": listing(payload), SUBJECT: listing()})
+        client = FakeClient(pages={COMMUNITY: members(payload), SUBJECT: listing()})
         adapter = configured_adapter(client)
         list(adapter.harvest())
         assert len(adapter.communities()) == 11
@@ -1055,32 +1090,32 @@ class TestHarvest:
     def test_one_dead_community_does_not_cost_the_others(self, events_dir: Path) -> None:
         payload = raw_payload(fixture_by_id("zen-05-restricted-access"))
         client = FakeClient(
-            pages={"communities=ieawindtask32": listing(payload)},
-            failures={"communities=iea_wind_task_43": "HTTP 503"},
+            pages={community("jam"): listing(payload)},
+            failures={community("iea_wind_task_43"): "HTTP 503"},
         )
         result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
         assert result.reachable is True and result.changed == 1
 
     def test_a_garbled_body_does_not_crash_the_run(self, events_dir: Path) -> None:
-        client = FakeClient(pages={"communities=": {"unexpected": "shape"}})
+        client = FakeClient(pages={COMMUNITY: {"unexpected": "shape"}})
         result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
         assert result.reachable is False and result.seen == 0
 
     def test_an_empty_answer_is_not_an_error(self, events_dir: Path) -> None:
         """Zenodo is never asked conditionally (#29): its listings send no validator."""
-        client = FakeClient(statuses={"communities=": 200})
+        client = FakeClient(statuses={COMMUNITY: 200})
         result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
         assert result.reachable is True and result.seen == 0
 
     def test_it_never_touches_a_files_endpoint(self) -> None:
         """Metadata and links only — the catalogue never mirrors a file."""
         payload = raw_payload(fixture_by_id("zen-02-concept-vs-version"))
-        client = FakeClient(pages={"communities=": listing(payload)})
+        client = FakeClient(pages={COMMUNITY: members(payload)})
         list(configured_adapter(client).harvest())
         assert not any("/files" in url or "/versions" in url for url in client.calls)
 
     def test_it_closes_only_the_client_it_opened(self) -> None:
-        client = FakeClient(pages={"communities=": listing()})
+        client = FakeClient(pages={COMMUNITY: listing()})
         adapter = configured_adapter(client)
         list(adapter.harvest())
         adapter.close()
@@ -1089,7 +1124,7 @@ class TestHarvest:
 
 class TestChangeDetectionEndToEnd:
     def _client(self, payload: dict[str, Any]) -> FakeClient:
-        return FakeClient(pages={"communities=": listing(payload)})
+        return FakeClient(pages={COMMUNITY: members(payload)})
 
     def test_a_second_run_with_unchanged_source_keys_writes_nothing(
         self, events_dir: Path
@@ -1137,19 +1172,18 @@ class TestConfiguration:
         assert ZenodoAdapter.tier == 1
 
     def test_the_configured_communities_are_used_in_order(self) -> None:
-        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing()})
+        client = FakeClient(pages={COMMUNITY: listing(), SUBJECT: listing()})
         adapter = configured_adapter(client)
         list(adapter.harvest())
         declared = [entry["slug"] for entry in adapter.communities()]
-        called = [url.split("communities=")[1].split("&")[0]
-                  for url in client.calls if "communities=" in url]
+        called = [slug_of(url) for url in client.calls if COMMUNITY in url]
         assert called == declared
         # The subject searches follow the communities (#31).
         assert all(SUBJECT in url for url in client.calls[len(declared):])
         assert len(client.calls) == len(declared) + len(adapter.subjects())
 
     def test_it_falls_back_to_verified_communities_with_no_config(self) -> None:
-        client = FakeClient(pages={"communities=": listing()})
+        client = FakeClient(pages={COMMUNITY: listing()})
         adapter = ZenodoAdapter(client=client)
         list(adapter.harvest())
         assert any("iea_wind_task_43" in url for url in client.calls)
@@ -1230,13 +1264,19 @@ def page_of(payloads: list[dict[str, Any]], total: int) -> dict[str, Any]:
 class TestEveryPage:
     """A community lists 25 records a page. In December 2026 the catalogue held
     27 of the Task 43 community's 55 records, 25 of Task 52's 49 and 25 of
-    Task 32's 39: the first page of each, and nothing after it."""
+    Task 32's 39: the first page of each, and nothing after it.
+
+    The records are built on zen-05, which is in the ``jam`` community, so the
+    ``jam`` listing serves them and every other community lists nothing."""
+
+    JAM = community("jam")
 
     def test_it_reads_a_community_to_its_last_page(self) -> None:
         records = distinct_records(30)
         client = FakeClient(pages={
             "page=2": page_of(records[25:], total=30),
-            "communities=": page_of(records[:25], total=30),
+            self.JAM: page_of(records[:25], total=30),
+            COMMUNITY: listing(),
         })
         yielded = [raw.source_id for raw in configured_adapter(client).harvest()]
         assert len(yielded) == len(set(yielded)) == 30
@@ -1245,22 +1285,22 @@ class TestEveryPage:
 
     def test_a_full_last_page_ends_at_the_stated_total(self) -> None:
         records = distinct_records(25)
-        client = FakeClient(pages={"communities=": page_of(records, total=25)})
+        client = FakeClient(pages={self.JAM: page_of(records, total=25), COMMUNITY: listing()})
         list(configured_adapter(client).harvest())
         assert not any("page=2" in url for url in client.calls)
 
     def test_a_listing_that_ignores_the_page_number_cannot_loop(self) -> None:
         """A server that answers every page with page 1 must not keep the run
         asking forever."""
-        client = FakeClient(pages={"communities=": page_of(distinct_records(25), total=1000),
-                                   SUBJECT: listing()})
+        client = FakeClient(pages={self.JAM: page_of(distinct_records(25), total=1000),
+                                   COMMUNITY: listing(), SUBJECT: listing()})
         adapter = configured_adapter(client)
         assert len(list(adapter.harvest())) == 25
-        assert len(client.calls) == 2 * len(adapter.communities()) + len(adapter.subjects())
+        assert len(client.calls) == len(adapter.communities()) + 1 + len(adapter.subjects())
 
     def test_a_failed_later_page_keeps_the_pages_already_read(self, events_dir: Path) -> None:
         client = FakeClient(
-            pages={"communities=": page_of(distinct_records(25), total=30)},
+            pages={self.JAM: page_of(distinct_records(25), total=30), COMMUNITY: listing()},
             failures={"page=2": "HTTP 503"},
         )
         result = run_adapter(configured_adapter(client), max_changes=100, events_dir=events_dir)
@@ -1270,20 +1310,155 @@ class TestEveryPage:
         """#40: the run report names each page it could not read, so the site
         says Zenodo was read in part instead of saying nothing."""
         client = FakeClient(
-            pages={"communities=": page_of(distinct_records(25), total=30), SUBJECT: listing()},
+            pages={self.JAM: page_of(distinct_records(25), total=30), COMMUNITY: listing(),
+                   SUBJECT: listing()},
             failures={"page=2": "HTTP 503"},
         )
         adapter = configured_adapter(client)
         result = run_adapter(adapter, max_changes=100, events_dir=events_dir)
-        assert result.unread == [
-            f"community:{community['slug']} page 2: HTTP 503" for community in adapter.communities()
-        ]
+        assert result.unread == ["community:jam page 2: HTTP 503"]
 
     def test_every_page_read_leaves_nothing_unread(self, events_dir: Path) -> None:
-        client = FakeClient(pages={"communities=": page_of(distinct_records(25), total=25),
-                                   SUBJECT: listing()})
+        client = FakeClient(pages={self.JAM: page_of(distinct_records(25), total=25),
+                                   COMMUNITY: listing(), SUBJECT: listing()})
         result = run_adapter(configured_adapter(client), max_changes=100, events_dir=events_dir)
         assert result.reachable is True and result.unread == []
+
+
+# ---------------------------------------------------------------------------
+# #89 — a community listing is checked before any of it is used
+# ---------------------------------------------------------------------------
+
+
+class TestTheCommunityListingIsChecked:
+    """zen-15, zen-16: on 17 December 2026 two community listings served records
+    from all of Zenodo, and 50 unrelated deposits were listed as Task 54 and
+    Task 56 work. Membership is a direct attribution, so the community must
+    list the record and the record must name the community."""
+
+    UNFILTERED = "zen-15-unfiltered-community-listing"
+    OUTSIDE = "zen-16-record-outside-its-listing"
+
+    def unfiltered(self) -> dict[str, Any]:
+        return load(FIXTURES / fixture_by_id(self.UNFILTERED)["raw"])
+
+    def dseams(self) -> dict[str, Any]:
+        return load(FIXTURES / fixture_by_id(self.OUTSIDE)["raw"])
+
+    def genuine(self) -> dict[str, Any]:
+        return raw_payload(fixture_by_id("zen-10-diacritics"))       # in coldclimatewind
+
+    def test_it_reads_each_community_at_the_community_s_own_endpoint(self) -> None:
+        """The query filter widens to all of Zenodo when the slug cannot be
+        resolved; the community's own endpoint answers 404 (zen-15)."""
+        client = FakeClient(pages={COMMUNITY: listing(), SUBJECT: listing()})
+        adapter = configured_adapter(client)
+        list(adapter.harvest())
+        listed = [url for url in client.calls if SUBJECT not in url]
+        assert listed == [
+            f"{ZENODO_COMMUNITIES_API}/{entry['slug']}/records"
+            "?size=25&sort=mostrecent&all_versions=false"
+            for entry in adapter.communities()
+        ]
+        assert not any("communities=" in url for url in client.calls)
+
+    def test_the_capture_is_what_an_unresolved_filter_serves(self) -> None:
+        fixture = fixture_by_id(self.UNFILTERED)
+        assert self.unfiltered()["hits"]["total"] == fixture["stated_total"] > MAX_COMMUNITY_RECORDS
+        assert fixture["scoped_endpoint_status"] == 404
+
+    def test_a_listing_the_size_of_zenodo_is_refused_whole(self, events_dir: Path) -> None:
+        client = FakeClient(pages={community("coldclimatewind"): self.unfiltered(),
+                                   COMMUNITY: members(self.genuine()), SUBJECT: listing()})
+        adapter = configured_adapter(client)
+        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        assert result.changed == 0 and result.reachable is True
+        assert result.unread == [
+            "community:coldclimatewind page 1: refused as implausible; see the run's alarms"
+        ]
+        (alarm,) = adapter.alarms
+        assert alarm["type"] == "implausible_listing" and alarm["route"] == "community:coldclimatewind"
+        assert alarm["total"] == 8105037
+        assert "8,105,037" in alarm["detail"] and f"{MAX_COMMUNITY_RECORDS:,}" in alarm["detail"]
+        assert "max_community_records" in alarm["detail"]
+        assert "raise max_community_records" in alarm["action"]
+        assert "https://zenodo.org/communities/coldclimatewind" in alarm["action"]
+
+    def test_only_the_refused_listing_is_lost(self, events_dir: Path) -> None:
+        jam = raw_payload(fixture_by_id("zen-05-restricted-access"))
+        client = FakeClient(pages={community("coldclimatewind"): self.unfiltered(),
+                                   COMMUNITY: members(jam), SUBJECT: listing()})
+        result = run_adapter(configured_adapter(client), max_changes=50, events_dir=events_dir)
+        assert result.identity_keys == ["10.5281/zenodo.18967947"]
+
+    def test_the_ceiling_is_sources_yaml_s(self) -> None:
+        zenodo = config.load_sources()["zenodo"]
+        assert zenodo["max_community_records"] == MAX_COMMUNITY_RECORDS
+        adapter = ZenodoAdapter(config=SourceConfig.from_mapping(
+            "zenodo", {**zenodo, "max_community_records": 9_000_000}))
+        client = FakeClient(pages={community("coldclimatewind"): self.unfiltered(),
+                                   COMMUNITY: listing(), SUBJECT: listing()})
+        adapter.client = client
+        list(adapter.harvest())
+        # Under a ceiling of nine million the size passes; the membership check
+        # still refuses it, because the hit it serves names no community.
+        (alarm,) = adapter.alarms
+        assert "total" not in alarm and alarm["record"]
+
+    def test_a_record_that_does_not_name_the_community_refuses_the_listing(
+        self, events_dir: Path
+    ) -> None:
+        """zen-16: d-SEAMS, served under coldclimatewind, names only d-seams.
+        Its genuine neighbour on the same listing is not used either."""
+        client = FakeClient(pages={
+            community("coldclimatewind"): listing(self.genuine(), self.dseams()),
+            COMMUNITY: listing(), SUBJECT: listing(),
+        })
+        adapter = configured_adapter(client)
+        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        assert result.changed == 0
+        assert result.unread == [
+            "community:coldclimatewind page 1: refused as implausible; see the run's alarms"
+        ]
+        (alarm,) = adapter.alarms
+        assert alarm["record"] == "25330198"
+        assert "d-seams" in alarm["detail"] and "not coldclimatewind" in alarm["detail"]
+        assert "https://zenodo.org/records/25330198" in alarm["action"]
+
+    def test_a_refusal_on_a_later_page_uses_nothing_from_the_earlier_ones(
+        self, events_dir: Path
+    ) -> None:
+        records = [in_community(r, "coldclimatewind") for r in distinct_records(25)]
+        client = FakeClient(pages={
+            "page=2": page_of([self.dseams()], total=26),
+            community("coldclimatewind"): page_of(records, total=26),
+            COMMUNITY: listing(), SUBJECT: listing(),
+        })
+        adapter = configured_adapter(client)
+        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        assert result.changed == 0
+        assert result.unread == [
+            "community:coldclimatewind page 2: refused as implausible; see the run's alarms"
+        ]
+
+    def test_a_community_zenodo_cannot_resolve_is_unread_and_no_alarm(
+        self, events_dir: Path
+    ) -> None:
+        """A 404 is the endpoint working: Zenodo is read in part, as for any dead page."""
+        client = FakeClient(pages={COMMUNITY: members(self.genuine()), SUBJECT: listing()},
+                            statuses={community("jam"): 404})
+        adapter = configured_adapter(client)
+        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        assert result.unread == ["community:jam page 1: HTTP 404"]
+        assert adapter.alarms == [] and result.changed == 1
+
+    def test_the_alarms_are_cleared_for_each_run(self, events_dir: Path) -> None:
+        client = FakeClient(pages={community("coldclimatewind"): self.unfiltered(),
+                                   COMMUNITY: listing(), SUBJECT: listing()})
+        adapter = configured_adapter(client)
+        run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        assert len(adapter.alarms) == 1
 
 
 # ---------------------------------------------------------------------------
@@ -1310,7 +1485,7 @@ class TestSubjectSearch:
 
     def test_a_deposit_outside_every_community_is_found_by_its_keywords(self) -> None:
         payload = raw_payload(fixture_by_id(self.FIXTURE))
-        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing(payload)})
+        client = FakeClient(pages={COMMUNITY: listing(), SUBJECT: listing(payload)})
         observations = list(configured_adapter(client).harvest())
         assert [raw.source_id for raw in observations] == ["24574380"]
         assert observations[0].discovered_via == fixture_by_id(self.FIXTURE)["discovered_via"]
@@ -1325,13 +1500,14 @@ class TestSubjectSearch:
         """A hit whose own keywords do not name IEA Wind is not kept, so the
         route only ever reaches what says it is IEA Wind's (ADR-0043 §2)."""
         payload = keyworded(raw_payload(fixture_by_id(self.FIXTURE)), "Wind energy", "Benchmark")
-        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing(payload)})
+        client = FakeClient(pages={COMMUNITY: listing(), SUBJECT: listing(payload)})
         assert list(configured_adapter(client).harvest()) == []
 
     def test_a_record_a_community_lists_is_yielded_once_under_the_community(self) -> None:
         payload = raw_payload(fixture_by_id(self.FIXTURE))
-        client = FakeClient(pages={"communities=iea_wind_task_43": listing(payload),
-                                   "communities=": listing(), SUBJECT: listing(payload)})
+        payload = in_community(payload, "iea_wind_task_43")
+        client = FakeClient(pages={community("iea_wind_task_43"): listing(payload),
+                                   COMMUNITY: listing(), SUBJECT: listing(payload)})
         observations = list(configured_adapter(client).harvest())
         assert [raw.discovered_via for raw in observations] == [["community:iea_wind_task_43"]]
 
@@ -1340,14 +1516,14 @@ class TestSubjectSearch:
         client = FakeClient(pages={
             "page=2": page_of(records[25:], total=30),
             SUBJECT: page_of(records[:25], total=30),
-            "communities=": listing(),
+            COMMUNITY: listing(),
         })
         yielded = list(configured_adapter(client).harvest())
         assert len(yielded) == 30
         assert {route for raw in yielded for route in raw.discovered_via} == {"subject:IEA Wind"}
 
     def test_a_failed_search_makes_the_source_read_in_part(self, events_dir: Path) -> None:
-        client = FakeClient(pages={"communities=": listing()}, failures={SUBJECT: "HTTP 503"})
+        client = FakeClient(pages={COMMUNITY: listing()}, failures={SUBJECT: "HTTP 503"})
         result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
         assert result.reachable is True
         assert result.unread == ["subject:IEA Wind page 1: HTTP 503"]
@@ -1356,7 +1532,7 @@ class TestSubjectSearch:
         from harvest.inclusion import generic_routes, retired_routes
 
         payload = raw_payload(fixture_by_id(self.FIXTURE))
-        client = FakeClient(pages={"communities=": listing(), SUBJECT: listing(payload)})
+        client = FakeClient(pages={COMMUNITY: listing(), SUBJECT: listing(payload)})
         run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
         resolved = resolve("10.5281/zenodo.24574379", events_dir=events_dir)
         assert resolved.discovered_via == ["subject:IEA Wind"]

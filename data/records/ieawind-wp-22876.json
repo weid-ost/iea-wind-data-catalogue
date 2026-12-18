@@ -10,7 +10,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 11 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-11\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Recommended practices\",\"provenance\":\"api\",\"route\":\"publications:recommended-practices\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Tagged Task 11 in IEA Wind's publications\",\"provenance\":\"api\",\"task\":\"task-11\",\"url\":\"https://iea-wind.org/publications/rp-02-estimation-of-cost-of-energy-from-wind-energy-conversion-systems/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Recommended practices\",\"provenance\":\"api\",\"route\":\"publications:recommended-practices\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
     },
     {
       "key": "first_seen",
@@ -34,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "On the Task 11 page at iea-wind.org; in IEA Wind's publications, under Recommended practices."
+      "value": "Tagged Task 11 in IEA Wind's publications; in IEA Wind's publications, under Recommended practices."
     },
     {
       "key": "last_seen",

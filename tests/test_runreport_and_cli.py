@@ -513,3 +513,75 @@ class TestTheHeartbeatSurvivesTheRunFailing:
         payload = read_run_report(root=repo)
         assert payload["ok"] is False
         assert any(notice.get("type") == "run_failed" for notice in payload["notices"])
+
+
+class TestAnAlarmMakesAHumanLook:
+    """#89: a source that answers something the catalogue refuses to believe.
+
+    The run still completes, writes its report and passes the gate, so the
+    workflow commits and deploys it. ``harvest run`` exits 3, and the workflow
+    then fails its ``alarm`` job, so the run goes red and someone looks.
+    """
+
+    ALARM = {
+        "type": "implausible_listing", "source": "zenodo", "route": "community:coldclimatewind",
+        "detail": "Zenodo listed 8,105,037 records for the community coldclimatewind.",
+        "action": "If the community really holds this many records, raise max_community_records.",
+        "total": 8105037,
+    }
+
+    def alarming(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from harvest.adapters.zenodo import ZenodoAdapter
+
+        alarm = self.ALARM
+
+        def harvest(self):  # noqa: ANN001, ANN202
+            self.alarms.append(dict(alarm))
+            return iter(())
+
+        monkeypatch.setattr(ZenodoAdapter, "harvest", harvest)
+
+    def test_the_run_exits_3_and_the_report_carries_the_alarm(
+        self, repo: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from harvest.cli import ALARM_EXIT
+
+        self.alarming(monkeypatch)
+        assert ALARM_EXIT == 3
+        assert main(["--root", str(repo), "run", "--source", "zenodo"]) == ALARM_EXIT
+        payload = read_run_report(root=repo)
+        assert payload["alarms"] == [self.ALARM]
+        assert payload["ok"] is True, "an alarm is not a failed run: it is committed and deployed"
+
+    def test_a_run_without_one_reports_none(self, repo: Path) -> None:
+        assert main(["--root", str(repo), "run", *only_stubs()]) == 0
+        assert read_run_report(root=repo)["alarms"] == []
+
+    def test_in_github_actions_it_is_an_error_annotation_saying_what_to_do(
+        self, repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+        self.alarming(monkeypatch)
+        monkeypatch.setenv("GITHUB_ACTIONS", "true")
+        main(["--root", str(repo), "run", "--source", "zenodo"])
+        out = capsys.readouterr()
+        [line] = [line for line in out.out.splitlines() if line.startswith("::error ")]
+        assert line.startswith(
+            "::error title=zenodo%3A implausible_listing (community%3Acoldclimatewind)::"
+        )
+        assert "8,105,037" in line and "What to do: If the community really holds" in line
+        assert "ALARM" in out.err
+
+    def test_a_failed_gate_still_exits_1(self, repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        """The gate is the stronger failure: the workflow must not commit its records."""
+        import harvest.cli as cli
+
+        self.alarming(monkeypatch)
+        real = cli.materialize_all
+
+        def failing(*args, **kwargs):  # noqa: ANN002, ANN003, ANN202
+            outcome = real(*args, **kwargs)
+            outcome.violations.append("a violation")
+            return outcome
+
+        monkeypatch.setattr(cli, "materialize_all", failing)
+        assert main(["--root", str(repo), "run", "--source", "zenodo"]) == 1

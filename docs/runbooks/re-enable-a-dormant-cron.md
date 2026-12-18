@@ -96,6 +96,10 @@ to verify after any change to it:
 - Permissions scoped: `contents: write` and `id-token: write` (for the keyless
   Claude token exchange, [[set-up-claude-federation]]) on the harvest job;
   `pages: write` and `id-token: write` on the deploy job.
+- **An alarm never stops the commit or the deploy.** `harvest run` exits 3
+  when a source raised one (#89): the Harvest step succeeds, the run is
+  committed and deployed, and only the separate `alarm` job fails. Only exit 1
+  (the CKAN gate, or a crash) fails the Harvest step.
 - **Never run the harvest workflow on `pull_request`.**
 - Set `permissions:` explicitly at the job level rather than relying on
   repository defaults.

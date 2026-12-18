@@ -13,6 +13,24 @@ tags: [llm, degradation, operations]
 
 ## Status
 
+> **Amended 2026-12-18 (#89): an implausible answer makes the run go red,
+> though the run itself succeeds.** This ADR's Consequences argued against
+> failing loudly in CI, because a red badge nobody sees in a dormant
+> repository is worth less than a report. That holds for a source that cannot
+> be reached. It does not hold for a source that answers, wrongly: on 17
+> December 2026 Zenodo answered two community listings with records from all
+> of Zenodo, and the run report said nothing a human would read before 50
+> unrelated deposits were listed as Task work. So a source can now raise an
+> **alarm** (`Adapter.alarms`, `last-run.json -> alarms`): something it refused
+> to believe and did not use, with what was seen, why, and what to do. `harvest
+> run` exits 3. The workflow treats that run as sound: it commits it, which
+> keeps the heartbeat, and builds and deploys the site. Then a separate
+> `alarm` job fails, so the workflow run is red, GitHub emails whoever last
+> changed the schedule, and the error annotations say what to do, which may
+> simply be to raise a threshold. An unreachable source, an unavailable model
+> and a page read in part are still reported, never alarms; the CKAN gate is
+> still the one thing that fails the harvest itself.
+
 > **Amended 2026-12-15 (#40): the degradation notice is on the home page, and
 > it names each source with the date it was last read.** The mitigation below
 > had lapsed. From September 2026 the home page drew a status card of its own

@@ -10,7 +10,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"On the Task 11 page at iea-wind.org\",\"provenance\":\"api\",\"task\":\"task-11\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Topical expert meeting tem\",\"provenance\":\"api\",\"route\":\"publications:topical-expert-meeting-tem\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Tagged Task 11 in IEA Wind's publications\",\"provenance\":\"api\",\"task\":\"task-11\",\"url\":\"https://iea-wind.org/publications/78_measurement-best-practices/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T14:10:27Z\",\"label\":\"In IEA Wind's publications, under Topical expert meeting tem\",\"provenance\":\"api\",\"route\":\"publications:topical-expert-meeting-tem\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"}]"
     },
     {
       "key": "first_seen",
@@ -34,7 +34,7 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "On the Task 11 page at iea-wind.org; in IEA Wind's publications, under Topical expert meeting tem."
+      "value": "Tagged Task 11 in IEA Wind's publications; in IEA Wind's publications, under Topical expert meeting tem."
     },
     {
       "key": "last_seen",

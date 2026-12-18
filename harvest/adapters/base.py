@@ -225,12 +225,23 @@ class Adapter(ABC):
     #: run and reports it after, which makes the source read in part (#40).
     unread: list[str]
 
+    #: What a human has to look at (#89): a source that answered, but answered
+    #: something the catalogue refused to believe, such as a community listing
+    #: the size of all of Zenodo. Each is a dict with ``type``, ``source``,
+    #: ``detail`` (what was seen and why it was refused) and ``action`` (what to
+    #: do). The run report carries them in ``alarms``, ``harvest run`` exits 3,
+    #: and the workflow commits and deploys the run, then fails its ``alarm``
+    #: job. An unreachable source is never an alarm: it is reported, not fatal
+    #: (ADR-0031).
+    alarms: list[dict[str, Any]]
+
     def __init__(self, config: SourceConfig | None = None, client: Any = None) -> None:
         self.config = config or SourceConfig(name=self.source_name)
         self.client = client
         self.events_dir = None
         self.fetch_state = FetchState()
         self.unread = []
+        self.alarms = []
 
     # -- the two methods every adapter implements --------------------------
     @abstractmethod
@@ -483,6 +494,7 @@ def run_adapter(
     # nothing else may assume a default (see Adapter.events_dir).
     adapter.events_dir = events_dir if events_dir is not None else _config.events_dir()
     adapter.unread = []
+    adapter.alarms = []
     # The harvest is one thread and reads one source at a time, so a request
     # the pacer refuses to send while this source is read is this source's.
     skipped_before = {host: pace.skipped for host, pace in _http.PACER.hosts.items()}
