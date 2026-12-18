@@ -2,7 +2,7 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Creative Commons Attribution, which is an open licence, so anyone may read the work."
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “CW LAC Overview LAC Working Group.pdf”."
     },
     {
       "key": "access_status",
@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-14T20:55:42Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.25010288\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.25010288\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:24:26Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/25010289\"}]"
     },
     {
       "key": "doi",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-12-14T20:55:42Z"
+      "value": "2026-12-18T16:20:00Z"
     },
     {
       "key": "identity_key",
@@ -46,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:03:48Z"
+      "value": "2026-12-18T16:24:26Z"
     },
     {
       "key": "license_mapped",
@@ -62,7 +62,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
@@ -110,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.25010288\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.25010288\",\"https://zenodo.org/records/25010289\"]"
     },
     {
       "key": "withdrawn",
@@ -123,7 +123,13 @@
   "notes": "Presentation at the IEA Wind Task 52 Working Group on Lidar-Assisted Control",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "CW LAC Overview LAC Working Group.pdf",
+      "url": "https://zenodo.org/records/25010289/files/CW%20LAC%20Overview%20LAC%20Working%20Group.pdf"
+    }
+  ],
   "state": "active",
   "tags": [],
   "title": "Continuous Wave Lidar for Lidar Assisted Control",

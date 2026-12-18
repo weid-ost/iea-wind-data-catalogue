@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1049/icp.2022.2830\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-09-08T15:31:12Z\",\"label\":\"Its OSTI full text mentions “IEA Wind Task”, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1995466\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:28Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1995466\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:59Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1049/icp.2022.2830\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:05:54Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1995466\"}]"
     },
     {
       "key": "container",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-09-01T23:20:47Z"
+      "value": "2026-12-18T16:05:54Z"
     },
     {
       "key": "identity_key",
@@ -46,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:39:36Z"
+      "value": "2026-12-18T16:20:59Z"
     },
     {
       "key": "lifecycle_state",

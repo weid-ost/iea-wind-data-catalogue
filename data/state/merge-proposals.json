@@ -1,5 +1,14 @@
 {
-  "merges": [],
+  "merges": [
+    {
+      "automatic": true,
+      "confidence": 0.99,
+      "evidence": "10.48550/arxiv.2006.07598 declares IsVersionOf 10.1088/1742-6596/1618/2/022025; the concept DOI is listed and the version DOI is linked from it",
+      "kind": "version-pair",
+      "primary": "10.1088/1742-6596/1618/2/022025",
+      "secondary": "10.48550/arxiv.2006.07598"
+    }
+  ],
   "note": "Fuzzy matches proposed by `python -m harvest dedupe`. Nothing here has been applied. Confirm one by writing the merge annotation (see docs/runbooks/correct-a-record.md); reject one by leaving it alone.",
   "proposals": [
     {
@@ -37,6 +46,22 @@
     {
       "automatic": false,
       "confidence": 1.0,
+      "evidence": "title similarity 1.00 with the same first author (rodrigo) and year (2014); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.1088/1742-6596/524/1/012105",
+      "secondary": "10.5281/zenodo.4088286"
+    },
+    {
+      "automatic": false,
+      "confidence": 1.0,
+      "evidence": "title similarity 1.00 with the same first author (rodrigo) and year (2017); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.1088/1742-6596/854/1/012037",
+      "secondary": "10.5281/zenodo.4090657"
+    },
+    {
+      "automatic": false,
+      "confidence": 1.0,
       "evidence": "title similarity 1.00 with the same first author (robertson) and year (2014); no shared DOI — REVIEW REQUIRED",
       "kind": "fuzzy-title",
       "primary": "10.1115/omae2014-24040",
@@ -44,11 +69,11 @@
     },
     {
       "automatic": false,
-      "confidence": 0.9935,
-      "evidence": "title similarity 0.99 with the same first author (honing) and year (2026); no shared DOI — REVIEW REQUIRED",
+      "confidence": 1.0,
+      "evidence": "title similarity 1.00 with the same first author (holttinen) and year (2008); no shared DOI — REVIEW REQUIRED",
       "kind": "fuzzy-title",
-      "primary": "10.24406/publica-8751",
-      "secondary": "10.5194/wes-11-1531-2026"
+      "primary": "10.2172/1218407",
+      "secondary": "osti|1043752"
     },
     {
       "automatic": false,
@@ -57,14 +82,6 @@
       "kind": "fuzzy-title",
       "primary": "10.2514/6.2021-1412",
       "secondary": "osti|1769876"
-    },
-    {
-      "automatic": false,
-      "confidence": 0.9459,
-      "evidence": "title similarity 0.95 with the same first author (sirkis) and year (2026); no shared DOI — REVIEW REQUIRED",
-      "kind": "fuzzy-title",
-      "primary": "10.5194/wes-11-1429-2026",
-      "secondary": "10.5281/zenodo.19055043"
     },
     {
       "automatic": false,
@@ -105,6 +122,22 @@
       "kind": "fuzzy-title",
       "primary": "10.5281/zenodo.4094623",
       "secondary": "10.5281/zenodo.4094631"
+    },
+    {
+      "automatic": false,
+      "confidence": 1.0,
+      "evidence": "title similarity 1.00 with the same first author (voneisenhartrothe) and year (2021); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "10.5281/zenodo.5713971",
+      "secondary": "10.5281/zenodo.5714037"
+    },
+    {
+      "automatic": false,
+      "confidence": 1.0,
+      "evidence": "title similarity 1.00 with the same first author (nichols) and year (2009); no shared DOI — REVIEW REQUIRED",
+      "kind": "fuzzy-title",
+      "primary": "osti|1022382",
+      "secondary": "osti|947436"
     }
   ]
 }

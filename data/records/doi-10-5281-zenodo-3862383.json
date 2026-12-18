@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:28:06Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 32 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-32\",\"system\":\"ieawind\",\"task\":\"task-32\",\"url\":\"https://iea-wind.org/publications/a-review-of-guidance-for-using-ground-based-vertically-profiling-wind-lidar-for-wind-resource-assessment/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-08T15:27:56Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3862383\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository IEA-Wind-Task-32/RP15-status-update\",\"provenance\":\"api\",\"url\":\"https://github.com/IEA-Wind-Task-32/RP15-status-update\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:23:14Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:19:52Z\",\"label\":\"On the Task 32 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-32\",\"system\":\"ieawind\",\"task\":\"task-32\",\"url\":\"https://iea-wind.org/publications/a-review-of-guidance-for-using-ground-based-vertically-profiling-wind-lidar-for-wind-resource-assessment/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3862383\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:19:52Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository IEA-Wind-Task-32/RP15-status-update\",\"provenance\":\"api\",\"url\":\"https://github.com/IEA-Wind-Task-32/RP15-status-update\"}]"
     },
     {
       "key": "doi",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-09-01T23:20:28Z"
+      "value": "2026-12-18T16:19:52Z"
     },
     {
       "key": "identity_key",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:03:48Z"
+      "value": "2026-12-18T16:23:14Z"
     },
     {
       "key": "license_mapped",

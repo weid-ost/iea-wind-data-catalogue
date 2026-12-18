@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:48:01Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:30:36Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/en16041900\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/1810067\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/1810067\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.ejcon.2023.100867\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.ejcon.2023.100867\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:19:52Z\",\"label\":\"On the Task 48 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-48\",\"system\":\"ieawind\",\"task\":\"task-48\",\"url\":\"https://iea-wind.org/task48/t48-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:22:46Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.3390/en16041900\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/1810067\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/1810067\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.ejcon.2023.100867\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.ejcon.2023.100867\"}]"
     },
     {
       "key": "container",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-12-15T11:48:01Z"
+      "value": "2026-12-18T16:19:52Z"
     },
     {
       "key": "identity_key",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T13:30:36Z"
+      "value": "2026-12-18T16:22:46Z"
     },
     {
       "key": "license_mapped",
