@@ -109,6 +109,7 @@ Prints `data/state/last-run.json`. What to look at, in order:
 | Field | Means |
 |---|---|
 | `ok` | did the CKAN gate pass |
+| `alarms` | **read these first.** Each is something a source answered that the harvest refused to believe, and did not use: today, a Zenodo community listing over `sources.yaml -> zenodo.max_community_records`, or one that served a record not naming the community (#89, fixtures `zen-15`, `zen-16`). Each says what was seen (`detail`) and what to do (`action`). `harvest run` exits 3; in CI the run is committed and deployed, then the `alarm` job fails (§7) |
 | `sources.<name>.implemented` | `false` = its `harvest()` raised `NotImplementedError`, or its module failed to import (`no adapter registered for source …` in `errors`; the import error is in the log). **All seven are built, so this should never be `false`** |
 | `sources.<name>.reachable` | `false` = network, auth wall, robots, or an exception; see `errors` |
 | `sources.<name>.read` / `unread` | `read-in-full`, `read-in-part` or `not-read` (#40). `unread` lists what a source that answered could not give: a failed page or query, or requests its host's time budget stopped. Read in part is not a failure; the next run asks for all of it again |
@@ -223,6 +224,7 @@ system — do not hammer it.
 | `map failed for <system>:<id>` | one record's payload broke `map()` | only that record is lost; capture it as a fixture and fix `map()` |
 | `slug collision: …` | a hand-edited or renamed event log claims another identity's slug. Two harvested identities that render to one slug no longer collide: the second takes a disambiguated slug (site-07, `tests/test_events.py`) | fix the log file by hand; never loosen the slugifier |
 | `validate-ckan-compat: FAIL` | a record would be refused by CKAN | [[materialize-and-validate]] §4 |
+| `harvest run: ALARM — zenodo: implausible_listing (community:<slug>)`, exit 3; in CI the `alarm` job ("a source answered implausibly") fails after the harvest committed and the site deployed | a Zenodo community listing was refused (#89): it stated more records than `max_community_records` (a listing whose community filter was not applied states all of Zenodo, about 8.1 million), or it served a record whose own `metadata.communities` does not name the community. Nothing from that listing was used, and the community's records from earlier runs are untouched | do what the alarm's `action` says. Open the community's page and compare its count: if it has really grown past the ceiling, raise `max_community_records` in `sources.yaml`. If a record really is in the community but Zenodo's metadata says otherwise, Zenodo has changed how it states membership: fix `ZenodoAdapter._read_community`. Otherwise it was a Zenodo fault, and the next run reads the listing again |
 
 Nothing in this table should stop the run. If an exception escapes
 `run_adapter`, that is a bug in `run_adapter`, not in your adapter.

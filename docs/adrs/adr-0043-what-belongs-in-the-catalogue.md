@@ -13,6 +13,23 @@ tags: [scope, inclusion, provenance, harvest]
 
 ## Status
 
+> **Amended 2026-12-18 (#89): a Zenodo community's membership is stated
+> both ways, or it attributes nothing.** On 17 December 2026 Zenodo, during an
+> outage, answered two community listings (`ieawindtask56-oc7-wp22`,
+> `coldclimatewind`) with records from all of Zenodo: `?communities=<slug>`
+> drops the filter when the slug cannot be resolved, and still answers 200. The
+> route was all a `direct` claim rested on, so 50 unrelated deposits (d-SEAMS,
+> `10.5281/zenodo.3874291`, among them) were listed as Task 56 and Task 54
+> work. A listing is now the community's word, and the record's
+> `metadata.communities` is the record's: the adapter refuses a listing that
+> states more records than `max_community_records`, or that serves a record
+> not naming the community, and raises an alarm (ADR-0031 as amended); and a
+> `community:` route that the record's own stated communities contradict is
+> discounted as `contradicted` (`vocabulary.yaml`, `harvest.claims`), places
+> the work in no Task, and is shown on the Not included page beside the
+> generic and retired routes. On the committed corpus the 50 records left the
+> listings. Fixtures `zen-15`, `zen-16`.
+
 > **Amended 2026-12-15 (#17, #39): a citation places a work only when the
 > other end is attributed.** §3 had a record `cites` when it cites "an
 > identity the catalogue holds", and the catalogue holds what it does not

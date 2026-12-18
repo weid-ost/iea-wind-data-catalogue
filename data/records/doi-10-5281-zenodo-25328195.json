@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"contradicted\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"Listed by Zenodo under the Task 56 community, which its Zenodo record does not name\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
     },
     {
       "key": "doi",
@@ -37,16 +37,12 @@
       "value": "doi"
     },
     {
-      "key": "iea_task",
-      "value": "[\"task-56\"]"
-    },
-    {
       "key": "inclusion_basis",
-      "value": "direct"
+      "value": "none"
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 56 Zenodo community."
+      "value": "Listed by Zenodo under the Task 56 community, which its Zenodo record does not name. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",
@@ -66,7 +62,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"zenodo\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"}}"
     },
     {
       "key": "published_at",
@@ -121,11 +117,7 @@
       "value": "false"
     }
   ],
-  "groups": [
-    {
-      "name": "task-56"
-    }
-  ],
+  "groups": [],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-25328195",
   "notes": "<p><strong>Resumen</strong></p>\n<p>Versión revisada de la tesis de Maestría en Economía presentada en 2019 en la Universidad del Rosario. Documento de trabajo sin revisión por pares. Sus resultados sustituyen los de 2019.</p>\n<p>El objetivo de esta investigación es establecer si la deforestación de las cuencas hidrográficas afecta la generación de energía de las centrales a filo de agua en Colombia y si esta relación difiere en las centrales con embalse. Con las cuencas certificadas por el Instituto Geográfico Agustín Codazzi se construyó un panel de 26 unidades de generación entre 2001 y 2024, de las cuales 12 son a filo de agua y 14 cuentan con regulación por embalse.</p>\n<p>Al estimar un modelo con efectos fijos por unidad y año, se encuentra que, por cada punto porcentual de la cobertura arbórea de 2000 que se pierde, el factor de capacidad de las centrales a filo de agua disminuye en promedio 1,07 puntos porcentuales. Esta asociación es significativa con errores agrupados por sistema hídrico (p = 0,032), pero pierde significancia al aplicar el wild cluster bootstrap (p = 0,294). La diferencia entre los dos tipos de central tampoco es estadísticamente significativa.</p>\n<p>Al utilizar la pérdida anual de cobertura, la medida más cercana a la empleada en 2019, las estimaciones son imprecisas. Por lo tanto, los resultados no permiten confirmar la conclusión de ese estudio ni descartar que la deforestación afecte la generación. De igual forma, la evidencia es insuficiente para asignar un valor económico a la energía que dejaría de producirse por hectárea deforestada.</p>\n<p><strong>Abstract</strong></p>\n<p>Revised version of a Master's thesis in Economics submitted in 2019 to Universidad del Rosario. Working paper, not peer reviewed. Its results supersede those of 2019.</p>\n<p>This study examines whether deforestation in Colombian catchments affects electricity generation at run-of-river hydropower plants and whether this relationship differs for plants regulated by reservoirs. Using catchment boundaries certified by Colombia's national mapping agency (IGAC), I constructed a panel of 26 generating units covering 2001–2024, including 12 run-of-river units and 14 regulated by reservoirs.</p>\n<p>In a model with unit and year fixed effects, each additional percentage point of cumulative tree cover loss relative to tree cover in 2000 is associated with a 1.07 percentage point decrease in the capacity factor of run-of-river plants. The association is statistically significant with standard errors clustered by hydrological system (p = 0.032), but not with a wild cluster bootstrap (p = 0.294). The difference between the two types of plants is also statistically insignificant.</p>\n<p>Estimates based on annual tree cover loss, the measure closest to that used in the 2019 study, are imprecise. The results neither confirm the earlier finding nor rule out an effect of deforestation on generation. The evidence is insufficient to assign a monetary value to electricity forgone per hectare of forest lost.</p>\n<p>JEL: C23, Q23, Q25, Q42.</p>",

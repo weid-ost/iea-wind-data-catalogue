@@ -1,0 +1,15 @@
+{
+  "fixture_id": "zen-15-unfiltered-community-listing",
+  "fixture_kind": "api_capture",
+  "case": "A community listing that is not the community's: Zenodo dropped the community filter and served records from all of Zenodo, HTTP 200, 8,105,037 records stated",
+  "note": "REAL CAPTURE, verbatim, on 2026-12-18T15:36Z: https://zenodo.org/api/records?communities=nonexistent-slug-for-catalogue-test&size=1&sort=mostrecent&all_versions=false. Issue #89. When Zenodo cannot resolve the slug in ?communities=, it ignores the filter rather than refusing the query. On 17 December 2026, during a Zenodo outage (timeouts and HTTP 500s on the community listings in that day's run reports), it did so for two configured communities, ieawindtask56-oc7-wp22 at 13:33 and coldclimatewind at 14:11, and the catalogue listed 50 of Zenodo's newest deposits as Task 56 and Task 54 work. The same slug at the community's own endpoint, https://zenodo.org/api/communities/<slug>/records, answers 404 (scoped_endpoint_status and scoped_endpoint_body, captured the same minute), which is why the adapter reads that endpoint. Should it ever serve a listing this size anyway, the stated total is over sources.yaml -> zenodo.max_community_records, and the listing is refused whole with an alarm.",
+  "raw": "raw/zen-15-unfiltered-community-listing.json",
+  "stated_total": 8105037,
+  "scoped_endpoint_url": "https://zenodo.org/api/communities/nonexistent-slug-for-catalogue-test/records?size=25&sort=mostrecent&all_versions=false",
+  "scoped_endpoint_status": 404,
+  "scoped_endpoint_body": {
+    "status": 404,
+    "message": "The persistent identifier does not exist."
+  },
+  "expected": "nothing from the listing is yielded; the route is in adapter.unread, so Zenodo is read in part; one alarm of type implausible_listing names the total, the ceiling and what to do; the other communities are read as usual"
+}

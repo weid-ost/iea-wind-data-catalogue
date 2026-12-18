@@ -28,8 +28,10 @@ A claim a discovery route made also says which route it was (#39)::
   sources can run the same query, and only one may have retired it.
 * ``first_seen`` — when that source first reported the route for this work.
 * ``discounted`` — on a route that does not count, why: ``generic`` (anyone can
-  put a work there, ``sources.yaml -> generic_routes``) or ``retired`` (the
-  source no longer runs it, ``retired_routes``).
+  put a work there, ``sources.yaml -> generic_routes``), ``retired`` (the
+  source no longer runs it, ``retired_routes``) or ``contradicted`` (a Zenodo
+  community that listed the work, which the work's own Zenodo record does not
+  name, #89).
 
 Claims are **derived at materialise time from what the event log already
 holds** (ADR-0040): the routes each source recorded, each source's own account
@@ -354,6 +356,7 @@ def _route_claims(
     register: _Register,
     counts: bool,
     retired: bool,
+    contradicted: bool = False,
 ) -> list[dict[str, Any]]:
     """The claims one route makes: one per Task it supports, or one with none."""
     kind, _, value = route.partition(":")
@@ -371,6 +374,12 @@ def _route_claims(
     if kind == "community":
         url = f"https://zenodo.org/communities/{value}"
         tasks = register.community_tasks(value)
+        if contradicted:
+            # #89: no Task. The listing was wrong, and the work is not the Task's.
+            community = " and ".join(f"the {_task_label(task)}" for task in tasks) or f"the {value}"
+            return [{"label": f"Listed by Zenodo under {community} community, "
+                              "which its Zenodo record does not name",
+                     "url": url, "provenance": "api", "basis": basis}]
         if tasks:
             return [
                 {"label": f"In the {_task_label(task)} Zenodo community", "url": url, "task": task,
@@ -533,6 +542,33 @@ def _named(identity_key: str) -> str:
     return identity_key
 
 
+def _stated_communities(block: Mapping[str, Any] | None) -> list[str] | None:
+    """The Zenodo communities the work's newest Zenodo record names, or ``None``.
+
+    ``None`` when no Zenodo record has described it, or only one from before
+    the adapter kept the communities (``MAPPING_VERSION`` 5): then nothing
+    contradicts a community route.
+    """
+    if not block:
+        return None
+    communities = ((block.get("source") or {}).get("extra") or {}).get("zenodo_communities")
+    return None if communities is None else [str(slug) for slug in communities]
+
+
+def _contradicted(route: str, stated: list[str] | None) -> bool:
+    """A community route the work's own Zenodo record says it is not in (#89).
+
+    A listing is Zenodo's word that the community holds the record, and the
+    record's ``metadata.communities`` is Zenodo's word about the record. On 17
+    December 2026 two community listings served records from all of Zenodo,
+    and the route was all the claim rested on. The adapter now refuses such a
+    listing; this keeps one it missed, or one already in the log, from ever
+    placing a work in a Task.
+    """
+    kind, _, slug = route.partition(":")
+    return kind == "community" and stated is not None and slug not in stated
+
+
 def collect(
     identity_key: str,
     resolved: Any,
@@ -567,22 +603,27 @@ def collect(
         by_source[""] = unclaimed
     systems = [system for system, _ in ranked] + [system for system in by_source if system not in blocks]
     first_seen = getattr(resolved, "route_first_seen", None) or {}
+    stated_communities = _stated_communities(blocks.get("zenodo"))
     for system in systems:
         for route in by_source.get(system) or []:
             is_retired = route in retired.get(system, ())
-            counts = route not in generic and not is_retired
+            is_contradicted = _contradicted(route, stated_communities)
+            counts = route not in generic and not is_retired and not is_contradicted
             # Which route, by which source, since when, and, when it does not
             # count, why: what the Not included page lists and tallies (#39).
             found = {
                 "route": route,
                 "system": system or None,
                 "first_seen": (first_seen.get(system) or {}).get(route),
-                "discounted": None if counts else ("retired" if is_retired else "generic"),
+                "discounted": None if counts else (
+                    "retired" if is_retired else "contradicted" if is_contradicted else "generic"
+                ),
             }
             claims.extend(
                 {**claim, **found}
                 for claim in _route_claims(
-                    system, route, blocks.get(system) or {}, resolved, register, counts, is_retired
+                    system, route, blocks.get(system) or {}, resolved, register, counts, is_retired,
+                    is_contradicted,
                 )
             )
 

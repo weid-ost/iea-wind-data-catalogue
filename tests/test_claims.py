@@ -373,6 +373,62 @@ class TestARouteClaimSaysWhichRouteAndSinceWhen:
         assert not {"route", "system", "first_seen", "discounted"} & set(title)
 
 
+class TestAContradictedListing:
+    """#89, fixture zen-16: a community route counts only when the work's own
+    Zenodo record names the community. On 17 December 2026 the coldclimatewind
+    listing served d-SEAMS, which names only d-seams, and the route alone made
+    it Task 54 work."""
+
+    KEY = "10.5281/zenodo.3874291"
+
+    def scrape(self, tmp_path: Path, communities: list[str] | None) -> list[dict]:
+        extra = {} if communities is None else {"zenodo_communities": communities}
+        record_scrape(self.KEY, "zenodo", "25330198", "k1",
+                      {"title": "d-SEAMS", "doi": self.KEY, "extra": extra},
+                      discovered_via=["community:coldclimatewind"], events_dir=tmp_path,
+                      observed_at="2026-12-17T14:11:02Z")
+        return collect(self.KEY, resolve(self.KEY, events_dir=tmp_path))
+
+    def test_the_route_is_discounted_and_places_the_work_in_no_task(self, tmp_path: Path) -> None:
+        [claim] = self.scrape(tmp_path, ["d-seams"])
+        assert claim["discounted"] == "contradicted"
+        assert claim["basis"] == "none"
+        assert "task" not in claim
+        assert claim["label"] == (
+            "Listed by Zenodo under the Task 54 community, which its Zenodo record does not name"
+        )
+        assert claim["url"] == "https://zenodo.org/communities/coldclimatewind"
+
+    def test_the_work_is_then_not_listed(self, tmp_path: Path) -> None:
+        from harvest.inclusion import decide
+
+        claims = self.scrape(tmp_path, ["d-seams"])
+        basis, _ = decide(self.KEY, resolve(self.KEY, events_dir=tmp_path), {}, {}, set(),
+                          claims=claims)
+        assert basis == "none"
+
+    def test_a_member_s_route_still_counts(self, tmp_path: Path) -> None:
+        claims = self.scrape(tmp_path, ["coldclimatewind"])
+        assert {(c["task"], c["basis"]) for c in claims} == {("task-54", "direct")}
+        assert not any(c.get("discounted") for c in claims)
+
+    def test_a_record_that_states_no_communities_yet_is_not_contradicted(
+        self, tmp_path: Path
+    ) -> None:
+        """A scrape from before MAPPING_VERSION 5 says nothing about membership."""
+        [claim] = self.scrape(tmp_path, None)
+        assert claim["basis"] == "direct" and claim["task"] == "task-54"
+
+    def test_the_discount_is_a_defined_term(self) -> None:
+        import yaml
+
+        terms = {t["name"] for t in yaml.safe_load(
+            (REPO / "vocabulary.yaml").read_text(encoding="utf-8"))["terms"]}
+        assert "contradicted-route" in terms
+        site = (REPO / "site" / "src" / "lib" / "notIncluded.ts").read_text(encoding="utf-8")
+        assert "contradicted: 'contradicted-route'" in site
+
+
 class TestATaskPageClaimLinksItsOwnTasksPage:
     def test_a_doi_cited_on_two_task_pages_links_each_claim_to_its_task_s_page(
         self, tmp_path: Path

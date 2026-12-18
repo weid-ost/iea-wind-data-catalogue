@@ -1,0 +1,13 @@
+{
+  "fixture_id": "zen-16-record-outside-its-listing",
+  "fixture_kind": "api_capture",
+  "case": "A record a community listing served that does not name the community: d-SEAMS, listed under coldclimatewind (Task 54) on 17 December 2026, whose own metadata names only the community d-seams",
+  "note": "REAL CAPTURE, verbatim, on 2026-12-18T15:36Z: https://zenodo.org/api/records/25330198, the latest version of concept 10.5281/zenodo.3874291, which the coldclimatewind listing served on 17 December 2026 at 14:11 (issue #89). metadata.communities is [{\"id\": \"d-seams\"}]. Membership is published as a direct IEA Wind attribution, so it must be stated both ways: the community lists the record, and the record names the community. A listing with any record that does not is refused whole, with an alarm, and nothing from it is used. A record already in the log under such a route keeps the route, discounted as contradicted (harvest.claims), so it places the work in no Task.",
+  "raw": "raw/zen-16-record-outside-its-listing.json",
+  "listed_under": "coldclimatewind",
+  "stated_communities": [
+    "d-seams"
+  ],
+  "identity_key": "10.5281/zenodo.3874291",
+  "expected": "the coldclimatewind listing that holds it is refused whole, even its genuine members; an alarm of type implausible_listing names the record, the communities it states, and what to do; replayed from a log that holds the route, the claim is discounted as contradicted, basis none, with no Task"
+}

@@ -21,7 +21,10 @@
 #             short-lived Claude token. No PAT, no API key, no repo secret.
 #   ADR-0031  The run must SUCCEED when models are unavailable: extract()
 #             returns None and the page queues to data/state/pending-extraction.json.
-#             Only validate-ckan-compat fails the run.
+#             Only validate-ckan-compat fails the harvest. As amended (#89): a
+#             source that answered something the harvest refused to believe
+#             (an alarm) is committed and deployed like any run, then fails the
+#             `alarm` job, so the run goes red and a human looks.
 #   ADR-0034  Pinned everything: ubuntu-24.04 (never a floating runner label),
 #             actions pinned to commit SHAs, uv pinned, `uv sync --frozen`,
 #             Node pinned exactly, `npm ci`.
@@ -100,6 +103,10 @@ jobs:
     # the commit. A cold read measured 13 minutes from a laptop on 2026-12-15.
     # tests/test_http.py holds the deadline to this number.
     timeout-minutes: 50
+    outputs:
+      # 'true' when `harvest run` exited 3: the run is sound and is committed
+      # and deployed, but a source raised an alarm a human must read (#89).
+      alarm: ${{ steps.harvest.outputs.alarm }}
     permissions:
       contents: write # the heartbeat commit, and only here
       # Workload Identity Federation to Claude's API (ADR-0030 as amended): the
@@ -173,9 +180,21 @@ jobs:
 
           # Exit 0 = the run completed and the CKAN gate passed.
           # Exit 1 = validate-ckan-compat FAILED. That is the ONE thing allowed
-          #          to fail the run (ADR-0031). An unreachable source, an auth
-          #          wall or an unavailable model are reported, not fatal.
-          uv run python -m harvest "${args[@]}"
+          #          to fail the harvest (ADR-0031). An unreachable source, an
+          #          auth wall or an unavailable model are reported, not fatal.
+          # Exit 3 = the run completed and passed, but a source answered
+          #          something the harvest refused to believe, such as a Zenodo
+          #          community listing the size of all of Zenodo (#89). What it
+          #          refused is not in the run. So this step succeeds, and the
+          #          run is committed and deployed like any other; the `alarm`
+          #          job then fails, so a human reads why.
+          status=0
+          uv run python -m harvest "${args[@]}" || status=$?
+          case "$status" in
+            0) ;;
+            3) echo "alarm=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
 
       - name: Commit the heartbeat
         # ALWAYS. Including when nothing changed upstream, and including when
@@ -280,6 +299,43 @@ jobs:
               echo "\`RunReport.write\` is called unconditionally in \`cmd_run\`."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # ---------------------------------------------------------------------------
+  # Alarm. Fails the workflow run when the harvest raised an alarm (#89), after
+  # the run was committed, and without holding up the build or the deploy:
+  # what the harvest refused is not in the data. A red run is what makes a
+  # human look; GitHub emails whoever last changed the schedule. Each alarm
+  # says what was seen, why it was refused, and what to do.
+  # ---------------------------------------------------------------------------
+  alarm:
+    name: a source answered implausibly
+    needs: harvest
+    if: ${{ !cancelled() && needs.harvest.outputs.alarm == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the branch head (including the harvest commit)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - name: Say what was refused, and fail
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          alarms = json.load(open("data/state/last-run.json")).get("alarms") or []
+          for alarm in alarms:
+              print(f"::error title={alarm.get('source')}: {alarm.get('type')} ({alarm.get('route', '')})"
+                    f"::{alarm.get('detail')} What to do: {alarm.get('action')}")
+          print(f"{len(alarms)} alarm(s) in data/state/last-run.json -> alarms. "
+                "The run was committed and deployed without what was refused. "
+                "See docs/runbooks/run-a-harvest-locally.md, 'When something goes wrong'.")
+          PY
+          exit 1
 
   # ---------------------------------------------------------------------------
   # 2. Build the site. Read-only token: the build runs third-party npm code and

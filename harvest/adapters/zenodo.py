@@ -1,13 +1,14 @@
 """Zenodo adapter — **owner: Track A (zenodo)**.
 
 Source
-    Zenodo's REST API at ``https://zenodo.org/api/records``, read two ways,
-    every page of each (#28):
+    Zenodo's REST API, read two ways, every page of each (#28):
 
     1. the IEA Wind communities listed under ``sources.yaml ->
-       sources.zenodo.communities`` (route ``community:<slug>``);
-    2. a search of the subjects field for each phrase under ``subjects``
-       (route ``subject:<phrase>``, #31). The IEA Wind FAIR publishing
+       sources.zenodo.communities`` (route ``community:<slug>``), each from
+       ``/api/communities/<slug>/records`` and checked before any of it is used
+       (:meth:`ZenodoAdapter._read_community`, #89);
+    2. a search of ``/api/records``' subjects field for each phrase under
+       ``subjects`` (route ``subject:<phrase>``, #31). The IEA Wind FAIR publishing
        recommendations (``zenodo.org/records/23691369``) ask a Task to give its
        deposits the keywords "IEA Wind TCP" and "IEA Wind Task xx", and a
        deposit outside every Task community is found this way. A hit is kept
@@ -109,7 +110,8 @@ from harvest.models import (
 from harvest.sanitize import sanitize_html
 
 __all__ = [
-    "ZenodoAdapter", "ZENODO_API", "resource_kind_for", "access_status_for",
+    "ZenodoAdapter", "ZENODO_API", "ZENODO_COMMUNITIES_API", "MAX_COMMUNITY_RECORDS",
+    "resource_kind_for", "access_status_for",
     "tasks_for_community", "names_subject",
 ]
 
@@ -131,6 +133,20 @@ log = logging.getLogger(__name__)
 MAPPING_VERSION = 5
 
 ZENODO_API = "https://zenodo.org/api/records"
+
+#: Where a community's records are listed: ``<this>/<slug>/records`` (#89).
+#: Not ``/api/records?communities=<slug>``: when Zenodo cannot resolve the
+#: slug, that query drops the filter and answers HTTP 200 with every record on
+#: Zenodo (8,110,383 on 18 December 2026). On 17 December 2026 it did so for
+#: two configured communities during a Zenodo outage, and 50 unrelated deposits
+#: were listed as Task 54 and Task 56 work. This endpoint answers 404 instead,
+#: and otherwise serves the same records, in the same order, in the same shape.
+ZENODO_COMMUNITIES_API = "https://zenodo.org/api/communities"
+
+#: The most records a community listing may state before it is refused as
+#: implausible (#89), unless ``sources.yaml -> zenodo.max_community_records``
+#: says otherwise. The largest IEA Wind community held 55 in December 2026.
+MAX_COMMUNITY_RECORDS = 2000
 
 #: Zenodo's page size cap on ``/api/records``. Larger values are a 400.
 MAX_PAGE_SIZE = 25
@@ -213,6 +229,16 @@ def access_status_for(access_right: Any) -> str:
     An unstated or unrecognised access right is ``unknown``, never ``open``.
     """
     return ACCESS_STATUS_BY_RIGHT.get(str(access_right or "").strip().lower(), "unknown")
+
+
+def _stated_communities(payload: dict[str, Any]) -> list[str]:
+    """The community slugs a record names in its own ``metadata.communities``."""
+    out: list[str] = []
+    for community in (payload.get("metadata") or {}).get("communities") or []:
+        slug = community.get("id") if isinstance(community, dict) else community
+        if slug and str(slug) not in out:
+            out.append(str(slug))
+    return out
 
 
 def tasks_for_community(
@@ -366,6 +392,14 @@ class ZenodoAdapter(Adapter):
     def api(self) -> str:
         return str(self.config.get("api") or ZENODO_API)
 
+    @property
+    def communities_api(self) -> str:
+        return str(self.config.get("communities_api") or ZENODO_COMMUNITIES_API)
+
+    @property
+    def max_community_records(self) -> int:
+        return int(self.config.get("max_community_records") or MAX_COMMUNITY_RECORDS)
+
     def communities(self) -> list[dict[str, Any]]:
         declared = self.config.get("communities")
         if not declared:
@@ -514,9 +548,10 @@ class ZenodoAdapter(Adapter):
             self._owns_client = False
 
     def _listing_url(self, slug: str, size: int, page: int = 1) -> str:
+        """One page of a community's own listing: see :data:`ZENODO_COMMUNITIES_API`."""
         return (
-            f"{self.api}?communities={quote(slug)}"
-            f"&size={size}&sort=mostrecent&all_versions=false"
+            f"{self.communities_api}/{quote(slug, safe='')}/records"
+            f"?size={size}&sort=mostrecent&all_versions=false"
             + (f"&page={page}" if page > 1 else "")
         )
 
@@ -551,10 +586,7 @@ class ZenodoAdapter(Adapter):
         for community in self.communities():
             slug = str(community.get("slug") or "").strip()
             if slug:
-                reached = (yield from self._read_listing(
-                    f"community:{slug}", lambda page, s=slug: self._listing_url(s, MAX_PAGE_SIZE, page),
-                    client, seen_ids,
-                )) or reached
+                reached = (yield from self._read_community(slug, client, seen_ids)) or reached
 
         # The keywords the IEA Wind FAIR publishing recommendations ask Tasks
         # to give a deposit (zenodo.org/records/23691369). Zenodo's subject
@@ -578,21 +610,19 @@ class ZenodoAdapter(Adapter):
                             lambda doi: f"{self.api}/{ZENODO_DOI.match(doi).group(1)}",
                             self._record)
 
-    def _read_listing(
+    def _pages(
         self,
         route: str,
         url_of_page: Callable[[int], str],
         client: HarvestClient,
-        seen_ids: set[str],
-        keep: Callable[[dict[str, Any]], bool] | None = None,
-    ) -> Generator[RawObservation, None, bool]:
-        """Every page of one listing, 25 records a page; returns whether any page was read.
+    ) -> Iterator[tuple[int, list[Any], Any]]:
+        """Each page of one listing, as ``(page, hits, stated total)``, 25 records a page.
 
         Ends at a short page, at the stated total, or at a page of records the
         listing already gave, so a server that ignores the page number cannot
-        loop the run. ``keep``, when given, is the filter a hit must pass.
+        loop the run. A page that cannot be fetched or read is in
+        :attr:`unread`, and ends the listing.
         """
-        reached = False
         listed: set[str] = set()
         for page in range(1, MAX_PAGES + 1):
             result = client.get(url_of_page(page))
@@ -601,19 +631,43 @@ class ZenodoAdapter(Adapter):
                     f"{route} page {page}: {result.error or f'HTTP {result.status_code}'}"
                 )
                 log.warning("zenodo %s unreachable: %s", route, self.unread[-1])
-                break
+                return
             if not result.text:
-                reached = True
-                break
+                yield page, [], 0
+                return
             try:
                 found = result.json()["hits"]
                 hits = found["hits"]
             except (ValueError, KeyError, TypeError) as exc:
                 self.unread.append(f"{route} page {page}: unexpected response shape ({exc})")
                 log.warning("zenodo %s returned an unreadable body: %s", route, exc)
-                break
-            reached = True
+                return
+            total = found.get("total") if isinstance(found, dict) else None
+            yield page, hits, total
             ids = {str(hit.get("id")) for hit in hits if isinstance(hit, dict)}
+            if (
+                len(hits) < MAX_PAGE_SIZE
+                or ids <= listed  # a page this listing already gave: stop, never loop
+                or (isinstance(total, int) and page * MAX_PAGE_SIZE >= total)
+            ):
+                return
+            listed |= ids
+
+    def _read_listing(
+        self,
+        route: str,
+        url_of_page: Callable[[int], str],
+        client: HarvestClient,
+        seen_ids: set[str],
+        keep: Callable[[dict[str, Any]], bool] | None = None,
+    ) -> Generator[RawObservation, None, bool]:
+        """Every page of one search, yielded as read; returns whether any page was read.
+
+        ``keep``, when given, is the filter a hit must pass.
+        """
+        reached = False
+        for page, hits, _total in self._pages(route, url_of_page, client):
+            reached = True
             kept = hits if keep is None else [
                 hit for hit in hits if isinstance(hit, dict) and keep(hit)
             ]
@@ -621,15 +675,85 @@ class ZenodoAdapter(Adapter):
                 log.info("zenodo %s page %d: %d of %d hits do not name it in their keywords",
                          route, page, len(hits) - len(kept), len(hits))
             yield from self._observations(kept, seen_ids, route)
-            total = found.get("total") if isinstance(found, dict) else None
-            if (
-                len(hits) < MAX_PAGE_SIZE
-                or ids <= listed  # a page this listing already gave: stop, never loop
-                or (isinstance(total, int) and page * MAX_PAGE_SIZE >= total)
-            ):
-                break
-            listed |= ids
         return reached
+
+    def _read_community(
+        self, slug: str, client: HarvestClient, seen_ids: set[str]
+    ) -> Generator[RawObservation, None, bool]:
+        """One community's records, used only if the listing is plausible (#89).
+
+        Membership is a claim the catalogue publishes as a direct IEA Wind
+        attribution, so it has to be stated both ways before it is believed:
+        the community lists the record, and the record names the community.
+        Every page is read before any record is used, and the listing is
+        refused whole when
+
+        * it states more records than :attr:`max_community_records`, the sign
+          of a listing whose community filter was not applied; or
+        * any record in it does not name the community in its own
+          ``metadata.communities``.
+
+        A refused listing yields nothing, is in :attr:`unread` (so Zenodo is
+        read in part), and raises an alarm in :attr:`alarms` (so a human looks).
+        The records the community listed on earlier runs are untouched: absence
+        from a listing is never withdrawal. Returns whether any page was read.
+        """
+        route = f"community:{slug}"
+        reached = False
+        accepted: list[dict[str, Any]] = []
+        for page, hits, total in self._pages(
+            route, lambda page: self._listing_url(slug, MAX_PAGE_SIZE, page), client
+        ):
+            reached = True
+            if isinstance(total, int) and total > self.max_community_records:
+                self._refuse(route, page, (
+                    f"Zenodo listed {total:,} records for the community {slug}, over the "
+                    f"ceiling of {self.max_community_records:,} "
+                    "(sources.yaml -> zenodo.max_community_records). The largest IEA Wind "
+                    "community held 55 records in December 2026; a listing this size "
+                    "usually means Zenodo did not apply the community filter and served "
+                    "records from all of Zenodo, which on 17 December 2026 put 50 "
+                    "unrelated deposits in the catalogue (#89)."
+                ), (
+                    f"Open https://zenodo.org/communities/{slug} and compare its record "
+                    "count. If the community really holds this many records, raise "
+                    "max_community_records in sources.yaml. If not, nothing needs doing: "
+                    "nothing from this listing was used, and the next run reads it again."
+                ), total=total)
+                return reached
+            for hit in hits:
+                if not isinstance(hit, dict) or self.is_tombstone(hit):
+                    accepted.append(hit)
+                    continue
+                stated = _stated_communities(hit)
+                if slug not in stated:
+                    self._refuse(route, page, (
+                        f"Zenodo's listing of the community {slug} included record "
+                        f"{hit.get('id')} (“{str((hit.get('metadata') or {}).get('title') or '')[:80]}”), "
+                        f"whose own metadata names "
+                        + (", ".join(stated) if stated else "no community")
+                        + f", not {slug}. A record the community lists must name the "
+                        "community too, so the listing cannot be trusted (#89)."
+                    ), (
+                        f"Open https://zenodo.org/records/{hit.get('id')} and check its "
+                        f"communities. If it is in {slug} and Zenodo's metadata says "
+                        "otherwise, Zenodo's API has changed how it states membership: "
+                        "fix ZenodoAdapter._read_community. Otherwise nothing needs doing: "
+                        "nothing from this listing was used, and the next run reads it again."
+                    ), record=str(hit.get("id")))
+                    return reached
+                accepted.append(hit)
+        yield from self._observations(accepted, seen_ids, route)
+        return reached
+
+    def _refuse(self, route: str, page: int, detail: str, action: str, **extra: Any) -> None:
+        """Refuse one listing: it is unread, and a human is told why (#89)."""
+        self.unread.append(f"{route} page {page}: refused as implausible; see the run's alarms")
+        self.alarms.append({
+            "type": "implausible_listing", "source": self.source_name, "route": route,
+            "detail": detail, "action": action, **extra,
+        })
+        log.error("zenodo %s refused: %s", route, detail)
 
     # -- the describe step (#53) -------------------------------------------
     @staticmethod
@@ -730,11 +854,7 @@ class ZenodoAdapter(Adapter):
         # The communities the record is in, as Zenodo states them. Which Task
         # a community stands for is sources.yaml's word, read at materialise
         # time (harvest.claims, H4), so editing it needs no re-harvest.
-        communities: list[str] = []
-        for community in metadata.get("communities") or []:
-            slug = community.get("id") if isinstance(community, dict) else community
-            if slug and str(slug) not in communities:
-                communities.append(str(slug))
+        communities = _stated_communities(payload)
 
         resources: list[dict[str, Any]] = []
         for entry in payload.get("files") or []:

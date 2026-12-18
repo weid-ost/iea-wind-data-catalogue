@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T14:10:35Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.12689606\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T14:10:35Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.12689606\"},{\"basis\":\"none\",\"discounted\":\"contradicted\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"Listed by Zenodo under the Task 56 community, which its Zenodo record does not name\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
     },
     {
       "key": "doi",
@@ -37,16 +37,12 @@
       "value": "doi"
     },
     {
-      "key": "iea_task",
-      "value": "[\"task-56\"]"
-    },
-    {
       "key": "inclusion_basis",
-      "value": "direct"
+      "value": "none"
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 56 Zenodo community."
+      "value": "Looked up at DataCite by its DOI; listed by Zenodo under the Task 56 community, which its Zenodo record does not name. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",
@@ -66,7 +62,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -121,11 +117,7 @@
       "value": "false"
     }
   ],
-  "groups": [
-    {
-      "name": "task-56"
-    }
-  ],
+  "groups": [],
   "license_id": "cc-by",
   "name": "doi-10-5281-zenodo-12689606",
   "notes": "Package\n\n\n\nAdded {netdiffuseR} to Enhances for as_netdiffuser()\n\nFixed the release workflow to tag the Version in DESCRIPTION, not a patch\n\nRemoved the unused RSPM variable from the workflows\n\nUpdated CONTRIBUTING so that a function leads one NEWS bullet per version\n\n\nMaking\n\n\n\nFixed read_graphml() and read_gml() failing on two-mode networks\n\n\nwrite_graphml() and write_gml() kept only the first value of metadata\n\nValues such as the names of the modes are now encoded, and decoded on reading\n\nThe direction of each layer, and which attributes are logical, now survive\n\nA table that the formats cannot hold, such as the changes, now warns\n\n\n\nImproved write_pajek() so that read_pajek() reads a network back\n\n\nFixed writing no vertex labels\n\nFixed naming its files '.net.paj' rather than '.net'\n\nAdded a section for each layer of a multiplex network, with its direction\n\nAdded the name on the *Network line, and the information as comments\n\n\n\nFixed read_pajek() failing on a file without vertex labels\n\nImproved read_*() and write_*() functions to keep a network's information\n\n\nwrite_dynetml() writes the name as the id, the rest as properties\n\nwrite_geojson() writes the information beside the features, as write_hif()\n\nwrite_ucinet() and write_gexf() write the name, where their formats hold one\n\nThe read_*() functions read it back, dropping what does not fit the network\n\nFixed read_ucinet() not reading the title of a header\n\nFixed read_dynetml() recording reading as a transformation\n\n\n\n\nClasses\n\n\n\nRemoved the pillar_shaft() method for 'mdate', which {vctrs} now prints\n\n\nCoercion\n\n\n\nFixed as_siena() writing an undirected layer as an upper triangle\n\nFixed as_stocnet.sienadata() holding each undirected tie twice\n\n\nA symmetric dyadic covariate is now read as an undirected layer\n\n\n\nFixed coercion from a 'network' object with multiple edges\n\n\nas_igraph.network() failed on signed layers, and collapsed other layers\n\nas_matrix.network() and as_edgelist.network() now read it as a 'stocnet'\n\n\n\nFixed as_stocnet.network() losing isolates where the nodes have no attributes\n\nAdded as_networkDynamic() to coerce networks to {networkDynamic} objects\n\n\nInterval ties become edge spells, and panel waves observation spells\n\nChanges to 'active' become vertex spells, others timed vertex attributes\n\nAdded as_stocnet.networkDynamic() to coerce them back\n\nFixed as_igraph.networkDynamic() failing\n\n\n\nRenamed as_diffnet() to as_netdiffuser(), after its package\n\n\n{netdiffuseR} exports an as_diffnet() of its own\n\nNow coerces any network with a diffusion, as play_diffusion() records it\n\nThe first time each node is infected becomes its time of adoption\n\nAdded as_stocnet.diffnet() to coerce them back\n\n\n\n\nManipulating\n\n\n\nImproved join_ties.stocnet() to add the ties of a relation as a new layer\n\n\nValues and waves are kept, and unlabelled nodes are matched by position\n\n\n\n\nModifying\n\n\n\nImproved to_layer() for multiplex networks with missing ties or waves\n\n\nFixed keeping the missing and fixed ties of the other layers\n\nFixed failing for a constant layer of a longitudinal network\n\n\n\n\nData\n\n\n\nAdded the school advice of each pupil to ison_classmates as \"advice\"\n\n\ndelete_incomplete(ison_classmates) now keeps 20 pupils, not 21",

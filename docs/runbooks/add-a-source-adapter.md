@@ -187,6 +187,13 @@ class MySourceAdapter(Adapter):
   `self.fetch_state.keep(result, memo)`; a 304 for it hands `memo` back
   instead of a body. Read harvest/CONTRACT.md §2, "A page that answers 304",
   before you keep one: a 304 you cannot serve loses records without a trace.
+- **Don't believe an implausible listing.** If a route can answer something
+  that cannot be true (a community listing the size of all of Zenodo, a
+  member that does not name its community), check it before using any of it.
+  Refuse it whole: add a line to `self.unread` and a dict to `self.alarms`
+  saying what was seen, why it was refused, and what to do. The run exits 3,
+  and CI fails its `alarm` job after committing and deploying the run
+  (`harvest/CONTRACT.md` §2; fixtures `zen-15`, `zen-16`, #89).
 - **Metadata and links only. Never mirror a file.**
 - If you open your own client, implement `close()` — `run_adapter` always calls
   it, including on failure.

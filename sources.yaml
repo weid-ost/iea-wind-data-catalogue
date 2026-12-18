@@ -197,8 +197,17 @@ sources:
     # and the adapter reports the source unreachable rather than fetching.
     respect_robots: false
     min_request_interval_seconds: 1.0
+    # The most records a community listing may state before it is refused as
+    # implausible, with an alarm that fails the workflow's alarm job (#89,
+    # fixture zen-15). A listing whose community filter Zenodo did not apply
+    # states all of Zenodo (8.1 million records). The largest IEA Wind community
+    # held 55 records in December 2026. If a real community outgrows this, the
+    # alarm says so: raise it here.
+    max_community_records: 2000
     # Verified live against https://zenodo.org/api/records?communities=<slug>
     # on 2026-08-31 (the tenth on 2026-12-15): all return 200 with a non-zero hit count.
+    # Read since #89 at https://zenodo.org/api/communities/<slug>/records, which
+    # serves the same records and answers 404 for a slug Zenodo cannot resolve.
     # Catalogue the CONCEPT doi, never the version doi (fixture zen-02).
     communities:
       - slug: "iea_wind_task_43"

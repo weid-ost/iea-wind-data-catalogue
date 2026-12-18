@@ -197,7 +197,7 @@ Network etiquette is not yours to reinvent — use `harvest.http`:
 ```python
 from harvest.http import HarvestClient        # robots-aware, throttled, conditional GET
 with HarvestClient() as client:
-    result = client.get("https://zenodo.org/api/records?communities=iea_wind_task_43")
+    result = client.get("https://zenodo.org/api/communities/iea_wind_task_43/records")
     if not result.ok:
         raise SourceUnreachable(result.error or f"HTTP {result.status_code}")
 ```
@@ -411,6 +411,22 @@ from the environment GitHub sets (`null` locally).
 
 A link followed from a page is content, not a route: one that fails is a
 `page_unreachable` notice (iea-wind.org's link rot), not an `unread` line.
+
+**An answer the adapter refuses to believe is an alarm** (#89). A source that
+answers, but answers something implausible, is neither unreachable nor merely
+read in part: a human has to look. The case today is a Zenodo community listing
+that states more records than `sources.yaml -> zenodo.max_community_records`,
+or serves a record whose own `metadata.communities` does not name the
+community (fixtures `zen-15`, `zen-16`): on 17 December 2026 two listings served
+records from all of Zenodo. Use nothing from what you refuse; add a line to
+`self.unread`, so the source is read in part; and append to `self.alarms` a
+dict with `type`, `source`, `detail` (what was seen, and why it was refused)
+and `action` (what a human should do, including when the fix is to raise a
+threshold). `run_adapter` empties `alarms` before the run; the CLI collects them
+into `last-run.json -> alarms` and `harvest run` exits 3. The workflow commits
+and deploys that run like any other, because what was refused is not in it,
+and then fails its `alarm` job (ADR-0031 as amended). An unreachable source is
+never an alarm.
 
 ### Registering
 

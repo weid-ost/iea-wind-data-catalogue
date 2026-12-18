@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"In the Task 56 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"task\":\"task-56\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T14:10:35Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13356788\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T14:10:35Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.13356788\"},{\"basis\":\"none\",\"discounted\":\"contradicted\",\"first_seen\":\"2026-12-17T13:33:21Z\",\"label\":\"Listed by Zenodo under the Task 56 community, which its Zenodo record does not name\",\"provenance\":\"api\",\"route\":\"community:ieawindtask56-oc7-wp22\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/communities/ieawindtask56-oc7-wp22\"}]"
     },
     {
       "key": "doi",
@@ -37,16 +37,12 @@
       "value": "doi"
     },
     {
-      "key": "iea_task",
-      "value": "[\"task-56\"]"
-    },
-    {
       "key": "inclusion_basis",
-      "value": "direct"
+      "value": "none"
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 56 Zenodo community."
+      "value": "Looked up at DataCite by its DOI; listed by Zenodo under the Task 56 community, which its Zenodo record does not name. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",
@@ -66,7 +62,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -121,11 +117,7 @@
       "value": "false"
     }
   ],
-  "groups": [
-    {
-      "name": "task-56"
-    }
-  ],
+  "groups": [],
   "license_id": "mit",
   "name": "doi-10-5281-zenodo-13356788",
   "notes": "Changelog\n\nAll notable changes to this project will be documented in this file.\n\n[2.0.0] - 2026-06-01\n\nAdded\n\n\n\nOfficial [documentation] (https://getbamdepth.readthedocs.io).\n\n\nChanged\n\n\n\nReworked coverage calculation to stream depth data instead of loading the full depth file into memory.\n\nRemoved Perl-side region parallelization and Parallel::ForkManager usage.\n\n--threads now controls only the thread count passed to samtools depth for --bam input.\n\nDefault thread count now uses detected CPU count minus two, with a minimum of one thread.\n\nsamtools depth now runs with -a and uses the user-provided BED file directly via -b.\n\navg_depth is now calculated across all bases in each BED interval, including zero-depth positions.\n\n--depth input is now streamed directly and is expected to be a position-sorted tab-delimited file with columns: chrom, position, depth.\n\nBED input expectations are now documented explicitly: 0-based, end-exclusive, tab-delimited, with column 4 used as the region name when present.\n\nRuntime logging now reports effective parameters, BED/depth input loading, active BED intervals, and final output location via plain stderr messages.\n\nInput-source logging now distinguishes precomputed depth input from BAM/CRAM depth generation via samtools depth.\n\nTest targets now write outputs via getBamDepth --output instead of shell redirection.\n\nInstallation now uses Conda/Mamba-managed dependencies only.\n\n\nFixed\n\n\n\nEliminated false test failures caused by mamba run stdout capture behavior.\n\nUpdated expected example output to match full-region average depth calculation.\n\n\nRemoved\n\n\n\nParallel::ForkManager dependency from the runtime and Conda environment setup.\n\nLog::Log4perl dependency from the runtime and Conda environment setup.\n\n\nNotes\n\n\n\nThis release changes the meaning of avg_depth and updates expected output values accordingly.\n\nUsers relying on the previous covered-positions-only average depth behavior should review downstream assumptions before upgrading.\n\n\n[1.1.0] - 2026-04-05\n\nAdded\n\n\n\nOptional --output FILE flag to write results to a file instead of stdout.\n\nmake install target to create the getbamdepth Conda environment with samtools and perl-sys-cpu.\n\nmake tests target with coverage for depth file, BAM, and CRAM inputs.\n\n\nChanged\n\n\n\nMakefile now detects and prefers mamba over conda automatically.\n\nTest targets now write outputs via getBamDepth --output instead of shell redirection.\n\nInstallation now uses Conda/Mamba-managed Perl dependencies only.\n\nDefault thread selection now uses detected CPU count minus two, with a minimum of one thread.\n\nThe configured thread count is now passed to samtools depth.\n\nsamtools depth now uses the user BED file directly to reduce the calculation time.\n\nAverage depth now includes zero-depth positions for full-region accuracy.\n\nCoverage calculation now streams depth data instead of loading the full depth file into memory.\n\n\n[1.0.0] - 2023-07-04\n\nAdded\n\n\n\nInitial release\n\nAdapted semantic versioning for Zenodo.",
