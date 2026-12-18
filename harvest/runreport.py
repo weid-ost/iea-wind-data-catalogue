@@ -38,6 +38,7 @@ __all__ = [
     "RunReport",
     "actions_run_url",
     "carried_last_read",
+    "compose",
     "read_run_report",
     "read_state",
     "write_run_report",
@@ -56,11 +57,15 @@ def read_state(source: Mapping[str, Any]) -> str | None:
 
     A source was read when its adapter ran without finding it unreachable, and
     read in part when it was read but lists what it could not read: a failed
-    page, or requests a host's spent time budget stopped. ``None`` for a source
-    ``sources.yaml`` disables, which the run did not ask.
+    page, or requests a stage's deadline stopped. ``None`` for a source
+    ``sources.yaml`` disables, which the run did not ask. A source the fetch
+    stage reported nothing for (its step was stopped first, ADR-0044) is not
+    read: nothing says what this run read of it, so its last-read date stays.
     """
     if not source.get("enabled", True):
         return None
+    if source.get("fetch_unreported"):
+        return NOT_READ
     if not source.get("implemented", True) or not source.get("reachable", True):
         return NOT_READ
     return READ_IN_PART if source.get("unread") else READ_IN_FULL
@@ -73,7 +78,8 @@ class RunReport:
     started_at: str = field(default_factory=utcnow)
     finished_at: str | None = None
     harvest_version: str = __version__
-    max_changes: int | None = None
+    #: The most changed observations one source may have pending (ADR-0044).
+    max_records: int | None = None
     sources: dict[str, dict[str, Any]] = field(default_factory=dict)
     unreachable_sources: list[str] = field(default_factory=list)
     records_total: int = 0
@@ -83,7 +89,7 @@ class RunReport:
     events_appended: int = 0
     notices: list[dict] = field(default_factory=list)
     #: What a human has to look at (#89): each source's ``Adapter.alarms``.
-    #: Non-empty makes ``harvest run`` exit 3, and the workflow fail its
+    #: Non-empty makes ``harvest record`` (and ``run``) exit 3, and the workflow fail its
     #: ``alarm`` job after the run is committed and deployed.
     alarms: list[dict] = field(default_factory=list)
     dropped_dois: list[dict] = field(default_factory=list)
@@ -122,18 +128,24 @@ class RunReport:
         self.sources[name] = payload
         self.events_appended += int(payload.get("changed", 0) or 0)
         deferred = int(payload.get("deferred", 0) or 0)
-        if deferred:
-            # x-26: changes over the cap wait for the next run. Said where the
-            # curator reads, so a backlog draining over weeks is not a mystery.
+        pending = int(payload.get("pending", 0) or 0)
+        if deferred or payload.get("stopped") == "max_records":
+            # A backlog waits for the next run (ADR-0044). Said where the
+            # curator reads, so one draining over weeks is not a mystery.
+            reasons = payload.get("deferred_reasons") or {}
             self.notices.append({
-                "type": "changes_deferred",
+                "type": "records_deferred",
                 "source": name,
                 "detail": (
-                    f"{deferred} changed record(s) over this run's cap of "
-                    f"{self.max_changes} were read but not written; the next run "
-                    "writes them"
+                    f"{pending} observation(s) are pending, against this source's "
+                    f"max_records of {self.max_records}"
+                    + (f"; {deferred} could not be finished this run ("
+                       + ", ".join(f"{count} {why}" for why, count in sorted(reasons.items()))
+                       + ")" if deferred else "")
+                    + "; the next run carries on with them"
                 ),
                 "deferred": deferred,
+                "pending": pending,
             })
         if payload.get("enabled", True) and not payload.get("reachable", True):
             if name not in self.unreachable_sources:
@@ -148,43 +160,28 @@ class RunReport:
             self.notices.append(dict(notice))
 
     def add_hosts(self, hosts: Mapping[str, Mapping[str, Any]]) -> None:
-        """Record every host the run asked, and say so when one refused or stalled.
+        """Record every host the run asked, and say so when one refused or a deadline stopped it.
 
         The pace in ``sources.yaml -> hosts`` is tuned by reading this: a
         refusal means the interval is too short for the limit the host
-        enforced, whatever it advertised (x-27). A host that used up its time
-        budget was slow or silent, and what it was not asked waits for the next
-        run (x-28).
+        enforced, whatever it advertised (x-27). Requests a stage's deadline
+        stopped wait for the next run (ADR-0044).
         """
         self.hosts = {host: dict(hosts[host]) for host in sorted(hosts)}
         for host, counts in self.hosts.items():
             skipped = int(counts.get("skipped", 0) or 0)
-            if skipped and counts.get("skipped_after_run_deadline"):
+            if skipped:
                 self.notices.append({
-                    "type": "host_time_budget_spent",
+                    "type": "deadline_passed",
                     "host": host,
                     "detail": (
-                        f"the run reached its deadline for asking, so {skipped} requests to "
-                        f"{host} were not sent and wait for the next run (H8)"
+                        f"{skipped} request(s) to {host} were not sent because their stage's "
+                        f"deadline had passed ({counts.get('requests', 0)} were, taking "
+                        f"{float(counts.get('request_seconds', 0) or 0):.0f} s); what they "
+                        "would have read waits for the next run"
                     ),
                     "skipped": skipped,
                     "failed": int(counts.get("failed", 0) or 0),
-                })
-            elif skipped:
-                failed = int(counts.get("failed", 0) or 0)
-                self.notices.append({
-                    "type": "host_time_budget_spent",
-                    "host": host,
-                    "detail": (
-                        f"{host} took {float(counts.get('request_seconds', 0) or 0):.0f} s over "
-                        f"{counts.get('requests', 0)} requests"
-                        + (f", {failed} of which failed in transit" if failed else "")
-                        + f", so the run stopped asking it at its "
-                        f"{float(counts.get('max_seconds_per_run', 0) or 0):.0f} s budget; "
-                        f"{skipped} requests were not sent and wait for the next run"
-                    ),
-                    "skipped": skipped,
-                    "failed": failed,
                 })
             refused = int(counts.get("refused", 0) or 0)
             if not refused:
@@ -255,7 +252,7 @@ class RunReport:
             "started_at": self.started_at,
             "finished_at": finished_at,
             "harvest_version": self.harvest_version,
-            "max_changes": self.max_changes,
+            "max_records": self.max_records,
             "dry_run": self.dry_run,
             "ok": self.ok,
             "run_url": self.run_url,
@@ -298,11 +295,10 @@ class RunReport:
         )
 
     def write(self, path: Path | None = None, root: Path | None = None) -> Path:
-        """Write ``data/state/last-run.json``. Call this even when the run failed."""
-        target = path or config.last_run_path(root)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(self.to_json(), encoding="utf-8")
-        return target
+        """Write ``data/state/last-run.json``, whole or not at all. Call this even when the run failed."""
+        from harvest.pipeline import write_atomic
+
+        return write_atomic(path or config.last_run_path(root), self.to_json())
 
 
 def write_run_report(report: RunReport, path: Path | None = None,
@@ -354,3 +350,97 @@ def actions_run_url(environ: Mapping[str, str] | None = None) -> str | None:
     if not (server and repository and run_id):
         return None
     return f"{server.rstrip('/')}/{repository}/actions/runs/{run_id}"
+
+
+def _merge_hosts(*reports: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    """Each host's counts, summed over the stages that asked it."""
+    merged: dict[str, dict[str, Any]] = {}
+    for report in reports:
+        for host, counts in (report.get("hosts") or {}).items():
+            into = merged.setdefault(host, {})
+            for key, value in counts.items():
+                if isinstance(value, bool) or not isinstance(value, (int, float)):
+                    into[key] = value if key not in into or not into[key] else into[key]
+                elif key == "min_request_interval_seconds":
+                    into[key] = value
+                else:
+                    into[key] = round((into.get(key) or 0) + value, 1)
+    return merged
+
+
+def compose(work: Any, recorded: Mapping[str, Any], previous: Mapping[str, Any] | None = None,
+            dry_run: bool = False, root: Path | None = None) -> RunReport:
+    """The run report, from what each stage wrote to the work directory (ADR-0044).
+
+    A stage whose report is missing was stopped by its step's timeout, or did
+    not run: the report says so, and the run carries on with what the stages
+    before it completed.
+    """
+    previous = previous if previous is not None else _previous_or_empty(root)
+    fetch, describe, infer = (work.report(stage) or {} for stage in ("fetch", "describe", "infer"))
+    report = RunReport(max_records=fetch.get("max_records"), run_url=actions_run_url(),
+                       last_read=carried_last_read(previous), dry_run=dry_run)
+    for stage, data in (("fetch", fetch), ("describe", describe), ("infer", infer)):
+        if not data:
+            report.add_notices([{
+                "type": "stage_not_completed",
+                "stage": stage,
+                "detail": (f"the {stage} stage wrote no report: its step was stopped or did not "
+                           "run, so this run records only what it completed before that"),
+            }])
+    names = sorted(set(fetch.get("sources") or {}) | set(infer.get("sources") or {})
+                   | set(recorded))
+    for name in names:
+        f = (fetch.get("sources") or {}).get(name) or {}
+        i = (infer.get("sources") or {}).get(name) or {}
+        r = recorded.get(name)
+        deferred = i.get("deferred") or []
+        reasons: dict[str, int] = {}
+        for item in deferred:
+            reasons[item.get("reason", "?")] = reasons.get(item.get("reason", "?"), 0) + 1
+        pending = len(work.fetched(name)) if hasattr(work, "fetched") else 0
+        unreported = not f
+        report.add_source(name, {
+            **({"fetch_unreported": True} if unreported else {}),
+            "enabled": f.get("enabled", True),
+            "reachable": f.get("reachable", True),
+            "implemented": f.get("implemented", True),
+            "seen": int(f.get("seen", 0) or 0),
+            "fetched": int(f.get("fetched", 0) or 0),
+            "changed": int(getattr(r, "changed", 0) or 0),
+            "skipped_unchanged": int(f.get("unchanged", 0) or 0) + int(i.get("unchanged", 0) or 0)
+                                 + int(getattr(r, "unchanged", 0) or 0),
+            "not_modified": int(f.get("not_modified", 0) or 0),
+            "deferred": len(deferred),
+            "deferred_reasons": reasons,
+            "pending": pending,
+            "stopped": f.get("stopped", ""),
+            "carried": f.get("carried") or {},
+            "errors": [*(f.get("errors") or []), *(i.get("errors") or []),
+                       *(getattr(r, "errors", None) or [])],
+            "unread": [*(["the fetch stage did not report on this source: its step was stopped "
+                          "before it finished, so what this run read of it is unknown; what it "
+                          "had fetched was carried through the other stages"] if unreported else []),
+                       *(f.get("unread") or []), *(i.get("unread") or [])],
+            **({"describe": (describe.get("authorities") or {}).get(name)}
+               if (describe.get("authorities") or {}).get(name) else {}),
+        })
+    report.add_notices(fetch.get("notices") or [])
+    report.add_alarms(fetch.get("alarms") or [])
+    report.add_notices(describe.get("notices") or [])
+    report.add_notices(infer.get("notices") or [])
+    report.dropped_dois.extend(infer.get("dropped_dois") or [])
+    report.cache_hits = int(infer.get("cache_hits", 0) or 0)
+    report.cache_misses = int(infer.get("cache_misses", 0) or 0)
+    report.add_hosts(_merge_hosts(fetch, describe))
+    from harvest import extract as extraction
+
+    report.pending_extraction = len(extraction.read_pending(config.state_dir(root)))
+    return report
+
+
+def _previous_or_empty(root: Path | None = None) -> dict[str, Any]:
+    try:
+        return read_run_report(root=root)
+    except (OSError, ValueError):
+        return {}

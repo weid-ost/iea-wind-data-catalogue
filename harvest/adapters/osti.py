@@ -27,11 +27,12 @@ Resolve-or-drop
     OSTI states DOIs minted by three different kinds of agency: its own
     (``10.2172`` reports, ``10.21947`` datasets, ``10.11578`` DOE CODE),
     and publishers' (Copernicus, IOP, Elsevier, IEEE, …). Every one of them is
-    resolved against DataCite then Crossref in :meth:`OstiAdapter.harvest`
-    before the observation is yielded. A DOI that does not resolve causes the
-    **record to be dropped and logged** in :attr:`OstiAdapter.drop_log` — never
-    silently accepted, never silently discarded. Resolution is network work and
-    therefore lives in ``harvest()``; :meth:`OstiAdapter.map` stays pure.
+    resolved against DataCite then Crossref by the describe stage, which
+    :meth:`OstiAdapter.cites` asks for (ADR-0044). A DOI that does not resolve
+    causes the **record to be dropped and logged** in :attr:`OstiAdapter.drop_log`
+    — never silently accepted, never silently discarded — and one the describe
+    stage did not reach makes the record wait for the next run. ``harvest()``
+    asks only OSTI; :meth:`OstiAdapter.map` stays pure.
 
 Fixtures owned
     ``osti-01`` .. ``osti-05``, all captured verbatim from the live API.
@@ -69,7 +70,7 @@ from typing import Any, Iterable, Iterator
 from urllib.parse import urlencode
 
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
-from harvest.doi import DoiDropLog, normalise_doi, resolve_or_drop
+from harvest.doi import DoiDropLog, normalise_doi
 from harvest.http import HarvestClient
 from harvest.identity import identity_key
 from harvest.licenses import map_license
@@ -279,6 +280,11 @@ class OstiAdapter(Adapter):
         self._own_client: HarvestClient | None = None
 
     # -- talking to the source ---------------------------------------------
+    def registry_client(self) -> Any:
+        """For :func:`run_adapter` without a registry: the client OSTI is read
+        with, as resolve-or-drop used before the describe stage existed."""
+        return self._http()
+
     def _http(self) -> HarvestClient:
         if self.client is not None:
             return self.client
@@ -381,21 +387,9 @@ class OstiAdapter(Adapter):
             if not osti_id or osti_id in seen:
                 continue
             seen.add(osti_id)
-
-            # Resolve-or-drop. Network work, so it happens here and never
-            # in map(). An unresolved DOI loses the record, loudly.
-            stated = payload.get("doi")
-            if stated:
-                resolution = resolve_or_drop(
-                    str(stated), client, self.drop_log, context=f"osti:{osti_id}"
-                )
-                if resolution is None:
-                    log.warning(
-                        "dropping OSTI record %s: stated DOI %r did not resolve",
-                        osti_id, stated,
-                    )
-                    continue
-
+            # The stated DOI is resolved by the describe stage, never here
+            # (cites(), ADR-0044): a DOI that does not resolve loses the
+            # record, loudly, and one not yet asked about makes it wait.
             yield RawObservation(
                 source_system=self.source_name,
                 source_id=osti_id,
@@ -488,6 +482,12 @@ class OstiAdapter(Adapter):
                 payload=payload,
                 discovered_via=routes or ["query:no-match"],
             )
+
+    # -- the infer stage (ADR-0044) -----------------------------------------
+    def cites(self, raw: RawObservation) -> list[str]:
+        """The DOI the record states, which must resolve (resolve or drop)."""
+        stated = normalise_doi(raw.payload.get("doi"))
+        return [stated] if stated else []
 
     # -- interpreting one payload (pure) ------------------------------------
     def map(self, raw: RawObservation) -> MappedObservation:

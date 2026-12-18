@@ -690,7 +690,7 @@ class TestCommunitiesAndTasks:
             community("ieawindtask32"): listing(payload),
             community("iea_wind_task_43"): listing(payload),
         })
-        result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
+        result = run_adapter(configured_adapter(client), max_records=5, events_dir=events_dir)
         assert (result.seen, result.changed) == (1, 1)
         assert len(read_events("10.5281/zenodo.4562391", events_dir)) == 1
 
@@ -791,7 +791,7 @@ class TestTombstone:
         good = raw_payload(fixture_by_id("zen-05-restricted-access"))
         dead = dict(self.tombstone, id=5890532)
         client = FakeClient(pages={community("jam"): listing(dead, good), COMMUNITY: listing()})
-        result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
+        result = run_adapter(configured_adapter(client), max_records=5, events_dir=events_dir)
         assert result.seen == 1
         assert result.identity_keys == ["10.5281/zenodo.18967947"]
 
@@ -927,15 +927,22 @@ class TestDescribe:
                 events_dir=events_dir, observed_at=f"2026-09-0{day}T00:00:00Z",
             )
 
-    def harvest(self, events_dir: Path, today: date) -> tuple[ZenodoAdapter, list]:
+    def describe(self, events_dir: Path, today: date, client: "FakeClient | None" = None,
+                 seconds: float | None = None) -> tuple[ZenodoAdapter, list, dict]:
+        """The describe stage, with Zenodo the only authority (ADR-0044)."""
+        from harvest.describe import describe_stage
+        from harvest.pipeline import Settings, WorkDir
+
         payload = raw_payload(fixture_by_id(self.fixture_id))
-        # The communities and the subject search (#31) list nothing; the
-        # deposit is reached only by the describe step.
-        client = FakeClient(pages={COMMUNITY: listing(), "?q=": listing(),
-                                   "/records/21619014": payload})
+        client = client or FakeClient(pages={"/records/21619014": payload})
         adapter = configured_adapter(client)
-        adapter.events_dir, adapter.today = events_dir, today
-        return adapter, list(adapter.harvest())
+        adapter.events_dir = events_dir
+        work = WorkDir(events_dir.parent / f"work-{today}")
+        report = describe_stage(work, deadline_seconds=seconds, settings=Settings(), today=today,
+                                events_dir=events_dir, adapters={"zenodo": adapter})
+        raws = [RawObservation.model_validate(entry["raw"])
+                for entry in work.described_entries("zenodo") if entry.get("raw")]
+        return adapter, raws, report["authorities"]["zenodo"]
 
     def test_a_deposit_zenodo_has_never_described_is_described_every_run(
         self, events_dir: Path
@@ -944,27 +951,34 @@ class TestDescribe:
 
         self.held(events_dir, "datacite")
         for today in WEEKS:
-            adapter, (raw,) = self.harvest(events_dir, today)
+            adapter, (raw,), _ = self.describe(events_dir, today)
             assert raw.discovered_via == [DESCRIBE_ROUTE]
             assert configured_adapter().map(raw).identity_key == self.CONCEPT
             assert adapter.client.calls[-1] == "https://zenodo.org/api/records/21619014"
 
     def test_one_it_has_described_is_refreshed_once_in_four_weeks(self, events_dir: Path) -> None:
-        """So the describe step fits the host's time budget (#46)."""
+        """So the describe stage spends its time on what is missing first (#46)."""
         self.held(events_dir, "datacite", "zenodo")
-        described = [len(self.harvest(events_dir, today)[1]) for today in WEEKS]
+        described = [len(self.describe(events_dir, today)[1]) for today in WEEKS]
         assert described.count(1) == 1 and described.count(0) == 3
 
     def test_a_deposit_the_communities_listed_is_not_asked_about_again(
         self, events_dir: Path
     ) -> None:
+        from harvest.describe import describe_stage
+        from harvest.pipeline import Settings, WorkDir
+
         payload = raw_payload(fixture_by_id(self.fixture_id))
         self.held(events_dir, "datacite")
         client = FakeClient(pages={COMMUNITY: members(payload)})
         adapter = configured_adapter(client)
-        adapter.events_dir, adapter.today = events_dir, WEEKS[0]
+        adapter.events_dir = events_dir
         (raw,) = list(adapter.harvest())
         assert raw.discovered_via[0].startswith("community:")
+        work = WorkDir(events_dir.parent / "work")
+        work.put_fetched(raw)
+        describe_stage(work, settings=Settings(), today=WEEKS[0], events_dir=events_dir,
+                       adapters={"zenodo": adapter})
         assert not any(url.endswith("/records/21619014") for url in client.calls)
 
     def test_a_non_zenodo_doi_is_never_asked_about(self, events_dir: Path) -> None:
@@ -976,64 +990,45 @@ class TestDescribe:
             source={"doi": "10.5194/wes-9-101-2024", "title": "x"},
             provenance={}, events_dir=events_dir, observed_at="2026-09-01T00:00:00Z",
         )
-        adapter, observations = self.harvest(events_dir, WEEKS[0])
+        adapter, observations, _ = self.describe(events_dir, WEEKS[0])
         assert observations == []
-        assert all(COMMUNITY in url or "?q=" in url for url in adapter.client.calls)
+        assert adapter.client.calls == []
 
-    def test_it_stops_when_the_hosts_time_is_spent_and_says_what_waits(
-        self, events_dir: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        """#46: whatever a run cannot reach waits for the next run, and the run says so."""
-        from harvest import http as harvest_http
-
+    def test_it_stops_at_the_stage_s_deadline_and_says_what_waits(self, events_dir: Path) -> None:
+        """#46, ADR-0044: what a run cannot reach waits for the next run, and the run says so."""
         self.held(events_dir, "datacite")
-        monkeypatch.setattr(harvest_http.PACER, "spent", lambda url: "/records/" in url
-                            and COMMUNITY not in url)
-        adapter, observations = self.harvest(events_dir, WEEKS[0])
+        adapter, observations, turn = self.describe(events_dir, WEEKS[0], seconds=0)
         assert observations == []
-        assert adapter.unread == [
-            "describe: 1 DOI(s) wait for the next run, because zenodo.org has had its "
-            "time for this run"
-        ]
-
-    def describe_with(self, events_dir: Path, client: "FakeClient") -> ZenodoAdapter:
-        self.held(events_dir, "datacite")
-        adapter = configured_adapter(client)
-        adapter.events_dir, adapter.today = events_dir, WEEKS[0]
-        assert list(adapter.harvest()) == []
-        return adapter
+        assert adapter.client.calls == []
+        assert turn["not_reached"] == 1
 
     def test_a_record_that_does_not_answer_is_reported_unread(self, events_dir: Path) -> None:
         """H3: read-in-full means every DOI the catalogue asked about was answered (#40)."""
-        adapter = self.describe_with(events_dir, FakeClient(
-            pages={COMMUNITY: listing(), "?q=": listing()},
-            failures={"/records/21619014": "timed out"},
-        ))
-        assert adapter.unread == [f"describe: the Zenodo record of {self.CONCEPT}: timed out"]
+        self.held(events_dir, "datacite")
+        _, _, turn = self.describe(events_dir, WEEKS[0], FakeClient(
+            failures={"/records/21619014": "timed out"}))
+        assert turn["unread"] == [f"describe: the Zenodo record of {self.CONCEPT}: timed out"]
+        assert turn["failed"] == 1
 
     def test_an_unreadable_record_is_reported_unread(self, events_dir: Path) -> None:
-        adapter = self.describe_with(events_dir, FakeClient(
-            pages={COMMUNITY: listing(), "?q=": listing()},
-            statuses={"/records/21619014": 502},
-        ))
-        assert adapter.unread == [f"describe: the Zenodo record of {self.CONCEPT}: HTTP 502"]
+        self.held(events_dir, "datacite")
+        _, _, turn = self.describe(events_dir, WEEKS[0], FakeClient(
+            statuses={"/records/21619014": 502}))
+        assert turn["unread"] == [f"describe: the Zenodo record of {self.CONCEPT}: HTTP 502"]
 
     def test_a_record_zenodo_does_not_serve_is_no_failure(self, events_dir: Path) -> None:
         """A 404 is an answer: Zenodo does not hold it, and the run read what it asked."""
-        adapter = self.describe_with(events_dir, FakeClient(
-            pages={COMMUNITY: listing(), "?q=": listing()},
-        ))
-        assert adapter.unread == []
+        self.held(events_dir, "datacite")
+        _, _, turn = self.describe(events_dir, WEEKS[0], FakeClient(pages={}))
+        assert (turn["unread"], turn["not_found"]) == ([], 1)
 
-    def test_it_does_not_read_the_event_log_unless_told_where_it_is(self) -> None:
-        """`events_dir` is None for a directly-constructed adapter, and a
-        describe step that reached for the default would read the live
-        repository from inside a unit test."""
-        adapter = configured_adapter(FakeClient(pages={COMMUNITY: listing()}))
-        assert adapter.events_dir is None
-        list(adapter.harvest())
-        assert all("/records/" not in url or COMMUNITY in url
-                   for url in adapter.client.calls)
+    def test_its_own_routes_never_describe(self, events_dir: Path) -> None:
+        """The fetch stage reads the communities; describing is the describe stage's."""
+        self.held(events_dir, "datacite")
+        adapter = configured_adapter(FakeClient(pages={COMMUNITY: listing(), "?q=": listing()}))
+        adapter.events_dir = events_dir
+        assert list(adapter.harvest()) == []
+        assert all("/records/21619014" not in url for url in adapter.client.calls)
 
 
 class TestHarvest:
@@ -1084,7 +1079,7 @@ class TestHarvest:
         with pytest.raises(SourceUnreachable, match="DNS failure"):
             list(adapter.harvest())
         result = run_adapter(configured_adapter(
-            FakeClient(failures={"zenodo.org": "DNS failure"})), max_changes=5, events_dir=events_dir)
+            FakeClient(failures={"zenodo.org": "DNS failure"})), max_records=5, events_dir=events_dir)
         assert result.reachable is False and result.seen == 0
 
     def test_one_dead_community_does_not_cost_the_others(self, events_dir: Path) -> None:
@@ -1093,18 +1088,18 @@ class TestHarvest:
             pages={community("jam"): listing(payload)},
             failures={community("iea_wind_task_43"): "HTTP 503"},
         )
-        result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
+        result = run_adapter(configured_adapter(client), max_records=5, events_dir=events_dir)
         assert result.reachable is True and result.changed == 1
 
     def test_a_garbled_body_does_not_crash_the_run(self, events_dir: Path) -> None:
         client = FakeClient(pages={COMMUNITY: {"unexpected": "shape"}})
-        result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
+        result = run_adapter(configured_adapter(client), max_records=5, events_dir=events_dir)
         assert result.reachable is False and result.seen == 0
 
     def test_an_empty_answer_is_not_an_error(self, events_dir: Path) -> None:
         """Zenodo is never asked conditionally (#29): its listings send no validator."""
         client = FakeClient(statuses={COMMUNITY: 200})
-        result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
+        result = run_adapter(configured_adapter(client), max_records=5, events_dir=events_dir)
         assert result.reachable is True and result.seen == 0
 
     def test_it_never_touches_a_files_endpoint(self) -> None:
@@ -1130,9 +1125,9 @@ class TestChangeDetectionEndToEnd:
         self, events_dir: Path
     ) -> None:
         payload = raw_payload(fixture_by_id("zen-02-concept-vs-version"))
-        first = run_adapter(configured_adapter(self._client(payload)), max_changes=5,
+        first = run_adapter(configured_adapter(self._client(payload)), max_records=5,
                             events_dir=events_dir)
-        second = run_adapter(configured_adapter(self._client(payload)), max_changes=5,
+        second = run_adapter(configured_adapter(self._client(payload)), max_records=5,
                              events_dir=events_dir)
         assert (first.seen, first.changed, first.skipped_unchanged) == (1, 1, 0)
         assert (second.seen, second.changed, second.skipped_unchanged) == (1, 0, 1)
@@ -1141,8 +1136,8 @@ class TestChangeDetectionEndToEnd:
     def test_a_new_version_under_the_same_concept_appends(self, events_dir: Path) -> None:
         earlier = raw_payload(fixture_by_id("zen-03-version-metadata-drift"))
         latest = raw_payload(fixture_by_id("zen-02-concept-vs-version"))
-        run_adapter(configured_adapter(self._client(earlier)), max_changes=5, events_dir=events_dir)
-        result = run_adapter(configured_adapter(self._client(latest)), max_changes=5,
+        run_adapter(configured_adapter(self._client(earlier)), max_records=5, events_dir=events_dir)
+        result = run_adapter(configured_adapter(self._client(latest)), max_records=5,
                              events_dir=events_dir)
         assert result.changed == 1
         events = read_events("10.5281/zenodo.4549875", events_dir)
@@ -1151,10 +1146,10 @@ class TestChangeDetectionEndToEnd:
 
     def test_a_no_op_run_leaves_the_event_file_byte_identical(self, events_dir: Path) -> None:
         payload = raw_payload(fixture_by_id("zen-02-concept-vs-version"))
-        run_adapter(configured_adapter(self._client(payload)), max_changes=5, events_dir=events_dir)
+        run_adapter(configured_adapter(self._client(payload)), max_records=5, events_dir=events_dir)
         path = events_dir / "doi-10-5281-zenodo-4549875.jsonl"
         before = path.read_bytes()
-        run_adapter(configured_adapter(self._client(payload)), max_changes=5, events_dir=events_dir)
+        run_adapter(configured_adapter(self._client(payload)), max_records=5, events_dir=events_dir)
         assert path.read_bytes() == before
 
 
@@ -1303,7 +1298,7 @@ class TestEveryPage:
             pages={self.JAM: page_of(distinct_records(25), total=30), COMMUNITY: listing()},
             failures={"page=2": "HTTP 503"},
         )
-        result = run_adapter(configured_adapter(client), max_changes=100, events_dir=events_dir)
+        result = run_adapter(configured_adapter(client), max_records=100, events_dir=events_dir)
         assert result.reachable is True and result.changed == 25
 
     def test_a_failed_later_page_makes_the_source_read_in_part(self, events_dir: Path) -> None:
@@ -1315,13 +1310,13 @@ class TestEveryPage:
             failures={"page=2": "HTTP 503"},
         )
         adapter = configured_adapter(client)
-        result = run_adapter(adapter, max_changes=100, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=100, events_dir=events_dir)
         assert result.unread == ["community:jam page 2: HTTP 503"]
 
     def test_every_page_read_leaves_nothing_unread(self, events_dir: Path) -> None:
         client = FakeClient(pages={self.JAM: page_of(distinct_records(25), total=25),
                                    COMMUNITY: listing(), SUBJECT: listing()})
-        result = run_adapter(configured_adapter(client), max_changes=100, events_dir=events_dir)
+        result = run_adapter(configured_adapter(client), max_records=100, events_dir=events_dir)
         assert result.reachable is True and result.unread == []
 
 
@@ -1371,7 +1366,7 @@ class TestTheCommunityListingIsChecked:
         client = FakeClient(pages={community("coldclimatewind"): self.unfiltered(),
                                    COMMUNITY: members(self.genuine()), SUBJECT: listing()})
         adapter = configured_adapter(client)
-        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=50, events_dir=events_dir)
         assert result.changed == 0 and result.reachable is True
         assert result.unread == [
             "community:coldclimatewind page 1: refused as implausible; see the run's alarms"
@@ -1388,7 +1383,7 @@ class TestTheCommunityListingIsChecked:
         jam = raw_payload(fixture_by_id("zen-05-restricted-access"))
         client = FakeClient(pages={community("coldclimatewind"): self.unfiltered(),
                                    COMMUNITY: members(jam), SUBJECT: listing()})
-        result = run_adapter(configured_adapter(client), max_changes=50, events_dir=events_dir)
+        result = run_adapter(configured_adapter(client), max_records=50, events_dir=events_dir)
         assert result.identity_keys == ["10.5281/zenodo.18967947"]
 
     def test_the_ceiling_is_sources_yaml_s(self) -> None:
@@ -1415,7 +1410,7 @@ class TestTheCommunityListingIsChecked:
             COMMUNITY: listing(), SUBJECT: listing(),
         })
         adapter = configured_adapter(client)
-        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=50, events_dir=events_dir)
         assert result.changed == 0
         assert result.unread == [
             "community:coldclimatewind page 1: refused as implausible; see the run's alarms"
@@ -1435,7 +1430,7 @@ class TestTheCommunityListingIsChecked:
             COMMUNITY: listing(), SUBJECT: listing(),
         })
         adapter = configured_adapter(client)
-        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=50, events_dir=events_dir)
         assert result.changed == 0
         assert result.unread == [
             "community:coldclimatewind page 2: refused as implausible; see the run's alarms"
@@ -1448,7 +1443,7 @@ class TestTheCommunityListingIsChecked:
         client = FakeClient(pages={COMMUNITY: members(self.genuine()), SUBJECT: listing()},
                             statuses={community("jam"): 404})
         adapter = configured_adapter(client)
-        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=50, events_dir=events_dir)
         assert result.unread == ["community:jam page 1: HTTP 404"]
         assert adapter.alarms == [] and result.changed == 1
 
@@ -1456,8 +1451,8 @@ class TestTheCommunityListingIsChecked:
         client = FakeClient(pages={community("coldclimatewind"): self.unfiltered(),
                                    COMMUNITY: listing(), SUBJECT: listing()})
         adapter = configured_adapter(client)
-        run_adapter(adapter, max_changes=50, events_dir=events_dir)
-        run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        run_adapter(adapter, max_records=50, events_dir=events_dir)
+        run_adapter(adapter, max_records=50, events_dir=events_dir)
         assert len(adapter.alarms) == 1
 
 
@@ -1524,7 +1519,7 @@ class TestSubjectSearch:
 
     def test_a_failed_search_makes_the_source_read_in_part(self, events_dir: Path) -> None:
         client = FakeClient(pages={COMMUNITY: listing()}, failures={SUBJECT: "HTTP 503"})
-        result = run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
+        result = run_adapter(configured_adapter(client), max_records=5, events_dir=events_dir)
         assert result.reachable is True
         assert result.unread == ["subject:IEA Wind page 1: HTTP 503"]
 
@@ -1533,7 +1528,7 @@ class TestSubjectSearch:
 
         payload = raw_payload(fixture_by_id(self.FIXTURE))
         client = FakeClient(pages={COMMUNITY: listing(), SUBJECT: listing(payload)})
-        run_adapter(configured_adapter(client), max_changes=5, events_dir=events_dir)
+        run_adapter(configured_adapter(client), max_records=5, events_dir=events_dir)
         resolved = resolve("10.5281/zenodo.24574379", events_dir=events_dir)
         assert resolved.discovered_via == ["subject:IEA Wind"]
         assert "subject:IEA Wind" not in generic_routes()

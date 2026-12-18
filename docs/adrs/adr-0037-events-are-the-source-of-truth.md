@@ -84,8 +84,14 @@ notices for the run report.
   directory with no automated backup beyond git. Treat a force-push over it as
   data loss.
 - Hand-editing an event log is possible and occasionally necessary, and it is
-  the only way to introduce a slug collision that `append_event` would have
-  refused — which is why `materialize_all` re-checks for collisions.
+  the only way to put two identities in one log: `append_event` gives a second
+  identity whose slug is taken a disambiguated file of its own (site-07,
+  `harvest.events.event_path`), and `tests/test_event_log_shape.py` holds every
+  committed log to one identity — which is also why `materialize_all` re-checks
+  for collisions. Since 2026-12-16 CI holds every log to append-only against
+  the pull request's base (`ci.yml`, "the event log only grows"), so a
+  hand-edit that rewrites a line fails there, as a relitigation of this ADR
+  must.
 - Two directories to reason about instead of one, and a standing temptation to
   "just fix the record". The answer is always: append an event, then
   materialise. See [[correct-a-record]].
@@ -96,5 +102,5 @@ step of [[materialize-and-validate]].
 
 ## Source
 
-`harvest/events.py`; `harvest/materialize.py`; `harvest/CONTRACT.md` §§0, 6;
+`harvest/events.py`; `harvest/materialize.py`; `harvest/schemas.py` and `tests/test_event_log_shape.py`;
 [[decision-history]] §2 turns 11–12.

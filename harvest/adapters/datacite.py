@@ -117,7 +117,6 @@ from typing import Any, Iterable, Iterator
 from urllib.parse import urlencode
 
 from harvest.adapters.base import Adapter, SourceUnreachable, register, stamp
-from harvest.describe import describe
 from harvest.doi import normalise_doi
 from harvest.events import last_event, recorded_routes
 from harvest.http import FetchResult, HarvestClient
@@ -421,12 +420,8 @@ class DataCiteAdapter(Adapter):
                 self.fetch_state.keep(result, memo)
 
         # #53: every DOI the catalogue holds that DataCite may have minted, and
-        # these queries did not list this run. A record only its versions were
-        # listed by, and not fetched because the catalogue holds it (dc-10), is
-        # refreshed on the rotation.
-        api = str(self.config.get("api") or DEFAULT_API)
-        yield from describe(self, self.describes, seen, lambda doi: f"{api}/{doi}",
-                            lambda doi, url: self._own_record(doi, url=url, unregistered_ok=True))
+        # these queries did not list, is described in the describe stage
+        # (harvest.describe, ADR-0044), through describe_url/describe_observe.
 
         if self.unread:
             log.warning("datacite: %s page(s) or record(s) across %s queries could not be read",
@@ -488,6 +483,19 @@ class DataCiteAdapter(Adapter):
         """
         return "crossref" not in described_by
 
+    # -- the describe stage (#53, ADR-0044) ----------------------------------
+    #: DOIs per describe request.
+    describe_batch = 1
+
+    def describe_url(self, dois: list[str]) -> str:
+        return f"{str(self.config.get('api') or DEFAULT_API)}/{dois[0]}"
+
+    def describe_observe(self, dois: list[str], url: str) -> list[RawObservation]:
+        """DataCite's record of one DOI; none if DataCite did not mint it (a
+        failure is noted in :attr:`unread`)."""
+        raw = self._own_record(dois[0], url=url, unregistered_ok=True)
+        return [] if raw is None else [raw]
+
     def _own_record(
         self, doi: str, url: str | None = None, unregistered_ok: bool = False
     ) -> RawObservation | None:
@@ -506,6 +514,11 @@ class DataCiteAdapter(Adapter):
         if document is None:
             return None
         item = document.get("data")
+        if unregistered_ok and isinstance(item, dict) and not self.is_findable(item):
+            # An answer, not a failure: DataCite holds the DOI and does not
+            # publish it, so nothing resolves it (#78).
+            log.info("datacite: %s is registered but not findable", doi)
+            return None
         if not isinstance(item, dict) or not self.is_findable(item):
             self.unread.append(f"{where}: not a findable DOI")
             log.warning("datacite: %s is not a findable DOI", doi)
@@ -606,7 +619,7 @@ class DataCiteAdapter(Adapter):
 
     # -- map --------------------------------------------------------------
     def map(self, raw: RawObservation) -> MappedObservation:
-        """Pure. No network, no clock, no filesystem (``harvest/CONTRACT.md`` §2)."""
+        """Pure. No network, no clock, no filesystem (``tests/test_adapter_conformance.py``)."""
         payload = raw.payload or {}
         attributes = payload.get("attributes") or payload
 

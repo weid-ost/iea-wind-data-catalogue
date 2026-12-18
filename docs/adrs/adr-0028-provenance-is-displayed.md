@@ -183,4 +183,4 @@ fixture goes missing again.
 ## Source
 
 `design/design-system.md` §2.3; `harvest/models.py::FieldProvenance`;
-`harvest/CONTRACT.md` §7; [[decision-history]] §2 turns 3, 13.
+`harvest/record_schema.py` (`RecordProvenance`); [[decision-history]] §2 turns 3, 13.

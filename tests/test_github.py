@@ -290,19 +290,37 @@ class TestGh03StaleBadge:
             "10.5281/zenodo.99999999"
         ]
 
+    @staticmethod
+    def completed(adapter: GitHubAdapter, envelope: dict, client: Any) -> dict:
+        """The badge as the infer stage completes it (ADR-0044): ``_resolved``."""
+        from harvest.adapters.github import pending_badge
+        from harvest.registry import LiveRegistry
+
+        raw = RawObservation(source_system="github", source_id="IEAWindSystems/windIO",
+                             source_key="k", payload={**envelope, "_resolved": pending_badge(envelope)})
+        (done,) = adapter.complete(raw, LiveRegistry(client))
+        return done.payload["_resolved"]
+
+    def test_the_fetch_stage_only_reads_the_badge(self) -> None:
+        from harvest.adapters.github import pending_badge
+
+        badge = pending_badge(raw_payload(fixture_by_id("gh-02-zenodo-badge")))
+        assert badge == {"doi": None, "dropped_dois": [], "badge_candidates": [VERSION_DOI],
+                         "pending": True}
+
     def test_the_resolver_decides_not_the_adapter(self, fake_client) -> None:
         """A badge DOI enters a record only after DataCite or Crossref says yes."""
         adapter = GitHubAdapter(doi_client=fake_client(known={}))
         envelope = raw_payload(fixture_by_id("gh-03-stale-badge"))
-        outcome = adapter._resolve_badge(envelope, "IEAWindSystems/windIO")
+        outcome = self.completed(adapter, envelope, fake_client(known={}))
         assert outcome["doi"] is None
         assert outcome["dropped_dois"] == ["10.5281/zenodo.99999999"]
         assert len(adapter.drop_log) == 1
 
     def test_a_resolving_badge_is_followed_to_its_concept_doi(self, fake_client) -> None:
-        adapter = GitHubAdapter(doi_client=_zenodo_registry(fake_client))
+        adapter = GitHubAdapter()
         envelope = raw_payload(fixture_by_id("gh-02-zenodo-badge"))
-        outcome = adapter._resolve_badge(envelope, "IEAWindSystems/windIO")
+        outcome = self.completed(adapter, envelope, _zenodo_registry(fake_client))
         assert outcome == {
             "doi": CONCEPT_DOI,
             "dropped_dois": [],
@@ -318,10 +336,8 @@ class TestGh03StaleBadge:
         record of its own because a second request failed.
         """
         registry = _zenodo_registry(fake_client, concept_resolves=False)
-        adapter = GitHubAdapter(doi_client=registry)
-        outcome = adapter._resolve_badge(
-            raw_payload(fixture_by_id("gh-02-zenodo-badge")), "IEAWindSystems/windIO"
-        )
+        outcome = self.completed(GitHubAdapter(),
+                                 raw_payload(fixture_by_id("gh-02-zenodo-badge")), registry)
         assert outcome["doi"] == CONCEPT_DOI
         assert outcome["dropped_dois"] == []
         assert not any(url.endswith(CONCEPT_DOI) for url in registry.calls)
@@ -357,7 +373,7 @@ class TestGh05Archived:
         fixture = fixture_by_id("gh-05-archived")
         adapter = GitHubAdapter(events_directory=events_dir)
         run_adapter(_StaticAdapter(adapter, [observation(fixture)]),
-                    max_changes=5, events_dir=events_dir)
+                    max_records=5, events_dir=events_dir)
         result = materialize_all(events_dir, records_dir, validate=False)
         package = json.loads(
             (records_dir / f"{fixture['expected_slug']}.json").read_text(encoding="utf-8")
@@ -385,7 +401,7 @@ class TestGh06NoLicense:
         fixture = fixture_by_id("gh-06-no-license")
         adapter = GitHubAdapter(events_directory=events_dir)
         run_adapter(_StaticAdapter(adapter, [observation(fixture)]),
-                    max_changes=5, events_dir=events_dir)
+                    max_records=5, events_dir=events_dir)
         outcome = materialize_all(events_dir, records_dir, validate=False)
         package = json.loads(
             (records_dir / f"{fixture['expected_slug']}.json").read_text(encoding="utf-8")
@@ -419,7 +435,7 @@ class TestAccessComesFromTheLicence:
         fixture = fixture_by_id(fixture_id)
         adapter = GitHubAdapter(events_directory=events_dir)
         run_adapter(_StaticAdapter(adapter, [observation(fixture)]),
-                    max_changes=5, events_dir=events_dir)
+                    max_records=5, events_dir=events_dir)
         materialize_all(events_dir, records_dir, validate=False)
         package = json.loads(
             (records_dir / f"{fixture['expected_slug']}.json").read_text(encoding="utf-8")
@@ -479,7 +495,7 @@ class TestGh07Renamed:
         old_path = before["source_id"]
 
         first = _github_adapter(_fake_github({old_path: raw_payload(before)}), events_dir)
-        run_adapter(first, max_changes=5, events_dir=events_dir)
+        run_adapter(first, max_records=5, events_dir=events_dir)
         assert known_repository_paths(events_dir) == {
             str(after["github_repo_id"]): old_path
         }
@@ -891,7 +907,7 @@ class TestHarvest:
                                      description="Tools for wind resource assessment data.")
         run_adapter(_github_adapter(_fake_github({path: payload}, org="windlab"), events_dir,
                                     org="windlab", tasks=["task-43"]),
-                    max_changes=5, events_dir=events_dir)
+                    max_records=5, events_dir=events_dir)
         [event] = read_events(f"github|{path}", events_dir)
         assert not event.source.get("iea_task")
 
@@ -916,7 +932,7 @@ class TestHarvest:
     def test_a_missing_org_is_reported_not_a_failure(self, events_dir: Path) -> None:
         """A configured org that is gone or renamed reads nothing, and says so every run."""
         adapter = _github_adapter(_fake_github({}, listing_status=404), events_dir)
-        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
         assert (result.reachable, result.seen) == (True, 0)
         [notice] = adapter.notices
         assert notice["type"] == "source_read_incomplete"
@@ -926,7 +942,7 @@ class TestHarvest:
         """#40: a configured route that lists nothing is a route not read, as a
         configured iea-wind.org Task page that fails is."""
         adapter = _github_adapter(_fake_github({}, listing_status=404), events_dir)
-        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
         assert result.unread == ["org:IEA-Task-43 answered HTTP 404, so nothing it holds was read"]
         report = RunReport()
         report.add_source("github", result)
@@ -1058,7 +1074,7 @@ class TestDegradation:
 
     def test_the_run_reports_it_and_does_not_raise(self, events_dir: Path) -> None:
         adapter = _github_adapter(self.rate_limited(), events_dir)
-        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
         assert result.reachable is False
         assert result.seen == 0
         assert "rate limit exhausted" in result.errors[0]
@@ -1073,7 +1089,7 @@ class TestDegradation:
             _FakeGitHub({url: (403, {"message": "forbidden"}, {"x-ratelimit-remaining": "42"})}),
             events_dir,
         )
-        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
         assert result.reachable is False
 
     def test_a_transport_error_degrades_cleanly(self, events_dir: Path) -> None:
@@ -1083,7 +1099,7 @@ class TestDegradation:
                                    error="connection reset by peer")
 
         adapter = _github_adapter(Broken({}), events_dir)
-        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
         assert result.reachable is False
         assert "connection reset" in result.errors[0]
 
@@ -1095,7 +1111,7 @@ class TestDegradation:
         client.routes[f"{API}/repos/{fixture['source_id']}/readme"] = (
             500, {"message": "boom"}, {}
         )
-        result = run_adapter(_github_adapter(client, events_dir), max_changes=5,
+        result = run_adapter(_github_adapter(client, events_dir), max_records=5,
                              events_dir=events_dir)
         assert result.reachable is False
         assert result.changed == 0
@@ -1110,7 +1126,7 @@ class TestDegradation:
             502, {"message": "Server Error"}, {}
         )
         adapter = _github_adapter(client, events_dir)
-        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
         assert (result.reachable, result.seen, result.changed) == (True, 1, 1)
         assert "HTTP 502" in adapter.notices[0]["detail"]
 
@@ -1122,7 +1138,7 @@ class TestDegradation:
         client = _FakeGitHub({org_listing_url(): (200, repositories, {})})
         client.routes[f"{API}/repos/{repositories[1]['full_name']}/readme"] = (304, None, {})
         adapter = _github_adapter(client, events_dir)
-        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
         assert (result.seen, result.changed) == (1, 1)
         assert "HTTP 304" in adapter.notices[0]["detail"]
 
@@ -1142,9 +1158,9 @@ class TestChangeDetection:
         routes = {fixture["source_id"]: raw_payload(fixture)}
 
         first = run_adapter(_github_adapter(_fake_github(routes), events_dir),
-                            max_changes=5, events_dir=events_dir)
+                            max_records=5, events_dir=events_dir)
         second = run_adapter(_github_adapter(_fake_github(routes), events_dir),
-                             max_changes=5, events_dir=events_dir)
+                             max_records=5, events_dir=events_dir)
 
         assert (first.seen, first.changed, first.skipped_unchanged) == (1, 1, 0)
         assert (second.seen, second.changed, second.skipped_unchanged) == (1, 0, 1)
@@ -1155,13 +1171,13 @@ class TestChangeDetection:
         run_adapter(
             _github_adapter(_fake_github({fixture["source_id"]: raw_payload(fixture)}),
                             events_dir),
-            max_changes=5, events_dir=events_dir,
+            max_records=5, events_dir=events_dir,
         )
         moved = copy.deepcopy(raw_payload(fixture))
         moved["latest_release"]["tag_name"] = "v2.0.0"
         run_adapter(
             _github_adapter(_fake_github({fixture["source_id"]: moved}), events_dir),
-            max_changes=5, events_dir=events_dir,
+            max_records=5, events_dir=events_dir,
         )
         assert len(read_events(fixture["identity_key"], events_dir)) == 2
 
@@ -1181,7 +1197,7 @@ class TestChangeDetection:
                                   head_shas={path: head_sha})
             adapter = _github_adapter(client, events_dir, org="IEAWindSystems",
                                       tasks=["task-37"], doi_client=_zenodo_registry(fake_client))
-            return run_adapter(adapter, max_changes=5, events_dir=events_dir)
+            return run_adapter(adapter, max_records=5, events_dir=events_dir)
 
         first = harvest(before, after["head_sha_before"])
         pushed = harvest(after, after["head_sha_after"])
@@ -1254,7 +1270,7 @@ class TestEveryPage:
         client = self.searched(250)
         client.routes[topic_search_url("wind-energy", 2)] = (502, {"message": "Server Error"}, {})
         adapter = self.adapter(client, events_dir)
-        result = run_adapter(adapter, max_changes=1000, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=1000, events_dir=events_dir)
         assert (result.reachable, result.seen) == (True, 100)
         [notice] = adapter.notices
         assert notice["type"] == "source_read_incomplete"
@@ -1335,7 +1351,7 @@ class TestTheReadBudget:
     def test_the_read_stops_at_the_reserve_and_keeps_what_it_read(self, events_dir: Path) -> None:
         client, _ = self.org_of(5, _MeteredGitHub, remaining=110)
         adapter = _github_adapter(client, events_dir)
-        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=50, events_dir=events_dir)
         assert (result.reachable, result.seen, result.changed) == (True, 4, 4)
         assert client.remaining == 100  # the deploy job's share is never spent
         [notice] = adapter.notices
@@ -1351,7 +1367,7 @@ class TestTheReadBudget:
         """
         client, _ = self.org_of(5, _MeteredGitHub, remaining=110)
         adapter = _github_adapter(client, events_dir)
-        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=50, events_dir=events_dir)
         [line] = result.unread
         assert line.startswith("stopped after 4 of the 5 repositories its routes listed")
         assert adapter.notices[0]["detail"] == line
@@ -1363,10 +1379,10 @@ class TestTheReadBudget:
         self, events_dir: Path
     ) -> None:
         client, _ = self.org_of(5, _MeteredGitHub, remaining=110)
-        run_adapter(_github_adapter(client, events_dir), max_changes=50, events_dir=events_dir)
+        run_adapter(_github_adapter(client, events_dir), max_records=50, events_dir=events_dir)
         fresh, _ = self.org_of(5, _MeteredGitHub, remaining=1000)
         adapter = _github_adapter(fresh, events_dir)
-        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=50, events_dir=events_dir)
         assert (result.seen, result.changed, result.skipped_unchanged) == (5, 1, 4)
         assert adapter.notices == []
         report = RunReport()
@@ -1379,7 +1395,7 @@ class TestTheReadBudget:
         """60 an hour, 6 kept back: a few repositories read, and the remedy named."""
         client, _ = self.org_of(40, _MeteredGitHub, remaining=60, limit=60)
         adapter = _github_adapter(client, events_dir)
-        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=50, events_dir=events_dir)
         assert (result.reachable, result.seen, client.remaining) == (True, 26, 6)
         assert "set $GITHUB_TOKEN" in adapter.notices[0]["detail"]
 
@@ -1397,7 +1413,7 @@ class TestTheReadBudget:
             {"x-ratelimit-remaining": "0", "x-ratelimit-reset": "1797000000"},
         )
         adapter = _github_adapter(client, events_dir)
-        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=50, events_dir=events_dir)
         assert (result.reachable, result.seen) == (True, 2)
         assert "rate limit exhausted" in adapter.notices[0]["detail"]
 
@@ -1417,29 +1433,31 @@ class TestTheReadBudget:
             status, {"message": message}, headers
         )
         adapter = _github_adapter(client, events_dir)
-        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=50, events_dir=events_dir)
         assert (result.reachable, result.seen) == (True, 1)
         assert "secondary rate limit" in adapter.notices[0]["detail"]
 
-    def test_the_hosts_time_budget_stops_the_read_cleanly(
+    def test_the_stage_s_deadline_stops_the_read_cleanly(
         self, events_dir: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """x-28's budget through the real client and pacer; here every request takes 1 s."""
+        """ADR-0044's deadline through the real client and pacer."""
         ticks = itertools.count()
         monkeypatch.setattr(http.PACER, "clock", lambda: float(next(ticks)))
-        http.PACER.configure({"api.github.com": {"max_seconds_per_run": 4.5}})
+        http.PACER.configure({"api.github.com": {}})
         _, repositories = self.org_of(5)
         server = _GitHubServer({org_listing_url(): (200, repositories, {})})
         adapter = _github_adapter(server.client(), events_dir)
-        result = run_adapter(adapter, max_changes=50, events_dir=events_dir)
+        # The clock ticks once each time it is read, several times a request:
+        # this deadline falls inside the third repository's reads.
+        with http.PACER.until(23.5):
+            result = run_adapter(adapter, max_records=50, events_dir=events_dir)
         assert (result.reachable, result.seen) == (True, 2)
-        assert "time budget" in adapter.notices[0]["detail"]
+        assert "deadline" in adapter.notices[0]["detail"]
         assert http.PACER.hosts["api.github.com"].skipped == 1
         # #40: GitHub's own line, and run_adapter's for the request the pacer refused.
         assert result.unread[0].startswith("stopped after 2 of the 5 repositories")
         assert result.unread[-1] == (
-            "api.github.com: 1 request(s) not sent, because the host's time budget "
-            "for the run was spent"
+            "api.github.com: 1 request(s) not sent, because the deadline passed"
         )
 
 
@@ -1483,7 +1501,7 @@ class TestTheRecordItPromotes:
         run_adapter(
             _github_adapter(_fake_github({fixture["source_id"]: raw_payload(fixture)}),
                             events_dir),
-            max_changes=5, events_dir=events_dir,
+            max_records=5, events_dir=events_dir,
         )
         outcome = materialize_all(events_dir, records_dir, root=repo)
         assert outcome.violations == []
@@ -1504,7 +1522,7 @@ class TestTheRecordItPromotes:
         run_adapter(
             _github_adapter(_fake_github({fixture["source_id"]: raw_payload(fixture)}),
                             events_dir),
-            max_changes=5, events_dir=events_dir,
+            max_records=5, events_dir=events_dir,
         )
         materialize_all(events_dir, records_dir, root=repo, validate=False)
         again = materialize_all(events_dir, records_dir, root=repo, validate=False)
@@ -1531,13 +1549,14 @@ class TestConfiguration:
             "IEAWindTask48": ["task-48"],
         }
 
-    def test_a_full_read_has_more_than_the_default_time(self) -> None:
-        """#31: with the new orgs, a full read is about 850 requests, about
-        250 s in Actions and 340 s from a laptop, past the default 300 s.
-        #67: 941 requests and 336 s of request time from a laptop with no fetch
-        state, 841 and 264 s with it, the 304s included."""
-        budget = config.load_hosts()["api.github.com"]["max_seconds_per_run"]
-        assert budget > http.MAX_SECONDS_PER_HOST and budget == 480
+    def test_a_full_read_has_the_largest_share_of_the_fetch_stage(self) -> None:
+        """#31, #67: a full read is 941 requests and 336 s of request time from a
+        laptop with no fetch state, 841 and 264 s with it, the 304s included.
+        ADR-0044: GitHub's weight gives it the most of the fetch stage's time."""
+        from harvest.pipeline import load_settings
+
+        weights = load_settings().fetch_weights
+        assert weights["github"] == max(weights.values()) > 1
 
     def test_every_configured_task_is_in_the_register(self) -> None:
         known = config.group_names()
@@ -1599,12 +1618,12 @@ class TestTheRenamedOrg:
         after["repository"]["html_url"] = f"https://github.com/{new_path}"
 
         run_adapter(_github_adapter(_fake_github({old_path: before}), events_dir),
-                    max_changes=5, events_dir=events_dir)
+                    max_records=5, events_dir=events_dir)
         renamed = config.load_sources()["github"]["orgs"][1]
         assert renamed["login"] == "iea-wind-digitalisation"
         adapter = _github_adapter(_fake_github({new_path: after}, org="iea-wind-digitalisation"),
                                   events_dir, orgs=[renamed])
-        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
         assert result.unread == []
         identity = f"github|{old_path}"
         assert [event.source_id for event in read_events(identity, events_dir)] == [old_path] * 2
@@ -1626,7 +1645,7 @@ class TestTheRenamedOrg:
         from harvest.claims import collect, tasks_of
         from harvest.events import resolve
 
-        run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        run_adapter(adapter, max_records=5, events_dir=events_dir)
         identity = f"github|{path}"
         assert tasks_of(collect(identity, resolve(identity, events_dir=events_dir))) == ["task-66"]
 
@@ -1735,7 +1754,7 @@ class TestConditionalReads:
     def run(self, events: Path, states: dict | None, registry: Any):
         adapter = GitHubAdapter(config=SourceConfig.from_mapping("github", self.CONFIG),
                                 doi_client=registry, events_directory=events)
-        return run_adapter(adapter, max_changes=50, events_dir=events, fetch_states=states)
+        return run_adapter(adapter, max_records=50, events_dir=events, fetch_states=states)
 
     def test_a_second_run_costs_only_its_listing_and_the_404s(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
@@ -1840,13 +1859,19 @@ class TestConditionalReads:
             {"identifier": "10.5281/zenodo.15191296", "relation": "Cites", "identifier_type": "DOI"}
         ]
 
-    def test_a_badge_that_stops_resolving_leaves_the_record(
+    def test_a_badge_that_stops_resolving_leaves_the_record_when_it_is_next_read(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
     ) -> None:
+        """A badge DOI that resolved stands, read after read, until the repository
+        changes and the badge is resolved again (ADR-0044); then a registry's
+        "no such DOI" takes it off the record."""
         _, envelopes, _ = self.world(monkeypatch)
         events = tmp_path / "events"
         self.run(events, None, _zenodo_registry(fake_client))
         assert self.cites(events, envelopes) != []
+        self.run(events, None, _NoDois())
+        assert self.cites(events, envelopes) != [], "unchanged, so not resolved again"
+        envelopes["gh-02-zenodo-badge"]["repository"]["description"] = "A new description"
         self.run(events, None, _NoDois())
         assert self.cites(events, envelopes) == []
 
@@ -1862,15 +1887,25 @@ class TestConditionalReads:
         assert outage.changed == 0
         assert self.cites(events, envelopes) == before
 
-    def test_a_readme_whose_badge_did_not_resolve_is_read_again(
+    def test_a_badge_that_did_not_resolve_is_tried_again_from_its_readme_s_304(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fake_client
     ) -> None:
-        """The registry may have been down: the badge is tried again, so its README is not kept."""
+        """The registry may have been wrong, or late: the badge is resolved again
+        every run until it resolves (H1), from the README's memo, not a new read."""
+
+        class Counting(_NoDois):
+            asked = 0
+
+            def get(self, url: str, **kwargs: Any):
+                Counting.asked += 1
+                return super().get(url, **kwargs)
+
         server, envelopes, _ = self.world(monkeypatch)
         events, states = tmp_path / "events", {}
         self.run(events, states, _NoDois())
         server.counted.clear()
-        self.run(events, states, _NoDois())
+        second = self.run(events, states, Counting())
         full = envelopes["gh-02-zenodo-badge"]["repository"]["full_name"]
-        assert f"{API}/repos/{full}/readme" in server.counted
-        assert f"{API}/repos/{full}/releases?per_page=1" not in server.counted
+        assert f"{API}/repos/{full}/readme" not in server.counted, "its README answered 304"
+        assert Counting.asked > 0
+        assert second.not_modified == 3

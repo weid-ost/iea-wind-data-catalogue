@@ -200,10 +200,10 @@ class TestSourceKey:
 
     def test_an_unchanged_key_writes_no_second_event(self, events_dir: Path) -> None:
         adapter = _adapter_over(["cr-01-canonical", "cr-03-proceedings"])
-        first = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        first = run_adapter(adapter, max_records=5, events_dir=events_dir)
         second = run_adapter(
             _adapter_over(["cr-01-canonical", "cr-03-proceedings"]),
-            max_changes=5, events_dir=events_dir,
+            max_records=5, events_dir=events_dir,
         )
         assert (first.changed, first.skipped_unchanged) == (2, 0)
         assert (second.changed, second.skipped_unchanged) == (0, 2)
@@ -573,7 +573,7 @@ class TestCr04ThroughTheRun:
     ) -> None:
         """Every DOI the catalogue holds is due its refresh in every run here
         (``describe_refresh_weeks: 1``), the worst case for the flip-flop."""
-        runs = [run_adapter(self.adapter(describe_refresh_weeks=1), max_changes=50,
+        runs = [run_adapter(self.adapter(describe_refresh_weeks=1), max_records=50,
                             events_dir=events_dir) for _ in range(2)]
 
         assert [run.changed for run in runs] == [1, 0]
@@ -587,7 +587,7 @@ class TestCr04ThroughTheRun:
         """Whether or not the describe step runs: here it does not, so the route
         alone decides what the published record says."""
         events_dir = repo / "data" / "events"
-        run_adapter(self.adapter(describe=False), max_changes=50, events_dir=events_dir)
+        run_adapter(self.adapter(describe=False), max_records=50, events_dir=events_dir)
 
         (event,) = read_events(self.published, events_dir)
         assert (event.source_id, event.discovered_via) == (self.published, [self.route])
@@ -608,16 +608,47 @@ class TestCr04ThroughTheRun:
         10.5194/wes-2020-1, and the query lists it too. The route places the
         published version, and the preprint the catalogue holds is still
         described by Crossref, under its own DOI (H2). Counted as read because
-        the query listed it, it was skipped by the describe step for good."""
-        from harvest.describe import DESCRIBE_ROUTE
+        the query listed it, it was skipped by the describe step for good.
+        Through the stages (ADR-0044): fetch, describe, then record what the
+        describe stage learned of a record the catalogue holds."""
+        from harvest import config
+        from harvest.describe import DESCRIBE_ROUTE, describe_stage
         from harvest.events import record_scrape
+        from harvest.pipeline import Deadline, Settings, WorkDir
+        from harvest.stages import describe_observations, fetch_source, record_source
+
+        class NotDataCite:
+            """DataCite, answering 404: the preprint is Crossref's."""
+
+            unread: list[str] = []
+            describe_batch = 1
+
+            def describe_url(self, dois: list[str]) -> str:
+                return f"https://api.datacite.org/dois/{dois[0]}"
+
+            def describe_observe(self, dois: list[str], url: str) -> list:
+                return []
+
+            def close(self) -> None:
+                pass
 
         record_scrape(identity_key=self.preprint, source_system="ieawind",
                       source_id=self.preprint, source_key="k0",
                       source={"doi": self.preprint, "title": "x"},
                       discovered_via=["task-page:task-47"], events_dir=events_dir,
                       observed_at="2026-12-01T00:00:00Z")
-        run_adapter(self.adapter(), max_changes=50, events_dir=events_dir)
+        work = WorkDir(events_dir.parent / "work")
+        adapter = self.adapter()
+        fetch_source(adapter, work, Deadline(None), 50, events_dir)
+        describe_stage(work, settings=Settings(), events_dir=events_dir,
+                       adapters={"datacite": NotDataCite(), "crossref": self.adapter()})
+        for _path, raw in work.fetched("crossref"):  # the infer stage, for the query's record
+            mapped = adapter.map(raw)
+            work.put_observation("crossref", {"mapped": mapped.model_dump(mode="json"),
+                                              "discovered_via": raw.discovered_via,
+                                              "fetched_at": raw.fetched_at})
+        describe_observations(work, config.load_sources(), events_dir, set())
+        record_source("crossref", work, events_dir)
 
         described = [event for event in read_events(self.preprint, events_dir)
                      if event.source_system == "crossref"]
@@ -775,7 +806,7 @@ class TestCr07Retraction:
         """ADR-0027: kept, never deleted; CKAN `state` stays active and the
         withdrawal lives in the extras the site renders the banner from."""
         adapter = _adapter_over(["cr-07-retraction"])
-        run_adapter(adapter, max_changes=5, events_dir=repo / "data" / "events")
+        run_adapter(adapter, max_records=5, events_dir=repo / "data" / "events")
         result = materialize_all(root=repo)
         assert result.violations == []
         record = json.loads(
@@ -1066,7 +1097,7 @@ class TestDegradation:
 
     def test_an_unreachable_source_is_reported_never_raised(self, events_dir: Path) -> None:
         adapter, _ = _mock_adapter(["cr-01-canonical"], statuses=[500])
-        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
         assert result.reachable is False and result.errors
 
     def test_an_upstream_schema_change_does_not_crash_the_run(self, events_dir: Path) -> None:
@@ -1078,7 +1109,7 @@ class TestDegradation:
             respect_robots=False, min_interval=0.0,
         )
         adapter = CrossrefAdapter(config=SourceConfig(name="crossref"), client=client)
-        result = run_adapter(adapter, max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter, max_records=5, events_dir=events_dir)
         assert result.reachable is False
         assert "unexpected response shape" in result.errors[0]
 
@@ -1146,7 +1177,7 @@ class TestRegistration:
 class TestEndToEnd:
     def test_harvest_materialize_and_the_ckan_gate(self, repo: Path) -> None:
         adapter = _adapter_over([f["fixture_id"] for f in ALL_FIXTURES])
-        result = run_adapter(adapter, max_changes=5, events_dir=repo / "data" / "events")
+        result = run_adapter(adapter, max_records=5, events_dir=repo / "data" / "events")
         assert result.changed == 5 and result.errors == []
 
         materialized = materialize_all(root=repo)
@@ -1154,7 +1185,7 @@ class TestEndToEnd:
         assert len(materialized.written) == 5
 
     def test_materialisation_is_byte_stable(self, repo: Path) -> None:
-        run_adapter(_adapter_over(["cr-01-canonical"]), max_changes=5, events_dir=repo / "data" / "events")
+        run_adapter(_adapter_over(["cr-01-canonical"]), max_records=5, events_dir=repo / "data" / "events")
         materialize_all(root=repo)
         before = (repo / "data" / "records" / "doi-10-5194-wes-9-1173-2024.json").read_bytes()
         again = materialize_all(root=repo)
@@ -1162,7 +1193,7 @@ class TestEndToEnd:
         assert before == after and again.written == []
 
     def test_the_record_is_a_postable_ckan_package(self, repo: Path) -> None:
-        run_adapter(_adapter_over(["cr-01-canonical"]), max_changes=5, events_dir=repo / "data" / "events")
+        run_adapter(_adapter_over(["cr-01-canonical"]), max_records=5, events_dir=repo / "data" / "events")
         materialize_all(root=repo)
         record = json.loads(
             (repo / "data" / "records" / "doi-10-5194-wes-9-1173-2024.json").read_text(encoding="utf-8")
@@ -1177,7 +1208,7 @@ class TestEndToEnd:
         assert extras["container"] == "Wind Energy Science"
 
     def test_an_unmapped_licence_reaches_the_run_report(self, repo: Path) -> None:
-        run_adapter(_adapter_over(["cr-05-markup-in-title"]), max_changes=5, events_dir=repo / "data" / "events")
+        run_adapter(_adapter_over(["cr-05-markup-in-title"]), max_records=5, events_dir=repo / "data" / "events")
         result = materialize_all(root=repo)
         assert [entry["license_raw"] for entry in result.unmapped_licenses] == [
             "http://onlinelibrary.wiley.com/termsAndConditions#vor"

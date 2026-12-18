@@ -601,6 +601,11 @@ class Event(BaseModel):
     Append-only, append-on-change, ordered by *our* observation time. A scrape
     whose source key is unchanged writes **nothing** (ADR-0026) — the run is
     still recorded, in ``data/state/last-run.json``.
+
+    Deliberately permissive, because a reader must survive any line an older
+    version wrote. What a line must be, per ``event_type``, is
+    :data:`harvest.schemas.EventLine`, which ``tests/test_event_log_shape.py``
+    holds every committed line to, with the log's own rules.
     """
 
     model_config = ConfigDict(extra="forbid")

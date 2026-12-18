@@ -133,5 +133,5 @@ more than one front-end contributor ever appears.
 
 ## Source
 
-`design/design-system.md` §8; `harvest/CONTRACT.md` §11; [[decision-history]]
+`design/design-system.md` §8; `tests/test_site_rendering_promises.py`; [[decision-history]]
 §2 turn 10.

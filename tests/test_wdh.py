@@ -100,7 +100,7 @@ class TestWdh07TheAuthWall:
         assert "existing records are untouched" in AUTH_WALL_REASON
 
     def test_run_adapter_turns_it_into_one_report_line(self, events_dir: Path) -> None:
-        result = run_adapter(adapter_for(), max_changes=5, events_dir=events_dir)
+        result = run_adapter(adapter_for(), max_records=5, events_dir=events_dir)
         assert result.as_dict() == {
             **self.fixture["expected_source_result"],
             "errors": [AUTH_WALL_REASON],
@@ -112,7 +112,7 @@ class TestWdh07TheAuthWall:
         record.write_text('{"name": "doi-10-21947-1406992"}\n', encoding="utf-8")
         before = record.read_bytes()
 
-        run_adapter(adapter_for(), max_changes=5, events_dir=events_dir)
+        run_adapter(adapter_for(), max_records=5, events_dir=events_dir)
 
         assert record.read_bytes() == before
 

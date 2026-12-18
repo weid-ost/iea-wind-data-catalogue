@@ -49,7 +49,8 @@ __all__ = [
 log = logging.getLogger(__name__)
 
 #: The custom fields carried in ``extras``, all as strings. Documented in
-#: ``schema/ckan-scheming.json`` and in ``harvest/CONTRACT.md``.
+#: ``schema/ckan-scheming.json``; each one's shape is ``harvest.record_schema.EXTRA_TYPES``,
+#: and ``tests/test_registers.py`` / ``tests/test_record_rules.py`` hold the three together.
 EXTRA_KEYS = (
     "access_basis",
     "access_status",

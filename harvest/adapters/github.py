@@ -38,8 +38,8 @@ Conditional requests (#67, ``gh-15``)
     release, and ``/releases/latest`` answers them with a ``404``, which
     carries no validator and is charged every run; the list answers ``[]``
     with an ``ETag``. A ``404`` README is charged every run for the same
-    reason, and a README whose badge did not resolve is not kept, so the
-    badge is tried again.
+    reason. A badge no read has resolved is resolved again every run, from
+    the README memo (H1).
 
     A repository whose README and release list both answer 304 is built from
     the memos. When that would write nothing (its key has not moved and this
@@ -50,13 +50,13 @@ Conditional requests (#67, ``gh-15``)
 
 The request budget (``gh-13``)
     The Actions ``GITHUB_TOKEN`` allows 1,000 requests an hour per repository,
-    shared with the deploy job that runs after the harvest, and every request
-    to the host spends its time budget (:data:`harvest.http.MAX_SECONDS_PER_HOST`).
-    ``harvest/CONTRACT.md`` §1 has the numbers: a full read fits both.
+    shared with the deploy job that runs after the harvest, and the fetch
+    stage gives the read its weighted turn of the stage's deadline (ADR-0044).
+    ``sources.yaml``'s ``api.github.com`` comments have the numbers.
     When one runs out all the same, the read **stops cleanly**: it stops
     asking once ``X-RateLimit-Remaining`` is down to the reserve
     (``rate_limit_reserve``), or when GitHub refuses with a primary or
-    secondary rate limit, or when the host's time is spent. A failure part way,
+    secondary rate limit, or when its turn's deadline passes. A failure part way,
     such as a 502, stops it the same way. Everything read so far is kept, and
     the source stays reachable unless nothing at all was read. What was not
     read is listed in :attr:`unread`, so the run report says the source was
@@ -160,9 +160,11 @@ Payload envelope
     ``readme`` are the verbatim responses (``null`` where the endpoint 404s,
     or there is no release), or, where GitHub answered 304, what their memos
     keep of them.
-    ``_resolved`` is the one adapter-derived block, and it exists because the
-    contract requires DOI resolution to happen in ``harvest()`` while ``map()``
-    must stay pure — it is the only channel between the two.
+    ``_resolved`` is the one adapter-derived block: what the README's badge
+    resolved to. The fetch stage reads the badge's candidate DOIs and marks the
+    block ``pending``; the describe stage resolves them, and the infer stage
+    writes the outcome in (:meth:`GitHubAdapter.complete`, ADR-0044), so
+    ``map()`` stays pure.
 
 Fixtures owned
     ``gh-01`` .. ``gh-15``.
@@ -191,7 +193,7 @@ from harvest.adapters.base import (
     stamp,
 )
 from harvest.describe import BADGE_RELATION
-from harvest.doi import DoiDropLog, extract_dois, normalise_doi, resolve_or_drop
+from harvest.doi import DoiDropLog, extract_dois, normalise_doi
 from harvest.http import FetchResult, HarvestClient, build_client
 from harvest.identity import canonical_doi, identity_key
 from harvest.licenses import map_license
@@ -349,7 +351,6 @@ MAPPING_VERSION = 5
 
 #: The drop reasons that mean no registry answered: the badge is not known
 #: not to resolve, so its last resolution stands (H1).
-_UNANSWERED = frozenset({"resolver-unreachable", "rate-limited"})
 
 
 def source_key_for(payload: dict[str, Any]) -> str:
@@ -487,6 +488,16 @@ def readme_memo(readme: dict[str, Any], badge: dict[str, Any]) -> dict[str, Any]
     }
 
 
+def pending_badge(envelope: dict[str, Any]) -> dict[str, Any]:
+    """The README's badge as the fetch stage reads it: candidate DOIs, concept
+    first (gh-02, gh-03), for the describe stage to resolve."""
+    candidates = badge_doi_candidates(readme_text(envelope))
+    outcome: dict[str, Any] = {"doi": None, "dropped_dois": [], "badge_candidates": candidates}
+    if candidates:
+        outcome["pending"] = True
+    return outcome
+
+
 def _is_readme_memo(memo: Any) -> bool:
     return (
         isinstance(memo, dict)
@@ -591,6 +602,10 @@ class GitHubAdapter(Adapter):
             )
         return self._owned_client
 
+    def registry_client(self) -> Any:
+        """For :func:`run_adapter` without a registry: the DOI client, injected or not."""
+        return self._resolver()
+
     def _resolver(self) -> Any:
         if self._doi_client is not None:
             return self._doi_client
@@ -656,9 +671,10 @@ class GitHubAdapter(Adapter):
             "reset": headers.get("x-ratelimit-reset"),
         }
 
-    def _budget_spent(self) -> bool:
-        """Has the host spent its time for this run (``x-28``)?"""
-        return http_module.PACER.spent(self._api())
+    @staticmethod
+    def _past_deadline() -> bool:
+        """Has the fetch stage's deadline for this source passed (ADR-0044)?"""
+        return http_module.PACER.past_deadline()
 
     def _request(self, url: str) -> Any:
         """One unconditional GitHub GET: the parsed body, or ``None`` for a 404."""
@@ -706,9 +722,9 @@ class GitHubAdapter(Adapter):
         status = result.status_code
 
         if status is None:
-            if self._budget_spent():
+            if self._past_deadline():
                 raise ReadLimitReached(
-                    f"{urlsplit(url).hostname} has had its time budget for this run"
+                    f"the deadline for reading {urlsplit(url).hostname} passed this run"
                 )
             raise SourceUnreachable(result.error or f"no answer from {url}")
         if status in (403, 429):
@@ -996,12 +1012,11 @@ class GitHubAdapter(Adapter):
                 if readme_kept is not None else readme
             ),
         }
-        # A README with no text has no badge, so an excluded one asks nothing here.
+        # A README with no text has no badge. Its candidates are resolved by
+        # the describe stage, never here (cites(), complete(), ADR-0044).
         badge = (dict(readme_kept["badge"]) if readme_kept is not None
-                 else self._resolve_badge(envelope, full_name))
-        if readme_result is not None and (readme_kept or not badge["dropped_dois"]):
-            # A badge that did not resolve may have met an outage: it is
-            # resolved again next run, so its README is not kept.
+                 else pending_badge(envelope))
+        if readme_result is not None:
             keep.append((readme_result, readme_kept or readme_memo(readme, dict(badge))))
         reason = exclusion_reason(envelope, exclude_forks, min_content)
         if reason is not None:
@@ -1021,7 +1036,9 @@ class GitHubAdapter(Adapter):
                 "github repository %s was renamed from %s; keeping the original identity",
                 full_name, source_id,
             )
-        if badge.get("unanswered") and not badge.get("doi"):
+        if (badge.get("pending") or badge.get("unanswered")) and not badge.get("doi"):
+            # Until the infer stage resolves it, the badge stands at what the
+            # last read resolved, so an unchanged repository keeps its key (H1).
             badge["doi"] = self._badge_last_resolved(source_id)
 
         observation = RawObservation(
@@ -1033,8 +1050,11 @@ class GitHubAdapter(Adapter):
             discovered_via=list(candidate.routes),
         )
         directory = self._events_directory or self.events_dir
+        unresolved = bool(badge.get("pending") and badge.get("badge_candidates")
+                          and not badge.get("doi"))
         if (
-            readme_kept is not None  # the README answered 304
+            not unresolved  # a badge no read has resolved is tried again (H1)
+            and readme_kept is not None  # the README answered 304
             and release_result is not None and release_result.status_code == 304
             and directory is not None
             and is_unchanged(identity_key(source_system=self.source_name, source_id=source_id),
@@ -1079,37 +1099,61 @@ class GitHubAdapter(Adapter):
                 latest = self._request(f"{api}/repos/{full_name}/releases/latest")
         return result, latest, {"newest": newest, "latest": release_summary(latest)}
 
-    def _resolve_badge(self, envelope: dict[str, Any], context: str) -> dict[str, Any]:
-        """Resolve the README's Zenodo badge, concept DOI first (gh-02, gh-03).
+    # -- the infer stage: the badge (ADR-0044) ------------------------------
+    def cites(self, raw: RawObservation) -> list[str]:
+        """The README badge's candidate DOIs, while they are still to be resolved."""
+        badge = raw.payload.get("_resolved") or {}
+        return list(badge.get("badge_candidates") or []) if badge.get("pending") else []
 
-        Network work belongs here, never in :meth:`map`. The outcome — a
-        resolved DOI or nothing, plus every drop — is written into the
-        envelope's ``_resolved`` block, which is the only channel a pure
-        ``map()`` can read it from.
+    def recorded(self, raw: RawObservation, events_dir: Any) -> bool:
+        """As every adapter's, except that a badge no read has resolved yet is
+        tried again whenever the repository is read (H1)."""
+        badge = raw.payload.get("_resolved") or {}
+        if badge.get("pending") and badge.get("badge_candidates") and not badge.get("doi"):
+            return False
+        return super().recorded(raw, events_dir)
+
+    def complete(self, raw: RawObservation, registry: Any) -> Iterator[Any]:
+        """Resolve the README's badge, concept DOI first (gh-02, gh-03), and key on it.
+
+        The first candidate whose registry describes it is the badge, keyed on
+        the concept its record names (#52). One its registry does not know is
+        dropped, loudly. If none was reached this run, the badge stays what the
+        last read resolved (H1); with no such read, the repository waits for
+        the next run rather than be written without the deposit it cites.
         """
-        outcome: dict[str, Any] = {"doi": None, "dropped_dois": []}
-        candidates = badge_doi_candidates(readme_text(envelope))
-        outcome["badge_candidates"] = candidates
-        if not candidates:
-            return outcome
+        from harvest.adapters.base import Deferral
 
-        resolver = self._resolver()
-        unanswered = True
-        for candidate in candidates:
-            resolution = resolve_or_drop(candidate, resolver, self.drop_log, context)
+        envelope = dict(raw.payload)
+        badge = dict(envelope.get("_resolved") or {})
+        if not badge.get("pending"):
+            yield raw
+            return
+        outcome: dict[str, Any] = {"doi": None, "dropped_dois": [],
+                                   "badge_candidates": list(badge.get("badge_candidates") or [])}
+        waiting: list[str] = []
+        for candidate in outcome["badge_candidates"]:
+            resolution = registry.resolve(candidate)
             if resolution is None:
+                waiting.append(candidate)
+                continue
+            if not resolution.resolved:
+                self.drop_log.record(resolution.doi or candidate,
+                                     resolution.reason or "did-not-resolve", raw.source_id)
                 outcome["dropped_dois"].append(candidate)
-                reason = self.drop_log.drops[-1]["reason"] if self.drop_log.drops else ""
-                unanswered = unanswered and reason in _UNANSWERED
                 continue
             # The record the registry returned says whether the badge DOI is a
             # version, and of which concept (#52): no second request needed.
             outcome["doi"] = canonical_doi(resolution.doi, resolution.payload).doi
-            return outcome
-        # No registry answered at all: an outage says nothing about the badge,
-        # so the caller keeps what the last read resolved (H1).
-        outcome["unanswered"] = unanswered
-        return outcome
+            break
+        if outcome["doi"] is None and waiting:
+            if not badge.get("doi"):
+                yield Deferral(raw.source_id, "awaiting description", waiting)
+                return
+            outcome["doi"] = badge["doi"]  # the last read's (H1)
+            outcome["unanswered"] = True
+        envelope["_resolved"] = outcome
+        yield raw.model_copy(update={"payload": envelope, "source_key": source_key_for(envelope)})
 
     def _badge_last_resolved(self, source_id: str) -> str | None:
         """The badge DOI the repository's last scrape cited, or ``None``."""

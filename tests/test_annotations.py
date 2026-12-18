@@ -606,7 +606,7 @@ class TestTaskSpellingIsNormalisedOnStore:
 
 
 class TestOneBadAnnotationFileDoesNotStopTheRun:
-    """compliance-04 / CONTRACT rule 5. A curator's typo is not a build break."""
+    """compliance-04 / ADR-0031. A curator's typo is not a build break."""
 
     def test_malformed_yaml_is_collected_not_raised(self, repo: Path, events_dir: Path) -> None:
         seed_scrape(events_dir)
