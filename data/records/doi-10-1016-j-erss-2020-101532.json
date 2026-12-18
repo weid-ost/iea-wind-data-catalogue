@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:03:19Z\",\"label\":\"On the Task 62 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-62\",\"system\":\"ieawind\",\"task\":\"task-62\",\"url\":\"https://iea-wind.org/task-62/task-62-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:18Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1016/j.erss.2020.101532\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.enpol.2022.113360\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113360\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.enpol.2022.113361\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113361\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.enpol.2022.113362\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113362\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.erss.2024.103447\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.erss.2024.103447\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.rser.2023.113839\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.rser.2023.113839\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1080/13549839.2023.2238746\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1080/13549839.2023.2238746\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:19:52Z\",\"label\":\"On the Task 62 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-62\",\"system\":\"ieawind\",\"task\":\"task-62\",\"url\":\"https://iea-wind.org/task-62/task-62-publications/\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:21:25Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1016/j.erss.2020.101532\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.enpol.2022.113360\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113360\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.enpol.2022.113361\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113361\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.enpol.2022.113362\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.enpol.2022.113362\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.erss.2024.103447\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.erss.2024.103447\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.rser.2023.113839\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.rser.2023.113839\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1080/13549839.2023.2238746\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1080/13549839.2023.2238746\"}]"
     },
     {
       "key": "container",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-12-17T12:03:19Z"
+      "value": "2026-12-18T16:19:52Z"
     },
     {
       "key": "identity_key",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:05:18Z"
+      "value": "2026-12-18T16:21:25Z"
     },
     {
       "key": "license_mapped",

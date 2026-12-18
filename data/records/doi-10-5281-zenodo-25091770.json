@@ -2,7 +2,7 @@
   "extras": [
     {
       "key": "access_basis",
-      "value": "Derived by the catalogue from the licence: DataCite, the DOI registry, gives the work's licence as Apache License 2.0, which is an open licence, so anyone may read the work."
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “chatchawich-c/CoreHub-v0.1.4.zip”."
     },
     {
       "key": "access_status",
@@ -10,7 +10,7 @@
     },
     {
       "key": "alias_dois",
-      "value": "[\"10.5281/zenodo.25091771\"]"
+      "value": "[\"10.5281/zenodo.25091771\",\"10.5281/zenodo.25329874\",\"10.5281/zenodo.25329890\"]"
     },
     {
       "key": "authors",
@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:29:28Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.25091770\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:20:39Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.25091770\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:24:27Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/25329890\"}]"
     },
     {
       "key": "doi",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-12-17T13:29:28Z"
+      "value": "2026-12-18T16:20:39Z"
     },
     {
       "key": "identity_key",
@@ -42,11 +42,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "Looked up at DataCite by its DOI. No IEA Wind attribution, and no citation link to anything in the catalogue."
+      "value": "Looked up at DataCite by its DOI; looked up at Zenodo by its DOI. No IEA Wind attribution, and no citation link to anything in the catalogue."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T13:29:28Z"
+      "value": "2026-12-18T16:24:27Z"
     },
     {
       "key": "license_mapped",
@@ -62,7 +62,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"pattern\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"version\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
     },
     {
       "key": "published_at",
@@ -70,7 +70,7 @@
     },
     {
       "key": "published_date",
-      "value": "2026-12-11"
+      "value": "2026-12-17"
     },
     {
       "key": "publisher",
@@ -78,7 +78,7 @@
     },
     {
       "key": "related_identifiers",
-      "value": "[{\"identifier\":\"https://github.com/chatchawich-c/CoreHub/tree/v0.1.3\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.25091771\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+      "value": "[{\"identifier\":\"https://github.com/chatchawich-c/CoreHub/tree/v0.1.4\",\"identifier_type\":\"URL\",\"relation\":\"isSupplementTo\"},{\"identifier\":\"https://github.com/chatchawich-c/CoreHub/tree/v0.1.4\",\"identifier_type\":\"URL\",\"relation\":\"IsSupplementTo\"},{\"identifier\":\"10.5281/zenodo.25091771\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.25329890\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"},{\"identifier\":\"10.5281/zenodo.25329874\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
     },
     {
       "key": "resource_kind",
@@ -94,7 +94,7 @@
     },
     {
       "key": "source_key",
-      "value": "2026-12-11T13:16:30Z~m3"
+      "value": "2026-12-17T14:17:48Z~m3"
     },
     {
       "key": "source_system",
@@ -102,7 +102,7 @@
     },
     {
       "key": "source_systems",
-      "value": "[\"datacite\"]"
+      "value": "[\"datacite\",\"zenodo\"]"
     },
     {
       "key": "source_url",
@@ -110,7 +110,7 @@
     },
     {
       "key": "source_urls",
-      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.25091770\"]"
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.25091770\",\"https://zenodo.org/records/25329890\"]"
     },
     {
       "key": "withdrawn",
@@ -123,7 +123,13 @@
   "notes": "Central benchmark suite, Z3/Lean 4 formal verification runner, artifact renderer, and umbrella documentation portal for AnemoCore, AetioCore, StromaCore, and InvariaCore under *Core Standard v1.0. Supported by the European Union Erasmus+ CBHE project ECO-WIND (Grant No. ERASMUS-EDU-2025-CBHE-101177220).",
   "owner_org": "unattributed",
   "private": false,
-  "resources": [],
+  "resources": [
+    {
+      "format": "zip",
+      "name": "chatchawich-c/CoreHub-v0.1.4.zip",
+      "url": "https://zenodo.org/records/25329890/files/chatchawich-c/CoreHub-v0.1.4.zip"
+    }
+  ],
   "state": "active",
   "tags": [
     {
@@ -150,5 +156,5 @@
   ],
   "title": "CoreHub: Central Benchmark, Formal Verification & Documentation Portal for the *Core Ecosystem",
   "url": "https://zenodo.org/doi/10.5281/zenodo.25091770",
-  "version": "0.1.3"
+  "version": "0.1.4"
 }

@@ -1,0 +1,145 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “D2.2 Definition of the IDEA-IRL Reference Floating Wind Farm Designs Part A Engineering.pdf”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25387390\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Wright\",\"given\":\"Christopher\",\"name\":\"Wright, Christopher\",\"orcid\":\"0000-0003-1296-1477\"},{\"family\":\"Friel\",\"given\":\"Dallán\",\"name\":\"Friel, Dallán\",\"orcid\":\"0000-0001-5435-4398\"},{\"family\":\"Vatandoust\",\"given\":\"Ali Reza\",\"name\":\"Vatandoust, Ali Reza\",\"orcid\":\"0000-0002-5945-7043\"},{\"family\":\"Tavangar\",\"given\":\"Sahar\",\"name\":\"Tavangar, Sahar\"},{\"family\":\"McAteer\",\"given\":\"James\",\"name\":\"McAteer, James\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Bishop\",\"given\":\"Harrison\",\"name\":\"Bishop, Harrison\"},{\"family\":\"Almoghayer\",\"given\":\"Mohammed Alaa\",\"name\":\"Almoghayer, Mohammed Alaa\"},{\"family\":\"Lapastoure\",\"given\":\"Louis-Marin\",\"name\":\"Lapastoure, Louis-Marin\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Gallagher\",\"given\":\"Emma\",\"name\":\"Gallagher, Emma\"},{\"family\":\"Ravuri\",\"given\":\"Nishita\",\"name\":\"Ravuri, Nishita\"},{\"family\":\"Touzanne\",\"given\":\"Jean-Philippe\",\"name\":\"Touzanne, Jean-Philippe\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:23:25Z\",\"label\":\"In the Task 49 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:idea-irl\",\"system\":\"zenodo\",\"task\":\"task-49\",\"url\":\"https://zenodo.org/communities/idea-irl\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.25387389\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25387389"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-18T16:20:00Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25387389"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-49\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 49 Zenodo community; its DataCite record mentions “IEA Wind Task”."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-18T16:23:25Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.25387389\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-18"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.25387390\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.25387389"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-12-18T15:03:09Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\",\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.25387389"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.25387389\",\"https://zenodo.org/records/25387390\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-49"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25387389",
+  "notes": "This report has been prepared by the IDEA-IRL (the Integrated Design of Floating Wind Arrays – Ireland) project team as the second deliverable for Work Package-2 (WP2) of the project. The first deliverable being the project design basis.\n\nWP2 focuses on the design, logistics and cost modelling of reference floating wind farms, with each reference farm designed for site specific metocean and ground conditions at the reference sites identified and described in previous reporting for the project. This report focuses on the engineering design of the reference farms (WP2-D2A), while another WP2 deliverable (WP2-D2B) will focus on cost and logistics for the reference designs.\n\nThe report defines the engineering design of seven IDEA-IRL reference floating wind farms across four reference sites: MoneyPoint One on the west coast of Ireland (reference farms no. 1 and 2), Kinsale on the South Coast of Ireland (no. 3 and 4), the M5 metocean buoy on the South-east coast of Ireland (no. 5 and 6) and Ulsan on the east coast of Korea (no. 7). These designs form part of a wider set of ten publicly available reference farms, with farms no. 8–10 developed separately through IEA Wind Task 49.\n\nThe reference farm designs produced include: moorings, anchors, dynamic cables, array layouts, inter-array cabling, and annual energy production calculations. All reference farms consider the IEA Wind 15 MW reference wind turbine, and use the Volturn US-S semisubmersible platform with semi-taut moorings, except for Ulsan, which uses the IDEA-IRL tension leg platform (TLP).\n\nThe report presents design variants that explore different approaches to a floating wind farm design:\n\n\n\nMoneypoint One: a baseline design which uses the whole lease area and a maximum-density layout variation which uses a reduced area, both at 1 GW.\n\nKinsale: a baseline semi-taut mooring and a variant using novel load reduction device (LRD) components, both at 1 GW.\n\nM5: a phased development approach, sequentially developing from 200 MW to 800 MW.\n\nUlsan: a 1 GW TLP-based reference design in deeper water.\n\n\nThe semi-taut baseline moorings produced for the Irish sites are generally similar as expected by the similar metocean conditions (70 m – 100m) and design assumptions, with all designs having a three leg mooring spread, with the line pointed into the dominant metocean direction reinforced with a second line, resulting in four lines per platform. The harsh Irish metocean conditions results in requirements for large mooring component sizes (up to 214 mm chain diameters) due to the design assumptions of minimising the number of mooring lines. It is recommended that future work focuses on investigating the effects of increasing the number of mooring lines to six or seven in order to increase the availability of global mooring production and installation supply chains.\n\nThe Moneypoint One increased density farm variant design reduces the length of IAC from to 238.5 km to 147km, while increasing the wake losses from 2% to 4.7%. Overall, the decrease in spacing results in a 2.8% reduction in AEP.\n\nThe Kinsale LRD variant shows that introducing load reduction devices reduces the required number of mooring lines from four to three and material requirements by over 460 tonnes of chain and over 46 tonnes of rope, corresponding to about 75% less chain and 50% less rope as compared with the baseline. The Kinsale LRD design also greatly reduces seabed interaction with seabed interaction almost completely eliminated on the back lines and substantially reduced on the front line.\n\nThe M5 phased development demonstrates the effect of increasing project density: wake losses increase from around 3% for the 200 MW phase to around 8% for the 800 MW build-out.\n\nThe Ulsan TLP design shows the largest tendon/mooring loads compared with the Irish semi-taut mooring designs, which is expected for the TLP configuration which provides both station keeping and stability.\n\nThe report’s overall output is a set of technically defined open-source floating wind reference farm designs that can support later work on cost, logistics, supply chain, installation planning, policy development, and further research.\n\nPublicly available input files are available on the Zenodo page.  https://doi.org/10.5281/zenodo.25381644",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "D2.2 Definition of the IDEA-IRL Reference Floating Wind Farm Designs Part A Engineering.pdf",
+      "url": "https://zenodo.org/records/25387390/files/D2.2%20Definition%20of%20the%20IDEA-IRL%20Reference%20Floating%20Wind%20Farm%20Designs%20Part%20A%20Engineering.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Definition of the IDEA-IRL Reference Floating Wind Farm Designs Part A Engineering",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.25387389"
+}

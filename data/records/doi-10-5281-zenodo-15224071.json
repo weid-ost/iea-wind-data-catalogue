@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-11-23T14:40:59Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15224071\"},{\"basis\":\"direct\",\"first_seen\":\"2026-11-23T14:40:57Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15224071\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T13:34:08Z\",\"label\":\"Its Zenodo keywords name “IEA Wind”\",\"provenance\":\"api\",\"route\":\"subject:IEA Wind\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/15224072\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:23:12Z\",\"label\":\"In the Task 43 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:iea_wind_task_43\",\"system\":\"zenodo\",\"task\":\"task-43\",\"url\":\"https://zenodo.org/communities/iea_wind_task_43\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 43\",\"provenance\":\"pattern\",\"task\":\"task-43\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15224071\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.15224071\"}]"
     },
     {
       "key": "container",
@@ -30,7 +30,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-11-23T14:40:57Z"
+      "value": "2026-12-18T16:20:00Z"
     },
     {
       "key": "identity_key",
@@ -50,11 +50,11 @@
     },
     {
       "key": "inclusion_evidence",
-      "value": "In the Task 43 Zenodo community; its keywords name Task 43; its DataCite record mentions “IEA Wind Task”; its Zenodo keywords name “IEA Wind”."
+      "value": "In the Task 43 Zenodo community; its keywords name Task 43; its DataCite record mentions “IEA Wind Task”."
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T13:34:08Z"
+      "value": "2026-12-18T16:23:12Z"
     },
     {
       "key": "license_mapped",

@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “within the framework … (IEA) Wind TCP Task 47”\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/3224/4/042028\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:59Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/3224/4/042028\"},{\"basis\":\"none\",\"discounted\":\"retired\",\"first_seen\":\"2026-10-26T10:09:07Z\",\"label\":\"Its OSTI full text mentions IEA Wind, which no longer counts\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind\\\"\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:29Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.4813067\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4813067\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “within the framework … (IEA) Wind TCP Task 47”\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/3224/4/042028\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 47\",\"provenance\":\"pattern\",\"task\":\"task-47\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:22:03Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/3224/4/042028\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:05:56Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/17273317\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.4813067\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4813067\"}]"
     },
     {
       "key": "container",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-10-26T10:09:07Z"
+      "value": "2026-12-18T16:05:56Z"
     },
     {
       "key": "identity_key",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:05:59Z"
+      "value": "2026-12-18T16:22:03Z"
     },
     {
       "key": "license_mapped",

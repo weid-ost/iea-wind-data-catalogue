@@ -1,0 +1,158 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “D2.3A IDEA-IRL Engineering inputs for WP2 D2A.zip”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25381644\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Wright\",\"given\":\"Christopher\",\"name\":\"Wright, Christopher\",\"orcid\":\"0000-0003-1296-1477\"},{\"family\":\"Friel\",\"given\":\"Dallán\",\"name\":\"Friel, Dallán\",\"orcid\":\"0000-0001-5435-4398\"},{\"family\":\"Vatandoust\",\"given\":\"Ali Reza\",\"name\":\"Vatandoust, Ali Reza\",\"orcid\":\"0000-0002-5945-7043\"},{\"family\":\"Mcateer\",\"given\":\"James\",\"name\":\"Mcateer, James\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Bishop\",\"given\":\"Harrison\",\"name\":\"Bishop, Harrison\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:23:25Z\",\"label\":\"In the Task 49 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:idea-irl\",\"system\":\"zenodo\",\"task\":\"task-49\",\"url\":\"https://zenodo.org/communities/idea-irl\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:39:19Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.25381643\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25381643"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-18T16:23:25Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25381643"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-49\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 49 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-18T16:39:19Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.25381643\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-18"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.25381644\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "dataset"
+    },
+    {
+      "key": "resource_type",
+      "value": "dataset"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.25381643"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-12-18T13:53:10Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\",\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.25381643"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.25381643\",\"https://zenodo.org/records/25381644\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-49"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25381643",
+  "notes": "Data files used for the engineering design of the IDEA-IRL Reference Floating Wind Farm Designs.\n\nIncludes load case tables, OrcaFlex ILA and dynamic cable base .dat files and AEP &amp; array layout files.\n\nPlease see Definition of the IDEA-IRL Reference Floating Wind Farm Designs Part A: Engineering for more details on the designs.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "zip",
+      "name": "D2.3A IDEA-IRL Engineering inputs for WP2 D2A.zip",
+      "url": "https://zenodo.org/records/25381644/files/D2.3A%20IDEA-IRL%20Engineering%20inputs%20for%20WP2%20D2A.zip"
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "name": "aep"
+    },
+    {
+      "name": "floating-wind"
+    },
+    {
+      "name": "load-case-table"
+    },
+    {
+      "name": "orcaflex"
+    }
+  ],
+  "title": "IDEA-IRL: Engineering inputs for WP2 D2A (Definition of the IDEA-IRL Reference Floating Wind Farm Designs)",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.25381643"
+}

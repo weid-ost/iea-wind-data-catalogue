@@ -1,0 +1,145 @@
+{
+  "extras": [
+    {
+      "key": "access_basis",
+      "value": "Stated by Zenodo, the repository that holds the work, which serves its file “D2.4 Innovations Report.pdf”."
+    },
+    {
+      "key": "access_status",
+      "value": "open"
+    },
+    {
+      "key": "alias_dois",
+      "value": "[\"10.5281/zenodo.25386209\"]"
+    },
+    {
+      "key": "authors",
+      "value": "[{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Wright\",\"given\":\"Christopher\",\"name\":\"Wright, Christopher\",\"orcid\":\"0000-0003-1296-1477\"},{\"family\":\"Ravuri\",\"given\":\"Nishita\",\"name\":\"Ravuri, Nishita\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Dvorak\",\"given\":\"Ota\",\"name\":\"Dvorak, Ota\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Shirandami\",\"given\":\"Roozbeh\",\"name\":\"Shirandami, Roozbeh\"},{\"affiliation\":\"Gavin and Doherty Geosolutions (Ireland)\",\"family\":\"Boyd\",\"given\":\"David\",\"name\":\"Boyd, David\"}]"
+    },
+    {
+      "key": "claims",
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:23:25Z\",\"label\":\"In the Task 49 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:idea-irl\",\"system\":\"zenodo\",\"task\":\"task-49\",\"url\":\"https://zenodo.org/communities/idea-irl\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:39:19Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.25386208\"}]"
+    },
+    {
+      "key": "doi",
+      "value": "10.5281/zenodo.25386208"
+    },
+    {
+      "key": "first_seen",
+      "value": "2026-12-18T16:23:25Z"
+    },
+    {
+      "key": "identity_key",
+      "value": "10.5281/zenodo.25386208"
+    },
+    {
+      "key": "identity_kind",
+      "value": "doi"
+    },
+    {
+      "key": "iea_task",
+      "value": "[\"task-49\"]"
+    },
+    {
+      "key": "inclusion_basis",
+      "value": "direct"
+    },
+    {
+      "key": "inclusion_evidence",
+      "value": "In the Task 49 Zenodo community."
+    },
+    {
+      "key": "last_seen",
+      "value": "2026-12-18T16:39:19Z"
+    },
+    {
+      "key": "license_mapped",
+      "value": "true"
+    },
+    {
+      "key": "license_raw",
+      "value": "cc-by-4.0"
+    },
+    {
+      "key": "lifecycle_state",
+      "value": "active"
+    },
+    {
+      "key": "provenance",
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"alias_dois\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"iea_task\":{\"extraction_method\":\"api\",\"source_systems\":[\"zenodo\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"datacite\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"owner_org\":{\"basis\":\"fallback\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\"]},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"zenodo\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"datacite\",\"zenodo\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"datacite\"}}"
+    },
+    {
+      "key": "published_at",
+      "value": "[{\"host\":\"zenodo\",\"label\":\"Zenodo\",\"url\":\"https://zenodo.org/doi/10.5281/zenodo.25386208\"}]"
+    },
+    {
+      "key": "published_date",
+      "value": "2026-12-18"
+    },
+    {
+      "key": "publisher",
+      "value": "Zenodo"
+    },
+    {
+      "key": "related_identifiers",
+      "value": "[{\"identifier\":\"10.5281/zenodo.25386209\",\"identifier_type\":\"DOI\",\"relation\":\"HasVersion\"}]"
+    },
+    {
+      "key": "resource_kind",
+      "value": "report"
+    },
+    {
+      "key": "resource_type",
+      "value": "report"
+    },
+    {
+      "key": "source_id",
+      "value": "10.5281/zenodo.25386208"
+    },
+    {
+      "key": "source_key",
+      "value": "2026-12-18T14:09:49Z~m3"
+    },
+    {
+      "key": "source_system",
+      "value": "datacite"
+    },
+    {
+      "key": "source_systems",
+      "value": "[\"datacite\",\"zenodo\"]"
+    },
+    {
+      "key": "source_url",
+      "value": "https://zenodo.org/doi/10.5281/zenodo.25386208"
+    },
+    {
+      "key": "source_urls",
+      "value": "[\"https://zenodo.org/doi/10.5281/zenodo.25386208\",\"https://zenodo.org/records/25386209\"]"
+    },
+    {
+      "key": "withdrawn",
+      "value": "false"
+    }
+  ],
+  "groups": [
+    {
+      "name": "task-49"
+    }
+  ],
+  "license_id": "cc-by",
+  "name": "doi-10-5281-zenodo-25386208",
+  "notes": "In this report, two floating wind innovations are reviewed. A mooring load reduction device and a groutless multipile anchor.Technology from Ideas Marine’s SeaSpring mooring load reduction device was investigated as part of a case study comparing a basecase mooring design and a design incorporating the SeaSpring at the Kinsale reference floating wind array. Incorporating the SeaSpring LRD reduced the required number of lines from four to three. The use of LRDs has reduced the mass of equipment required compared to basecase the by over 460T of chain (~75% reduction) and over 46T of rope (~50% reduction). This will have substantial benefits on procurement cost, installation cost, as well as supply chain options. Seabed interaction has been almost eliminated on the back lines and substantially reduced on the front line, with &gt;75% less chain interacting with the seabed.A study on the GRIP anchor at a 1 GW floating wind project found a 50% cost reduction compared to drill and grout piles. This was achieved due to reduced fabrication costs due to reduced size of components and standard CHS tubulars, increased local supply chain suitability / local content, fast installation cycle time for reduced offshore duration and vessel charter time, reduced vessel requirements due to low component size and mass; increases local vessel supply chain suitability and reduced vessel cost, “direct to site” logistics opportunity &amp; reduced port laydown area / equipment requirements. Full scale onshore and offshore testing of the GRIP anchor is under planning at the moment.",
+  "owner_org": "unattributed",
+  "private": false,
+  "resources": [
+    {
+      "format": "pdf",
+      "name": "D2.4 Innovations Report.pdf",
+      "url": "https://zenodo.org/records/25386209/files/D2.4%20Innovations%20Report.pdf"
+    }
+  ],
+  "state": "active",
+  "tags": [],
+  "title": "Innovations Report",
+  "url": "https://zenodo.org/doi/10.5281/zenodo.25386208"
+}
