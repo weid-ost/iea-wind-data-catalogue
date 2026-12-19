@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 30\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://api.crossref.org/works/10.1115/omae2014-24040\"},{\"basis\":\"direct\",\"label\":\"Its description says “under the International Energy Agency (IEA) Wind Task 30”\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://www.osti.gov/biblio/1126846\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:36:32Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1115/omae2014-24040\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:55Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1126846\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.egypro.2017.10.333\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.egypro.2017.10.333\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 30\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://api.crossref.org/works/10.1115/omae2014-24040\"},{\"basis\":\"direct\",\"label\":\"Its description says “under the International Energy Agency (IEA) Wind Task 30”\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://www.osti.gov/biblio/1126846\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:59Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1115/omae2014-24040\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:06:43Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1126846\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1016/j.egypro.2017.10.333\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1016/j.egypro.2017.10.333\"}]"
     },
     {
       "key": "container",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-12-15T11:36:32Z"
+      "value": "2026-12-18T16:06:43Z"
     },
     {
       "key": "identity_key",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T10:39:36Z"
+      "value": "2026-12-18T16:20:59Z"
     },
     {
       "key": "lifecycle_state",

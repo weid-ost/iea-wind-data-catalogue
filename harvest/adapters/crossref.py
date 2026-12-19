@@ -128,7 +128,7 @@ from urllib.parse import urlencode
 
 from harvest import CONTACT_EMAIL
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
-from harvest.describe import ZENODO_DOI, describe
+from harvest.describe import ZENODO_DOI
 from harvest.doi import DoiDropLog, normalise_doi
 from harvest.http import HarvestClient
 from harvest.identity import identity_key
@@ -735,23 +735,30 @@ class CrossrefAdapter(Adapter):
     def harvest(self) -> Iterable[RawObservation]:
         """Run every configured query and yield its verbatim work items, one per
         record: a preprint's published version in its place (cr-04,
-        :meth:`_one_per_work`). Then describe what the catalogue holds (#53).
+        :meth:`_one_per_work`). What the catalogue holds is described in the
+        describe stage (#53, ADR-0044), not here.
 
         Degradation (fixture ``wdh-07``): a query that fails is logged and
         skipped. Only when **every** query fails does the source declare itself
         unreachable, so a single 500 costs one query, not the run.
         """
         client = self._open_client()
-        filed: set[str] = set()
         for item, routes in self._one_per_work(self._collect(client), client):
             raw = self._observation(item)
-            filed.add(normalise_doi(raw.source_id) or raw.source_id)
             yield raw.model_copy(update={"discovered_via": routes})
-        # #53: every DOI the catalogue holds that Crossref may have minted, and
-        # the queries did not file this run. A preprint a query listed is not
-        # one of them when its published version was filed in its place (cr-04).
-        yield from describe(self, self.describes, filed, self._work_url,
-                            lambda doi, url: self._work(client, doi, url))
+
+    # -- the describe stage (#53, ADR-0044) ----------------------------------
+    #: DOIs per describe request.
+    describe_batch = 1
+
+    def describe_url(self, dois: list[str]) -> str:
+        return self._work_url(dois[0])
+
+    def describe_observe(self, dois: list[str], url: str) -> list[RawObservation]:
+        """Crossref's record of one DOI; none if Crossref did not mint it (a
+        failure is noted in :attr:`unread`)."""
+        raw = self._work(self._open_client(), dois[0], url)
+        return [] if raw is None else [raw]
 
     def _observation(self, item: dict[str, Any]) -> RawObservation:
         doi = str(item.get("DOI", "")).strip()

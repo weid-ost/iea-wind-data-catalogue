@@ -23,11 +23,14 @@ Source key (ADR-0026)
 
 Identity and description
     Never the page. A task page is a *citation list*: sweep it for DOIs with
-    :func:`harvest.doi.extract_dois`, resolve each with
-    :func:`harvest.doi.resolve_or_drop`, and key the record on the DOI. The
-    record is **described by the DOI's own registry**, DataCite or Crossref,
-    and by Zenodo for a Zenodo DOI, each mapped by its own adapter in the
-    describe step (:mod:`harvest.describe`, #53). This adapter contributes only
+    :func:`harvest.doi.extract_dois`, resolve each against what the describe
+    stage found (:class:`harvest.registry.FileRegistry`), and key the record
+    on the DOI. The record is **described by the DOI's own registry**,
+    DataCite or Crossref, and by Zenodo for a Zenodo DOI, each mapped by its
+    own adapter in the describe stage (:mod:`harvest.describe`, #53). Until
+    one of them has, the record waits (``describes_work = False``, #78): a
+    page that only cites a work is never all a record says about it. This
+    adapter contributes only
     what its page states (``iea-01``): the Task, the page's link, and, where
     the page lists the work in a citation table, the row's title and year and
     IEA Wind's own word for its type (``extra.iea_listing``, #56), which the
@@ -50,16 +53,30 @@ Identity and description
     described by its own registry record, whatever was cited, in the describe
     step (#53).
 
-Order of operations — this is the boundary ADR-0024 draws
-    1. Classify the page deterministically. A news post or event announcement
-       never contributes records, however many DOIs it quotes (``iea-09``).
-       Only a genuinely ambiguous page reaches :func:`harvest.extract.extract`,
+Order of operations — the boundary ADR-0024 draws, across the stages (ADR-0044)
+    Fetch (:meth:`IeaWindAdapter.harvest`), iea-wind.org only: one ``crawl``
+    observation holding every page read and the publications library.
+
+    1. Classify each page by pattern. A news post or event announcement never
+       contributes records, however many DOIs it quotes (``iea-09``). A page
+       the patterns cannot classify is kept as a candidate for the model.
+    2. Regex the page for DOIs, and its citation table for rows without one
+       (:meth:`cites`, :meth:`title_queries`). Deterministic, and the only
+       source of identifiers.
+
+    Describe (:mod:`harvest.describe`): the registries are asked about those
+    DOIs, and Crossref's title search about those rows.
+
+    Infer (:meth:`IeaWindAdapter.assemble`), no network but Claude:
+
+    3. Only a genuinely ambiguous page reaches :func:`harvest.extract.extract`,
        and if no model is available the page is queued and skipped — which
        fails safe, because "unclassified" means "no records".
-    2. Regex the page for DOIs. Deterministic, and the only source of
-       identifiers.
-    3. Resolve every DOI. Non-resolving → dropped **and logged** (``iea-05``).
-    4. Record what the page states about it; its registry describes it.
+    4. Resolve every DOI from what the describe stage found. A DOI no
+       registry has → dropped **and logged** (``iea-05``). A DOI the describe
+       stage did not reach → the page's records wait for the next run, and
+       nothing of theirs is written.
+    5. Record what the page states about each work; its registry describes it.
 
 Fixtures owned
     ``iea-01`` .. ``iea-12``. The DOI edge cases (``iea-02`` trailing full
@@ -108,8 +125,15 @@ from urllib.parse import urljoin, urlsplit
 
 from harvest import CONTACT_EMAIL
 from harvest import config as _config
-from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
-from harvest.doi import DoiDropLog, extract_dois, normalise_doi, resolve_or_drop
+from harvest.adapters.base import (
+    Adapter,
+    Deferral,
+    SourceUnreachable,
+    payload_hash,
+    register,
+    stamp,
+)
+from harvest.doi import DoiDropLog, extract_dois, normalise_doi
 from harvest import wordpress as _wordpress
 from harvest.extract import (
     PROMPT_VERSION,
@@ -137,7 +161,9 @@ from harvest.models import (
 from harvest.tasktables import read_tables, same_work
 
 __all__ = [
+    "CRAWL",
     "IeaWindAdapter",
+    "TITLE_SEARCH_ENDPOINT",
     "PageClassification",
     "classify_page",
     "page_tasks",
@@ -197,8 +223,29 @@ _PDF_LINK_RE = re.compile(r"""href\s*=\s*["']([^"'#]+\.pdf)["']""", re.IGNORECAS
 _DOCUMENT_SUFFIXES = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".zip")
 
 #: Crossref title search: accept only a normalised-title identity match. A
-#: near-match is flagged for a human, never accepted (fixture ``iea-07``).
-TITLE_SEARCH_ENDPOINT = "https://api.crossref.org/works"
+#: near-match is flagged for a human, never accepted (fixture ``iea-07``). The
+#: describe stage asks it (:func:`harvest.registry.search_title`).
+from harvest.registry import TITLE_SEARCH_ENDPOINT  # noqa: E402  (re-exported)
+
+#: The ``source_id`` of the one observation the fetch stage writes: the crawl.
+CRAWL = "crawl"
+
+
+def _classification_dict(classification: "PageClassification | None") -> dict[str, Any] | None:
+    if classification is None:
+        return None
+    return {"kind": classification.kind, "method": classification.method,
+            "confidence": classification.confidence, "reason": classification.reason}
+
+
+def _classification(data: Any) -> "PageClassification | None":
+    """A stored page's classification; ``None`` for a page only the model can classify."""
+    if isinstance(data, PageClassification):
+        return data
+    if not isinstance(data, dict):
+        return None
+    return PageClassification(str(data.get("kind")), str(data.get("method")),
+                              float(data.get("confidence") or 0.0), str(data.get("reason") or ""))
 
 
 def _has_citation_table_markers(content: str) -> bool:
@@ -339,6 +386,11 @@ class IeaWindAdapter(Adapter):
     source_name = "ieawind"
     tier = 3
     source_key_semantics = "normalised main-content hash (= the LLM cache key input)"
+    #: A Task page cites a work; its registry describes it (#53, #78).
+    describes_work = False
+    #: The fetch stage reads the whole crawl as one observation; its records
+    #: are assembled, and counted against max_records, in the infer stage.
+    fetch_unit = "crawl"
 
     def __init__(self, *args: Any, resolver: Any = None, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
@@ -351,6 +403,10 @@ class IeaWindAdapter(Adapter):
         self.tables: list[dict] = []
         self._resolver = resolver
         self._owned: list[Any] = []
+        #: The registry :meth:`assemble` resolves through, and the DOIs and
+        #: pages it could not finish this run.
+        self._registry: Any = None
+        self._waiting: dict[str, set[str]] = {}
 
     # -- plumbing ----------------------------------------------------------
     def _http(self) -> Any:
@@ -366,12 +422,20 @@ class IeaWindAdapter(Adapter):
             self._owned.append(self._resolver)
         return self._resolver
 
+    def registry_client(self) -> Any:
+        """For :func:`run_adapter` without a registry: the injected resolver, if any."""
+        return self._resolver_client()
+
     def close(self) -> None:
         for client in self._owned:
             try:
                 client.close()
             except Exception:  # pragma: no cover - defensive
                 log.debug("closing %r failed", client, exc_info=True)
+            if client is self.client:
+                self.client = None
+            if client is self._resolver:
+                self._resolver = None
         self._owned.clear()
 
     def _note(self, kind: str, url: str, detail: str, **rest: Any) -> None:
@@ -380,15 +444,19 @@ class IeaWindAdapter(Adapter):
         self.notices.append(notice)
         log.warning("%s: %s (%s)", kind, url, detail)
 
-    # -- harvest -----------------------------------------------------------
+    # -- the fetch stage: the crawl (ADR-0044) ------------------------------
     def harvest(self) -> Iterable[RawObservation]:
-        """Crawl every configured task page and yield one record per DOI found.
+        """Crawl every configured task page and the publications library: one observation.
 
-        Nothing is yielded until every page has been read, because a DOI cited
-        on two task pages must arrive as **one** observation carrying both
-        (``iea-06``). The crawl never stops early, however many DOIs the first
-        pages carry (``iea-16``): what a run may write is capped by
-        ``run_adapter``, not what it may read.
+        A record is built from every page that cites it: a DOI cited on two
+        task pages must arrive as **one** observation carrying both
+        (``iea-06``), so nothing can be assembled before every page has been
+        read. So the crawl is fetched whole and yielded once, as
+        ``source_id="crawl"``, and the infer stage builds the records from it
+        (:meth:`assemble`), once the describe stage has resolved the DOIs its
+        pages cite (:meth:`cites`). The crawl never stops early, however many
+        DOIs the first pages carry (``iea-16``); its records are counted
+        against ``max_records`` when they are assembled.
         """
         pages = list(self.config.get("task_pages") or [])
         if not pages:
@@ -397,11 +465,10 @@ class IeaWindAdapter(Adapter):
         max_followed = int(self.config.get("max_followed_links_per_page", 2))
         follow = bool(self.config.get("follow_publication_links", True))
 
-        # doi -> {agency, resolution, tasks: set, pages: [page ref]}
-        found: dict[str, dict[str, Any]] = {}
         seen_urls: set[str] = set()
         reachable_pages = 0
-        #: Every record-bearing page read, for the PDFs they link (#38).
+        #: Every page that may bear records: classified so by pattern, or left
+        #: for the model to classify in the infer stage.
         read_pages: list[dict[str, Any]] = []
 
         for entry in pages:
@@ -413,7 +480,7 @@ class IeaWindAdapter(Adapter):
             if read is None:
                 continue
             reachable_pages += 1
-            batch = [read] if read.get("record_bearing") else []
+            batch = [read] if read.get("candidate") else []
             if follow:
                 for link in self._publication_links(read["html"], url)[:max_followed]:
                     if link in seen_urls:
@@ -426,21 +493,119 @@ class IeaWindAdapter(Adapter):
                     if sub is None:
                         continue
                     reachable_pages += 1
-                    if sub.get("record_bearing"):
+                    if sub.get("candidate"):
                         batch.append(sub)
-            self._collect(batch, found)
             read_pages.extend(batch)
 
-        published = self._wordpress(found, read_pages)
+        library, _why = self._read_library()
 
-        if reachable_pages == 0 and not published:
+        if reachable_pages == 0 and library is None:
             # iea-12: every configured page failed. The source is unreachable;
-            # run_adapter records it and existing records are untouched.
+            # the fetch stage records it and existing records are untouched.
             raise SourceUnreachable(
                 f"none of the {len(pages)} configured iea-wind.org task pages could be read"
             )
 
+        for page in read_pages:
+            page.pop("html", None)  # read for its links; never stored
+        payload = {"pages": read_pages, "library": library}
+        yield RawObservation(
+            source_system=self.source_name,
+            source_id=CRAWL,
+            source_key=stamp(payload_hash(payload), MAPPING_VERSION),
+            url=str(pages[0].get("url") or "") or None,
+            payload=payload,
+            discovered_via=["task-page:iea-wind.org"],
+        )
+
+    # -- the infer stage: records from the crawl (ADR-0044) ----------------
+    def cites(self, raw: RawObservation) -> list[str]:
+        """Every DOI the crawl's record-bearing pages, and its library, cite."""
+        if raw.source_id != CRAWL:
+            return []
+        dois: list[str] = []
+        for page in raw.payload.get("pages") or []:
+            dois.extend(page.get("dois") or [])
+        library = raw.payload.get("library")
+        if library is not None:
+            _records, cited = _wordpress.publications(
+                _wordpress.library_from_dict(library), raw.payload.get("pages") or [],
+                self._listing_url(), known=lambda _key: False,
+            )
+            dois.extend(cited)
+        out: list[str] = []
+        for doi in dois:
+            normalised = normalise_doi(doi)
+            if normalised and normalised not in out:
+                out.append(normalised)
+        return out
+
+    def title_queries(self, raw: RawObservation) -> list[str]:
+        """Citations the crawl's pages name with no DOI, for Crossref's title search (``iea-07``)."""
+        if raw.source_id != CRAWL:
+            return []
+        titles: list[str] = []
+        for page in raw.payload.get("pages") or []:
+            for title in page.get("titles_without_doi") or []:
+                if title and title not in titles:
+                    titles.append(title)
+        return titles
+
+    def assemble(
+        self, raws: Iterable[RawObservation], registry: Any
+    ) -> Iterable[RawObservation | Deferral]:
+        """One observation per record, from the newest crawl and the registry's answers.
+
+        An ambiguous page is classified by the model here, the only model call
+        in the harvest (ADR-0024). Every DOI is resolved through ``registry``,
+        which asks nothing: the describe stage asked. A DOI its registry does
+        not know is dropped and logged (``iea-05``). One the describe stage
+        did not reach, or a title search it did not get to, leaves its page
+        incomplete, and every record that page contributes to waits for the
+        next run (:class:`~harvest.adapters.base.Deferral`), because its Task,
+        its aliases or its row could be the missing part (#78).
+        """
+        crawls = [raw for raw in raws if raw.source_id == CRAWL]
+        if not crawls:
+            return
+        crawl = crawls[-1]
+        self._registry = registry
+        self._waiting = {}
+
+        pages: list[dict[str, Any]] = []
+        for stored in crawl.payload.get("pages") or []:
+            page = dict(stored)
+            classification = _classification(page.get("classification"))
+            if classification is None:
+                classification = self._classify_with_model(page["url"], page.get("content") or "")
+                if not classification.record_bearing:
+                    self._note(
+                        "page_not_record_bearing",
+                        page["url"],
+                        f"classified {classification.kind} via {classification.method}"
+                        f" ({classification.reason})",
+                        iea_task=page.get("iea_task"),
+                        confidence=classification.confidence,
+                    )
+                    continue
+            page["classification"] = classification
+            if page.get("rows"):
+                self.tables.append({"url": page["url"], "iea_task": page["iea_task"],
+                                    "rows": page["rows"]})
+            pages.append(page)
+
+        # doi -> {agency, resolution, tasks: set, pages: [page ref]}
+        found: dict[str, dict[str, Any]] = {}
+        self._collect(pages, found)
+        published = self._publications(found, pages, crawl.payload.get("library"))
+
         for record, gathered in self._one_per_record(found).items():
+            waiting = sorted(set().union(
+                *(self._waiting.get(ref["url"], set()) for ref in gathered["pages"])
+            ))
+            if waiting:
+                yield Deferral(record, "awaiting description", waiting)
+                continue
             hashes = sorted({page["content_hash"] for page in gathered["pages"]} - {""})
             # A Task table's type is in its page's hash already; the section of
             # the publications library a work is listed under is not (#56).
@@ -475,6 +640,10 @@ class IeaWindAdapter(Adapter):
             )
 
         for source_id, payload in sorted(published.items()):
+            if f"record:{source_id}" in self._waiting:
+                yield Deferral(source_id, "awaiting description",
+                               sorted(self._waiting[f"record:{source_id}"]))
+                continue
             yield RawObservation(
                 source_system=self.source_name,
                 source_id=source_id,
@@ -486,12 +655,15 @@ class IeaWindAdapter(Adapter):
 
     # -- one page ----------------------------------------------------------
     def _read(self, url: str, task: Any, trusted: bool) -> dict[str, Any] | None:
-        """Fetch, reduce and classify one page.
+        """Fetch, reduce and classify one page, by pattern only.
 
         ``None`` means the page could not be read at all. A page that read fine
-        but is not record-bearing comes back with ``record_bearing: False`` —
-        it still counts as reachable, which is what keeps a task site made
-        entirely of news posts from being reported as a dead source.
+        but is not record-bearing comes back with ``candidate: False`` — it
+        still counts as reachable, which is what keeps a task site made
+        entirely of news posts from being reported as a dead source. A page
+        only the model can classify is a candidate with ``classification:
+        None``, swept like a record-bearing one, and classified by the infer
+        stage (:meth:`assemble`); the fetch stage never calls a model.
         """
         result = self._http().get(url)
         if not result.ok:
@@ -541,7 +713,7 @@ class IeaWindAdapter(Adapter):
             "dois": [],
             "rows": [],
             "titles_without_doi": [],
-            "record_bearing": False,
+            "candidate": False,
         }
 
         classification = classify_page(url, content, trusted=trusted)
@@ -559,11 +731,9 @@ class IeaWindAdapter(Adapter):
                 pin_source_key=cached.pin_source_key,
                 content_hash=content_hash(content),
             )
-        if classification is None:
-            classification = self._classify_with_model(url, content)
-        page["classification"] = classification
+        page["classification"] = _classification_dict(classification)
 
-        if not classification.record_bearing:
+        if classification is not None and not classification.record_bearing:
             # iea-09: a news post or an event announcement never becomes a
             # record, however many DOIs it quotes. The sweep does not even run.
             self._note(
@@ -576,12 +746,9 @@ class IeaWindAdapter(Adapter):
             )
             return page
 
-        page["record_bearing"] = True
+        page["candidate"] = True
         page["dois"] = extract_dois(content)
-        rows = read_tables(content)
-        page["rows"] = rows
-        if rows:
-            self.tables.append({"url": url, "iea_task": page["iea_task"], "rows": rows})
+        page["rows"] = read_tables(content)
         if cached is not None:
             # iea-07: citations the extraction found with no DOI attached. Read
             # from the committed cache only — an unambiguous publication list
@@ -603,7 +770,9 @@ class IeaWindAdapter(Adapter):
                 }
             except Exception as exc:  # a malformed cache entry costs nothing
                 log.warning("cache entry for %s is not a valid extraction: %s", url, exc)
-        if not page["dois"]:
+        if not page["dois"] and classification is not None:
+            # A page left to the model is not yet known to be a list: its gap,
+            # if it is one, is noted by the run that reads it as one.
             self._record_pdf_gap(url, result.text, task)
         return page
 
@@ -694,13 +863,30 @@ class IeaWindAdapter(Adapter):
         )
 
     # -- DOIs -> records ---------------------------------------------------
+    def _resolve(self, doi: str, context: str, waits: str | None = None) -> Any:
+        """The DOI's registry record through :attr:`_registry`, or ``None``.
+
+        Resolve or drop (``iea-05``): a DOI its registry does not know is
+        dropped, loudly. One the describe stage did not reach is not dropped:
+        ``waits`` (a page URL) is marked incomplete, and every record that
+        page contributes to waits for the next run (#78).
+        """
+        resolution = self._registry.resolve(doi)
+        if resolution is None:
+            self._waiting.setdefault(waits or context, set()).add(doi)
+            return None
+        if not resolution.resolved:
+            self.drop_log.record(resolution.doi or doi, resolution.reason or "did-not-resolve",
+                                 context)
+            return None
+        return resolution
+
     def _collect(
         self,
         pages: list[dict[str, Any]],
         found: dict[str, dict[str, Any]],
     ) -> None:
         """Resolve each page's DOIs and fold them into ``found``."""
-        client = self._resolver_client()
         for page in pages:
             # A DOI may sit on two rows, one of them another work's (iea-18).
             typed: dict[str, list[dict[str, str]]] = {}
@@ -722,9 +908,7 @@ class IeaWindAdapter(Adapter):
                     self._listed(found[normalised], typed.get(normalised), page["url"])
                     continue
                 # iea-05: resolve or drop. Never a record from an unresolved DOI.
-                resolution = resolve_or_drop(
-                    normalised, client, self.drop_log, context=page["url"]
-                )
+                resolution = self._resolve(normalised, page["url"])
                 if resolution is None:
                     continue
                 found[normalised] = {
@@ -757,50 +941,71 @@ class IeaWindAdapter(Adapter):
             return
 
     # -- iea-wind.org/publications (#38) ------------------------------------
-    def _wordpress(
-        self, found: dict[str, dict[str, Any]], pages: list[dict[str, Any]]
-    ) -> dict[str, dict[str, Any]]:
-        """IEA Wind's own publications, through the WordPress JSON API.
+    def _listing_url(self) -> str:
+        options = self.config.get("wordpress") or {}
+        return str(options.get("listing_url") or "https://iea-wind.org/publications/")
 
-        Returns the records with no DOI, ``{source_id: payload}``, and folds
-        what the library says about a DOI into ``found``: its section as IEA
-        Wind's listing type (#56), its Task tags and its route. See
-        :mod:`harvest.wordpress`.
+    def _read_library(self) -> tuple[dict[str, Any] | None, str | None]:
+        """IEA Wind's publications library, through the WordPress JSON API, as JSON.
+
+        Read in the fetch stage, whole or not at all
+        (:func:`harvest.wordpress.read_library`); ``(None, why)`` when it is not
+        configured or could not be read in full.
         """
         options = self.config.get("wordpress") or {}
         api = str(options.get("api") or "").strip()
         if not api:
-            return {}
+            return None, "not configured"
         library, why = _wordpress.read_library(
             lambda url: self._http().get(url, conditional=False), api
         )
         if library is None:
             self._note("source_read_in_part", api, f"the publications library: {why}")
             self.unread.append(f"{api}: {why}")
-            return {}
+            return None, why
+        return _wordpress.library_to_dict(library), None
 
+    def _publications(
+        self,
+        found: dict[str, dict[str, Any]],
+        pages: list[dict[str, Any]],
+        stored: dict[str, Any] | None,
+    ) -> dict[str, dict[str, Any]]:
+        """IEA Wind's own publications, from the library the crawl read.
+
+        Returns the records with no DOI, ``{source_id: payload}``, and folds
+        what the library says about a DOI into ``found``: its section as IEA
+        Wind's listing type (#56), its Task tags and its route. See
+        :mod:`harvest.wordpress`. A record the library gives with a DOI the
+        describe stage did not reach waits for the next run.
+        """
+        if stored is None:
+            return {}
+        library = _wordpress.library_from_dict(stored)
+        api = str((self.config.get("wordpress") or {}).get("api") or self._listing_url())
         records, cited = _wordpress.publications(
             library,
             pages,
-            str(options.get("listing_url") or "https://iea-wind.org/publications/"),
+            self._listing_url(),
             known=_wordpress.known_in(self.events_dir, self.source_name),
             note=self._note,
         )
 
-        client = self._resolver_client()
         for doi, listed in cited.items():
             normalised = normalise_doi(doi)
             if not normalised:
                 continue
             if normalised not in found:
-                resolution = resolve_or_drop(
-                    normalised, client, self.drop_log,
-                    context=(listed["pages"] or [api])[0],
-                )
+                context = (listed["pages"] or [api])[0]
+                resolution = self._resolve(normalised, context, waits=f"doi:{normalised}")
                 if resolution is None:
-                    for record in records.values():
+                    waiting = f"doi:{normalised}" in self._waiting
+                    for source_id, record in records.items():
                         if record.get("doi") == doi:
-                            record["doi"] = None  # never an identifier that does not resolve
+                            if waiting:
+                                self._waiting.setdefault(f"record:{source_id}", set()).add(normalised)
+                            else:
+                                record["doi"] = None  # never an identifier that does not resolve
                     continue
                 found[normalised] = {
                     "agency": resolution.agency,
@@ -939,44 +1144,21 @@ class IeaWindAdapter(Adapter):
 
         Accepted **only** on a normalised-title identity match. Anything else
         is flagged in the run report for a human, never guessed into a record.
-        The DOI Crossref returns is then put through ``resolve_or_drop`` like
-        any other, because a search result is not a resolution.
+        The DOI Crossref returns is then resolved like any other, because a
+        search result is not a resolution. The describe stage searched; a
+        search it did not reach adds no record this run and holds back none:
+        a record it would find is one the catalogue does not hold from here.
         """
-        candidates = page.get("titles_without_doi") or []
-        client = self._resolver_client()
-        for title in candidates:
-            try:
-                response = client.get(
-                    TITLE_SEARCH_ENDPOINT,
-                    params={"query.bibliographic": title, "rows": 3, "mailto": CONTACT_EMAIL},
-                    timeout=20.0,
-                )
-                status = getattr(response, "status_code", None)
-                if status != 200:
-                    # x-27: a refusal has no JSON body. Reading one anyway hid
-                    # 72 refusals on 2026-12-14 behind "JSONDecodeError".
-                    self._note(
-                        "title_search_failed",
-                        page["url"],
-                        f"Crossref answered HTTP {status}"
-                        + (" (rate limited, after retries)" if status == 429 else ""),
-                        title=title,
-                    )
-                    continue
-                items = (response.json().get("message") or {}).get("items") or []
-            except Exception as exc:
-                self._note("title_search_failed", page["url"], f"{type(exc).__name__}: {exc}")
+        for title in page.get("titles_without_doi") or []:
+            found_title = self._registry.search_title(title)
+            if found_title is None:
+                log.info("title search for %r not reached this run (%s)", title, page["url"])
                 continue
-            wanted = normalise_title(title)
-            match = next(
-                (
-                    item
-                    for item in items
-                    if normalise_title(str((item.get("title") or [""])[0])) == wanted
-                ),
-                None,
-            )
-            if match is None:
+            if found_title.outcome == "failed":
+                # x-27: say why, so a refusal never reads as a missing match.
+                self._note("title_search_failed", page["url"], found_title.detail, title=title)
+                continue
+            if found_title.outcome != "match" or not found_title.doi:
                 self._note(
                     "unresolved_citation",
                     page["url"],
@@ -985,10 +1167,10 @@ class IeaWindAdapter(Adapter):
                     title=title,
                 )
                 continue
-            normalised = normalise_doi(match.get("DOI"))
+            normalised = normalise_doi(found_title.doi)
             if not normalised or normalised in found:
                 continue
-            resolution = resolve_or_drop(normalised, client, self.drop_log, context=page["url"])
+            resolution = self._resolve(normalised, page["url"])
             if resolution is None:
                 continue
             found[normalised] = {

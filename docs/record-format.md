@@ -19,7 +19,7 @@ RawObservation  --map()-->  Event  --replay()-->  CKAN package dict
 ```
 
 Authority: `harvest/models.py`, `harvest/materialize.py`,
-`harvest/identity.py` and `harvest/CONTRACT.md` §§4–8. This page annotates
+`harvest/identity.py`, the models in `harvest/schemas.py` and `harvest/record_schema.py`, and the tests that assert them. This page annotates
 them; it does not replace them.
 
 Related: [[architecture]] · [[adr-0021-canonical-record-is-a-ckan-package-dict]] ·
@@ -87,8 +87,8 @@ A retitled dataset keeps its citable URL.
 Two identities that would render to one slug (`zenodo|a.b` and `zenodo|a-b`)
 are refused at `append_event` — the incumbent identity owns the file — and
 caught again in `materialize_all` for hand-written logs, where they surface as
-a `name` violation. `run_adapter` turns the refusal into one logged, skipped
-record, not a failed run. If you hit this, your `source_id` needs
+a `name` violation. The record stage (`harvest.stages.record_source`) turns
+the refusal into one logged, skipped record, not a failed run. If you hit this, your `source_id` needs
 disambiguating; the slugifier does not need loosening.
 
 ---
@@ -475,12 +475,17 @@ hostname of a host the register does not name), `label` the name a reader sees,
 and `url` the work's page there. Derived at materialise time by
 `harvest/published.py` from what each system states; a page that lists the work
 (a Task page) and doi.org are never hosts. The site's Published at facet counts
-a record under each of its hosts (`harvest/CONTRACT.md` §7, fixture `x-61`).
-So a DOI that only an iea-wind.org page has named has no Published at, and is
-described by iea-wind.org, until its registry's description arrives: the
-describe step asks DataCite and Crossref about every held DOI neither has
-described, newest gaps first, but each run writes at most its `max_changes`
-per source, so a backlog takes a few weekly runs to clear (`harvest/CONTRACT.md` §1).
+a record under each of its hosts (`harvest/record_schema.py` `PublishedAt`, fixture `x-61`).
+A DOI that only an iea-wind.org page has named is not written at all until an
+authority has described it (`describes_work = False`, #78,
+[[adr-0044-the-harvest-is-a-staged-pipeline]]): the describe stage asks
+DataCite and Crossref about every DOI a fetched observation cites and every
+held DOI neither has described, in weighted turns of its deadline, and what it
+does not reach waits for the next run. A DOI record the log already holds
+without such a description has no Published at, and is described by
+iea-wind.org, until that description arrives. Each source may have at most
+`max_records` changed observations pending, so a backlog takes a few weekly
+runs to clear ([[adr-0044-the-harvest-is-a-staged-pipeline]], `tests/test_pipeline.py`).
 
 ### 4.5 The CKAN-compat gate
 

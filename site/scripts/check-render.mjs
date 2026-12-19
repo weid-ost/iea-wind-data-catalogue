@@ -657,7 +657,7 @@ if (recordFiles.length && !existsSync(notIncludedPath)) {
 // B.13 — what a record page says is true, and said once (the final review of
 //         #62). Each note names the system that said the value, and a listing
 //         is corrected where the fix sticks, so its note links it (#60,
-//         CONTRACT §11); an out-of-scope record states its evidence once; every
+//         tests/test_site_rendering_promises.py); an out-of-scope record states its evidence once; every
 //         section heading is in the outline; "Files" lists files, not the
 //         other hosts, the work's home or the DOI's resolver; a citation that
 //         earns the record its place is not repeated under Related and links to
@@ -723,7 +723,7 @@ for (const pkg of allRecords) {
     if (claim.provenance !== 'api' || !claim.task || !claim.url || !LISTING_ROUTE.test(claim.route ?? '')) continue;
     truth.listings += 1;
     if (!noted.has(cleanUrl(claim.url))) {
-      fail(`record/${pkg.name}/: the listing "${claim.label}" has no note linking ${claim.url} (CONTRACT §11)`);
+      fail(`record/${pkg.name}/: the listing "${claim.label}" has no note linking ${claim.url} (claims link their evidence)`);
     }
   }
 

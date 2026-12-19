@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 30\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22746849\"},{\"basis\":\"direct\",\"first_seen\":\"2026-09-21T09:57:32Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22746849\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-15T07:51:57Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/23572116\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:10:45Z\",\"label\":\"Its Zenodo keywords name “IEA Wind”\",\"provenance\":\"api\",\"route\":\"subject:IEA Wind\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/23572116\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its keywords name Task 30\",\"provenance\":\"pattern\",\"task\":\"task-30\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22746849\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.22746849\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:23:26Z\",\"label\":\"Its Zenodo keywords name “IEA Wind”\",\"provenance\":\"api\",\"route\":\"subject:IEA Wind\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/23572116\"}]"
     },
     {
       "key": "doi",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-09-21T09:57:32Z"
+      "value": "2026-12-18T16:20:00Z"
     },
     {
       "key": "identity_key",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:10:45Z"
+      "value": "2026-12-18T16:23:26Z"
     },
     {
       "key": "license_mapped",

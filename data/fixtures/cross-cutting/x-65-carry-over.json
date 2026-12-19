@@ -1,0 +1,36 @@
+{
+  "fixture_id": "x-65-carry-over",
+  "fixture_kind": "pipeline",
+  "case": "INVENTED. A work directory carried from one run to the next (the Actions cache): readings superseded, stale, recorded and unreadable beside one still pending (ADR-0044 §5).",
+  "scenario": {
+    "now": "2026-12-16T00:00:00Z",
+    "older": {
+      "key": "k1",
+      "fetched_at": "2026-12-10T00:00:00Z"
+    },
+    "newer": {
+      "key": "k2",
+      "fetched_at": "2026-12-15T00:00:00Z"
+    },
+    "carry_over_days": 14,
+    "stale_age_days": 15,
+    "unreadable": "{not json"
+  },
+  "expected": {
+    "superseded": {
+      "pending": 1,
+      "superseded": 1,
+      "kept_key": "k2"
+    },
+    "stale": {
+      "pending": 0,
+      "stale": 1
+    },
+    "recorded": {
+      "pending": 0,
+      "recorded": 1
+    },
+    "corrupt": 1,
+    "same_events_without_cache": true
+  }
+}

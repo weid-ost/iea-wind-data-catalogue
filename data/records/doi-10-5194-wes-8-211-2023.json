@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “Within the framework … Agency (IEA) Wind Task 29”\",\"provenance\":\"pattern\",\"task\":\"task-29\",\"url\":\"https://api.crossref.org/works/10.5194/wes-8-211-2023\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T13:31:01Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-8-211-2023\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-15T11:39:41Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2565648\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/945955\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/945955\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.4813067\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4813067\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/2767/5/052042\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/2767/5/052042\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/3224/4/042046\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/3224/4/042046\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its description says “Within the framework … Agency (IEA) Wind Task 29”\",\"provenance\":\"pattern\",\"task\":\"task-29\",\"url\":\"https://api.crossref.org/works/10.5194/wes-8-211-2023\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:23:05Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.5194/wes-8-211-2023\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:06:19Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/2565648\"},{\"basis\":\"cites\",\"label\":\"Cites 10.2172/945955\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.2172/945955\"},{\"basis\":\"cites\",\"label\":\"Cites 10.5281/zenodo.4813067\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.5281/zenodo.4813067\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/2767/5/052042\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/2767/5/052042\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1088/1742-6596/3224/4/042046\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1088/1742-6596/3224/4/042046\"}]"
     },
     {
       "key": "container",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-12-15T11:39:41Z"
+      "value": "2026-12-18T16:06:19Z"
     },
     {
       "key": "identity_key",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T13:31:01Z"
+      "value": "2026-12-18T16:23:05Z"
     },
     {
       "key": "license_mapped",
@@ -66,7 +66,7 @@
     },
     {
       "key": "provenance",
-      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\",\"source_systems\":[\"osti\"]},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
+      "value": "{\"access_status\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"authors\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"container\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"doi\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"iea_task\":{\"extraction_method\":\"pattern\"},\"keywords\":{\"extraction_method\":\"api\",\"source_systems\":[\"osti\"]},\"license_id\":{\"extraction_method\":\"pattern\",\"source_system\":\"crossref\"},\"license_raw\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"notes\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"owner_org\":{\"basis\":\"extra.osti_research_orgs\",\"extraction_method\":\"pattern\"},\"published_date\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"publisher\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"related_identifiers\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"report_number\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"resource_kind\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"resource_type\":{\"extraction_method\":\"api\"},\"resources\":{\"extraction_method\":\"api\",\"source_system\":\"osti\"},\"source_urls\":{\"extraction_method\":\"api\",\"source_systems\":[\"crossref\",\"osti\"]},\"title\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"},\"url\":{\"extraction_method\":\"api\",\"source_system\":\"crossref\"}}"
     },
     {
       "key": "published_at",

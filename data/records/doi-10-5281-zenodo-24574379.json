@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-07T15:24:44Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-15T08:03:12Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"backfill:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/24574380\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-17T12:10:45Z\",\"label\":\"Its Zenodo keywords name “IEA Wind”\",\"provenance\":\"api\",\"route\":\"subject:IEA Wind\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/24574380\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"direct\",\"label\":\"Its keywords name Task 57\",\"provenance\":\"pattern\",\"task\":\"task-57\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.24574379\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:23:26Z\",\"label\":\"Its Zenodo keywords name “IEA Wind”\",\"provenance\":\"api\",\"route\":\"subject:IEA Wind\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/24574380\"}]"
     },
     {
       "key": "doi",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-12-07T15:24:44Z"
+      "value": "2026-12-18T16:20:00Z"
     },
     {
       "key": "identity_key",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:10:45Z"
+      "value": "2026-12-18T16:23:26Z"
     },
     {
       "key": "license_mapped",

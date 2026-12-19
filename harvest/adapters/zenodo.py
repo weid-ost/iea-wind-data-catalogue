@@ -93,7 +93,7 @@ from urllib.parse import quote
 
 from harvest import config as _config
 from harvest.adapters.base import Adapter, SourceUnreachable, payload_hash, register, stamp
-from harvest.describe import ZENODO_DOI, describe
+from harvest.describe import ZENODO_DOI
 from harvest.adapters.crossref import title_pattern
 from harvest.doi import normalise_doi
 from harvest.http import HarvestClient
@@ -605,10 +605,20 @@ class ZenodoAdapter(Adapter):
                 "; ".join(self.unread) or "no Zenodo listing could be fetched"
             )
         # #53: every Zenodo DOI the catalogue holds that the communities did not
-        # list this run (fixture zen-13).
-        yield from describe(self, self.describes, self._read,
-                            lambda doi: f"{self.api}/{ZENODO_DOI.match(doi).group(1)}",
-                            self._record)
+        # list is described in the describe stage (fixture zen-13, ADR-0044).
+
+    # -- the describe stage (#53, ADR-0044) ----------------------------------
+    #: DOIs per describe request.
+    describe_batch = 1
+
+    def describe_url(self, dois: list[str]) -> str:
+        return f"{self.api}/{ZENODO_DOI.match(dois[0]).group(1)}"
+
+    def describe_observe(self, dois: list[str], url: str) -> list[RawObservation]:
+        """Zenodo's record of one Zenodo DOI; none if Zenodo does not serve it
+        (a failure is noted in :attr:`unread`)."""
+        raw = self._record(dois[0], url)
+        return [] if raw is None else [raw]
 
     def _pages(
         self,

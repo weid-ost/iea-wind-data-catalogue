@@ -1,0 +1,12 @@
+# Task 43 work, published under the Task 43 GitHub organisation before it was
+# renamed iea-wind-digitalisation (Task 66). The catalogue first saw it as
+# IEA-Task-43/wind_energy_software_metadata on 1-3 September 2026, and sources.yaml's renamed_from credited that
+# route with Task 43. The event log that held that route was purged and
+# re-harvested on 18 December 2026 (#90), and a rebuild sees the repository only
+# under its new organisation, so its Task 43 is recorded here instead.
+identity_key: "github|iea-wind-digitalisation/wind_energy_software_metadata"
+actor: "curator:tom"
+annotations:
+  - local:
+      iea_task: ["task-43"]
+    note: "Made in Task 43: published as IEA-Task-43/wind_energy_software_metadata under the Task 43 GitHub organisation before it was renamed iea-wind-digitalisation (Task 66)."

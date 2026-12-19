@@ -41,9 +41,12 @@ If you are about to change something:
 5. The relevant ADR in [[#Decision register]] below. **Do not change behaviour
    an ADR fixes without saying, in the commit message, that you are
    relitigating it.**
-6. `harvest/CONTRACT.md` — the interface document the code is written against.
-   Where this vault and `CONTRACT.md` disagree about the code, `CONTRACT.md`
-   and then the code win; fix the vault in the same change.
+6. **The executable contract.** There is no prose contract: a rule is asserted
+   where breaking it fails. Shapes: `harvest/models.py`, `harvest/schemas.py`
+   (event lines), `harvest/record_schema.py` (extras), `harvest/report_schema.py`
+   (`last-run.json`), `schema/ckan-scheming.json`. Behaviour: `tests/` and the
+   workflows' gates. Where this vault and the code disagree, the code and its
+   tests win; fix the vault in the same change.
 7. `data/fixtures/fixtures-catalogue.md` — new behaviour requires a new fixture.
 
 If you want to know *why*:
@@ -67,7 +70,7 @@ If you want to know *why*:
 | `vocabulary.yaml` | **the terms, defined once** — resource kinds and types, access statuses, and everything else a record page names. The harvest validates against it, every tooltip quotes it, and the Definitions page is rendered from it | anyone, with a definition |
 | `schema/ckan-scheming.json` | the written definition of the custom fields; CKAN needs it on promotion day | with `EXTRA_KEYS` |
 | `harvest/` | adapters, event log, materialiser, CKAN gate, extraction stub | the harvest tracks |
-| `harvest/CONTRACT.md` | **the interface document** — read before writing an adapter | whoever finds it ambiguous |
+| `harvest/schemas.py`, `record_schema.py`, `report_schema.py` | **the contract, as models**: every event line, a record's extras, the run report | whoever changes the shape, with the test that asserts it |
 | `data/events/` | **the source of truth.** Append-only JSONL, one file per identity | never by hand, except deliberately |
 | `data/records/` | derived CKAN package dicts. Delete them and `make materialize` rebuilds them | never — it is generated |
 | `data/annotations/` | the human-readable record of curatorial intent. Holds no samples on purpose, so a non-zero pending count always means something | curator |
@@ -100,7 +103,7 @@ If you want to know *why*:
 
 ## Decision register
 
-Twenty-four ADRs, 0020–0043. ADRs 0001–0019 belonged to the superseded CKAN-first
+Twenty-six ADRs, 0020–0045. ADRs 0001–0019 belonged to the superseded CKAN-first
 plan; those numbers are not reused, and the ones explicitly superseded are
 tabulated in [[ckan-promotion-path]] §11.
 
@@ -117,6 +120,8 @@ tabulated in [[ckan-promotion-path]] §11.
 
 - [[adr-0022-hosting-and-automation]] — GitHub Actions + Pages, $0, no GCP
 - [[adr-0029-scheduling-and-the-heartbeat-commit]] — weekly cron, 60-day dormancy
+- [[adr-0045-the-contract-is-executable]] — no prose contract: models, schemas, tests and gates assert every rule
+- [[adr-0044-the-harvest-is-a-staged-pipeline]] — fetch, describe, infer, record: whole files, a deadline per stage, `max_records` per source, nothing committed that has not passed every stage
 - [[adr-0034-toolchain-pinning-and-no-auto-updates]] — `uv.lock`, `npm ci`, pinned runner
 - [[adr-0033-harvester-language-python]] — Python, and why not Go or Rust
 

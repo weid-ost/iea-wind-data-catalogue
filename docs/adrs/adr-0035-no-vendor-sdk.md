@@ -101,5 +101,5 @@ alternative provider. Inference is therefore a POST with a JSON body.
 
 ## Source
 
-`harvest/extract.py` docstring; `harvest/CONTRACT.md` §13; [[decision-history]]
+`harvest/extract.py` docstring; `tests/test_repository_rules.py`; [[decision-history]]
 §2 turns 9–10.

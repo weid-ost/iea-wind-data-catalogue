@@ -75,7 +75,7 @@ decorators, no metaclasses.
 | `pyyaml` | the YAML registers |
 
 Dev adds `pytest`. All pinned exactly in `pyproject.toml`; `.python-version`
-pins CPython 3.12.8; `uv.lock` is committed; CI runs `uv sync --frozen`.
+pins CPython 3.12.8; `uv.lock` is committed; CI runs `uv sync --locked` (`--frozen` until 2026-12-17, #86).
 
 **No fifth dependency.** Not `beautifulsoup4` (the sanitiser is stdlib
 `html.parser`), not `requests`, not `python-dateutil`, and above all **no LLM
@@ -107,4 +107,4 @@ an ADR, not a commit.
 
 ## Source
 
-`pyproject.toml`; `.python-version`; `harvest/CONTRACT.md` §13; [[decision-history]] §2 turn 9.
+`pyproject.toml`; `.python-version`; `tests/test_repository_rules.py`; [[decision-history]] §2 turn 9.

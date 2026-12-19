@@ -1,6 +1,10 @@
-"""``python -m harvest`` — run, materialize, validate, extract, report.
+"""``python -m harvest`` — the stages, and materialize, validate, extract, report.
 
-    uv run python -m harvest run [--source X] [--max-changes N]
+    uv run python -m harvest fetch    [--source X] [--max-records N] [--deadline-minutes M]
+    uv run python -m harvest describe [--deadline-minutes M]
+    uv run python -m harvest infer    [--source X] [--deadline-minutes M]
+    uv run python -m harvest record   [--dry-run] [--no-materialize] [--linkcheck]
+    uv run python -m harvest run      [--source X] [--max-records N]   (all four, in turn)
     uv run python -m harvest materialize
     uv run python -m harvest validate
     uv run python -m harvest annotations [--dry-run]
@@ -9,24 +13,43 @@
     uv run python -m harvest extract [--limit N]
     uv run python -m harvest report
 
-``run`` does the whole pipeline: harvest every enabled source, append events on
-change only, replay ``data/annotations/`` into ``annotated`` events, replay
-everything into ``data/records/``, validate, reconcile the iea-wind.org Task
-tables against the records, keep the conditional-GET state beside the events
-(``data/state/fetch-state.json``, after a run that passed the gate), and write
-``data/state/last-run.json`` — **always**, including when a source failed,
-because that file is the cron keepalive (ADR-0029).
+A harvest is four stages (ADR-0044, :mod:`harvest.pipeline`), each its own
+verb and its own workflow step, handing each other files in the work
+directory (``.harvest/``, ``--work-dir``):
 
-``run`` exits 0 when the run completed and passed the CKAN gate; 1 when the gate
-failed or the run crashed; and 3 (:data:`ALARM_EXIT`) when it completed and
-passed, but a source answered something it refused to believe and a human has
-to look: ``data/state/last-run.json -> alarms`` says what, and why (#89).
+``fetch``
+    reads each source's own routes, until they end, the source has
+    ``max_records`` changed observations pending, or its turn of the stage's
+    deadline passes;
+``describe``
+    asks the DOI registries about every DOI the fetched observations cite and
+    the catalogue holds, until its deadline;
+``infer``
+    builds the observations to record from those files alone, and defers any
+    that needs a DOI the describe stage did not reach;
+``record``
+    appends them to ``data/events/``, replays ``data/annotations/``,
+    materialises ``data/records/``, validates, reconciles the iea-wind.org
+    Task tables, keeps the conditional-GET state, and writes
+    ``data/state/last-run.json`` — **always**, including when a stage failed,
+    because that file is the cron keepalive (ADR-0029).
 
-``materialize`` and ``run`` both replay ``data/annotations/`` first, idempotently, so
-a curator writes one YAML file and runs one command
-([[correct-a-record]] §2). ``dedupe`` and ``linkcheck`` are separate verbs
-because one writes merge decisions and the other talks to seven upstreams;
-neither belongs in an unattended weekly run without being asked for.
+``record`` (and ``run``, which ends with it) exits 0 when the run was written
+and passed the CKAN gate; 1 when the gate failed or recording crashed; and 3
+(:data:`ALARM_EXIT`) when it was written and passed, but a source answered
+something the fetch stage refused to believe and a human has to look:
+``data/state/last-run.json -> alarms`` says what, and why (#89). The other
+stages always exit 0.
+
+Nothing reaches ``data/events/`` but through ``record``. A stage stopped by
+its deadline, or by its step's timeout, leaves only whole files, and the
+stages after it work on those.
+
+``materialize`` replays ``data/annotations/`` first, idempotently, so a curator
+writes one YAML file and runs one command ([[correct-a-record]] §2).
+``dedupe`` and ``linkcheck`` are separate verbs because one writes merge
+decisions and the other talks to seven upstreams; neither belongs in an
+unattended weekly run without being asked for.
 """
 
 from __future__ import annotations
@@ -36,18 +59,16 @@ import logging
 import os
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from harvest import DEFAULT_MAX_CHANGES, __version__, config, http
-from harvest.adapters.base import (
-    ADAPTERS,
-    SourceConfig,
-    get_adapter,
-    load_adapters,
-    run_adapter,
-)
+from harvest import __version__, config
+from harvest.adapters.base import ADAPTERS, SourceConfig, load_adapters
 from harvest.ckan_compat import format_violations, validate_records
 from harvest.materialize import materialize_all
-from harvest.runreport import RunReport, actions_run_url, carried_last_read, read_run_report
+from harvest.runreport import read_run_report
+
+if TYPE_CHECKING:
+    from harvest.pipeline import WorkDir
 
 __all__ = ["main", "build_parser"]
 
@@ -65,22 +86,49 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("-v", "--verbose", action="store_true", help="debug logging")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    run = sub.add_parser("run", help="harvest, materialize, validate, report")
-    run.add_argument("--source", action="append", default=None,
-                     help="limit to one source (repeatable); default: all enabled")
-    run.add_argument(
-        "--max-changes", type=int, default=DEFAULT_MAX_CHANGES, dest="max_changes",
-        help=("most new or changed records one source may write in this run "
-              f"(default {DEFAULT_MAX_CHANGES}); every source is still read in full"),
-    )
-    run.add_argument("--dry-run", action="store_true",
-                     help="harvest and report, but append no events")
-    run.add_argument("--no-materialize", action="store_true",
-                     help="skip the replay into data/records/")
-    run.add_argument("--no-annotations", action="store_true",
-                     help="skip replaying data/annotations/ into annotated events")
-    run.add_argument("--linkcheck", action="store_true",
-                     help="check every record's outbound links and report the dead ones")
+    def work_dir(command: argparse.ArgumentParser) -> None:
+        command.add_argument("--work-dir", type=Path, default=None,
+                             help="the stages' work directory (default: <root>/.harvest)")
+
+    def deadline(command: argparse.ArgumentParser) -> None:
+        command.add_argument("--deadline-minutes", type=float, default=None,
+                             help="stop the stage cleanly after this long "
+                                  "(default: sources.yaml -> pipeline)")
+
+    def fetching(command: argparse.ArgumentParser) -> None:
+        command.add_argument("--source", action="append", default=None,
+                             help="limit to one source (repeatable); default: all enabled")
+        command.add_argument(
+            "--max-records", type=int, default=None, dest="max_records",
+            help=("most changed observations one source may have pending, fetched this "
+                  "run or carried from earlier ones (default: sources.yaml -> pipeline)"),
+        )
+
+    def recording(command: argparse.ArgumentParser) -> None:
+        command.add_argument("--dry-run", action="store_true",
+                             help="record nothing: append no events and keep no state")
+        command.add_argument("--no-materialize", action="store_true",
+                             help="skip the replay into data/records/")
+        command.add_argument("--no-annotations", action="store_true",
+                             help="skip replaying data/annotations/ into annotated events")
+        command.add_argument("--linkcheck", action="store_true",
+                             help="check every record's outbound links and report the dead ones")
+
+    fetch = sub.add_parser("fetch", help="stage 1: read each source's own routes")
+    work_dir(fetch), deadline(fetch), fetching(fetch)
+    describe = sub.add_parser("describe", help="stage 2: describe the DOIs, by their authority")
+    work_dir(describe), deadline(describe)
+    infer = sub.add_parser("infer", help="stage 3: build the observations to record")
+    work_dir(infer), deadline(infer)
+    infer.add_argument("--max-records", type=int, default=None, dest="max_records",
+                       help="most changed records one crawled source may record this run")
+    infer.add_argument("--source", action="append", default=None,
+                       help="limit to one source (repeatable); default: all enabled")
+    record = sub.add_parser("record", help="stage 4: append, materialise, validate, report")
+    work_dir(record), recording(record)
+
+    run = sub.add_parser("run", help="fetch, describe, infer and record, in turn")
+    work_dir(run), fetching(run), recording(run)
 
     materialize = sub.add_parser("materialize", help="replay data/events/ into data/records/")
     materialize.add_argument("--no-prune", action="store_true",
@@ -136,183 +184,93 @@ def _configure_logging(verbose: bool) -> None:
 # ---------------------------------------------------------------------------
 
 
-def cmd_run(args: argparse.Namespace) -> int:
-    """The whole pipeline. Returns 1 on a validation violation, 3 on an alarm.
+def _work(args: argparse.Namespace) -> WorkDir:
+    from harvest.pipeline import WorkDir
+
+    return WorkDir(args.work_dir) if getattr(args, "work_dir", None) else WorkDir.default(args.root)
+
+
+def _seconds(args: argparse.Namespace) -> float | None:
+    minutes = getattr(args, "deadline_minutes", None)
+    return None if minutes is None else float(minutes) * 60.0
+
+
+def cmd_fetch(args: argparse.Namespace) -> int:
+    """Stage 1. Exits 0 whatever a source did: a source's failure is reported, not raised."""
+    from harvest.stages import fetch_stage
+
+    report = fetch_stage(_work(args), root=args.root, asked=args.source,
+                         max_records=args.max_records, deadline_seconds=_seconds(args))
+    for name, entry in report["sources"].items():
+        log.info("fetch: %s fetched %s, unchanged %s%s", name, entry.get("fetched", 0),
+                 entry.get("unchanged", 0),
+                 f", stopped at {entry['stopped']}" if entry.get("stopped") else "")
+    return 0
+
+
+def cmd_describe(args: argparse.Namespace) -> int:
+    """Stage 2."""
+    from harvest.describe import describe_stage
+
+    describe_stage(_work(args), root=args.root, deadline_seconds=_seconds(args))
+    return 0
+
+
+def cmd_infer(args: argparse.Namespace) -> int:
+    """Stage 3."""
+    from harvest.stages import infer_stage
+
+    infer_stage(_work(args), root=args.root, deadline_seconds=_seconds(args),
+                max_records=args.max_records, asked=getattr(args, "source", None))
+    return 0
+
+
+def cmd_record(args: argparse.Namespace) -> int:
+    """Stage 4. Returns 1 on a validation violation or if recording failed, 3 on an alarm.
 
     **``data/state/last-run.json`` is written whatever happens** (ADR-0029 §1,
-    CONTRACT rule 5). It is the cron keepalive and the site's freshness
-    banner, so a crash anywhere in the pipeline must still leave a report
-    behind saying the run happened and what broke — a frozen heartbeat with a
-    live cron committing beside it is the one failure nobody would notice.
-
-    The report it replaces is read first, for the date each source was last
-    read: a source this run cannot read keeps that date (#40).
+    ADR-0031). It is the cron keepalive and the site's freshness
+    banner, so a crash anywhere must still leave a report behind saying the
+    run happened and what broke. The report it replaces is read first, for
+    the date each source was last read: a source this run could not read
+    keeps that date (#40).
     """
+    from harvest import events as event_log
+    from harvest.runreport import compose
+    from harvest.stages import record_stage
+
     root: Path | None = args.root
     try:
         previous = read_run_report(root=root)
     except (OSError, ValueError):
         log.warning("the previous run report is unreadable; no source carries a last-read date")
         previous = {}
-    report = RunReport(
-        max_changes=args.max_changes,
-        run_url=actions_run_url(),
-        last_read=carried_last_read(previous),
-        dry_run=args.dry_run,
-    )
-    from harvest import events as event_log
-
     event_log.reset_log_problems()
+    work = _work(args)
     try:
-        return _run_pipeline(args, report)
-    except Exception as exc:  # the pipeline is never allowed to take the heartbeat with it
-        log.exception("harvest run failed")
+        report = record_stage(work, root=root, dry_run=args.dry_run,
+                              annotations=not args.no_annotations,
+                              materialize=not args.no_materialize,
+                              linkcheck=args.linkcheck, previous=previous)
+    except Exception as exc:  # the record stage never takes the heartbeat with it
+        log.exception("harvest record failed")
+        try:
+            report = compose(work, {}, previous=previous, dry_run=args.dry_run, root=root)
+        except Exception:  # a work directory too broken to read still gets a heartbeat
+            from harvest.runreport import RunReport
+
+            report = RunReport(dry_run=args.dry_run)
         report.ok = False
-        report.add_notices([
-            {
-                "type": "run_failed",
-                "message": f"{type(exc).__name__}: {exc}",
-                "action": "the run report is written anyway; the cron stays alive",
-            }
-        ])
+        report.add_notices([{
+            "type": "run_failed",
+            "message": f"{type(exc).__name__}: {exc}",
+            "action": "the run report is written anyway; the cron stays alive",
+        }])
         report.add_notices(event_log.log_problems())
         report.finished_at = None
         log.info("wrote %s", report.write(root=root))
-        print(f"harvest run: FAILED — {type(exc).__name__}: {exc}", file=sys.stderr)
+        print(f"harvest record: FAILED — {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
-
-
-def run_order(sources: dict, asked: list[str] | None = None) -> list[str]:
-    """The sources a run reads, in the order it reads them.
-
-    ``sources.yaml`` order, except that the sources that describe DOIs (an
-    adapter with a ``describes`` rule: DataCite, Crossref, Zenodo) read after
-    every other, so a DOI a non-describing source found this run is described
-    this run (#53); one a describing source's own routes found (a Zenodo
-    listing) waits one run for the describing sources read before it.
-    Among them DataCite reads before Crossref, which describes only what
-    DataCite did not. ``asked`` (``--source``) narrows the run, never reorders it.
-    """
-    names = [name for name in sources if not asked or name in asked]
-    names += [name for name in asked or [] if name not in sources]
-    return sorted(names, key=lambda name: hasattr(ADAPTERS.get(name), "describes"))
-
-
-def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
-    root: Path | None = args.root
-    sources = config.load_sources(root)
-    if not sources:
-        log.warning("sources.yaml declares no sources; nothing to harvest")
-
-    load_adapters(list(sources), root)
-    wanted = run_order(sources, args.source)
-    # x-27: an API's limit is per harvester, not per source, so the pace is
-    # set once for the whole run, before any source asks.
-    http.PACER.configure(config.load_hosts(root))
-    # #29: what the last committed run kept, so an unchanged page answers 304,
-    # if the event log is still the one it was saved beside.
-    from harvest import events as event_log
-
-    fetch_states = http.load_fetch_states(
-        config.fetch_state_path(root), beside=event_log.fingerprint(config.events_dir(root))
-    )
-
-    # Task publication tables read this run, and the records the cap held back,
-    # for the reconciliation once the run's records are materialised (#41).
-    tables: list[dict] = []
-    deferred: list[str] = []
-    for name in wanted:
-        source_config = SourceConfig.from_mapping(name, sources.get(name))
-        try:
-            adapter_class = get_adapter(name)
-        except Exception as exc:
-            log.error("source %s has no adapter: %s", name, exc)
-            report.add_source(name, {"enabled": source_config.enabled, "reachable": False,
-                                     "implemented": False, "seen": 0, "changed": 0,
-                                     "skipped_unchanged": 0, "errors": [str(exc)]})
-            continue
-        adapter = adapter_class(config=source_config)
-        result = run_adapter(
-            adapter,
-            max_changes=args.max_changes,
-            events_dir=config.events_dir(root),
-            dry_run=args.dry_run,
-            fetch_states=fetch_states,
-        )
-        report.add_source(name, result)
-        # Optional adapter reporting surfaces (Tier 3 uses both): a DOI drop log
-        # so `dropped_dois` is never silent (ADR-0024 rule 3), and coverage
-        # notices so a recorded gap reaches the curator's monthly read.
-        drop_log = getattr(adapter, "drop_log", None)
-        if drop_log is not None and len(drop_log):
-            report.dropped_dois.extend(drop_log.as_notices())
-        report.add_notices(getattr(adapter, "notices", []) or [])
-        report.add_alarms(getattr(adapter, "alarms", []) or [])
-        tables.extend(getattr(adapter, "tables", []) or [])
-        deferred.extend(result.deferred_keys)
-
-    # Tier-3 accounting (ADR-0025, ADR-0031). Written even when no Tier-3
-    # source ran, because the site renders the backlog unconditionally.
-    from harvest import extract as extraction
-
-    report.cache_hits = extraction.STATS.hits
-    report.cache_misses = extraction.STATS.misses
-    report.add_hosts(http.PACER.report())
-    report.pending_extraction = len(
-        extraction.read_pending(config.state_dir(root) if root else None)
-    )
-
-    if not args.no_annotations:
-        from harvest.annotations import apply_annotations, check_pins
-
-        annotation_outcome = apply_annotations(root=root, events_dir=config.events_dir(root))
-        report.add_notices(annotation_outcome.as_notices())
-        report.add_notices(check_pins(root=root, events_dir=config.events_dir(root)))
-        log.info("%s", annotation_outcome.summary())
-
-    if not args.no_materialize:
-        outcome = materialize_all(root=root)
-        report.records_total = outcome.total
-        report.records_written = len(outcome.written)
-        report.records_unchanged = len(outcome.unchanged)
-        report.records_pruned = len(outcome.pruned)
-        report.add_notices(outcome.notices)
-        report.unmapped_licenses = outcome.unmapped_licenses
-        report.inclusion = outcome.inclusion
-        report.validation_violations = [str(v) for v in outcome.violations]
-        report.ok = outcome.ok
-
-    if tables:
-        from harvest.tasktables import load_records, reconcile
-
-        report.add_task_tables(reconcile(
-            tables, load_records(config.records_dir(root)),
-            dropped=report.dropped_dois, deferred=deferred,
-        ))
-
-    if args.linkcheck:
-        from harvest.linkcheck import check_records, write_link_report
-
-        link_report = check_records(root=root)
-        write_link_report(link_report, root=root)
-        report.add_notices(link_report.as_notices())
-        log.info("%s", link_report.summary())
-
-    report.add_notices(event_log.log_problems())
-
-    if not args.dry_run and not report.validation_violations:
-        # #29: saved beside the event log it describes, and only by a run that
-        # passed the gate. The workflow puts it back with the events when the
-        # harvest fails (catalogue.yml, "Commit the heartbeat").
-        log.info("wrote %s", http.save_fetch_states(
-            fetch_states, config.fetch_state_path(root),
-            beside=event_log.fingerprint(config.events_dir(root)),
-        ))
-
-    report.finished_at = None  # stamped at write time
-    path = report.write(root=root)
-    log.info("wrote %s", path)
-
     if report.alarms:
         print_alarms(report.alarms)
     if report.validation_violations:
@@ -323,7 +281,7 @@ def _run_pipeline(args: argparse.Namespace, report: RunReport) -> int:
     return ALARM_EXIT if report.alarms else 0
 
 
-#: ``harvest run``'s exit status when the run completed, passed the CKAN gate
+#: ``harvest record``'s (and ``run``'s) exit status when the run completed, passed the CKAN gate
 #: and was written, but a source answered something it refused to believe
 #: (#89). The workflow commits and deploys such a run like any other, then
 #: fails its ``alarm`` job so that a human looks (ADR-0031 as amended).
@@ -342,7 +300,7 @@ def print_alarms(alarms: list[dict]) -> None:
         message = f"{alarm.get('detail', '')} What to do: {alarm.get('action', '')}"
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print(f"::error title={_escape_property(title)}::{_escape_data(message)}")
-        print(f"harvest run: ALARM — {title}\n  {alarm.get('detail', '')}\n"
+        print(f"harvest: ALARM — {title}\n  {alarm.get('detail', '')}\n"
               f"  What to do: {alarm.get('action', '')}", file=sys.stderr)
 
 
@@ -353,6 +311,24 @@ def _escape_data(text: str) -> str:
 
 def _escape_property(text: str) -> str:
     return _escape_data(text).replace(":", "%3A").replace(",", "%2C")
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    """The four stages in turn, each within its own deadline (for local use).
+
+    In CI each stage is its own workflow step, with its own timeout
+    (``.github/workflows/catalogue.yml``). Here a stage that fails outright
+    still leaves the next its whole files, as a step timeout would.
+    """
+    args.deadline_minutes = None
+    for name, command in (("fetch", cmd_fetch), ("describe", cmd_describe),
+                          ("infer", cmd_infer)):
+        try:
+            command(args)
+        except Exception:
+            log.exception("the %s stage failed; the stages after it carry on with what it wrote",
+                          name)
+    return cmd_record(args)
 
 
 def cmd_materialize(args: argparse.Namespace) -> int:
@@ -497,6 +473,10 @@ def cmd_sources(args: argparse.Namespace) -> int:
 
 
 _COMMANDS = {
+    "fetch": cmd_fetch,
+    "describe": cmd_describe,
+    "infer": cmd_infer,
+    "record": cmd_record,
     "run": cmd_run,
     "materialize": cmd_materialize,
     "validate": cmd_validate,

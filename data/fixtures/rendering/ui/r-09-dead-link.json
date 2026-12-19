@@ -1,7 +1,7 @@
 {
   "fixture_id": "r-09-dead-link",
   "fixture_kind": "ui_state",
-  "case": "INVENTED — a data/state/link-check.json in which one record's source link no longer responds: the 'source link unreachable' note harvest/CONTRACT.md §9 promises, in the state that produces it",
+  "case": "INVENTED — a data/state/link-check.json in which one record's source link no longer responds: the 'source link unreachable' note harvest/linkcheck.py promises, in the state that produces it",
   "note": "A data/state/link-check.json payload, not a record. Link rot is the failure mode the catalogue says it exists to fight, and until now the checker's output was never rendered anywhere (product-e2e-05). The note never removes the link and never deletes the record (ADR-0027): it says what was tried, when, and what came back. The URLs below are shaped like OSTI and Zenodo ones but the records they name are the rendering fixtures, so nothing here asserts that a real page is dead.",
   "link_check": {
     "started_at": "2026-08-28T03:00:00Z",

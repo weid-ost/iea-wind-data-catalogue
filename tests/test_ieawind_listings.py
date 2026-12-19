@@ -19,6 +19,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
+from conftest import assembled
 from harvest import config
 from harvest.adapters.base import SourceConfig, run_adapter
 from harvest.adapters.ieawind import IeaWindAdapter
@@ -147,7 +148,7 @@ class TestIea20TheTaskTablesType:
         })
         run_adapter(
             adapter(server, resolver, [{"iea_task": "task-43", "url": self.PAGE}], wordpress=False),
-            max_changes=1000, events_dir=repo / "data" / "events",
+            max_records=1000, events_dir=repo / "data" / "events",
         )
         return records(repo)
 
@@ -188,7 +189,7 @@ class TestIea21ThePublicationsLibrary:
                                          "and Maintenance for Wind Energy Domain Experts"}),
             [{"iea_task": "task-49", "url": IEA15["page_url"]}],
         )
-        run_adapter(harvester, max_changes=1000, events_dir=repo / "data" / "events")
+        run_adapter(harvester, max_records=1000, events_dir=repo / "data" / "events")
         return harvester, records(repo)
 
     def test_one_record_per_publication_keyed_on_its_wordpress_id(
@@ -386,7 +387,7 @@ class TestIea22TheQueueForgetsWhatTheLibraryReads:
         queue_pending("https://iea-wind.org/elsewhere/", "k2", "tier-3", state)
         server = Server({IEA15["page_url"]: raw(IEA15["raw"])})
         harvester = adapter(server, Resolver(), [{"iea_task": "task-49", "url": IEA15["page_url"]}])
-        list(harvester.harvest())
+        assembled(harvester)
         assert [entry["url"] for entry in read_pending(state)] == ["https://iea-wind.org/elsewhere/"]
         assert [n["urls"] for n in harvester.notices if n["type"] == "extraction_dequeued"] == [
             [library_page]

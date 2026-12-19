@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-17T12:05:41Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/1256/1/012008\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-16T14:04:53Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1562860\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1002/we.2543\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1002/we.2543\"}]"
+      "value": "[{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:21:48Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1742-6596/1256/1/012008\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:06:42Z\",\"label\":\"Its OSTI record names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:(title:\\\"IEA Wind\\\" OR description:\\\"IEA Wind\\\" OR subject:\\\"IEA Wind\\\")\",\"system\":\"osti\",\"url\":\"https://www.osti.gov/biblio/1562860\"},{\"basis\":\"cited-by\",\"label\":\"Cited by 10.1002/we.2543\",\"provenance\":\"api\",\"url\":\"https://doi.org/10.1002/we.2543\"}]"
     },
     {
       "key": "container",
@@ -26,7 +26,7 @@
     },
     {
       "key": "first_seen",
-      "value": "2026-12-16T14:04:53Z"
+      "value": "2026-12-18T16:06:42Z"
     },
     {
       "key": "identity_key",
@@ -46,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-17T12:05:41Z"
+      "value": "2026-12-18T16:21:48Z"
     },
     {
       "key": "license_mapped",

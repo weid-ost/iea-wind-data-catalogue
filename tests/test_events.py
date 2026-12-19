@@ -76,7 +76,7 @@ class TestFileLayout:
             append_event(KEY, event, events_dir)
 
 class TestACorruptLogIsSurvivable:
-    """CONTRACT rule 5: nothing fails the run. Not even a shredded event file.
+    """ADR-0031: nothing fails the run. Not even a shredded event file.
 
     A truncated line is the ordinary residue of a killed append — the process
     died between ``write`` and the newline. Raising on it used to abort the

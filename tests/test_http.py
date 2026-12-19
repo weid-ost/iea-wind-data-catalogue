@@ -1,4 +1,4 @@
-"""x-27 and x-28: per-host pacing, 429 handling and time budgets (``harvest.http.Pacer``).
+"""x-27 and ADR-0044: per-host pacing, 429 handling and stage deadlines (``harvest.http.Pacer``).
 
 Crossref limits the *harvester*, not a source: three sources reach it through
 separate clients, and the iea-wind.org title search, which had no pacing at
@@ -7,7 +7,9 @@ retry and the bound on waiting, with a clock that only moves when something
 sleeps, so nothing here waits.
 
 x-28: on 2026-12-15 Zenodo timed out on 28 requests at 30 s each and the job
-was cancelled at its 30-minute limit. Every host now has a time budget per run.
+was cancelled at its 30-minute limit. Per-host time budgets followed, and on
+2026-12-16 they starved the describe step and stripped 21 records (#78). Now
+each stage has a deadline, and a request past it is not sent (ADR-0044).
 """
 
 from __future__ import annotations
@@ -22,13 +24,12 @@ from harvest.events import fingerprint
 from harvest.http import (
     FIRST_RETRY_WAIT,
     MAX_RETRIES,
-    MAX_SECONDS_PER_HOST,
     MAX_WAIT_PER_HOST,
     PACER,
     FetchResult,
     FetchState,
     HarvestClient,
-    HostBudgetSpent,
+    DeadlinePassed,
     PacedTransport,
     Pacer,
     build_client,
@@ -163,8 +164,7 @@ class TestThePace:
         assert pacer.report() == {CROSSREF: {
             "min_request_interval_seconds": 1.0, "requests": 0, "not_modified": 0, "refused": 0,
             "retried": 0, "gave_up": 0, "advertised_limits": {},
-            "request_seconds": 0.0, "max_seconds_per_run": MAX_SECONDS_PER_HOST,
-            "failed": 0, "skipped": 0,
+            "request_seconds": 0.0, "failed": 0, "skipped": 0,
         }}
 
 
@@ -276,102 +276,63 @@ def timing_out(clock: Clock, after: float = 30.0):
     return handler
 
 
-class TestTheTimeBudget:
-    """x-28: a slow or silent host costs its own source the rest of the run, never the run."""
+class TestTheDeadline:
+    """ADR-0044: a stage's deadline stops its requests; nothing else does."""
 
-    def test_the_run_as_a_whole_stops_asking_before_the_job_s_limit(self) -> None:
-        """H8: the hosts' budgets together pass the job's 30 minutes, and pacing
-        sleeps are charged to none of them, so the run has a deadline too."""
-        clock = Clock()
-        pacer = Pacer(clock=clock, sleep=clock.sleep)
-        pacer.configure({}, run_seconds=600)
-        hosts = [f"https://host{n}.example/api" for n in range(4)]
-        with client(pacer, taking(clock, 250.0)) as http:
-            http.get(hosts[0])
-            http.get(hosts[1])
-            clock.sleep(150.0)  # pacing and throttle waits, charged to no host
-            assert pacer.spent(hosts[2])
-            with pytest.raises(HostBudgetSpent, match="the run"):
-                http.get(hosts[2])
-        assert pacer.report()["host2.example"]["skipped"] == 1
-        assert pacer.report()["host2.example"]["skipped_after_run_deadline"] == 1
-        from harvest.runreport import RunReport
-
-        report = RunReport()
-        report.add_hosts(pacer.report())
-        [notice] = [n for n in report.notices if n["type"] == "host_time_budget_spent"]
-        assert notice["detail"].startswith("the run reached its deadline")
-
-    def test_the_run_s_deadline_fits_the_harvest_job(self) -> None:
-        """Request time plus what comes after the harvest (materialise, the gate,
-        the commit) must fit the job's timeout-minutes."""
-        import re
-
-        from harvest.http import MAX_SECONDS_PER_RUN
-
-        workflow = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "catalogue.yml")
-        job = workflow.read_text(encoding="utf-8").split("timeout-minutes:", 1)[1]
-        minutes = int(re.match(r"\s*(\d+)", job).group(1))
-        assert MAX_SECONDS_PER_RUN <= minutes * 60 - 8 * 60, "leave 8 minutes for the rest of the job"
-
-    def test_the_hosts_budgets_fit_inside_the_run_s_deadline(self) -> None:
-        """The deadline is the backstop, not the plan: on a slow day every host
-        the harvest asks spends its budget, and the waits charged to none of
-        them come on top. A cold read on 2026-12-15 spent 233 s outside its
-        request time with Crossref paced at one request every 0.5 s; at one a
-        second, each Crossref request can wait up to 0.5 s longer, about 2
-        minutes for the 245 the last full run made. 429 waits can add 60 s on
-        each of the four hosts ``sources.yaml -> hosts`` names, so the budgets
-        leave all 10 minutes of the deadline for them."""
-        from harvest import config
-        from harvest.http import MAX_SECONDS_PER_HOST, MAX_SECONDS_PER_RUN
-
-        hosts = config.load_hosts()
-        asked = ("api.github.com", "api.datacite.org", "api.crossref.org", "zenodo.org",
-                 "iea-wind.org", "www.osti.gov", "export.arxiv.org")
-        budgets = sum(float((hosts.get(h) or {}).get("max_seconds_per_run") or MAX_SECONDS_PER_HOST)
-                      for h in asked)
-        assert budgets == 30 * 60
-        assert budgets + 10 * 60 <= MAX_SECONDS_PER_RUN
-
-    def test_a_host_that_has_had_its_time_is_not_asked_again(self) -> None:
+    def test_no_deadline_asks_everything(self) -> None:
         pacer, clock = paced(0.5)
         handler = taking(clock, 100.0)
         with client(pacer, handler) as http:
+            for _ in range(10):
+                http.get(ZENODO)
+        assert len(handler.calls) == 10, "no host has a time budget of its own any more"
+
+    def test_a_request_past_the_deadline_is_not_sent(self) -> None:
+        pacer, clock = paced(0.5)
+        handler = taking(clock, 100.0)
+        with client(pacer, handler) as http, pacer.until(clock() + 250.0):
             for _ in range(3):
                 http.get(ZENODO)
-            with pytest.raises(HostBudgetSpent):
+            assert pacer.past_deadline()
+            with pytest.raises(DeadlinePassed):
                 http.get(ZENODO)
 
         assert len(handler.calls) == 3, "the fourth request was never sent"
         report = pacer.report()["zenodo.org"]
-        assert (report["requests"], report["skipped"], report["request_seconds"]) == (3, 1, 300.0)
+        assert (report["requests"], report["skipped"]) == (3, 1)
 
-    def test_a_request_that_times_out_is_charged_to_the_budget(self) -> None:
-        """The 15 December pattern: 30 s timeouts, one after another."""
+    def test_the_deadline_ends_with_its_block(self) -> None:
+        pacer, clock = paced(0.5)
+        with client(pacer, taking(clock, 100.0)) as http:
+            with pacer.until(clock() + 50.0):
+                http.get(ZENODO)
+                with pytest.raises(DeadlinePassed):
+                    http.get(ZENODO)
+            assert not pacer.past_deadline()
+            assert http.get(ZENODO).status_code == 200
+
+    def test_a_nested_deadline_never_extends_the_outer_one(self) -> None:
+        pacer, clock = paced(0.5)
+        with pacer.until(clock() + 60.0):
+            with pacer.until(clock() + 600.0):
+                clock.sleep(61.0)
+                assert pacer.past_deadline()
+            with pacer.until(clock() - 1000.0):
+                assert pacer.past_deadline()
+
+    def test_a_request_that_times_out_is_one_failed_request(self) -> None:
+        """The 15 December pattern: 30 s timeouts, one after another, until the deadline."""
         pacer, clock = paced(0.5)
         handler = timing_out(clock, after=30.0)
-        with client(pacer, handler) as http:
-            for _ in range(int(MAX_SECONDS_PER_HOST // 30)):
+        with client(pacer, handler) as http, pacer.until(clock() + 300.0):
+            for _ in range(10):
                 with pytest.raises(httpx.ReadTimeout):
                     http.get(ZENODO)
-            with pytest.raises(HostBudgetSpent):
+            with pytest.raises(DeadlinePassed):
                 http.get(ZENODO)
 
         report = pacer.report()["zenodo.org"]
-        assert report["failed"] == MAX_SECONDS_PER_HOST // 30
-        assert report["skipped"] == 1
-        assert len(handler.calls) == MAX_SECONDS_PER_HOST // 30
-
-    def test_one_slow_host_costs_only_itself(self) -> None:
-        pacer, clock = paced(0.5)
-        slow = taking(clock, MAX_SECONDS_PER_HOST)
-        with client(pacer, slow) as http:
-            http.get(ZENODO)
-            with pytest.raises(HostBudgetSpent):
-                http.get(ZENODO)
-        with client(pacer, ok) as http:
-            assert http.get(SEARCH).status_code == 200
+        assert (report["failed"], report["skipped"], len(handler.calls)) == (10, 1, 10)
 
     def test_a_host_sources_yaml_does_not_name_is_timed_but_neither_paced_nor_retried(self) -> None:
         pacer, clock = paced(0.5)
@@ -383,31 +344,32 @@ class TestTheTimeBudget:
         assert pacer.report()["zenodo.org"]["requests"] == 2
         assert pacer.report()["zenodo.org"]["retried"] == 0
 
-    def test_a_host_can_be_given_its_own_budget(self) -> None:
-        clock = Clock()
-        pacer = Pacer(clock=clock, sleep=clock.sleep)
-        pacer.configure({"zenodo.org": {"max_seconds_per_run": 60}})
-        with client(pacer, taking(clock, 30.0)) as http:
-            http.get(ZENODO)
-            http.get(ZENODO)
-            with pytest.raises(HostBudgetSpent):
-                http.get(ZENODO)
-
-        assert pacer.report()["zenodo.org"]["max_seconds_per_run"] == 60.0
-
-    def test_a_spent_budget_reaches_an_adapter_as_a_failed_fetch(self) -> None:
+    def test_a_passed_deadline_reaches_an_adapter_as_a_failed_fetch(self) -> None:
         """HarvestClient never raises, so the adapter degrades as it does for a timeout."""
         clock = Clock()
         pacer = Pacer(clock=clock, sleep=clock.sleep)
-        pacer.configure({"zenodo.org": {"max_seconds_per_run": 10}})
+        pacer.configure({})
         http = httpx.Client(transport=PacedTransport(httpx.MockTransport(taking(clock, 10.0)), pacer))
         harvest_client = HarvestClient(client=http, respect_robots=False, min_interval=0)
 
-        assert harvest_client.get(ZENODO).ok
-        result = harvest_client.get(ZENODO)
+        with pacer.until(clock() + 5.0):
+            assert harvest_client.get(ZENODO).ok
+            result = harvest_client.get(ZENODO)
         assert not result.ok
-        assert "zenodo.org" in (result.error or "")
+        assert "deadline" in (result.error or "")
 
+    def test_the_run_report_says_what_a_deadline_stopped(self) -> None:
+        from harvest.runreport import RunReport
+
+        report = RunReport()
+        report.add_hosts({"zenodo.org": {"requests": 3, "skipped": 2, "request_seconds": 300.0}})
+        [notice] = [n for n in report.notices if n["type"] == "deadline_passed"]
+        assert notice["skipped"] == 2
+        assert "waits for the next run" in notice["detail"]
+
+    def test_sources_yaml_sets_no_time_budget(self) -> None:
+        for host, options in config.load_hosts().items():
+            assert "max_seconds_per_run" not in (options or {}), host
 
 
 # ---------------------------------------------------------------------------
@@ -556,7 +518,7 @@ class TestKeepingAUrl:
 class TestTheFetchStateFile:
     """``data/state/fetch-state.json``, and the event log it was saved beside."""
 
-    STATES = {"datacite": {"urls": {LISTING: {"etag": ETAG, "memo": 1}}, "code": "c0de"}}
+    STATES = {"datacite": {"urls": {LISTING: {"etag": ETAG, "memo": 1}}, "mapping_version": 3}}
 
     def test_a_missing_file_is_an_empty_state(self, tmp_path) -> None:  # noqa: ANN001
         assert load_fetch_states(tmp_path / "fetch-state.json", beside="log") == {}
@@ -570,7 +532,7 @@ class TestTheFetchStateFile:
         path = save_fetch_states(self.STATES, tmp_path / "state" / "fetch-state.json", beside="log")
         text = path.read_text(encoding="utf-8")
         assert text.endswith("}\n")
-        assert text.index('"code"') < text.index('"urls"')
+        assert text.index('"mapping_version"') < text.index('"urls"')
         assert load_fetch_states(path, beside="log") == self.STATES
 
     def test_it_holds_only_beside_the_event_log_it_was_saved_with(self, tmp_path) -> None:  # noqa: ANN001

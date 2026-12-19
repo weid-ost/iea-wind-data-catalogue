@@ -22,6 +22,23 @@ REAL_ROOT = Path(__file__).resolve().parent.parent
 EVERY_SOURCE = ("zenodo", "datacite", "crossref", "github", "osti", "ieawind", "wdh", "arxiv")
 
 
+def assembled(adapter, registry=None) -> list:  # noqa: ANN001
+    """What an adapter's fetch and infer halves make of its routes, in memory.
+
+    ``harvest()`` (the fetch stage), then ``assemble()`` (the infer stage)
+    against ``registry``, or against the registries asked directly through the
+    adapter's own client (:class:`harvest.registry.LiveRegistry`), as
+    ``run_adapter`` does. Observations only: a :class:`Deferral` is dropped.
+    """
+    from harvest.adapters.base import Deferral
+    from harvest.registry import LiveRegistry
+
+    raws = list(adapter.harvest())
+    if registry is None:
+        registry = LiveRegistry(adapter.registry_client())
+    return [item for item in adapter.assemble(raws, registry) if not isinstance(item, Deferral)]
+
+
 def stub_sources() -> list[str]:
     """The sources whose adapter is still the foundation stub.
 

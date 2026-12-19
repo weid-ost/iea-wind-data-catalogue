@@ -80,6 +80,7 @@ class TestEveryFixture:
         assert fixture["fixture_kind"] in (
             "source_namespace", "record", "page", "degradation", "ui_state",
             "api_capture",  # a source API's own responses, trimmed (iea-21)
+            "pipeline",  # a stage scenario and what the stages make of it (ADR-0044)
         )
         assert fixture.get("case"), "say what the fixture is for"
 
@@ -119,6 +120,16 @@ class TestEveryFixture:
         assert expected["changed"] == 0, "a disabled source appends no events"
         assert fixture["expected_run_ok"] is True, "degradation never fails the run"
         assert fixture["expected_records_untouched"] is True
+
+    def test_pipeline_fixtures_pin_a_scenario_and_its_outcome(self, path: Path) -> None:
+        """``pipeline`` fixtures pin what the stages do with a scenario (ADR-0044),
+        read by ``tests/test_pipeline.py``: there is no record to capture, because
+        the point is often that none is written."""
+        fixture = load(path)
+        if fixture["fixture_kind"] != "pipeline":
+            pytest.skip("not a pipeline fixture")
+        assert fixture["scenario"] and fixture["expected"]
+        assert declares_invented(fixture), "a stage scenario is invented: say so"
 
     def test_source_namespace_fixtures_are_valid(self, path: Path) -> None:
         fixture = load(path)

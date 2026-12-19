@@ -40,7 +40,8 @@ Three further rules:
   lineages an auditable footnote rather than a quality problem.
 * **Identifiers never come from the model.** DOIs are regexed out
   deterministically and passed in as context; the model *assigns* them to
-  records. Every one is then resolved by :func:`harvest.doi.resolve_or_drop`.
+  records. Every one is then resolved against the describe stage's answers,
+  and dropped when no registry holds it (ADR-0044).
   Every field the model produced carries
   ``FieldProvenance(extraction_method="llm", model=..., prompt_version=...,
   confidence=...)`` and renders with a visible badge (ADR-0028).

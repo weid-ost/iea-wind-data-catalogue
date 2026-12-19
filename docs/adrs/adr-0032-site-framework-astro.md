@@ -108,4 +108,4 @@ box.
 
 ## Source
 
-`harvest/CONTRACT.md` §11; [[decision-history]] §2 turn 8.
+`harvest/report_schema.py` and `tests/test_run_report_shape.py`; [[decision-history]] §2 turn 8.
