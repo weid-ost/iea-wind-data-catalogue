@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:23:14Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:19:52Z\",\"label\":\"On the Task 32 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-32\",\"system\":\"ieawind\",\"task\":\"task-32\",\"url\":\"https://iea-wind.org/publications/approaches-in-filtering-data-from-pulsed-wind-lidar/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3908474\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:19:52Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020\",\"provenance\":\"api\",\"url\":\"https://github.com/IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:23:14Z\",\"label\":\"In the Task 32 Zenodo community\",\"provenance\":\"api\",\"route\":\"community:ieawindtask32\",\"system\":\"zenodo\",\"task\":\"task-32\",\"url\":\"https://zenodo.org/communities/ieawindtask32\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:19:52Z\",\"label\":\"On the Task 32 publications page\",\"provenance\":\"api\",\"route\":\"task-page:task-32\",\"system\":\"ieawind\",\"task\":\"task-32\",\"url\":\"https://iea-wind.org/publications/approaches-in-filtering-data-from-pulsed-wind-lidar/\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3908474\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-19T09:20:12Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.3908474\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-19T09:25:35Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/3909488\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:19:52Z\",\"label\":\"In IEA Wind's publications, under Technical reports\",\"provenance\":\"api\",\"route\":\"publications:technical-reports\",\"system\":\"ieawind\",\"url\":\"https://iea-wind.org/publications/\"},{\"basis\":\"cited-by\",\"label\":\"Cited by the GitHub repository IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020\",\"provenance\":\"api\",\"url\":\"https://github.com/IEA-Wind-Task-32/Webinar-summary-lidar-filtering-7April2020\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-18T16:23:14Z"
+      "value": "2026-12-19T09:25:35Z"
     },
     {
       "key": "license_mapped",

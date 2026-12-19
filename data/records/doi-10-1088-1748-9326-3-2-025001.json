@@ -14,7 +14,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:59Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1748-9326/3/2/025001\"}]"
+      "value": "[{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:59Z\",\"label\":\"Its Crossref title names IEA Wind\",\"provenance\":\"api\",\"route\":\"query:iea-wind-task-by-title\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1748-9326/3/2/025001\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-19T09:23:15Z\",\"label\":\"Looked up at Crossref by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"crossref\",\"url\":\"https://api.crossref.org/works/10.1088/1748-9326/3/2/025001\"}]"
     },
     {
       "key": "container",
@@ -46,7 +46,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-18T16:20:59Z"
+      "value": "2026-12-19T09:23:15Z"
     },
     {
       "key": "lifecycle_state",

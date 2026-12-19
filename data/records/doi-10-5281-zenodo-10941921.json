@@ -18,7 +18,7 @@
     },
     {
       "key": "claims",
-      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 45\",\"provenance\":\"pattern\",\"task\":\"task-45\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10941921\"},{\"basis\":\"direct\",\"label\":\"Its description says “in support of IEA Wind Task 45”\",\"provenance\":\"pattern\",\"task\":\"task-45\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10941921\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10941921\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:23:30Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/10941922\"}]"
+      "value": "[{\"basis\":\"direct\",\"label\":\"Its title names Task 45\",\"provenance\":\"pattern\",\"task\":\"task-45\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10941921\"},{\"basis\":\"direct\",\"label\":\"Its description says “in support of IEA Wind Task 45”\",\"provenance\":\"pattern\",\"task\":\"task-45\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10941921\"},{\"basis\":\"direct\",\"first_seen\":\"2026-12-18T16:20:00Z\",\"label\":\"Its DataCite record mentions “IEA Wind Task”\",\"provenance\":\"api\",\"route\":\"query:\\\"IEA Wind Task\\\"\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10941921\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-19T09:20:00Z\",\"label\":\"Looked up at DataCite by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"datacite\",\"url\":\"https://commons.datacite.org/doi.org/10.5281/zenodo.10941921\"},{\"basis\":\"none\",\"discounted\":\"generic\",\"first_seen\":\"2026-12-18T16:23:30Z\",\"label\":\"Looked up at Zenodo by its DOI\",\"provenance\":\"api\",\"route\":\"describe:doi\",\"system\":\"zenodo\",\"url\":\"https://zenodo.org/records/10941922\"}]"
     },
     {
       "key": "doi",
@@ -50,7 +50,7 @@
     },
     {
       "key": "last_seen",
-      "value": "2026-12-18T16:23:30Z"
+      "value": "2026-12-19T09:20:00Z"
     },
     {
       "key": "license_mapped",
